@@ -3861,7 +3861,6 @@ miz3/Samples/icms.ml	@binding:miz3/Samples/icms.ml:18:4:REAL_ARCH_POW:0	155	11
 Formal_ineqs/trig/exp_eval.hl	@binding:Formal_ineqs/trig/exp_eval.hl:51:4:Exp_eval.exp_interval:0	154	9
 Logic/fole.ml	@binding:Logic/fole.ml:946:4:FUNCTIONS_EQCONJ:0	154	15
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:3572:4:SPHERICAL_COORDINATES:0	154	6
-Multivariate/msum.ml	@binding:Multivariate/msum.ml:51:4:MSUM_CLAUSES:0	154	26
 Permutation/morelist.ml	@binding:Permutation/morelist.ml:96:4:MEM_DELETE1_MEM_IMP:0	154	7
 Rqe/asym.ml	@binding:Rqe/asym.ml:1753:4:mub_quotient_limit:0	154	10
 Rqe/rol.ml	@binding:Rqe/rol.ml:205:4:LAST_CONS_LT:0	154	8
@@ -5823,7 +5822,6 @@ Multivariate/degree.ml	@binding:Multivariate/degree.ml:3305:4:AR_ANR:0	44	6
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:4574:15:__miz3_local_217249:0	44	5
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:2794:4:ITERATED_SINGULAR_SUBDIVISION:0	44	2
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:4145:12:__miz3_local_204791:0	44	1
-Multivariate/msum.ml	@binding:Multivariate/msum.ml:172:4:MSUM_UNIV:0	44	16
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:2750:4:UNION_FRONTIER:0	44	2
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:8488:4:DIM_SPECIAL_SUBSPACE:0	44	7
 RichterHilbertAxiomGeometry/HilbertAxiom_read.ml	@binding:RichterHilbertAxiomGeometry/HilbertAxiom_read.ml:2413:4:EuclidPropositionI_7Help:0	44	9
@@ -6775,6 +6773,7 @@ Multivariate/integration.ml	@binding:Multivariate/integration.ml:889:4:DIVISION_
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:2705:4:PASTING_LEMMA_CLOSED:0	25	4
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:30008:4:COMPLETELY_METRIZABLE_SPACE_RETRACTION_MAP_IMAGE:0	25	2
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:9807:4:PERFECT_MAP_FROM_COMPOSITION_RIGHT:0	25	3
+Multivariate/msum.ml	@binding:Multivariate/msum.ml:51:4:MSUM_CLAUSES:0	25	2
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:12433:4:PATH_CONNECTED_CONVEX_DIFF_CARD_LT:0	25	4
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:1127:4:SEGMENT_TRANSLATION:0	25	2
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:34392:4:BOREL_MEASURABLE_EQ:0	25	2
@@ -7216,7 +7215,6 @@ Multivariate/integration.ml	@binding:Multivariate/integration.ml:21483:4:FACTOR_
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:15726:4:MEASURABLE_ON_VECTOR_DERIVATIVE_GEN:0	21	12
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:21064:4:COMPACT_SPACE_EQ_MCOMPLETE_TOTALLY_BOUNDED_IN:0	21	3
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:5580:4:HOMEOMORPHIC_SPACE_TRANS:0	21	3
-Multivariate/msum.ml	@binding:Multivariate/msum.ml:560:4:MSUM_4:0	21	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:15735:4:OUTSIDE_CONVEX:0	21	3
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:3565:4:SIMPLE_PATH_ENDLESS:0	21	2
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:3063:4:EVENTUALLY_AT_INFINITY:0	21	2
@@ -7462,7 +7460,6 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:29527:4:CONTRACTIBLE_SPAC
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:4387:4:OPEN_MAP_PRODUCT_PROJECTION:0	19	2
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:6451:4:COMPACT_IN_SUBSPACE:0	19	1
 Multivariate/misc.ml	@binding:Multivariate/misc.ml:141:4:REAL_CONVEX_SUM_BOUND_LT:0	19	2
-Multivariate/msum.ml	@binding:Multivariate/msum.ml:31:4:MONOIDAL_MATRIX_ADD:0	19	2
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:1068:4:PATHFINISH_SHIFTPATH:0	19	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:21608:4:CONNECTED_COMPLEMENT_SUBSET_SIMPLE_PATH_IMAGE:0	19	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:22781:4:DIMENSION_UNION_LE_BASIC:0	19	2
@@ -7981,7 +7978,6 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:9131:4:HOMEOMORPHIC_IMP_P
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:9351:4:PROPER_IMP_CONTINUOUS_MAP:0	16	2
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:4026:4:BORSUK_MAPS_HOMOTOPIC_IN_PATH_COMPONENT:0	16	4
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:6071:4:BORSUKIAN_IMP_UNICOHERENT:0	16	5
-Multivariate/msum.ml	@binding:Multivariate/msum.ml:354:4:MSUM_UNIONS_NONZERO:0	16	2
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:25299:4:COVERING_SPACE_LIFT_GENERAL:0	16	6
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:2933:4:PATH_CONNECTED_CONTINUOUS_IMAGE:0	16	2
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:2049:4:OPEN_IN_SAME_CONIC_HULL:0	16	2
@@ -8375,6 +8371,7 @@ Multivariate/paths.ml	@binding:Multivariate/paths.ml:3803:4:INJECTIVE_INTO_1D_EQ
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:3286:4:FACE_OF_CONVEX_HULL_INSERT_EQ:0	14	3
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:4420:4:POLYHEDRON_INTERS:0	14	2
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:6536:4:FARKAS_LEMMA_ALT:0	14	7
+Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:15446:13:__miz3_local_714134:0	14	7
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:10115:4:FUNCTION_EXTENSION_POINTWISE:0	14	3
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:12509:4:CONTINUOUS_MAP_PASTECART:0	14	4
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:12746:4:CONNECTED_NEGATIONS:0	14	3
@@ -8634,7 +8631,6 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:9182:4:COMPACT_SPACE_PROP
 Multivariate/misc.ml	@binding:Multivariate/misc.ml:2141:4:SUSLIN_INC:0	13	3
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:5837:4:BORSUKIAN_MONOTONE_IMAGE_COMPACT:0	13	3
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:76:4:NONSURJECTIVE_DIFFERENTIABLE_SPHEREMAP_LOWDIM:0	13	3
-Multivariate/msum.ml	@binding:Multivariate/msum.ml:39:4:MSUM_COMPONENT:0	13	2
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:24299:4:COVERING_SPACE_LOCALLY_COMPACT_EQ:0	13	2
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:24308:4:COVERING_SPACE_LOCALLY_CONNECTED_EQ:0	13	2
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:24317:4:COVERING_SPACE_LOCALLY_PATH_CONNECTED_EQ:0	13	2
@@ -8944,7 +8940,6 @@ Multivariate/misc.ml	@binding:Multivariate/misc.ml:235:4:LAMBDA_SKOLEM:0	12	1
 Multivariate/misc.ml	@binding:Multivariate/misc.ml:868:4:FROM_INTER_NUMSEG_MAX:0	12	8
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:4017:4:BORSUK_MAP_INTO_SPHERE:0	12	2
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:4399:4:HOMOTOPY_EQUIVALENT_SEPARATION_SPHERE:0	12	5
-Multivariate/msum.ml	@binding:Multivariate/msum.ml:555:4:MSUM_3:0	12	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:13161:4:PATH_CONNECTED_ANNULUS:0	12	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:13220:4:CONNECTED_ANNULUS:0	12	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:18683:4:HOMOTOPICALLY_TRIVIAL_RETRACTION_GEN:0	12	6
@@ -11019,8 +11014,9 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:7583:4:SEPARATED_IN_DISCR
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:8956:4:KC_SPACE_PROD_TOPOLOGY_ALT:0	7	1
 Multivariate/misc.ml	@binding:Multivariate/misc.ml:854:4:IN_FROM:0	7	3
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:5643:4:BORSUKIAN_1_GEN:0	7	2
-Multivariate/msum.ml	@binding:Multivariate/msum.ml:25:4:NEUTRAL_MATRIX_ADD:0	7	2
+Multivariate/msum.ml	@binding:Multivariate/msum.ml:31:4:MONOIDAL_MATRIX_ADD:0	7	2
 Multivariate/msum.ml	@binding:Multivariate/msum.ml:321:4:MSUM_MSUM_PRODUCT:0	7	1
+Multivariate/msum.ml	@binding:Multivariate/msum.ml:354:4:MSUM_UNIONS_NONZERO:0	7	2
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:10031:4:MONOTONE_CONNECTED_PREIMAGES_IMP_PROPER_MAP:0	7	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:11733:4:CLOSED_UNIONS_COMPONENTS_MEETING_CLOSED:0	7	4
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:14375:15:__miz3_local_709289:0	7	1
@@ -12357,6 +12353,7 @@ Multivariate/misc.ml	@binding:Multivariate/misc.ml:654:4:HULL_INSERT:0	5	1
 Multivariate/misc.ml	@binding:Multivariate/misc.ml:889:4:FROM_NONEMPTY:0	5	5
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:3947:4:EXTEND_MAP_SPHERE_TO_SPHERE_COFINITE:0	5	5
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:7186:4:INESSENTIAL_EQ_EXTENSIBLE:0	5	4
+Multivariate/msum.ml	@binding:Multivariate/msum.ml:39:4:MSUM_COMPONENT:0	5	2
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:10275:4:COMPONENT_CLOPEN_HAUSDIST:0	5	3
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:1201:4:SUBPATH_SCALING_LEMMA:0	5	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:1291:4:SIMPLE_PATH_SUBPATH_EQ:0	5	2
@@ -13308,8 +13305,8 @@ Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:4285:4:BORSUK_SEPARATIO
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:5433:4:BORSUKIAN_RETRACTION_GEN:0	4	3
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:5917:4:BORSUKIAN_OPEN_MAP_IMAGE_COMPACT:0	4	1
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:6007:4:HOMEOMORPHIC_UNICOHERENT:0	4	4
+Multivariate/msum.ml	@binding:Multivariate/msum.ml:172:4:MSUM_UNIV:0	4	2
 Multivariate/msum.ml	@binding:Multivariate/msum.ml:330:4:MSUM_IMAGE_NONZERO:0	4	2
-Multivariate/msum.ml	@binding:Multivariate/msum.ml:504:4:MSUM_SWAP:0	4	1
 Multivariate/paracompact.ml	@binding:Multivariate/paracompact.ml:3784:4:SHRINK_SEQUENCE_LOCALLY_FINITE:0	4	2
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:12004:4:LOCALLY_PATH_CONNECTED_CLOSURE_FROM_FRONTIER:0	4	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:1270:4:REVERSEPATH_SUBPATH:0	4	1
@@ -14599,6 +14596,7 @@ Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:4380:4:JORDAN_BROUWER_A
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:5447:4:RETRACT_OF_BORSUKIAN:0	3	2
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:5652:4:BORSUKIAN_1:0	3	2
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:6236:4:UNICOHERENT_MONOTONE_IMAGE_COMPACT:0	3	1
+Multivariate/msum.ml	@binding:Multivariate/msum.ml:25:4:NEUTRAL_MATRIX_ADD:0	3	2
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:10941:4:COUNTABLE_CONNECTED_COMPONENTS:0	3	2
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:10969:4:COUNTABLE_PATH_COMPONENTS:0	3	2
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:14304:15:__miz3_local_705480:0	3	1
@@ -17281,6 +17279,9 @@ Multivariate/msum.ml	@binding:Multivariate/msum.ml:286:4:MSUM_GROUP_RELATION:0	2
 Multivariate/msum.ml	@binding:Multivariate/msum.ml:294:4:MSUM_VMUL:0	2	2
 Multivariate/msum.ml	@binding:Multivariate/msum.ml:391:4:MSUM_DELETE_CASES:0	2	2
 Multivariate/msum.ml	@binding:Multivariate/msum.ml:469:4:MSUM_PARTIAL_PRE:0	2	1
+Multivariate/msum.ml	@binding:Multivariate/msum.ml:504:4:MSUM_SWAP:0	2	1
+Multivariate/msum.ml	@binding:Multivariate/msum.ml:555:4:MSUM_3:0	2	1
+Multivariate/msum.ml	@binding:Multivariate/msum.ml:560:4:MSUM_4:0	2	1
 Multivariate/msum.ml	@binding:Multivariate/msum.ml:60:4:MSUM:0	2	2
 Multivariate/msum.ml	@binding:Multivariate/msum.ml:79:4:MSUM_RMUL:0	2	2
 Multivariate/msum.ml	@binding:Multivariate/msum.ml:95:4:MSUM_CONST:0	2	2
@@ -42805,6 +42806,7 @@ Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:15098:4:BERNO
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:15106:4:BERNOULLI_EVEN_BOUND:0	0	0
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:15235:4:BERNOULLI_NUMBER_EQ_0:0	0	0
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:15268:4:BERNOULLI_BOUND:0	0	0
+Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:15403:14:__miz3_local_711711:0	0	0
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:1546:4:ALTERNATING_SUM_BOUNDS:0	0	0
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:15640:4:COMPLEX_EULER_MACLAURIN_ANTIDERIVATIVE:0	0	0
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:1567:4:ALTERNATING_SUM_BOUND:0	0	0

@@ -1,0 +1,16 @@
+{
+  "files": {
+    "Multivariate/realanalysis.ml": "7728c94de0149ac242b0196c46c22100b0f2e02ec6d25f8c60c3f7a9c8fe9bdc"
+  },
+  "loads": [
+    "Multivariate/realanalysis.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Library/binomial.ml",
+    "Multivariate/polytope.ml",
+    "Multivariate/measure.ml",
+    "Multivariate/transcendentals.ml"
+  ],
+  "original_source_sha256": "5aaf80ec83038d29072ed399f02af50cc5def0de3c41b18b3cff1b1da2ae47ac"
+}

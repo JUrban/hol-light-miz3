@@ -27,15 +27,10 @@ let NEUTRAL_MATRIX_ADD = Miz3_inline.prove
   ("@binding:Multivariate/msum.ml:25:4:NEUTRAL_MATRIX_ADD:0", {miz|(neutral :(real^M^N->real^M^N->real^M^N)->real^M^N) (+) = mat 0
 proof
   forall y.
-      (\(x :real^M^N).
-           forall y. (x :real^M^N) + y = y /\ y + (x :real^M^N) = y)
-      y <=>
-      y = mat 0 [sufficient2] by REWRITE_TAC
+      (\(x :real^M^N). forall y. x + y = y /\ y + x = y) y <=> y = mat 0 [sufficient2] by REWRITE_TAC
     [MATRIX_ARITH `x + y = y <=> x = mat 0:real^M^N`;
     MATRIX_ARITH `x + y = x <=> y = mat 0:real^M^N`];
-  (@(x :real^M^N).
-       forall y. (x :real^M^N) + y = y /\ y + (x :real^M^N) = y) =
-  mat 0 [sufficient] by MATCH_MP_TAC SELECT_UNIQUE, sufficient2;
+  (@(x :real^M^N). forall y. x + y = y /\ y + x = y) = mat 0 [sufficient] by MATCH_MP_TAC SELECT_UNIQUE, sufficient2;
 qed by REWRITE_TAC [neutral], sufficient;
 |miz}));;
 
@@ -43,14 +38,12 @@ let MONOIDAL_MATRIX_ADD = Miz3_inline.prove
  (`monoidal((+):real^M^N->real^M^N->real^M^N)`,
   ("@binding:Multivariate/msum.ml:31:4:MONOIDAL_MATRIX_ADD:0", {miz|(monoidal :(real^M^N->real^M^N->real^M^N)->bool) (+)
 proof
-  forall (x :real^M^N) y. (x :real^M^N) + y = y + (x :real^M^N) [branch] by MATRIX_ARITH_TAC;
-  forall (x :real^M^N) y z.
-      (x :real^M^N) + y + z = ((x :real^M^N) + y) + z [branch2] by MATRIX_ARITH_TAC;
-  forall (x :real^M^N). mat 0 + (x :real^M^N) = (x :real^M^N) [branch3] by MATRIX_ARITH_TAC;
-  (forall (x :real^M^N) y. (x :real^M^N) + y = y + (x :real^M^N)) /\
-  (forall (x :real^M^N) y z.
-       (x :real^M^N) + y + z = ((x :real^M^N) + y) + z) /\
-  (forall (x :real^M^N). mat 0 + (x :real^M^N) = (x :real^M^N)) [sufficient] by REPEAT CONJ_TAC, branch, branch2, branch3;
+  (!(x :real^M^N). forall y. x + y = y + x) [branch] by MATRIX_ARITH_TAC;
+  (!(x :real^M^N). forall y z. x + y + z = (x + y) + z) [branch2] by MATRIX_ARITH_TAC;
+  (!(x :real^M^N). mat 0 + x = x) [branch3] by MATRIX_ARITH_TAC;
+  (!(x :real^M^N). forall y. x + y = y + x) /\
+  (!(x :real^M^N). forall y z. x + y + z = (x + y) + z) /\
+  (!(x :real^M^N). mat 0 + x = x) [sufficient] by REPEAT CONJ_TAC, branch, branch2, branch3;
 qed by REWRITE_TAC [monoidal; NEUTRAL_MATRIX_ADD], sufficient;
 |miz}));;
 
@@ -64,22 +57,12 @@ proof
   let s be A->bool;
   let f be A->real^M^N;
   let i j be num;
-  (exists h.
-       1 <= h /\
-       h <= dimindex (:N) /\
-       (forall (z :real^M^N). (z :real^M^N)$i = (z :real^M^N)$h)) /\
-  (exists k.
-       1 <= k /\
-       k <= dimindex (:M) /\
-       (forall (z :real^M). (z :real^M)$j = (z :real^M)$k)) [first] by REWRITE_TAC [FINITE_INDEX_INRANGE];
+  (exists h. 1 <= h /\ h <= dimindex (:N) /\ (!(z :real^M^N). z$i = z$h)) /\
+  (exists k. 1 <= k /\ k <= dimindex (:M) /\ (!(z :real^M). z$j = z$k)) [first] by REWRITE_TAC [FINITE_INDEX_INRANGE];
   now [second]
     let k h be num;
-    assume 1 <= h /\
-    h <= dimindex (:N) /\
-    (forall (z :real^M^N). (z :real^M^N)$i = (z :real^M^N)$h) [hyp];
-    assume 1 <= k /\
-    k <= dimindex (:M) /\
-    (forall (z :real^M). (z :real^M)$j = (z :real^M)$k) [hyp2];
+    assume 1 <= h /\ h <= dimindex (:N) /\ (!(z :real^M^N). z$i = z$h) [hyp];
+    assume 1 <= k /\ k <= dimindex (:M) /\ (!(z :real^M). z$j = z$k) [hyp2];
     thus msum s f$i$j = sum s (\x. f x$i$j) by ASM_SIMP_TAC [msum; LAMBDA_BETA], hyp, hyp2;
   end;
 qed by C SUBGOAL_THEN (CONJUNCTS_THEN CHOOSE_TAC)
@@ -97,146 +80,117 @@ let MSUM_CLAUSES = Miz3_inline.prove
    (!x:A f s. FINITE s
             ==> msum (x INSERT s) f : real^M^N=
                 if x IN s then msum s f else f(x) + msum s f)`,
-  ("@binding:Multivariate/msum.ml:51:4:MSUM_CLAUSES:0", {miz|(forall (f :A->real^M^N). msum {} (f :A->real^M^N) = mat 0) /\
-(forall x (f :A->real^M^N) s.
+  ("@binding:Multivariate/msum.ml:51:4:MSUM_CLAUSES:0", {miz|(!(f :A->real^M^N). msum {} f = mat 0) /\
+(!x (f :A->real^M^N) s.
      FINITE s
      ==> msum (x INSERT s) (f :A->real^M^N) =
          (if x IN s
           then msum s (f :A->real^M^N)
-          else (f :A->real^M^N) x + msum s (f :A->real^M^N)))
+          else matrix_add ((f :A->real^M^N) x)
+               (msum s (f :A->real^M^N)))) [1]
 proof
-  forall x (f :A->real^M^N) s.
+  !x s (f :A->real^M^N) i i'.
+      i' <= dimindex (:M)
+      ==> 1 <= i'
+      ==> i <= dimindex (:N)
+      ==> 1 <= i
+      ==> FINITE s
+      ==> (if x IN s
+           then sum s (\x. (f :A->real^M^N) x$i$i')
+           else real_add ((f :A->real^M^N) x$i$i')
+                (sum s (\x. (f :A->real^M^N) x$i$i'))) =
+          (if x IN s
+           then lambda i j. sum s (\x. (f :A->real^M^N) x$i$j)
+           else matrix_add ((f :A->real^M^N) x)
+                (lambda i j. sum s (\x. (f :A->real^M^N) x$i$j)))$
+          i$
+          i' [2]
+  proof
+    let x be A;
+    let s be A->bool;
+    let f be A->real^M^N;
+    let i i' be num;
+    assume i' <= dimindex (:M) [3];
+    assume 1 <= i' [4];
+    assume i <= dimindex (:N) [5];
+    assume 1 <= i [6];
+    assume FINITE s [7];
+    x IN s
+    ==> sum s (\x. f x$i$i') =
+    (if T
+     then lambda i j. sum s (\x. f x$i$j)
+     else matrix_add (f x) (lambda i j. sum s (\x. f x$i$j)))$
+    i$
+    i' [8]
+    proof
+      assume x IN s [9];
+    qed
+      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [LAMBDA_BETA; MATRIX_ADD_COMPONENT]),7,6,5,4,3,9;
+    ~(x IN s)
+    ==> real_add (f x$i$i') (sum s (\x. f x$i$i')) =
+    (if F
+     then lambda i j. sum s (\x. f x$i$j)
+     else matrix_add (f x) (lambda i j. sum s (\x. f x$i$j)))$
+    i$
+    i' [10]
+    proof
+      assume ~(x IN s) [11];
+    qed
+      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [LAMBDA_BETA; MATRIX_ADD_COMPONENT]),7,6,5,4,3,11;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (COND_CASES_TAC),7,6,5,4,3,8,10;
+  !x (f :A->real^M^N) s.
       FINITE s
-      ==> (forall i.
+      ==> (!i.
                1 <= i /\ i <= dimindex (:N)
-               ==> (forall i'.
+               ==> (!i'.
                         1 <= i' /\ i' <= dimindex (:M)
                         ==> (if x IN s
                              then sum s (\x. (f :A->real^M^N) x$i$i')
-                             else (f :A->real^M^N) x$i$i' +
-                                  sum s (\x. (f :A->real^M^N) x$i$i')) =
+                             else real_add ((f :A->real^M^N) x$i$i')
+                                  (sum s (\x. (f :A->real^M^N) x$i$i'))) =
                             (if x IN s
                              then lambda i j.
-                                      sum s (\x. (f :A->real^M^N) x$i$j)
-                             else (f :A->real^M^N) x +
+                                      sum s
+                                      (\x. (f :A->real^M^N) x$i$j)
+                             else matrix_add ((f :A->real^M^N) x)
                                   (lambda i j.
-                                       sum s (\x. (f :A->real^M^N) x$i$j)))$
+                                       sum s
+                                       (\x. (f :A->real^M^N) x$i$j)))$
                             i$
-                            i')) [sufficient2]
-  proof
-    let x be A;
-    let f be A->real^M^N;
-    let s be A->bool;
-    assume FINITE s [hyp];
-    let i be num;
-    assume 1 <= i /\ i <= dimindex (:N) [hyp2];
-    let i' be num;
-    assume 1 <= i' /\ i' <= dimindex (:M) [hyp3];
-    cases;
-    suppose x IN s [case_hyp];
-    qed by ASM_SIMP_TAC [LAMBDA_BETA; MATRIX_ADD_COMPONENT], hyp, hyp2, hyp3, case_hyp;
-    suppose ~(x IN s) [case_hyp2];
-    qed by ASM_SIMP_TAC [LAMBDA_BETA; MATRIX_ADD_COMPONENT], hyp, hyp2, hyp3, case_hyp2;
-  end;
-  ((((/\) :bool->bool->bool)
-    (((!) :(num->bool)->bool)
-     (\(i :num).
-      ((((==>) :bool->bool->bool)
-        ((((/\) :bool->bool->bool)
-          ((((<=) :num->num->bool)
-            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))) (i :num)))
-         ((((<=) :num->num->bool) (i :num))
-          ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
-       (((!) :(num->bool)->bool)
-        (\(i' :num).
-         ((((==>) :bool->bool->bool)
-           ((((/\) :bool->bool->bool)
-             ((((<=) :num->num->bool)
-               ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-              (i' :num)))
-            ((((<=) :num->num->bool) (i' :num))
-             ((dimindex :(M->bool)->num) (UNIV :M->bool)))))
-          ((((=) :real->real->bool)
-            ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
-           (((($) :real^M->num->real)
-             (((($) :real^M^N->num->real^M)
-               ((mat :num->real^M^N) ((NUMERAL :num->num) (_0 :num))))
-              (i :num))) (i' :num))))))))))
-   (((!) :(A->bool)->bool)
-    (\(x :A).
-     (((!) :((A->real^M^N)->bool)->bool)
-      (\(f :A->real^M^N).
-       (((!) :((A->bool)->bool)->bool)
-        (\(s :A->bool).
-         ((((==>) :bool->bool->bool)
-           ((FINITE :(A->bool)->bool) (s :A->bool)))
-          (((!) :(num->bool)->bool)
-           (\(i :num).
-            ((((==>) :bool->bool->bool)
-              ((((/\) :bool->bool->bool)
-                ((((<=) :num->num->bool)
-                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                 (i :num)))
-               ((((<=) :num->num->bool) (i :num))
-                ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
-             (((!) :(num->bool)->bool)
-              (\(i' :num).
-               ((((==>) :bool->bool->bool)
-                 ((((/\) :bool->bool->bool)
-                   ((((<=) :num->num->bool)
-                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                    (i' :num)))
-                  ((((<=) :num->num->bool) (i' :num))
-                   ((dimindex :(M->bool)->num) (UNIV :M->bool)))))
-                ((((=) :real->real->bool)
-                  ((((COND :bool->real->real->real)
-                     ((((IN) :A->(A->bool)->bool) (x :A)) (s :A->bool)))
-                    (((sum :(A->bool)->(A->real)->real) (s :A->bool))
-                     (\(x :A).
-                      (((($) :real^M->num->real)
-                        (((($) :real^M^N->num->real^M)
-                          ((f :A->real^M^N) (x :A))) (i :num)))
-                       (i' :num)))))
-                   (((real_add :real->real->real)
-                     (((($) :real^M->num->real)
-                       (((($) :real^M^N->num->real^M)
-                         ((f :A->real^M^N) (x :A))) (i :num))) (i' :num)))
-                    (((sum :(A->bool)->(A->real)->real) (s :A->bool))
-                     (\(x :A).
-                      (((($) :real^M->num->real)
-                        (((($) :real^M^N->num->real^M)
-                          ((f :A->real^M^N) (x :A))) (i :num)))
-                       (i' :num)))))))
-                 (((($) :real^M->num->real)
-                   (((($) :real^M^N->num->real^M)
-                     ((((COND :bool->real^M^N->real^M^N->real^M^N)
-                        ((((IN) :A->(A->bool)->bool) (x :A))
-                         (s :A->bool)))
-                       (((lambda) :(num->real^M)->real^M^N)
-                        (\(i :num).
-                         (((lambda) :(num->real)->real^M)
-                          (\(j :num).
-                           (((sum :(A->bool)->(A->real)->real)
-                             (s :A->bool))
-                            (\(x :A).
-                             (((($) :real^M->num->real)
-                               (((($) :real^M^N->num->real^M)
-                                 ((f :A->real^M^N) (x :A))) (i :num)))
-                              (j :num)))))))))
-                      (((matrix_add :real^M^N->real^M^N->real^M^N)
-                        ((f :A->real^M^N) (x :A)))
-                       (((lambda) :(num->real^M)->real^M^N)
-                        (\(i :num).
-                         (((lambda) :(num->real)->real^M)
-                          (\(j :num).
-                           (((sum :(A->bool)->(A->real)->real)
-                             (s :A->bool))
-                            (\(x :A).
-                             (((($) :real^M->num->real)
-                               (((($) :real^M^N->num->real^M)
-                                 ((f :A->real^M^N) (x :A))) (i :num)))
-                              (j :num))))))))))) (i :num))) (i' :num))))))))))))))))) [sufficient] by SIMP_TAC [MAT_0_COMPONENT], sufficient2;
-qed by SIMP_TAC [msum; CART_EQ; LAMBDA_BETA; MATRIX_ADD_COMPONENT; SUM_CLAUSES], sufficient;
+                            i')) [12]
+    by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+  (!i.
+       1 <= i /\ i <= dimindex (:N)
+       ==> (!i'.
+                1 <= i' /\ i' <= dimindex (:M)
+                ==> (real_of_num 0) = (mat 0 :real^M^N)$i$i')) /\
+  (!(x :A).
+   !f s.
+       FINITE s
+       ==> (!i.
+                1 <= i /\ i <= dimindex (:N)
+                ==> (!i'.
+                         1 <= i' /\ i' <= dimindex (:M)
+                         ==> (if x IN s
+                              then sum s
+                                   (\(x :A). (f x :real^M^N)$i$i')
+                              else real_add ((f x :real^M^N)$i$i')
+                                   (sum s
+                                   (\(x :A). (f x :real^M^N)$i$i'))) =
+                             (if x IN s
+                              then lambda i j.
+                                       sum s
+                                       (\(x :A). (f x :real^M^N)$i$j)
+                              else matrix_add (f x :real^M^N)
+                                   (lambda i j.
+                                        sum s
+                                        (\(x :A). (f x :real^M^N)$i$j)))$
+                             i$
+                             i'))) [13]
+    by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [MAT_0_COMPONENT]),12;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [msum; CART_EQ; LAMBDA_BETA; MATRIX_ADD_COMPONENT; SUM_CLAUSES]),13;
 |miz}));;
 
 let MSUM = Miz3_inline.prove
@@ -407,38 +361,18 @@ let MSUM_UNIV = Miz3_inline.prove
      support (+) f (:A) SUBSET s ==> msum s f = msum (:A) f`,
   ("@binding:Multivariate/msum.ml:172:4:MSUM_UNIV:0", {miz|!(f:A->real^M^N) s. (support (+) f (:A) SUBSET s ==> msum s f = msum (:A) f)
 proof
-  forall (f :A->real^M^N) s.
-      {x | x IN (:A) /\ ~((f :A->real^M^N) x = mat 0)} SUBSET s
-      ==> msum s (f :A->real^M^N) = msum (:A) (f :A->real^M^N) [sufficient]
+  (!(f :A->real^M^N).
+   forall s.
+       {x | x IN (:A) /\ ~(f x = mat 0)} SUBSET s
+       ==> msum s f = msum (:A) f) [sufficient]
   proof
     let f be A->real^M^N;
     let s be A->bool;
     assume {x | x IN (:A) /\ ~(f x = mat 0)} SUBSET s [hyp];
-    ((((=) :((A->real^M^N)->real^M^N)->((A->real^M^N)->real^M^N)->bool)
-      ((msum :(A->bool)->(A->real^M^N)->real^M^N)
-       ((GSPEC :(A->bool)->A->bool)
-        (\(v :A).
-         (((?) :(A->bool)->bool)
-          (\(x :A).
-           ((((SETSPEC :A->bool->A->bool) (v :A))
-             ((((/\) :bool->bool->bool)
-               ((((IN) :A->(A->bool)->bool) (x :A)) (s :A->bool)))
-              (((~) :bool->bool)
-               ((((=) :real^M^N->real^M^N->bool) ((f :A->real^M^N) (x :A)))
-                ((mat :num->real^M^N) ((NUMERAL :num->num) (_0 :num)))))))
-            (x :A))))))))
-     ((msum :(A->bool)->(A->real^M^N)->real^M^N)
-      ((GSPEC :(A->bool)->A->bool)
-       (\(v :A).
-        (((?) :(A->bool)->bool)
-         (\(x :A).
-          ((((SETSPEC :A->bool->A->bool) (v :A))
-            ((((/\) :bool->bool->bool)
-              ((((IN) :A->(A->bool)->bool) (x :A)) (UNIV :A->bool)))
-             (((~) :bool->bool)
-              ((((=) :real^M^N->real^M^N->bool) ((f :A->real^M^N) (x :A)))
-               ((mat :num->real^M^N) ((NUMERAL :num->num) (_0 :num)))))))
-           (x :A)))))))) [sufficient3] by (AP_TERM_TAC THEN ASM SET_TAC []), hyp;
+    (msum :(A->bool)->(A->real^M^N)->real^M^N)
+    {x | x IN s /\ ~(f x = mat 0)} =
+    (msum :(A->bool)->(A->real^M^N)->real^M^N)
+    {x | x IN (:A) /\ ~(f x = mat 0)} [sufficient3] by (AP_TERM_TAC THEN ASM SET_TAC []), hyp;
     msum {x | x IN s /\ ~(f x = mat 0)} f =
     msum {x | x IN (:A) /\ ~(f x = mat 0)} f [sufficient2] by AP_THM_TAC, hyp, sufficient3;
   qed by ONCE_REWRITE_TAC [GSYM MSUM_SUPPORT_EXPLICIT], sufficient2;
@@ -961,22 +895,20 @@ proof
                x' IN t2
                ==> f x' = mat 0)
       ==> msum (x UNION UNIONS s) f = msum (x INSERT s) (\t. msum t f) [sufficient3] by MAP_EVERY X_GEN_TAC [`t:A->bool`; `s:(A->bool)->bool`], sufficient4;
-  ((forall (t :A->bool). (t :A->bool) IN {} ==> FINITE (t :A->bool)) /\
+  ((!(t :A->bool). t IN {} ==> FINITE t) /\
    (forall t1 t2 x.
         t1 IN {} /\ t2 IN {} /\ ~(t1 = t2) /\ x IN t1 /\ x IN t2
         ==> f x = mat 0)
-   ==> msum (UNIONS {}) f = msum {} (\(t :A->bool). msum (t :A->bool) f)) /\
+   ==> msum (UNIONS {}) f = msum {} (\(t :A->bool). msum t f)) /\
   (forall x s.
-       ((forall (t :A->bool). (t :A->bool) IN s ==> FINITE (t :A->bool)) /\
+       ((!(t :A->bool). t IN s ==> FINITE t) /\
         (forall t1 t2 x.
              t1 IN s /\ t2 IN s /\ ~(t1 = t2) /\ x IN t1 /\ x IN t2
              ==> f x = mat 0)
-        ==> msum (UNIONS s) f =
-            msum s (\(t :A->bool). msum (t :A->bool) f)) /\
+        ==> msum (UNIONS s) f = msum s (\(t :A->bool). msum t f)) /\
        ~(x IN s) /\
        FINITE s
-       ==> (forall (t :A->bool).
-                (t :A->bool) IN x INSERT s ==> FINITE (t :A->bool)) /\
+       ==> (!(t :A->bool). t IN x INSERT s ==> FINITE t) /\
            (forall t1 t2 x'.
                 t1 IN x INSERT s /\
                 t2 IN x INSERT s /\
@@ -985,7 +917,7 @@ proof
                 x' IN t2
                 ==> f x' = mat 0)
        ==> msum (UNIONS (x INSERT s)) f =
-           msum (x INSERT s) (\(t :A->bool). msum (t :A->bool) f)) [sufficient2] by REWRITE_TAC [UNIONS_0; UNIONS_INSERT; MSUM_CLAUSES; IN_INSERT], sufficient3;
+           msum (x INSERT s) (\(t :A->bool). msum t f)) [sufficient2] by REWRITE_TAC [UNIONS_0; UNIONS_INSERT; MSUM_CLAUSES; IN_INSERT], sufficient3;
   forall s.
       FINITE s
       ==> (forall t. t IN s ==> FINITE t) /\
@@ -1492,11 +1424,12 @@ let MSUM_SWAP = Miz3_inline.prove
    ("@binding:Multivariate/msum.ml:504:4:MSUM_SWAP:0", {miz|!(f:A->B->real^M^N) s t. (FINITE s /\ FINITE t
 ==> msum s (\i. msum t (f i)) = msum t (\j. msum s (\i. f i j)))
 proof
-  forall (f :A->B->real^M^N) s t.
-      FINITE s /\ FINITE t
-      ==> (forall i i'.
-               sum s (\x. sum t (\x'. (f :A->B->real^M^N) x x'$i$i')) =
-               sum t (\x. sum s (\x'. (f :A->B->real^M^N) x' x$i$i'))) [sufficient]
+  (!(f :A->B->real^M^N).
+   forall s t.
+       FINITE s /\ FINITE t
+       ==> (forall i i'.
+                sum s (\x. sum t (\x'. f x x'$i$i')) =
+                sum t (\x. sum s (\x'. f x' x$i$i')))) [sufficient]
   proof
     let f be A->B->real^M^N;
     let s be A->bool;
@@ -1636,20 +1569,12 @@ let MSUM_3 = Miz3_inline.prove
  (`!t. msum(1..3) t = t(1) + t(2) + t(3):real^M^N`,
   ("@binding:Multivariate/msum.ml:555:4:MSUM_3:0", {miz|!(t:num->real^M^N). (msum (1..3) t = t 1 + t 2 + t 3)
 proof
-  forall (t :num->real^M^N).
-      (if 1 <= SUC (SUC 1)
-       then (if 1 <= SUC 1
-             then msum (1..1) (t :num->real^M^N) +
-                  (t :num->real^M^N) (SUC 1)
-             else msum (1..1) (t :num->real^M^N)) +
-            (t :num->real^M^N) (SUC (SUC 1))
-       else if 1 <= SUC 1
-            then msum (1..1) (t :num->real^M^N) +
-                 (t :num->real^M^N) (SUC 1)
-            else msum (1..1) (t :num->real^M^N)) =
-      (t :num->real^M^N) 1 +
-      (t :num->real^M^N) (SUC 1) +
-      (t :num->real^M^N) (SUC (SUC 1)) [sufficient] by REWRITE_TAC [MSUM_SING_NUMSEG; ARITH; MATRIX_ADD_ASSOC];
+  (!(t :num->real^M^N).
+   (if 1 <= SUC (SUC 1)
+    then (if 1 <= SUC 1 then msum (1..1) t + t (SUC 1) else msum (1..1) t) +
+         t (SUC (SUC 1))
+    else if 1 <= SUC 1 then msum (1..1) t + t (SUC 1) else msum (1..1) t) =
+   t 1 + t (SUC 1) + t (SUC (SUC 1))) [sufficient] by REWRITE_TAC [MSUM_SING_NUMSEG; ARITH; MATRIX_ADD_ASSOC];
 qed by REWRITE_TAC
   [num_CONV `3`; num_CONV `2`; MSUM_CLAUSES_NUMSEG], sufficient;
 |miz}));;
@@ -1658,33 +1583,26 @@ let MSUM_4 = Miz3_inline.prove
  (`!t. msum(1..4) t = t(1) + t(2) + t(3) + t(4):real^M^N`,
   ("@binding:Multivariate/msum.ml:560:4:MSUM_4:0", {miz|!(t:num->real^M^N). (msum (1..4) t = t 1 + t 2 + t 3 + t 4)
 proof
-  forall (t :num->real^M^N).
-      (if 1 <= SUC (SUC (SUC 1))
-       then (if 1 <= SUC (SUC 1)
-             then (if 1 <= SUC 1
-                   then msum (1..1) (t :num->real^M^N) +
-                        (t :num->real^M^N) (SUC 1)
-                   else msum (1..1) (t :num->real^M^N)) +
-                  (t :num->real^M^N) (SUC (SUC 1))
-             else if 1 <= SUC 1
-                  then msum (1..1) (t :num->real^M^N) +
-                       (t :num->real^M^N) (SUC 1)
-                  else msum (1..1) (t :num->real^M^N)) +
-            (t :num->real^M^N) (SUC (SUC (SUC 1)))
-       else if 1 <= SUC (SUC 1)
-            then (if 1 <= SUC 1
-                  then msum (1..1) (t :num->real^M^N) +
-                       (t :num->real^M^N) (SUC 1)
-                  else msum (1..1) (t :num->real^M^N)) +
-                 (t :num->real^M^N) (SUC (SUC 1))
-            else if 1 <= SUC 1
-                 then msum (1..1) (t :num->real^M^N) +
-                      (t :num->real^M^N) (SUC 1)
-                 else msum (1..1) (t :num->real^M^N)) =
-      (t :num->real^M^N) 1 +
-      (t :num->real^M^N) (SUC 1) +
-      (t :num->real^M^N) (SUC (SUC 1)) +
-      (t :num->real^M^N) (SUC (SUC (SUC 1))) [sufficient] by REWRITE_TAC [MSUM_SING_NUMSEG; ARITH; MATRIX_ADD_ASSOC];
+  (!(t :num->real^M^N).
+   (if 1 <= SUC (SUC (SUC 1))
+    then (if 1 <= SUC (SUC 1)
+          then (if 1 <= SUC 1
+                then msum (1..1) t + t (SUC 1)
+                else msum (1..1) t) +
+               t (SUC (SUC 1))
+          else if 1 <= SUC 1
+               then msum (1..1) t + t (SUC 1)
+               else msum (1..1) t) +
+         t (SUC (SUC (SUC 1)))
+    else if 1 <= SUC (SUC 1)
+         then (if 1 <= SUC 1
+               then msum (1..1) t + t (SUC 1)
+               else msum (1..1) t) +
+              t (SUC (SUC 1))
+         else if 1 <= SUC 1
+              then msum (1..1) t + t (SUC 1)
+              else msum (1..1) t) =
+   t 1 + t (SUC 1) + t (SUC (SUC 1)) + t (SUC (SUC (SUC 1)))) [sufficient] by REWRITE_TAC [MSUM_SING_NUMSEG; ARITH; MATRIX_ADD_ASSOC];
 qed by SIMP_TAC
   [num_CONV `4`;
   num_CONV `3`;

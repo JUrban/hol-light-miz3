@@ -1,0 +1,13 @@
+{
+  "files": {
+    "Multivariate/msum.ml": "b4b9ada4aaac80797973772f027817cf73d53e3ed94f57cb059122b23b995257"
+  },
+  "loads": [
+    "Multivariate/msum.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Multivariate/vectors.ml"
+  ],
+  "original_source_sha256": "869d4dce07e7e0fc9da3c77249f510b35f9ab02a9578809417a1d722bc932a98"
+}

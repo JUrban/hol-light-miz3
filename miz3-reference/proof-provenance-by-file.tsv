@@ -422,12 +422,12 @@ Multivariate/measure.ml	767	20	747	0	0	0	0	0
 Multivariate/metric.ml	2464	391	2040	0	0	0	33	0
 Multivariate/misc.ml	180	1	175	0	0	0	4	0
 Multivariate/moretop.ml	144	4	140	0	0	0	0	0
-Multivariate/msum.ml	83	0	0	0	0	0	83	0
+Multivariate/msum.ml	83	77	0	0	0	0	6	0
 Multivariate/multivariate_database.ml	0	0	0	0	0	0	0	0
 Multivariate/paracompact.ml	35	1	34	0	0	0	0	0
 Multivariate/paths.ml	1058	37	1021	0	0	0	0	0
 Multivariate/polytope.ml	352	0	347	4	0	0	1	0
-Multivariate/realanalysis.ml	1351	0	1351	0	0	0	0	0
+Multivariate/realanalysis.ml	1353	2	1351	0	0	0	0	0
 Multivariate/specialtopologies.ml	45	0	45	0	0	0	0	0
 Multivariate/tarski.ml	11	0	11	0	0	0	0	0
 Multivariate/topology.ml	2448	22	2400	2	0	0	24	0
