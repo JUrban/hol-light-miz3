@@ -1,0 +1,19 @@
+{
+  "files": {
+    "Formal_ineqs/taylor/m_taylor.hl": "1f412c46ae0c71e53a2a0edd400a4dfcaae400a7b55d680db0f1a410fb5ca83c",
+    "Formal_ineqs/taylor/m_taylor_arith.hl": "052f99ca44e9b430fa14edac1d179571a6e50a16e83a5503ead89ea3f6530ef9",
+    "Formal_ineqs/trig/exp_log.hl": "a71081e7121e49d9049dd98afbb56d5eef553354a02b82e48eb90ed52fc6364f",
+    "Formal_ineqs/trig/sin_cos.hl": "b7a3024ab3714690808bd76649c30c3603b8e836020f01aac93c43ba0ef57cbb",
+    "Formal_ineqs/verifier/m_verifier.hl": "c44e31430013b7e97e4bdf0c57fa9e0cead6a55e500c033b07549ef63cc9a412"
+  },
+  "loads": [
+    "Formal_ineqs/make.ml",
+    "Formal_ineqs/examples.hl",
+    "Formal_ineqs/examples_poly.hl",
+    "Formal_ineqs/examples_flyspeck.hl"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Multivariate/realanalysis.ml"
+  ]
+}

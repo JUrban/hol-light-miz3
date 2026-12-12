@@ -1,0 +1,40 @@
+{
+  "tag": "miz3-migration-40109-formal-inequalities-original-driver-receipts",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_files": 677,
+  "source_positions": 40109,
+  "files_with_proofs": 409,
+  "complete_file_receipts": 380,
+  "positions_with_original_inventory": 39040,
+  "original_call_digests": 41537,
+  "positions_with_source_window_checks": 198,
+  "ocaml": "4.14.1",
+  "camlp5": "8.02.01",
+  "zarith": "1.14",
+  "native_import_regression": "passed",
+  "updated_sources": {
+    "Formal_ineqs/taylor/m_taylor.hl": 1,
+    "Formal_ineqs/taylor/m_taylor_arith.hl": 31,
+    "Formal_ineqs/trig/exp_log.hl": 10,
+    "Formal_ineqs/trig/sin_cos.hl": 15,
+    "Formal_ineqs/verifier/m_verifier.hl": 21
+  },
+  "assets": {
+    "hol-light-miz3-source-release.zip": {
+      "bytes": 59417186,
+      "sha256": "aa8138bee6a647f78ed9768e1e3603cce370f088a0ca4545fcca263faff16c59"
+    },
+    "hol-light-miz3-checked-corpus.zip": {
+      "bytes": 181859955,
+      "sha256": "6ca2cf16135280a4fdf36f824a748aa33491f7027e32ee9a243b1f06a2559a99"
+    },
+    "hol-light-miz3-original-file-coverage-40109.csv": {
+      "bytes": 79077,
+      "sha256": "51aed5edd472fed635a7594d956d8ff47706c273120f9c23b923d5b562af59bc"
+    },
+    "hol-light-miz3-file-evidence-40109.jsonl.gz": {
+      "bytes": 1001319,
+      "sha256": "45d60cbbff3230bc91b02142518656b1280f432c7f77b918b1186718bad783db"
+    }
+  }
+}
