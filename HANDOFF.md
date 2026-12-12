@@ -10,6 +10,8 @@ When a full original-context replay allocates different numeric names for invent
 
 ## Migration checkpoint
 
+Checkpoint part `native-130.zip` preserves the Integer, Products, Permutations, and Wellordering automatic exports. Their [replay records](handoff/evidence/library-original-sequent-renumbering.json) link 120 generated type-number changes to the earlier and current original sequents.
+
 Checkpoint part `native-129.zip` preserves the automatic Words re-export, all 18 Morley proofs, and six Gamma initializer proofs and five arithmetic initializer proofs. The [replay records](handoff/evidence/words-morley-and-gamma-replays.json) link the independent checks, whole-file replays, and typing measurements.
 
 Checkpoint part `native-128.zip` preserves the local proof exports in `define.ml`, `int.ml`, `ind_types.ml`, `lists.ml`, Homology, and Padics, and the ranked typing re-exports in real calculation, Polylog, and Four Squares. The [replay records](handoff/evidence/core-homology-and-typing-replays.json) link the original-context checks and annotation counts.

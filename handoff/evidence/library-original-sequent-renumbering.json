@@ -1,0 +1,554 @@
+{
+  "checkpoint": "native-130.zip",
+  "release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47310-library-closed-original-sequents",
+  "replays": [
+    {
+      "adopted_direct_exports": 218,
+      "archive": "library-integer-original-prerequisites-unknown-provenance-replay/archives/305a8c730ff83676f544.zip",
+      "baseline": "publication-verified-words-morley-and-gamma-verified-replays-1797081888360674482",
+      "exact_export_receipts": 218,
+      "explicit_type_annotations": {
+        "after": 5,
+        "before": 10861
+      },
+      "file": "Library/integer.ml",
+      "matched_sequents": 218,
+      "original_sequent_digests": {
+        "@binding:Library/integer.ml:707:4:INT_CONG_ADD_LCANCEL_EQ_0:0": [
+          "e1da993998b8f5afcc683c8d6e519d242230216145cea24b14488b16d2a5a1a5",
+          "9751bd57f71687e90878c1025f243692f2af6497193b139d04af692bf83731c9"
+        ],
+        "@binding:Library/integer.ml:711:4:INT_CONG_ADD_RCANCEL_EQ_0:0": [
+          "0aa1892f9340910fa2bf283ad1219e6d0c1a36bc45d60fddf1eb8fadbb960467",
+          "d9fd5c971d41cd9e391833edb7c3ec4d075a691416048d43616f41703a6a5e6e"
+        ],
+        "@binding:Library/integer.ml:739:4:INT_COPRIME_LREM:0": [
+          "bdc3ed0d4cdfdd0731173a9f37043c458957c34955c7e8c9d8847bf5b524bdf9",
+          "059a5290344c787983d10b6e8e78a77b69fe9b3b37f8f3aaab35089e5bee22c5"
+        ]
+      },
+      "rewritten_sha256": "e34337dc3cd57828f2f21164f6eab43aebb0669d49d7349d44892aebb99f9d6c",
+      "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+      "source_sha256": "d58b730cd0deceb77ba19d452afe7b05f1c8505a1d76a4862515979587786e87"
+    },
+    {
+      "adopted_direct_exports": 150,
+      "archive": "library-products-original-prerequisites-unknown-provenance-replay/archives/72197c303bbe38f184b1.zip",
+      "baseline": "publication-verified-words-morley-and-gamma-verified-replays-1797081888360674482",
+      "exact_export_receipts": 150,
+      "explicit_type_annotations": {
+        "after": 759,
+        "before": 9729
+      },
+      "file": "Library/products.ml",
+      "matched_sequents": 150,
+      "original_sequent_digests": {
+        "@binding:Library/products.ml:105:4:NPRODUCT_LE:0": [
+          "a91a78c40aa040095ea12789fa838a9625ae4456c98c5b36a2c5bc04b326e9f4",
+          "216253f894a47bbeb6ef9335f0c54cac0e05fb090af2cc300dd2ef103607da32"
+        ],
+        "@binding:Library/products.ml:11:4:NPRODUCT_SUPPORT:0": [
+          "1588919019b77ee3ab686c1bc4f1236a3516b5e0b261c3dc4d3325b4a1b9ae6a",
+          "8d13ad0179e861c0347ff65a022240a7719ae5b977d43893e6cd98772af9f38c"
+        ],
+        "@binding:Library/products.ml:127:4:NPRODUCT_MUL_GEN:0": [
+          "d98ac2c229f53185524113fb70a39177e1a2f7332add78d368866f939ad467bc",
+          "441b180bf72340f1fc3d33002e5796f39c8372888663abb64cbe2b03d1f9bda0"
+        ],
+        "@binding:Library/products.ml:134:4:NPRODUCT_MUL:0": [
+          "9b64d43d9ad2ca36bebbf279eebf078cda28f293961a165a8aa95ddadb8a7d40",
+          "dd1687a8f814887e3db6d5775b2c27349bebc1b0c4d847241e62a4fab1a5f1e0"
+        ],
+        "@binding:Library/products.ml:145:4:NPRODUCT_CONST:0": [
+          "a7175fb6ce4c2c45fbee69b5f790eba30f8f75e6a61978c594ad4ac47a82c9be",
+          "4290ec8f597ed1ed4d47fbe3e33862be4a7d50d566b771891ee181325e709b3c"
+        ],
+        "@binding:Library/products.ml:158:4:NPRODUCT_ONE:0": [
+          "3b7c218f84052b7aecef72f00de815053e6cb4482923cf48db4875f380c9ee1a",
+          "5fbcea49a1ee934ea8e8f4ac7494fee3de40e47cfdb48b221508d08526abbc57"
+        ],
+        "@binding:Library/products.ml:15:4:NPRODUCT_UNION:0": [
+          "2ab64633f6915ff21329fe649a8b472dd83e713f0abfed6dacc60640f700fb6c",
+          "e2434fcec506cbe39053c760118726adea98b0e1c6ef321ec7117a5efb70f530"
+        ],
+        "@binding:Library/products.ml:20:4:NPRODUCT_IMAGE:0": [
+          "d2288f704a51a416e896862c02c7e591068fc16ef4b27972a4d2b99e6ae3d1c6",
+          "7bb8a967bdc0011b4e00ec4af5ebd7d4c9698d905ddfe7abf625bd1f9fedc736"
+        ],
+        "@binding:Library/products.ml:247:4:NPRODUCT_DELETE:0": [
+          "e8034421982ad8dc0872e2a977d35bdf6c558393c50946b464c0d2f526c776cd",
+          "257e6e18642efe2a02de6d7c3142907943b9e5298c8f260e30292496289b8a33"
+        ],
+        "@binding:Library/products.ml:257:4:NPRODUCT_DELTA:0": [
+          "ffb62beab4d01077ea6fc5a7eb697dd2782b7458f42dc0b66cf7995c5018904f",
+          "d45088d4c1a4d37d495cc6efc0e50a6457ef0c302ab020462dbe9bba037b0434"
+        ],
+        "@binding:Library/products.ml:26:4:NPRODUCT_INJECTION:0": [
+          "9741a86bff19adf4d66c82f936f1b12db66b5ba653506b16fd4006a16b39b71e",
+          "1b7077598a5d68f732350d7e7f390d90ae02586244b677a0f460773365157fe1"
+        ],
+        "@binding:Library/products.ml:342:9:__miz3_local_14312:0": [
+          "ce172defdafeed05c36253b14a5eec29947582c27d6bc57b404487061b288278",
+          "550f09de4732d91eddb44540ad5810312435e940e8e8796f3b0873056209b134"
+        ],
+        "@binding:Library/products.ml:357:4:IPRODUCT_SUPPORT:0": [
+          "65cc1ec6fbf17791323ef2e21ec13531b91426ff5ab480dda7ad8c1d580dbc0c",
+          "6a6bf1cce52b8bb45ea8034b27de3795df3647a9a9c1cea14be705c2508a5469"
+        ],
+        "@binding:Library/products.ml:361:4:IPRODUCT_UNION:0": [
+          "8949bd90f627cef0ab8952e4209f8347c10b8798608aaf93404c0cc8f47b8c27",
+          "ab579f068ad78a807fa23ba7b916c85741e453d5e4a0a6f0c8e5b806f435316e"
+        ],
+        "@binding:Library/products.ml:366:4:IPRODUCT_IMAGE:0": [
+          "cb783214e6e8d0f619f3316d033a05dc3f9381bb7457b1f8a1ff10d80dae6cd3",
+          "eaec40f8d0f5460865629f6e96005978246c8e608515e43d29fcb48c8ab1c3e7"
+        ],
+        "@binding:Library/products.ml:372:4:IPRODUCT_INJECTION:0": [
+          "ed5164979a8ca665f60294ec73bed76970ab7b3db4a2ee292148157e138c4853",
+          "a994cd4019f85a015055312c91577c78f22aeaf7c2b4a6dc2e442ab2c7b73686"
+        ],
+        "@binding:Library/products.ml:387:4:IPRODUCT_POS_LE:0": [
+          "05e7f68d920248152afd90d4b73b7bb7950255cd77bcbed899c674049d74084f",
+          "eead991590a598457584c0268eb00c5999d8a39f4751198de3654728f0fdbfd4"
+        ],
+        "@binding:Library/products.ml:397:4:IPRODUCT_POS_LT:0": [
+          "df7c3be5c63b2a5a6926f46376091182945c82221b6474220156cb5f8b325b48",
+          "2c318a114fbde65fa9635c1c8ec8215c2023a8c0520793e365e4275756863b82"
+        ],
+        "@binding:Library/products.ml:413:4:IPRODUCT_SING:0": [
+          "9af83d621b18939103a6b9ccb46ea5515d06e30c4b7e8c6c01832eb1ea5dabc2",
+          "d5deab3d809952a30f9bad8e21cbb71e87df03c48a2839c3653298db9299aabf"
+        ],
+        "@binding:Library/products.ml:41:4:NPRODUCT_POS_LT:0": [
+          "82a8d15ff5851cb34631f969268c2339667ef1bc944e1ac5781c484f33069c19",
+          "4db27b1115d5f5c3140b941aed2e33a4754751f119ebb25b32f5378071421f76"
+        ],
+        "@binding:Library/products.ml:430:4:IPRODUCT_EQ:0": [
+          "d69ef4fd5b87c5deb5f1ddf8694d72c2a837480cd4b8c0a56a2c87c4bad760c4",
+          "e985171faea250a41c60e5653bb7ecd4c71fc9b0f07f4518a0420e499de617bb"
+        ],
+        "@binding:Library/products.ml:440:4:IPRODUCT_EQ_0:0": [
+          "4ffc99e9c7896de5473efee3e5446e72c91c7082c440782ce008ecd8f12f0aab",
+          "e71bdb937c787c39094686cb9a35f3ad1451c1b285c502b5d1b9d977dc9d2f55"
+        ],
+        "@binding:Library/products.ml:451:4:IPRODUCT_RESTRICT:0": [
+          "413a9b298f86435bad7891bae0c3f12b0c77a34559a199f56137268e9ac5cf17",
+          "7e63240050912e20ee60282e8c697f1778708c6239d1ad342169b2484cac6a15"
+        ],
+        "@binding:Library/products.ml:462:4:IPRODUCT_LE:0": [
+          "9b6189b345c4cb772c32cdd7a1495ccd45255bd1db704542be713c1744d6b260",
+          "6a5c0229450de735aee6c060a50a351076d70367da58989c5bff127e679fd0a4"
+        ],
+        "@binding:Library/products.ml:484:4:IPRODUCT_MUL_GEN:0": [
+          "828263a6e7f134fa72e85563c07ae4fd5940bbf1e4682255e83beec40df79e76",
+          "7e7a0864806f575be449474e97088259c22407b8318e1b4b9b52fc0312b761a1"
+        ],
+        "@binding:Library/products.ml:491:4:IPRODUCT_MUL:0": [
+          "c1cdbf6bee9729ca123acc1f4523e18f45f62dac797969b5cae7a89a712087c8",
+          "4032f77778b9fc6888f6aeee2b1fda81ca622f1a717c8186af8187eed26abcb3"
+        ],
+        "@binding:Library/products.ml:502:4:IPRODUCT_CONST:0": [
+          "2c5c01f2df4a3bfb274e6e65141f9d896dcef4a796a4763169c9758a7e8e4e36",
+          "4b5044544d5eeea53457258d56f4d0ee7778bb0fd0ff40e76a439d1da512128b"
+        ],
+        "@binding:Library/products.ml:531:4:IPRODUCT_ONE:0": [
+          "254d178765e6a0012026f914d1f196796787163d1527db1eb6eda2413d870779",
+          "e06fe093b3a1b1dec554cb49524cc78c9f035f05f2f4df2aa3c99a2c1528e564"
+        ],
+        "@binding:Library/products.ml:535:4:IPRODUCT_LE_1:0": [
+          "b2e04cb376c1ff13d74aa85deb93b678a8d7da7f0c2bc5853366a8001b45d37d",
+          "e938b41dec7ba4316a551cff1c5df56fd57481ece49c60738ce823815316e089"
+        ],
+        "@binding:Library/products.ml:544:4:IPRODUCT_ABS:0": [
+          "ce4a1fba4093ab0cf456021aea7307424e2fbe36c54939b4a1b36d6017bcf34e",
+          "ca40e11eb34ba620061ca917b9f619b69b42eaeb96465ea769cdd86677a50bab"
+        ],
+        "@binding:Library/products.ml:57:4:NPRODUCT_SING:0": [
+          "f3b296269e4de611b96d8d9cff7650d5fe372004e7d46aca1db0ca8e6731654a",
+          "6555a5905e291d3f1ae3d67121f99d23f845b79a403d5d58e88b806c23e84498"
+        ],
+        "@binding:Library/products.ml:630:4:IPRODUCT_DELETE:0": [
+          "17e19adf744b6a7d52891a465a3d211e84713f0929a52106af2a2888c9224744",
+          "b10232ea18095836a5b181935119494c778220bc08bceac3f830bce7cb67f29d"
+        ],
+        "@binding:Library/products.ml:635:4:IPRODUCT_DELTA:0": [
+          "f7ccc1310dd624dff4ba8200ae70e327e6dc27e40c766ada119bf52c20c6f41c",
+          "050e4a3c33978ba20eaf6d556914d90ee073415b074ee9236b10a74f6edf9af4"
+        ],
+        "@binding:Library/products.ml:647:9:__miz3_local_26575:0": [
+          "8d0f0e2a74fc2e4bde43fff7991728016ee0a757b503828637f70d642be731be",
+          "5270717eb4c525c61f333969322a0e5759e504d82ce88304b3c08520112c00a0"
+        ],
+        "@binding:Library/products.ml:664:4:PRODUCT_SUPPORT:0": [
+          "80a5cdd862d836c8a11022230b64c136c02f04fa9592f474f33bdb4d56524ca5",
+          "f7eb75f218648fe8a6c4826bba4916f17f862c54df1d357553e3a3c3c741d5f1"
+        ],
+        "@binding:Library/products.ml:668:4:PRODUCT_UNION:0": [
+          "a74a5308e93927b6642a06bb1db0d811673b105d5c5dfacfed003b38259c77c6",
+          "acd098e053908119c3123f0f847f7093b90d43c75626f34403523d9166c4f57e"
+        ],
+        "@binding:Library/products.ml:673:4:PRODUCT_IMAGE:0": [
+          "a60e80fe9d94f8b79d0482c288c804c8d62948eac7236551b408aebcbaf9a1cf",
+          "345d652e2bb6964e15638f49d421fddb045f44ae815c020fa76584aa4fe2295b"
+        ],
+        "@binding:Library/products.ml:679:4:PRODUCT_INJECTION:0": [
+          "791ee445d91a582eee4ca4727e09c883aed8446e5236d77d616dbf332768a007",
+          "a6766b1194d5a4e1c0e6a97e593c2ec82ca6a129d7df3bb8179c10446ccf7e30"
+        ],
+        "@binding:Library/products.ml:694:4:PRODUCT_POS_LE:0": [
+          "a1001b0804417f94d1428b4420d644b788a5415010e63ba74cd6401305b83223",
+          "d7d133dd039635b6753c5c5cf9a2d760ca6dbb41ad29eebaf9022110b67fe581"
+        ],
+        "@binding:Library/products.ml:704:4:PRODUCT_POS_LT:0": [
+          "104d2e1a0974f79ecdc77994b459a360a130c6435f6f1e29e2773c76fca4d8d5",
+          "9538f92bb97c3167018a9f9698ed3a28df01427a14a9b7d0e6d5e117f21ca6a3"
+        ],
+        "@binding:Library/products.ml:720:4:PRODUCT_SING:0": [
+          "b1c805dbe46c61df65393c63c3daffeeb5915a96f0843dc25667c26526b81d4d",
+          "21ace9d0f8e7e8dc7e7d8905a5d521d102d0e59fa8138c5c769158ee8199a903"
+        ],
+        "@binding:Library/products.ml:737:4:PRODUCT_EQ:0": [
+          "fbdfc50d2f34f8e9f1f85880ea27512a6fc90e093e4bcdb557baa172e75406b9",
+          "726f2df9e0ef1881a512d1360f96e8633860d00ab38f9630522ad8e140895834"
+        ],
+        "@binding:Library/products.ml:747:4:PRODUCT_EQ_0:0": [
+          "af67aae73c4b2199f808be903c5c6c0e1324a430f9b3812f10a134d0d1ae5889",
+          "de8860a2b21e764b77ada459de97826cb0d97f92392f7d60d423fe3ab2273658"
+        ],
+        "@binding:Library/products.ml:74:4:NPRODUCT_EQ:0": [
+          "44d8a8b7798f52056f13a4785000502770fc8370d89f9856c9514cb01eb01c06",
+          "e2fb27bfd77917a0273e39f2276d166b7042b5d84e60cabf473d74463a9292d5"
+        ],
+        "@binding:Library/products.ml:758:4:PRODUCT_RESTRICT:0": [
+          "e0df8ed4b277709b8643d21266b1d0fc41fefc4f330f05c2dd6bad29bcb7174b",
+          "5ef512d57e63a31e3d27543ef575ad07303f582007a845d1a95932e3852d7ab3"
+        ],
+        "@binding:Library/products.ml:769:4:PRODUCT_LE:0": [
+          "11441a7ecd36ed285ff0f7adc0fe2ff78a5cddc537a459b0666a75463291dcd5",
+          "bb56f84863831ca61a6a22c10cbbcacc06580175cf1dd2f2904651c5e272d85b"
+        ],
+        "@binding:Library/products.ml:791:4:PRODUCT_MUL_GEN:0": [
+          "2471143bcbc1d9063dc198d7dba8b9b7181553f56d0c7cb4b00216c7d0d630cc",
+          "cb67ce86397f4d8690ea145b0d922bd2a7d0594d63879401dc414e6a3776ee4e"
+        ],
+        "@binding:Library/products.ml:798:4:PRODUCT_MUL:0": [
+          "af12d2ca3ca04724d26ee1784210a2e02afe93d5428a751e0227394de2d65754",
+          "7199b8092ec891412a8be1856517a2aa0b2b842627d6597ba6e0c35508d8d221"
+        ],
+        "@binding:Library/products.ml:808:4:PRODUCT_CONST:0": [
+          "12b03dd8210c90a298f03b892f8fc4b366a13941a7d4cbeff130a964d97ca545",
+          "c2fb9d44939ded395d6921f81f6625e9400c09452c39dbef72fc9c2c39eb8c63"
+        ],
+        "@binding:Library/products.ml:836:4:PRODUCT_INV:0": [
+          "0d68f40303dc00fd97fd41512b44266f6ba2d939e8791ac9ecaef5ae429359d4",
+          "4f51e7b4c6325b46d969564114b95b282671ef9f120f07aebeae0684db5754e3"
+        ],
+        "@binding:Library/products.ml:841:4:PRODUCT_DIV:0": [
+          "32ced0e34fd43f14b202841ed30be5faedeb8311b2605cee88d0eb557885a925",
+          "f79aa39909addf22abdf1ba73dd2102d56a9290296cf158dd3e1b07b81a7f98d"
+        ],
+        "@binding:Library/products.ml:84:4:NPRODUCT_EQ_0:0": [
+          "03801b36670adb82bee824be42f33ec5dd24e9c7b185c1cc2171fad930b5628d",
+          "c372398f8eb34d4a6972a4e13653ee7abc1fe73c6ea3bf4234706d796f85090e"
+        ],
+        "@binding:Library/products.ml:850:4:PRODUCT_ONE:0": [
+          "4bee0158f3debf56261936c39c3ca491d0a444a7f732399f710b2cd7a7386068",
+          "8a13f42cb2f046e53f093ed5552395e0e8c7c3d71fd08b61759823789e1a6039"
+        ],
+        "@binding:Library/products.ml:854:4:PRODUCT_LE_1:0": [
+          "4a1c1a75f217439d58c06d50c972e34b36ebf16653535c0c35d77c28767bf99d",
+          "da2b16f38d042428ff27243403aaa02e7c8c84e9493c230ba6029cf590c3b403"
+        ],
+        "@binding:Library/products.ml:863:4:PRODUCT_ABS:0": [
+          "2f303416ea74eb322159990556ab745bb6e42d5b9ffce3a44ab54ff3a682cbba",
+          "490ceb004f9c5f37ced4076029f27bca972cd330651fa96ecc75d71065d32b92"
+        ],
+        "@binding:Library/products.ml:949:4:PRODUCT_DELETE:0": [
+          "f5242ee648d06ff2e70fead755592ccb7c20e3a7c8a818e1657eebc53e4d1657",
+          "dde80e9aa6d4971da19284c2de5b44c5058e57b3a3222b15168c531a65cd6dcf"
+        ],
+        "@binding:Library/products.ml:94:4:NPRODUCT_RESTRICT:0": [
+          "52a6e586c2d9318ed8b3e159eaedebba177bceaeeafd068e10152d6702f2d7ad",
+          "91a4a634726791ece24f7c0c8e2d72b78bf17eb644c3f5a03a15b5c9106acd50"
+        ],
+        "@binding:Library/products.ml:953:4:PRODUCT_DELTA:0": [
+          "c8014b984b1e62cea1323173cde36525c8bfa9ff9af58cffeaaf97817c8051e1",
+          "67d5b419b8e3407cdd00bd512c5a6fdbfe34572a9ac6c944da43bacfb0c8459c"
+        ],
+        "@binding:Library/products.ml:974:9:__miz3_local_39634:0": [
+          "7e022052f68b6468bb09ca055efa6a64ee0ada0da5399c6b9631e269ce519ffe",
+          "c72029ca21f19c2f78d155b9d89c61b59de204861714357dd4fd3629c97a1fc8"
+        ]
+      },
+      "rewritten_sha256": "582d39a82f4badb683b8aaf44425a9c130fb4e139ee31646288b29cea35ff438",
+      "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+      "source_sha256": "61ceb957860dc3bf53fbf3e0e1c4e613e71d411abb6ce8cc683bb3f9cc83a8ba"
+    },
+    {
+      "adopted_direct_exports": 140,
+      "archive": "library-permutations-original-prerequisites-unknown-provenance-replay/archives/37e2e13d62869d5e5063.zip",
+      "baseline": "publication-verified-words-morley-and-gamma-verified-replays-1797081888360674482",
+      "exact_export_receipts": 140,
+      "explicit_type_annotations": {
+        "after": 387,
+        "before": 37135
+      },
+      "file": "Library/permutations.ml",
+      "matched_sequents": 140,
+      "original_sequent_digests": {
+        "@binding:Library/permutations.ml:1039:4:SIGN_NZ:0": [
+          "e2824a43687e7f196c410fb66b93fcd2f0d953e4efa4e1a876d794cf05cc7bfe",
+          "2492ce5b95c01e44b8019194553a5373cba3e4520d3a034534149c9d676a9ba8"
+        ],
+        "@binding:Library/permutations.ml:1043:4:SIGN_I:0": [
+          "957ad97ab281cfe19fd982688637cb4a0459a31a20a13bb7606ab7254dbf6210",
+          "a4916ee7d4eb07792cc124d4b57e54eb8f7d1f0ea4cd1ca9b28f285659b9f746"
+        ],
+        "@binding:Library/permutations.ml:1051:4:SIGN_INVERSE:0": [
+          "4057745c4ec691fbf2a8cccfb1e045fd4805dde35246b3c842dcdeaf6b293bd1",
+          "8bad1370fc17b072ee20c8adedba545ab6db475c8fdd4b1a6a20ca9a4d4a5ca0"
+        ],
+        "@binding:Library/permutations.ml:1055:4:SIGN_COMPOSE:0": [
+          "aaf1536b967c3b98f42df864dc80414134b8ba980c907ebe4707a847e9f4f881",
+          "2038eb8c4987925390321a0e8aae2072d29c26f31bc1f9a6be34dc3807961151"
+        ],
+        "@binding:Library/permutations.ml:1059:4:SIGN_SWAP:0": [
+          "325edcf33848ee2108dd265fcbcd188efc2cf31df2c755a7d39a5f9ea4ed4458",
+          "56994360ee0ec411ef47d60b2dcb4e584bc27ee439534f01e39af175caaeb7ee"
+        ],
+        "@binding:Library/permutations.ml:1063:4:SIGN_IDEMPOTENT:0": [
+          "4bdee5e670f3623ee6f70e0060a03761f87f8d2d693a465de7cd1632f161be32",
+          "44cb5722aed95b0ca50d5f42c22cb7e75fa59d36b9cd67745ab7b51557388eb7"
+        ],
+        "@binding:Library/permutations.ml:1068:4:REAL_ABS_SIGN:0": [
+          "83a9ed42e76da7861d2c314c2ea7fcbf4427908d982a3eed9e597e91a0a3f874",
+          "3948b8084dcb21a074de9434c9bf5673ae36fd6b85616e9bbf36837f543904b4"
+        ],
+        "@binding:Library/permutations.ml:141:4:PERMUTES_IN_IMAGE:0": [
+          "aaf73bddc149cfd6aacafd53e112a1f1f6e02351753c74c0a96bc9769300bcf5",
+          "116c70bb28ba4f3d23e6c28fb3441a1068ecca9d9eb98c74e8ba41f2559b62cf"
+        ],
+        "@binding:Library/permutations.ml:145:4:PERMUTES_IMAGE:0": [
+          "cd94b9b90433cb894eaf166c698aacd5945eac45db57ad84be234b1635d64d97",
+          "79d8d8b16f0684cce5719c7efe679942f5ad0ec0aafd683712ccdaf47b8a2697"
+        ],
+        "@binding:Library/permutations.ml:149:4:PERMUTES_INJECTIVE:0": [
+          "1df0b84f0762db9df5def5cd136622d23c15128a38ea5bf19ee52e3ab60c2db8",
+          "39e5d2162fed5c8017a7cca43deb14b0eaf3f37f350f1db30a9f4f8bf68d10ba"
+        ],
+        "@binding:Library/permutations.ml:1509:18:__miz3_local_65403:0": [
+          "5b6384e3be855f3c01fa896e23b21c6d1796d14437024f8f8df43167eb257cc6",
+          "b334fb5afc648ea58c4bafdf5ef488266fb65d7501565d0aeb2535bdcdadb56b"
+        ],
+        "@binding:Library/permutations.ml:153:4:PERMUTES_SURJECTIVE:0": [
+          "6bd24ebd1cd924b30b9219246b417b3b8996132889e774f78fb44ba1129b2383",
+          "bc89fed8105fa2b9fbddaf97ab441f209a1415df6ee019a3021a0bdf56b7d543"
+        ],
+        "@binding:Library/permutations.ml:157:4:PERMUTES_INVERSES_o:0": [
+          "b1af97c4d3fab90a32cefebe197356e8ceb6c10dd38d308130394c75155eedcc",
+          "f95a436283647aacb53becca263f4a8ec9f1cfd3a4366640aa7abb9c1677eb8d"
+        ],
+        "@binding:Library/permutations.ml:162:4:PERMUTES_INVERSES:0": [
+          "cb4c248c521791173b940d35cc8ca96ba6d80d4d171def77ffbae69814cb051f",
+          "1bed44e31fb8e360de9b7e9b0b6673756de8ef589fd704e75f56c08821016a26"
+        ],
+        "@binding:Library/permutations.ml:168:4:PERMUTES_SUBSET:0": [
+          "c46deb52c7e2698e40ad4dc07c06b9c36141da13470976ff67e5184a9f231aa0",
+          "ddea04bc338080dfff563765104ae025df8811da9559661e8965e298a0f04388"
+        ],
+        "@binding:Library/permutations.ml:172:4:PERMUTES_EMPTY:0": [
+          "3c4e4179ea84df8043a61a9cd7fa84448b274553cfb84e3625c37037f0e26ce7",
+          "c4f0d979770ce4d8d5ef9ac9c4f5df8e998ea6a1ea67fc05cd7669a17551097f"
+        ],
+        "@binding:Library/permutations.ml:176:4:PERMUTES_SING:0": [
+          "fab8ebc689db1220790b7db5e83cb30155993cbf895f62820b97b2eb5502d255",
+          "5131cadc4179963974379b5b6ae16f040d11385b9bffd067aac9787035a07184"
+        ],
+        "@binding:Library/permutations.ml:17:4:SURJECTIVE_INVERSE:0": [
+          "5284233385c51d362a1587c86b607ca841d89a36ff7556cda5e444c597198db8",
+          "6c8353c269596e30e93135078c8d5b823c44a6b76262a3af4c7ba84b12fa5374"
+        ],
+        "@binding:Library/permutations.ml:184:4:PERMUTES_INVERSE_EQ:0": [
+          "62812df5bf68ca05d84c0a9dae7c9a596e993e4b14c164795c138b10e894a5c8",
+          "5345cedee2fad26e7bfbf4ee0db0e151a36da7831ad8410b95709fbeaa95230b"
+        ],
+        "@binding:Library/permutations.ml:188:4:PERMUTES_SWAP:0": [
+          "6c00f831d16c404b14ac7d1672c62f73e0e731fa3b9b20eeb0f0c5acb83f78a6",
+          "3061a0328360ed989287278bed35a84d43e4b530e908c57631d2897a99a60504"
+        ],
+        "@binding:Library/permutations.ml:192:4:PERMUTES_SUPERSET:0": [
+          "7ce25ce3c8e7d2a99b5c0c401b63c4934216566c98ecf0e25576dc7c2fa55ce9",
+          "da5375385abc8ecae79c9f18bb4420528be799353a893feef841c94ebfbbc4c5"
+        ],
+        "@binding:Library/permutations.ml:197:4:PERMUTES_BIJECTIONS:0": [
+          "8561866183513d3de8ae0793952e8edef697324440a1bd13d3e1df52b40d78fe",
+          "24e1d27929c29435f80831cee0892f1623f6caca9fdfdc6cd0535447931c7860"
+        ],
+        "@binding:Library/permutations.ml:21:4:SURJECTIVE_INVERSE_o:0": [
+          "ad851e7973da1fd6bc49a9a436a8b953813c7840dfdecccae882d6f0c8b7f325",
+          "0730b2ba35d7446fc5a8ef53c395cf677fce66c5da27d2885978dc3a4302075e"
+        ],
+        "@binding:Library/permutations.ml:25:4:INJECTIVE_INVERSE:0": [
+          "f5e5c399e5da0293ed8a956546932162dd7431172ac61dd7a8dff322d7d1f272",
+          "58be7a52275594cf550e851b945dd1879a2a1f0936c112fc52dce3b36e79a17e"
+        ],
+        "@binding:Library/permutations.ml:29:4:INJECTIVE_INVERSE_o:0": [
+          "ff586fde10bd0957c132c0f46fab0ce39c8edfde6a84f8bfeed2c0baa75ce260",
+          "85f038aec0da1fd0bcf60645dd4a9e4e237243ee477f720485908447e93b7c5d"
+        ],
+        "@binding:Library/permutations.ml:316:4:PERMUTES_I:0": [
+          "911dcdefac862de0c8baa26c634da8c0bc5557dc0027b30f3a95ed08a26d4dfc",
+          "99e2974f3130a2a0af428cfb4431dd84435834e7c8faff9a730c419a8d3cf3cd"
+        ],
+        "@binding:Library/permutations.ml:324:4:PERMUTES_INVERSE:0": [
+          "00f5391341959f078fcd0b4cbbc219cb5f84e6f99f132e60adf4d6be9c6a1940",
+          "0390ca1f32d7cbd7295ab4dfa9e2d2a0da69078defad2c2654eb9c89b743ee55"
+        ],
+        "@binding:Library/permutations.ml:329:4:PERMUTES_INVERSE_INVERSE:0": [
+          "75a505da1bda5d33ef09fcb2250ef657ba46bfdeef76cbdf79d5c78e4f3544ac",
+          "596263f8ec18d57a38c7f7570208dd188d4795a3bd1c1136eeccf79da130c940"
+        ],
+        "@binding:Library/permutations.ml:33:4:INVERSE_UNIQUE_o:0": [
+          "9608d6a719ce0597bffed3af9a9abb429979a9c19289af3e626df48362d9b73f",
+          "3e9ef8a02f567c05a28356658323526e17b1c91ea19ebb515264c1a5387a394f"
+        ],
+        "@binding:Library/permutations.ml:387:4:FINITE_PERMUTATIONS:0": [
+          "28b24fdaf25a4a8dd9ba8ae8b69036890af524957c2a343dcbdb677ed7191e6c",
+          "850436d96faf41e65f3eb01392dfade998ea3af4f66c3d98b94a45d3500f6ae4"
+        ],
+        "@binding:Library/permutations.ml:38:4:INVERSE_I:0": [
+          "edd53b2a6c5458b2fb5743571302d90f16adb3b8b5c27b225b4d80038229b26b",
+          "5178d142bf5730c5e799f04f7200a91c011716d7a03613943a57019213405db6"
+        ],
+        "@binding:Library/permutations.ml:391:4:CARD_PERMUTATIONS:0": [
+          "0a2396b884c2df7d593c001ae231d629bb21dfe606b604a386b1dedc2843ec94",
+          "11e6fe8c9926c19aa57e015877cc91e374016e10bafed54b6f220f503915a32e"
+        ],
+        "@binding:Library/permutations.ml:541:4:ITERATE_PERMUTE:0": [
+          "f86353a03e76528023ecdedde3938e736dea87dbd7924c79ad495ddc5f438609",
+          "a416d71b2c3edaae394a4320400238cf4afca8851b905350a2ee91164b9434eb"
+        ],
+        "@binding:Library/permutations.ml:548:4:NSUM_PERMUTE:0": [
+          "8e92a0b10dfc54f324a96044986d440bc19bf17cbefcc0e78d3f8e39c7363fe7",
+          "a1c3d95cdb40a48eb44bceb195d507a268f04782d9e63737a51e652bf26d31cc"
+        ],
+        "@binding:Library/permutations.ml:557:4:SUM_PERMUTE:0": [
+          "39d8fb9edc00ddb0a71837f926146d98647d6a61f0e8eb9a5cabae9a7c17b061",
+          "cd36538308ac9636ea426954384a95cc3d361af1343f906331dedde9e150edc3"
+        ],
+        "@binding:Library/permutations.ml:56:4:SWAP_REFL:0": [
+          "963501d7cbafd312b0bd8fcb1b0f52a1817e2fc53551f8631b3fc72c6abe04ae",
+          "a585175c07649fc2d819ddb9e7c12de5e25475c6a2f4fe57a09f9ba91feeffd1"
+        ],
+        "@binding:Library/permutations.ml:60:4:SWAP_SYM:0": [
+          "8972fdd549890094be6c2ee10e33811100c17fabc35953fde63efbabe164a127",
+          "482d0d835246589d56cef8d541c99c235654372fbc4d1c47639d8108bf606b17"
+        ],
+        "@binding:Library/permutations.ml:64:4:SWAP_IDEMPOTENT:0": [
+          "959a4f9b95785fba123db3a95dcae3910ec908131e51d54b7f2554a5a6356e2a",
+          "7a5b516fc0bbb0cbdc406b185ad3929da96db11d814d93edcf6373438eaf3ec0"
+        ],
+        "@binding:Library/permutations.ml:68:4:INVERSE_SWAP:0": [
+          "8f1a0fad34d88f36f9808a76b382034361cd5e9f8696142d85e16c2eded1098a",
+          "dba2e01a548ec17600af7e97c4b0c7978df7547b84f7987cca6ada6e689dc3b0"
+        ],
+        "@binding:Library/permutations.ml:696:4:PERMUTATION_I:0": [
+          "4d982de3d33e9dd5f872ffc1446c966495b43a71f9ecf92509972f703b72d749",
+          "95e45bd810efe20674a448b95a658742728ce2afa859430084d9233cc4a5a100"
+        ],
+        "@binding:Library/permutations.ml:705:4:PERMUTATION_SWAP:0": [
+          "52bf3b427eda810f6aee28d81fcc3f0f4564ebc7ca0abd2788e33af99656e48b",
+          "fbe8c3b566851466b16a0b42e60b9f0d530c0a52859bdd1ee3a05048712e937c"
+        ],
+        "@binding:Library/permutations.ml:709:4:SWAPSEQ_COMPOSE:0": [
+          "9392d4ba52907c2c31f808952a3989035c1a6e7ef9363d46c2dcbd225aeeb9d3",
+          "57ef5ea2e9e25b0a7cf65741d25444f1f36e231328a98e9481819db58a4fbd41"
+        ],
+        "@binding:Library/permutations.ml:716:4:PERMUTATION_COMPOSE:0": [
+          "3c60a9b1f6b61c14ac46a9fab0130dee4caf7349ff6792a093b441c0d89b38ad",
+          "3d6ddc2057ac45192e872a16f02dd8a1a4a48767818607f0cb66b07bca5ded84"
+        ],
+        "@binding:Library/permutations.ml:738:4:SWAPSEQ_INVERSE:0": [
+          "37ef3f0817e9e4d6d421d7889ea7eba6fe382146e097dbd0b4a5c4193ad7506c",
+          "b7212db4af9e8a4f80f05cd49d1201a8b5fa774c58bb6fa5c29000773e3fca92"
+        ],
+        "@binding:Library/permutations.ml:73:4:SWAP_GALOIS:0": [
+          "6db823c9744afb4b82d4b8556908934ac85474d1a956ab1586924ad45fe2be46",
+          "6d3cb6f42ac9d7f8d116e1349f4d36dc3e6e1bf099b79d9708e5256ecc5c6407"
+        ],
+        "@binding:Library/permutations.ml:742:4:PERMUTATION_INVERSE:0": [
+          "2841218445796bdff1a9cceaf5c2fff37294304814fc53975fe8ada7b5c835d7",
+          "52712e012b22afb04eb54b43d208d647d75fea1cb64523c6ac4a83af01daeb15"
+        ],
+        "@binding:Library/permutations.ml:845:4:EVENPERM_UNIQUE:0": [
+          "76c0efb115d2983b23b19090cd1ad06c8ba64918741bf72aa1cd214cfc13c8be",
+          "b41a057f64802f2cbfc17b8a1af29e67b5b0ba245b655bae84328655dd9ca06a"
+        ],
+        "@binding:Library/permutations.ml:853:4:EVENPERM_I:0": [
+          "d7af4fc8fc91cf7671fbc3419a0791dbd299609a6967ae3fb821c75c403ed87a",
+          "91eaa9f3eae392893a82a66b79d864b4e0204146742f8acab7a079628e634ba1"
+        ],
+        "@binding:Library/permutations.ml:866:4:EVENPERM_COMPOSE:0": [
+          "de9c6a12b214a7a62892b0216624c540abc4a672250be45ddb4e1e39b24a1b1f",
+          "d95f08a588c6167b6dd87e335ec9ba92b642ed5717decccdb5041e40d7952bb4"
+        ],
+        "@binding:Library/permutations.ml:875:4:EVENPERM_INVERSE:0": [
+          "48f1bf8831e427208ad6c5f173008f217fa7854940eea4a7b588b942b9078991",
+          "600473d1f26be71a6eb9bd7ef6fc9f34e0af577802b043a0fb4b6ea7997333cb"
+        ],
+        "@binding:Library/permutations.ml:885:4:PERMUTATION_BIJECTIVE:0": [
+          "58643985c63ca70c236ccc3af6552af103beb18721012aedfae3c16862a6ddb2",
+          "25bc4dd0cefa18001b8b183dd5d987d316e4f4628f6bcbad82d84412397dc22f"
+        ],
+        "@binding:Library/permutations.ml:941:4:PERMUTATION_INVERSE_WORKS:0": [
+          "4b766de7aba531672840cef4566f919eecc5489f5843eaa9f75cef02bcccf2b3",
+          "6627efd47dccaa0b90b9fb1a6948cc5318412aa5a725e5b2e0f63c5688edf806"
+        ],
+        "@binding:Library/permutations.ml:946:4:PERMUTATION_INVERSE_COMPOSE:0": [
+          "136e48df844cdc0e8081d684291046bc605b065caf742b7c989ddbb0f2a2f38c",
+          "b500eb68c22da4b33d3d98b6c797c43ee8a72a717bc4f392981e62f125e8cb49"
+        ]
+      },
+      "rewritten_sha256": "768fbbacd48eb9a5e030b300f10d0707bf8104832a2ab7aaca7141a5bb5cb095",
+      "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+      "source_sha256": "0e0a25573ace9bcbf7ccb0d0343b4aa4ff2d9fa5c8998e239acde0666c1827e4"
+    },
+    {
+      "adopted_direct_exports": 146,
+      "archive": "library-wo-original-prerequisites-unknown-provenance-replay/archives/a409893f6c1a5ab4895f.zip",
+      "baseline": "publication-verified-words-morley-and-gamma-verified-replays-1797081888360674482",
+      "exact_export_receipts": 146,
+      "explicit_type_annotations": {
+        "after": 436,
+        "before": 60490
+      },
+      "file": "Library/wo.ml",
+      "matched_sequents": 146,
+      "original_sequent_digests": {
+        "@binding:Library/wo.ml:12:4:UNIONS_PRED:0": [
+          "967b624726b6e9f889c98b61843e2584c032c99172e267e6059ee23d65485fb1",
+          "778adb26e02d91d52d9d81ca0ccb9f4189d9a386ce696f87722f26c1d41b1557"
+        ],
+        "@binding:Library/wo.ml:1609:4:POSET_RESTRICTED_SUBSET:0": [
+          "bfc98190554edfb872e016ff842a2aa2954b006af397e68a83b1df3063269a3f",
+          "d58cc8eeb4bf8a1d0adfd360965614d3e24f80d870a2a07007c1e33dbecd7a0f"
+        ],
+        "@binding:Library/wo.ml:1615:4:FLD_RESTRICTED_SUBSET:0": [
+          "b3b1e0cfaf5d6a761a6fadc82bd978a84a98404cf21cf78852ba3a69e4022672",
+          "94c88305e86634cf11303601a31c9cc984a77d08a6c650c88a800a451dd939bb"
+        ],
+        "@binding:Library/wo.ml:223:4:PROPERLY_MONO:0": [
+          "d723b3531ce5fe50cffeea765f0b161f135f668d784fd02cee55bfd36d008eb6",
+          "12eb10de5bfad00293a55c581b04b43402226ef4b996b40a44645175b88de71d"
+        ],
+        "@binding:Library/wo.ml:8:4:SUBSET_PRED:0": [
+          "09051010c73ff7991e08940c3fa921e1a0d979f982ef4b6fb7ad9daa3982ffba",
+          "9d531923b265a012848461e681cd3840043cf4c85e07889567540f9b68967bda"
+        ]
+      },
+      "rewritten_sha256": "7e3b8426f2a5028ea080ce029323c4a43032c135d87413c2815c48fa3c6ec118",
+      "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+      "source_sha256": "81bf33951805d27b338f778626ab7f1428726c6a06085b553172e2c82ccabc02"
+    }
+  ]
+}
