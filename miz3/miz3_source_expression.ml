@@ -159,7 +159,11 @@ module Miz3_source_expression = struct
     | _ -> None
 
   let initial_expression_proofs ?terminal ?(source_form=false) transform expr =
-    let proof_initializer scope rhs = match local_proof_body scope rhs with
+    let proof_initializer scope rhs =
+      let local_body = match call rhs [] with
+        | "MESON",[_;goal] when quotation goal -> Some rhs
+        | _ -> local_proof_body scope rhs in
+      match local_body with
       | Some proof -> Option.map (fun deps -> proof.pexp_loc,deps,rhs) (local_dependencies scope rhs)
       | None -> Option.map (fun proof -> rhs.pexp_loc,[],if source_form then proof else rhs)
           (literal_prover_application scope rhs) in

@@ -485,17 +485,21 @@ let test_miz3_hol_import () =
         if name<>"Inner.__miz3_local_" ^ string_of_int a || String.sub source a (b-a)<>proof
         then failwith "type witness lost its module or source range"
     | _ -> failwith "type definition must expose exactly its nonemptiness proof");
-  let locals = Filename.temp_file "miz3-local-lemmas-" ".ml" in
-  Fun.protect ~finally:(fun () -> Sys.remove locals) (fun () ->
-    let oc = open_out_bin locals in
-    Fun.protect ~finally:(fun () -> close_out oc) (fun () -> output_string oc
-      "let get : unit -> thm * (term -> thm) = let init = let first = prove (`T`,ACCEPT_TAC TRUTH) in let second = prove (`T`,ACCEPT_TAC first) in fun () -> second in let dynamic n = prove(n,REWRITE_TAC[]) in fun () -> init (),dynamic;;");
-    let recorded=Hashtbl.fold (fun (_,_,name) (b:Miz3_hol_input.binding) acc ->
-      if String.starts_with ~prefix:"__miz3_local_" name then (name,b.local_deps)::acc else acc)
-      (Miz3_hol_input.bindings locals) [] in
-    match List.partition (fun (_,deps) -> deps=[]) recorded with
-    | [(first,[])],[(_,[(name,site)])] when name="first" && first=Miz3_source_expression.local_name site -> ()
-    | _ -> failwith "nested local proofs lost their original lexical dependency");
+  List.iter (fun first_proof ->
+    let locals = Filename.temp_file "miz3-local-lemmas-" ".ml" in
+    Fun.protect ~finally:(fun () -> Sys.remove locals) (fun () ->
+      let oc = open_out_bin locals in
+      Fun.protect ~finally:(fun () -> close_out oc) (fun () ->
+        output_string oc ("let get : unit -> thm * (term -> thm) = let init = let first = " ^
+          first_proof ^ " in let second = prove (`T`,ACCEPT_TAC first) in fun () -> second in " ^
+          "let dynamic n = prove(n,REWRITE_TAC[]) in fun () -> init (),dynamic;;"));
+      let recorded=Hashtbl.fold (fun (_,_,name) (b:Miz3_hol_input.binding) acc ->
+        if String.starts_with ~prefix:"__miz3_local_" name then (name,b.local_deps)::acc else acc)
+        (Miz3_hol_input.bindings locals) [] in
+      match List.partition (fun (_,deps) -> deps=[]) recorded with
+      | [(first,[])],[(_,[(name,site)])] when name="first" && first=Miz3_source_expression.local_name site -> ()
+      | _ -> failwith ("nested local proofs lost their lexical dependency for " ^ first_proof)))
+    ["prove (`T`,ACCEPT_TAC TRUTH)"; "MESON [TRUTH] `T`"];
   let transcript = Filename.temp_file "miz3-interactive-" ".ml" in
   let open_file = Filename.temp_file "miz3-open-rule-" ".ml" in
   Fun.protect ~finally:(fun () -> Sys.remove open_file) (fun () ->

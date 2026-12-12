@@ -125,6 +125,34 @@ def archived_original_source_failures(source, corpus, pin, coverage, stock):
         results[file].append(dict(record, evidence=member, transcripts=transcripts,
                                   first_unreached_byte=first_unreached,
                                   reproduction_phrases=[f'loadt "{file}";;']))
+    for row in optional(corpus, 'source-exceptions.tsv'):
+        transcript = row['run_log']
+        prefix = transcript.rsplit('/', 1)[0] + '/'
+        receipt = prefix + 'interactive-test-check.json'
+        if receipt not in corpus.NameToInfo:
+            continue
+        file, line = row['file'], int(row['line'])
+        metadata = json.loads(corpus.read(receipt))
+        profile = json.loads(corpus.read(prefix + 'profile.json'))
+        status = json.loads(corpus.read(prefix + 'original.exit.json'))
+        roots = profile['roots']
+        source_digest = coverage[file]['original_sha256']
+        if (metadata['original'] != file or metadata['original_sha256'] != source_digest
+                or metadata['expected_countermodel_line'] != line or not metadata['returned']
+                or not roots or roots[-1] != file or status['source_loaded']
+                or row['original_checker_diagnostic'].encode() not in corpus.read(transcript)):
+            raise ValueError(f'Original interactive test failure does not match the archived replay in {file}')
+        original = (stock / file).read_bytes() if stock is not None else source.read('hol-light/' + file)
+        if sha256(original).hexdigest() != source_digest:
+            continue
+        lines = original.splitlines(keepends=True)
+        phrase = row['binding'].encode().strip().removesuffix(b';;').rstrip()
+        if not 1 <= line <= len(lines) or lines[line - 1].strip().removesuffix(b';;').rstrip() != phrase:
+            raise ValueError(f'Original interactive test stopped at a different phrase in {file}')
+        results[file].append(dict(file=file, line=line, description=row['original_checker_diagnostic'],
+                                  original_source_sha256=source_digest, evidence=receipt, transcripts=[transcript],
+                                  first_unreached_byte=sum(map(len, lines[:line])),
+                                  reproduction_phrases=[f'loadt "{entry}";;' for entry in roots]))
     return results
 
 
