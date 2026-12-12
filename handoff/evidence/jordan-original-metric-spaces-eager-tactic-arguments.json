@@ -1,0 +1,26 @@
+{
+  "archive": "jordan-original-metric-spaces-eager-tactic-arguments/archives/0873c28f4a3d57792f3a.zip",
+  "checkpoint": "native-152.zip",
+  "exact_whole_file_sequents": 213,
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47547",
+  "independent_proof_targets": [
+    "@binding:Jordan/metric_spaces.ml:4452:12:__miz3_local_118565:0",
+    "@binding:Jordan/metric_spaces.ml:4461:12:__miz3_local_118848:0",
+    "@binding:Jordan/metric_spaces.ml:4476:8:__miz3_local_119301:0",
+    "@binding:Jordan/metric_spaces.ml:4479:12:__miz3_local_119406:0",
+    "@binding:Jordan/metric_spaces.ml:4547:11:__miz3_local_121279:0",
+    "@binding:Jordan/metric_spaces.ml:5003:13:__miz3_local_133685:0"
+  ],
+  "original_replay": {
+    "files": {
+      "Jordan/metric_spaces.ml": "50eb7b304cf19d9206354afcab29c6860b9bf96a7f66614e6e0ea5d6c309bd7a"
+    },
+    "loads": [
+      "Jordan/metric_spaces.ml"
+    ],
+    "original_driver": "Jordan/make.ml",
+    "original_driver_prefix_sha256": "b9f2ae51dd8193df8fd29bed1ce20b9447ea235d957bf324ffbac89a1b04ef7a",
+    "original_source_sha256": "7f13f8e95428f1c51421c01a8ce0690fad8422a1e92dddbef71e1f1bea909d9b",
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+  }
+}
