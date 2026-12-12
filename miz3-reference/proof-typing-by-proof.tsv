@@ -1,5 +1,4 @@
 file	selector	typed_symbols	distinct_symbols
-Model/semantics.ml	@binding:Model/semantics.ml:644:4:SEMANTICS_INST_CORE:0	46736	82
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:15052:4:MEASURABLE_ON_PARTIAL_DERIVATIVES:0	26720	98
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:31273:4:RADEMACHER_UNIV:0	24612	91
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:2866:4:COVERING_LEMMA:0	24204	80
@@ -17,9 +16,7 @@ Rqe/work_thms.ml	@binding:Rqe/work_thms.ml:7074:4:INFERPSIGN_ZERO_EVEN_LEM:0	183
 Rqe/work_thms.ml	@binding:Rqe/work_thms.ml:7379:4:INFERPSIGN_POS_ODD_POS_LEM:0	18374	47
 Rqe/work_thms.ml	@binding:Rqe/work_thms.ml:7680:4:INFERPSIGN_NEG_ODD_POS_LEM:0	18338	47
 Rqe/work_thms.ml	@binding:Rqe/work_thms.ml:7981:4:INFERPSIGN_ZERO_ODD_POS_LEM:0	18114	46
-Logic/fole.ml	@binding:Logic/fole.ml:284:4:NORMAL_THM:0	18106	108
 Examples/polylog.ml	@binding:Examples/polylog.ml:427:4:POLYLOG_THM:0	16773	34
-Logic/skolem.ml	@binding:Logic/skolem.ml:336:4:HOLDS_SKOLEMS_INDUCTION:0	16419	69
 100/polyhedron.ml	@binding:100/polyhedron.ml:876:4:EULER_POLYHEDRAL_CONE:0	16236	88
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:20612:4:SUBINTERVAL_MEAN_VALUE_THEOREM:0	16157	66
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:5975:4:INTEGRABLE_CCONTINUOUS_EXPLICIT:0	16098	78
@@ -1377,6 +1374,7 @@ Library/ringtheory.ml	@binding:Library/ringtheory.ml:15105:4:RING_UNIT_GCD:0	968
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:33842:4:FCCOVERABLE_SPACE_INTERMEDIATE_CLOSURE:0	967	21
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:17331:4:HOMEOMORPHIC_OPEN_INTERVALS_1:0	967	21
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:11800:4:HOMEOMORPHIC_OPEN_INTERVALS_1:0	967	21
+Logic/skolem.ml	@binding:Logic/skolem.ml:336:4:HOLDS_SKOLEMS_INDUCTION:0	966	3
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:4938:4:ADDITIVE_TAGGED_DIVISION_1:0	966	26
 IEEE/float_thms.hl	@binding:IEEE/float_thms.hl:2212:4:FLOAT_M_POW_E_IS_FLOAT:0	965	22
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:332:4:CONTENT_SUBSET:0	964	15
@@ -3235,6 +3233,7 @@ Library/card.ml	@binding:Library/card.ml:1387:4:CARD_LE_DISJOINT_UNIONS:0	316	17
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:6186:4:CARD_EQ_RIGHT_COSETS:0	316	14
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:4978:4:INTEGRAL_DOMAIN_CHAR:0	316	15
 Logic/canon.ml	@binding:Logic/canon.ml:135:4:PHOLDS_PROP_OF_MODEL:0	316	15
+Logic/fole.ml	@binding:Logic/fole.ml:284:4:NORMAL_THM:0	316	34
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:16693:4:HOMOTOPIC_WITH_COMPOSE:0	316	17
 Formal_ineqs/trig/matan.hl	@binding:Formal_ineqs/trig/matan.hl:498:4:Matan.matan_d2_bound_ge1_low:0	315	23
 Jordan/float.ml	@binding:Jordan/float.ml:284:4:TWOPOW_SUB_NUM:0	315	13
@@ -18558,6 +18557,7 @@ Library/words.ml	@binding:Library/words.ml:688:4:WORD_NE_10:0	2	1
 Library/words.ml	@binding:Library/words.ml:904:4:WORD_OF_BITS_SING_AS_WORD_1:0	2	2
 Logic/unif.ml	@binding:Logic/unif.ml:296:4:LOOPCHECK_EXISTS:0	2	2
 Model/modelset.ml	@binding:Model/modelset.ml:75:4:inacc_tybij_th:0	2	1
+Model/semantics.ml	@binding:Model/semantics.ml:644:4:SEMANTICS_INST_CORE:0	2	2
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:10068:4:HOLOMORPHIC_FUN_EQ_CONST_ON_CONNECTED:0	2	2
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:11418:4:CAUCHY_THEOREM_GLOBAL:0	2	1
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:1429:4:PATH_INTEGRAL_PRIMITIVE_LEMMA:0	2	2

@@ -5,7 +5,6 @@ Arithmetic/godel.ml	@binding:Arithmetic/godel.ml:37:4:SIGMAPI_PROP:0	1736	3982	1
 Arithmetic/tarski.ml	@binding:Arithmetic/tarski.ml:74:4:GFORM_INJ:0	1606	3022	6
 Arithmetic/godel.ml	@binding:Arithmetic/godel.ml:205:4:SIGMAPI_FORMSUBST:0	1483	5190	6
 Arithmetic/tarski.ml	@binding:Arithmetic/tarski.ml:110:4:GFORM_CASES:0	1475	3172	3
-Logic/skolem.ml	@binding:Logic/skolem.ml:336:4:HOLDS_SKOLEMS_INDUCTION:0	1370	4057	104
 Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:578:4:FORMSUBST_TWICE_GENERAL:0	1226	4890	12
 Logic/given.ml	@binding:Logic/given.ml:158:4:ISARESOLVENT_SYM:0	1212	4088	39
 Arithmetic/fol.ml	@binding:Arithmetic/fol.ml:467:4:FORMSUBST_EQ:0	1185	2880	8
@@ -104,7 +103,6 @@ Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:9752:4:TAYLOR_CATN:0	282	
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:4455:4:INDUCT_MATRIX_ELEMENTARY_ALT:0	279	578	1
 GL/completeness.ml	@binding:GL/completeness.ml:630:4:ACCESSIBILITY_LEMMA:0	276	2558	91
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:10899:4:CONTINUOUS_ON_MEASURE_IN_PORTION:0	275	923	30
-Logic/fole.ml	@binding:Logic/fole.ml:284:4:NORMAL_THM:0	272	1138	3876
 Library/permutations.ml	@binding:Library/permutations.ml:364:4:HAS_SIZE_PERMUTATIONS:0	270	565	12
 Library/words.ml	@binding:Library/words.ml:3346:14:__miz3_local_137654:0	268	1101	1
 100/inclusion_exclusion.ml	@binding:100/inclusion_exclusion.ml:244:4:CARD_SUBSETS_STEP:0	268	636	2
@@ -1954,6 +1952,7 @@ Multivariate/convex.ml	@binding:Multivariate/convex.ml:4918:4:DIM_OPEN_IN:0	2	12
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:2747:4:CFUN_INFSUM_REINDEX:0	1	41	1
 Library/binomial.ml	@binding:Library/binomial.ml:316:4:APPELL_SEQUENCE:0	1	14	48
 Multivariate/specialtopologies.ml	@binding:Multivariate/specialtopologies.ml:72:4:COMPLETELY_REGULAR_SPACE_INDISCRETE_TOPOLOGY:0	1	13	16
+Logic/skolem.ml	@binding:Logic/skolem.ml:336:4:HOLDS_SKOLEMS_INDUCTION:0	0	963	
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:54600:4:no_k33_planar_graph_data:0	0	570	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:479:4:SINGLETON_RING:0	0	386	
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:1396:4:SUBSET_HALFSPACES_IMP_COLLINEAR:0	0	384	
@@ -2005,6 +2004,7 @@ Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:6840:4:POLYHEDRON_RID
 Multivariate/wlog_examples.ml	@binding:Multivariate/wlog_examples.ml:513:4:LEMMA:0	0	102	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:14537:4:FINITELY_GENERATED_ABELIAN_SUBGROUP_STRUCTURE_ISOMORPHISM:0	0	99	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:7315:4:RING_HOMOMORPHISM_PAIRWISE:0	0	99	
+Logic/fole.ml	@binding:Logic/fole.ml:284:4:NORMAL_THM:0	0	99	
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:1898:4:HAM_SANDWICH_THEOREM:0	0	97	
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:19376:4:SIMPLY_CONNECTED_PCROSS:0	0	97	
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:1846:4:SIMPLICIAL_SUBDIVISION_SHRINKS:0	0	94	

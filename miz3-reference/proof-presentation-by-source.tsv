@@ -244,7 +244,7 @@ Logic/birkhoff.ml	40	29	16	735	3980	423209
 Logic/canon.ml	28	24	20	415	14103	242558
 Logic/fol.ml	64	56	39	642	3696	194773
 Logic/fol_prop.ml	16	16	11	222	5909	97399
-Logic/fole.ml	49	47	31	781	3725	1430449
+Logic/fole.ml	49	47	31	781	3725	523619
 Logic/given.ml	73	64	43	1348	5100	939803
 Logic/givensem.ml	45	39	28	501	5459	483796
 Logic/herbrand.ml	13	12	6	84	2884	25281
@@ -254,7 +254,7 @@ Logic/positive.ml	53	45	35	919	5509	599537
 Logic/prenex.ml	35	33	20	381	5184	116713
 Logic/prolog.ml	23	21	20	598	15492	172873
 Logic/resolution.ml	38	27	17	524	1853	304102
-Logic/skolem.ml	31	29	26	750	15263	998923
+Logic/skolem.ml	31	29	26	750	15263	487261
 Logic/support.ml	31	28	21	516	4926	348711
 Logic/trs.ml	8	8	8	212	11112	117285
 Logic/unif.ml	66	56	47	1415	9158	714205
@@ -263,7 +263,7 @@ Minisat/sat_tools.ml	3	0	0	0	103	107
 Mizarlight/duality.ml	4	0	0	0	1137	4506
 Mizarlight/duality_holby.ml	17	4	0	4	764	2454
 Model/modelset.ml	63	42	20	241	769	23292
-Model/semantics.ml	30	28	24	800	13698	2587332
+Model/semantics.ml	30	28	24	800	13698	1192502
 Model/syntax.ml	33	25	11	285	4135	162395
 Multivariate/cauchy.ml	467	75	75	11756	3106	1045529
 Multivariate/clifford.ml	64	2	2	34	523	30997

@@ -1,0 +1,10 @@
+{
+  "files": {
+    "Logic/fole.ml": "1126acb320f363bd73a13eab94e1dcc64d31ec4fc0d60b814903d2f2e5d66942",
+    "Logic/skolem.ml": "b1e01c90e6858edd940f24e76922314bf5ece2ad27a22a950b03ec318dec16ce"
+  },
+  "loads": [
+    "Logic/make.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

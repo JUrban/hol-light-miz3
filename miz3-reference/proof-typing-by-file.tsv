@@ -18,7 +18,6 @@ Jordan/jordan_curve_theorem.ml	671	81620	178
 100/piseries.ml	84	80415	89
 Library/grouptheory.ml	1207	79794	205
 Library/fieldtheory.ml	344	76390	187
-Model/semantics.ml	30	75171	152
 Multivariate/misc.ml	180	73717	170
 Unity/mk_leadsto.ml	183	71922	65
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	447	68360	183
@@ -27,7 +26,6 @@ Multivariate/paracompact.ml	35	64185	189
 Logic/unif.ml	66	63820	179
 Library/card.ml	286	62204	165
 Library/wo.ml	146	60490	93
-Logic/skolem.ml	31	49887	139
 Logic/given.ml	73	47024	169
 Examples/pell.ml	67	44349	119
 100/transcendence.ml	958	44147	184
@@ -35,6 +33,7 @@ Library/analysis.ml	483	43918	113
 Multivariate/determinants.ml	319	42543	165
 Library/primitive.ml	57	40733	114
 Library/permutations.ml	140	37135	100
+Logic/skolem.ml	31	34434	131
 Geometric_Algebra/geometricalgebra.ml	216	34315	125
 Library/pocklington.ml	200	33656	127
 Arithmetic/godel.ml	44	33024	121
@@ -45,8 +44,8 @@ Arithmetic/sigmacomplete.ml	52	31607	108
 Arithmetic/derived.ml	110	30196	96
 100/pascal.ml	44	29834	57
 Logic/birkhoff.ml	40	28943	137
+Model/semantics.ml	30	28437	136
 100/four_squares.ml	37	27252	92
-Logic/fole.ml	49	27098	132
 Multivariate/cauchy.ml	467	26024	147
 Logic/fol.ml	64	25451	111
 Divstep/hull_light.ml	785	25219	50
@@ -98,6 +97,7 @@ Library/integer.ml	218	10861	61
 Unity/mk_unless.ml	54	10606	49
 Library/products.ml	150	9729	84
 Arithmetic/definability.ml	35	9496	81
+Logic/fole.ml	49	9308	100
 Unity/mk_ensures.ml	36	9085	38
 realax.ml	186	9017	65
 100/birthday.ml	9	8866	57
