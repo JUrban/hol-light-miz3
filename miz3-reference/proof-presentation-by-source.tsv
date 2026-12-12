@@ -317,7 +317,9 @@ Permutation/nummax.ml	12	1	1	13	333	4411
 Permutation/permutation.ml	15	12	9	27	937	3879
 Permutation/permuted.ml	24	14	8	47	1011	11266
 Permutation/qsort.ml	9	5	3	29	2023	11704
+Probability/expectation.ml	479	105	105	7011	3344	890116
 Probability/independence.ml	38	3	3	152	1617	77817
+Probability/martingales.ml	82	30	30	884	2634	72892
 Probability/measure.ml	78	9	9	377	1575	385788
 Probability/random_variables.ml	35	11	11	163	2334	59490
 QBF/qbf.ml	8	7	0	7	706	823

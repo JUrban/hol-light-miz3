@@ -446,11 +446,11 @@ Probability/characteristic_functions.ml	0	0	0	0	0	0	0	0
 Probability/clt.ml	0	0	0	0	0	0	0	0
 Probability/distributions.ml	0	0	0	0	0	0	0	0
 Probability/ergodic.ml	0	0	0	0	0	0	0	0
-Probability/expectation.ml	0	0	0	0	0	0	0	0
+Probability/expectation.ml	479	479	0	0	0	0	0	0
 Probability/independence.ml	38	38	0	0	0	0	0	0
 Probability/make.ml	0	0	0	0	0	0	0	0
 Probability/martingale_convergence.ml	0	0	0	0	0	0	0	0
-Probability/martingales.ml	0	0	0	0	0	0	0	0
+Probability/martingales.ml	82	82	0	0	0	0	0	0
 Probability/measure.ml	78	0	78	0	0	0	0	0
 Probability/random_variables.ml	35	35	0	0	0	0	0	0
 ProofTrace/proofs.ml	0	0	0	0	0	0	0	0

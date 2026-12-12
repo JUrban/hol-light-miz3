@@ -73,6 +73,7 @@ define.ml	33	16633	88
 GL/completeness.ml	48	16250	106
 Logic/resolution.ml	38	16138	130
 100/reciprocity.ml	36	16044	99
+Probability/expectation.ml	479	15756	136
 Library/prime.ml	286	15301	103
 100/descartes.ml	21	15025	59
 Complex/fundamental.ml	21	14852	80
@@ -278,6 +279,7 @@ Library/bitmatch.ml	24	496	39
 Formal_ineqs/arith/num_exp_theory.hl	23	484	6
 100/thales.ml	4	482	16
 Examples/safetyliveness.ml	3	454	17
+Probability/martingales.ml	82	439	11
 Multivariate/msum.ml	83	392	41
 Autoformalization/sarkovskii.ml	157	389	20
 Multivariate/wlog_examples.ml	27	376	23
@@ -540,10 +542,8 @@ Probability/characteristic_functions.ml	0	0	0
 Probability/clt.ml	0	0	0
 Probability/distributions.ml	0	0	0
 Probability/ergodic.ml	0	0	0
-Probability/expectation.ml	0	0	0
 Probability/make.ml	0	0	0
 Probability/martingale_convergence.ml	0	0	0
-Probability/martingales.ml	0	0	0
 ProofTrace/proofs.ml	0	0	0
 Proofrecording/diffs/basics.ml	0	0	0
 Proofrecording/diffs/bool.ml	0	0	0

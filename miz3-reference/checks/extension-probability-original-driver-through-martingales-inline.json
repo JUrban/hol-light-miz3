@@ -1,0 +1,18 @@
+{
+  "files": {
+    "Probability/expectation.ml": "454c63455c59379440783aced1cafb9b3d77d05935da073fbaf1be8304ee4311",
+    "Probability/martingales.ml": "7620ee8873a8305806caf21490064bfc8016ed3f53c9c3971bcb60f196d8d3dc"
+  },
+  "loads": [
+    "Probability/make.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_driver_prefix_sha256": "2b9d2ac79d816bfce4beed82b3963113a478dfa4e1b32d58dd4da4d72e48b0e1",
+  "original_driver_prefix_bytes": 1186,
+  "shared_needs_in_order": [
+    "100/inclusion_exclusion.ml",
+    "Library/card.ml",
+    "Multivariate/realanalysis.ml",
+    "100/fourier.ml"
+  ]
+}
