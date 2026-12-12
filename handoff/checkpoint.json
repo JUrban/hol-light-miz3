@@ -4,8 +4,8 @@
   "base_commit": "60ea90417c2f1c8600e1d5c5ea5eb976a7a6fb10",
   "checked_positions": 19254,
   "files_with_positions": 334,
-  "raw_archives": 1166,
-  "member_count": 11977,
+  "raw_archives": 1169,
+  "member_count": 11981,
   "queues": [
     "continue-readable-sweep.py",
     "repair-wave-275-elliptic-curve-driver/run-articles.py",
@@ -486,6 +486,11 @@
       "file": "native-089.zip",
       "bytes": 152328,
       "sha256": "5189bfa7353f92f68c28bcef3625db4445662360bfd81dfeb5fabd572c6c9f5a"
+    },
+    {
+      "file": "native-090.zip",
+      "bytes": 734167,
+      "sha256": "84c744822b133940d95e5f9519fd5ea12f3440ecb457bea942fef7585e9bf1b2"
     }
   ],
   "migration_checkpoint": {
@@ -1856,6 +1861,23 @@
         "source/Multivariate/cauchy.ml": {
           "archives": 1,
           "independently_checked_positions": 48
+        }
+      }
+    },
+    {
+      "part": "native-090.zip",
+      "native_runs": {
+        "source/Jordan/jordan_curve_theorem.ml": {
+          "archives": 1,
+          "independently_checked_positions": 6
+        },
+        "source/Multivariate/measure.ml": {
+          "archives": 1,
+          "independently_checked_positions": 2
+        },
+        "Autoformalization/fifteen_theorem": {
+          "archives": 1,
+          "independently_checked_positions": 46
         }
       }
     }

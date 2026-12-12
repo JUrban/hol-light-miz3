@@ -4,6 +4,8 @@ Start here on the new machine. The checked tree is for reading the exported proo
 
 ## Migration checkpoint
 
+Checkpoint part `native-090.zip` preserves six independently checked Jordan proofs, two measure proofs that complete the eight-proof recovery batch, and 46 more checked Fifteen Theorem proofs. The Jordan retry retains the original driver prefix and records the two preloaded refinement references it snapshots at each binding.
+
 Checkpoint part `native-089.zip` preserves the declarative proof of `EXPOSED_FACE_OF_LINEAR_IMAGE` and 48 additional Cauchy proofs. The independent HOL readers matched the original sequents.
 
 Checkpoint part `native-088.zip` preserves the complete set of 347 independently checked polytope proofs from the original profile and a separate declarative proof of `FACE_OF_LINEAR_IMAGE`. It also adds 91 independently checked Cauchy proofs and two measure proofs.
