@@ -2,7 +2,7 @@
 
 This worker reads the checked Miz3 edition `miz3-migration-47317`. It verifies each selected proof and sequent hash before replay. A successful replay records the typed goal before and after each native step, local assumptions, lexical scope, theorem citations and unresolved tactic text. The renderer uses hol2mg's mapping registry, generated definitions, statement elaborator and Megalodon printer. The output preserves admitted intermediate claims and the outer theorem admission.
 
-The consolidated index covers all 47,317 checked positions. It records 37,009 checker-accepted positions, including 21,493 proof bodies and 15,516 admitted headers. It includes a mapping diagnostic for each of the 10,308 remaining positions. [Coverage index v11](https://github.com/JUrban/hol-light-miz3/releases/tag/megalodon-sketch-index-47317-v11).
+The consolidated index covers all 47,317 checked positions. It records 37,009 checker-accepted positions, including 21,549 proof bodies and 15,460 admitted headers. It includes a mapping diagnostic for each of the 10,308 remaining positions. [Coverage index v12](https://github.com/JUrban/hol-light-miz3/releases/tag/megalodon-sketch-index-47317-v12).
 
 The [automated example sketches](generated-examples/) passed the pinned Megalodon checker. The four examples retain all 16 observed argument steps, with 14 local admissions and four outer admissions. The arithmetic proof keeps two existential eliminations and the witness `a + b`. The list proof keeps the predicate definition, empty case and induction step. The singleton proof keeps all five local claims. The `DIV_MONO` output keeps both branches and the sufficient claim in the nonzero branch. Each of the original three examples has a diff against its hand-written reference. Replacing the list induction conclusion with `P seq_nil` fails at `prove`.
 
@@ -151,7 +151,7 @@ For a parameter-free datatype with nullary constructors, the renderer checks the
 
 HOL types are inhabited. An unused universal binder whose local type has no carrier can therefore be dropped without selecting a carrier. The original source term and binder remain in the typed proof sidecar.
 
-When a standalone local claim uses a fresh HOL type variable, the renderer introduces a local nonempty carrier for it. The claim keeps the source assumptions that use that carrier.
+When a standalone local claim uses a fresh HOL type variable, the renderer introduces a local nonempty carrier for it. The claim keeps the source assumptions that use that carrier. The scoped carriers and transitive-closure refinements retain all 242 recorded steps across ten original proofs. [Proof-local refinements](https://github.com/JUrban/hol-light-miz3/releases/tag/megalodon-sketch-local-carriers-47317-v1).
 
 Large HOL numerals use exact native binary arithmetic. This keeps the printed decimal operands small because the Megalodon checker expands decimal numerals to unary successor terms. The Bernoulli control retained the exact value `91409924241424243424241924242500` and passed Megalodon.
 
