@@ -1,0 +1,53 @@
+{
+  "checkpoint": "native-183.zip",
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47623",
+  "original_contexts": {
+    "100/dirichlet.ml": {
+      "archives": [
+        "100-dirichlet-original-prerequisites-retained-tactics-before-tracing/archives/363a31077687b8d710b8.zip"
+      ],
+      "matched": 70,
+      "original_replay": {
+        "files": {
+          "100/dirichlet.ml": "d7edccf6d5e4d2f30d03783b5ce1df36b112365558f00f46856702aa2606b064"
+        },
+        "loads": [
+          "100/dirichlet.ml"
+        ],
+        "original_source_sha256": "ac8724d0febaba90d728d05d3b1c22beb9af32abe365248f68e0a1abadd6d742",
+        "shared_needs_in_order": [
+          "Library/products.ml",
+          "Library/agm.ml",
+          "Multivariate/transcendentals.ml",
+          "Library/pocklington.ml",
+          "Library/multiplicative.ml",
+          "Examples/mangoldt.ml"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "proofs": {
+        "@binding:100/dirichlet.ml:300:4:FINITE_DIRICHLET_CHARACTERS:0": {
+          "archive": "100-dirichlet-original-prerequisites-retained-tactics-before-tracing/archives/363a31077687b8d710b8.zip",
+          "original_sequent_sha256": "c9e5668aa50ee0906c775751c38047b2f29b254028c9ebba223f5e13eb345f98",
+          "presentation": "readable-direct",
+          "proof_sha256": "a55ce47d5026a54f4343de5c7394f4f863314d528760e2e03b35bc48d816cc8e"
+        },
+        "@binding:100/dirichlet.ml:429:4:CHARACTER_EXTEND_FROM_SUBGROUP:0": {
+          "archive": "100-dirichlet-original-prerequisites-retained-tactics-before-tracing/archives/363a31077687b8d710b8.zip",
+          "original_sequent_sha256": "1472e4b0c54378c0a29e3d798aa125b7e18b580c801ac3847cc3f2a6cd65d7b7",
+          "presentation": "readable-direct",
+          "proof_sha256": "9ba5223153ac25448f8d70e79b1c3e6f334e16ffd48665ba3688058fa6f4fa54"
+        },
+        "@binding:100/dirichlet.ml:660:4:DIRICHLET_CHARACTER_DISCRIMINATOR:0": {
+          "archive": "100-dirichlet-original-prerequisites-retained-tactics-before-tracing/archives/363a31077687b8d710b8.zip",
+          "original_sequent_sha256": "ece808a328964e51c5de412c8ee1559009b236b86f5c7ea1a23a02d15b38965f",
+          "presentation": "readable-direct",
+          "proof_sha256": "146800a6ebe2cde6561a25fd374c79e48f8661e6882fce7f956cc88c4c955010"
+        }
+      },
+      "selected_outcomes": {
+        "checked": 3
+      }
+    }
+  }
+}
