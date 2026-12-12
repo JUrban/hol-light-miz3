@@ -1,0 +1,72 @@
+{
+  "archives": [
+    "formal-inequalities-original-arithmetic-retained-proofs/archives/2a0e4f42c8818bd7df4d.zip",
+    "jordan-real-ext-original-exercised-local-cancellations/archives/df9632d35ea7e2eafb82.zip",
+    "tutorial-chebyshev-original-missing-binding/archives/original-failure.zip"
+  ],
+  "checkpoint": "native-146.zip",
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47491",
+  "importer_commit": "203a34b82aecd99d606414fc9dce16823646742f",
+  "original_replays": [
+    {
+      "file": "Jordan/real_ext.ml",
+      "matched_sequents": 79,
+      "receipt": {
+        "explicit_postload_exercise": {
+          "archive_member": "native-replay-1-exercise.ml",
+          "corpus_member": "runs/jordan-real-ext-original-exercised-local-cancellations/df9632d35ea7e2eafb82/native-replay-1-exercise.ml",
+          "sha256": "3441ecd3890a1a6c905aa447e94e487caaae774410cc394001b2cf218d75e723",
+          "source": "exercise-source.ml"
+        },
+        "files": {
+          "Jordan/real_ext.ml": "2b236a75d8ff6e22a8146e5a5be0b8234bc17fb707e2b57e8815c10eb9d78bf0"
+        },
+        "loads": [
+          "Jordan/real_ext.ml"
+        ],
+        "original_driver_prefix_bytes": 1022,
+        "original_driver_prefix_sha256": "55c7443da2b6d2a71681a5dbc8f3eefaf329c3e7bfaa7eb37f5b780d3987a751",
+        "original_loading_driver": "Jordan/make.ml",
+        "original_source_sha256": "46a0ae7c88d85363a146cec1d1aa7fabdb456cfe783133cdedbe34969b424778",
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      }
+    },
+    {
+      "file": "Formal_ineqs/arith/more_float.hl",
+      "matched_sequents": 22,
+      "receipt": {
+        "files": {
+          "Formal_ineqs/arith/more_float.hl": "fd1bc1250cacc6b58b2ad9277f6d07fbb6dcd69e08e698dad1ab3183c1486ddc"
+        },
+        "loads": [
+          "Formal_ineqs/make.ml"
+        ],
+        "original_driver_sha256": "33436ce0ed242c0e0ec1995db0f5b327edcf16b8df0f1dea3704789fa3390efc",
+        "original_loading_driver": "Formal_ineqs/make.ml",
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      }
+    }
+  ],
+  "tutorial_failure": {
+    "description": "Error: Unbound value CHEB_2",
+    "driver": "stock hol.ml; loadt Tutorial/all.ml [27390, 43624)",
+    "external_tool": {
+      "program": "PARI/GP",
+      "sha256": "35b1fc1911407f5e893f5ab6b683ac660d164d5d84223b1d38645ebc96d43379",
+      "version": "2.15.2"
+    },
+    "file": "Tutorial/all.ml",
+    "line": 1167,
+    "original_source_sha256": "eed1ccb2f6469ed3beb0f8b4e7229efb8064a38d1ddaaad208e2b4a2e1a7ff6f",
+    "original_source_window": {
+      "archive_member": "source-prefix.ml",
+      "failed_phrase_first_line": "let CHEB_2N1 = prove",
+      "failed_phrase_start": 42979,
+      "original_range": [
+        27390,
+        43624
+      ],
+      "sha256": "c8ac299fb31059affbbf1a53b952602ee7d53c3e71b6ad989dcd5d286b7cf82a"
+    }
+  }
+}
