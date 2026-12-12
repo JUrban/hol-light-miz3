@@ -10,6 +10,14 @@ When a full original-context replay allocates different numeric names for invent
 
 ## Migration checkpoint
 
+The [portable bootstrap replay](handoff/replay_bootstrap_edition.py) uses a built stock checkout, the [source ZIP](https://github.com/JUrban/hol-light-miz3/releases/download/miz3-migration-47406-core-arith-through-grobner-original-bootstrap/hol-light-miz3-source-release.zip), and the [archived checker modules](handoff/evidence/original-bootstrap-checkers.zip). A fresh replay matched all 317 sequents at their original positions in Canon and the five arithmetic bootstrap files.
+
+```sh
+python3 handoff/replay_bootstrap_edition.py \
+  --stock /path/to/built-stock-hol-light --source hol-light-miz3-source-release.zip \
+  --runtime handoff/evidence/original-bootstrap-checkers.zip --out bootstrap-replay
+```
+
 Checkpoint part `native-137.zip` preserves the automatic initializer inside `holds` in `GL/modal.ml`. All 20 rewritten sequents matched following the original `GL/make.ml` prefix.
 
 Checkpoint part `native-136.zip` preserves automatic Geometry, complex arithmetic, and Quaternion proofs. The [replay records](handoff/evidence/core-geometry-complexes-quaternion-replays.json) also link five complete rechecks at their original bootstrap positions.
