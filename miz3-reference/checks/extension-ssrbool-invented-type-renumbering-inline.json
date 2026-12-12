@@ -1,0 +1,13 @@
+{
+  "files": {
+    "Formal_ineqs/lib/ssrbool.hl": "7aaeacf93137c0c324206deaffc402be70874128e34b8b8caf9631167ae6cf56"
+  },
+  "loads": [
+    "Formal_ineqs/lib/ssrbool.hl"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Formal_ineqs/lib/ssrfun.hl"
+  ],
+  "original_source_sha256": "3c57451fb321b955e82cf6ab89038fc66fa5368b2c1d0a78f2c0ef5b5966671d"
+}

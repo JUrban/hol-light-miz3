@@ -1,0 +1,16 @@
+{
+  "files": {
+    "GL/k4lr.ml": "bbc389f558f8315c02bd0bf02354d91e2d7210bd3a9a1b13e4af931fb908b1e6"
+  },
+  "loads": [
+    "GL/k4lr.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_loading_driver": "GL/make.ml",
+  "shared_needs_in_order": [
+    "Library/card.ml",
+    "Library/rstc.ml"
+  ],
+  "original_driver_prefix_sha256": "20bb3dd0927f591cf25e0c374bc74d385206b1aad654689772c412117c11ffa3",
+  "original_driver_prefix_bytes": 719
+}

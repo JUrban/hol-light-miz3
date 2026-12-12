@@ -181,7 +181,7 @@ Formal_ineqs/arith/interval_arith.hl	4	0	0	0	142	211
 Formal_ineqs/arith/more_float.hl	22	0	0	0	112	946
 Formal_ineqs/arith/num_exp_theory.hl	23	4	4	36	1245	2770
 Formal_ineqs/lib/ipow.hl	58	0	0	0	539	2521
-Formal_ineqs/lib/ssrbool.hl	113	68	3	185	500	3808
+Formal_ineqs/lib/ssrbool.hl	113	3	3	12	362	2761
 Formal_ineqs/lib/ssreflect/ssreflect.hl	10	0	0	0	95	953
 Formal_ineqs/lib/ssrfun.hl	56	11	8	72	260	8036
 Formal_ineqs/lib/ssrnat.hl	294	55	35	502	542	41416
@@ -212,7 +212,7 @@ Functionspaces/utils.ml	3	0	0	0	58	125
 GL/completeness.ml	48	40	30	595	2986	229303
 GL/decid.ml	9	2	1	17	294	48232
 GL/gl.ml	140	4	3	34	138	19361
-GL/k4lr.ml	130	41	9	282	230	7683
+GL/k4lr.ml	130	2	1	18	135	3813
 GL/misc.ml	24	17	10	80	763	25343
 GL/modal.ml	20	14	4	100	1822	67346
 Geometric_Algebra/geometricalgebra.ml	220	19	17	391	312	154418
@@ -312,7 +312,7 @@ Multivariate/geom.ml	104	11	11	214	463	220357
 Multivariate/homology.ml	329	28	28	3614	1685	1188665
 Multivariate/integration.ml	885	137	122	8782	1587	1467470
 Multivariate/lpspaces.ml	59	8	8	454	1627	212690
-Multivariate/measure.ml	756	113	112	11565	2381	1698261
+Multivariate/measure.ml	756	113	112	11565	2381	1340149
 Multivariate/metric.ml	2464	235	226	12571	1031	2117213
 Multivariate/misc.ml	180	18	16	819	431	214024
 Multivariate/moretop.ml	140	32	32	2448	3724	1153854

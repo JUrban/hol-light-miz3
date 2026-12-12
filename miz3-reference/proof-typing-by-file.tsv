@@ -1,5 +1,5 @@
 file	proofs	typed_symbols	distinct_symbols
-Multivariate/measure.ml	756	506834	327
+Multivariate/measure.ml	756	417694	310
 Multivariate/metric.ml	2464	346433	407
 Multivariate/paths.ml	1058	251072	275
 Library/ringtheory.ml	2062	237278	323
@@ -142,7 +142,6 @@ Examples/doomsday.ml	51	4222	40
 Multivariate/transcendentals.ml	718	4100	115
 100/lagrange.ml	2	4090	47
 Multivariate/degree.ml	381	4041	71
-GL/k4lr.ml	130	4033	17
 Complex/grobner_examples.ml	29	3981	76
 Library/words.ml	858	3978	87
 100/quartic.ml	13	3948	19
@@ -186,7 +185,6 @@ Rqe/signs_thms.ml	22	2337	16
 Library/agm.ml	7	2329	25
 100/bernoulli.ml	34	2309	26
 Library/binary.ml	18	2307	48
-Formal_ineqs/lib/ssrbool.hl	113	2278	19
 Probability/random_variables.ml	35	2272	61
 Examples/digit_serial_methods.ml	22	2267	40
 Functionspaces/L2.ml	15	2251	43
@@ -391,6 +389,7 @@ Formal_ineqs/list/list_float.hl	8	11	8
 100/isosceles.ml	9	10	1
 thecops.ml	3	9	4
 Examples/complexpolygon.ml	7	7	1
+Formal_ineqs/lib/ssrbool.hl	113	7	5
 Rqe/lift_qelim.ml	3	7	4
 Functionspaces/utils.ml	3	6	2
 Rqe/rqe_tactics_ext.ml	1	6	2
@@ -501,6 +500,7 @@ Formal_ineqs/verifier/m_verifier_build.hl	0	0	0
 Formal_ineqs/verifier/m_verifier_main.hl	0	0	0
 Formal_ineqs/verifier_options.hl	0	0	0
 Functionspaces/make.ml	0	0	0
+GL/k4lr.ml	130	0	0
 GL/make.ml	0	0	0
 GL/tests.ml	0	0	0
 Geometric_Algebra/make.ml	0	0	0

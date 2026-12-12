@@ -95,7 +95,7 @@ Library/words.ml	@binding:Library/words.ml:3346:14:__miz3_local_137654:0	268	109
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:18992:4:HOMOTOPIC_LOOPS_SHIFTPATH:0	267	1098	101
 Unity/mk_comp_unity.ml	@binding:Unity/mk_comp_unity.ml:143:4:COMP_ENSURES_thm1_lemma_2:0	266	1049	1
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:2487:4:HADAMARD_INEQUALITY_ROW:0	254	1166	312
-Multivariate/measure.ml	@binding:Multivariate/measure.ml:31273:4:RADEMACHER_UNIV:0	250	757	16901
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:31273:4:RADEMACHER_UNIV:0	250	989	9266
 Arithmetic/fol.ml	@binding:Arithmetic/fol.ml:247:4:AXIOMS_TRUE:0	249	718	4
 Unity/mk_comp_unity.ml	@binding:Unity/mk_comp_unity.ml:93:4:COMP_ENSURES_thm1_lemma_1:0	248	801	1
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:6534:4:INTEGRAL_SPLIT_SIGNED:0	247	1047	294
@@ -1759,6 +1759,7 @@ Library/ringtheory.ml	@binding:Library/ringtheory.ml:10489:5:RING_LOCALIZATION:0
 100/feuerbach.ml	@binding:100/feuerbach.ml:111:4:FEUERBACH:0	0	240	
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:1295:4:DISJOINT_HALFSPACES_IMP_COLLINEAR:0	0	224	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:10489:47:RING_LOCALIZATION_ADD:0	0	220	
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:15052:4:MEASURABLE_ON_PARTIAL_DERIVATIVES:0	0	220	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:10490:4:RING_LOCALIZATION_MUL:0	0	218	
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:23736:20:__miz3_local_1205955:0	0	217	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:10489:24:RING_LOCALIZATION_NEG:0	0	215	
@@ -2058,6 +2059,7 @@ Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:1997:4:PATH_INTEGRAL_SWAP
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:1054:4:CONVEX_VSUM:0	0	41	
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:2771:4:AZIM_EQ_0_PI_IMP_COPLANAR:0	0	41	
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:2794:4:ITERATED_SINGULAR_SUBDIVISION:0	0	41	
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:21318:4:MEASURE_DIFFERENTIABLE_IMAGE_APPROX_GEN:0	0	41	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:26216:4:COMPLETE_HAUSDIST_UNIV:0	0	41	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:2750:4:UNION_FRONTIER:0	0	41	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:30998:4:BOREL_IN_EUCLIDEAN:0	0	41	
@@ -2331,6 +2333,7 @@ Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:14129:4:HADAMARD_THREE_CI
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:1106:4:CONTRACTIBLE_SPHERE:0	0	24	
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:8780:4:ACCESSIBLE_FRONTIER_ANR_INTER_COMPLEMENT_COMPONENT:0	0	24	
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:1632:4:AFF_GE_2_1_0_DROPOUT_3:0	0	24	
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:31792:4:STEPANOV_GEN:0	0	24	
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:419:4:MEASURABLE_UNIONS:0	0	24	
 Multivariate/misc.ml	@binding:Multivariate/misc.ml:1808:4:BACK_AND_FORTH_ALT:0	0	24	
 Multivariate/wlog_examples.ml	@binding:Multivariate/wlog_examples.ml:127:4:OPPOSITE_LINEAR_IMAGE_EQ:0	0	24	

@@ -132,17 +132,13 @@ qed by Ssreflect.done_tac;
 |miz});;
 
 (* Lemma negb_inj *)
-let negb_inj = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:107:4:Ssrbool.negb_inj:0" {miz|!(b1:bool) (b2:bool). ~(b1:bool) = ~(b2:bool) ==> (b1:bool) = (b2:bool) [1]
+let negb_inj = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:107:4:Ssrbool.negb_inj:0" {miz|forall b1 b2. (~b1 <=> ~b2) ==> (b1 <=> b2)
 proof
   let b1 b2 be bool;
-  ~(T:bool) = ~(b2:bool) ==> (T:bool) = (b2:bool) [2]
-    by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"b2\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"b2\")) Ssreflect.case) Ssreflect.simp_tac";
-  ~(F:bool) = ~(b2:bool) ==> (F:bool) = (b2:bool) [3]
-    from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"b2\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"b2\")) Ssreflect.case) Ssreflect.simp_tac";
-  !(b1:bool). ~(b1:bool) = ~(b2:bool) ==> (b1:bool) = (b2:bool) [4]
-    by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),2,3;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("b1", []) (Ssreflect.disch_tac [])),4;
+  (~true <=> ~b2) ==> (true <=> b2) [first] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"b2\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"b2\")) Ssreflect.case) Ssreflect.simp_tac";
+  (~false <=> ~b2) ==> (false <=> b2) [second] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"b2\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"b2\")) Ssreflect.case) Ssreflect.simp_tac";
+  forall b1. (~b1 <=> ~b2) ==> (b1 <=> b2) [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("b1", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 
 (* Lemma negbLR *)
@@ -166,38 +162,29 @@ qed by Ssreflect.conv_thm_tac DISCH_THEN
 |miz});;
 
 (* Lemma contra *)
-let contra = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:128:4:Ssrbool.contra:0" {miz|!(c:bool) (b:bool). ((c:bool) ==> (b:bool)) ==> ~(b:bool) ==> ~(c:bool) [1]
+let contra = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:128:4:Ssrbool.contra:0" {miz|forall c b. (c ==> b) ==> ~b ==> ~c
 proof
-  !(b:bool) (c:bool).
-      ((c:bool) ==> (b:bool)) ==> ~(b:bool) ==> ~(c:bool) [2]
-  proof
-    let b c be bool;
-    ((c:bool) ==> (T:bool)) ==> ~(T:bool) ==> ~(c:bool) [3]
-      by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
-    ((c:bool) ==> (F:bool)) ==> ~(F:bool) ==> ~(c:bool) [4]
-      from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
-    !(b:bool). ((c:bool) ==> (b:bool)) ==> ~(b:bool) ==> ~(c:bool) [5]
-      by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),3,4;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac [])),5;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPLICATE_TAC 2 GEN_TAC),2;
+  let c b be bool;
+  (c ==> true) ==> ~true ==> ~c [first] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
+  (c ==> false) ==> ~false ==> ~c [second] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
+  forall b. (c ==> b) ==> ~b ==> ~c [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 let contraNN = (Miz3_inline.theorem ~facts:["Ssrbool.contra",contra] "@binding:Formal_ineqs/lib/ssrbool.hl:133:4:Ssrbool.contraNN:0" {miz|forall c b. (c ==> b) ==> ~b ==> ~c by Ssrbool.contra;
 |miz});;
 
 (* Lemma contraL *)
-let contraL = (Miz3_inline.theorem ~facts:["Ssrbool.contra",contra; "Ssrbool.negbK",negbK] "@binding:Formal_ineqs/lib/ssrbool.hl:136:4:Ssrbool.contraL:0" {miz|!(c:bool) (b:bool). ((c:bool) ==> ~(b:bool)) ==> (b:bool) ==> ~(c:bool) [1]
+let contraL = (Miz3_inline.theorem ~facts:["Ssrbool.contra",contra; "Ssrbool.negbK",negbK] "@binding:Formal_ineqs/lib/ssrbool.hl:136:4:Ssrbool.contraL:0" {miz|!c b. (c ==> ~b) ==> b ==> ~c [1]
 proof
-  !(b:bool) (c:bool).
-      ((c:bool) ==> ~(b:bool)) ==> (b:bool) ==> ~(c:bool) [2]
+  !b c. (c ==> ~b) ==> b ==> ~c [2]
   proof
     let b c be bool;
-    ((c:bool) ==> ~(b:bool)) ==> (b:bool) ==> ~(c:bool) [3]
+    (c ==> ~b) ==> b ==> ~c [3]
     proof
-      assume (c:bool) ==> ~(b:bool) [4];
-      ((b:bool) ==> ~(c:bool)) ==> (b:bool) ==> ~(c:bool) [5]
+      assume c ==> ~b [4];
+      (b ==> ~c) ==> b ==> ~c [5]
         by MIZ3_HOL_CONTEXT ["h"] (Ssreflect.done_tac),4;
-      (~ ~(b:bool) ==> ~(c:bool)) ==> (b:bool) ==> ~(c:bool) [6] by MIZ3_HOL_BRANCHES ["h"] 1 (Ssreflect.use_arg_then2 ("negbK", [Ssrbool.negbK])
+      (~ ~b ==> ~c) ==> b ==> ~c [6] by MIZ3_HOL_BRANCHES ["h"] 1 (Ssreflect.use_arg_then2 ("negbK", [Ssrbool.negbK])
   (Ssreflect.thm_tac (Ssreflect.new_rewrite [] []))),4,5;
     qed by MIZ3_HOL_BRANCHES ["h"] 1 ((fun arg_tac ->
    Ssreflect.use_arg_then2 ("contra", [Ssrbool.contra])
@@ -210,18 +197,17 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPLICATE_TAC 2 GEN_TAC),2;
 |miz});;
 
 (* Lemma contraR *)
-let contraR = (Miz3_inline.theorem ~facts:["Ssrbool.contra",contra; "Ssrbool.negbK",negbK] "@binding:Formal_ineqs/lib/ssrbool.hl:144:4:Ssrbool.contraR:0" {miz|!(c:bool) (b:bool). (~(c:bool) ==> (b:bool)) ==> ~(b:bool) ==> (c:bool) [1]
+let contraR = (Miz3_inline.theorem ~facts:["Ssrbool.contra",contra; "Ssrbool.negbK",negbK] "@binding:Formal_ineqs/lib/ssrbool.hl:144:4:Ssrbool.contraR:0" {miz|!c b. (~c ==> b) ==> ~b ==> c [1]
 proof
-  !(b:bool) (c:bool).
-      (~(c:bool) ==> (b:bool)) ==> ~(b:bool) ==> (c:bool) [2]
+  !b c. (~c ==> b) ==> ~b ==> c [2]
   proof
     let b c be bool;
-    (~(c:bool) ==> (b:bool)) ==> ~(b:bool) ==> (c:bool) [3]
+    (~c ==> b) ==> ~b ==> c [3]
     proof
-      assume ~(c:bool) ==> (b:bool) [4];
-      (~(b:bool) ==> (c:bool)) ==> ~(b:bool) ==> (c:bool) [5]
+      assume ~c ==> b [4];
+      (~b ==> c) ==> ~b ==> c [5]
         by MIZ3_HOL_CONTEXT ["h"] (Ssreflect.done_tac),4;
-      (~(b:bool) ==> ~ ~(c:bool)) ==> ~(b:bool) ==> (c:bool) [6] by MIZ3_HOL_BRANCHES ["h"] 1 (Ssreflect.use_arg_then2 ("negbK", [Ssrbool.negbK])
+      (~b ==> ~ ~c) ==> ~b ==> c [6] by MIZ3_HOL_BRANCHES ["h"] 1 (Ssreflect.use_arg_then2 ("negbK", [Ssrbool.negbK])
   (Ssreflect.thm_tac (Ssreflect.new_rewrite [] []))),4,5;
     qed by MIZ3_HOL_BRANCHES ["h"] 1 ((fun arg_tac ->
    Ssreflect.use_arg_then2 ("contra", [Ssrbool.contra])
@@ -234,18 +220,17 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPLICATE_TAC 2 GEN_TAC),2;
 |miz});;
 
 (* Lemma contraLR *)
-let contraLR = (Miz3_inline.theorem ~facts:["Ssrbool.contra",contra; "Ssrbool.negbK",negbK] "@binding:Formal_ineqs/lib/ssrbool.hl:152:4:Ssrbool.contraLR:0" {miz|!(c:bool) (b:bool). (~(c:bool) ==> ~(b:bool)) ==> (b:bool) ==> (c:bool) [1]
+let contraLR = (Miz3_inline.theorem ~facts:["Ssrbool.contra",contra; "Ssrbool.negbK",negbK] "@binding:Formal_ineqs/lib/ssrbool.hl:152:4:Ssrbool.contraLR:0" {miz|!c b. (~c ==> ~b) ==> b ==> c [1]
 proof
-  !(b:bool) (c:bool).
-      (~(c:bool) ==> ~(b:bool)) ==> (b:bool) ==> (c:bool) [2]
+  !b c. (~c ==> ~b) ==> b ==> c [2]
   proof
     let b c be bool;
-    (~(c:bool) ==> ~(b:bool)) ==> (b:bool) ==> (c:bool) [3]
+    (~c ==> ~b) ==> b ==> c [3]
     proof
-      assume ~(c:bool) ==> ~(b:bool) [4];
-      ((b:bool) ==> (c:bool)) ==> (b:bool) ==> (c:bool) [5]
+      assume ~c ==> ~b [4];
+      (b ==> c) ==> b ==> c [5]
         by MIZ3_HOL_CONTEXT ["h"] (Ssreflect.done_tac),4;
-      (~ ~(b:bool) ==> ~ ~(c:bool)) ==> (b:bool) ==> (c:bool) [6] by MIZ3_HOL_BRANCHES ["h"] 1 (Ssreflect.repeat_tactic 1 9
+      (~ ~b ==> ~ ~c) ==> b ==> c [6] by MIZ3_HOL_BRANCHES ["h"] 1 (Ssreflect.repeat_tactic 1 9
   (Ssreflect.use_arg_then2 ("negbK", [Ssrbool.negbK])
      (Ssreflect.thm_tac (Ssreflect.new_rewrite [] [])))),4,5;
     qed by MIZ3_HOL_BRANCHES ["h"] 1 ((fun arg_tac ->
@@ -266,115 +251,63 @@ qed by Ssreflect.done_tac;
 |miz});;
 
 (* Lemma wlog_neg *)
-let wlog_neg = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:167:4:Ssrbool.wlog_neg:0" {miz|!(b:bool). (~(b:bool) ==> (b:bool)) ==> (b:bool) [1]
+let wlog_neg = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:167:4:Ssrbool.wlog_neg:0" {miz|forall b. (~b ==> b) ==> b
 proof
   let b be bool;
-  (~(T:bool) ==> (T:bool)) ==> (T:bool) [2] by Ssreflect.simp_tac;
-  (~(F:bool) ==> (F:bool)) ==> (F:bool) [3] from Ssreflect.simp_tac;
-  !(b:bool). (~(b:bool) ==> (b:bool)) ==> (b:bool) [4]
-    by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),2,3;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac [])),4;
+  (~true ==> true) ==> true [first] by Ssreflect.simp_tac;
+  (~false ==> false) ==> false [second] by Ssreflect.simp_tac;
+  forall b. (~b ==> b) ==> b [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 
 (* Lemma contraFT *)
-let contraFT = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:174:4:Ssrbool.contraFT:0" {miz|!(c:bool) (b:bool).
-    (~(c:bool) ==> (b:bool)) ==> (b:bool) = (F:bool) ==> (c:bool) [1]
+let contraFT = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:174:4:Ssrbool.contraFT:0" {miz|forall c b. (~c ==> b) ==> (b <=> false) ==> c
 proof
-  !(b:bool) (c:bool).
-      (~(c:bool) ==> (b:bool)) ==> (b:bool) = (F:bool) ==> (c:bool) [2]
-  proof
-    let b c be bool;
-    (~(c:bool) ==> (T:bool)) ==> (T:bool) = (F:bool) ==> (c:bool) [3]
-      by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
-    (~(c:bool) ==> (F:bool)) ==> (F:bool) = (F:bool) ==> (c:bool) [4]
-      from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
-    !(b:bool). (~(c:bool) ==> (b:bool)) ==> (b:bool) = (F:bool) ==> (c:bool) [5]
-      by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),3,4;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac [])),5;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPLICATE_TAC 2 GEN_TAC),2;
+  let c b be bool;
+  (~c ==> true) ==> (true <=> false) ==> c [first] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
+  (~c ==> false) ==> (false <=> false) ==> c [second] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
+  forall b. (~c ==> b) ==> (b <=> false) ==> c [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 
 (* Lemma contraFN *)
-let contraFN = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:181:4:Ssrbool.contraFN:0" {miz|!(c:bool) (b:bool).
-    ((c:bool) ==> (b:bool)) ==> (b:bool) = (F:bool) ==> ~(c:bool) [1]
+let contraFN = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:181:4:Ssrbool.contraFN:0" {miz|forall c b. (c ==> b) ==> (b <=> false) ==> ~c
 proof
-  !(b:bool) (c:bool).
-      ((c:bool) ==> (b:bool)) ==> (b:bool) = (F:bool) ==> ~(c:bool) [2]
-  proof
-    let b c be bool;
-    ((c:bool) ==> (T:bool)) ==> (T:bool) = (F:bool) ==> ~(c:bool) [3]
-      by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
-    ((c:bool) ==> (F:bool)) ==> (F:bool) = (F:bool) ==> ~(c:bool) [4]
-      from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
-    !(b:bool). ((c:bool) ==> (b:bool)) ==> (b:bool) = (F:bool) ==> ~(c:bool) [5]
-      by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),3,4;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac [])),5;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPLICATE_TAC 2 GEN_TAC),2;
+  let c b be bool;
+  (c ==> true) ==> (true <=> false) ==> ~c [first] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
+  (c ==> false) ==> (false <=> false) ==> ~c [second] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
+  forall b. (c ==> b) ==> (b <=> false) ==> ~c [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 
 (* Lemma contraTF *)
-let contraTF = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:188:4:Ssrbool.contraTF:0" {miz|!(c:bool) (b:bool).
-    ((c:bool) ==> ~(b:bool)) ==> (b:bool) ==> (c:bool) = (F:bool) [1]
+let contraTF = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:188:4:Ssrbool.contraTF:0" {miz|forall c b. (c ==> ~b) ==> b ==> (c <=> false)
 proof
-  !(b:bool) (c:bool).
-      ((c:bool) ==> ~(b:bool)) ==> (b:bool) ==> (c:bool) = (F:bool) [2]
-  proof
-    let b c be bool;
-    ((c:bool) ==> ~(T:bool)) ==> (T:bool) ==> (c:bool) = (F:bool) [3]
-      by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
-    ((c:bool) ==> ~(F:bool)) ==> (F:bool) ==> (c:bool) = (F:bool) [4]
-      from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
-    !(b:bool). ((c:bool) ==> ~(b:bool)) ==> (b:bool) ==> (c:bool) = (F:bool) [5]
-      by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),3,4;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac [])),5;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPLICATE_TAC 2 GEN_TAC),2;
+  let c b be bool;
+  (c ==> ~true) ==> true ==> (c <=> false) [first] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
+  (c ==> ~false) ==> false ==> (c <=> false) [second] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
+  forall b. (c ==> ~b) ==> b ==> (c <=> false) [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 
 (* Lemma contraNF *)
-let contraNF = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:195:4:Ssrbool.contraNF:0" {miz|!(c:bool) (b:bool).
-    ((c:bool) ==> (b:bool)) ==> ~(b:bool) ==> (c:bool) = (F:bool) [1]
+let contraNF = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:195:4:Ssrbool.contraNF:0" {miz|forall c b. (c ==> b) ==> ~b ==> (c <=> false)
 proof
-  !(b:bool) (c:bool).
-      ((c:bool) ==> (b:bool)) ==> ~(b:bool) ==> (c:bool) = (F:bool) [2]
-  proof
-    let b c be bool;
-    ((c:bool) ==> (T:bool)) ==> ~(T:bool) ==> (c:bool) = (F:bool) [3]
-      by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
-    ((c:bool) ==> (F:bool)) ==> ~(F:bool) ==> (c:bool) = (F:bool) [4]
-      from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
-    !(b:bool). ((c:bool) ==> (b:bool)) ==> ~(b:bool) ==> (c:bool) = (F:bool) [5]
-      by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),3,4;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac [])),5;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPLICATE_TAC 2 GEN_TAC),2;
+  let c b be bool;
+  (c ==> true) ==> ~true ==> (c <=> false) [first] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
+  (c ==> false) ==> ~false ==> (c <=> false) [second] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
+  forall b. (c ==> b) ==> ~b ==> (c <=> false) [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 
 (* Lemma contraFF *)
-let contraFF = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:202:4:Ssrbool.contraFF:0" {miz|!(c:bool) (b:bool).
-    ((c:bool) ==> (b:bool))
-    ==> (b:bool) = (F:bool)
-    ==> (c:bool) = (F:bool) [1]
+let contraFF = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:202:4:Ssrbool.contraFF:0" {miz|forall c b. (c ==> b) ==> (b <=> false) ==> (c <=> false)
 proof
-  !(b:bool) (c:bool).
-      ((c:bool) ==> (b:bool))
-      ==> (b:bool) = (F:bool)
-      ==> (c:bool) = (F:bool) [2]
-  proof
-    let b c be bool;
-    ((c:bool) ==> (T:bool)) ==> (T:bool) = (F:bool) ==> (c:bool) = (F:bool) [3]
-      by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
-    ((c:bool) ==> (F:bool)) ==> (F:bool) = (F:bool) ==> (c:bool) = (F:bool) [4]
-      from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
-    !(b:bool).
-    ((c:bool) ==> (b:bool)) ==> (b:bool) = (F:bool) ==> (c:bool) = (F:bool) [5]
-      by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),3,4;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac [])),5;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPLICATE_TAC 2 GEN_TAC),2;
+  let c b be bool;
+  (c ==> true) ==> (true <=> false) ==> (c <=> false) [first] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
+  (c ==> false) ==> (false <=> false) ==> (c <=> false) [second] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
+  forall b. (c ==> b) ==> (b <=> false) ==> (c <=> false) [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 let isSome = define `isSome NONE = F /\ (!x. isSome (SOME x) = T)`;;
 
@@ -387,77 +320,47 @@ Sections.begin_section "BoolIf";;
 (* Lemma if_same *)
 let if_same = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:216:4:Ssrbool.if_same:0" {miz|parameter b be bool;
 parameter vT be A;
-(if (b:bool) then (vT:A) else (vT:A)) = (vT:A) [1]
+(if b then vT else vT) = vT
 proof
-  (if (T:bool) then (vT:A) else (vT:A)) = (vT:A) [2]
-    by Ssreflect.simp_tac;
-  (if (F:bool) then (vT:A) else (vT:A)) = (vT:A) [3]
-    from Ssreflect.simp_tac;
-  !(b:bool). (if (b:bool) then (vT:A) else (vT:A)) = (vT:A) [4]
-    by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),2,3;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac [])),4;
+  (if true then vT else vT) = vT [first] by Ssreflect.simp_tac;
+  (if false then vT else vT) = vT [second] by Ssreflect.simp_tac;
+  forall b. (if b then vT else vT) = vT [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 
 (* Lemma if_neg *)
 let if_neg = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:223:4:Ssrbool.if_neg:0" {miz|parameter b be bool;
 parameter vF vT be A;
-(if ~(b:bool) then (vT:A) else (vF:A)) =
-(if (b:bool) then (vF:A) else (vT:A)) [1]
+(if ~b then vT else vF) = (if b then vF else vT)
 proof
-  (if ~(T:bool) then (vT:A) else (vF:A)) =
-  (if (T:bool) then (vF:A) else (vT:A)) [2] by Ssreflect.simp_tac;
-  (if ~(F:bool) then (vT:A) else (vF:A)) =
-  (if (F:bool) then (vF:A) else (vT:A)) [3] from Ssreflect.simp_tac;
-  !(b:bool).
-      (if ~(b:bool) then (vT:A) else (vF:A)) =
-      (if (b:bool) then (vF:A) else (vT:A)) [4]
-    by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),2,3;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac [])),4;
+  (if ~true then vT else vF) = (if true then vF else vT) [first] by Ssreflect.simp_tac;
+  (if ~false then vT else vF) = (if false then vF else vT) [second] by Ssreflect.simp_tac;
+  forall b. (if ~b then vT else vF) = (if b then vF else vT) [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 
 (* Lemma fun_if *)
 let fun_if = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:230:4:Ssrbool.fun_if:0" {miz|parameter b be bool;
 parameter vT vF be A;
 parameter f be A->B;
-(f:A->B) (if (b:bool) then (vT:A) else (vF:A)) =
-(if (b:bool) then (f:A->B) (vT:A) else (f:A->B) (vF:A)) [1]
+f (if b then vT else vF) = (if b then f vT else f vF)
 proof
-  (f:A->B) (if (T:bool) then (vT:A) else (vF:A)) =
-  (if (T:bool) then (f:A->B) (vT:A) else (f:A->B) (vF:A)) [2]
-    by Ssreflect.simp_tac;
-  (f:A->B) (if (F:bool) then (vT:A) else (vF:A)) =
-  (if (F:bool) then (f:A->B) (vT:A) else (f:A->B) (vF:A)) [3]
-    from Ssreflect.simp_tac;
-  !(b:bool).
-      (f:A->B) (if (b:bool) then (vT:A) else (vF:A)) =
-      (if (b:bool) then (f:A->B) (vT:A) else (f:A->B) (vF:A)) [4]
-    by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),2,3;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac [])),4;
+  f (if true then vT else vF) = (if true then f vT else f vF) [first] by Ssreflect.simp_tac;
+  f (if false then vT else vF) = (if false then f vT else f vF) [second] by Ssreflect.simp_tac;
+  forall b. f (if b then vT else vF) = (if b then f vT else f vF) [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 
 (* Lemma if_arg *)
 let if_arg = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:237:4:Ssrbool.if_arg:0" {miz|parameter b be bool;
-!(fT:A->B) (fF:A->B) (x:A).
-    (if (b:bool) then (fT:A->B) else (fF:A->B)) (x:A) =
-    (if (b:bool) then (fT:A->B) (x:A) else (fF:A->B) (x:A)) [1]
+!(fT:A->B) fF x. ((if b then fT else fF) x = (if b then fT x else fF x))
 proof
   let fT fF be A->B;
   let x be A;
-  (if (T:bool) then (fT:A->B) else (fF:A->B)) (x:A) =
-  (if (T:bool) then (fT:A->B) (x:A) else (fF:A->B) (x:A)) [2]
-    by Ssreflect.simp_tac;
-  (if (F:bool) then (fT:A->B) else (fF:A->B)) (x:A) =
-  (if (F:bool) then (fT:A->B) (x:A) else (fF:A->B) (x:A)) [3]
-    from Ssreflect.simp_tac;
-  !(b:bool).
-      (if (b:bool) then (fT:A->B) else (fF:A->B)) (x:A) =
-      (if (b:bool) then (fT:A->B) (x:A) else (fF:A->B) (x:A)) [4]
-    by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),2,3;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac [])),4;
+  (if true then fT else fF) x = (if true then fT x else fF x) [first] by Ssreflect.simp_tac;
+  (if false then fT else fF) x = (if false then fT x else fF x) [second] by Ssreflect.simp_tac;
+  forall b. (if b then fT else fF) x = (if b then fT x else fF x) [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 
 (* Finalization of the section BoolIf *)
@@ -529,85 +432,43 @@ qed by Ssreflect.done_tac;
 |miz});;
 
 (* Lemma andbC *)
-let andbC = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:286:4:Ssrbool.andbC:0" {miz|!(b:bool) (c:bool). ((b:bool) /\ (c:bool)) = ((c:bool) /\ (b:bool)) [1]
+let andbC = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:286:4:Ssrbool.andbC:0" {miz|forall b c. b /\ c <=> c /\ b
 proof
-  !(c:bool) (b:bool). ((b:bool) /\ (c:bool)) = ((c:bool) /\ (b:bool)) [2]
-  proof
-    let c b be bool;
-    ((T:bool) /\ (c:bool)) = ((c:bool) /\ (T:bool)) [3]
-      by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
-    ((F:bool) /\ (c:bool)) = ((c:bool) /\ (F:bool)) [4]
-      from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
-    !(b:bool). ((b:bool) /\ (c:bool)) = ((c:bool) /\ (b:bool)) [5]
-      by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),3,4;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac [])),5;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPLICATE_TAC 2 GEN_TAC),2;
+  let b c be bool;
+  true /\ c <=> c /\ true [first] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
+  false /\ c <=> c /\ false [second] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
+  forall b. b /\ c <=> c /\ b [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 
 (* Lemma andbA *)
-let andbA = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:293:4:Ssrbool.andbA:0" {miz|!(b:bool) (c:bool) (p:bool).
-    ((b:bool) /\ (c:bool) /\ (p:bool)) =
-    (((b:bool) /\ (c:bool)) /\ (p:bool)) [1]
+let andbA = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:293:4:Ssrbool.andbA:0" {miz|forall b c p. b /\ c /\ p <=> (b /\ c) /\ p
 proof
   let b c p be bool;
-  ((T:bool) /\ (c:bool) /\ (p:bool)) =
-  (((T:bool) /\ (c:bool)) /\ (p:bool)) [2]
-    by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
-  ((F:bool) /\ (c:bool) /\ (p:bool)) =
-  (((F:bool) /\ (c:bool)) /\ (p:bool)) [3]
-    from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
-  !(b:bool).
-      ((b:bool) /\ (c:bool) /\ (p:bool)) =
-      (((b:bool) /\ (c:bool)) /\ (p:bool)) [4]
-    by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),2,3;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac [])),4;
+  true /\ c /\ p <=> (true /\ c) /\ p [first] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
+  false /\ c /\ p <=> (false /\ c) /\ p [second] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
+  forall b. b /\ c /\ p <=> (b /\ c) /\ p [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 
 (* Lemma andbCA *)
-let andbCA = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:300:4:Ssrbool.andbCA:0" {miz|!(b:bool) (c:bool) (p:bool).
-    ((b:bool) /\ (c:bool) /\ (p:bool)) =
-    ((c:bool) /\ (b:bool) /\ (p:bool)) [1]
+let andbCA = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:300:4:Ssrbool.andbCA:0" {miz|forall b c p. b /\ c /\ p <=> c /\ b /\ p
 proof
-  !(c:bool) (b:bool) (p:bool).
-      ((b:bool) /\ (c:bool) /\ (p:bool)) =
-      ((c:bool) /\ (b:bool) /\ (p:bool)) [2]
-  proof
-    let c b p be bool;
-    ((T:bool) /\ (c:bool) /\ (p:bool)) = ((c:bool) /\ (T:bool) /\ (p:bool)) [3]
-      by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
-    ((F:bool) /\ (c:bool) /\ (p:bool)) = ((c:bool) /\ (F:bool) /\ (p:bool)) [4]
-      from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
-    !(b:bool).
-    ((b:bool) /\ (c:bool) /\ (p:bool)) = ((c:bool) /\ (b:bool) /\ (p:bool)) [5]
-      by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),3,4;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac [])),5;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPLICATE_TAC 3 GEN_TAC),2;
+  let b c p be bool;
+  true /\ c /\ p <=> c /\ true /\ p [first] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
+  false /\ c /\ p <=> c /\ false /\ p [second] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
+  forall b. b /\ c /\ p <=> c /\ b /\ p [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 
 (* Lemma andbAC *)
-let andbAC = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:307:4:Ssrbool.andbAC:0" {miz|!(b:bool) (c:bool) (p:bool).
-    (((b:bool) /\ (c:bool)) /\ (p:bool)) =
-    (((b:bool) /\ (p:bool)) /\ (c:bool)) [1]
+let andbAC = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:307:4:Ssrbool.andbAC:0" {miz|forall b c p. (b /\ c) /\ p <=> (b /\ p) /\ c
 proof
-  !(b:bool) (p:bool) (c:bool).
-      (((b:bool) /\ (c:bool)) /\ (p:bool)) =
-      (((b:bool) /\ (p:bool)) /\ (c:bool)) [2]
-  proof
-    let b p c be bool;
-    (((T:bool) /\ (c:bool)) /\ (p:bool)) = (((T:bool) /\ (p:bool)) /\ (c:bool)) [3]
-      by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
-    (((F:bool) /\ (c:bool)) /\ (p:bool)) = (((F:bool) /\ (p:bool)) /\ (c:bool)) [4]
-      from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
-    !(b:bool).
-    (((b:bool) /\ (c:bool)) /\ (p:bool)) =
-    (((b:bool) /\ (p:bool)) /\ (c:bool)) [5]
-      by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),3,4;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac [])),5;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPLICATE_TAC 3 GEN_TAC),2;
+  let b c p be bool;
+  (true /\ c) /\ p <=> (true /\ p) /\ c [first] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
+  (false /\ c) /\ p <=> (false /\ p) /\ c [second] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
+  forall b. (b /\ c) /\ p <=> (b /\ p) /\ c [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 
 (* Lemma orTb *)
@@ -646,489 +507,263 @@ qed by Ssreflect.done_tac;
 |miz});;
 
 (* Lemma orbC *)
-let orbC = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:349:4:Ssrbool.orbC:0" {miz|!(b:bool) (c:bool). ((b:bool) \/ (c:bool)) = ((c:bool) \/ (b:bool)) [1]
+let orbC = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:349:4:Ssrbool.orbC:0" {miz|forall b c. b \/ c <=> c \/ b
 proof
-  !(c:bool) (b:bool). ((b:bool) \/ (c:bool)) = ((c:bool) \/ (b:bool)) [2]
-  proof
-    let c b be bool;
-    ((T:bool) \/ (c:bool)) = ((c:bool) \/ (T:bool)) [3]
-      by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
-    ((F:bool) \/ (c:bool)) = ((c:bool) \/ (F:bool)) [4]
-      from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
-    !(b:bool). ((b:bool) \/ (c:bool)) = ((c:bool) \/ (b:bool)) [5]
-      by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),3,4;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac [])),5;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPLICATE_TAC 2 GEN_TAC),2;
+  let b c be bool;
+  true \/ c <=> c \/ true [first] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
+  false \/ c <=> c \/ false [second] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
+  forall b. b \/ c <=> c \/ b [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 
 (* Lemma orbA *)
-let orbA = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:356:4:Ssrbool.orbA:0" {miz|!(b:bool) (c:bool) (p:bool).
-    ((b:bool) \/ (c:bool) \/ (p:bool)) =
-    (((b:bool) \/ (c:bool)) \/ (p:bool)) [1]
+let orbA = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:356:4:Ssrbool.orbA:0" {miz|forall b c p. b \/ c \/ p <=> (b \/ c) \/ p
 proof
   let b c p be bool;
-  ((T:bool) \/ (c:bool) \/ (p:bool)) =
-  (((T:bool) \/ (c:bool)) \/ (p:bool)) [2]
-    by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
-  ((F:bool) \/ (c:bool) \/ (p:bool)) =
-  (((F:bool) \/ (c:bool)) \/ (p:bool)) [3]
-    from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
-  !(b:bool).
-      ((b:bool) \/ (c:bool) \/ (p:bool)) =
-      (((b:bool) \/ (c:bool)) \/ (p:bool)) [4]
-    by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),2,3;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac [])),4;
+  true \/ c \/ p <=> (true \/ c) \/ p [first] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
+  false \/ c \/ p <=> (false \/ c) \/ p [second] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
+  forall b. b \/ c \/ p <=> (b \/ c) \/ p [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 
 (* Lemma orbCA *)
-let orbCA = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:363:4:Ssrbool.orbCA:0" {miz|!(b:bool) (c:bool) (p:bool).
-    ((b:bool) \/ (c:bool) \/ (p:bool)) =
-    ((c:bool) \/ (b:bool) \/ (p:bool)) [1]
+let orbCA = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:363:4:Ssrbool.orbCA:0" {miz|forall b c p. b \/ c \/ p <=> c \/ b \/ p
 proof
-  !(c:bool) (b:bool) (p:bool).
-      ((b:bool) \/ (c:bool) \/ (p:bool)) =
-      ((c:bool) \/ (b:bool) \/ (p:bool)) [2]
-  proof
-    let c b p be bool;
-    ((T:bool) \/ (c:bool) \/ (p:bool)) = ((c:bool) \/ (T:bool) \/ (p:bool)) [3]
-      by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
-    ((F:bool) \/ (c:bool) \/ (p:bool)) = ((c:bool) \/ (F:bool) \/ (p:bool)) [4]
-      from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
-    !(b:bool).
-    ((b:bool) \/ (c:bool) \/ (p:bool)) = ((c:bool) \/ (b:bool) \/ (p:bool)) [5]
-      by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),3,4;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac [])),5;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPLICATE_TAC 3 GEN_TAC),2;
+  let b c p be bool;
+  true \/ c \/ p <=> c \/ true \/ p [first] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
+  false \/ c \/ p <=> c \/ false \/ p [second] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
+  forall b. b \/ c \/ p <=> c \/ b \/ p [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 
 (* Lemma orbAC *)
-let orbAC = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:370:4:Ssrbool.orbAC:0" {miz|!(b:bool) (c:bool) (p:bool).
-    (((b:bool) \/ (c:bool)) \/ (p:bool)) =
-    (((b:bool) \/ (p:bool)) \/ (c:bool)) [1]
+let orbAC = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:370:4:Ssrbool.orbAC:0" {miz|forall b c p. (b \/ c) \/ p <=> (b \/ p) \/ c
 proof
-  !(b:bool) (p:bool) (c:bool).
-      (((b:bool) \/ (c:bool)) \/ (p:bool)) =
-      (((b:bool) \/ (p:bool)) \/ (c:bool)) [2]
-  proof
-    let b p c be bool;
-    (((T:bool) \/ (c:bool)) \/ (p:bool)) = (((T:bool) \/ (p:bool)) \/ (c:bool)) [3]
-      by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
-    (((F:bool) \/ (c:bool)) \/ (p:bool)) = (((F:bool) \/ (p:bool)) \/ (c:bool)) [4]
-      from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
-    !(b:bool).
-    (((b:bool) \/ (c:bool)) \/ (p:bool)) =
-    (((b:bool) \/ (p:bool)) \/ (c:bool)) [5]
-      by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),3,4;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac [])),5;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPLICATE_TAC 3 GEN_TAC),2;
+  let b c p be bool;
+  (true \/ c) \/ p <=> (true \/ p) \/ c [first] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
+  (false \/ c) \/ p <=> (false \/ p) \/ c [second] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
+  forall b. (b \/ c) \/ p <=> (b \/ p) \/ c [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 
 (* Lemma andbN *)
-let andbN = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:377:4:Ssrbool.andbN:0" {miz|!(b:bool). ((b:bool) /\ ~(b:bool)) = (F:bool) [1]
+let andbN = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:377:4:Ssrbool.andbN:0" {miz|forall b. b /\ ~b <=> false
 proof
   let b be bool;
-  ((T:bool) /\ ~(T:bool)) = (F:bool) [2] by Ssreflect.simp_tac;
-  ((F:bool) /\ ~(F:bool)) = (F:bool) [3] from Ssreflect.simp_tac;
-  !(b:bool). ((b:bool) /\ ~(b:bool)) = (F:bool) [4]
-    by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),2,3;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac [])),4;
+  true /\ ~true <=> false [first] by Ssreflect.simp_tac;
+  false /\ ~false <=> false [second] by Ssreflect.simp_tac;
+  forall b. b /\ ~b <=> false [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 
 (* Lemma andNb *)
-let andNb = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:384:4:Ssrbool.andNb:0" {miz|!(b:bool). (~(b:bool) /\ (b:bool)) = (F:bool) [1]
+let andNb = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:384:4:Ssrbool.andNb:0" {miz|forall b. ~b /\ b <=> false
 proof
   let b be bool;
-  (~(T:bool) /\ (T:bool)) = (F:bool) [2] by Ssreflect.simp_tac;
-  (~(F:bool) /\ (F:bool)) = (F:bool) [3] from Ssreflect.simp_tac;
-  !(b:bool). (~(b:bool) /\ (b:bool)) = (F:bool) [4]
-    by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),2,3;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac [])),4;
+  ~true /\ true <=> false [first] by Ssreflect.simp_tac;
+  ~false /\ false <=> false [second] by Ssreflect.simp_tac;
+  forall b. ~b /\ b <=> false [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 
 (* Lemma orbN *)
-let orbN = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:391:4:Ssrbool.orbN:0" {miz|!(b:bool). (b:bool) \/ ~(b:bool) [1]
+let orbN = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:391:4:Ssrbool.orbN:0" {miz|forall b. b \/ ~b
 proof
   let b be bool;
-  (T:bool) \/ ~(T:bool) [2] by Ssreflect.simp_tac;
-  (F:bool) \/ ~(F:bool) [3] from Ssreflect.simp_tac;
-  !(b:bool). (b:bool) \/ ~(b:bool) [4]
-    by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),2,3;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac [])),4;
+  true \/ ~true [first] by Ssreflect.simp_tac;
+  false \/ ~false [second] by Ssreflect.simp_tac;
+  forall b. b \/ ~b [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 
 (* Lemma orNb *)
-let orNb = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:398:4:Ssrbool.orNb:0" {miz|!(b:bool). ~(b:bool) \/ (b:bool) [1]
+let orNb = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:398:4:Ssrbool.orNb:0" {miz|forall b. ~b \/ b
 proof
   let b be bool;
-  ~(T:bool) \/ (T:bool) [2] by Ssreflect.simp_tac;
-  ~(F:bool) \/ (F:bool) [3] from Ssreflect.simp_tac;
-  !(b:bool). ~(b:bool) \/ (b:bool) [4]
-    by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),2,3;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac [])),4;
+  ~true \/ true [first] by Ssreflect.simp_tac;
+  ~false \/ false [second] by Ssreflect.simp_tac;
+  forall b. ~b \/ b [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 
 (* Lemma andb_orl *)
-let andb_orl = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:405:4:Ssrbool.andb_orl:0" {miz|!(b:bool) (c:bool) (p:bool).
-    (((b:bool) \/ (c:bool)) /\ (p:bool)) =
-    ((b:bool) /\ (p:bool) \/ (c:bool) /\ (p:bool)) [1]
+let andb_orl = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:405:4:Ssrbool.andb_orl:0" {miz|forall b c p. (b \/ c) /\ p <=> b /\ p \/ c /\ p
 proof
   let b c p be bool;
-  (((T:bool) \/ (c:bool)) /\ (p:bool)) =
-  ((T:bool) /\ (p:bool) \/ (c:bool) /\ (p:bool)) [2]
-    by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
-  (((F:bool) \/ (c:bool)) /\ (p:bool)) =
-  ((F:bool) /\ (p:bool) \/ (c:bool) /\ (p:bool)) [3]
-    from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
-  !(b:bool).
-      (((b:bool) \/ (c:bool)) /\ (p:bool)) =
-      ((b:bool) /\ (p:bool) \/ (c:bool) /\ (p:bool)) [4]
-    by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),2,3;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac [])),4;
+  (true \/ c) /\ p <=> true /\ p \/ c /\ p [first] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
+  (false \/ c) /\ p <=> false /\ p \/ c /\ p [second] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
+  forall b. (b \/ c) /\ p <=> b /\ p \/ c /\ p [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 
 (* Lemma andb_orr *)
-let andb_orr = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:412:4:Ssrbool.andb_orr:0" {miz|!(b:bool) (c:bool) (p:bool).
-    ((b:bool) /\ ((c:bool) \/ (p:bool))) =
-    ((b:bool) /\ (c:bool) \/ (b:bool) /\ (p:bool)) [1]
+let andb_orr = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:412:4:Ssrbool.andb_orr:0" {miz|forall b c p. b /\ (c \/ p) <=> b /\ c \/ b /\ p
 proof
-  !(c:bool) (b:bool) (p:bool).
-      ((b:bool) /\ ((c:bool) \/ (p:bool))) =
-      ((b:bool) /\ (c:bool) \/ (b:bool) /\ (p:bool)) [2]
-  proof
-    let c b p be bool;
-    ((T:bool) /\ ((c:bool) \/ (p:bool))) =
-    ((T:bool) /\ (c:bool) \/ (T:bool) /\ (p:bool)) [3]
-      by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
-    ((F:bool) /\ ((c:bool) \/ (p:bool))) =
-    ((F:bool) /\ (c:bool) \/ (F:bool) /\ (p:bool)) [4]
-      from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
-    !(b:bool).
-    ((b:bool) /\ ((c:bool) \/ (p:bool))) =
-    ((b:bool) /\ (c:bool) \/ (b:bool) /\ (p:bool)) [5]
-      by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),3,4;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac [])),5;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPLICATE_TAC 3 GEN_TAC),2;
+  let b c p be bool;
+  true /\ (c \/ p) <=> true /\ c \/ true /\ p [first] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
+  false /\ (c \/ p) <=> false /\ c \/ false /\ p [second] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
+  forall b. b /\ (c \/ p) <=> b /\ c \/ b /\ p [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 
 (* Lemma orb_andl *)
-let orb_andl = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:419:4:Ssrbool.orb_andl:0" {miz|!(b:bool) (c:bool) (p:bool).
-    ((b:bool) /\ (c:bool) \/ (p:bool)) =
-    (((b:bool) \/ (p:bool)) /\ ((c:bool) \/ (p:bool))) [1]
+let orb_andl = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:419:4:Ssrbool.orb_andl:0" {miz|forall b c p. b /\ c \/ p <=> (b \/ p) /\ (c \/ p)
 proof
   let b c p be bool;
-  ((T:bool) /\ (c:bool) \/ (p:bool)) =
-  (((T:bool) \/ (p:bool)) /\ ((c:bool) \/ (p:bool))) [2]
-    by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
-  ((F:bool) /\ (c:bool) \/ (p:bool)) =
-  (((F:bool) \/ (p:bool)) /\ ((c:bool) \/ (p:bool))) [3]
-    from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
-  !(b:bool).
-      ((b:bool) /\ (c:bool) \/ (p:bool)) =
-      (((b:bool) \/ (p:bool)) /\ ((c:bool) \/ (p:bool))) [4]
-    by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),2,3;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac [])),4;
+  true /\ c \/ p <=> (true \/ p) /\ (c \/ p) [first] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
+  false /\ c \/ p <=> (false \/ p) /\ (c \/ p) [second] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
+  forall b. b /\ c \/ p <=> (b \/ p) /\ (c \/ p) [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 
 (* Lemma orb_andr *)
-let orb_andr = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:426:4:Ssrbool.orb_andr:0" {miz|!(b:bool) (c:bool) (p:bool).
-    ((b:bool) \/ (c:bool) /\ (p:bool)) =
-    (((b:bool) \/ (c:bool)) /\ ((b:bool) \/ (p:bool))) [1]
+let orb_andr = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:426:4:Ssrbool.orb_andr:0" {miz|forall b c p. b \/ c /\ p <=> (b \/ c) /\ (b \/ p)
 proof
-  !(c:bool) (b:bool) (p:bool).
-      ((b:bool) \/ (c:bool) /\ (p:bool)) =
-      (((b:bool) \/ (c:bool)) /\ ((b:bool) \/ (p:bool))) [2]
-  proof
-    let c b p be bool;
-    ((T:bool) \/ (c:bool) /\ (p:bool)) =
-    (((T:bool) \/ (c:bool)) /\ ((T:bool) \/ (p:bool))) [3]
-      by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
-    ((F:bool) \/ (c:bool) /\ (p:bool)) =
-    (((F:bool) \/ (c:bool)) /\ ((F:bool) \/ (p:bool))) [4]
-      from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
-    !(b:bool).
-    ((b:bool) \/ (c:bool) /\ (p:bool)) =
-    (((b:bool) \/ (c:bool)) /\ ((b:bool) \/ (p:bool))) [5]
-      by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),3,4;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac [])),5;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPLICATE_TAC 3 GEN_TAC),2;
+  let b c p be bool;
+  true \/ c /\ p <=> (true \/ c) /\ (true \/ p) [first] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
+  false \/ c /\ p <=> (false \/ c) /\ (false \/ p) [second] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
+  forall b. b \/ c /\ p <=> (b \/ c) /\ (b \/ p) [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 
 (* Lemma andb_idl *)
-let andb_idl = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:433:4:Ssrbool.andb_idl:0" {miz|!(a:bool) (b:bool).
-    ((b:bool) ==> (a:bool)) ==> ((a:bool) /\ (b:bool)) = (b:bool) [1]
+let andb_idl = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:433:4:Ssrbool.andb_idl:0" {miz|forall a b. (b ==> a) ==> (a /\ b <=> b)
 proof
   let a b be bool;
-  ((b:bool) ==> (T:bool)) ==> ((T:bool) /\ (b:bool)) = (b:bool) [2]
-    by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"b\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"b\")) Ssreflect.case) Ssreflect.simp_tac";
-  ((b:bool) ==> (F:bool)) ==> ((F:bool) /\ (b:bool)) = (b:bool) [3]
-    from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"b\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"b\")) Ssreflect.case) Ssreflect.simp_tac";
-  !(a:bool).
-      ((b:bool) ==> (a:bool)) ==> ((a:bool) /\ (b:bool)) = (b:bool) [4]
-    by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),2,3;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("a", []) (Ssreflect.disch_tac [])),4;
+  (b ==> true) ==> (true /\ b <=> b) [first] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"b\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"b\")) Ssreflect.case) Ssreflect.simp_tac";
+  (b ==> false) ==> (false /\ b <=> b) [second] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"b\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"b\")) Ssreflect.case) Ssreflect.simp_tac";
+  forall a. (b ==> a) ==> (a /\ b <=> b) [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("a", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 
 (* Lemma andb_idr *)
-let andb_idr = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:440:4:Ssrbool.andb_idr:0" {miz|!(a:bool) (b:bool).
-    ((a:bool) ==> (b:bool)) ==> ((a:bool) /\ (b:bool)) = (a:bool) [1]
+let andb_idr = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:440:4:Ssrbool.andb_idr:0" {miz|forall a b. (a ==> b) ==> (a /\ b <=> a)
 proof
-  !(b:bool) (a:bool).
-      ((a:bool) ==> (b:bool)) ==> ((a:bool) /\ (b:bool)) = (a:bool) [2]
-  proof
-    let b a be bool;
-    ((T:bool) ==> (b:bool)) ==> ((T:bool) /\ (b:bool)) = (T:bool) [3]
-      by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"b\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"b\")) Ssreflect.case) Ssreflect.simp_tac";
-    ((F:bool) ==> (b:bool)) ==> ((F:bool) /\ (b:bool)) = (F:bool) [4]
-      from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"b\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"b\")) Ssreflect.case) Ssreflect.simp_tac";
-    !(a:bool). ((a:bool) ==> (b:bool)) ==> ((a:bool) /\ (b:bool)) = (a:bool) [5]
-      by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),3,4;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("a", []) (Ssreflect.disch_tac [])),5;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPLICATE_TAC 2 GEN_TAC),2;
+  let a b be bool;
+  (true ==> b) ==> (true /\ b <=> true) [first] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"b\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"b\")) Ssreflect.case) Ssreflect.simp_tac";
+  (false ==> b) ==> (false /\ b <=> false) [second] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"b\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"b\")) Ssreflect.case) Ssreflect.simp_tac";
+  forall a. (a ==> b) ==> (a /\ b <=> a) [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("a", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 
 (* Lemma andb_id2l *)
-let andb_id2l = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:447:4:Ssrbool.andb_id2l:0" {miz|!(a:bool) (b:bool) (c:bool).
-    ((a:bool) ==> (b:bool) = (c:bool))
-    ==> ((a:bool) /\ (b:bool)) = ((a:bool) /\ (c:bool)) [1]
+let andb_id2l = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:447:4:Ssrbool.andb_id2l:0" {miz|forall a b c. (a ==> (b <=> c)) ==> (a /\ b <=> a /\ c)
 proof
-  !(b:bool) (a:bool) (c:bool).
-      ((a:bool) ==> (b:bool) = (c:bool))
-      ==> ((a:bool) /\ (b:bool)) = ((a:bool) /\ (c:bool)) [2]
-  proof
-    let b a c be bool;
-    ((T:bool) ==> (b:bool) = (c:bool))
-    ==> ((T:bool) /\ (b:bool)) = ((T:bool) /\ (c:bool)) [3]
-      by Ssreflect.simp_tac;
-    ((F:bool) ==> (b:bool) = (c:bool))
-    ==> ((F:bool) /\ (b:bool)) = ((F:bool) /\ (c:bool)) [4]
-      from Ssreflect.simp_tac;
-    !(a:bool).
-    ((a:bool) ==> (b:bool) = (c:bool))
-    ==> ((a:bool) /\ (b:bool)) = ((a:bool) /\ (c:bool)) [5]
-      by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),3,4;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("a", []) (Ssreflect.disch_tac [])),5;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPLICATE_TAC 3 GEN_TAC),2;
+  let a b c be bool;
+  (true ==> (b <=> c)) ==> (true /\ b <=> true /\ c) [first] by Ssreflect.simp_tac;
+  (false ==> (b <=> c)) ==> (false /\ b <=> false /\ c) [second] by Ssreflect.simp_tac;
+  forall a. (a ==> (b <=> c)) ==> (a /\ b <=> a /\ c) [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("a", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 
 (* Lemma andb_id2r *)
-let andb_id2r = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:454:4:Ssrbool.andb_id2r:0" {miz|!(a:bool) (b:bool) (c:bool).
-    ((b:bool) ==> (a:bool) = (c:bool))
-    ==> ((a:bool) /\ (b:bool)) = ((c:bool) /\ (b:bool)) [1]
+let andb_id2r = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:454:4:Ssrbool.andb_id2r:0" {miz|forall a b c. (b ==> (a <=> c)) ==> (a /\ b <=> c /\ b)
 proof
-  !(a:bool) (c:bool) (b:bool).
-      ((b:bool) ==> (a:bool) = (c:bool))
-      ==> ((a:bool) /\ (b:bool)) = ((c:bool) /\ (b:bool)) [2]
-  proof
-    let a c b be bool;
-    ((b:bool) ==> (T:bool) = (c:bool))
-    ==> ((T:bool) /\ (b:bool)) = ((c:bool) /\ (b:bool)) [3]
-      by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"b\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"b\")) Ssreflect.case) Ssreflect.simp_tac";
-    ((b:bool) ==> (F:bool) = (c:bool))
-    ==> ((F:bool) /\ (b:bool)) = ((c:bool) /\ (b:bool)) [4]
-      from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"b\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"b\")) Ssreflect.case) Ssreflect.simp_tac";
-    !(a:bool).
-    ((b:bool) ==> (a:bool) = (c:bool))
-    ==> ((a:bool) /\ (b:bool)) = ((c:bool) /\ (b:bool)) [5]
-      by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),3,4;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("a", []) (Ssreflect.disch_tac [])),5;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPLICATE_TAC 3 GEN_TAC),2;
+  let a b c be bool;
+  (b ==> (true <=> c)) ==> (true /\ b <=> c /\ b) [first] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"b\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"b\")) Ssreflect.case) Ssreflect.simp_tac";
+  (b ==> (false <=> c)) ==> (false /\ b <=> c /\ b) [second] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"b\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"b\")) Ssreflect.case) Ssreflect.simp_tac";
+  forall a. (b ==> (a <=> c)) ==> (a /\ b <=> c /\ b) [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("a", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 
 (* Lemma orb_idl *)
-let orb_idl = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:461:4:Ssrbool.orb_idl:0" {miz|!(a:bool) (b:bool).
-    ((a:bool) ==> (b:bool)) ==> ((a:bool) \/ (b:bool)) = (b:bool) [1]
+let orb_idl = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:461:4:Ssrbool.orb_idl:0" {miz|forall a b. (a ==> b) ==> (a \/ b <=> b)
 proof
   let a b be bool;
-  ((T:bool) ==> (b:bool)) ==> ((T:bool) \/ (b:bool)) = (b:bool) [2]
-    by Ssreflect.simp_tac;
-  ((F:bool) ==> (b:bool)) ==> ((F:bool) \/ (b:bool)) = (b:bool) [3]
-    from Ssreflect.simp_tac;
-  !(a:bool).
-      ((a:bool) ==> (b:bool)) ==> ((a:bool) \/ (b:bool)) = (b:bool) [4]
-    by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),2,3;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("a", []) (Ssreflect.disch_tac [])),4;
+  (true ==> b) ==> (true \/ b <=> b) [first] by Ssreflect.simp_tac;
+  (false ==> b) ==> (false \/ b <=> b) [second] by Ssreflect.simp_tac;
+  forall a. (a ==> b) ==> (a \/ b <=> b) [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("a", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 
 (* Lemma orbb_idr *)
-let orbb_idr = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:468:4:Ssrbool.orbb_idr:0" {miz|!(a:bool) (b:bool).
-    ((b:bool) ==> (a:bool)) ==> ((a:bool) \/ (b:bool)) = (a:bool) [1]
+let orbb_idr = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:468:4:Ssrbool.orbb_idr:0" {miz|forall a b. (b ==> a) ==> (a \/ b <=> a)
 proof
-  !(b:bool) (a:bool).
-      ((b:bool) ==> (a:bool)) ==> ((a:bool) \/ (b:bool)) = (a:bool) [2]
-  proof
-    let b a be bool;
-    ((b:bool) ==> (T:bool)) ==> ((T:bool) \/ (b:bool)) = (T:bool) [3]
-      by Ssreflect.simp_tac;
-    ((b:bool) ==> (F:bool)) ==> ((F:bool) \/ (b:bool)) = (F:bool) [4]
-      from Ssreflect.simp_tac;
-    !(a:bool). ((b:bool) ==> (a:bool)) ==> ((a:bool) \/ (b:bool)) = (a:bool) [5]
-      by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),3,4;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("a", []) (Ssreflect.disch_tac [])),5;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPLICATE_TAC 2 GEN_TAC),2;
+  let a b be bool;
+  (b ==> true) ==> (true \/ b <=> true) [first] by Ssreflect.simp_tac;
+  (b ==> false) ==> (false \/ b <=> false) [second] by Ssreflect.simp_tac;
+  forall a. (b ==> a) ==> (a \/ b <=> a) [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("a", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 
 (* Lemma orb_id2l *)
-let orb_id2l = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:475:4:Ssrbool.orb_id2l:0" {miz|!(a:bool) (b:bool) (c:bool).
-    (~(a:bool) ==> (b:bool) = (c:bool))
-    ==> ((a:bool) \/ (b:bool)) = ((a:bool) \/ (c:bool)) [1]
+let orb_id2l = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:475:4:Ssrbool.orb_id2l:0" {miz|forall a b c. (~a ==> (b <=> c)) ==> (a \/ b <=> a \/ c)
 proof
-  !(b:bool) (a:bool) (c:bool).
-      (~(a:bool) ==> (b:bool) = (c:bool))
-      ==> ((a:bool) \/ (b:bool)) = ((a:bool) \/ (c:bool)) [2]
-  proof
-    let b a c be bool;
-    (~(T:bool) ==> (b:bool) = (c:bool))
-    ==> ((T:bool) \/ (b:bool)) = ((T:bool) \/ (c:bool)) [3]
-      by Ssreflect.simp_tac;
-    (~(F:bool) ==> (b:bool) = (c:bool))
-    ==> ((F:bool) \/ (b:bool)) = ((F:bool) \/ (c:bool)) [4]
-      from Ssreflect.simp_tac;
-    !(a:bool).
-    (~(a:bool) ==> (b:bool) = (c:bool))
-    ==> ((a:bool) \/ (b:bool)) = ((a:bool) \/ (c:bool)) [5]
-      by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),3,4;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("a", []) (Ssreflect.disch_tac [])),5;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPLICATE_TAC 3 GEN_TAC),2;
+  let a b c be bool;
+  (~true ==> (b <=> c)) ==> (true \/ b <=> true \/ c) [first] by Ssreflect.simp_tac;
+  (~false ==> (b <=> c)) ==> (false \/ b <=> false \/ c) [second] by Ssreflect.simp_tac;
+  forall a. (~a ==> (b <=> c)) ==> (a \/ b <=> a \/ c) [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("a", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 
 (* Lemma orb_id2r *)
-let orb_id2r = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:482:4:Ssrbool.orb_id2r:0" {miz|!(a:bool) (b:bool) (c:bool).
-    (~(b:bool) ==> (a:bool) = (c:bool))
-    ==> ((a:bool) \/ (b:bool)) = ((c:bool) \/ (b:bool)) [1]
+let orb_id2r = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:482:4:Ssrbool.orb_id2r:0" {miz|forall a b c. (~b ==> (a <=> c)) ==> (a \/ b <=> c \/ b)
 proof
-  !(a:bool) (c:bool) (b:bool).
-      (~(b:bool) ==> (a:bool) = (c:bool))
-      ==> ((a:bool) \/ (b:bool)) = ((c:bool) \/ (b:bool)) [2]
-  proof
-    let a c b be bool;
-    (~(b:bool) ==> (T:bool) = (c:bool))
-    ==> ((T:bool) \/ (b:bool)) = ((c:bool) \/ (b:bool)) [3]
-      by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"b\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"b\")) Ssreflect.case) Ssreflect.simp_tac";
-    (~(b:bool) ==> (F:bool) = (c:bool))
-    ==> ((F:bool) \/ (b:bool)) = ((c:bool) \/ (b:bool)) [4]
-      from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"b\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"b\")) Ssreflect.case) Ssreflect.simp_tac";
-    !(a:bool).
-    (~(b:bool) ==> (a:bool) = (c:bool))
-    ==> ((a:bool) \/ (b:bool)) = ((c:bool) \/ (b:bool)) [5]
-      by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),3,4;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("a", []) (Ssreflect.disch_tac [])),5;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPLICATE_TAC 3 GEN_TAC),2;
+  let a b c be bool;
+  (~b ==> (true <=> c)) ==> (true \/ b <=> c \/ b) [first] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"b\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"b\")) Ssreflect.case) Ssreflect.simp_tac";
+  (~b ==> (false <=> c)) ==> (false \/ b <=> c \/ b) [second] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"b\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"b\")) Ssreflect.case) Ssreflect.simp_tac";
+  forall a. (~b ==> (a <=> c)) ==> (a \/ b <=> c \/ b) [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("a", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 
 (* Lemma negb_and *)
-let negb_and = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:489:4:Ssrbool.negb_and:0" {miz|!(a:bool) (b:bool). ~((a:bool) /\ (b:bool)) = (~(a:bool) \/ ~(b:bool)) [1]
+let negb_and = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:489:4:Ssrbool.negb_and:0" {miz|forall a b. ~(a /\ b) <=> ~a \/ ~b
 proof
   let a b be bool;
-  ~((T:bool) /\ (b:bool)) = (~(T:bool) \/ ~(b:bool)) [2]
-    by Ssreflect.simp_tac;
-  ~((F:bool) /\ (b:bool)) = (~(F:bool) \/ ~(b:bool)) [3]
-    from Ssreflect.simp_tac;
-  !(a:bool). ~((a:bool) /\ (b:bool)) = (~(a:bool) \/ ~(b:bool)) [4]
-    by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),2,3;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("a", []) (Ssreflect.disch_tac [])),4;
+  ~(true /\ b) <=> ~true \/ ~b [first] by Ssreflect.simp_tac;
+  ~(false /\ b) <=> ~false \/ ~b [second] by Ssreflect.simp_tac;
+  forall a. ~(a /\ b) <=> ~a \/ ~b [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("a", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 
 (* Lemma negb_or *)
-let negb_or = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:496:4:Ssrbool.negb_or:0" {miz|!(a:bool) (b:bool). ~((a:bool) \/ (b:bool)) = (~(a:bool) /\ ~(b:bool)) [1]
+let negb_or = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:496:4:Ssrbool.negb_or:0" {miz|forall a b. ~(a \/ b) <=> ~a /\ ~b
 proof
   let a b be bool;
-  ~((T:bool) \/ (b:bool)) = (~(T:bool) /\ ~(b:bool)) [2]
-    by Ssreflect.simp_tac;
-  ~((F:bool) \/ (b:bool)) = (~(F:bool) /\ ~(b:bool)) [3]
-    from Ssreflect.simp_tac;
-  !(a:bool). ~((a:bool) \/ (b:bool)) = (~(a:bool) /\ ~(b:bool)) [4]
-    by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),2,3;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("a", []) (Ssreflect.disch_tac [])),4;
+  ~(true \/ b) <=> ~true /\ ~b [first] by Ssreflect.simp_tac;
+  ~(false \/ b) <=> ~false /\ ~b [second] by Ssreflect.simp_tac;
+  forall a. ~(a \/ b) <=> ~a /\ ~b [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("a", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 
 (* Lemma andbK *)
-let andbK = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:503:4:Ssrbool.andbK:0" {miz|!(a:bool) (b:bool). ((a:bool) /\ (b:bool) \/ (a:bool)) = (a:bool) [1]
+let andbK = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:503:4:Ssrbool.andbK:0" {miz|forall a b. a /\ b \/ a <=> a
 proof
-  !(b:bool) (a:bool). ((a:bool) /\ (b:bool) \/ (a:bool)) = (a:bool) [2]
-  proof
-    let b a be bool;
-    ((T:bool) /\ (b:bool) \/ (T:bool)) = (T:bool) [3]
-      by Ssreflect.simp_tac;
-    ((F:bool) /\ (b:bool) \/ (F:bool)) = (F:bool) [4]
-      from Ssreflect.simp_tac;
-    !(a:bool). ((a:bool) /\ (b:bool) \/ (a:bool)) = (a:bool) [5]
-      by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),3,4;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("a", []) (Ssreflect.disch_tac [])),5;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPLICATE_TAC 2 GEN_TAC),2;
+  let a b be bool;
+  true /\ b \/ true <=> true [first] by Ssreflect.simp_tac;
+  false /\ b \/ false <=> false [second] by Ssreflect.simp_tac;
+  forall a. a /\ b \/ a <=> a [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("a", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 
 (* Lemma andKb *)
-let andKb = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:510:4:Ssrbool.andKb:0" {miz|!(a:bool) (b:bool). ((a:bool) \/ (b:bool) /\ (a:bool)) = (a:bool) [1]
+let andKb = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:510:4:Ssrbool.andKb:0" {miz|forall a b. a \/ b /\ a <=> a
 proof
-  !(b:bool) (a:bool). ((a:bool) \/ (b:bool) /\ (a:bool)) = (a:bool) [2]
-  proof
-    let b a be bool;
-    ((T:bool) \/ (b:bool) /\ (T:bool)) = (T:bool) [3]
-      by Ssreflect.simp_tac;
-    ((F:bool) \/ (b:bool) /\ (F:bool)) = (F:bool) [4]
-      from Ssreflect.simp_tac;
-    !(a:bool). ((a:bool) \/ (b:bool) /\ (a:bool)) = (a:bool) [5]
-      by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),3,4;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("a", []) (Ssreflect.disch_tac [])),5;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPLICATE_TAC 2 GEN_TAC),2;
+  let a b be bool;
+  true \/ b /\ true <=> true [first] by Ssreflect.simp_tac;
+  false \/ b /\ false <=> false [second] by Ssreflect.simp_tac;
+  forall a. a \/ b /\ a <=> a [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("a", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 
 (* Lemma orbK *)
-let orbK = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:517:4:Ssrbool.orbK:0" {miz|!(a:bool) (b:bool). (((a:bool) \/ (b:bool)) /\ (a:bool)) = (a:bool) [1]
+let orbK = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:517:4:Ssrbool.orbK:0" {miz|forall a b. (a \/ b) /\ a <=> a
 proof
-  !(b:bool) (a:bool). (((a:bool) \/ (b:bool)) /\ (a:bool)) = (a:bool) [2]
-  proof
-    let b a be bool;
-    (((T:bool) \/ (b:bool)) /\ (T:bool)) = (T:bool) [3]
-      by Ssreflect.simp_tac;
-    (((F:bool) \/ (b:bool)) /\ (F:bool)) = (F:bool) [4]
-      from Ssreflect.simp_tac;
-    !(a:bool). (((a:bool) \/ (b:bool)) /\ (a:bool)) = (a:bool) [5]
-      by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),3,4;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("a", []) (Ssreflect.disch_tac [])),5;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPLICATE_TAC 2 GEN_TAC),2;
+  let a b be bool;
+  (true \/ b) /\ true <=> true [first] by Ssreflect.simp_tac;
+  (false \/ b) /\ false <=> false [second] by Ssreflect.simp_tac;
+  forall a. (a \/ b) /\ a <=> a [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("a", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 
 (* Lemma orKb *)
-let orKb = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:524:4:Ssrbool.orKb:0" {miz|!(a:bool) (b:bool). ((a:bool) /\ ((b:bool) \/ (a:bool))) = (a:bool) [1]
+let orKb = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:524:4:Ssrbool.orKb:0" {miz|forall a b. a /\ (b \/ a) <=> a
 proof
-  !(b:bool) (a:bool). ((a:bool) /\ ((b:bool) \/ (a:bool))) = (a:bool) [2]
-  proof
-    let b a be bool;
-    ((T:bool) /\ ((b:bool) \/ (T:bool))) = (T:bool) [3]
-      by Ssreflect.simp_tac;
-    ((F:bool) /\ ((b:bool) \/ (F:bool))) = (F:bool) [4]
-      from Ssreflect.simp_tac;
-    !(a:bool). ((a:bool) /\ ((b:bool) \/ (a:bool))) = (a:bool) [5]
-      by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),3,4;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("a", []) (Ssreflect.disch_tac [])),5;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPLICATE_TAC 2 GEN_TAC),2;
+  let a b be bool;
+  true /\ (b \/ true) <=> true [first] by Ssreflect.simp_tac;
+  false /\ (b \/ false) <=> false [second] by Ssreflect.simp_tac;
+  forall a. a /\ (b \/ a) <=> a [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("a", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 
 (* Lemma implybT *)
@@ -1167,141 +802,83 @@ qed by Ssreflect.done_tac;
 |miz});;
 
 (* Lemma negb_imply *)
-let negb_imply = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:566:4:Ssrbool.negb_imply:0" {miz|!(a:bool) (b:bool). ~((a:bool) ==> (b:bool)) = ((a:bool) /\ ~(b:bool)) [1]
+let negb_imply = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:566:4:Ssrbool.negb_imply:0" {miz|forall a b. ~(a ==> b) <=> a /\ ~b
 proof
   let a b be bool;
-  ~((T:bool) ==> (b:bool)) = ((T:bool) /\ ~(b:bool)) [2]
-    by Ssreflect.simp_tac;
-  ~((F:bool) ==> (b:bool)) = ((F:bool) /\ ~(b:bool)) [3]
-    from Ssreflect.simp_tac;
-  !(a:bool). ~((a:bool) ==> (b:bool)) = ((a:bool) /\ ~(b:bool)) [4]
-    by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),2,3;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("a", []) (Ssreflect.disch_tac [])),4;
+  ~(true ==> b) <=> true /\ ~b [first] by Ssreflect.simp_tac;
+  ~(false ==> b) <=> false /\ ~b [second] by Ssreflect.simp_tac;
+  forall a. ~(a ==> b) <=> a /\ ~b [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("a", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 
 (* Lemma implybE *)
-let implybE = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:573:4:Ssrbool.implybE:0" {miz|!(a:bool) (b:bool). ((a:bool) ==> (b:bool)) = (~(a:bool) \/ (b:bool)) [1]
+let implybE = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:573:4:Ssrbool.implybE:0" {miz|forall a b. a ==> b <=> ~a \/ b
 proof
   let a b be bool;
-  ((T:bool) ==> (b:bool)) = (~(T:bool) \/ (b:bool)) [2]
-    by Ssreflect.simp_tac;
-  ((F:bool) ==> (b:bool)) = (~(F:bool) \/ (b:bool)) [3]
-    from Ssreflect.simp_tac;
-  !(a:bool). ((a:bool) ==> (b:bool)) = (~(a:bool) \/ (b:bool)) [4]
-    by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),2,3;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("a", []) (Ssreflect.disch_tac [])),4;
+  true ==> b <=> ~true \/ b [first] by Ssreflect.simp_tac;
+  false ==> b <=> ~false \/ b [second] by Ssreflect.simp_tac;
+  forall a. a ==> b <=> ~a \/ b [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("a", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 
 (* Lemma implyNb *)
-let implyNb = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:580:4:Ssrbool.implyNb:0" {miz|!(a:bool) (b:bool). (~(a:bool) ==> (b:bool)) = ((a:bool) \/ (b:bool)) [1]
+let implyNb = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:580:4:Ssrbool.implyNb:0" {miz|forall a b. ~a ==> b <=> a \/ b
 proof
   let a b be bool;
-  (~(T:bool) ==> (b:bool)) = ((T:bool) \/ (b:bool)) [2]
-    by Ssreflect.simp_tac;
-  (~(F:bool) ==> (b:bool)) = ((F:bool) \/ (b:bool)) [3]
-    from Ssreflect.simp_tac;
-  !(a:bool). (~(a:bool) ==> (b:bool)) = ((a:bool) \/ (b:bool)) [4]
-    by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),2,3;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("a", []) (Ssreflect.disch_tac [])),4;
+  ~true ==> b <=> true \/ b [first] by Ssreflect.simp_tac;
+  ~false ==> b <=> false \/ b [second] by Ssreflect.simp_tac;
+  forall a. ~a ==> b <=> a \/ b [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("a", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 
 (* Lemma implybN *)
-let implybN = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:587:4:Ssrbool.implybN:0" {miz|!(a:bool) (b:bool). ((a:bool) ==> ~(b:bool)) = ((b:bool) ==> ~(a:bool)) [1]
+let implybN = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:587:4:Ssrbool.implybN:0" {miz|forall a b. a ==> ~b <=> b ==> ~a
 proof
-  !(b:bool) (a:bool).
-      ((a:bool) ==> ~(b:bool)) = ((b:bool) ==> ~(a:bool)) [2]
-  proof
-    let b a be bool;
-    ((T:bool) ==> ~(b:bool)) = ((b:bool) ==> ~(T:bool)) [3]
-      by Ssreflect.simp_tac;
-    ((F:bool) ==> ~(b:bool)) = ((b:bool) ==> ~(F:bool)) [4]
-      from Ssreflect.simp_tac;
-    !(a:bool). ((a:bool) ==> ~(b:bool)) = ((b:bool) ==> ~(a:bool)) [5]
-      by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),3,4;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("a", []) (Ssreflect.disch_tac [])),5;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPLICATE_TAC 2 GEN_TAC),2;
+  let a b be bool;
+  true ==> ~b <=> b ==> ~true [first] by Ssreflect.simp_tac;
+  false ==> ~b <=> b ==> ~false [second] by Ssreflect.simp_tac;
+  forall a. a ==> ~b <=> b ==> ~a [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("a", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 
 (* Lemma implybNN *)
-let implybNN = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:594:4:Ssrbool.implybNN:0" {miz|!(a:bool) (b:bool). (~(a:bool) ==> ~(b:bool)) = ((b:bool) ==> (a:bool)) [1]
+let implybNN = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:594:4:Ssrbool.implybNN:0" {miz|forall a b. ~a ==> ~b <=> b ==> a
 proof
-  !(b:bool) (a:bool).
-      (~(a:bool) ==> ~(b:bool)) = ((b:bool) ==> (a:bool)) [2]
-  proof
-    let b a be bool;
-    (~(T:bool) ==> ~(b:bool)) = ((b:bool) ==> (T:bool)) [3]
-      by Ssreflect.simp_tac;
-    (~(F:bool) ==> ~(b:bool)) = ((b:bool) ==> (F:bool)) [4]
-      from Ssreflect.simp_tac;
-    !(a:bool). (~(a:bool) ==> ~(b:bool)) = ((b:bool) ==> (a:bool)) [5]
-      by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),3,4;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("a", []) (Ssreflect.disch_tac [])),5;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPLICATE_TAC 2 GEN_TAC),2;
+  let a b be bool;
+  ~true ==> ~b <=> b ==> true [first] by Ssreflect.simp_tac;
+  ~false ==> ~b <=> b ==> false [second] by Ssreflect.simp_tac;
+  forall a. ~a ==> ~b <=> b ==> a [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("a", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 
 (* Lemma implyb_idl *)
-let implyb_idl = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:601:4:Ssrbool.implyb_idl:0" {miz|!(a:bool) (b:bool).
-    (~(a:bool) ==> (b:bool)) ==> ((a:bool) ==> (b:bool)) = (b:bool) [1]
+let implyb_idl = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:601:4:Ssrbool.implyb_idl:0" {miz|forall a b. (~a ==> b) ==> (a ==> b <=> b)
 proof
   let a b be bool;
-  (~(T:bool) ==> (b:bool)) ==> ((T:bool) ==> (b:bool)) = (b:bool) [2]
-    by Ssreflect.simp_tac;
-  (~(F:bool) ==> (b:bool)) ==> ((F:bool) ==> (b:bool)) = (b:bool) [3]
-    from Ssreflect.simp_tac;
-  !(a:bool).
-      (~(a:bool) ==> (b:bool)) ==> ((a:bool) ==> (b:bool)) = (b:bool) [4]
-    by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),2,3;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("a", []) (Ssreflect.disch_tac [])),4;
+  (~true ==> b) ==> (true ==> b <=> b) [first] by Ssreflect.simp_tac;
+  (~false ==> b) ==> (false ==> b <=> b) [second] by Ssreflect.simp_tac;
+  forall a. (~a ==> b) ==> (a ==> b <=> b) [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("a", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 
 (* Lemma implyb_idr *)
-let implyb_idr = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:608:4:Ssrbool.implyb_idr:0" {miz|!(a:bool) (b:bool).
-    ((b:bool) ==> ~(a:bool)) ==> ((a:bool) ==> (b:bool)) = ~(a:bool) [1]
+let implyb_idr = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:608:4:Ssrbool.implyb_idr:0" {miz|forall a b. (b ==> ~a) ==> (a ==> b <=> ~a)
 proof
-  !(b:bool) (a:bool).
-      ((b:bool) ==> ~(a:bool)) ==> ((a:bool) ==> (b:bool)) = ~(a:bool) [2]
-  proof
-    let b a be bool;
-    ((b:bool) ==> ~(T:bool)) ==> ((T:bool) ==> (b:bool)) = ~(T:bool) [3]
-      by Ssreflect.simp_tac;
-    ((b:bool) ==> ~(F:bool)) ==> ((F:bool) ==> (b:bool)) = ~(F:bool) [4]
-      from Ssreflect.simp_tac;
-    !(a:bool). ((b:bool) ==> ~(a:bool)) ==> ((a:bool) ==> (b:bool)) = ~(a:bool) [5]
-      by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),3,4;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("a", []) (Ssreflect.disch_tac [])),5;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPLICATE_TAC 2 GEN_TAC),2;
+  let a b be bool;
+  (b ==> ~true) ==> (true ==> b <=> ~true) [first] by Ssreflect.simp_tac;
+  (b ==> ~false) ==> (false ==> b <=> ~false) [second] by Ssreflect.simp_tac;
+  forall a. (b ==> ~a) ==> (a ==> b <=> ~a) [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("a", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 
 (* Lemma implyb_id2l *)
-let implyb_id2l = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:615:4:Ssrbool.implyb_id2l:0" {miz|!(a:bool) (b:bool) (c:bool).
-    ((a:bool) ==> (b:bool) = (c:bool))
-    ==> ((a:bool) ==> (b:bool)) = ((a:bool) ==> (c:bool)) [1]
+let implyb_id2l = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:615:4:Ssrbool.implyb_id2l:0" {miz|forall a b c. (a ==> (b <=> c)) ==> (a ==> b <=> a ==> c)
 proof
-  !(b:bool) (a:bool) (c:bool).
-      ((a:bool) ==> (b:bool) = (c:bool))
-      ==> ((a:bool) ==> (b:bool)) = ((a:bool) ==> (c:bool)) [2]
-  proof
-    let b a c be bool;
-    ((T:bool) ==> (b:bool) = (c:bool))
-    ==> ((T:bool) ==> (b:bool)) = ((T:bool) ==> (c:bool)) [3]
-      by Ssreflect.simp_tac;
-    ((F:bool) ==> (b:bool) = (c:bool))
-    ==> ((F:bool) ==> (b:bool)) = ((F:bool) ==> (c:bool)) [4]
-      from Ssreflect.simp_tac;
-    !(a:bool).
-    ((a:bool) ==> (b:bool) = (c:bool))
-    ==> ((a:bool) ==> (b:bool)) = ((a:bool) ==> (c:bool)) [5]
-      by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),3,4;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("a", []) (Ssreflect.disch_tac [])),5;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPLICATE_TAC 3 GEN_TAC),2;
+  let a b c be bool;
+  (true ==> (b <=> c)) ==> (true ==> b <=> true ==> c) [first] by Ssreflect.simp_tac;
+  (false ==> (b <=> c)) ==> (false ==> b <=> false ==> c) [second] by Ssreflect.simp_tac;
+  forall a. (a ==> (b <=> c)) ==> (a ==> b <=> a ==> c) [sufficient] by exec_tactic "Ssreflect.case", first, second;
+qed by Ssreflect.use_arg_then2 ("a", []) (Ssreflect.disch_tac []), sufficient;
 |miz});;
 let XOR_DEF = new_definition `XOR p q = if p then ~q else q`;;
 overload_interface("+", `XOR`);;
@@ -1315,454 +892,267 @@ qed by (Ssreflect.use_arg_then2 ("XOR_DEF", [Ssrbool.XOR_DEF])
 |miz});;
 
 (* Lemma addbF *)
-let addbF = (Miz3_inline.theorem ~facts:["Ssrbool.XOR_DEF",XOR_DEF] "@binding:Formal_ineqs/lib/ssrbool.hl:631:4:Ssrbool.addbF:0" {miz|!(b:bool). (XOR:bool->bool->bool) (b:bool) (F:bool) = (b:bool) [1]
+let addbF = (Miz3_inline.theorem ~facts:["Ssrbool.XOR_DEF",XOR_DEF] "@binding:Formal_ineqs/lib/ssrbool.hl:631:4:Ssrbool.addbF:0" {miz|forall b. b + false <=> b
 proof
   let b be bool;
-  (if (b:bool) then ~(F:bool) else (F:bool)) = (b:bool) [2]
-    by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"b\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"b\")) Ssreflect.case) Ssreflect.simp_tac";
-qed by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("XOR_DEF", [Ssrbool.XOR_DEF])
-  (Ssreflect.thm_tac (Ssreflect.new_rewrite [] []))),2;
+  (if b then ~false else false) <=> b [sufficient] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"b\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"b\")) Ssreflect.case) Ssreflect.simp_tac";
+qed by Ssreflect.use_arg_then2 ("XOR_DEF", [Ssrbool.XOR_DEF])
+  (Ssreflect.thm_tac (Ssreflect.new_rewrite [] [])), sufficient;
 |miz});;
 
 (* Lemma addbb *)
-let addbb = (Miz3_inline.theorem ~facts:["Ssrbool.XOR_DEF",XOR_DEF] "@binding:Formal_ineqs/lib/ssrbool.hl:638:4:Ssrbool.addbb:0" {miz|!(b:bool). (XOR:bool->bool->bool) (b:bool) (b:bool) = (F:bool) [1]
+let addbb = (Miz3_inline.theorem ~facts:["Ssrbool.XOR_DEF",XOR_DEF] "@binding:Formal_ineqs/lib/ssrbool.hl:638:4:Ssrbool.addbb:0" {miz|forall b. b + b <=> false
 proof
   let b be bool;
-  (if (b:bool) then ~(b:bool) else (b:bool)) = (F:bool) [2]
-    by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"b\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"b\")) Ssreflect.case) Ssreflect.simp_tac";
-qed by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("XOR_DEF", [Ssrbool.XOR_DEF])
-  (Ssreflect.thm_tac (Ssreflect.new_rewrite [] []))),2;
+  (if b then ~b else b) <=> false [sufficient] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"b\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"b\")) Ssreflect.case) Ssreflect.simp_tac";
+qed by Ssreflect.use_arg_then2 ("XOR_DEF", [Ssrbool.XOR_DEF])
+  (Ssreflect.thm_tac (Ssreflect.new_rewrite [] [])), sufficient;
 |miz});;
 
 (* Lemma addbC *)
-let addbC = (Miz3_inline.theorem ~facts:["Ssrbool.XOR_DEF",XOR_DEF] "@binding:Formal_ineqs/lib/ssrbool.hl:645:4:Ssrbool.addbC:0" {miz|!(b:bool) (c:bool).
-    (XOR:bool->bool->bool) (b:bool) (c:bool) =
-    (XOR:bool->bool->bool) (c:bool) (b:bool) [1]
+let addbC = (Miz3_inline.theorem ~facts:["Ssrbool.XOR_DEF",XOR_DEF] "@binding:Formal_ineqs/lib/ssrbool.hl:645:4:Ssrbool.addbC:0" {miz|forall b c. b + c <=> c + b
 proof
-  !(c:bool) (b:bool).
-      (XOR:bool->bool->bool) (b:bool) (c:bool) =
-      (XOR:bool->bool->bool) (c:bool) (b:bool) [2]
-  proof
-    let c b be bool;
-    (if (T:bool) then ~(c:bool) else (c:bool)) =
-    (if (c:bool) then ~(T:bool) else (T:bool)) [3]
-      by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
-    (if (F:bool) then ~(c:bool) else (c:bool)) =
-    (if (c:bool) then ~(F:bool) else (F:bool)) [4]
-      from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
-    (if (b:bool) then ~(c:bool) else (c:bool)) =
-    (if (c:bool) then ~(b:bool) else (b:bool)) [5]
-      by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"b\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"b\")) Ssreflect.case"),3,4;
-  qed by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.repeat_tactic 1 9
+  let b c be bool;
+  (if true then ~c else c) <=> (if c then ~true else true) [first] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
+  (if false then ~c else c) <=> (if c then ~false else false) [second] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"c\")) Ssreflect.case) Ssreflect.simp_tac";
+  (if b then ~c else c) <=> (if c then ~b else b) [sufficient] by exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"b\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"b\")) Ssreflect.case", first, second;
+qed by Ssreflect.repeat_tactic 1 9
   (Ssreflect.use_arg_then2 ("XOR_DEF", [Ssrbool.XOR_DEF])
-     (Ssreflect.thm_tac (Ssreflect.new_rewrite [] [])))),5;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPLICATE_TAC 2 GEN_TAC),2;
+     (Ssreflect.thm_tac (Ssreflect.new_rewrite [] []))), sufficient;
 |miz});;
 
 (* Lemma addbA *)
-let addbA = (Miz3_inline.theorem ~facts:["Ssrbool.XOR_DEF",XOR_DEF] "@binding:Formal_ineqs/lib/ssrbool.hl:652:4:Ssrbool.addbA:0" {miz|!(a:bool) (b:bool) (c:bool).
-    (XOR:bool->bool->bool) (a:bool)
-    ((XOR:bool->bool->bool) (b:bool) (c:bool)) =
-    (XOR:bool->bool->bool) ((XOR:bool->bool->bool) (a:bool) (b:bool))
-    (c:bool) [1]
+let addbA = (Miz3_inline.theorem ~facts:["Ssrbool.XOR_DEF",XOR_DEF] "@binding:Formal_ineqs/lib/ssrbool.hl:652:4:Ssrbool.addbA:0" {miz|forall a b c. a + b + c <=> (a + b) + c
 proof
   let a b c be bool;
-  (if (a:bool)
-   then ~(if (T:bool) then ~(T:bool) else (T:bool))
-   else if (T:bool) then ~(T:bool) else (T:bool)) =
-  (if if (a:bool) then ~(T:bool) else (T:bool)
-   then ~(T:bool)
-   else (T:bool)) [2]
-    by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"a\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"a\")) Ssreflect.case) Ssreflect.simp_tac";
-  (if (a:bool)
-   then ~(if (T:bool) then ~(F:bool) else (F:bool))
-   else if (T:bool) then ~(F:bool) else (F:bool)) =
-  (if if (a:bool) then ~(T:bool) else (T:bool)
-   then ~(F:bool)
-   else (F:bool)) [3]
-    from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"a\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"a\")) Ssreflect.case) Ssreflect.simp_tac";
-  (if (a:bool)
-   then ~(if (T:bool) then ~(c:bool) else (c:bool))
-   else if (T:bool) then ~(c:bool) else (c:bool)) =
-  (if if (a:bool) then ~(T:bool) else (T:bool)
-   then ~(c:bool)
-   else (c:bool)) [4]
-    by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"c\")) Ssreflect.case"),2,3;
-  (if (a:bool)
-   then ~(if (F:bool) then ~(T:bool) else (T:bool))
-   else if (F:bool) then ~(T:bool) else (T:bool)) =
-  (if if (a:bool) then ~(F:bool) else (F:bool)
-   then ~(T:bool)
-   else (T:bool)) [5]
-    from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"a\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"a\")) Ssreflect.case) Ssreflect.simp_tac";
-  (if (a:bool)
-   then ~(if (F:bool) then ~(F:bool) else (F:bool))
-   else if (F:bool) then ~(F:bool) else (F:bool)) =
-  (if if (a:bool) then ~(F:bool) else (F:bool)
-   then ~(F:bool)
-   else (F:bool)) [6]
-    from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"a\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"a\")) Ssreflect.case) Ssreflect.simp_tac";
-  (if (a:bool)
-   then ~(if (F:bool) then ~(c:bool) else (c:bool))
-   else if (F:bool) then ~(c:bool) else (c:bool)) =
-  (if if (a:bool) then ~(F:bool) else (F:bool)
-   then ~(c:bool)
-   else (c:bool)) [7]
-    by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"c\")) Ssreflect.case"),5,6;
-  (if (a:bool)
-   then ~(if (b:bool) then ~(c:bool) else (c:bool))
-   else if (b:bool) then ~(c:bool) else (c:bool)) =
-  (if if (a:bool) then ~(b:bool) else (b:bool)
-   then ~(c:bool)
-   else (c:bool)) [8]
-    by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"b\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"b\")) Ssreflect.case"),4,7;
-qed by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.repeat_tactic 1 9
+  (if a then ~(if true then ~c else c) else if true then ~c else c) <=>
+  (if if a then ~true else true then ~c else c) [first]
+  proof
+    (if a
+     then ~(if true then ~true else true)
+     else if true then ~true else true) <=>
+    (if if a then ~true else true then ~true else true) [first2] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"a\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"a\")) Ssreflect.case) Ssreflect.simp_tac";
+    (if a
+     then ~(if true then ~false else false)
+     else if true then ~false else false) <=>
+    (if if a then ~true else true then ~false else false) [second] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"a\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"a\")) Ssreflect.case) Ssreflect.simp_tac";
+  qed by exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"c\")) Ssreflect.case", first2, second;
+  (if a then ~(if false then ~c else c) else if false then ~c else c) <=>
+  (if if a then ~false else false then ~c else c) [second2]
+  proof
+    (if a
+     then ~(if false then ~true else true)
+     else if false then ~true else true) <=>
+    (if if a then ~false else false then ~true else true) [first3] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"a\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"a\")) Ssreflect.case) Ssreflect.simp_tac";
+    (if a
+     then ~(if false then ~false else false)
+     else if false then ~false else false) <=>
+    (if if a then ~false else false then ~false else false) [second3] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"a\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"a\")) Ssreflect.case) Ssreflect.simp_tac";
+  qed by exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"c\")) Ssreflect.case", first3, second3;
+  (if a then ~(if b then ~c else c) else if b then ~c else c) <=>
+  (if if a then ~b else b then ~c else c) [sufficient] by exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"b\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"b\")) Ssreflect.case", first, second2;
+qed by Ssreflect.repeat_tactic 1 9
   (Ssreflect.use_arg_then2 ("XOR_DEF", [Ssrbool.XOR_DEF])
-     (Ssreflect.thm_tac (Ssreflect.new_rewrite [] [])))),8;
+     (Ssreflect.thm_tac (Ssreflect.new_rewrite [] []))), sufficient;
 |miz});;
 
 (* Lemma addbCA *)
-let addbCA = (Miz3_inline.theorem ~facts:["Ssrbool.XOR_DEF",XOR_DEF] "@binding:Formal_ineqs/lib/ssrbool.hl:659:4:Ssrbool.addbCA:0" {miz|!(a:bool) (b:bool) (c:bool).
-    (XOR:bool->bool->bool) ((XOR:bool->bool->bool) (a:bool) (b:bool))
-    (c:bool) =
-    (XOR:bool->bool->bool) ((XOR:bool->bool->bool) (a:bool) (c:bool))
-    (b:bool) [1]
+let addbCA = (Miz3_inline.theorem ~facts:["Ssrbool.XOR_DEF",XOR_DEF] "@binding:Formal_ineqs/lib/ssrbool.hl:659:4:Ssrbool.addbCA:0" {miz|forall a b c. (a + b) + c <=> (a + c) + b
 proof
-  !(a:bool) (c:bool) (b:bool).
-      (XOR:bool->bool->bool) ((XOR:bool->bool->bool) (a:bool) (b:bool))
-      (c:bool) =
-      (XOR:bool->bool->bool) ((XOR:bool->bool->bool) (a:bool) (c:bool))
-      (b:bool) [2]
+  let a b c be bool;
+  (if if a then ~true else true then ~c else c) <=>
+  (if if a then ~c else c then ~true else true) [first]
   proof
-    let a c b be bool;
-    (if if (a:bool) then ~(T:bool) else (T:bool) then ~(T:bool) else (T:bool)) =
-    (if if (a:bool) then ~(T:bool) else (T:bool) then ~(T:bool) else (T:bool)) [3]
-      by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"a\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"a\")) Ssreflect.case) Ssreflect.simp_tac";
-    (if if (a:bool) then ~(T:bool) else (T:bool) then ~(F:bool) else (F:bool)) =
-    (if if (a:bool) then ~(F:bool) else (F:bool) then ~(T:bool) else (T:bool)) [4]
-      from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"a\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"a\")) Ssreflect.case) Ssreflect.simp_tac";
-    (if if (a:bool) then ~(T:bool) else (T:bool) then ~(c:bool) else (c:bool)) =
-    (if if (a:bool) then ~(c:bool) else (c:bool) then ~(T:bool) else (T:bool)) [5]
-      by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"c\")) Ssreflect.case"),3,4;
-    (if if (a:bool) then ~(F:bool) else (F:bool) then ~(T:bool) else (T:bool)) =
-    (if if (a:bool) then ~(T:bool) else (T:bool) then ~(F:bool) else (F:bool)) [6]
-      from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"a\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"a\")) Ssreflect.case) Ssreflect.simp_tac";
-    (if if (a:bool) then ~(F:bool) else (F:bool) then ~(F:bool) else (F:bool)) =
-    (if if (a:bool) then ~(F:bool) else (F:bool) then ~(F:bool) else (F:bool)) [7]
-      from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"a\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"a\")) Ssreflect.case) Ssreflect.simp_tac";
-    (if if (a:bool) then ~(F:bool) else (F:bool) then ~(c:bool) else (c:bool)) =
-    (if if (a:bool) then ~(c:bool) else (c:bool) then ~(F:bool) else (F:bool)) [8]
-      by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"c\")) Ssreflect.case"),6,7;
-    (if if (a:bool) then ~(b:bool) else (b:bool) then ~(c:bool) else (c:bool)) =
-    (if if (a:bool) then ~(c:bool) else (c:bool) then ~(b:bool) else (b:bool)) [9]
-      by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"b\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"b\")) Ssreflect.case"),5,8;
-  qed by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.repeat_tactic 1 9
+    (if if a then ~true else true then ~true else true) <=>
+    (if if a then ~true else true then ~true else true) [first2] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"a\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"a\")) Ssreflect.case) Ssreflect.simp_tac";
+    (if if a then ~true else true then ~false else false) <=>
+    (if if a then ~false else false then ~true else true) [second] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"a\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"a\")) Ssreflect.case) Ssreflect.simp_tac";
+  qed by exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"c\")) Ssreflect.case", first2, second;
+  (if if a then ~false else false then ~c else c) <=>
+  (if if a then ~c else c then ~false else false) [second2]
+  proof
+    (if if a then ~false else false then ~true else true) <=>
+    (if if a then ~true else true then ~false else false) [first3] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"a\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"a\")) Ssreflect.case) Ssreflect.simp_tac";
+    (if if a then ~false else false then ~false else false) <=>
+    (if if a then ~false else false then ~false else false) [second3] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"a\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"a\")) Ssreflect.case) Ssreflect.simp_tac";
+  qed by exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"c\")) Ssreflect.case", first3, second3;
+  (if if a then ~b else b then ~c else c) <=>
+  (if if a then ~c else c then ~b else b) [sufficient] by exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"b\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"b\")) Ssreflect.case", first, second2;
+qed by Ssreflect.repeat_tactic 1 9
   (Ssreflect.use_arg_then2 ("XOR_DEF", [Ssrbool.XOR_DEF])
-     (Ssreflect.thm_tac (Ssreflect.new_rewrite [] [])))),9;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPLICATE_TAC 3 GEN_TAC),2;
+     (Ssreflect.thm_tac (Ssreflect.new_rewrite [] []))), sufficient;
 |miz});;
 
 (* Lemma addbAC *)
-let addbAC = (Miz3_inline.theorem ~facts:["Ssrbool.XOR_DEF",XOR_DEF] "@binding:Formal_ineqs/lib/ssrbool.hl:666:4:Ssrbool.addbAC:0" {miz|!(a:bool) (b:bool) (c:bool).
-    (XOR:bool->bool->bool) (a:bool)
-    ((XOR:bool->bool->bool) (b:bool) (c:bool)) =
-    (XOR:bool->bool->bool) (b:bool)
-    ((XOR:bool->bool->bool) (a:bool) (c:bool)) [1]
+let addbAC = (Miz3_inline.theorem ~facts:["Ssrbool.XOR_DEF",XOR_DEF] "@binding:Formal_ineqs/lib/ssrbool.hl:666:4:Ssrbool.addbAC:0" {miz|forall a b c. a + b + c <=> b + a + c
 proof
-  !(b:bool) (a:bool) (c:bool).
-      (XOR:bool->bool->bool) (a:bool)
-      ((XOR:bool->bool->bool) (b:bool) (c:bool)) =
-      (XOR:bool->bool->bool) (b:bool)
-      ((XOR:bool->bool->bool) (a:bool) (c:bool)) [2]
+  let a b c be bool;
+  (if a then ~(if true then ~c else c) else if true then ~c else c) <=>
+  (if true then ~(if a then ~c else c) else if a then ~c else c) [first]
   proof
-    let b a c be bool;
-    (if (a:bool)
-     then ~(if (T:bool) then ~(T:bool) else (T:bool))
-     else if (T:bool) then ~(T:bool) else (T:bool)) =
-    (if (T:bool)
-     then ~(if (a:bool) then ~(T:bool) else (T:bool))
-     else if (a:bool) then ~(T:bool) else (T:bool)) [3]
-      by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"a\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"a\")) Ssreflect.case) Ssreflect.simp_tac";
-    (if (a:bool)
-     then ~(if (T:bool) then ~(F:bool) else (F:bool))
-     else if (T:bool) then ~(F:bool) else (F:bool)) =
-    (if (T:bool)
-     then ~(if (a:bool) then ~(F:bool) else (F:bool))
-     else if (a:bool) then ~(F:bool) else (F:bool)) [4]
-      from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"a\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"a\")) Ssreflect.case) Ssreflect.simp_tac";
-    (if (a:bool)
-     then ~(if (T:bool) then ~(c:bool) else (c:bool))
-     else if (T:bool) then ~(c:bool) else (c:bool)) =
-    (if (T:bool)
-     then ~(if (a:bool) then ~(c:bool) else (c:bool))
-     else if (a:bool) then ~(c:bool) else (c:bool)) [5]
-      by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"c\")) Ssreflect.case"),3,4;
-    (if (a:bool)
-     then ~(if (F:bool) then ~(T:bool) else (T:bool))
-     else if (F:bool) then ~(T:bool) else (T:bool)) =
-    (if (F:bool)
-     then ~(if (a:bool) then ~(T:bool) else (T:bool))
-     else if (a:bool) then ~(T:bool) else (T:bool)) [6]
-      from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"a\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"a\")) Ssreflect.case) Ssreflect.simp_tac";
-    (if (a:bool)
-     then ~(if (F:bool) then ~(F:bool) else (F:bool))
-     else if (F:bool) then ~(F:bool) else (F:bool)) =
-    (if (F:bool)
-     then ~(if (a:bool) then ~(F:bool) else (F:bool))
-     else if (a:bool) then ~(F:bool) else (F:bool)) [7]
-      from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"a\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"a\")) Ssreflect.case) Ssreflect.simp_tac";
-    (if (a:bool)
-     then ~(if (F:bool) then ~(c:bool) else (c:bool))
-     else if (F:bool) then ~(c:bool) else (c:bool)) =
-    (if (F:bool)
-     then ~(if (a:bool) then ~(c:bool) else (c:bool))
-     else if (a:bool) then ~(c:bool) else (c:bool)) [8]
-      by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"c\")) Ssreflect.case"),6,7;
-    (if (a:bool)
-     then ~(if (b:bool) then ~(c:bool) else (c:bool))
-     else if (b:bool) then ~(c:bool) else (c:bool)) =
-    (if (b:bool)
-     then ~(if (a:bool) then ~(c:bool) else (c:bool))
-     else if (a:bool) then ~(c:bool) else (c:bool)) [9]
-      by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"b\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"b\")) Ssreflect.case"),5,8;
-  qed by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.repeat_tactic 1 9
+    (if a
+     then ~(if true then ~true else true)
+     else if true then ~true else true) <=>
+    (if true
+     then ~(if a then ~true else true)
+     else if a then ~true else true) [first2] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"a\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"a\")) Ssreflect.case) Ssreflect.simp_tac";
+    (if a
+     then ~(if true then ~false else false)
+     else if true then ~false else false) <=>
+    (if true
+     then ~(if a then ~false else false)
+     else if a then ~false else false) [second] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"a\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"a\")) Ssreflect.case) Ssreflect.simp_tac";
+  qed by exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"c\")) Ssreflect.case", first2, second;
+  (if a then ~(if false then ~c else c) else if false then ~c else c) <=>
+  (if false then ~(if a then ~c else c) else if a then ~c else c) [second2]
+  proof
+    (if a
+     then ~(if false then ~true else true)
+     else if false then ~true else true) <=>
+    (if false
+     then ~(if a then ~true else true)
+     else if a then ~true else true) [first3] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"a\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"a\")) Ssreflect.case) Ssreflect.simp_tac";
+    (if a
+     then ~(if false then ~false else false)
+     else if false then ~false else false) <=>
+    (if false
+     then ~(if a then ~false else false)
+     else if a then ~false else false) [second3] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"a\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"a\")) Ssreflect.case) Ssreflect.simp_tac";
+  qed by exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"c\")) Ssreflect.case", first3, second3;
+  (if a then ~(if b then ~c else c) else if b then ~c else c) <=>
+  (if b then ~(if a then ~c else c) else if a then ~c else c) [sufficient] by exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"b\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"b\")) Ssreflect.case", first, second2;
+qed by Ssreflect.repeat_tactic 1 9
   (Ssreflect.use_arg_then2 ("XOR_DEF", [Ssrbool.XOR_DEF])
-     (Ssreflect.thm_tac (Ssreflect.new_rewrite [] [])))),9;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPLICATE_TAC 3 GEN_TAC),2;
+     (Ssreflect.thm_tac (Ssreflect.new_rewrite [] []))), sufficient;
 |miz});;
 
 (* Lemma andb_addl *)
-let andb_addl = (Miz3_inline.theorem ~facts:["Ssrbool.XOR_DEF",XOR_DEF] "@binding:Formal_ineqs/lib/ssrbool.hl:673:4:Ssrbool.andb_addl:0" {miz|!(a:bool) (b:bool) (c:bool).
-    ((XOR:bool->bool->bool) (a:bool) (b:bool) /\ (c:bool)) =
-    (XOR:bool->bool->bool) ((a:bool) /\ (c:bool))
-    ((b:bool) /\ (c:bool)) [1]
+let andb_addl = (Miz3_inline.theorem ~facts:["Ssrbool.XOR_DEF",XOR_DEF] "@binding:Formal_ineqs/lib/ssrbool.hl:673:4:Ssrbool.andb_addl:0" {miz|forall a b c. a + b /\ c <=> (a /\ c) + (b /\ c)
 proof
   let a b c be bool;
-  ((if (a:bool) then ~(T:bool) else (T:bool)) /\ (T:bool)) =
-  (if (a:bool) /\ (T:bool)
-   then ~((T:bool) /\ (T:bool))
-   else (T:bool) /\ (T:bool)) [2]
-    by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"a\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"a\")) Ssreflect.case) Ssreflect.simp_tac";
-  ((if (a:bool) then ~(T:bool) else (T:bool)) /\ (F:bool)) =
-  (if (a:bool) /\ (F:bool)
-   then ~((T:bool) /\ (F:bool))
-   else (T:bool) /\ (F:bool)) [3]
-    from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"a\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"a\")) Ssreflect.case) Ssreflect.simp_tac";
-  ((if (a:bool) then ~(T:bool) else (T:bool)) /\ (c:bool)) =
-  (if (a:bool) /\ (c:bool)
-   then ~((T:bool) /\ (c:bool))
-   else (T:bool) /\ (c:bool)) [4]
-    by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"c\")) Ssreflect.case"),2,3;
-  ((if (a:bool) then ~(F:bool) else (F:bool)) /\ (T:bool)) =
-  (if (a:bool) /\ (T:bool)
-   then ~((F:bool) /\ (T:bool))
-   else (F:bool) /\ (T:bool)) [5]
-    from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"a\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"a\")) Ssreflect.case) Ssreflect.simp_tac";
-  ((if (a:bool) then ~(F:bool) else (F:bool)) /\ (F:bool)) =
-  (if (a:bool) /\ (F:bool)
-   then ~((F:bool) /\ (F:bool))
-   else (F:bool) /\ (F:bool)) [6]
-    from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"a\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"a\")) Ssreflect.case) Ssreflect.simp_tac";
-  ((if (a:bool) then ~(F:bool) else (F:bool)) /\ (c:bool)) =
-  (if (a:bool) /\ (c:bool)
-   then ~((F:bool) /\ (c:bool))
-   else (F:bool) /\ (c:bool)) [7]
-    by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"c\")) Ssreflect.case"),5,6;
-  ((if (a:bool) then ~(b:bool) else (b:bool)) /\ (c:bool)) =
-  (if (a:bool) /\ (c:bool)
-   then ~((b:bool) /\ (c:bool))
-   else (b:bool) /\ (c:bool)) [8]
-    by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"b\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"b\")) Ssreflect.case"),4,7;
-qed by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.repeat_tactic 1 9
+  (if a then ~true else true) /\ c <=>
+  (if a /\ c then ~(true /\ c) else true /\ c) [first]
+  proof
+    (if a then ~true else true) /\ true <=>
+    (if a /\ true then ~(true /\ true) else true /\ true) [first2] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"a\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"a\")) Ssreflect.case) Ssreflect.simp_tac";
+    (if a then ~true else true) /\ false <=>
+    (if a /\ false then ~(true /\ false) else true /\ false) [second] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"a\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"a\")) Ssreflect.case) Ssreflect.simp_tac";
+  qed by exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"c\")) Ssreflect.case", first2, second;
+  (if a then ~false else false) /\ c <=>
+  (if a /\ c then ~(false /\ c) else false /\ c) [second2]
+  proof
+    (if a then ~false else false) /\ true <=>
+    (if a /\ true then ~(false /\ true) else false /\ true) [first3] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"a\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"a\")) Ssreflect.case) Ssreflect.simp_tac";
+    (if a then ~false else false) /\ false <=>
+    (if a /\ false then ~(false /\ false) else false /\ false) [second3] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"a\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"a\")) Ssreflect.case) Ssreflect.simp_tac";
+  qed by exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"c\")) Ssreflect.case", first3, second3;
+  (if a then ~b else b) /\ c <=> (if a /\ c then ~(b /\ c) else b /\ c) [sufficient] by exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"b\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"b\")) Ssreflect.case", first, second2;
+qed by Ssreflect.repeat_tactic 1 9
   (Ssreflect.use_arg_then2 ("XOR_DEF", [Ssrbool.XOR_DEF])
-     (Ssreflect.thm_tac (Ssreflect.new_rewrite [] [])))),8;
+     (Ssreflect.thm_tac (Ssreflect.new_rewrite [] []))), sufficient;
 |miz});;
 
 (* Lemma andb_addr *)
-let andb_addr = (Miz3_inline.theorem ~facts:["Ssrbool.XOR_DEF",XOR_DEF] "@binding:Formal_ineqs/lib/ssrbool.hl:680:4:Ssrbool.andb_addr:0" {miz|!(a:bool) (b:bool) (c:bool).
-    ((a:bool) /\ (XOR:bool->bool->bool) (b:bool) (c:bool)) =
-    (XOR:bool->bool->bool) ((a:bool) /\ (b:bool))
-    ((a:bool) /\ (c:bool)) [1]
+let andb_addr = (Miz3_inline.theorem ~facts:["Ssrbool.XOR_DEF",XOR_DEF] "@binding:Formal_ineqs/lib/ssrbool.hl:680:4:Ssrbool.andb_addr:0" {miz|forall a b c. a /\ b + c <=> (a /\ b) + (a /\ c)
 proof
-  !(b:bool) (a:bool) (c:bool).
-      ((a:bool) /\ (XOR:bool->bool->bool) (b:bool) (c:bool)) =
-      (XOR:bool->bool->bool) ((a:bool) /\ (b:bool))
-      ((a:bool) /\ (c:bool)) [2]
+  let a b c be bool;
+  a /\ (if true then ~c else c) <=>
+  (if a /\ true then ~(a /\ c) else a /\ c) [first]
   proof
-    let b a c be bool;
-    ((a:bool) /\ (if (T:bool) then ~(T:bool) else (T:bool))) =
-    (if (a:bool) /\ (T:bool)
-     then ~((a:bool) /\ (T:bool))
-     else (a:bool) /\ (T:bool)) [3]
-      by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"a\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"a\")) Ssreflect.case) Ssreflect.simp_tac";
-    ((a:bool) /\ (if (T:bool) then ~(F:bool) else (F:bool))) =
-    (if (a:bool) /\ (T:bool)
-     then ~((a:bool) /\ (F:bool))
-     else (a:bool) /\ (F:bool)) [4]
-      from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"a\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"a\")) Ssreflect.case) Ssreflect.simp_tac";
-    ((a:bool) /\ (if (T:bool) then ~(c:bool) else (c:bool))) =
-    (if (a:bool) /\ (T:bool)
-     then ~((a:bool) /\ (c:bool))
-     else (a:bool) /\ (c:bool)) [5]
-      by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"c\")) Ssreflect.case"),3,4;
-    ((a:bool) /\ (if (F:bool) then ~(T:bool) else (T:bool))) =
-    (if (a:bool) /\ (F:bool)
-     then ~((a:bool) /\ (T:bool))
-     else (a:bool) /\ (T:bool)) [6]
-      from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"a\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"a\")) Ssreflect.case) Ssreflect.simp_tac";
-    ((a:bool) /\ (if (F:bool) then ~(F:bool) else (F:bool))) =
-    (if (a:bool) /\ (F:bool)
-     then ~((a:bool) /\ (F:bool))
-     else (a:bool) /\ (F:bool)) [7]
-      from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"a\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"a\")) Ssreflect.case) Ssreflect.simp_tac";
-    ((a:bool) /\ (if (F:bool) then ~(c:bool) else (c:bool))) =
-    (if (a:bool) /\ (F:bool)
-     then ~((a:bool) /\ (c:bool))
-     else (a:bool) /\ (c:bool)) [8]
-      by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"c\")) Ssreflect.case"),6,7;
-    ((a:bool) /\ (if (b:bool) then ~(c:bool) else (c:bool))) =
-    (if (a:bool) /\ (b:bool)
-     then ~((a:bool) /\ (c:bool))
-     else (a:bool) /\ (c:bool)) [9]
-      by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"b\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"b\")) Ssreflect.case"),5,8;
-  qed by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.repeat_tactic 1 9
+    a /\ (if true then ~true else true) <=>
+    (if a /\ true then ~(a /\ true) else a /\ true) [first2] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"a\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"a\")) Ssreflect.case) Ssreflect.simp_tac";
+    a /\ (if true then ~false else false) <=>
+    (if a /\ true then ~(a /\ false) else a /\ false) [second] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"a\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"a\")) Ssreflect.case) Ssreflect.simp_tac";
+  qed by exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"c\")) Ssreflect.case", first2, second;
+  a /\ (if false then ~c else c) <=>
+  (if a /\ false then ~(a /\ c) else a /\ c) [second2]
+  proof
+    a /\ (if false then ~true else true) <=>
+    (if a /\ false then ~(a /\ true) else a /\ true) [first3] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"a\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"a\")) Ssreflect.case) Ssreflect.simp_tac";
+    a /\ (if false then ~false else false) <=>
+    (if a /\ false then ~(a /\ false) else a /\ false) [second3] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"a\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"a\")) Ssreflect.case) Ssreflect.simp_tac";
+  qed by exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"c\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"c\")) Ssreflect.case", first3, second3;
+  a /\ (if b then ~c else c) <=> (if a /\ b then ~(a /\ c) else a /\ c) [sufficient] by exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"b\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"b\")) Ssreflect.case", first, second2;
+qed by Ssreflect.repeat_tactic 1 9
   (Ssreflect.use_arg_then2 ("XOR_DEF", [Ssrbool.XOR_DEF])
-     (Ssreflect.thm_tac (Ssreflect.new_rewrite [] [])))),9;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPLICATE_TAC 3 GEN_TAC),2;
+     (Ssreflect.thm_tac (Ssreflect.new_rewrite [] []))), sufficient;
 |miz});;
 
 (* Lemma addKb *)
-let addKb = (Miz3_inline.theorem ~facts:["Ssrbool.XOR_DEF",XOR_DEF] "@binding:Formal_ineqs/lib/ssrbool.hl:687:4:Ssrbool.addKb:0" {miz|!(x:bool) (y:bool).
-    (XOR:bool->bool->bool) (x:bool)
-    ((XOR:bool->bool->bool) (x:bool) (y:bool)) =
-    (y:bool) [1]
+let addKb = (Miz3_inline.theorem ~facts:["Ssrbool.XOR_DEF",XOR_DEF] "@binding:Formal_ineqs/lib/ssrbool.hl:687:4:Ssrbool.addKb:0" {miz|forall x y. x + x + y <=> y
 proof
   let x y be bool;
-  (if (T:bool)
-   then ~(if (T:bool) then ~(y:bool) else (y:bool))
-   else if (T:bool) then ~(y:bool) else (y:bool)) =
-  (y:bool) [2]
-    by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"y\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"y\")) Ssreflect.case) Ssreflect.simp_tac";
-  (if (F:bool)
-   then ~(if (F:bool) then ~(y:bool) else (y:bool))
-   else if (F:bool) then ~(y:bool) else (y:bool)) =
-  (y:bool) [3]
-    from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"y\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"y\")) Ssreflect.case) Ssreflect.simp_tac";
-  (if (x:bool)
-   then ~(if (x:bool) then ~(y:bool) else (y:bool))
-   else if (x:bool) then ~(y:bool) else (y:bool)) =
-  (y:bool) [4]
-    by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"x\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"x\")) Ssreflect.case"),2,3;
-qed by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.repeat_tactic 1 9
+  (if true then ~(if true then ~y else y) else if true then ~y else y) <=>
+  y [first] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"y\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"y\")) Ssreflect.case) Ssreflect.simp_tac";
+  (if false then ~(if false then ~y else y) else if false then ~y else y) <=>
+  y [second] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"y\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"y\")) Ssreflect.case) Ssreflect.simp_tac";
+  (if x then ~(if x then ~y else y) else if x then ~y else y) <=> y [sufficient] by exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"x\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"x\")) Ssreflect.case", first, second;
+qed by Ssreflect.repeat_tactic 1 9
   (Ssreflect.use_arg_then2 ("XOR_DEF", [Ssrbool.XOR_DEF])
-     (Ssreflect.thm_tac (Ssreflect.new_rewrite [] [])))),4;
+     (Ssreflect.thm_tac (Ssreflect.new_rewrite [] []))), sufficient;
 |miz});;
 
 (* Lemma addbK *)
-let addbK = (Miz3_inline.theorem ~facts:["Ssrbool.XOR_DEF",XOR_DEF] "@binding:Formal_ineqs/lib/ssrbool.hl:694:4:Ssrbool.addbK:0" {miz|!(x:bool) (y:bool).
-    (XOR:bool->bool->bool) ((XOR:bool->bool->bool) (y:bool) (x:bool))
-    (x:bool) =
-    (y:bool) [1]
+let addbK = (Miz3_inline.theorem ~facts:["Ssrbool.XOR_DEF",XOR_DEF] "@binding:Formal_ineqs/lib/ssrbool.hl:694:4:Ssrbool.addbK:0" {miz|forall x y. (y + x) + x <=> y
 proof
   let x y be bool;
-  (if if (y:bool) then ~(T:bool) else (T:bool)
-   then ~(T:bool)
-   else (T:bool)) =
-  (y:bool) [2]
-    by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"y\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"y\")) Ssreflect.case) Ssreflect.simp_tac";
-  (if if (y:bool) then ~(F:bool) else (F:bool)
-   then ~(F:bool)
-   else (F:bool)) =
-  (y:bool) [3]
-    from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"y\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"y\")) Ssreflect.case) Ssreflect.simp_tac";
-  (if if (y:bool) then ~(x:bool) else (x:bool)
-   then ~(x:bool)
-   else (x:bool)) =
-  (y:bool) [4]
-    by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"x\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"x\")) Ssreflect.case"),2,3;
-qed by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.repeat_tactic 1 9
+  (if if y then ~true else true then ~true else true) <=> y [first] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"y\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"y\")) Ssreflect.case) Ssreflect.simp_tac";
+  (if if y then ~false else false then ~false else false) <=> y [second] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"y\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"y\")) Ssreflect.case) Ssreflect.simp_tac";
+  (if if y then ~x else x then ~x else x) <=> y [sufficient] by exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"x\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"x\")) Ssreflect.case", first, second;
+qed by Ssreflect.repeat_tactic 1 9
   (Ssreflect.use_arg_then2 ("XOR_DEF", [Ssrbool.XOR_DEF])
-     (Ssreflect.thm_tac (Ssreflect.new_rewrite [] [])))),4;
+     (Ssreflect.thm_tac (Ssreflect.new_rewrite [] []))), sufficient;
 |miz});;
 
 (* Lemma addIb *)
-let addIb = (Miz3_inline.theorem ~facts:["Ssrbool.XOR_DEF",XOR_DEF] "@binding:Formal_ineqs/lib/ssrbool.hl:701:4:Ssrbool.addIb:0" {miz|!(x:bool) (y1:bool) (y2:bool).
-    (XOR:bool->bool->bool) (y1:bool) (x:bool) =
-    (XOR:bool->bool->bool) (y2:bool) (x:bool)
-    ==> (y1:bool) = (y2:bool) [1]
+let addIb = (Miz3_inline.theorem ~facts:["Ssrbool.XOR_DEF",XOR_DEF] "@binding:Formal_ineqs/lib/ssrbool.hl:701:4:Ssrbool.addIb:0" {miz|forall x y1 y2. (y1 + x <=> y2 + x) ==> (y1 <=> y2)
 proof
   let x y1 y2 be bool;
-  (if (T:bool) then ~(x:bool) else (x:bool)) =
-  (if (T:bool) then ~(x:bool) else (x:bool))
-  ==> (T:bool) = (T:bool) [2]
-    by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"x\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"x\")) Ssreflect.case) Ssreflect.simp_tac";
-  (if (T:bool) then ~(x:bool) else (x:bool)) =
-  (if (F:bool) then ~(x:bool) else (x:bool))
-  ==> (T:bool) = (F:bool) [3]
-    from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"x\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"x\")) Ssreflect.case) Ssreflect.simp_tac";
-  (if (T:bool) then ~(x:bool) else (x:bool)) =
-  (if (y2:bool) then ~(x:bool) else (x:bool))
-  ==> (T:bool) = (y2:bool) [4]
-    by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"y2\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"y2\")) Ssreflect.case"),2,3;
-  (if (F:bool) then ~(x:bool) else (x:bool)) =
-  (if (T:bool) then ~(x:bool) else (x:bool))
-  ==> (F:bool) = (T:bool) [5]
-    from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"x\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"x\")) Ssreflect.case) Ssreflect.simp_tac";
-  (if (F:bool) then ~(x:bool) else (x:bool)) =
-  (if (F:bool) then ~(x:bool) else (x:bool))
-  ==> (F:bool) = (F:bool) [6]
-    from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"x\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"x\")) Ssreflect.case) Ssreflect.simp_tac";
-  (if (F:bool) then ~(x:bool) else (x:bool)) =
-  (if (y2:bool) then ~(x:bool) else (x:bool))
-  ==> (F:bool) = (y2:bool) [7]
-    by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"y2\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"y2\")) Ssreflect.case"),5,6;
-  (if (y1:bool) then ~(x:bool) else (x:bool)) =
-  (if (y2:bool) then ~(x:bool) else (x:bool))
-  ==> (y1:bool) = (y2:bool) [8]
-    by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"y1\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"y1\")) Ssreflect.case"),4,7;
-qed by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.repeat_tactic 1 9
+  ((if true then ~x else x) <=> (if y2 then ~x else x)) ==> (true <=> y2) [first]
+  proof
+    ((if true then ~x else x) <=> (if true then ~x else x))
+    ==> (true <=> true) [first2] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"x\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"x\")) Ssreflect.case) Ssreflect.simp_tac";
+    ((if true then ~x else x) <=> (if false then ~x else x))
+    ==> (true <=> false) [second] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"x\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"x\")) Ssreflect.case) Ssreflect.simp_tac";
+  qed by exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"y2\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"y2\")) Ssreflect.case", first2, second;
+  ((if false then ~x else x) <=> (if y2 then ~x else x))
+  ==> (false <=> y2) [second2]
+  proof
+    ((if false then ~x else x) <=> (if true then ~x else x))
+    ==> (false <=> true) [first3] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"x\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"x\")) Ssreflect.case) Ssreflect.simp_tac";
+    ((if false then ~x else x) <=> (if false then ~x else x))
+    ==> (false <=> false) [second3] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"x\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"x\")) Ssreflect.case) Ssreflect.simp_tac";
+  qed by exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"y2\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"y2\")) Ssreflect.case", first3, second3;
+  ((if y1 then ~x else x) <=> (if y2 then ~x else x)) ==> (y1 <=> y2) [sufficient] by exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"y1\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"y1\")) Ssreflect.case", first, second2;
+qed by Ssreflect.repeat_tactic 1 9
   (Ssreflect.use_arg_then2 ("XOR_DEF", [Ssrbool.XOR_DEF])
-     (Ssreflect.thm_tac (Ssreflect.new_rewrite [] [])))),8;
+     (Ssreflect.thm_tac (Ssreflect.new_rewrite [] []))), sufficient;
 |miz});;
 
 (* Lemma addbI *)
-let addbI = (Miz3_inline.theorem ~facts:["Ssrbool.XOR_DEF",XOR_DEF] "@binding:Formal_ineqs/lib/ssrbool.hl:708:4:Ssrbool.addbI:0" {miz|!(x:bool) (y1:bool) (y2:bool).
-    (XOR:bool->bool->bool) (x:bool) (y1:bool) =
-    (XOR:bool->bool->bool) (x:bool) (y2:bool)
-    ==> (y1:bool) = (y2:bool) [1]
+let addbI = (Miz3_inline.theorem ~facts:["Ssrbool.XOR_DEF",XOR_DEF] "@binding:Formal_ineqs/lib/ssrbool.hl:708:4:Ssrbool.addbI:0" {miz|forall x y1 y2. (x + y1 <=> x + y2) ==> (y1 <=> y2)
 proof
   let x y1 y2 be bool;
-  (if (T:bool) then ~(T:bool) else (T:bool)) =
-  (if (T:bool) then ~(y2:bool) else (y2:bool))
-  ==> (T:bool) = (y2:bool) [2]
-    by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"y2\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"y2\")) Ssreflect.case) Ssreflect.simp_tac";
-  (if (T:bool) then ~(F:bool) else (F:bool)) =
-  (if (T:bool) then ~(y2:bool) else (y2:bool))
-  ==> (F:bool) = (y2:bool) [3]
-    from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"y2\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"y2\")) Ssreflect.case) Ssreflect.simp_tac";
-  (if (T:bool) then ~(y1:bool) else (y1:bool)) =
-  (if (T:bool) then ~(y2:bool) else (y2:bool))
-  ==> (y1:bool) = (y2:bool) [4]
-    by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"y1\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"y1\")) Ssreflect.case"),2,3;
-  (if (F:bool) then ~(T:bool) else (T:bool)) =
-  (if (F:bool) then ~(y2:bool) else (y2:bool))
-  ==> (T:bool) = (y2:bool) [5]
-    from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"y2\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"y2\")) Ssreflect.case) Ssreflect.simp_tac";
-  (if (F:bool) then ~(F:bool) else (F:bool)) =
-  (if (F:bool) then ~(y2:bool) else (y2:bool))
-  ==> (F:bool) = (y2:bool) [6]
-    from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"y2\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"y2\")) Ssreflect.case) Ssreflect.simp_tac";
-  (if (F:bool) then ~(y1:bool) else (y1:bool)) =
-  (if (F:bool) then ~(y2:bool) else (y2:bool))
-  ==> (y1:bool) = (y2:bool) [7]
-    by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"y1\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"y1\")) Ssreflect.case"),5,6;
-  (if (x:bool) then ~(y1:bool) else (y1:bool)) =
-  (if (x:bool) then ~(y2:bool) else (y2:bool))
-  ==> (y1:bool) = (y2:bool) [8]
-    by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"x\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"x\")) Ssreflect.case"),4,7;
-qed by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.repeat_tactic 1 9
+  ((if true then ~y1 else y1) <=> (if true then ~y2 else y2))
+  ==> (y1 <=> y2) [first]
+  proof
+    ((if true then ~true else true) <=> (if true then ~y2 else y2))
+    ==> (true <=> y2) [first2] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"y2\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"y2\")) Ssreflect.case) Ssreflect.simp_tac";
+    ((if true then ~false else false) <=> (if true then ~y2 else y2))
+    ==> (false <=> y2) [second] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"y2\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"y2\")) Ssreflect.case) Ssreflect.simp_tac";
+  qed by exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"y1\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"y1\")) Ssreflect.case", first2, second;
+  ((if false then ~y1 else y1) <=> (if false then ~y2 else y2))
+  ==> (y1 <=> y2) [second2]
+  proof
+    ((if false then ~true else true) <=> (if false then ~y2 else y2))
+    ==> (true <=> y2) [first3] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"y2\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"y2\")) Ssreflect.case) Ssreflect.simp_tac";
+    ((if false then ~false else false) <=> (if false then ~y2 else y2))
+    ==> (false <=> y2) [second3] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"y2\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"y2\")) Ssreflect.case) Ssreflect.simp_tac";
+  qed by exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"y1\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"y1\")) Ssreflect.case", first3, second3;
+  ((if x then ~y1 else y1) <=> (if x then ~y2 else y2)) ==> (y1 <=> y2) [sufficient] by exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"x\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"x\")) Ssreflect.case", first, second2;
+qed by Ssreflect.repeat_tactic 1 9
   (Ssreflect.use_arg_then2 ("XOR_DEF", [Ssrbool.XOR_DEF])
-     (Ssreflect.thm_tac (Ssreflect.new_rewrite [] [])))),8;
+     (Ssreflect.thm_tac (Ssreflect.new_rewrite [] []))), sufficient;
 |miz});;
 
 (* Lemma addTb *)
@@ -1774,53 +1164,36 @@ qed by (Ssreflect.use_arg_then2 ("XOR_DEF", [Ssrbool.XOR_DEF])
 |miz});;
 
 (* Lemma addbT *)
-let addbT = (Miz3_inline.theorem ~facts:["Ssrbool.XOR_DEF",XOR_DEF] "@binding:Formal_ineqs/lib/ssrbool.hl:722:4:Ssrbool.addbT:0" {miz|!(b:bool). (XOR:bool->bool->bool) (b:bool) (T:bool) = ~(b:bool) [1]
+let addbT = (Miz3_inline.theorem ~facts:["Ssrbool.XOR_DEF",XOR_DEF] "@binding:Formal_ineqs/lib/ssrbool.hl:722:4:Ssrbool.addbT:0" {miz|forall b. b + true <=> ~b
 proof
   let b be bool;
-  (if (b:bool) then ~(T:bool) else (T:bool)) = ~(b:bool) [2]
-    by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"b\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"b\")) Ssreflect.case) Ssreflect.simp_tac";
-qed by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("XOR_DEF", [Ssrbool.XOR_DEF])
-  (Ssreflect.thm_tac (Ssreflect.new_rewrite [] []))),2;
+  (if b then ~true else true) <=> ~b [sufficient] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"b\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"b\")) Ssreflect.case) Ssreflect.simp_tac";
+qed by Ssreflect.use_arg_then2 ("XOR_DEF", [Ssrbool.XOR_DEF])
+  (Ssreflect.thm_tac (Ssreflect.new_rewrite [] [])), sufficient;
 |miz});;
 
 (* Lemma addbN *)
-let addbN = (Miz3_inline.theorem ~facts:["Ssrbool.XOR_DEF",XOR_DEF] "@binding:Formal_ineqs/lib/ssrbool.hl:729:4:Ssrbool.addbN:0" {miz|!(a:bool) (b:bool).
-    (XOR:bool->bool->bool) (a:bool) (~(b:bool)) =
-    ~(XOR:bool->bool->bool) (a:bool) (b:bool) [1]
+let addbN = (Miz3_inline.theorem ~facts:["Ssrbool.XOR_DEF",XOR_DEF] "@binding:Formal_ineqs/lib/ssrbool.hl:729:4:Ssrbool.addbN:0" {miz|forall a b. a + ~b <=> ~(a + b)
 proof
   let a b be bool;
-  (if (T:bool) then ~ ~(b:bool) else ~(b:bool)) =
-  ~(if (T:bool) then ~(b:bool) else (b:bool)) [2]
-    by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"b\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"b\")) Ssreflect.case) Ssreflect.simp_tac";
-  (if (F:bool) then ~ ~(b:bool) else ~(b:bool)) =
-  ~(if (F:bool) then ~(b:bool) else (b:bool)) [3]
-    from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"b\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"b\")) Ssreflect.case) Ssreflect.simp_tac";
-  (if (a:bool) then ~ ~(b:bool) else ~(b:bool)) =
-  ~(if (a:bool) then ~(b:bool) else (b:bool)) [4]
-    by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"a\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"a\")) Ssreflect.case"),2,3;
-qed by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.repeat_tactic 1 9
+  (if true then ~ ~b else ~b) <=> ~(if true then ~b else b) [first] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"b\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"b\")) Ssreflect.case) Ssreflect.simp_tac";
+  (if false then ~ ~b else ~b) <=> ~(if false then ~b else b) [second] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"b\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"b\")) Ssreflect.case) Ssreflect.simp_tac";
+  (if a then ~ ~b else ~b) <=> ~(if a then ~b else b) [sufficient] by exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"a\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"a\")) Ssreflect.case", first, second;
+qed by Ssreflect.repeat_tactic 1 9
   (Ssreflect.use_arg_then2 ("XOR_DEF", [Ssrbool.XOR_DEF])
-     (Ssreflect.thm_tac (Ssreflect.new_rewrite [] [])))),4;
+     (Ssreflect.thm_tac (Ssreflect.new_rewrite [] []))), sufficient;
 |miz});;
 
 (* Lemma addNb *)
-let addNb = (Miz3_inline.theorem ~facts:["Ssrbool.XOR_DEF",XOR_DEF] "@binding:Formal_ineqs/lib/ssrbool.hl:736:4:Ssrbool.addNb:0" {miz|!(a:bool) (b:bool).
-    (XOR:bool->bool->bool) (~(a:bool)) (b:bool) =
-    ~(XOR:bool->bool->bool) (a:bool) (b:bool) [1]
+let addNb = (Miz3_inline.theorem ~facts:["Ssrbool.XOR_DEF",XOR_DEF] "@binding:Formal_ineqs/lib/ssrbool.hl:736:4:Ssrbool.addNb:0" {miz|forall a b. ~a + b <=> ~(a + b)
 proof
   let a b be bool;
-  (if ~(T:bool) then ~(b:bool) else (b:bool)) =
-  ~(if (T:bool) then ~(b:bool) else (b:bool)) [2]
-    by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"b\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"b\")) Ssreflect.case) Ssreflect.simp_tac";
-  (if ~(F:bool) then ~(b:bool) else (b:bool)) =
-  ~(if (F:bool) then ~(b:bool) else (b:bool)) [3]
-    from exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"b\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"b\")) Ssreflect.case) Ssreflect.simp_tac";
-  (if ~(a:bool) then ~(b:bool) else (b:bool)) =
-  ~(if (a:bool) then ~(b:bool) else (b:bool)) [4]
-    by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"a\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"a\")) Ssreflect.case"),2,3;
-qed by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.repeat_tactic 1 9
+  (if ~true then ~b else b) <=> ~(if true then ~b else b) [first] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"b\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"b\")) Ssreflect.case) Ssreflect.simp_tac";
+  (if ~false then ~b else b) <=> ~(if false then ~b else b) [second] by exec_tactic "then_\n  (then_\n     (then_ (Ssreflect.use_arg_then2 (\"b\", []) (Ssreflect.disch_tac []))\n        (Ssreflect.clear_assumption \"b\")) Ssreflect.case) Ssreflect.simp_tac";
+  (if ~a then ~b else b) <=> ~(if a then ~b else b) [sufficient] by exec_tactic "then_\n  (then_ (Ssreflect.use_arg_then2 (\"a\", []) (Ssreflect.disch_tac []))\n     (Ssreflect.clear_assumption \"a\")) Ssreflect.case", first, second;
+qed by Ssreflect.repeat_tactic 1 9
   (Ssreflect.use_arg_then2 ("XOR_DEF", [Ssrbool.XOR_DEF])
-     (Ssreflect.thm_tac (Ssreflect.new_rewrite [] [])))),4;
+     (Ssreflect.thm_tac (Ssreflect.new_rewrite [] []))), sufficient;
 |miz});;
 let subpred = new_definition `subpred p1 p2 <=> (!x. p1 x ==> p2 x)`;;
 let subrel = new_definition `subrel r1 r2 <=> (!x y. r1 x y ==> r2 x y)`;;
@@ -1834,9 +1207,9 @@ let preim = new_definition `preim f (d:A->bool) = (\x. d (f x))`;;
 let relU = new_definition `relU r1 r2 = (\x y. r1 x y \/ r2 x y)`;;
 
 (* Lemma subrelUl *)
-let subrelUl = (Miz3_inline.theorem ~facts:["Ssrbool.relU",relU; "Ssrbool.subrel",subrel] "@binding:Formal_ineqs/lib/ssrbool.hl:753:4:Ssrbool.subrelUl:0" {miz|!(r1:?145138->?145139->bool) r2. (subrel r1 (relU r1 r2))
+let subrelUl = (Miz3_inline.theorem ~facts:["Ssrbool.relU",relU; "Ssrbool.subrel",subrel] "@binding:Formal_ineqs/lib/ssrbool.hl:753:4:Ssrbool.subrelUl:0" {miz|!(r1:?146806->?146807->bool) r2. (subrel r1 (relU r1 r2))
 proof
-  let r1 r2 be ?145138->?145139->bool;
+  let r1 r2 be ?146806->?146807->bool;
   subrel r1 (\x y. r1 x y \/ r2 x y) [sufficient] by (Ssreflect.use_arg_then2 ("subrel", [Ssrbool.subrel])
     (Ssreflect.thm_tac (Ssreflect.new_rewrite [] [])) THEN Ssreflect.simp_tac);
 qed by Ssreflect.use_arg_then2 ("relU", [Ssrbool.relU])
@@ -1844,9 +1217,9 @@ qed by Ssreflect.use_arg_then2 ("relU", [Ssrbool.relU])
 |miz});;
 
 (* Lemma subrelUr *)
-let subrelUr = (Miz3_inline.theorem ~facts:["Ssrbool.relU",relU; "Ssrbool.subrel",subrel] "@binding:Formal_ineqs/lib/ssrbool.hl:760:4:Ssrbool.subrelUr:0" {miz|!(r1:?145147->?145148->bool) r2. (subrel r2 (relU r1 r2))
+let subrelUr = (Miz3_inline.theorem ~facts:["Ssrbool.relU",relU; "Ssrbool.subrel",subrel] "@binding:Formal_ineqs/lib/ssrbool.hl:760:4:Ssrbool.subrelUr:0" {miz|!(r1:?146815->?146816->bool) r2. (subrel r2 (relU r1 r2))
 proof
-  let r1 r2 be ?145147->?145148->bool;
+  let r1 r2 be ?146815->?146816->bool;
   subrel r2 (\x y. r1 x y \/ r2 x y) [sufficient] by (Ssreflect.use_arg_then2 ("subrel", [Ssrbool.subrel])
     (Ssreflect.thm_tac (Ssreflect.new_rewrite [] [])) THEN Ssreflect.simp_tac);
 qed by Ssreflect.use_arg_then2 ("relU", [Ssrbool.relU])
