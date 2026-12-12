@@ -8,7 +8,9 @@ The [first Core sketch release](https://github.com/JUrban/hol-light-miz3/release
 
 The [Vectors sketch release](https://github.com/JUrban/hol-light-miz3/releases/tag/megalodon-sketch-vectors-47317-v1) contains all 1,166 checker-accepted positions in `Multivariate/vectors.ml`. It includes 552 structured sketches, 593 direct sketches, 21 header-only fallbacks and the exact typed profile used to generate definitions. The structured sketches retain 4,200 of 4,233 observed steps.
 
-The original `Library/calc_real.ml` dependency checkpoint yielded 66 checker-accepted sketches. The renderer introduces the native hypotheses of open sequents before showing the proof body. The `STEP_EXP_2` sketch records three such hypotheses and the corresponding saved tactic justification.
+The [Calc_real sketch release](https://github.com/JUrban/hol-light-miz3/releases/tag/megalodon-sketch-calc-real-47317-v1) contains all 66 checker-accepted positions, with 48 structured and 18 direct sketches. The structured sketches retain all 1,455 observed steps. The renderer introduces the native hypotheses of open sequents before showing the proof body. The `STEP_EXP_2` sketch records three such hypotheses and the corresponding saved tactic justification.
+
+The [selected libraries release](https://github.com/JUrban/hol-light-miz3/releases/tag/megalodon-sketch-library-sample-47317-v1) contains 769 checker-accepted positions from 11 source files. It includes 199 structured and 570 direct sketches. The structured sketches retain 1,085 of 1,104 observed steps.
 
 ## Reproduce the examples and Core run
 
@@ -57,4 +59,4 @@ For source scopes that rely on lexical OCaml values from the original reader cal
 
 `--selectors` limits a render to one source cohort. `--source-host` limits a typed profile to original files whose byte digests appear in its actual load receipts. `--probe-statements` translates the archived sequents for selectors whose typed proof traces are pending. `--allow-signature-variants` permits a fresh theorem name when the typed profile sequent agrees with the archive and the translator produces a different native signature. The ledger records the earlier statement and the regenerated form.
 
-`package_edition.py` bundles the printed sketches, exact checker inputs and receipts, and optional source traces. Pass `--traces` once for each directory providing typed traces. The packager verifies the trace hash recorded in the ledger. `merge_ledgers.py` joins multiple editions by selector, proof hash and sequent hash and retains the receipts for the other attempts.
+`package_edition.py` bundles the printed sketches, exact checker inputs and receipts, and optional source traces. Pass `--traces` once for each directory providing typed traces. The packager verifies the trace hash recorded in the ledger and checks that every accepted fragment appears in its recorded Megalodon input. `merge_ledgers.py` joins multiple editions by selector, proof hash and sequent hash and retains the receipts for the other attempts.

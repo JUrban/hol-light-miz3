@@ -251,7 +251,10 @@ class Checker:
                 offset += body.count(b"\n") + 1
             match = re.search(r"\bline (\d+)", result["diagnostic"] or "")
             if match:
-                index = bisect_right(starts, int(match[1])) - 1
+                line = int(match[1])
+                if 0 < line <= self.prefix.count(b"\n"):
+                    return {key: result for key, _ in members}
+                index = bisect_right(starts, line) - 1
                 if 0 <= index < len(members):
                     single = verify([members[index]])
                     if not single["accepted"]:
@@ -322,11 +325,12 @@ def run(args):
     for key, result in generated.items():
         if filename := result.get("file"):
             body = (render_dir / filename).read_bytes()
+            result["fragment_sha256"] = sha256(body).hexdigest()
             drafts[rows[key]["file"]].append((key, body))
     checkable = []
     group, names = [], set()
     for _, entries in sorted(drafts.items()):
-        entries.sort(key=lambda member: rows[member[0]]["original"])
+        entries.sort(key=lambda member: (rows[member[0]]["original"], rows[member[0]]["selector"]))
         for key, body in entries:
             name = generated[key]["name"]
             if len(group) == args.check_batch or name in names:

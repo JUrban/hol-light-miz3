@@ -2,7 +2,7 @@
 """Package the exact sketch inputs, checker receipts and typed proof sidecars."""
 
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -68,12 +68,19 @@ def archive_edition(edition, traces, target, typed_export=None):
             if sha256(data).hexdigest() != summary["translator_input_sha256"]:
                 raise ValueError("packaged profile differs from the translator input")
             add("profile/hol2mg-source.jsonl", data)
-        for path in sorted((edition / "sketches").rglob("*.mg")):
-            add(path.relative_to(edition).as_posix(), path.read_bytes())
+        sketches = defaultdict(list)
+        checked_fragments = defaultdict(list)
         for row in sorted(ledger, key=lambda row: row["selector"]):
             translation = row.get("translation") or {}
             if filename := translation.get("file"):
-                add(filename, (edition / "rendered" / Path(filename).name).read_bytes())
+                fragment = (edition / "rendered" / Path(filename).name).read_bytes()
+                fragment_hash = sha256(fragment).hexdigest()
+                if translation.get("fragment_sha256", fragment_hash) != fragment_hash:
+                    raise ValueError(f"different printed sketch for {row['selector']}")
+                add(filename, fragment)
+                if row["status"].startswith("accepted_"):
+                    sketches[row["file"]].append((row["original"], row["selector"], fragment))
+                    checked_fragments[row["megalodon"]["shard_sha256"]].append(fragment)
             if traces and row["source_replay"]["status"] in TYPED_SOURCE:
                 filename = row["key"] + ".json"
                 expected = row["source_replay"].get("trace_sha256")
@@ -86,8 +93,13 @@ def archive_edition(edition, traces, target, typed_export=None):
                 if payload["selector"] != row["selector"] or sha256(serialize_core(payload)).hexdigest() != row["sequent_sha256"]:
                     raise ValueError(f"different typed trace for {row['selector']}")
                 add("traces/" + path.name, data)
+        for file, fragments in sorted(sketches.items()):
+            add("sketches/" + file + ".mg", b"\n".join(fragment for _, _, fragment in sorted(fragments)))
         for key, (source, log) in sorted(reports.items()):
-            add(f"checks/{key}.mg", source.read_bytes())
+            data = source.read_bytes()
+            if any(fragment not in data for fragment in checked_fragments[key]):
+                raise ValueError(f"printed fragment missing from its checker input {key}")
+            add(f"checks/{key}.mg", data)
             add(f"checks/{key}.log", log.read_bytes())
         add("ledger.jsonl", "".join(json.dumps(row, sort_keys=True) + "\n" for row in ledger).encode())
         add("summary.json", (json.dumps(summary, indent=2, sort_keys=True) + "\n").encode())
