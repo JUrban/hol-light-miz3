@@ -9437,6 +9437,7 @@ Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:1103:4:
 Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:1105:13:Arith_num.MUL_n_1:0	1da86ab79fbe8764cc3516f76a1de026154bca0451f6ad6588203449e4dbbf5f	unknown	0	
 Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:1105:4:Arith_num.MUL_1_n:0	1d3372595ab6ec323ae6c8da09d32020b95a7bf5f9007455ac13c305e43caf02	unknown	0	
 Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:1117:4:Arith_num.MUL_SUC_RIGHT:0	8fcb0283972101a57e3a7bd1d56625cb1f3ed85d845303a701769831152d91a2	unknown	0	
+Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:1150:4:Arith_num.prod_lemma:0	f0d39eacf55e14861d75289a16e5302fda26440e6660a250872648ef3fca0431	exporter_recorded	0	runs/formal-inequalities-original-private-numeric-identity-standalone/897c6acccdc4256de0fb/proofs/3cb58c58330e46b4607da67c109ed2f7.exported.tsv
 Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:1166:4:Arith_num.ADD_ASSOC':0	f9d32a307d03f49bf196f3af094ed1605e0bf932665bcac3dbbbc9945e8e5bbe	unknown	0	
 Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:1239:4:Arith_num.MULT_AC':0	020010200b77c9473d701f3c2269d563714c377f466c5da6ba6493ccbcb92084	unknown	0	
 Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:129:4:Arith_num.b0_def:0	fbd8188539f500b1b395191677965402bc9d8e2e398012e90ffb2f21a875dfee	unknown	0	
@@ -43360,6 +43361,7 @@ Rqe/defs.ml	@binding:Rqe/defs.ml:257:4:all2_thm:0	f2141f2dcd369a94634a11e3c5a919
 Rqe/defs.ml	@binding:Rqe/defs.ml:59:4:t0:0	6826931a1a62c1d7b1a5504b6eff1724e8e47914143676e82aa9a9e3d160413f	unknown	0	
 Rqe/defs.ml	@binding:Rqe/defs.ml:78:4:interp_sing:0	c180ae7dce75cdf3bcc13864fb3cd107199a343d5b5ea692e75e003356340b6d	unknown	0	
 Rqe/defs.ml	@binding:Rqe/defs.ml:82:4:interp_doub:0	91e18800c3d631997194b3df93fd577b513eeabee5af9694d99afe5de7de1466	unknown	0	
+Rqe/examples.ml	@binding:Rqe/examples.ml:1387:4:th:0	3c829388c5761f24f5c5b029a09e2995877d2821c71ecb1411bde620272dba9a	exporter_recorded	0	runs/rqe-examples-original-fixed-proof-source-window/69387da60a18e296f0ed/proofs/058059a97006ce6de28a586da1f4ead6.exported.tsv
 Rqe/inferisign_thms.ml	@binding:Rqe/inferisign_thms.ml:108:4:pos_pos_neq_thm:0	fa4aac65363c3f8f06d590d7a97c796615357ce61f7636a2f8a1856577319fa6	unknown	0	
 Rqe/inferisign_thms.ml	@binding:Rqe/inferisign_thms.ml:178:4:pos_pos_neq_thm2:0	bfbf683e168c44f7fbdac1cf3ee7de754255751b2483dccaf2808b082c23bf36	unknown	0	
 Rqe/inferisign_thms.ml	@binding:Rqe/inferisign_thms.ml:191:4:pos_neg_neq_thm:0	5b6e57f70da401f279812c565f4427c8d579437371cfc50080f9ae397de46066	unknown	0	

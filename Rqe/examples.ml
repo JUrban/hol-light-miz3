@@ -1384,14 +1384,50 @@ time REAL_QELIM_CONV
 (* From applying SOLOVAY_VECTOR_TAC.                                         *)
 (* ------------------------------------------------------------------------- *)
 
-let th = prove
+let th = Miz3_inline.prove
  (`&0 <= c' /\ &0 <= c /\ &0 < h * c'
    ==> (?u. &0 < u /\
             (!v. &0 < v /\ v <= u
                  ==> v * (v * (h * h * c' + c) - h * c') - (v * h * c' - c') <
                      c'))`,
-  W(fun (asl,w) -> MAP_EVERY (fun v -> SPEC_TAC(v,v)) (frees w)) THEN
-  CONV_TAC REAL_QELIM_CONV);;
+  ("@binding:Rqe/examples.ml:1387:4:th:0", {miz|parameter c h c' be real;
+real_le (real_of_num 0) c' /\
+real_le (real_of_num 0) c /\
+real_lt (real_of_num 0) (real_mul h c')
+==> (?u.
+         real_lt (real_of_num 0) u /\
+         (!v.
+              real_lt (real_of_num 0) v /\ real_le v u
+              ==> real_lt
+                  (real_sub
+                   (real_mul v
+                   (real_sub
+                    (real_mul v
+                    (real_add (real_mul h (real_mul h c')) c))
+                   (real_mul h c')))
+                  (real_sub (real_mul v (real_mul h c')) c'))
+                  c')) [1]
+proof
+  !c' h c.
+      real_le (real_of_num 0) c' /\
+      real_le (real_of_num 0) c /\
+      real_lt (real_of_num 0) (real_mul h c')
+      ==> (?u.
+               real_lt (real_of_num 0) u /\
+               (!v.
+                    real_lt (real_of_num 0) v /\ real_le v u
+                    ==> real_lt
+                        (real_sub
+                         (real_mul v
+                         (real_sub
+                          (real_mul v
+                          (real_add (real_mul h (real_mul h c')) c))
+                         (real_mul h c')))
+                        (real_sub (real_mul v (real_mul h c')) c'))
+                        c')) [2] by CONV_TAC REAL_QELIM_CONV;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (W (fun (asl, w) -> MAP_EVERY (fun v -> SPEC_TAC (v, v)) (frees w))),2;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Two notions of parallelism.                                               *)

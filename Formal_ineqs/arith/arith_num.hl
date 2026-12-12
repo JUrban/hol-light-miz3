@@ -1329,20 +1329,9 @@ done;;
 
 (* General multiplication theorem *)
 let prod_lemma =
-  let mul (a,b) = mk_binop mul_op_num a b and
-      add (a,b) = mk_binop add_op_num a b in
-  let lhs = mul(add(t_var_num, mk_comb(b0_const, m_var_num)),
-                add(r_var_num, mk_comb(b0_const, n_var_num))) in
-  let rhs = add(mul(t_var_num, r_var_num),
-                mk_comb(b0_const, add(mk_comb(b0_const, mul(m_var_num, n_var_num)),
-                                      add(mul(m_var_num, r_var_num),
-                                          mul(n_var_num, t_var_num))))) in
-    prove(mk_eq(lhs, rhs),
-          REWRITE_TAC[LEFT_ADD_DISTRIB; RIGHT_ADD_DISTRIB] THEN
-            REWRITE_TAC[MUL_B0_t; MUL_t_B0] THEN
-            ONCE_REWRITE_TAC[GSYM ADD_ASSOC] THEN
-            REWRITE_TAC[th_add_array.(0)] THEN
-            REWRITE_TAC[ADD_AC; MULT_AC]);;
+  (Miz3_inline.theorem "@binding:Formal_ineqs/arith/arith_num.hl:1150:4:Arith_num.prod_lemma:0" {miz|parameter m r n t be num;
+(t + D0 m) * (r + D0 n) = t * r + D0 (D0 (m * n) + m * r + n * t) by (REWRITE_TAC [Miz3_import_facts.basic_definition "D0"] THEN CONV_TAC NUM_RING);
+|miz});;
 
 let ADD_ASSOC' = (Miz3_inline.theorem "@binding:Formal_ineqs/arith/arith_num.hl:1166:4:Arith_num.ADD_ASSOC':0" {miz|parameter m n p be num;
 m + n + p = (m + n) + p by SPEC_ALL ADD_ASSOC;

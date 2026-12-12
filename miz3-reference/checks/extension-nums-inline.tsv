@@ -1,0 +1,12 @@
+@binding:nums.ml:35:4:IND_SUC_0_EXISTS:0	checked
+@binding:nums.ml:50:16:IND_SUC_0:0	checked
+@binding:nums.ml:50:4:IND_SUC_INJ:0	checked
+@binding:nums.ml:75:4:NOT_SUC:0	checked
+@binding:nums.ml:80:4:SUC_INJ:0	checked
+@binding:nums.ml:96:4:num_INDUCTION:0	checked
+@binding:nums.ml:116:4:num_Axiom:0	checked
+@binding:nums.ml:156:29:num_Axiom:0	checked
+@binding:nums.ml:156:14:num_INDUCTION:0	checked
+@binding:nums.ml:156:5:NOT_SUC:0	checked
+@binding:nums.ml:169:4:num_RECURSION:0	checked
+@binding:nums.ml:177:4:num_CASES:0	checked

@@ -204,7 +204,7 @@ Examples/zolotarev.ml	13	0	0	0	0	0	13	0
 Formal_ineqs/arith/arith_cache.hl	0	0	0	0	0	0	0	0
 Formal_ineqs/arith/arith_float.hl	184	0	151	0	0	0	33	0
 Formal_ineqs/arith/arith_nat.hl	0	0	0	0	0	0	0	0
-Formal_ineqs/arith/arith_num.hl	62	1	0	0	0	0	61	0
+Formal_ineqs/arith/arith_num.hl	63	2	0	0	0	0	61	0
 Formal_ineqs/arith/eval_interval.hl	0	0	0	0	0	0	0	0
 Formal_ineqs/arith/float_pow.hl	20	4	0	0	0	0	16	0
 Formal_ineqs/arith/float_theory.hl	14	0	0	0	0	0	14	0
@@ -498,7 +498,7 @@ Rqe/condense_thms.ml	6	0	0	0	0	0	6	0
 Rqe/dedmatrix.ml	0	0	0	0	0	0	0	0
 Rqe/dedmatrix_thms.ml	13	0	0	0	0	0	13	0
 Rqe/defs.ml	6	0	0	0	0	0	6	0
-Rqe/examples.ml	0	0	0	0	0	0	0	0
+Rqe/examples.ml	1	1	0	0	0	0	0	0
 Rqe/inferisign.ml	0	0	0	0	0	0	0	0
 Rqe/inferisign_thms.ml	16	0	0	0	0	0	16	0
 Rqe/inferpsign.ml	0	0	0	0	0	0	0	0

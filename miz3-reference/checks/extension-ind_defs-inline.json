@@ -1,0 +1,21 @@
+{
+  "files": {
+    "ind_defs.ml": "450dd7b551aadeb171ad647f21e96b9cbc1e42162c3df1ccc59e6563dce73f30"
+  },
+  "loads": [
+    "ind_defs.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_bootstrap": {
+    "original_hol_prefix_sha256": "467f0efbaec3deda682838d2ac74ee69b21d690fde0c3e2c7db3c757483a30ff",
+    "saved_hol_lib_prefix_sha256": "6517f031dd7eebfd1a50e2052f7cb6266f4389905b3b70236c74fbf85ecbb205",
+    "original_hol_lib_prefix_sha256": "3b5c702dd242a33fd14b4a859be60e689b75dff5c1253eefccf92a14f2106bec",
+    "following_original_loads": [
+      "itab.ml",
+      "simp.ml",
+      "theorems.ml"
+    ],
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+    "original_target_sha256": "99d136e17b8401b5662aaa1b4f0a94b9998340d52ae972438276b0eaead710d1"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "files": {
+    "Formal_ineqs/arith/arith_num.hl": "aa133c785e35a94ec193ff7e14514c5690cf62afefb564e71d693a809ef4ad40"
+  },
+  "loads": [
+    "Formal_ineqs/make.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_loading_driver": "Formal_ineqs/make.ml",
+  "original_driver_sha256": "33436ce0ed242c0e0ec1995db0f5b327edcf16b8df0f1dea3704789fa3390efc",
+  "original_full_driver_sequent_sha256": "0e9acb10af32159fdf958215913c78734e7acdf934132044463ee89c45e4ab01",
+  "shared_needs_in_order": [
+    "Multivariate/realanalysis.ml"
+  ],
+  "standalone_independent_reader": true
+}

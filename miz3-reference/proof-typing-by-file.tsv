@@ -396,7 +396,7 @@ Functionspaces/utils.ml	3	6	2
 Rqe/rqe_tactics_ext.ml	1	6	2
 Library/integer.ml	218	5	4
 EC/excluderoots.ml	9	4	3
-Formal_ineqs/arith/arith_num.hl	62	4	3
+Formal_ineqs/arith/arith_num.hl	63	4	3
 Tutorial/Custom_tactics.ml	3	3	1
 100/arithmetic.ml	2	2	1
 100/chords.ml	4	2	1
@@ -570,7 +570,7 @@ RichterHilbertAxiomGeometry/miz3/make.ml	0	0	0
 RichterHilbertAxiomGeometry/thmFontHilbertAxiom.ml	0	0	0
 Rqe/condense.ml	0	0	0
 Rqe/dedmatrix.ml	0	0	0
-Rqe/examples.ml	0	0	0
+Rqe/examples.ml	1	0	0
 Rqe/inferisign.ml	0	0	0
 Rqe/inferpsign.ml	0	0	0
 Rqe/make.ml	0	0	0

@@ -8814,7 +8814,7 @@ Formal_ineqs/arith/arith_num.hl	38054	38289	MUL_NUM	checked call	@binding:Formal
 Formal_ineqs/arith/arith_num.hl	38307	38496	MUL_0_n	checked call	@binding:Formal_ineqs/arith/arith_num.hl:1099:4:Arith_num.MUL_0_n:0	8d414092a81edd746b9588b22c0a31f0da0b4f54acf65530bfb17dd17ec95548
 Formal_ineqs/arith/arith_num.hl	38857	39082	MUL_B0_t	original call retained		2420794d6cdada79bbc22401c77810feb1c9812f84b090d6ae07e09fcc0b8eed
 Formal_ineqs/arith/arith_num.hl	39160	39202	MUL_SUC_RIGHT	checked call	@binding:Formal_ineqs/arith/arith_num.hl:1117:4:Arith_num.MUL_SUC_RIGHT:0	67281618e15add703d09d3fb3dfae5040ca64b3b05502681b776f79f3fcb8b78
-Formal_ineqs/arith/arith_num.hl	40877	41151	prod_lemma	original call retained		be8f3407d99923806913fe2dad8f979a65009609acd57e5db868de379b4089ab
+Formal_ineqs/arith/arith_num.hl	40877	41151	prod_lemma	within a checked replacement	@binding:Formal_ineqs/arith/arith_num.hl:1150:4:Arith_num.prod_lemma:0	be8f3407d99923806913fe2dad8f979a65009609acd57e5db868de379b4089ab
 Formal_ineqs/arith/arith_num.hl	50652	50887	DIV_NUM	checked call	@binding:Formal_ineqs/arith/arith_num.hl:1397:4:Arith_num.DIV_NUM:0	79a392aeb663ee05913d2d0e32e00350a7c793bf45896571a053f26b9eadeda3
 Formal_ineqs/arith/arith_num.hl	52706	52753	EVEN_ZERO	checked call	@binding:Formal_ineqs/arith/arith_num.hl:1451:4:Arith_num.EVEN_ZERO:0	1a09a68cc4b5b1619a039aaf4e82d2048a4187dec7283e43b10f2ce0c5fd37dd
 Formal_ineqs/arith/arith_num.hl	52771	52816	ODD_ZERO	checked call	@binding:Formal_ineqs/arith/arith_num.hl:1452:4:Arith_num.ODD_ZERO:0	9cee5243afb86dae93f068742ccfb6dfcfb3d4a7a80c94aa6a6498eac7bb720b
@@ -38653,7 +38653,7 @@ Rqe/dedmatrix.ml	4665	4706	ADD_INFINITIES/thm1/sgns_thm	original call retained		
 Rqe/defs.ml	2691	2780	interp_sing	checked call	@binding:Rqe/defs.ml:78:4:interp_sing:0	be20e9ec3d76d9758f298fa78e3be90c1a04cf06e4f8bb20136c57c874139a79
 Rqe/defs.ml	2802	2951	interp_doub	checked call	@binding:Rqe/defs.ml:82:4:interp_doub:0	63107ba39fc71fa62f7294469ebac3badc8e51fcf26e59eb20988c5caedfb297
 Rqe/defs.ml	5404	5481	PARTITION_LINE_CONV	original call retained		58e6b429b1e646ecf9ef00539248d80d557868906a25972ddc8447fe6e047462
-Rqe/examples.ml	37668	37972	th	original call retained		2f5bff3d2a3539fe188ffe61245833ee5b91abb826b15b060502112f7096cb3c
+Rqe/examples.ml	37668	37972	th	checked call	@binding:Rqe/examples.ml:1387:4:th:0	2f5bff3d2a3539fe188ffe61245833ee5b91abb826b15b060502112f7096cb3c
 Rqe/inferisign.ml	4724	4766	INFERISIGN/pts_thm	original call retained		bdff756b6bf49481d9c461f0b412f71ff796101942b9e4c784ff9048bc590fae
 Rqe/inferisign.ml	4959	5003	INFERISIGN/sgns_thm	original call retained		347f4bafe9078c2df419187405b454878f2098e2d1d8abc81108222d7992fbcd
 Rqe/inferisign.ml	5160	5218	INFERISIGN/len_thm	original call retained		b2bbd5d734c684144eec4a20004dc40ff286f97533f366d83c0dd69ccff8c619

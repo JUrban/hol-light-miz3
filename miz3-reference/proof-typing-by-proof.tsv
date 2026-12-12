@@ -37169,6 +37169,7 @@ Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:1099:4:
 Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:1103:4:Arith_num.MUL_n_0:0	0	0
 Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:1105:4:Arith_num.MUL_1_n:0	0	0
 Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:1117:4:Arith_num.MUL_SUC_RIGHT:0	0	0
+Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:1150:4:Arith_num.prod_lemma:0	0	0
 Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:1166:4:Arith_num.ADD_ASSOC':0	0	0
 Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:1239:4:Arith_num.MULT_AC':0	0	0
 Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:129:4:Arith_num.b0_def:0	0	0
@@ -45477,6 +45478,7 @@ Rqe/dedmatrix_thms.ml	@binding:Rqe/dedmatrix_thms.ml:72:4:rest_eq_lt_lem:0	0	0
 Rqe/dedmatrix_thms.ml	@binding:Rqe/dedmatrix_thms.ml:82:4:rest_eq_gt_lem:0	0	0
 Rqe/dedmatrix_thms.ml	@binding:Rqe/dedmatrix_thms.ml:92:4:rest_int_lt_lem:0	0	0
 Rqe/defs.ml	@binding:Rqe/defs.ml:12:4:SIGN_CASES:0	0	0
+Rqe/examples.ml	@binding:Rqe/examples.ml:1387:4:th:0	0	0
 Rqe/inferisign_thms.ml	@binding:Rqe/inferisign_thms.ml:178:4:pos_pos_neq_thm2:0	0	0
 Rqe/inferisign_thms.ml	@binding:Rqe/inferisign_thms.ml:639:4:lt_nz_thm:0	0	0
 Rqe/inferisign_thms.ml	@binding:Rqe/inferisign_thms.ml:647:4:gt_nz_thm:0	0	0

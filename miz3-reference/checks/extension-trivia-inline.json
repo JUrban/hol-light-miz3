@@ -1,0 +1,23 @@
+{
+  "files": {
+    "trivia.ml": "afa04d01ac4fadb62854db5cdf2600499cd7136d912e06c25368393470e06fc4"
+  },
+  "loads": [
+    "trivia.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_bootstrap": {
+    "original_hol_prefix_sha256": "467f0efbaec3deda682838d2ac74ee69b21d690fde0c3e2c7db3c757483a30ff",
+    "saved_hol_lib_prefix_sha256": "6517f031dd7eebfd1a50e2052f7cb6266f4389905b3b70236c74fbf85ecbb205",
+    "original_hol_lib_prefix_sha256": "cee82cde4d05ce57c157649c0a6b6cfb9918691fb6cef88e4a5cb325572de87d",
+    "following_original_loads": [
+      "itab.ml",
+      "simp.ml",
+      "theorems.ml",
+      "ind_defs.ml",
+      "class.ml"
+    ],
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+    "original_target_sha256": "5a40e0c823aa8d6760a05e16687af4c48d0418dc275759f3a672fcbc901125bd"
+  }
+}

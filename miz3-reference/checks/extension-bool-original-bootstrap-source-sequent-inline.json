@@ -1,0 +1,15 @@
+{
+  "files": {
+    "bool.ml": "e43ff1ba1cb9dd52da734f9bca1bca742bf8e61e2f20dbad6f10932991530345"
+  },
+  "loads": [
+    "bool.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_bootstrap": {
+    "original_hol_prefix_sha256": "467f0efbaec3deda682838d2ac74ee69b21d690fde0c3e2c7db3c757483a30ff",
+    "original_hol_lib_prefix_sha256": "5fe8cf0871de9079033cf04ea0dbff96f36bf1f32dbe27cfced14b95e18ca8d9",
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+    "scope": "single closed kernel expression before tactics"
+  }
+}

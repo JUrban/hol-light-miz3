@@ -1,0 +1,13 @@
+@binding:trivia.ml:24:4:o_THM:0	checked
+@binding:trivia.ml:30:4:o_ASSOC:0	checked
+@binding:trivia.ml:36:4:I_THM:0	checked
+@binding:trivia.ml:40:4:I_O_ID:0	checked
+@binding:trivia.ml:49:4:EXISTS_ONE_REP:0	checked
+@binding:trivia.ml:60:4:one:0	checked
+@binding:trivia.ml:67:4:one_axiom:0	checked
+@binding:trivia.ml:72:4:one_INDUCT:0	checked
+@binding:trivia.ml:76:4:one_RECURSION:0	checked
+@binding:trivia.ml:80:4:one_Axiom:0	checked
+@binding:trivia.ml:86:4:FORALL_ONE_THM:0	checked
+@binding:trivia.ml:90:4:EXISTS_ONE_THM:0	checked
+@binding:trivia.ml:95:4:ETA_ONE:0	checked
