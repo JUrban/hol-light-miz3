@@ -196,7 +196,6 @@ Probability/martingale_convergence.ml	339	2427	74
 GL/misc.ml	24	2413	68
 Rqe/signs_thms.ml	22	2337	16
 Library/agm.ml	7	2329	25
-Multivariate/gamma.ml	78	2313	83
 100/bernoulli.ml	34	2309	26
 Library/binary.ml	18	2307	48
 Formal_ineqs/lib/ssrbool.hl	113	2278	19
@@ -254,6 +253,7 @@ Formal_ineqs/trig/atn.hl	31	842	32
 Examples/dlo.ml	14	799	31
 ind_types.ml	24	797	33
 100/circle.ml	5	791	50
+Multivariate/gamma.ml	78	787	57
 EC/jacobian.ml	25	761	2
 Rqe/poly_ext.ml	11	755	14
 grobner.ml	4	754	17

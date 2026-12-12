@@ -1991,8 +1991,6 @@ RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometr
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:6025:4:HAS_INTEGRAL_AFFINITY:0	660	33
 Complex/grobner_examples.ml	@binding:Complex/grobner_examples.ml:221:4:SCHUR:0	659	10
 Library/permutations.ml	@binding:Library/permutations.ml:1533:4:SUM_OVER_PERMUTATIONS_INSERT:0	659	33
-Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:290:11:COMPLEX_DIFFERENTIABLE_AT_LGAMMA:0	658	27
-Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:290:4:LGAMMA:0	658	27
 Probability/measure.ml	@binding:Probability/measure.ml:888:4:SIGNED_MEASURE_FINITELY_ADDITIVE:0	658	32
 sets.ml	@binding:sets.ml:3700:4:HAS_SIZE_INDEX:0	657	9
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:5893:32:GROUP_SETINV_RIGHT_COSET_GEN:0	656	12
@@ -4226,7 +4224,6 @@ Library/ringtheory.ml	@binding:Library/ringtheory.ml:11780:4:PROPER_IDEAL_CORRES
 Logic/fol_prop.ml	@binding:Logic/fol_prop.ml:303:4:COMPACT_DISJ:0	210	14
 Logic/givensem.ml	@binding:Logic/givensem.ml:73:4:ALLRESOLVENTS_SEM_STEP:0	210	7
 Model/semantics.ml	@binding:Model/semantics.ml:305:4:EQ_MP_correct:0	210	15
-Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:15:4:EULER_MASCHERONI:0	210	32
 Permutation/nummax.ml	@binding:Permutation/nummax.ml:38:4:MAX_ASSOC:0	210	4
 100/piseries.ml	@binding:100/piseries.ml:201:4:SUM_REVERSE_0:0	209	9
 Arithmetic/fol.ml	@binding:Arithmetic/fol.ml:386:4:TERMSUBST_EQ:0	209	12
@@ -42254,6 +42251,7 @@ Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:1019:4:RE_POS_CGAMMA_REAL:0
 Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:1527:4:CGAMMA_HALF:0	0	0
 Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:1545:4:CGAMMA_LEGENDRE:0	0	0
 Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:1554:4:CGAMMA_WEIERSTRASS:0	0	0
+Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:15:4:EULER_MASCHERONI:0	0	0
 Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:1617:4:COMPLEX_DIFFERENTIABLE_AT_RECIP_CGAMMA:0	0	0
 Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:1640:4:COMPLEX_DIFFERENTIABLE_WITHIN_RECIP_CGAMMA:0	0	0
 Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:1645:4:HOLOMORPHIC_ON_RECIP_CGAMMA:0	0	0
@@ -42296,6 +42294,8 @@ Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:2430:4:EULER_REAL_INTEGRABL
 Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:2435:4:EULER_ORIGINAL_REAL_INTEGRABLE:0	0	0
 Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:2751:4:EULER_ORIGINAL_INTEGRAL:0	0	0
 Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:2789:4:EULER_ORIGINAL_REAL_INTEGRAL:0	0	0
+Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:290:11:COMPLEX_DIFFERENTIABLE_AT_LGAMMA:0	0	0
+Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:290:4:LGAMMA:0	0	0
 Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:3493:4:LOG_GAMMA_STIRLING:0	0	0
 Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:3622:4:SIN_PRODUCT:0	0	0
 Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:3630:4:WALLIS_ALT:0	0	0

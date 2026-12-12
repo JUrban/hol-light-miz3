@@ -825,7 +825,6 @@ Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:366:4:IN_
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:14223:4:HAS_VECTOR_DERIVATIVE_VECTOR_POLYNOMIAL_FUNCTION:0	32	235	93
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:1292:4:Series.cos_series:0	32	221	8
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:230:4:ATOM_LE_TRUE:0	32	200	1
-Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:15:4:EULER_MASCHERONI:0	32	165	6
 100/circle.ml	@binding:100/circle.ml:103:4:VOLUME_CBALL:0	32	145	10
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:573:4:MULTIVECT_BASIS:0	32	141	5
 Autoformalization/fourier_transform.ml	@binding:Autoformalization/fourier_transform.ml:5507:4:TRUNC_LNORM_LIM:0	32	119	140
