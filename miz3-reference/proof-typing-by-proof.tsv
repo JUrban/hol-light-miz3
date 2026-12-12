@@ -1277,7 +1277,6 @@ Functionspaces/L2.ml	@binding:Functionspaces/L2.ml:174:4:SQ_INTEGRABLE_SUBSPACE:
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:23715:4:LARGE_INDUCTIVE_DIMENSION:0	1069	18
 Library/primitive.ml	@binding:Library/primitive.ml:547:4:POWER_RESIDUE_MODULO_EQ_ALT:0	1068	25
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:7607:4:TILE_SUBCELL_EDGE_DIST:0	1067	20
-100/pnt.ml	@binding:100/pnt.ml:1662:4:NEWMAN_INGHAM_THEOREM:0	1064	38
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:1561:4:CONTINUOUS_ON_COMPACT_SURFACE_PROJECTION:0	1064	20
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:13532:4:PATH_CONNECTED_CONVEX_DIFF_LOWDIM:0	1064	32
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:10389:4:UNIT_INTERVAL_CONVEX_HULL:0	1062	39
@@ -1337,7 +1336,6 @@ Logic/prolog.ml	@binding:Logic/prolog.ml:597:4:IMINMODEL_MINIMAL:0	1010	28
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:17602:4:HOMOTOPIC_PATHS_REVERSEPATH:0	1010	22
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:7652:4:CONTINUOUS_ON_OPEN_GEN:0	1010	18
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:4039:4:CONTINUOUS_ON_OPEN_GEN:0	1010	18
-100/pnt.ml	@binding:100/pnt.ml:483:4:NEARZETA_CONVERGES:0	1009	35
 Formal_ineqs/lib/ssrnat.hl	@binding:Formal_ineqs/lib/ssrnat.hl:2187:4:Ssrnat.leqif_add_distn:0	1009	6
 Library/card.ml	@binding:Library/card.ml:3302:4:COUNTABLE_CARTESIAN_PRODUCT:0	1009	25
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:20921:4:FTILDE_DOUBLE_LE_C:0	1008	25
@@ -1471,7 +1469,6 @@ Multivariate/integration.ml	@binding:Multivariate/integration.ml:2649:28:DIVISIO
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:2649:4:DIVISION_SPLIT_LEFT_INJ:0	915	20
 Model/modelset.ml	@binding:Model/modelset.ml:755:4:ABSTRACT_EQ:0	914	15
 100/liouville.ml	@binding:100/liouville.ml:45:4:MVT_INEQ:0	913	15
-100/pnt.ml	@binding:100/pnt.ml:234:4:NEARZETA_CONVERGES_LEMMA:0	913	39
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:2868:4:open_ball_nbd:0	913	17
 Examples/pseudoprime.ml	@binding:Examples/pseudoprime.ml:694:4:ABSOLUTE_EULER_JACOBI_PSEUDOPRIME:0	912	27
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:2742:4:Taylor_interval.second_derivative_compose_asn:0	912	20
@@ -1534,7 +1531,6 @@ Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:313:4:CM_CO
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:2537:4:Multivariate_taylor.diff2c_acs_compose:0	874	28
 Library/matroids.ml	@binding:Library/matroids.ml:1140:25:MATROID_FINITE_DIM_SUBSET:0	874	12
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:2232:4:Taylor_interval.second_derivative_inv:0	873	23
-100/pnt.ml	@binding:100/pnt.ml:757:4:SUMS_GAMMA:0	872	39
 Library/matroids.ml	@binding:Library/matroids.ml:1140:5:MATROID_FINITE_DIM:0	872	12
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:607:4:PATH_IMAGE_JOIN:0	872	18
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:4916:12:__miz3_local_229849:0	871	27
@@ -34137,7 +34133,9 @@ wf.ml	@binding:wf.ml:60:4:WF_DHAIN_TRANSITIVE:0	1	1
 100/pnt.ml	@binding:100/pnt.ml:149:4:ZETATERM_BOUND:0	0	0
 100/pnt.ml	@binding:100/pnt.ml:1542:4:BOUND_LEMMA_4:0	0	0
 100/pnt.ml	@binding:100/pnt.ml:1636:4:OVERALL_BOUND_LEMMA:0	0	0
+100/pnt.ml	@binding:100/pnt.ml:1662:4:NEWMAN_INGHAM_THEOREM:0	0	0
 100/pnt.ml	@binding:100/pnt.ml:16:4:LT_NORM_CPOW_NUM:0	0	0
+100/pnt.ml	@binding:100/pnt.ml:234:4:NEARZETA_CONVERGES_LEMMA:0	0	0
 100/pnt.ml	@binding:100/pnt.ml:24:4:CPOW_NUM_NE_1:0	0	0
 100/pnt.ml	@binding:100/pnt.ml:2675:4:GENZETA_BOUND_LEMMA:0	0	0
 100/pnt.ml	@binding:100/pnt.ml:2804:4:NEARZETA_BOUND:0	0	0
@@ -34156,6 +34154,7 @@ wf.ml	@binding:wf.ml:60:4:WF_DHAIN_TRANSITIVE:0	1	1
 100/pnt.ml	@binding:100/pnt.ml:37:4:PRIME_ATMOST_ALT:0	0	0
 100/pnt.ml	@binding:100/pnt.ml:3912:4:REALLIM_MUL_SERIES_LIM:0	0	0
 100/pnt.ml	@binding:100/pnt.ml:3932:4:PNT:0	0	0
+100/pnt.ml	@binding:100/pnt.ml:483:4:NEARZETA_CONVERGES:0	0	0
 100/pnt.ml	@binding:100/pnt.ml:507:4:HOLOMORPHIC_NEARZETA:0	0	0
 100/pnt.ml	@binding:100/pnt.ml:512:4:COMPLEX_DIFFERENTIABLE_NEARZETA:0	0	0
 100/pnt.ml	@binding:100/pnt.ml:531:4:HOLOMORPHIC_ZETA:0	0	0
@@ -34164,6 +34163,7 @@ wf.ml	@binding:wf.ml:60:4:WF_DHAIN_TRANSITIVE:0	1	1
 100/pnt.ml	@binding:100/pnt.ml:69:4:NEARZETA_BOUND_LEMMA:0	0	0
 100/pnt.ml	@binding:100/pnt.ml:726:4:ZETA_NONZERO_LEMMA:0	0	0
 100/pnt.ml	@binding:100/pnt.ml:737:4:EULER_PRODUCT:0	0	0
+100/pnt.ml	@binding:100/pnt.ml:757:4:SUMS_GAMMA:0	0	0
 100/pnt.ml	@binding:100/pnt.ml:772:4:ZETA_1_NZ:0	0	0
 100/polyhedron.ml	@binding:100/polyhedron.ml:107:4:HYPERPLANE_CELL_SING:0	0	0
 100/polyhedron.ml	@binding:100/polyhedron.ml:349:4:HYPERPLANE_CELLCOMPLEX_UNIV:0	0	0

@@ -128,7 +128,6 @@ Model/modelset.ml	63	6510	101
 100/platonic.ml	59	5976	45
 100/ramsey.ml	96	5954	47
 RichterHilbertAxiomGeometry/Topology.ml	407	5952	65
-100/pnt.ml	74	5802	109
 Jordan/misc_defs_and_lemmas.ml	83	5728	88
 100/konigsberg.ml	8	5563	48
 Examples/zolotarev.ml	13	5549	45
@@ -208,6 +207,7 @@ cart.ml	92	2120	57
 EC/edwards448.ml	20	2067	52
 Examples/ste.ml	11	2064	36
 Multivariate/lpspaces.ml	59	2017	65
+100/pnt.ml	74	1944	78
 Quaternions/qanal.hl	58	1880	32
 Permutation/permuted.ml	24	1846	45
 100/e_is_transcendental.ml	175	1773	69

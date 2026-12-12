@@ -1477,384 +1477,97 @@ let NEARZETA_CONVERGES_LEMMA = Miz3_inline.prove
                    (Cx(&1) / Cx(&m) cpow (s - Cx(&1)) -
                     Cx(&1) / Cx(&(m + 1)) cpow (s - Cx(&1))))
               sums nearzeta n s) (from n)`,
-  ("@binding:100/pnt.ml:234:4:NEARZETA_CONVERGES_LEMMA:0", {miz|!n s. (((((==>) :bool->bool->bool)
-  (((real_le :real->real->bool)
-    ((real_of_num :num->real)
-     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-   ((Re :real^2->real) (s :real^2))))
- (((((sums) :(num->real^2)->real^2->(num->bool)->bool)
-    (\(m :num).
-     (((vector_sub :real^2->real^2->real^2)
-       (((complex_div :real^2->real^2->real^2)
-         (((vector_sub :real^2->real^2->real^2) (s :real^2))
-          ((Cx :real->real^2)
-           ((real_of_num :num->real)
-            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-        ((((cpow) :real^2->real^2->real^2)
-          ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-         (s :real^2))))
-      (((vector_sub :real^2->real^2->real^2)
-        (((complex_div :real^2->real^2->real^2)
-          ((Cx :real->real^2)
-           ((real_of_num :num->real)
-            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-         ((((cpow) :real^2->real^2->real^2)
-           ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-          (((vector_sub :real^2->real^2->real^2) (s :real^2))
-           ((Cx :real->real^2)
-            ((real_of_num :num->real)
-             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))))
-       (((complex_div :real^2->real^2->real^2)
-         ((Cx :real->real^2)
-          ((real_of_num :num->real)
-           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-        ((((cpow) :real^2->real^2->real^2)
-          ((Cx :real->real^2)
-           ((real_of_num :num->real)
-            ((((+) :num->num->num) (m :num))
-             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-         (((vector_sub :real^2->real^2->real^2) (s :real^2))
-          ((Cx :real->real^2)
-           ((real_of_num :num->real)
-            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))))))
-   (((nearzeta :num->real^2->real^2) (n :num)) (s :real^2)))
-  ((from :num->num->bool) (n :num)))))
+  ("@binding:100/pnt.ml:234:4:NEARZETA_CONVERGES_LEMMA:0", {miz|!n s. (&1 <= Re s
+==> ((\m.
+          (s - Cx (&1)) / Cx (&m) cpow s -
+          (Cx (&1) / Cx (&m) cpow (s - Cx (&1)) -
+           Cx (&1) / Cx (&(m + 1)) cpow (s - Cx (&1)))) sums
+     nearzeta n s)
+    ((from) n))
 proof
   let n be num;
   let s be real^2;
   assume &1 <= Re s [hyp];
-  (((?) :((num->real)->bool)->bool)
-   (\(g :num->real).
-    ((((/\) :bool->bool->bool)
-      (((?) :(real^1->bool)->bool)
-       (\(l :real^1).
-        (((((sums) :(num->real^1)->real^1->(num->bool)->bool)
-           ((((o) :(real->real^1)->(num->real)->num->real^1)
-             (lift :real->real^1)) (g :num->real))) (l :real^1))
-         ((from :num->num->bool) (n :num))))))
-     (((?) :(num->bool)->bool)
-      (\(N :num).
-       (((!) :(num->bool)->bool)
-        (\(n' :num).
-         ((((==>) :bool->bool->bool)
-           ((((/\) :bool->bool->bool)
-             ((((>=) :num->num->bool) (n' :num)) (N :num)))
-            ((((IN) :num->(num->bool)->bool) (n' :num))
-             ((from :num->num->bool) (n :num)))))
-          (((real_le :real->real->bool)
-            ((vector_norm :real^2->real)
-             ((\(m :num).
-               (((vector_sub :real^2->real^2->real^2)
-                 (((complex_div :real^2->real^2->real^2)
-                   (((vector_sub :real^2->real^2->real^2) (s :real^2))
-                    ((Cx :real->real^2)
-                     ((real_of_num :num->real)
-                      ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-                  ((((cpow) :real^2->real^2->real^2)
-                    ((Cx :real->real^2)
-                     ((real_of_num :num->real) (m :num)))) (s :real^2))))
-                (((vector_sub :real^2->real^2->real^2)
-                  (((complex_div :real^2->real^2->real^2)
-                    ((Cx :real->real^2)
-                     ((real_of_num :num->real)
-                      ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-                   ((((cpow) :real^2->real^2->real^2)
-                     ((Cx :real->real^2)
-                      ((real_of_num :num->real) (m :num))))
-                    (((vector_sub :real^2->real^2->real^2) (s :real^2))
-                     ((Cx :real->real^2)
-                      ((real_of_num :num->real)
-                       ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))))
-                 (((complex_div :real^2->real^2->real^2)
-                   ((Cx :real->real^2)
-                    ((real_of_num :num->real)
-                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-                  ((((cpow) :real^2->real^2->real^2)
-                    ((Cx :real->real^2)
-                     ((real_of_num :num->real)
-                      ((((+) :num->num->num) (m :num))
-                       ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-                   (((vector_sub :real^2->real^2->real^2) (s :real^2))
-                    ((Cx :real->real^2)
-                     ((real_of_num :num->real)
-                      ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))))))
-              (n' :num)))) ((g :num->real) (n' :num))))))))))) [sufficient3]
+  exists g.
+      (exists l. (lift o g sums l) ((from) n)) /\
+      (exists N.
+           forall n'.
+               n' >= N /\ n' IN (from) n
+               ==> norm
+                   ((\m.
+                         (s - Cx (&1)) / Cx (&m) cpow s -
+                         (Cx (&1) / Cx (&m) cpow (s - Cx (&1)) -
+                          Cx (&1) / Cx (&(m + 1)) cpow (s - Cx (&1))))
+                   n') <=
+                   g n') [sufficient3]
   proof
     take \m. norm (s * (s - Cx (&1)) / Cx (&m) cpow (s + Cx (&1)));
-    thus (((?) :(real^1->bool)->bool)
-     (\(l :real^1).
-      (((((sums) :(num->real^1)->real^1->(num->bool)->bool)
-         ((((o) :(real->real^1)->(num->real)->num->real^1)
-           (lift :real->real^1))
-          (\(m :num).
-           ((vector_norm :real^2->real)
-            (((complex_mul :real^2->real^2->real^2) (s :real^2))
-             (((complex_div :real^2->real^2->real^2)
-               (((vector_sub :real^2->real^2->real^2) (s :real^2))
-                ((Cx :real->real^2)
-                 ((real_of_num :num->real)
-                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-              ((((cpow) :real^2->real^2->real^2)
-                ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-               (((vector_add :real^2->real^2->real^2) (s :real^2))
-                ((Cx :real->real^2)
-                 ((real_of_num :num->real)
-                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))))))))
-        (l :real^1)) ((from :num->num->bool) (n :num)))))
+    thus exists l.
+        (lift o (\m. norm (s * (s - Cx (&1)) / Cx (&m) cpow (s + Cx (&1)))) sums
+         l)
+        ((from) n)
     proof
-      (((summable :(num->bool)->(num->real^1)->bool)
-        ((from :num->num->bool) (n :num)))
-       (\(m :num).
-        ((lift :real->real^1)
-         (((($) :real^2->num->real)
-           (((complex_mul :real^2->real^2->real^2)
-             (((complex_mul :real^2->real^2->real^2)
-               ((Cx :real->real^2) ((vector_norm :real^2->real) (s :real^2))))
-              ((Cx :real->real^2)
-               ((vector_norm :real^2->real)
-                (((vector_sub :real^2->real^2->real^2) (s :real^2))
-                 ((Cx :real->real^2)
-                  ((real_of_num :num->real)
-                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))))
-            (((complex_div :real^2->real^2->real^2)
-              ((Cx :real->real^2)
-               ((real_of_num :num->real)
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-             ((((cpow) :real^2->real^2->real^2)
-               ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-              ((Cx :real->real^2)
-               (((real_add :real->real->real)
-                 ((Re :real^2->real) (s :real^2)))
-                ((real_of_num :num->real)
-                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))))
-          ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))) [first]
+      summable ((from) n)
+      (\m.
+           lift
+           (((Cx (norm s) * Cx (norm (s - Cx (&1)))) *
+             Cx (&1) / Cx (&m) cpow Cx (Re s + &1))$
+            1)) [first]
       proof
         &1 <= Re s ==> &2 <= Re s + &1 [sufficient9] by REAL_ARITH_TAC;
         &2 <= Re s + &1 [sufficient8] by MATCH_MP_TAC, sufficient9, hyp;
         &2 <= Re (Cx (Re s + &1)) [sufficient7] by REWRITE_TAC [RE_CX], sufficient8;
-        (((summable :(num->bool)->(num->real^2)->bool)
-          ((from :num->num->bool) (n :num)))
-         (\(m :num).
-          (((complex_div :real^2->real^2->real^2)
-            ((Cx :real->real^2)
-             ((real_of_num :num->real)
-              ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-           ((((cpow) :real^2->real^2->real^2)
-             ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-            ((Cx :real->real^2)
-             (((real_add :real->real->real) ((Re :real^2->real) (s :real^2)))
-              ((real_of_num :num->real)
-               ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))))) [sufficient6] by MATCH_MP_TAC ZETA_CONVERGES_LEMMA, sufficient7;
-        (((summable :(num->bool)->(num->real^2)->bool)
-          ((from :num->num->bool) (n :num)))
-         (\(m :num).
-          (((complex_mul :real^2->real^2->real^2)
-            (((complex_mul :real^2->real^2->real^2)
-              ((Cx :real->real^2) ((vector_norm :real^2->real) (s :real^2))))
-             ((Cx :real->real^2)
-              ((vector_norm :real^2->real)
-               (((vector_sub :real^2->real^2->real^2) (s :real^2))
-                ((Cx :real->real^2)
-                 ((real_of_num :num->real)
-                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))))
-           (((complex_div :real^2->real^2->real^2)
-             ((Cx :real->real^2)
-              ((real_of_num :num->real)
-               ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-            ((((cpow) :real^2->real^2->real^2)
-              ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-             ((Cx :real->real^2)
-              (((real_add :real->real->real) ((Re :real^2->real) (s :real^2)))
-               ((real_of_num :num->real)
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))))) [sufficient5] by MATCH_MP_TAC SUMMABLE_COMPLEX_LMUL, sufficient6;
-        ((((/\) :bool->bool->bool)
-          (((summable :(num->bool)->(num->real^2)->bool)
-            ((from :num->num->bool) (n :num)))
-           (\(m :num).
-            (((complex_mul :real^2->real^2->real^2)
-              (((complex_mul :real^2->real^2->real^2)
-                ((Cx :real->real^2) ((vector_norm :real^2->real) (s :real^2))))
-               ((Cx :real->real^2)
-                ((vector_norm :real^2->real)
-                 (((vector_sub :real^2->real^2->real^2) (s :real^2))
-                  ((Cx :real->real^2)
-                   ((real_of_num :num->real)
-                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))))
-             (((complex_div :real^2->real^2->real^2)
-               ((Cx :real->real^2)
-                ((real_of_num :num->real)
-                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-              ((((cpow) :real^2->real^2->real^2)
-                ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-               ((Cx :real->real^2)
-                (((real_add :real->real->real)
-                  ((Re :real^2->real) (s :real^2)))
-                 ((real_of_num :num->real)
-                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))))))
-         ((((/\) :bool->bool->bool)
-           ((((<=) :num->num->bool)
-             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-          ((((<=) :num->num->bool)
-            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-           ((dimindex :(2->bool)->num) (UNIV :2->bool))))) [sufficient4] by REWRITE_TAC [DIMINDEX_2; ARITH], sufficient5;
+        summable ((from) n) (\m. Cx (&1) / Cx (&m) cpow Cx (Re s + &1)) [sufficient6] by MATCH_MP_TAC ZETA_CONVERGES_LEMMA, sufficient7;
+        summable ((from) n)
+        (\m.
+             (Cx (norm s) * Cx (norm (s - Cx (&1)))) *
+             Cx (&1) / Cx (&m) cpow Cx (Re s + &1)) [sufficient5] by MATCH_MP_TAC SUMMABLE_COMPLEX_LMUL, sufficient6;
+        summable ((from) n)
+        (\m.
+             (Cx (norm s) * Cx (norm (s - Cx (&1)))) *
+             Cx (&1) / Cx (&m) cpow Cx (Re s + &1)) /\
+        1 <= 1 /\
+        1 <= dimindex (:2) [sufficient4] by REWRITE_TAC [DIMINDEX_2; ARITH], sufficient5;
       qed by MATCH_MP_TAC SUMMABLE_COMPONENT, sufficient4;
-      ((((==>) :bool->bool->bool)
-        (((summable :(num->bool)->(num->real^1)->bool)
-          ((from :num->num->bool) (n :num)))
-         (\(m :num).
-          ((lift :real->real^1)
-           (((($) :real^2->num->real)
-             (((complex_mul :real^2->real^2->real^2)
-               (((complex_mul :real^2->real^2->real^2)
-                 ((Cx :real->real^2)
-                  ((vector_norm :real^2->real) (s :real^2))))
-                ((Cx :real->real^2)
-                 ((vector_norm :real^2->real)
-                  (((vector_sub :real^2->real^2->real^2) (s :real^2))
-                   ((Cx :real->real^2)
-                    ((real_of_num :num->real)
-                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))))
-              (((complex_div :real^2->real^2->real^2)
-                ((Cx :real->real^2)
-                 ((real_of_num :num->real)
-                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-               ((((cpow) :real^2->real^2->real^2)
-                 ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-                ((Cx :real->real^2)
-                 (((real_add :real->real->real)
-                   ((Re :real^2->real) (s :real^2)))
-                  ((real_of_num :num->real)
-                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))))
-            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))
-       (((?) :(real^1->bool)->bool)
-        (\(l :real^1).
-         (((((sums) :(num->real^1)->real^1->(num->bool)->bool)
-            ((((o) :(real->real^1)->(num->real)->num->real^1)
-              (lift :real->real^1))
-             (\(m :num).
-              ((vector_norm :real^2->real)
-               (((complex_mul :real^2->real^2->real^2) (s :real^2))
-                (((complex_div :real^2->real^2->real^2)
-                  (((vector_sub :real^2->real^2->real^2) (s :real^2))
-                   ((Cx :real->real^2)
-                    ((real_of_num :num->real)
-                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-                 ((((cpow) :real^2->real^2->real^2)
-                   ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-                  (((vector_add :real^2->real^2->real^2) (s :real^2))
-                   ((Cx :real->real^2)
-                    ((real_of_num :num->real)
-                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))))))))
-           (l :real^1)) ((from :num->num->bool) (n :num)))))) [second]
+      summable ((from) n)
+      (\m.
+           lift
+           (((Cx (norm s) * Cx (norm (s - Cx (&1)))) *
+             Cx (&1) / Cx (&m) cpow Cx (Re s + &1))$
+            1))
+      ==> (exists l.
+               (lift o
+                (\m. norm (s * (s - Cx (&1)) / Cx (&m) cpow (s + Cx (&1)))) sums
+                l)
+               ((from) n)) [second]
       proof
-        (((?) :(num->bool)->bool)
-         (\(N :num).
-          (((!) :(num->bool)->bool)
-           (\(n' :num).
-            ((((==>) :bool->bool->bool)
-              ((((/\) :bool->bool->bool)
-                ((((<=) :num->num->bool) (N :num)) (n' :num)))
-               ((((IN) :num->(num->bool)->bool) (n' :num))
-                ((from :num->num->bool) (n :num)))))
-             ((((=) :real^1->real^1->bool)
-               ((\(m :num).
-                 ((lift :real->real^1)
-                  (((($) :real^2->num->real)
-                    (((complex_mul :real^2->real^2->real^2)
-                      (((complex_mul :real^2->real^2->real^2)
-                        ((Cx :real->real^2)
-                         ((vector_norm :real^2->real) (s :real^2))))
-                       ((Cx :real->real^2)
-                        ((vector_norm :real^2->real)
-                         (((vector_sub :real^2->real^2->real^2) (s :real^2))
-                          ((Cx :real->real^2)
-                           ((real_of_num :num->real)
-                            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))))
-                     (((complex_div :real^2->real^2->real^2)
-                       ((Cx :real->real^2)
-                        ((real_of_num :num->real)
-                         ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-                      ((((cpow) :real^2->real^2->real^2)
-                        ((Cx :real->real^2)
-                         ((real_of_num :num->real) (m :num))))
-                       ((Cx :real->real^2)
-                        (((real_add :real->real->real)
-                          ((Re :real^2->real) (s :real^2)))
-                         ((real_of_num :num->real)
-                          ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))))
-                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-                (n' :num)))
-              (((((o) :(real->real^1)->(num->real)->num->real^1)
-                 (lift :real->real^1))
-                (\(m :num).
-                 ((vector_norm :real^2->real)
-                  (((complex_mul :real^2->real^2->real^2) (s :real^2))
-                   (((complex_div :real^2->real^2->real^2)
-                     (((vector_sub :real^2->real^2->real^2) (s :real^2))
-                      ((Cx :real->real^2)
-                       ((real_of_num :num->real)
-                        ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-                    ((((cpow) :real^2->real^2->real^2)
-                      ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-                     (((vector_add :real^2->real^2->real^2) (s :real^2))
-                      ((Cx :real->real^2)
-                       ((real_of_num :num->real)
-                        ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))))))
-               (n' :num)))))))) [sufficient12]
+        exists N.
+            forall n'.
+                N <= n' /\ n' IN (from) n
+                ==> (\m.
+                         lift
+                         (((Cx (norm s) * Cx (norm (s - Cx (&1)))) *
+                           Cx (&1) / Cx (&m) cpow Cx (Re s + &1))$
+                          1))
+                    n' =
+                    (lift o
+                     (\m.
+                          norm (s * (s - Cx (&1)) / Cx (&m) cpow (s + Cx (&1)))))
+                    n' [sufficient12]
         proof
           take 1;
           now [sufficient13]
             let m be num;
-            thus ((((==>) :bool->bool->bool)
-              ((((/\) :bool->bool->bool)
-                ((((<=) :num->num->bool)
-                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))) (m :num)))
-               ((((IN) :num->(num->bool)->bool) (m :num))
-                ((from :num->num->bool) (n :num)))))
-             ((((=) :real^1->real^1->bool)
-               ((\(m :num).
-                 ((lift :real->real^1)
-                  (((($) :real^2->num->real)
-                    (((complex_mul :real^2->real^2->real^2)
-                      (((complex_mul :real^2->real^2->real^2)
-                        ((Cx :real->real^2)
-                         ((vector_norm :real^2->real) (s :real^2))))
-                       ((Cx :real->real^2)
-                        ((vector_norm :real^2->real)
-                         (((vector_sub :real^2->real^2->real^2) (s :real^2))
-                          ((Cx :real->real^2)
-                           ((real_of_num :num->real)
-                            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))))
-                     (((complex_div :real^2->real^2->real^2)
-                       ((Cx :real->real^2)
-                        ((real_of_num :num->real)
-                         ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-                      ((((cpow) :real^2->real^2->real^2)
-                        ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-                       ((Cx :real->real^2)
-                        (((real_add :real->real->real)
-                          ((Re :real^2->real) (s :real^2)))
-                         ((real_of_num :num->real)
-                          ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))))
-                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))) (m :num)))
-              (((((o) :(real->real^1)->(num->real)->num->real^1)
-                 (lift :real->real^1))
-                (\(m :num).
-                 ((vector_norm :real^2->real)
-                  (((complex_mul :real^2->real^2->real^2) (s :real^2))
-                   (((complex_div :real^2->real^2->real^2)
-                     (((vector_sub :real^2->real^2->real^2) (s :real^2))
-                      ((Cx :real->real^2)
-                       ((real_of_num :num->real)
-                        ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-                    ((((cpow) :real^2->real^2->real^2)
-                      ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-                     (((vector_add :real^2->real^2->real^2) (s :real^2))
-                      ((Cx :real->real^2)
-                       ((real_of_num :num->real)
-                        ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))))))
-               (m :num))))
+            thus 1 <= m /\ m IN (from) n
+            ==> (\m.
+                     lift
+                     (((Cx (norm s) * Cx (norm (s - Cx (&1)))) *
+                       Cx (&1) / Cx (&m) cpow Cx (Re s + &1))$
+                      1))
+                m =
+                (lift o
+                 (\m. norm (s * (s - Cx (&1)) / Cx (&m) cpow (s + Cx (&1)))))
+                m
             proof
               1 <= m /\ n <= m
               ==> lift
@@ -1888,165 +1601,39 @@ proof
             qed by REWRITE_TAC [IN_FROM; o_THM], sufficient14;
           end;
         qed by X_GEN_TAC (parse_term "m:num"), hyp, sufficient13;
-        ((((=) :bool->bool->bool)
-          (((summable :(num->bool)->(num->real^1)->bool)
-            ((from :num->num->bool) (n :num)))
-           (\(m :num).
-            ((lift :real->real^1)
-             (((($) :real^2->num->real)
-               (((complex_mul :real^2->real^2->real^2)
-                 (((complex_mul :real^2->real^2->real^2)
-                   ((Cx :real->real^2)
-                    ((vector_norm :real^2->real) (s :real^2))))
-                  ((Cx :real->real^2)
-                   ((vector_norm :real^2->real)
-                    (((vector_sub :real^2->real^2->real^2) (s :real^2))
-                     ((Cx :real->real^2)
-                      ((real_of_num :num->real)
-                       ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))))
-                (((complex_div :real^2->real^2->real^2)
-                  ((Cx :real->real^2)
-                   ((real_of_num :num->real)
-                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-                 ((((cpow) :real^2->real^2->real^2)
-                   ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-                  ((Cx :real->real^2)
-                   (((real_add :real->real->real)
-                     ((Re :real^2->real) (s :real^2)))
-                    ((real_of_num :num->real)
-                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))))
-              ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))
-         (((summable :(num->bool)->(num->real^1)->bool)
-           ((from :num->num->bool) (n :num)))
-          ((((o) :(real->real^1)->(num->real)->num->real^1)
-            (lift :real->real^1))
-           (\(m :num).
-            ((vector_norm :real^2->real)
-             (((complex_mul :real^2->real^2->real^2) (s :real^2))
-              (((complex_div :real^2->real^2->real^2)
-                (((vector_sub :real^2->real^2->real^2) (s :real^2))
-                 ((Cx :real->real^2)
-                  ((real_of_num :num->real)
-                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-               ((((cpow) :real^2->real^2->real^2)
-                 ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-                (((vector_add :real^2->real^2->real^2) (s :real^2))
-                 ((Cx :real->real^2)
-                  ((real_of_num :num->real)
-                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))))))))) [sufficient11] by MATCH_MP_TAC SUMMABLE_IFF_EVENTUALLY, sufficient12;
-        ((((==>) :bool->bool->bool)
-          (((summable :(num->bool)->(num->real^1)->bool)
-            ((from :num->num->bool) (n :num)))
-           (\(m :num).
-            ((lift :real->real^1)
-             (((($) :real^2->num->real)
-               (((complex_mul :real^2->real^2->real^2)
-                 (((complex_mul :real^2->real^2->real^2)
-                   ((Cx :real->real^2)
-                    ((vector_norm :real^2->real) (s :real^2))))
-                  ((Cx :real->real^2)
-                   ((vector_norm :real^2->real)
-                    (((vector_sub :real^2->real^2->real^2) (s :real^2))
-                     ((Cx :real->real^2)
-                      ((real_of_num :num->real)
-                       ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))))
-                (((complex_div :real^2->real^2->real^2)
-                  ((Cx :real->real^2)
-                   ((real_of_num :num->real)
-                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-                 ((((cpow) :real^2->real^2->real^2)
-                   ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-                  ((Cx :real->real^2)
-                   (((real_add :real->real->real)
-                     ((Re :real^2->real) (s :real^2)))
-                    ((real_of_num :num->real)
-                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))))
-              ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))
-         (((summable :(num->bool)->(num->real^1)->bool)
-           ((from :num->num->bool) (n :num)))
-          ((((o) :(real->real^1)->(num->real)->num->real^1)
-            (lift :real->real^1))
-           (\(m :num).
-            ((vector_norm :real^2->real)
-             (((complex_mul :real^2->real^2->real^2) (s :real^2))
-              (((complex_div :real^2->real^2->real^2)
-                (((vector_sub :real^2->real^2->real^2) (s :real^2))
-                 ((Cx :real->real^2)
-                  ((real_of_num :num->real)
-                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-               ((((cpow) :real^2->real^2->real^2)
-                 ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-                (((vector_add :real^2->real^2->real^2) (s :real^2))
-                 ((Cx :real->real^2)
-                  ((real_of_num :num->real)
-                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))))))))) [sufficient10] by MATCH_MP_TAC EQ_IMP, sufficient11;
+        summable ((from) n)
+        (\m.
+             lift
+             (((Cx (norm s) * Cx (norm (s - Cx (&1)))) *
+               Cx (&1) / Cx (&m) cpow Cx (Re s + &1))$
+              1)) <=>
+        summable ((from) n)
+        (lift o (\m. norm (s * (s - Cx (&1)) / Cx (&m) cpow (s + Cx (&1))))) [sufficient11] by MATCH_MP_TAC SUMMABLE_IFF_EVENTUALLY, sufficient12;
+        summable ((from) n)
+        (\m.
+             lift
+             (((Cx (norm s) * Cx (norm (s - Cx (&1)))) *
+               Cx (&1) / Cx (&m) cpow Cx (Re s + &1))$
+              1))
+        ==> summable ((from) n)
+            (lift o
+             (\m. norm (s * (s - Cx (&1)) / Cx (&m) cpow (s + Cx (&1))))) [sufficient10] by MATCH_MP_TAC EQ_IMP, sufficient11;
       qed by REWRITE_TAC [GSYM summable], sufficient10;
     qed by SUBGOAL_THEN
       (parse_term
          "summable (from n)\n     (\\m. lift(((Cx (norm s) * Cx (norm (s - Cx (&1)))) *\n                Cx (&1) / Cx (&m) cpow Cx (Re s + &1))$1))")
       MP_TAC, hyp, first, second;
-    thus (((?) :(num->bool)->bool)
-     (\(N :num).
-      (((!) :(num->bool)->bool)
-       (\(n' :num).
-        ((((==>) :bool->bool->bool)
-          ((((/\) :bool->bool->bool)
-            ((((>=) :num->num->bool) (n' :num)) (N :num)))
-           ((((IN) :num->(num->bool)->bool) (n' :num))
-            ((from :num->num->bool) (n :num)))))
-         (((real_le :real->real->bool)
-           ((vector_norm :real^2->real)
-            ((\(m :num).
-              (((vector_sub :real^2->real^2->real^2)
-                (((complex_div :real^2->real^2->real^2)
-                  (((vector_sub :real^2->real^2->real^2) (s :real^2))
-                   ((Cx :real->real^2)
-                    ((real_of_num :num->real)
-                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-                 ((((cpow) :real^2->real^2->real^2)
-                   ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-                  (s :real^2))))
-               (((vector_sub :real^2->real^2->real^2)
-                 (((complex_div :real^2->real^2->real^2)
-                   ((Cx :real->real^2)
-                    ((real_of_num :num->real)
-                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-                  ((((cpow) :real^2->real^2->real^2)
-                    ((Cx :real->real^2)
-                     ((real_of_num :num->real) (m :num))))
-                   (((vector_sub :real^2->real^2->real^2) (s :real^2))
-                    ((Cx :real->real^2)
-                     ((real_of_num :num->real)
-                      ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))))
-                (((complex_div :real^2->real^2->real^2)
-                  ((Cx :real->real^2)
-                   ((real_of_num :num->real)
-                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-                 ((((cpow) :real^2->real^2->real^2)
-                   ((Cx :real->real^2)
-                    ((real_of_num :num->real)
-                     ((((+) :num->num->num) (m :num))
-                      ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-                  (((vector_sub :real^2->real^2->real^2) (s :real^2))
-                   ((Cx :real->real^2)
-                    ((real_of_num :num->real)
-                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))))))
-             (n' :num))))
-          ((\(m :num).
-            ((vector_norm :real^2->real)
-             (((complex_mul :real^2->real^2->real^2) (s :real^2))
-              (((complex_div :real^2->real^2->real^2)
-                (((vector_sub :real^2->real^2->real^2) (s :real^2))
-                 ((Cx :real->real^2)
-                  ((real_of_num :num->real)
-                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-               ((((cpow) :real^2->real^2->real^2)
-                 ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-                (((vector_add :real^2->real^2->real^2) (s :real^2))
-                 ((Cx :real->real^2)
-                  ((real_of_num :num->real)
-                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))))))
-           (n' :num))))))))
+    thus exists N.
+        forall n'.
+            n' >= N /\ n' IN (from) n
+            ==> norm
+                ((\m.
+                      (s - Cx (&1)) / Cx (&m) cpow s -
+                      (Cx (&1) / Cx (&m) cpow (s - Cx (&1)) -
+                       Cx (&1) / Cx (&(m + 1)) cpow (s - Cx (&1))))
+                n') <=
+                (\m. norm (s * (s - Cx (&1)) / Cx (&m) cpow (s + Cx (&1))))
+                n'
     proof
       take 1;
     qed by ASM_SIMP_TAC
@@ -2056,80 +1643,18 @@ proof
       NEARZETA_BOUND_LEMMA;
       REAL_ARITH (parse_term "&1 <= s ==> &0 <= s + &1")], hyp;
   end;
-  (((?) :(real^2->bool)->bool)
-   (\(l :real^2).
-    (((((sums) :(num->real^2)->real^2->(num->bool)->bool)
-       (\(m :num).
-        (((vector_sub :real^2->real^2->real^2)
-          (((complex_div :real^2->real^2->real^2)
-            (((vector_sub :real^2->real^2->real^2) (s :real^2))
-             ((Cx :real->real^2)
-              ((real_of_num :num->real)
-               ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-           ((((cpow) :real^2->real^2->real^2)
-             ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-            (s :real^2))))
-         (((vector_sub :real^2->real^2->real^2)
-           (((complex_div :real^2->real^2->real^2)
-             ((Cx :real->real^2)
-              ((real_of_num :num->real)
-               ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-            ((((cpow) :real^2->real^2->real^2)
-              ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-             (((vector_sub :real^2->real^2->real^2) (s :real^2))
-              ((Cx :real->real^2)
-               ((real_of_num :num->real)
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))))
-          (((complex_div :real^2->real^2->real^2)
-            ((Cx :real->real^2)
-             ((real_of_num :num->real)
-              ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-           ((((cpow) :real^2->real^2->real^2)
-             ((Cx :real->real^2)
-              ((real_of_num :num->real)
-               ((((+) :num->num->num) (m :num))
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-            (((vector_sub :real^2->real^2->real^2) (s :real^2))
-             ((Cx :real->real^2)
-              ((real_of_num :num->real)
-               ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))))))
-      (l :real^2)) ((from :num->num->bool) (n :num))))) [sufficient2] by MATCH_MP_TAC SERIES_COMPARISON, sufficient3;
-  (((summable :(num->bool)->(num->real^2)->bool)
-    ((from :num->num->bool) (n :num)))
-   (\(m :num).
-    (((vector_sub :real^2->real^2->real^2)
-      (((complex_div :real^2->real^2->real^2)
-        (((vector_sub :real^2->real^2->real^2) (s :real^2))
-         ((Cx :real->real^2)
-          ((real_of_num :num->real)
-           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-       ((((cpow) :real^2->real^2->real^2)
-         ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-        (s :real^2))))
-     (((vector_sub :real^2->real^2->real^2)
-       (((complex_div :real^2->real^2->real^2)
-         ((Cx :real->real^2)
-          ((real_of_num :num->real)
-           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-        ((((cpow) :real^2->real^2->real^2)
-          ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-         (((vector_sub :real^2->real^2->real^2) (s :real^2))
-          ((Cx :real->real^2)
-           ((real_of_num :num->real)
-            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))))
-      (((complex_div :real^2->real^2->real^2)
-        ((Cx :real->real^2)
-         ((real_of_num :num->real)
-          ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-       ((((cpow) :real^2->real^2->real^2)
-         ((Cx :real->real^2)
-          ((real_of_num :num->real)
-           ((((+) :num->num->num) (m :num))
-            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-        (((vector_sub :real^2->real^2->real^2) (s :real^2))
-         ((Cx :real->real^2)
-          ((real_of_num :num->real)
-           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))))))) [sufficient] by REWRITE_TAC [summable], sufficient2;
+  exists l.
+      ((\m.
+            (s - Cx (&1)) / Cx (&m) cpow s -
+            (Cx (&1) / Cx (&m) cpow (s - Cx (&1)) -
+             Cx (&1) / Cx (&(m + 1)) cpow (s - Cx (&1)))) sums
+       l)
+      ((from) n) [sufficient2] by MATCH_MP_TAC SERIES_COMPARISON, sufficient3;
+  summable ((from) n)
+  (\m.
+       (s - Cx (&1)) / Cx (&m) cpow s -
+       (Cx (&1) / Cx (&m) cpow (s - Cx (&1)) -
+        Cx (&1) / Cx (&(m + 1)) cpow (s - Cx (&1)))) [sufficient] by REWRITE_TAC [summable], sufficient2;
 qed by REWRITE_TAC [nearzeta; SUMS_INFSUM], sufficient;
 |miz}));;
 
@@ -2369,647 +1894,111 @@ let NEARZETA_CONVERGES = Miz3_inline.prove
                    (Cx(&1) / Cx(&m) cpow (s - Cx(&1)) -
                     Cx(&1) / Cx(&(m + 1)) cpow (s - Cx(&1))))
               sums nearzeta n s) (from n)`,
-  ("@binding:100/pnt.ml:483:4:NEARZETA_CONVERGES:0", {miz|!n s. (((((==>) :bool->bool->bool)
-  (((real_lt :real->real->bool)
-    ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
-   ((Re :real^2->real) (s :real^2))))
- (((((sums) :(num->real^2)->real^2->(num->bool)->bool)
-    (\(m :num).
-     (((vector_sub :real^2->real^2->real^2)
-       (((complex_div :real^2->real^2->real^2)
-         (((vector_sub :real^2->real^2->real^2) (s :real^2))
-          ((Cx :real->real^2)
-           ((real_of_num :num->real)
-            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-        ((((cpow) :real^2->real^2->real^2)
-          ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-         (s :real^2))))
-      (((vector_sub :real^2->real^2->real^2)
-        (((complex_div :real^2->real^2->real^2)
-          ((Cx :real->real^2)
-           ((real_of_num :num->real)
-            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-         ((((cpow) :real^2->real^2->real^2)
-           ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-          (((vector_sub :real^2->real^2->real^2) (s :real^2))
-           ((Cx :real->real^2)
-            ((real_of_num :num->real)
-             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))))
-       (((complex_div :real^2->real^2->real^2)
-         ((Cx :real->real^2)
-          ((real_of_num :num->real)
-           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-        ((((cpow) :real^2->real^2->real^2)
-          ((Cx :real->real^2)
-           ((real_of_num :num->real)
-            ((((+) :num->num->num) (m :num))
-             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-         (((vector_sub :real^2->real^2->real^2) (s :real^2))
-          ((Cx :real->real^2)
-           ((real_of_num :num->real)
-            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))))))
-   (((nearzeta :num->real^2->real^2) (n :num)) (s :real^2)))
-  ((from :num->num->bool) (n :num)))))
+  ("@binding:100/pnt.ml:483:4:NEARZETA_CONVERGES:0", {miz|!n s. (&0 < Re s
+==> ((\m.
+          (s - Cx (&1)) / Cx (&m) cpow s -
+          (Cx (&1) / Cx (&m) cpow (s - Cx (&1)) -
+           Cx (&1) / Cx (&(m + 1)) cpow (s - Cx (&1)))) sums
+     nearzeta n s)
+    ((from) n))
 proof
   let n be num;
   let s be real^2;
   assume &0 < Re s [hyp];
-  (((?) :((num->bool)->bool)->bool)
-   (\(s' :num->bool).
-    ((((/\) :bool->bool->bool)
-      ((FINITE :(num->bool)->bool)
-       ((((UNION) :(num->bool)->(num->bool)->num->bool)
-         ((((DIFF) :(num->bool)->(num->bool)->num->bool) (s' :num->bool))
-          ((from :num->num->bool) (n :num))))
-        ((((DIFF) :(num->bool)->(num->bool)->num->bool)
-          ((from :num->num->bool) (n :num))) (s' :num->bool)))))
-     (((summable :(num->bool)->(num->real^2)->bool) (s' :num->bool))
-      (\(m :num).
-       (((vector_sub :real^2->real^2->real^2)
-         (((complex_div :real^2->real^2->real^2)
-           (((vector_sub :real^2->real^2->real^2) (s :real^2))
-            ((Cx :real->real^2)
-             ((real_of_num :num->real)
-              ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-          ((((cpow) :real^2->real^2->real^2)
-            ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-           (s :real^2))))
-        (((vector_sub :real^2->real^2->real^2)
-          (((complex_div :real^2->real^2->real^2)
-            ((Cx :real->real^2)
-             ((real_of_num :num->real)
-              ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-           ((((cpow) :real^2->real^2->real^2)
-             ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-            (((vector_sub :real^2->real^2->real^2) (s :real^2))
-             ((Cx :real->real^2)
-              ((real_of_num :num->real)
-               ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))))
-         (((complex_div :real^2->real^2->real^2)
-           ((Cx :real->real^2)
-            ((real_of_num :num->real)
-             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-          ((((cpow) :real^2->real^2->real^2)
-            ((Cx :real->real^2)
-             ((real_of_num :num->real)
-              ((((+) :num->num->num) (m :num))
-               ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-           (((vector_sub :real^2->real^2->real^2) (s :real^2))
-            ((Cx :real->real^2)
-             ((real_of_num :num->real)
-              ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))))))))) [sufficient2]
+  exists s'.
+      FINITE (s' DIFF (from) n UNION (from) n DIFF s') /\
+      summable s'
+      (\m.
+           (s - Cx (&1)) / Cx (&m) cpow s -
+           (Cx (&1) / Cx (&m) cpow (s - Cx (&1)) -
+            Cx (&1) / Cx (&(m + 1)) cpow (s - Cx (&1)))) [sufficient2]
   proof
-    take ((from :num->num->bool)
-     ((((+) :num->num->num) (n :num))
-      ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))));
-    ((((=) :(num->bool)->(num->bool)->bool)
-      ((((UNION) :(num->bool)->(num->bool)->num->bool)
-        ((((DIFF) :(num->bool)->(num->bool)->num->bool)
-          ((from :num->num->bool)
-           ((((+) :num->num->num) (n :num))
-            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-         ((from :num->num->bool) (n :num))))
-       ((((DIFF) :(num->bool)->(num->bool)->num->bool)
-         ((from :num->num->bool) (n :num)))
-        ((from :num->num->bool)
-         ((((+) :num->num->num) (n :num))
-          ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))
-     ((((INSERT) :num->(num->bool)->num->bool) (n :num))
-      (EMPTY :num->bool))) [first] by (SIMP_TAC [EXTENSION; IN_DIFF; IN_UNION; IN_FROM; IN_SING] THEN ARITH_TAC), hyp;
-    (((summable :(num->bool)->(num->real^2)->bool)
-      ((from :num->num->bool)
-       ((((+) :num->num->num) (n :num))
-        ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-     (\(m :num).
-      (((vector_sub :real^2->real^2->real^2)
-        (((complex_div :real^2->real^2->real^2)
-          (((vector_sub :real^2->real^2->real^2) (s :real^2))
-           ((Cx :real->real^2)
-            ((real_of_num :num->real)
-             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-         ((((cpow) :real^2->real^2->real^2)
-           ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-          (s :real^2))))
-       (((vector_sub :real^2->real^2->real^2)
-         (((complex_div :real^2->real^2->real^2)
-           ((Cx :real->real^2)
-            ((real_of_num :num->real)
-             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-          ((((cpow) :real^2->real^2->real^2)
-            ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-           (((vector_sub :real^2->real^2->real^2) (s :real^2))
-            ((Cx :real->real^2)
-             ((real_of_num :num->real)
-              ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))))
-        (((complex_div :real^2->real^2->real^2)
-          ((Cx :real->real^2)
-           ((real_of_num :num->real)
-            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-         ((((cpow) :real^2->real^2->real^2)
-           ((Cx :real->real^2)
-            ((real_of_num :num->real)
-             ((((+) :num->num->num) (m :num))
-              ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-          (((vector_sub :real^2->real^2->real^2) (s :real^2))
-           ((Cx :real->real^2)
-            ((real_of_num :num->real)
-             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))))))) [second]
+    take (from) (n + 1);
+    (from) (n + 1) DIFF (from) n UNION (from) n DIFF (from) (n + 1) = {n} [first] by (SIMP_TAC [EXTENSION; IN_DIFF; IN_UNION; IN_FROM; IN_SING] THEN ARITH_TAC), hyp;
+    summable ((from) (n + 1))
+    (\m.
+         (s - Cx (&1)) / Cx (&m) cpow s -
+         (Cx (&1) / Cx (&m) cpow (s - Cx (&1)) -
+          Cx (&1) / Cx (&(m + 1)) cpow (s - Cx (&1)))) [second]
     proof
       1 <= n + 1 [first2] by ARITH_TAC, hyp;
-      ((((==>) :bool->bool->bool)
-        ((((/\) :bool->bool->bool)
-          (((((sums) :(num->real^2)->real^2->(num->bool)->bool)
-             (\(m :num).
-              (((vector_sub :real^2->real^2->real^2)
-                (((complex_div :real^2->real^2->real^2)
-                  (((vector_sub :real^2->real^2->real^2) (s :real^2))
-                   ((Cx :real->real^2)
-                    ((real_of_num :num->real)
-                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-                 ((((cpow) :real^2->real^2->real^2)
-                   ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-                  (s :real^2))))
-               (((vector_sub :real^2->real^2->real^2)
-                 (((complex_div :real^2->real^2->real^2)
-                   ((Cx :real->real^2)
-                    ((real_of_num :num->real)
-                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-                  ((((cpow) :real^2->real^2->real^2)
-                    ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-                   (((vector_sub :real^2->real^2->real^2) (s :real^2))
-                    ((Cx :real->real^2)
-                     ((real_of_num :num->real)
-                      ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))))
-                (((complex_div :real^2->real^2->real^2)
-                  ((Cx :real->real^2)
-                   ((real_of_num :num->real)
-                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-                 ((((cpow) :real^2->real^2->real^2)
-                   ((Cx :real->real^2)
-                    ((real_of_num :num->real)
-                     ((((+) :num->num->num) (m :num))
-                      ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-                  (((vector_sub :real^2->real^2->real^2) (s :real^2))
-                   ((Cx :real->real^2)
-                    ((real_of_num :num->real)
-                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))))))
-            (((nearzeta :num->real^2->real^2)
-              ((((+) :num->num->num) (n :num))
-               ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-             (s :real^2)))
-           ((from :num->num->bool)
-            ((((+) :num->num->num) (n :num))
-             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-         ((((/\) :bool->bool->bool)
-           (((((sums) :(num->real^2)->real^2->(num->bool)->bool)
-              (\(m :num).
-               (((vector_sub :real^2->real^2->real^2)
-                 (((complex_div :real^2->real^2->real^2)
-                   (((vector_sub :real^2->real^2->real^2)
-                     ((Cx :real->real^2)
-                      ((real_of_num :num->real)
-                       ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-                    (((complex_mul :real^2->real^2->real^2)
-                      (((vector_sub :real^2->real^2->real^2) (s :real^2))
-                       ((Cx :real->real^2)
-                        ((real_of_num :num->real)
-                         ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-                     ((clog :real^2->real^2)
-                      ((Cx :real->real^2)
-                       ((real_of_num :num->real) (m :num)))))))
-                  ((((cpow) :real^2->real^2->real^2)
-                    ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-                   (s :real^2))))
-                (((vector_sub :real^2->real^2->real^2)
-                  (((complex_div :real^2->real^2->real^2)
-                    ((clog :real^2->real^2)
-                     ((Cx :real->real^2)
-                      ((real_of_num :num->real)
-                       ((((+) :num->num->num) (m :num))
-                        ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))
-                   ((((cpow) :real^2->real^2->real^2)
-                     ((Cx :real->real^2)
-                      ((real_of_num :num->real)
-                       ((((+) :num->num->num) (m :num))
-                        ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-                    (((vector_sub :real^2->real^2->real^2) (s :real^2))
-                     ((Cx :real->real^2)
-                      ((real_of_num :num->real)
-                       ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))))
-                 (((complex_div :real^2->real^2->real^2)
-                   ((clog :real^2->real^2)
-                    ((Cx :real->real^2) ((real_of_num :num->real) (m :num)))))
-                  ((((cpow) :real^2->real^2->real^2)
-                    ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-                   (((vector_sub :real^2->real^2->real^2) (s :real^2))
-                    ((Cx :real->real^2)
-                     ((real_of_num :num->real)
-                      ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))))))
-             (((complex_derivative :(real^2->real^2)->real^2->real^2)
-               ((nearzeta :num->real^2->real^2)
-                ((((+) :num->num->num) (n :num))
-                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-              (s :real^2)))
-            ((from :num->num->bool)
-             ((((+) :num->num->num) (n :num))
-              ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-          (((((has_complex_derivative) :(real^2->real^2)->real^2->(real^2)net->bool)
-             ((nearzeta :num->real^2->real^2)
-              ((((+) :num->num->num) (n :num))
-               ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-            (((complex_derivative :(real^2->real^2)->real^2->real^2)
-              ((nearzeta :num->real^2->real^2)
-               ((((+) :num->num->num) (n :num))
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-             (s :real^2))) ((at :real^2->(real^2)net) (s :real^2))))))
-       (((?) :(real^2->bool)->bool)
-        (\(l :real^2).
-         (((((sums) :(num->real^2)->real^2->(num->bool)->bool)
-            (\(m :num).
-             (((vector_sub :real^2->real^2->real^2)
-               (((complex_div :real^2->real^2->real^2)
-                 (((vector_sub :real^2->real^2->real^2) (s :real^2))
-                  ((Cx :real->real^2)
-                   ((real_of_num :num->real)
-                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-                ((((cpow) :real^2->real^2->real^2)
-                  ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-                 (s :real^2))))
-              (((vector_sub :real^2->real^2->real^2)
-                (((complex_div :real^2->real^2->real^2)
-                  ((Cx :real->real^2)
-                   ((real_of_num :num->real)
-                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-                 ((((cpow) :real^2->real^2->real^2)
-                   ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-                  (((vector_sub :real^2->real^2->real^2) (s :real^2))
-                   ((Cx :real->real^2)
-                    ((real_of_num :num->real)
-                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))))
-               (((complex_div :real^2->real^2->real^2)
-                 ((Cx :real->real^2)
-                  ((real_of_num :num->real)
-                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-                ((((cpow) :real^2->real^2->real^2)
-                  ((Cx :real->real^2)
-                   ((real_of_num :num->real)
-                    ((((+) :num->num->num) (m :num))
-                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-                 (((vector_sub :real^2->real^2->real^2) (s :real^2))
-                  ((Cx :real->real^2)
-                   ((real_of_num :num->real)
-                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))))))
-           (l :real^2))
-          ((from :num->num->bool)
-           ((((+) :num->num->num) (n :num))
-            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))) [second2] by MESON_TAC [], hyp;
-      ((((==>) :bool->bool->bool)
-        ((((==>) :bool->bool->bool)
-          ((((<=) :num->num->bool)
-            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-           ((((+) :num->num->num) (n :num))
-            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-         ((((/\) :bool->bool->bool)
-           (((((sums) :(num->real^2)->real^2->(num->bool)->bool)
-              (\(m :num).
-               (((vector_sub :real^2->real^2->real^2)
-                 (((complex_div :real^2->real^2->real^2)
-                   (((vector_sub :real^2->real^2->real^2) (s :real^2))
-                    ((Cx :real->real^2)
-                     ((real_of_num :num->real)
-                      ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-                  ((((cpow) :real^2->real^2->real^2)
-                    ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-                   (s :real^2))))
-                (((vector_sub :real^2->real^2->real^2)
-                  (((complex_div :real^2->real^2->real^2)
-                    ((Cx :real->real^2)
-                     ((real_of_num :num->real)
-                      ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-                   ((((cpow) :real^2->real^2->real^2)
-                     ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-                    (((vector_sub :real^2->real^2->real^2) (s :real^2))
-                     ((Cx :real->real^2)
-                      ((real_of_num :num->real)
-                       ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))))
-                 (((complex_div :real^2->real^2->real^2)
-                   ((Cx :real->real^2)
-                    ((real_of_num :num->real)
-                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-                  ((((cpow) :real^2->real^2->real^2)
-                    ((Cx :real->real^2)
-                     ((real_of_num :num->real)
-                      ((((+) :num->num->num) (m :num))
-                       ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-                   (((vector_sub :real^2->real^2->real^2) (s :real^2))
-                    ((Cx :real->real^2)
-                     ((real_of_num :num->real)
-                      ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))))))
-             (((nearzeta :num->real^2->real^2)
-               ((((+) :num->num->num) (n :num))
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-              (s :real^2)))
-            ((from :num->num->bool)
-             ((((+) :num->num->num) (n :num))
-              ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-          ((((/\) :bool->bool->bool)
-            (((((sums) :(num->real^2)->real^2->(num->bool)->bool)
-               (\(m :num).
-                (((vector_sub :real^2->real^2->real^2)
-                  (((complex_div :real^2->real^2->real^2)
-                    (((vector_sub :real^2->real^2->real^2)
-                      ((Cx :real->real^2)
-                       ((real_of_num :num->real)
-                        ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-                     (((complex_mul :real^2->real^2->real^2)
-                       (((vector_sub :real^2->real^2->real^2) (s :real^2))
-                        ((Cx :real->real^2)
-                         ((real_of_num :num->real)
-                          ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-                      ((clog :real^2->real^2)
-                       ((Cx :real->real^2)
-                        ((real_of_num :num->real) (m :num)))))))
-                   ((((cpow) :real^2->real^2->real^2)
-                     ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-                    (s :real^2))))
-                 (((vector_sub :real^2->real^2->real^2)
-                   (((complex_div :real^2->real^2->real^2)
-                     ((clog :real^2->real^2)
-                      ((Cx :real->real^2)
-                       ((real_of_num :num->real)
-                        ((((+) :num->num->num) (m :num))
-                         ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))
-                    ((((cpow) :real^2->real^2->real^2)
-                      ((Cx :real->real^2)
-                       ((real_of_num :num->real)
-                        ((((+) :num->num->num) (m :num))
-                         ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-                     (((vector_sub :real^2->real^2->real^2) (s :real^2))
-                      ((Cx :real->real^2)
-                       ((real_of_num :num->real)
-                        ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))))
-                  (((complex_div :real^2->real^2->real^2)
-                    ((clog :real^2->real^2)
-                     ((Cx :real->real^2) ((real_of_num :num->real) (m :num)))))
-                   ((((cpow) :real^2->real^2->real^2)
-                     ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-                    (((vector_sub :real^2->real^2->real^2) (s :real^2))
-                     ((Cx :real->real^2)
-                      ((real_of_num :num->real)
-                       ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))))))
-              (((complex_derivative :(real^2->real^2)->real^2->real^2)
-                ((nearzeta :num->real^2->real^2)
-                 ((((+) :num->num->num) (n :num))
-                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-               (s :real^2)))
-             ((from :num->num->bool)
-              ((((+) :num->num->num) (n :num))
-               ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-           (((((has_complex_derivative) :(real^2->real^2)->real^2->(real^2)net->bool)
-              ((nearzeta :num->real^2->real^2)
-               ((((+) :num->num->num) (n :num))
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-             (((complex_derivative :(real^2->real^2)->real^2->real^2)
-               ((nearzeta :num->real^2->real^2)
-                ((((+) :num->num->num) (n :num))
-                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-              (s :real^2))) ((at :real^2->(real^2)net) (s :real^2)))))))
-       (((?) :(real^2->bool)->bool)
-        (\(l :real^2).
-         (((((sums) :(num->real^2)->real^2->(num->bool)->bool)
-            (\(m :num).
-             (((vector_sub :real^2->real^2->real^2)
-               (((complex_div :real^2->real^2->real^2)
-                 (((vector_sub :real^2->real^2->real^2) (s :real^2))
-                  ((Cx :real->real^2)
-                   ((real_of_num :num->real)
-                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-                ((((cpow) :real^2->real^2->real^2)
-                  ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-                 (s :real^2))))
-              (((vector_sub :real^2->real^2->real^2)
-                (((complex_div :real^2->real^2->real^2)
-                  ((Cx :real->real^2)
-                   ((real_of_num :num->real)
-                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-                 ((((cpow) :real^2->real^2->real^2)
-                   ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-                  (((vector_sub :real^2->real^2->real^2) (s :real^2))
-                   ((Cx :real->real^2)
-                    ((real_of_num :num->real)
-                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))))
-               (((complex_div :real^2->real^2->real^2)
-                 ((Cx :real->real^2)
-                  ((real_of_num :num->real)
-                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-                ((((cpow) :real^2->real^2->real^2)
-                  ((Cx :real->real^2)
-                   ((real_of_num :num->real)
-                    ((((+) :num->num->num) (m :num))
-                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-                 (((vector_sub :real^2->real^2->real^2) (s :real^2))
-                  ((Cx :real->real^2)
-                   ((real_of_num :num->real)
-                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))))))
-           (l :real^2))
-          ((from :num->num->bool)
-           ((((+) :num->num->num) (n :num))
-            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))) [sufficient4] by ANTS_TAC, hyp, first2, second2;
-      ((((==>) :bool->bool->bool)
-        ((((==>) :bool->bool->bool)
-          ((((/\) :bool->bool->bool)
-            ((((<=) :num->num->bool)
-              ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-             ((((+) :num->num->num) (n :num))
-              ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-           (((real_lt :real->real->bool)
-             ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
-            ((Re :real^2->real) (s :real^2)))))
-         ((((/\) :bool->bool->bool)
-           (((((sums) :(num->real^2)->real^2->(num->bool)->bool)
-              (\(m :num).
-               (((vector_sub :real^2->real^2->real^2)
-                 (((complex_div :real^2->real^2->real^2)
-                   (((vector_sub :real^2->real^2->real^2) (s :real^2))
-                    ((Cx :real->real^2)
-                     ((real_of_num :num->real)
-                      ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-                  ((((cpow) :real^2->real^2->real^2)
-                    ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-                   (s :real^2))))
-                (((vector_sub :real^2->real^2->real^2)
-                  (((complex_div :real^2->real^2->real^2)
-                    ((Cx :real->real^2)
-                     ((real_of_num :num->real)
-                      ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-                   ((((cpow) :real^2->real^2->real^2)
-                     ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-                    (((vector_sub :real^2->real^2->real^2) (s :real^2))
-                     ((Cx :real->real^2)
-                      ((real_of_num :num->real)
-                       ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))))
-                 (((complex_div :real^2->real^2->real^2)
-                   ((Cx :real->real^2)
-                    ((real_of_num :num->real)
-                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-                  ((((cpow) :real^2->real^2->real^2)
-                    ((Cx :real->real^2)
-                     ((real_of_num :num->real)
-                      ((((+) :num->num->num) (m :num))
-                       ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-                   (((vector_sub :real^2->real^2->real^2) (s :real^2))
-                    ((Cx :real->real^2)
-                     ((real_of_num :num->real)
-                      ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))))))
-             (((nearzeta :num->real^2->real^2)
-               ((((+) :num->num->num) (n :num))
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-              (s :real^2)))
-            ((from :num->num->bool)
-             ((((+) :num->num->num) (n :num))
-              ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-          ((((/\) :bool->bool->bool)
-            (((((sums) :(num->real^2)->real^2->(num->bool)->bool)
-               (\(m :num).
-                (((vector_sub :real^2->real^2->real^2)
-                  (((complex_div :real^2->real^2->real^2)
-                    (((vector_sub :real^2->real^2->real^2)
-                      ((Cx :real->real^2)
-                       ((real_of_num :num->real)
-                        ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-                     (((complex_mul :real^2->real^2->real^2)
-                       (((vector_sub :real^2->real^2->real^2) (s :real^2))
-                        ((Cx :real->real^2)
-                         ((real_of_num :num->real)
-                          ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-                      ((clog :real^2->real^2)
-                       ((Cx :real->real^2)
-                        ((real_of_num :num->real) (m :num)))))))
-                   ((((cpow) :real^2->real^2->real^2)
-                     ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-                    (s :real^2))))
-                 (((vector_sub :real^2->real^2->real^2)
-                   (((complex_div :real^2->real^2->real^2)
-                     ((clog :real^2->real^2)
-                      ((Cx :real->real^2)
-                       ((real_of_num :num->real)
-                        ((((+) :num->num->num) (m :num))
-                         ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))
-                    ((((cpow) :real^2->real^2->real^2)
-                      ((Cx :real->real^2)
-                       ((real_of_num :num->real)
-                        ((((+) :num->num->num) (m :num))
-                         ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-                     (((vector_sub :real^2->real^2->real^2) (s :real^2))
-                      ((Cx :real->real^2)
-                       ((real_of_num :num->real)
-                        ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))))
-                  (((complex_div :real^2->real^2->real^2)
-                    ((clog :real^2->real^2)
-                     ((Cx :real->real^2) ((real_of_num :num->real) (m :num)))))
-                   ((((cpow) :real^2->real^2->real^2)
-                     ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-                    (((vector_sub :real^2->real^2->real^2) (s :real^2))
-                     ((Cx :real->real^2)
-                      ((real_of_num :num->real)
-                       ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))))))
-              (((complex_derivative :(real^2->real^2)->real^2->real^2)
-                ((nearzeta :num->real^2->real^2)
-                 ((((+) :num->num->num) (n :num))
-                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-               (s :real^2)))
-             ((from :num->num->bool)
-              ((((+) :num->num->num) (n :num))
-               ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-           (((((has_complex_derivative) :(real^2->real^2)->real^2->(real^2)net->bool)
-              ((nearzeta :num->real^2->real^2)
-               ((((+) :num->num->num) (n :num))
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-             (((complex_derivative :(real^2->real^2)->real^2->real^2)
-               ((nearzeta :num->real^2->real^2)
-                ((((+) :num->num->num) (n :num))
-                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-              (s :real^2))) ((at :real^2->(real^2)net) (s :real^2)))))))
-       (((summable :(num->bool)->(num->real^2)->bool)
-         ((from :num->num->bool)
-          ((((+) :num->num->num) (n :num))
-           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-        (\(m :num).
-         (((vector_sub :real^2->real^2->real^2)
-           (((complex_div :real^2->real^2->real^2)
-             (((vector_sub :real^2->real^2->real^2) (s :real^2))
-              ((Cx :real->real^2)
-               ((real_of_num :num->real)
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-            ((((cpow) :real^2->real^2->real^2)
-              ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-             (s :real^2))))
-          (((vector_sub :real^2->real^2->real^2)
-            (((complex_div :real^2->real^2->real^2)
-              ((Cx :real->real^2)
-               ((real_of_num :num->real)
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-             ((((cpow) :real^2->real^2->real^2)
-               ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-              (((vector_sub :real^2->real^2->real^2) (s :real^2))
-               ((Cx :real->real^2)
-                ((real_of_num :num->real)
-                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))))
-           (((complex_div :real^2->real^2->real^2)
-             ((Cx :real->real^2)
-              ((real_of_num :num->real)
-               ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-            ((((cpow) :real^2->real^2->real^2)
-              ((Cx :real->real^2)
-               ((real_of_num :num->real)
-                ((((+) :num->num->num) (m :num))
-                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-             (((vector_sub :real^2->real^2->real^2) (s :real^2))
-              ((Cx :real->real^2)
-               ((real_of_num :num->real)
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))))))) [sufficient3] by ASM_REWRITE_TAC [summable], hyp, sufficient4;
+      ((\m.
+            (s - Cx (&1)) / Cx (&m) cpow s -
+            (Cx (&1) / Cx (&m) cpow (s - Cx (&1)) -
+             Cx (&1) / Cx (&(m + 1)) cpow (s - Cx (&1)))) sums
+       nearzeta (n + 1) s)
+      ((from) (n + 1)) /\
+      ((\m.
+            (Cx (&1) - (s - Cx (&1)) * clog (Cx (&m))) / Cx (&m) cpow s -
+            (clog (Cx (&(m + 1))) / Cx (&(m + 1)) cpow (s - Cx (&1)) -
+             clog (Cx (&m)) / Cx (&m) cpow (s - Cx (&1)))) sums
+       complex_derivative (nearzeta (n + 1)) s)
+      ((from) (n + 1)) /\
+      (nearzeta (n + 1) has_complex_derivative
+       complex_derivative (nearzeta (n + 1)) s)
+      (at s)
+      ==> (exists l.
+               ((\m.
+                     (s - Cx (&1)) / Cx (&m) cpow s -
+                     (Cx (&1) / Cx (&m) cpow (s - Cx (&1)) -
+                      Cx (&1) / Cx (&(m + 1)) cpow (s - Cx (&1)))) sums
+                l)
+               ((from) (n + 1))) [second2] by MESON_TAC [], hyp;
+      (1 <= n + 1
+       ==> ((\m.
+                 (s - Cx (&1)) / Cx (&m) cpow s -
+                 (Cx (&1) / Cx (&m) cpow (s - Cx (&1)) -
+                  Cx (&1) / Cx (&(m + 1)) cpow (s - Cx (&1)))) sums
+            nearzeta (n + 1) s)
+           ((from) (n + 1)) /\
+           ((\m.
+                 (Cx (&1) - (s - Cx (&1)) * clog (Cx (&m))) / Cx (&m) cpow s -
+                 (clog (Cx (&(m + 1))) / Cx (&(m + 1)) cpow (s - Cx (&1)) -
+                  clog (Cx (&m)) / Cx (&m) cpow (s - Cx (&1)))) sums
+            complex_derivative (nearzeta (n + 1)) s)
+           ((from) (n + 1)) /\
+           (nearzeta (n + 1) has_complex_derivative
+            complex_derivative (nearzeta (n + 1)) s)
+           (at s))
+      ==> (exists l.
+               ((\m.
+                     (s - Cx (&1)) / Cx (&m) cpow s -
+                     (Cx (&1) / Cx (&m) cpow (s - Cx (&1)) -
+                      Cx (&1) / Cx (&(m + 1)) cpow (s - Cx (&1)))) sums
+                l)
+               ((from) (n + 1))) [sufficient4] by ANTS_TAC, hyp, first2, second2;
+      (1 <= n + 1 /\ &0 < Re s
+       ==> ((\m.
+                 (s - Cx (&1)) / Cx (&m) cpow s -
+                 (Cx (&1) / Cx (&m) cpow (s - Cx (&1)) -
+                  Cx (&1) / Cx (&(m + 1)) cpow (s - Cx (&1)))) sums
+            nearzeta (n + 1) s)
+           ((from) (n + 1)) /\
+           ((\m.
+                 (Cx (&1) - (s - Cx (&1)) * clog (Cx (&m))) / Cx (&m) cpow s -
+                 (clog (Cx (&(m + 1))) / Cx (&(m + 1)) cpow (s - Cx (&1)) -
+                  clog (Cx (&m)) / Cx (&m) cpow (s - Cx (&1)))) sums
+            complex_derivative (nearzeta (n + 1)) s)
+           ((from) (n + 1)) /\
+           (nearzeta (n + 1) has_complex_derivative
+            complex_derivative (nearzeta (n + 1)) s)
+           (at s))
+      ==> summable ((from) (n + 1))
+          (\m.
+               (s - Cx (&1)) / Cx (&m) cpow s -
+               (Cx (&1) / Cx (&m) cpow (s - Cx (&1)) -
+                Cx (&1) / Cx (&(m + 1)) cpow (s - Cx (&1)))) [sufficient3] by ASM_REWRITE_TAC [summable], hyp, sufficient4;
     qed by MP_TAC
       (SPECL [parse_term "n + 1"; parse_term "s:complex"]
          HOLOMORPHIC_NEARZETA_STRONG), hyp, sufficient3;
   qed by SUBGOAL_THEN
     (parse_term "from(n + 1) DIFF from n UNION from n DIFF from(n + 1) = {n}")
     (fun th -> REWRITE_TAC [th; FINITE_INSERT; FINITE_RULES]), hyp, first, second;
-  (((summable :(num->bool)->(num->real^2)->bool)
-    ((from :num->num->bool) (n :num)))
-   (\(m :num).
-    (((vector_sub :real^2->real^2->real^2)
-      (((complex_div :real^2->real^2->real^2)
-        (((vector_sub :real^2->real^2->real^2) (s :real^2))
-         ((Cx :real->real^2)
-          ((real_of_num :num->real)
-           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-       ((((cpow) :real^2->real^2->real^2)
-         ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-        (s :real^2))))
-     (((vector_sub :real^2->real^2->real^2)
-       (((complex_div :real^2->real^2->real^2)
-         ((Cx :real->real^2)
-          ((real_of_num :num->real)
-           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-        ((((cpow) :real^2->real^2->real^2)
-          ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-         (((vector_sub :real^2->real^2->real^2) (s :real^2))
-          ((Cx :real->real^2)
-           ((real_of_num :num->real)
-            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))))
-      (((complex_div :real^2->real^2->real^2)
-        ((Cx :real->real^2)
-         ((real_of_num :num->real)
-          ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-       ((((cpow) :real^2->real^2->real^2)
-         ((Cx :real->real^2)
-          ((real_of_num :num->real)
-           ((((+) :num->num->num) (m :num))
-            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-        (((vector_sub :real^2->real^2->real^2) (s :real^2))
-         ((Cx :real->real^2)
-          ((real_of_num :num->real)
-           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))))))) [sufficient] by MATCH_MP_TAC SUMMABLE_EQ_COFINITE, sufficient2;
+  summable ((from) n)
+  (\m.
+       (s - Cx (&1)) / Cx (&m) cpow s -
+       (Cx (&1) / Cx (&m) cpow (s - Cx (&1)) -
+        Cx (&1) / Cx (&(m + 1)) cpow (s - Cx (&1)))) [sufficient] by MATCH_MP_TAC SUMMABLE_EQ_COFINITE, sufficient2;
 qed by REWRITE_TAC [nearzeta; SUMS_INFSUM], sufficient;
 |miz}));;
 
@@ -4396,97 +3385,24 @@ sequentially
 proof
   now [sufficient6]
     let n be num;
-    thus ((\(x :num).
-      ((((=) :real^2->real^2->bool)
-        ((\(n :num).
-          (((vsum :(num->bool)->(num->real^2)->real^2)
-            ((((INTER) :(num->bool)->(num->bool)->num->bool)
-              ((from :num->num->bool)
-               ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-             ((((..) :num->num->num->bool) ((NUMERAL :num->num) (_0 :num)))
-              (n :num))))
-           (\(m :num).
-            (((vector_sub :real^2->real^2->real^2)
-              (((complex_div :real^2->real^2->real^2)
-                (((vector_sub :real^2->real^2->real^2)
-                  ((Cx :real->real^2)
-                   ((real_of_num :num->real)
-                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-                 ((Cx :real->real^2)
-                  ((real_of_num :num->real)
-                   ((NUMERAL :num->num) (_0 :num))))))
-               ((((COND :bool->real^2->real^2->real^2)
-                  ((((=) :real^2->real^2->bool)
-                    ((Cx :real->real^2)
-                     ((real_of_num :num->real) (m :num))))
-                   ((Cx :real->real^2)
-                    ((real_of_num :num->real)
-                     ((NUMERAL :num->num) (_0 :num))))))
-                 ((Cx :real->real^2)
-                  ((real_of_num :num->real)
-                   ((NUMERAL :num->num) (_0 :num)))))
-                (((complex_pow :real^2->num->real^2)
-                  ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-             (((vector_sub :real^2->real^2->real^2)
-               (((complex_div :real^2->real^2->real^2)
-                 ((clog :real^2->real^2)
-                  ((Cx :real->real^2)
-                   ((real_of_num :num->real)
-                    ((((+) :num->num->num) (m :num))
-                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))
-                ((((COND :bool->real^2->real^2->real^2)
-                   ((((=) :real^2->real^2->bool)
-                     ((Cx :real->real^2)
-                      ((real_of_num :num->real)
-                       ((((+) :num->num->num) (m :num))
-                        ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-                    ((Cx :real->real^2)
-                     ((real_of_num :num->real)
-                      ((NUMERAL :num->num) (_0 :num))))))
-                  ((Cx :real->real^2)
-                   ((real_of_num :num->real)
-                    ((NUMERAL :num->num) (_0 :num)))))
-                 (((complex_pow :real^2->num->real^2)
-                   ((Cx :real->real^2)
-                    ((real_of_num :num->real)
-                     ((((+) :num->num->num) (m :num))
-                      ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-                  ((NUMERAL :num->num) (_0 :num))))))
-              (((complex_div :real^2->real^2->real^2)
-                ((clog :real^2->real^2)
-                 ((Cx :real->real^2) ((real_of_num :num->real) (m :num)))))
-               ((((COND :bool->real^2->real^2->real^2)
-                  ((((=) :real^2->real^2->bool)
-                    ((Cx :real->real^2)
-                     ((real_of_num :num->real) (m :num))))
-                   ((Cx :real->real^2)
-                    ((real_of_num :num->real)
-                     ((NUMERAL :num->num) (_0 :num))))))
-                 ((Cx :real->real^2)
-                  ((real_of_num :num->real)
-                   ((NUMERAL :num->num) (_0 :num)))))
-                (((complex_pow :real^2->num->real^2)
-                  ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-                 ((NUMERAL :num->num) (_0 :num)))))))))) (x :num)))
-       ((\(n :num).
-         (((vsum :(num->bool)->(num->real^2)->real^2)
-           ((((..) :num->num->num->bool)
-             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))) (n :num)))
-          (\(a' :num).
-           ((Cx :real->real^2)
-            (((real_sub :real->real->real)
-              (((real_div :real->real->real)
-                ((real_of_num :num->real)
-                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-               ((real_of_num :num->real) (a' :num))))
-             (((real_sub :real->real->real)
-               ((log :real->real)
-                ((real_of_num :num->real)
-                 ((((+) :num->num->num) (a' :num))
-                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-              ((log :real->real) ((real_of_num :num->real) (a' :num)))))))))
-        (x :num)))) (n :num))
+    thus (\x.
+         (\n.
+              vsum ((from) 1 INTER (0..n))
+              (\m.
+                   (Cx (&1) - Cx (&0)) /
+                   (if Cx (&m) = Cx (&0) then Cx (&0) else Cx (&m) pow 1) -
+                   (clog (Cx (&(m + 1))) /
+                    (if Cx (&(m + 1)) = Cx (&0)
+                     then Cx (&0)
+                     else Cx (&(m + 1)) pow 0) -
+                    clog (Cx (&m)) /
+                    (if Cx (&m) = Cx (&0) then Cx (&0) else Cx (&m) pow 0))))
+         x =
+         (\n.
+              vsum (1..n)
+              (\a'. Cx (&1 / &a' - (log (&(a' + 1)) - log (&a')))))
+         x)
+    n
     proof
       forall x.
           1 <= x /\ x <= n
@@ -4527,487 +3443,90 @@ proof
       vsum (1..n) (\a'. Cx (&1 / &a' - (log (&(a' + 1)) - log (&a')))) [sufficient7] by MATCH_MP_TAC VSUM_EQ, sufficient8;
     qed by REWRITE_TAC [FROM_INTER_NUMSEG], sufficient7;
   end;
-  (((!) :(num->bool)->bool)
-   (\(x :num).
-    ((\(x :num).
-      ((((=) :real^2->real^2->bool)
-        ((\(n :num).
-          (((vsum :(num->bool)->(num->real^2)->real^2)
-            ((((INTER) :(num->bool)->(num->bool)->num->bool)
-              ((from :num->num->bool)
-               ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-             ((((..) :num->num->num->bool)
-               ((NUMERAL :num->num) (_0 :num))) (n :num))))
-           (\(m :num).
-            (((vector_sub :real^2->real^2->real^2)
-              (((complex_div :real^2->real^2->real^2)
-                (((vector_sub :real^2->real^2->real^2)
-                  ((Cx :real->real^2)
-                   ((real_of_num :num->real)
-                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-                 ((Cx :real->real^2)
-                  ((real_of_num :num->real)
-                   ((NUMERAL :num->num) (_0 :num))))))
-               ((((COND :bool->real^2->real^2->real^2)
-                  ((((=) :real^2->real^2->bool)
-                    ((Cx :real->real^2)
-                     ((real_of_num :num->real) (m :num))))
-                   ((Cx :real->real^2)
-                    ((real_of_num :num->real)
-                     ((NUMERAL :num->num) (_0 :num))))))
-                 ((Cx :real->real^2)
-                  ((real_of_num :num->real)
-                   ((NUMERAL :num->num) (_0 :num)))))
-                (((complex_pow :real^2->num->real^2)
-                  ((Cx :real->real^2)
-                   ((real_of_num :num->real) (m :num))))
-                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-             (((vector_sub :real^2->real^2->real^2)
-               (((complex_div :real^2->real^2->real^2)
-                 ((clog :real^2->real^2)
-                  ((Cx :real->real^2)
-                   ((real_of_num :num->real)
-                    ((((+) :num->num->num) (m :num))
-                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))
-                ((((COND :bool->real^2->real^2->real^2)
-                   ((((=) :real^2->real^2->bool)
-                     ((Cx :real->real^2)
-                      ((real_of_num :num->real)
-                       ((((+) :num->num->num) (m :num))
-                        ((NUMERAL :num->num)
-                         ((BIT1 :num->num) (_0 :num)))))))
-                    ((Cx :real->real^2)
-                     ((real_of_num :num->real)
-                      ((NUMERAL :num->num) (_0 :num))))))
-                  ((Cx :real->real^2)
-                   ((real_of_num :num->real)
-                    ((NUMERAL :num->num) (_0 :num)))))
-                 (((complex_pow :real^2->num->real^2)
-                   ((Cx :real->real^2)
-                    ((real_of_num :num->real)
-                     ((((+) :num->num->num) (m :num))
-                      ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-                  ((NUMERAL :num->num) (_0 :num))))))
-              (((complex_div :real^2->real^2->real^2)
-                ((clog :real^2->real^2)
-                 ((Cx :real->real^2) ((real_of_num :num->real) (m :num)))))
-               ((((COND :bool->real^2->real^2->real^2)
-                  ((((=) :real^2->real^2->bool)
-                    ((Cx :real->real^2)
-                     ((real_of_num :num->real) (m :num))))
-                   ((Cx :real->real^2)
-                    ((real_of_num :num->real)
-                     ((NUMERAL :num->num) (_0 :num))))))
-                 ((Cx :real->real^2)
-                  ((real_of_num :num->real)
-                   ((NUMERAL :num->num) (_0 :num)))))
-                (((complex_pow :real^2->num->real^2)
-                  ((Cx :real->real^2)
-                   ((real_of_num :num->real) (m :num))))
-                 ((NUMERAL :num->num) (_0 :num)))))))))) (x :num)))
-       ((\(n :num).
-         (((vsum :(num->bool)->(num->real^2)->real^2)
-           ((((..) :num->num->num->bool)
-             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-            (n :num)))
-          (\(a' :num).
-           ((Cx :real->real^2)
-            (((real_sub :real->real->real)
-              (((real_div :real->real->real)
-                ((real_of_num :num->real)
-                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-               ((real_of_num :num->real) (a' :num))))
-             (((real_sub :real->real->real)
-               ((log :real->real)
-                ((real_of_num :num->real)
-                 ((((+) :num->num->num) (a' :num))
-                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-              ((log :real->real) ((real_of_num :num->real) (a' :num)))))))))
-        (x :num)))) (x :num)))) [sufficient5] by X_GEN_TAC `n:num`, sufficient6;
-  (((eventually :(num->bool)->(num)net->bool)
-    (\(x :num).
-     ((((=) :real^2->real^2->bool)
-       ((\(n :num).
-         (((vsum :(num->bool)->(num->real^2)->real^2)
-           ((((INTER) :(num->bool)->(num->bool)->num->bool)
-             ((from :num->num->bool)
-              ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-            ((((..) :num->num->num->bool)
-              ((NUMERAL :num->num) (_0 :num))) (n :num))))
-          (\(m :num).
-           (((vector_sub :real^2->real^2->real^2)
-             (((complex_div :real^2->real^2->real^2)
-               (((vector_sub :real^2->real^2->real^2)
-                 ((Cx :real->real^2)
-                  ((real_of_num :num->real)
-                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-                ((Cx :real->real^2)
-                 ((real_of_num :num->real)
-                  ((NUMERAL :num->num) (_0 :num))))))
-              ((((COND :bool->real^2->real^2->real^2)
-                 ((((=) :real^2->real^2->bool)
-                   ((Cx :real->real^2)
-                    ((real_of_num :num->real) (m :num))))
-                  ((Cx :real->real^2)
-                   ((real_of_num :num->real)
-                    ((NUMERAL :num->num) (_0 :num))))))
-                ((Cx :real->real^2)
-                 ((real_of_num :num->real)
-                  ((NUMERAL :num->num) (_0 :num)))))
-               (((complex_pow :real^2->num->real^2)
-                 ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-            (((vector_sub :real^2->real^2->real^2)
-              (((complex_div :real^2->real^2->real^2)
-                ((clog :real^2->real^2)
-                 ((Cx :real->real^2)
-                  ((real_of_num :num->real)
-                   ((((+) :num->num->num) (m :num))
-                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))
-               ((((COND :bool->real^2->real^2->real^2)
-                  ((((=) :real^2->real^2->bool)
-                    ((Cx :real->real^2)
-                     ((real_of_num :num->real)
-                      ((((+) :num->num->num) (m :num))
-                       ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-                   ((Cx :real->real^2)
-                    ((real_of_num :num->real)
-                     ((NUMERAL :num->num) (_0 :num))))))
-                 ((Cx :real->real^2)
-                  ((real_of_num :num->real)
-                   ((NUMERAL :num->num) (_0 :num)))))
-                (((complex_pow :real^2->num->real^2)
-                  ((Cx :real->real^2)
-                   ((real_of_num :num->real)
-                    ((((+) :num->num->num) (m :num))
-                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-                 ((NUMERAL :num->num) (_0 :num))))))
-             (((complex_div :real^2->real^2->real^2)
-               ((clog :real^2->real^2)
-                ((Cx :real->real^2) ((real_of_num :num->real) (m :num)))))
-              ((((COND :bool->real^2->real^2->real^2)
-                 ((((=) :real^2->real^2->bool)
-                   ((Cx :real->real^2)
-                    ((real_of_num :num->real) (m :num))))
-                  ((Cx :real->real^2)
-                   ((real_of_num :num->real)
-                    ((NUMERAL :num->num) (_0 :num))))))
-                ((Cx :real->real^2)
-                 ((real_of_num :num->real)
-                  ((NUMERAL :num->num) (_0 :num)))))
-               (((complex_pow :real^2->num->real^2)
-                 ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-                ((NUMERAL :num->num) (_0 :num)))))))))) (x :num)))
-      ((\(n :num).
-        (((vsum :(num->bool)->(num->real^2)->real^2)
-          ((((..) :num->num->num->bool)
-            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))) (n :num)))
-         (\(a' :num).
-          ((Cx :real->real^2)
-           (((real_sub :real->real->real)
-             (((real_div :real->real->real)
-               ((real_of_num :num->real)
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-              ((real_of_num :num->real) (a' :num))))
-            (((real_sub :real->real->real)
-              ((log :real->real)
-               ((real_of_num :num->real)
-                ((((+) :num->num->num) (a' :num))
-                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-             ((log :real->real) ((real_of_num :num->real) (a' :num)))))))))
-       (x :num))))) (sequentially :(num)net)) [sufficient4] by MATCH_MP_TAC ALWAYS_EVENTUALLY, sufficient5;
-  ((((==>) :bool->bool->bool)
-    (((((-->) :(num->real^2)->real^2->(num)net->bool)
-       (\(n :num).
-        (((vsum :(num->bool)->(num->real^2)->real^2)
-          ((((INTER) :(num->bool)->(num->bool)->num->bool)
-            ((from :num->num->bool)
-             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-           ((((..) :num->num->num->bool) ((NUMERAL :num->num) (_0 :num)))
-            (n :num))))
-         (\(m :num).
-          (((vector_sub :real^2->real^2->real^2)
-            (((complex_div :real^2->real^2->real^2)
-              (((vector_sub :real^2->real^2->real^2)
-                ((Cx :real->real^2)
-                 ((real_of_num :num->real)
-                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-               ((Cx :real->real^2)
-                ((real_of_num :num->real)
-                 ((NUMERAL :num->num) (_0 :num))))))
-             ((((COND :bool->real^2->real^2->real^2)
-                ((((=) :real^2->real^2->bool)
-                  ((Cx :real->real^2)
-                   ((real_of_num :num->real) (m :num))))
-                 ((Cx :real->real^2)
-                  ((real_of_num :num->real)
-                   ((NUMERAL :num->num) (_0 :num))))))
-               ((Cx :real->real^2)
-                ((real_of_num :num->real)
-                 ((NUMERAL :num->num) (_0 :num)))))
-              (((complex_pow :real^2->num->real^2)
-                ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-               ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-           (((vector_sub :real^2->real^2->real^2)
-             (((complex_div :real^2->real^2->real^2)
-               ((clog :real^2->real^2)
-                ((Cx :real->real^2)
-                 ((real_of_num :num->real)
-                  ((((+) :num->num->num) (m :num))
-                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))
-              ((((COND :bool->real^2->real^2->real^2)
-                 ((((=) :real^2->real^2->bool)
-                   ((Cx :real->real^2)
-                    ((real_of_num :num->real)
-                     ((((+) :num->num->num) (m :num))
-                      ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-                  ((Cx :real->real^2)
-                   ((real_of_num :num->real)
-                    ((NUMERAL :num->num) (_0 :num))))))
-                ((Cx :real->real^2)
-                 ((real_of_num :num->real)
-                  ((NUMERAL :num->num) (_0 :num)))))
-               (((complex_pow :real^2->num->real^2)
-                 ((Cx :real->real^2)
-                  ((real_of_num :num->real)
-                   ((((+) :num->num->num) (m :num))
-                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-                ((NUMERAL :num->num) (_0 :num))))))
-            (((complex_div :real^2->real^2->real^2)
-              ((clog :real^2->real^2)
-               ((Cx :real->real^2) ((real_of_num :num->real) (m :num)))))
-             ((((COND :bool->real^2->real^2->real^2)
-                ((((=) :real^2->real^2->bool)
-                  ((Cx :real->real^2)
-                   ((real_of_num :num->real) (m :num))))
-                 ((Cx :real->real^2)
-                  ((real_of_num :num->real)
-                   ((NUMERAL :num->num) (_0 :num))))))
-               ((Cx :real->real^2)
-                ((real_of_num :num->real)
-                 ((NUMERAL :num->num) (_0 :num)))))
-              (((complex_pow :real^2->num->real^2)
-                ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-               ((NUMERAL :num->num) (_0 :num)))))))))))
-      (((complex_derivative :(real^2->real^2)->real^2->real^2)
-        ((nearzeta :num->real^2->real^2)
-         ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-       ((Cx :real->real^2)
-        ((real_of_num :num->real)
-         ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-     (sequentially :(num)net)))
-   (((((-->) :(num->real^2)->real^2->(num)net->bool)
-      (\(n :num).
-       (((vsum :(num->bool)->(num->real^2)->real^2)
-         ((((..) :num->num->num->bool)
-           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))) (n :num)))
-        (\(a' :num).
-         ((Cx :real->real^2)
-          (((real_sub :real->real->real)
-            (((real_div :real->real->real)
-              ((real_of_num :num->real)
-               ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-             ((real_of_num :num->real) (a' :num))))
-           (((real_sub :real->real->real)
-             ((log :real->real)
-              ((real_of_num :num->real)
-               ((((+) :num->num->num) (a' :num))
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-            ((log :real->real) ((real_of_num :num->real) (a' :num))))))))))
-     (((complex_derivative :(real^2->real^2)->real^2->real^2)
-       ((nearzeta :num->real^2->real^2)
-        ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-      ((Cx :real->real^2)
-       ((real_of_num :num->real)
-        ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-    (sequentially :(num)net))) [sufficient3] by MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ] LIM_TRANSFORM_EVENTUALLY), sufficient4;
-  ((((==>) :bool->bool->bool)
-    (((((sums) :(num->real^2)->real^2->(num->bool)->bool)
-       (\(m :num).
-        (((vector_sub :real^2->real^2->real^2)
-          (((complex_div :real^2->real^2->real^2)
-            (((vector_sub :real^2->real^2->real^2)
-              ((Cx :real->real^2)
-               ((real_of_num :num->real)
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-             (((complex_mul :real^2->real^2->real^2)
-               (((vector_sub :real^2->real^2->real^2)
-                 ((Cx :real->real^2)
-                  ((real_of_num :num->real)
-                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-                ((Cx :real->real^2)
-                 ((real_of_num :num->real)
-                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-              ((clog :real^2->real^2)
-               ((Cx :real->real^2) ((real_of_num :num->real) (m :num)))))))
-           ((((cpow) :real^2->real^2->real^2)
-             ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-            ((Cx :real->real^2)
-             ((real_of_num :num->real)
-              ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))
-         (((vector_sub :real^2->real^2->real^2)
-           (((complex_div :real^2->real^2->real^2)
-             ((clog :real^2->real^2)
-              ((Cx :real->real^2)
-               ((real_of_num :num->real)
-                ((((+) :num->num->num) (m :num))
-                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))
-            ((((cpow) :real^2->real^2->real^2)
-              ((Cx :real->real^2)
-               ((real_of_num :num->real)
-                ((((+) :num->num->num) (m :num))
-                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-             (((vector_sub :real^2->real^2->real^2)
-               ((Cx :real->real^2)
-                ((real_of_num :num->real)
-                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-              ((Cx :real->real^2)
-               ((real_of_num :num->real)
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))))
-          (((complex_div :real^2->real^2->real^2)
-            ((clog :real^2->real^2)
-             ((Cx :real->real^2) ((real_of_num :num->real) (m :num)))))
-           ((((cpow) :real^2->real^2->real^2)
-             ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-            (((vector_sub :real^2->real^2->real^2)
-              ((Cx :real->real^2)
-               ((real_of_num :num->real)
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-             ((Cx :real->real^2)
-              ((real_of_num :num->real)
-               ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))))))
-      (((complex_derivative :(real^2->real^2)->real^2->real^2)
-        ((nearzeta :num->real^2->real^2)
-         ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-       ((Cx :real->real^2)
-        ((real_of_num :num->real)
-         ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-     ((from :num->num->bool)
-      ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-   (((((-->) :(num->real^2)->real^2->(num)net->bool)
-      (\(n :num).
-       (((vsum :(num->bool)->(num->real^2)->real^2)
-         ((((..) :num->num->num->bool)
-           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))) (n :num)))
-        (\(a' :num).
-         ((Cx :real->real^2)
-          (((real_sub :real->real->real)
-            (((real_div :real->real->real)
-              ((real_of_num :num->real)
-               ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-             ((real_of_num :num->real) (a' :num))))
-           (((real_sub :real->real->real)
-             ((log :real->real)
-              ((real_of_num :num->real)
-               ((((+) :num->num->num) (a' :num))
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-            ((log :real->real) ((real_of_num :num->real) (a' :num))))))))))
-     (((complex_derivative :(real^2->real^2)->real^2->real^2)
-       ((nearzeta :num->real^2->real^2)
-        ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-      ((Cx :real->real^2)
-       ((real_of_num :num->real)
-        ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-    (sequentially :(num)net))) [sufficient2] by REWRITE_TAC [COMPLEX_SUB_REFL; COMPLEX_MUL_LZERO; CPOW_N; sums], sufficient3;
-  ((((==>) :bool->bool->bool)
-    ((((==>) :bool->bool->bool)
-      ((((/\) :bool->bool->bool)
-        ((((<=) :num->num->bool)
-          ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-         ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-       (((real_lt :real->real->bool)
-         ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
-        ((Re :real^2->real)
-         ((Cx :real->real^2)
-          ((real_of_num :num->real)
-           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))))
-     (((((sums) :(num->real^2)->real^2->(num->bool)->bool)
-        (\(m :num).
-         (((vector_sub :real^2->real^2->real^2)
-           (((complex_div :real^2->real^2->real^2)
-             (((vector_sub :real^2->real^2->real^2)
-               ((Cx :real->real^2)
-                ((real_of_num :num->real)
-                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-              (((complex_mul :real^2->real^2->real^2)
-                (((vector_sub :real^2->real^2->real^2)
-                  ((Cx :real->real^2)
-                   ((real_of_num :num->real)
-                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-                 ((Cx :real->real^2)
-                  ((real_of_num :num->real)
-                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-               ((clog :real^2->real^2)
-                ((Cx :real->real^2) ((real_of_num :num->real) (m :num)))))))
-            ((((cpow) :real^2->real^2->real^2)
-              ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-             ((Cx :real->real^2)
-              ((real_of_num :num->real)
-               ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))
-          (((vector_sub :real^2->real^2->real^2)
-            (((complex_div :real^2->real^2->real^2)
-              ((clog :real^2->real^2)
-               ((Cx :real->real^2)
-                ((real_of_num :num->real)
-                 ((((+) :num->num->num) (m :num))
-                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))
-             ((((cpow) :real^2->real^2->real^2)
-               ((Cx :real->real^2)
-                ((real_of_num :num->real)
-                 ((((+) :num->num->num) (m :num))
-                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-              (((vector_sub :real^2->real^2->real^2)
-                ((Cx :real->real^2)
-                 ((real_of_num :num->real)
-                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-               ((Cx :real->real^2)
-                ((real_of_num :num->real)
-                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))))
-           (((complex_div :real^2->real^2->real^2)
-             ((clog :real^2->real^2)
-              ((Cx :real->real^2) ((real_of_num :num->real) (m :num)))))
-            ((((cpow) :real^2->real^2->real^2)
-              ((Cx :real->real^2) ((real_of_num :num->real) (m :num))))
-             (((vector_sub :real^2->real^2->real^2)
-               ((Cx :real->real^2)
-                ((real_of_num :num->real)
-                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-              ((Cx :real->real^2)
-               ((real_of_num :num->real)
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))))))
-       (((complex_derivative :(real^2->real^2)->real^2->real^2)
-         ((nearzeta :num->real^2->real^2)
-          ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-        ((Cx :real->real^2)
-         ((real_of_num :num->real)
-          ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-      ((from :num->num->bool)
-       ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-   (((((-->) :(num->real^2)->real^2->(num)net->bool)
-      (\(n :num).
-       ((Cx :real->real^2)
-        (((sum :(num->bool)->(num->real)->real)
-          ((((..) :num->num->num->bool)
-            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))) (n :num)))
-         (\(i :num).
-          (((real_sub :real->real->real)
-            (((real_div :real->real->real)
-              ((real_of_num :num->real)
-               ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-             ((real_of_num :num->real) (i :num))))
-           (((real_sub :real->real->real)
-             ((log :real->real)
-              ((real_of_num :num->real)
-               ((((+) :num->num->num) (i :num))
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-            ((log :real->real) ((real_of_num :num->real) (i :num))))))))))
-     (((complex_derivative :(real^2->real^2)->real^2->real^2)
-       ((nearzeta :num->real^2->real^2)
-        ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-      ((Cx :real->real^2)
-       ((real_of_num :num->real)
-        ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-    (sequentially :(num)net))) [sufficient] by SIMP_TAC [GSYM VSUM_CX; FINITE_NUMSEG; RE_CX; REAL_LT_01; LE_REFL], sufficient2;
+  forall x.
+      (\x.
+           (\n.
+                vsum ((from) 1 INTER (0..n))
+                (\m.
+                     (Cx (&1) - Cx (&0)) /
+                     (if Cx (&m) = Cx (&0)
+                      then Cx (&0)
+                      else Cx (&m) pow 1) -
+                     (clog (Cx (&(m + 1))) /
+                      (if Cx (&(m + 1)) = Cx (&0)
+                       then Cx (&0)
+                       else Cx (&(m + 1)) pow 0) -
+                      clog (Cx (&m)) /
+                      (if Cx (&m) = Cx (&0)
+                       then Cx (&0)
+                       else Cx (&m) pow 0))))
+           x =
+           (\n.
+                vsum (1..n)
+                (\a'. Cx (&1 / &a' - (log (&(a' + 1)) - log (&a')))))
+           x)
+      x [sufficient5] by X_GEN_TAC `n:num`, sufficient6;
+  eventually
+  (\x.
+       (\n.
+            vsum ((from) 1 INTER (0..n))
+            (\m.
+                 (Cx (&1) - Cx (&0)) /
+                 (if Cx (&m) = Cx (&0) then Cx (&0) else Cx (&m) pow 1) -
+                 (clog (Cx (&(m + 1))) /
+                  (if Cx (&(m + 1)) = Cx (&0)
+                   then Cx (&0)
+                   else Cx (&(m + 1)) pow 0) -
+                  clog (Cx (&m)) /
+                  (if Cx (&m) = Cx (&0) then Cx (&0) else Cx (&m) pow 0))))
+       x =
+       (\n.
+            vsum (1..n)
+            (\a'. Cx (&1 / &a' - (log (&(a' + 1)) - log (&a')))))
+       x)
+  sequentially [sufficient4] by MATCH_MP_TAC ALWAYS_EVENTUALLY, sufficient5;
+  ((\n.
+        vsum ((from) 1 INTER (0..n))
+        (\m.
+             (Cx (&1) - Cx (&0)) /
+             (if Cx (&m) = Cx (&0) then Cx (&0) else Cx (&m) pow 1) -
+             (clog (Cx (&(m + 1))) /
+              (if Cx (&(m + 1)) = Cx (&0)
+               then Cx (&0)
+               else Cx (&(m + 1)) pow 0) -
+              clog (Cx (&m)) /
+              (if Cx (&m) = Cx (&0) then Cx (&0) else Cx (&m) pow 0)))) -->
+   complex_derivative (nearzeta 1) (Cx (&1)))
+  sequentially
+  ==> ((\n.
+            vsum (1..n)
+            (\a'. Cx (&1 / &a' - (log (&(a' + 1)) - log (&a'))))) -->
+       complex_derivative (nearzeta 1) (Cx (&1)))
+      sequentially [sufficient3] by MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ] LIM_TRANSFORM_EVENTUALLY), sufficient4;
+  ((\m.
+        (Cx (&1) - (Cx (&1) - Cx (&1)) * clog (Cx (&m))) /
+        Cx (&m) cpow Cx (&1) -
+        (clog (Cx (&(m + 1))) / Cx (&(m + 1)) cpow (Cx (&1) - Cx (&1)) -
+         clog (Cx (&m)) / Cx (&m) cpow (Cx (&1) - Cx (&1)))) sums
+   complex_derivative (nearzeta 1) (Cx (&1)))
+  ((from) 1)
+  ==> ((\n.
+            vsum (1..n)
+            (\a'. Cx (&1 / &a' - (log (&(a' + 1)) - log (&a'))))) -->
+       complex_derivative (nearzeta 1) (Cx (&1)))
+      sequentially [sufficient2] by REWRITE_TAC [COMPLEX_SUB_REFL; COMPLEX_MUL_LZERO; CPOW_N; sums], sufficient3;
+  (1 <= 1 /\ &0 < Re (Cx (&1))
+   ==> ((\m.
+             (Cx (&1) - (Cx (&1) - Cx (&1)) * clog (Cx (&m))) /
+             Cx (&m) cpow Cx (&1) -
+             (clog (Cx (&(m + 1))) /
+              Cx (&(m + 1)) cpow (Cx (&1) - Cx (&1)) -
+              clog (Cx (&m)) / Cx (&m) cpow (Cx (&1) - Cx (&1)))) sums
+        complex_derivative (nearzeta 1) (Cx (&1)))
+       ((from) 1))
+  ==> ((\n. Cx (sum (1..n) (\i. &1 / &i - (log (&(i + 1)) - log (&i))))) -->
+       complex_derivative (nearzeta 1) (Cx (&1)))
+      sequentially [sufficient] by SIMP_TAC [GSYM VSUM_CX; FINITE_NUMSEG; RE_CX; REAL_LT_01; LE_REFL], sufficient2;
 qed by MP_TAC
   (SPECL [`1`; `Cx(&1)`]
      SUMS_COMPLEX_DERIVATIVE_NEARZETA), sufficient;
@@ -7931,246 +6450,137 @@ let NEWMAN_INGHAM_THEOREM = Miz3_inline.prove
          (!z. Re(z) > &1 ==> ((\n. a(n) / Cx(&n) cpow z) sums (f z)) (from 1))
          ==> !z. Re(z) >= &1
                  ==> ((\n. a(n) / Cx(&n) cpow z) sums (f z)) (from 1)`,
-  ("@binding:100/pnt.ml:1662:4:NEWMAN_INGHAM_THEOREM:0", {miz|!(f:real^2->real^2) (a:num->real^2).
-    (!(n:num).
-         1 <= (n:num)
-         ==> (real_le:real->real->bool)
-             ((vector_norm:real^2->real) ((a:num->real^2) (n:num)))
-             ((real_of_num:num->real) 1)) /\
-    (f:real^2->real^2) analytic_on
-    {(z:real^2) | (real_ge:real->real->bool)
-                  ((Re:real^2->real) (z:real^2))
-                  ((real_of_num:num->real) 1)} /\
-    (!(z:real^2).
-         (real_gt:real->real->bool) ((Re:real^2->real) (z:real^2))
-         ((real_of_num:num->real) 1)
-         ==> ((\(n:num).
-                   (complex_div:real^2->real^2->real^2)
-                   ((a:num->real^2) (n:num))
-                   ((Cx:real->real^2) ((real_of_num:num->real) (n:num)) cpow
-                    (z:real^2))) sums
-              (f:real^2->real^2) (z:real^2))
-             ((from:num->num->bool) 1))
-    ==> (!(z:real^2).
-             (real_ge:real->real->bool) ((Re:real^2->real) (z:real^2))
-             ((real_of_num:num->real) 1)
-             ==> ((\(n:num).
-                       (complex_div:real^2->real^2->real^2)
-                       ((a:num->real^2) (n:num))
-                       ((Cx:real->real^2)
-                        ((real_of_num:num->real) (n:num)) cpow
-                        (z:real^2))) sums
-                  (f:real^2->real^2) (z:real^2))
-                 ((from:num->num->bool) 1)) [1]
+  ("@binding:100/pnt.ml:1662:4:NEWMAN_INGHAM_THEOREM:0", {miz|!f a.
+    (!n. 1 <= n ==> real_le (vector_norm (a n)) (real_of_num 1)) /\
+    f analytic_on {z | real_ge (Re z) (real_of_num 1)} /\
+    (!z.
+         real_gt (Re z) (real_of_num 1)
+         ==> ((\n. complex_div (a n) (Cx (real_of_num n) cpow z)) sums
+              f z)
+             ((from) 1))
+    ==> (!z.
+             real_ge (Re z) (real_of_num 1)
+             ==> ((\n. complex_div (a n) (Cx (real_of_num n) cpow z)) sums
+                  f z)
+                 ((from) 1)) [1]
 proof
-  !(a:num->real^2) (f:real^2->real^2).
-      (!(n:num).
-           1 <= (n:num)
-           ==> (real_le:real->real->bool)
-               ((vector_norm:real^2->real) ((a:num->real^2) (n:num)))
-               ((real_of_num:num->real) 1)) /\
-      (!(x:real^2).
-           (real_le:real->real->bool) ((real_of_num:num->real) 1)
-           ((Re:real^2->real) (x:real^2))
-           ==> (?(e:real).
-                    (real_lt:real->real->bool)
-                    ((real_of_num:num->real) 0)
-                    (e:real) /\
-                    (f:real^2->real^2) holomorphic_on
-                    (ball:real^2#real->real^2->bool)
-                    ((x:real^2),(e:real)))) /\
-      (!(z:real^2).
-           (real_gt:real->real->bool) ((Re:real^2->real) (z:real^2))
-           ((real_of_num:num->real) 1)
-           ==> ((\(n:num).
-                     (complex_div:real^2->real^2->real^2)
-                     ((a:num->real^2) (n:num))
-                     ((Cx:real->real^2)
-                      ((real_of_num:num->real) (n:num)) cpow
-                      (z:real^2))) sums
-                (f:real^2->real^2) (z:real^2))
-               ((from:num->num->bool) 1))
-      ==> (!(z:real^2).
-               (real_le:real->real->bool) ((real_of_num:num->real) 1)
-               ((Re:real^2->real) (z:real^2))
-               ==> ((\(n:num).
-                         (complex_div:real^2->real^2->real^2)
-                         ((a:num->real^2) (n:num))
-                         ((Cx:real->real^2)
-                          ((real_of_num:num->real) (n:num)) cpow
-                          (z:real^2))) sums
-                    (f:real^2->real^2) (z:real^2))
-                   ((from:num->num->bool) 1)) [2]
+  !a f.
+      (!n. 1 <= n ==> real_le (vector_norm (a n)) (real_of_num 1)) /\
+      (!x.
+           real_le (real_of_num 1) (Re x)
+           ==> (?e.
+                    real_lt (real_of_num 0) e /\
+                    f holomorphic_on ball (x,e))) /\
+      (!z.
+           real_gt (Re z) (real_of_num 1)
+           ==> ((\n. complex_div (a n) (Cx (real_of_num n) cpow z)) sums
+                f z)
+               ((from) 1))
+      ==> (!z.
+               real_le (real_of_num 1) (Re z)
+               ==> ((\n. complex_div (a n) (Cx (real_of_num n) cpow z)) sums
+                    f z)
+                   ((from) 1)) [2]
   proof
     let a be num->real^2;
     let f be real^2->real^2;
-    (!(z:real^2).
-    (real_gt:real->real->bool) ((Re:real^2->real) (z:real^2))
-    ((real_of_num:num->real) 1)
-    ==> ((\(n:num).
-         (complex_div:real^2->real^2->real^2) ((a:num->real^2) (n:num))
-         ((Cx:real->real^2) ((real_of_num:num->real) (n:num)) cpow
-          (z:real^2))) sums
-    (f:real^2->real^2) (z:real^2))
-    ((from:num->num->bool) 1))
-    ==> (!(x:real^2).
-    (real_le:real->real->bool) ((real_of_num:num->real) 1)
-    ((Re:real^2->real) (x:real^2))
-    ==> (?(e:real).
-            (real_lt:real->real->bool) ((real_of_num:num->real) 0)
-            (e:real) /\
-            (f:real^2->real^2) holomorphic_on
-            (ball:real^2#real->real^2->bool) ((x:real^2),(e:real))))
-    ==> (!(n:num).
-    1 <= (n:num)
-    ==> (real_le:real->real->bool)
-       ((vector_norm:real^2->real) ((a:num->real^2) (n:num)))
-       ((real_of_num:num->real) 1))
-    ==> (!(z:real^2).
-    (real_le:real->real->bool) ((real_of_num:num->real) 1)
-    ((Re:real^2->real) (z:real^2))
-    ==> ((\(n:num).
-             (complex_div:real^2->real^2->real^2)
-             ((a:num->real^2) (n:num))
-             ((Cx:real->real^2) ((real_of_num:num->real) (n:num)) cpow
-              (z:real^2))) sums
-        (f:real^2->real^2) (z:real^2))
-       ((from:num->num->bool) 1)) [3]
+    (!z.
+    real_gt (Re z) (real_of_num 1)
+    ==> ((\n. complex_div (a n) (Cx (real_of_num n) cpow z)) sums f z)
+    ((from) 1))
+    ==> (!x.
+    real_le (real_of_num 1) (Re x)
+    ==> (?e. real_lt (real_of_num 0) e /\ f holomorphic_on ball (x,e)))
+    ==> (!n. 1 <= n ==> real_le (vector_norm (a n)) (real_of_num 1))
+    ==> (!z.
+    real_le (real_of_num 1) (Re z)
+    ==> ((\n. complex_div (a n) (Cx (real_of_num n) cpow z)) sums f z)
+       ((from) 1)) [3]
     proof
-      assume !(z:real^2).
-                 (real_gt:real->real->bool)
-                 ((Re:real^2->real) (z:real^2))
-                 ((real_of_num:num->real) 1)
-                 ==> ((\(n:num).
-                           (complex_div:real^2->real^2->real^2)
-                           ((a:num->real^2) (n:num))
-                           ((Cx:real->real^2)
-                            ((real_of_num:num->real) (n:num)) cpow
-                            (z:real^2))) sums
-                      (f:real^2->real^2) (z:real^2))
-                     ((from:num->num->bool) 1) [4];
+      assume !z.
+                 real_gt (Re z) (real_of_num 1)
+                 ==> ((\n.
+                           complex_div (a n)
+                           (Cx (real_of_num n) cpow z)) sums
+                      f z)
+                     ((from) 1) [4];
       assume !x.
                  real_le (real_of_num 1) (Re x)
                  ==> (?e.
                           real_lt (real_of_num 0) e /\
                           f holomorphic_on ball (x,e)) [5];
       assume !n. 1 <= n ==> real_le (vector_norm (a n)) (real_of_num 1) [6];
-      !(w:real^2).
-          (real_le:real->real->bool) ((real_of_num:num->real) 1)
-          ((Re:real^2->real) (w:real^2))
-          ==> ((\(n:num).
-                    (complex_div:real^2->real^2->real^2)
-                    ((a:num->real^2) (n:num))
-                    ((Cx:real->real^2)
-                     ((real_of_num:num->real) (n:num)) cpow
-                     (w:real^2))) sums
-               (f:real^2->real^2) (w:real^2))
-              ((from:num->num->bool) 1) [7]
+      !w.
+          real_le (real_of_num 1) (Re w)
+          ==> ((\n. complex_div (a n) (Cx (real_of_num n) cpow w)) sums
+               f w)
+              ((from) 1) [7]
       proof
         let w be real^2;
-        (real_le:real->real->bool) ((real_of_num:num->real) 1)
-        ((Re:real^2->real) (w:real^2))
-        ==> ((\(n:num).
-                  (complex_div:real^2->real^2->real^2)
-                  ((a:num->real^2) (n:num))
-                  ((Cx:real->real^2) ((real_of_num:num->real) (n:num)) cpow
-                   (w:real^2))) sums
-             (f:real^2->real^2) (w:real^2))
-            ((from:num->num->bool) 1) [8]
+        real_le (real_of_num 1) (Re w)
+        ==> ((\n. complex_div (a n) (Cx (real_of_num n) cpow w)) sums
+             f w)
+            ((from) 1) [8]
         proof
           assume real_le (real_of_num 1) (Re w) [9];
-          (real_gt:real->real->bool) ((Re:real^2->real) (w:real^2))
-          ((real_of_num:num->real) 1)
-          ==> ((\(n:num).
-                    (complex_div:real^2->real^2->real^2)
-                    ((a:num->real^2) (n:num))
-                    ((Cx:real->real^2)
-                     ((real_of_num:num->real) (n:num)) cpow
-                     (w:real^2))) sums
-               (f:real^2->real^2) (w:real^2))
-              ((from:num->num->bool) 1) [10]
+          real_gt (Re w) (real_of_num 1)
+          ==> ((\n. complex_div (a n) (Cx (real_of_num n) cpow w)) sums
+               f w)
+              ((from) 1) [10]
           proof
             assume real_gt (Re w) (real_of_num 1) [11];
           qed
             by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_SIMP_TAC []),6,5,4,11;
-          (Re:real^2->real) (w:real^2) = ((real_of_num:num->real) 1)
-          ==> ((\(n:num).
-                    (complex_div:real^2->real^2->real^2)
-                    ((a:num->real^2) (n:num))
-                    ((Cx:real->real^2)
-                     ((real_of_num:num->real) (n:num)) cpow
-                     (w:real^2))) sums
-               (f:real^2->real^2) (w:real^2))
-              ((from:num->num->bool) 1) [12]
+          Re w = (real_of_num 1)
+          ==> ((\n. complex_div (a n) (Cx (real_of_num n) cpow w)) sums
+               f w)
+              ((from) 1) [12]
           proof
             assume Re w = (real_of_num 1) [13];
-            !(e:real).
-                (real_lt:real->real->bool) ((real_of_num:num->real) 0)
-                (e:real)
-                ==> (?(N:num).
-                         !(n:num).
-                             (N:num) <= (n:num)
-                             ==> (real_lt:real->real->bool)
-                                 ((distance:real^2#real^2->real)
-                                 ((vsum:(num->bool)->(num->real^2)->real^2)
-                                  ((from:num->num->bool) 1 INTER
-                                   (0..(n:num)))
-                                  (\(n:num).
-                                       (complex_div:real^2->real^2->real^2)
-                                       ((a:num->real^2) (n:num))
-                                       ((Cx:real->real^2)
-                                        ((real_of_num:num->real) 
-                                        (n:num)) cpow
-                                        (w:real^2))),
-                                  (f:real^2->real^2) (w:real^2)))
-                                 (e:real)) [14]
+            !e.
+                real_lt (real_of_num 0) e
+                ==> (?N.
+                         !n.
+                             N <= n
+                             ==> real_lt
+                                 (distance
+                                 (vsum ((from) 1 INTER (0..n))
+                                  (\n.
+                                       complex_div (a n)
+                                       (Cx (real_of_num n) cpow w)),
+                                  f w))
+                                 e) [14]
             proof
               let e be real;
-              (real_lt:real->real->bool) ((real_of_num:num->real) 0)
-              (e:real)
-              ==> (?(N:num).
-                       !(n:num).
-                           (N:num) <= (n:num)
-                           ==> (real_lt:real->real->bool)
-                               ((distance:real^2#real^2->real)
-                               ((vsum:(num->bool)->(num->real^2)->real^2)
-                                ((from:num->num->bool) 1 INTER
-                                 (0..(n:num)))
-                                (\(n:num).
-                                     (complex_div:real^2->real^2->real^2)
-                                     ((a:num->real^2) (n:num))
-                                     ((Cx:real->real^2)
-                                      ((real_of_num:num->real) 
-                                      (n:num)) cpow
-                                      (w:real^2))),
-                                (f:real^2->real^2) (w:real^2)))
-                               (e:real)) [15]
+              real_lt (real_of_num 0) e
+              ==> (?N.
+                       !n.
+                           N <= n
+                           ==> real_lt
+                               (distance
+                               (vsum ((from) 1 INTER (0..n))
+                                (\n.
+                                     complex_div (a n)
+                                     (Cx (real_of_num n) cpow w)),
+                                f w))
+                               e) [15]
               proof
                 assume real_lt (real_of_num 0) e [16];
-                !(R:real).
-                    (real_max:real->real->real)
-                    ((real_div:real->real->real)
-                     ((real_of_num:num->real) 3)
-                    (e:real))
-                    ((real_of_num:num->real) 1) =
-                    (R:real)
-                    ==> (?(N:num).
-                             !(n:num).
-                                 (N:num) <= (n:num)
-                                 ==> (real_lt:real->real->bool)
-                                     ((distance:real^2#real^2->real)
-                                     ((vsum:(num->bool)->(num->real^2)->real^2)
-                                      ((from:num->num->bool) 1 INTER
-                                       (0..(n:num)))
-                                      (\(n:num).
-                                           (complex_div:real^2->real^2->real^2)
-                                           ((a:num->real^2) (n:num))
-                                           ((Cx:real->real^2)
-                                            ((real_of_num:num->real) 
-                                            (n:num)) cpow
-                                            (w:real^2))),
-                                      (f:real^2->real^2) (w:real^2)))
-                                     (e:real)) [17]
+                !R.
+                    real_max (real_div (real_of_num 3) e)
+                    (real_of_num 1) =
+                    R
+                    ==> (?N.
+                             !n.
+                                 N <= n
+                                 ==> real_lt
+                                     (distance
+                                     (vsum ((from) 1 INTER (0..n))
+                                      (\n.
+                                           complex_div (a n)
+                                           (Cx (real_of_num n) cpow w)),
+                                      f w))
+                                     e) [17]
                 proof
                   let R be real;
                   assume real_max (real_div (real_of_num 3) e)
@@ -8182,26 +6592,18 @@ proof
                     by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (REAL_ARITH_TAC),6,5,4,13,16,18;
                   real_lt (real_of_num 0) R [20]
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "R"),6,5,4,13,16,18,19;
-                  (real_lt:real->real->bool)
-                  ((real_of_num:num->real) 0)
-                  (R:real)
-                  ==> (?(N:num).
-                           !(n:num).
-                               (N:num) <= (n:num)
-                               ==> (real_lt:real->real->bool)
-                                   ((distance:real^2#real^2->real)
-                                   ((vsum:(num->bool)->(num->real^2)->real^2)
-                                    ((from:num->num->bool) 1 INTER
-                                     (0..(n:num)))
-                                    (\(n:num).
-                                         (complex_div:real^2->real^2->real^2)
-                                         ((a:num->real^2) (n:num))
-                                         ((Cx:real->real^2)
-                                          ((real_of_num:num->real) 
-                                          (n:num)) cpow
-                                          (w:real^2))),
-                                    (f:real^2->real^2) (w:real^2)))
-                                   (e:real)) [21]
+                  real_lt (real_of_num 0) R
+                  ==> (?N.
+                           !n.
+                               N <= n
+                               ==> real_lt
+                                   (distance
+                                   (vsum ((from) 1 INTER (0..n))
+                                    (\n.
+                                         complex_div (a n)
+                                         (Cx (real_of_num n) cpow w)),
+                                    f w))
+                                   e) [21]
                   proof
                     assume real_lt (real_of_num 0) R [22];
                     !g.
@@ -9688,42 +8090,24 @@ proof
   (parse_term
      "?d. &0 < d /\\\n          (\\z. f(w + z)) holomorphic_on {z | Re(z) >= --d /\\ abs(Im z) <= R}")
   (X_CHOOSE_THEN (parse_term "d:real") STRIP_ASSUME_TAC)),6,5,4,13,16,18,22,152,153;
-                    !(d:real).
-                        (\(z:real^2).
-                             (f:real^2->real^2)
-                             ((vector_add:real^2->real^2->real^2)
-                              (w:real^2)
-                             (z:real^2))) holomorphic_on
-                        {(z:real^2) | (real_ge:real->real->bool)
-                                      ((Re:real^2->real) (z:real^2))
-                                      ((real_neg:real->real) (d:real)) /\
-                                      (real_le:real->real->bool)
-                                      ((real_abs:real->real)
-                                      ((Im:real^2->real) (z:real^2)))
-                                      (R:real)}
-                        ==> (real_le:real->real->bool) (d:real)
-                            (R:real)
-                        ==> (real_lt:real->real->bool)
-                            ((real_of_num:num->real) 0)
-                            (d:real)
-                        ==> (?(N:num).
-                                 !(n:num).
-                                     (N:num) <= (n:num)
-                                     ==> (real_lt:real->real->bool)
-                                         ((distance:real^2#real^2->real)
-                                         ((vsum:(num->bool)->(num->real^2)->real^2)
-                                          ((from:num->num->bool) 1 INTER
-                                           (0..(n:num)))
-                                          (\(n:num).
-                                               (complex_div:real^2->real^2->real^2)
-                                               ((a:num->real^2)
-                                               (n:num))
-                                               ((Cx:real->real^2)
-                                                ((real_of_num:num->real) 
-                                                (n:num)) cpow
-                                                (w:real^2))),
-                                          (f:real^2->real^2) (w:real^2)))
-                                         (e:real)) [164]
+                    !d.
+                        (\z. f (vector_add w z)) holomorphic_on
+                        {z | real_ge (Re z) (real_neg d) /\
+                             real_le (real_abs (Im z)) R}
+                        ==> real_le d R
+                        ==> real_lt (real_of_num 0) d
+                        ==> (?N.
+                                 !n.
+                                     N <= n
+                                     ==> real_lt
+                                         (distance
+                                         (vsum ((from) 1 INTER (0..n))
+                                          (\n.
+                                               complex_div (a n)
+                                               (Cx (real_of_num n) cpow
+                                                w)),
+                                          f w))
+                                         e) [164]
                     proof
                       let d be real;
                       assume (\z. f (vector_add w z)) holomorphic_on
@@ -9955,47 +8339,28 @@ proof
      (parse_term
         "IMAGE (\\z. f (w + z):complex)\n                        {z | Re z >= --d /\\ abs (Im z) <= R /\\ Re(z) <= R}")
      COMPACT_IMP_BOUNDED)),6,5,4,13,16,18,22,167,166,165,191;
-                      !(M:real).
-                          (!(z:real^2).
-                               (real_ge:real->real->bool)
-                               ((Re:real^2->real) (z:real^2))
-                               ((real_neg:real->real) (d:real)) /\
-                               (real_le:real->real->bool)
-                               ((real_abs:real->real)
-                               ((Im:real^2->real) (z:real^2)))
-                               (R:real) /\
-                               (real_le:real->real->bool)
-                               ((Re:real^2->real) (z:real^2))
-                               (R:real)
-                               ==> (real_le:real->real->bool)
-                                   ((vector_norm:real^2->real)
-                                   ((f:real^2->real^2)
-                                   ((vector_add:real^2->real^2->real^2)
-                                    (w:real^2)
-                                   (z:real^2))))
-                                   (M:real))
-                          ==> (real_lt:real->real->bool)
-                              ((real_of_num:num->real) 0)
-                              (M:real)
-                          ==> (?(N:num).
-                                   !(n:num).
-                                       (N:num) <= (n:num)
-                                       ==> (real_lt:real->real->bool)
-                                           ((distance:real^2#real^2->real)
-                                           ((vsum:(num->bool)->(num->real^2)->real^2)
-                                            ((from:num->num->bool) 1 INTER
-                                             (0..(n:num)))
-                                            (\(n:num).
-                                                 (complex_div:real^2->real^2->real^2)
-                                                 ((a:num->real^2)
-                                                 (n:num))
-                                                 ((Cx:real->real^2)
-                                                  ((real_of_num:num->real) 
-                                                  (n:num)) cpow
-                                                  (w:real^2))),
-                                            (f:real^2->real^2)
-                                            (w:real^2)))
-                                           (e:real)) [193]
+                      !M.
+                          (!z.
+                               real_ge (Re z) (real_neg d) /\
+                               real_le (real_abs (Im z)) R /\
+                               real_le (Re z) R
+                               ==> real_le
+                                   (vector_norm (f (vector_add w z)))
+                                   M)
+                          ==> real_lt (real_of_num 0) M
+                          ==> (?N.
+                                   !n.
+                                       N <= n
+                                       ==> real_lt
+                                           (distance
+                                           (vsum
+                                            ((from) 1 INTER (0..n))
+                                            (\n.
+                                                 complex_div (a n)
+                                                 (Cx (real_of_num n) cpow
+                                                  w)),
+                                            f w))
+                                           e) [193]
                       proof
                         let M be real;
                         assume !z.
@@ -10007,70 +8372,45 @@ proof
                                        (f (vector_add w z)))
                                        M [194];
                         assume real_lt (real_of_num 0) M [195];
-                        !(N0:num).
-                            (!(n:num).
-                                 (N0:num) <= (n:num)
-                                 ==> (real_lt:real->real->bool)
-                                     ((real_abs:real->real)
-                                     ((real_add:real->real->real)
-                                      ((real_mul:real->real->real)
-                                       ((real_of_num:num->real) 2)
-                                      ((real_div:real->real->real)
-                                       (pi:real)
-                                      ((real_of_num:num->real) 
-                                      (n:num))))
-                                     ((real_add:real->real->real)
-                                      ((real_mul:real->real->real)
-                                       ((real_of_num:num->real) 6)
-                                      ((real_mul:real->real->real)
-                                       (M:real)
-                                      ((real_div:real->real->real)
-                                       (R:real)
-                                      ((real_mul:real->real->real)
-                                       (d:real)
-                                      ((exp:real->real)
-                                      ((real_mul:real->real->real)
-                                       (d:real)
-                                      ((log:real->real)
-                                      ((real_of_num:num->real) 
-                                      (n:num)))))))))
-                                     ((real_mul:real->real->real)
-                                      ((real_of_num:num->real) 4)
-                                     ((real_div:real->real->real)
-                                      (M:real)
-                                     ((real_pow:real->num->real)
-                                      ((real_mul:real->real->real)
-                                       (R:real)
-                                      ((log:real->real)
-                                      ((real_of_num:num->real) 
-                                      (n:num))))
+                        !N0.
+                            (!n.
+                                 N0 <= n
+                                 ==> real_lt
+                                     (real_abs
+                                     (real_add
+                                      (real_mul (real_of_num 2)
+                                      (real_div pi (real_of_num n)))
+                                     (real_add
+                                      (real_mul (real_of_num 6)
+                                      (real_mul M
+                                      (real_div R
+                                      (real_mul d
+                                      (exp
+                                      (real_mul d
+                                      (log (real_of_num n))))))))
+                                     (real_mul (real_of_num 4)
+                                     (real_div M
+                                     (real_pow
+                                      (real_mul R
+                                      (log (real_of_num n)))
                                      2))))))
-                                     ((real_mul:real->real->real)
-                                      ((real_div:real->real->real)
-                                       ((real_of_num:num->real) 2)
-                                      ((real_of_num:num->real) 3))
-                                     ((real_mul:real->real->real)
-                                      (e:real)
-                                     (pi:real))))
-                            ==> (?(N:num).
-                                     !(n:num).
-                                         (N:num) <= (n:num)
-                                         ==> (real_lt:real->real->bool)
-                                             ((distance:real^2#real^2->real)
-                                             ((vsum:(num->bool)->(num->real^2)->real^2)
-                                              ((from:num->num->bool) 1 INTER
-                                               (0..(n:num)))
-                                              (\(n:num).
-                                                   (complex_div:real^2->real^2->real^2)
-                                                   ((a:num->real^2)
-                                                   (n:num))
-                                                   ((Cx:real->real^2)
-                                                    ((real_of_num:num->real) 
-                                                    (n:num)) cpow
-                                                    (w:real^2))),
-                                              (f:real^2->real^2)
-                                              (w:real^2)))
-                                             (e:real)) [196]
+                                     (real_mul
+                                      (real_div (real_of_num 2)
+                                      (real_of_num 3))
+                                     (real_mul e pi)))
+                            ==> (?N.
+                                     !n.
+                                         N <= n
+                                         ==> real_lt
+                                             (distance
+                                             (vsum
+                                              ((from) 1 INTER (0..n))
+                                              (\n.
+                                                   complex_div (a n)
+                                                   (Cx (real_of_num n) cpow
+                                                    w)),
+                                              f w))
+                                             e) [196]
                         proof
                           let N0 be num;
                           assume !n.
@@ -10098,86 +8438,57 @@ proof
                                           (real_div (real_of_num 2)
                                           (real_of_num 3))
                                          (real_mul e pi)) [197];
-                          !(N:num).
-                              (N0:num) + 2 <= (N:num)
-                              ==> (real_lt:real->real->bool)
-                                  ((distance:real^2#real^2->real)
-                                  ((vsum:(num->bool)->(num->real^2)->real^2)
-                                   ((from:num->num->bool) 1 INTER
-                                    (0..(N:num)))
-                                   (\(n:num).
-                                        (complex_div:real^2->real^2->real^2)
-                                        ((a:num->real^2) (n:num))
-                                        ((Cx:real->real^2)
-                                         ((real_of_num:num->real) 
-                                         (n:num)) cpow
-                                         (w:real^2))),
-                                   (f:real^2->real^2) (w:real^2)))
-                                  (e:real) [198]
+                          !N.
+                              N0 + 2 <= N
+                              ==> real_lt
+                                  (distance
+                                  (vsum ((from) 1 INTER (0..N))
+                                   (\n.
+                                        complex_div (a n)
+                                        (Cx (real_of_num n) cpow w)),
+                                   f w))
+                                  e [198]
                           proof
                             let N be num;
-                            (N0:num) + 2 <= (N:num)
-                            ==> (real_lt:real->real->bool)
-                                ((distance:real^2#real^2->real)
-                                ((vsum:(num->bool)->(num->real^2)->real^2)
-                                 ((from:num->num->bool) 1 INTER
-                                  (0..(N:num)))
-                                 (\(n:num).
-                                      (complex_div:real^2->real^2->real^2)
-                                      ((a:num->real^2) (n:num))
-                                      ((Cx:real->real^2)
-                                       ((real_of_num:num->real) 
-                                       (n:num)) cpow
-                                       (w:real^2))),
-                                 (f:real^2->real^2) (w:real^2)))
-                                (e:real) [199]
+                            N0 + 2 <= N
+                            ==> real_lt
+                                (distance
+                                (vsum ((from) 1 INTER (0..N))
+                                 (\n.
+                                      complex_div (a n)
+                                      (Cx (real_of_num n) cpow w)),
+                                 f w))
+                                e [199]
                             proof
                               assume N0 + 2 <= N [200];
-                              (real_lt:real->real->bool)
-                              ((real_abs:real->real)
-                              ((real_add:real->real->real)
-                               ((real_mul:real->real->real)
-                                ((real_of_num:num->real) 2)
-                               ((real_div:real->real->real) (pi:real)
-                               ((real_of_num:num->real) (N:num))))
-                              ((real_add:real->real->real)
-                               ((real_mul:real->real->real)
-                                ((real_of_num:num->real) 6)
-                               ((real_mul:real->real->real) (M:real)
-                               ((real_div:real->real->real) (R:real)
-                               ((real_mul:real->real->real) (d:real)
-                               ((exp:real->real)
-                               ((real_mul:real->real->real) (d:real)
-                               ((log:real->real)
-                               ((real_of_num:num->real) (N:num)))))))))
-                              ((real_mul:real->real->real)
-                               ((real_of_num:num->real) 4)
-                              ((real_div:real->real->real) (M:real)
-                              ((real_pow:real->num->real)
-                               ((real_mul:real->real->real) (R:real)
-                               ((log:real->real)
-                               ((real_of_num:num->real) (N:num))))
+                              real_lt
+                              (real_abs
+                              (real_add
+                               (real_mul (real_of_num 2)
+                               (real_div pi (real_of_num N)))
+                              (real_add
+                               (real_mul (real_of_num 6)
+                               (real_mul M
+                               (real_div R
+                               (real_mul d
+                               (exp (real_mul d (log (real_of_num N))))))))
+                              (real_mul (real_of_num 4)
+                              (real_div M
+                              (real_pow
+                               (real_mul R (log (real_of_num N)))
                               2))))))
-                              ((real_mul:real->real->real)
-                               ((real_div:real->real->real)
-                                ((real_of_num:num->real) 2)
-                               ((real_of_num:num->real) 3))
-                              ((real_mul:real->real->real) (e:real)
-                              (pi:real)))
-                              ==> (real_lt:real->real->bool)
-                                  ((distance:real^2#real^2->real)
-                                  ((vsum:(num->bool)->(num->real^2)->real^2)
-                                   ((from:num->num->bool) 1 INTER
-                                    (0..(N:num)))
-                                   (\(n:num).
-                                        (complex_div:real^2->real^2->real^2)
-                                        ((a:num->real^2) (n:num))
-                                        ((Cx:real->real^2)
-                                         ((real_of_num:num->real) 
-                                         (n:num)) cpow
-                                         (w:real^2))),
-                                   (f:real^2->real^2) (w:real^2)))
-                                  (e:real) [201]
+                              (real_mul
+                               (real_div (real_of_num 2)
+                               (real_of_num 3))
+                              (real_mul e pi))
+                              ==> real_lt
+                                  (distance
+                                  (vsum ((from) 1 INTER (0..N))
+                                   (\n.
+                                        complex_div (a n)
+                                        (Cx (real_of_num n) cpow w)),
+                                   f w))
+                                  e [201]
                               proof
                                 assume real_lt
                                        (real_abs
@@ -10204,22 +8515,16 @@ proof
                                        (real_mul e pi)) [202];
                                 ~(N = 0) /\ 1 < N [203]
                                   by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; "2"; ""; "2a"; ""; ""] (ASM_ARITH_TAC),6,5,4,13,16,18,22,167,166,165,195,194,200,202;
-                                1 < (N:num)
-                                ==> ~((N:num) = 0)
-                                ==> (real_lt:real->real->bool)
-                                    ((distance:real^2#real^2->real)
-                                    ((vsum:(num->bool)->(num->real^2)->real^2)
-                                     ((from:num->num->bool) 1 INTER
-                                      (0..(N:num)))
-                                     (\(n:num).
-                                          (complex_div:real^2->real^2->real^2)
-                                          ((a:num->real^2) (n:num))
-                                          ((Cx:real->real^2)
-                                           ((real_of_num:num->real) 
-                                           (n:num)) cpow
-                                           (w:real^2))),
-                                     (f:real^2->real^2) (w:real^2)))
-                                    (e:real) [204]
+                                1 < N
+                                ==> ~(N = 0)
+                                ==> real_lt
+                                    (distance
+                                    (vsum ((from) 1 INTER (0..N))
+                                     (\n.
+                                          complex_div (a n)
+                                          (Cx (real_of_num n) cpow w)),
+                                     f w))
+                                    e [204]
                                 proof
                                   assume 1 < N [205];
                                   assume ~(N = 0) [206];
@@ -17181,43 +15486,24 @@ proof
                                                                                                   proof
                                                                                                     assume real_lt (real_of_num 0) (Re z) [651];
                                                                                                     assume vector_norm z = R [652];
-                                                                                                    ((\(n:num).
-                                                                                                          (complex_div:real^2->real^2->real^2) ((a:num->real^2) (n:num))
-                                                                                                          ((Cx:real->real^2) ((real_of_num:num->real) (n:num)) cpow
-                                                                                                           (vector_add:real^2->real^2->real^2) (w:real^2) (z:real^2))) sums
-                                                                                                     (f:real^2->real^2)
-                                                                                                     ((vector_add:real^2->real^2->real^2) (w:real^2) (z:real^2)))
-                                                                                                    ((from:num->num->bool) 1)
-                                                                                                    ==> ((\(n:num).
-                                                                                                              (vsum:(num->bool)->(num->real^2)->real^2) (1..(n:num))
-                                                                                                              (\(n:num).
-                                                                                                                   (complex_div:real^2->real^2->real^2) ((a:num->real^2) (n:num))
-                                                                                                                   ((Cx:real->real^2) ((real_of_num:num->real) (n:num)) cpow
-                                                                                                                    (vector_add:real^2->real^2->real^2) (w:real^2) (z:real^2)))) -->
-                                                                                                         (f:real^2->real^2)
-                                                                                                         ((vector_add:real^2->real^2->real^2) (w:real^2) (z:real^2)))
-                                                                                                        (sequentially:(num)net) [653]
+                                                                                                    ((\n. complex_div (a n) (Cx (real_of_num n) cpow vector_add w z)) sums
+                                                                                                     f (vector_add w z))
+                                                                                                    ((from) 1)
+                                                                                                    ==> ((\n.
+                                                                                                              vsum (1..n)
+                                                                                                              (\n. complex_div (a n) (Cx (real_of_num n) cpow vector_add w z))) -->
+                                                                                                         f (vector_add w z))
+                                                                                                        sequentially [653]
                                                                                                       by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; "2"; ""; "2a"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "fA"; "fB"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "sA"; "sA'"; ""; "s'A"; "rA"; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [sums; FROM_INTER_NUMSEG]),6,5,4,13,16,18,22,167,166,165,195,194,200,202,206,205,208,210,212,228,227,226,225,252,258,260,281,280,279,286,285,361,367,366,365,364,399,465,467,469,474,476,487,486,485,484,483,494,493,492,491,490,503,522,536,575,577,579,584,601,609,618,628,627,626,652,651;
-                                                                                                    ((real_gt:real->real->bool)
-                                                                                                     ((Re:real^2->real)
-                                                                                                     ((vector_add:real^2->real^2->real^2) (w:real^2) (z:real^2)))
-                                                                                                     ((real_of_num:num->real) 1)
-                                                                                                     ==> ((\(n:num).
-                                                                                                               (complex_div:real^2->real^2->real^2) ((a:num->real^2) (n:num))
-                                                                                                               ((Cx:real->real^2) ((real_of_num:num->real) (n:num)) cpow
-                                                                                                                (vector_add:real^2->real^2->real^2) (w:real^2) (z:real^2))) sums
-                                                                                                          (f:real^2->real^2)
-                                                                                                          ((vector_add:real^2->real^2->real^2) (w:real^2) (z:real^2)))
-                                                                                                         ((from:num->num->bool) 1))
-                                                                                                    ==> ((\(n:num).
-                                                                                                              (vsum:(num->bool)->(num->real^2)->real^2) (1..(n:num))
-                                                                                                              (\(n:num).
-                                                                                                                   (complex_div:real^2->real^2->real^2) ((a:num->real^2) (n:num))
-                                                                                                                   ((Cx:real->real^2) ((real_of_num:num->real) (n:num)) cpow
-                                                                                                                    (vector_add:real^2->real^2->real^2) (w:real^2) (z:real^2)))) -->
-                                                                                                         (f:real^2->real^2)
-                                                                                                         ((vector_add:real^2->real^2->real^2) (w:real^2) (z:real^2)))
-                                                                                                        (sequentially:(num)net) [654]
+                                                                                                    (real_gt (Re (vector_add w z)) (real_of_num 1)
+                                                                                                     ==> ((\n. complex_div (a n) (Cx (real_of_num n) cpow vector_add w z)) sums
+                                                                                                          f (vector_add w z))
+                                                                                                         ((from) 1))
+                                                                                                    ==> ((\n.
+                                                                                                              vsum (1..n)
+                                                                                                              (\n. complex_div (a n) (Cx (real_of_num n) cpow vector_add w z))) -->
+                                                                                                         f (vector_add w z))
+                                                                                                        sequentially [654]
                                                                                                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "2"; ""; "2a"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "fA"; "fB"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "sA"; "sA'"; ""; "s'A"; "rA"; ""; ""; ""; ""; ""; ""] 1 (SIMP_TAC
   [RE_ADD;
   REAL_ARITH (parse_term "&0 < z ==> &1 + z > &1");
@@ -21248,346 +19534,222 @@ proof
                                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "2"; ""; "2a"; ""; ""; ""; ""] 1 (REWRITE_TAC [FROM_INTER_NUMSEG]),6,5,4,13,16,18,22,167,166,165,195,194,200,202,206,205,951;
                               qed
                                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "2"; ""; "2a"; ""; ""] 2 (SUBGOAL_THEN (parse_term "~(N = 0) /\\ 1 < N") STRIP_ASSUME_TAC),6,5,4,13,16,18,22,167,166,165,195,194,200,202,203,204;
-                              ((N0:num) <= (N:num)
-                               ==> (real_lt:real->real->bool)
-                                   ((real_abs:real->real)
-                                   ((real_add:real->real->real)
-                                    ((real_mul:real->real->real)
-                                     ((real_of_num:num->real) 2)
-                                    ((real_div:real->real->real)
-                                     (pi:real)
-                                    ((real_of_num:num->real) (N:num))))
-                                   ((real_add:real->real->real)
-                                    ((real_mul:real->real->real)
-                                     ((real_of_num:num->real) 6)
-                                    ((real_mul:real->real->real)
-                                     (M:real)
-                                    ((real_div:real->real->real)
-                                     (R:real)
-                                    ((real_mul:real->real->real)
-                                     (d:real)
-                                    ((exp:real->real)
-                                    ((real_mul:real->real->real)
-                                     (d:real)
-                                    ((log:real->real)
-                                    ((real_of_num:num->real) (N:num)))))))))
-                                   ((real_mul:real->real->real)
-                                    ((real_of_num:num->real) 4)
-                                   ((real_div:real->real->real)
-                                    (M:real)
-                                   ((real_pow:real->num->real)
-                                    ((real_mul:real->real->real)
-                                     (R:real)
-                                    ((log:real->real)
-                                    ((real_of_num:num->real) (N:num))))
+                              (N0 <= N
+                               ==> real_lt
+                                   (real_abs
+                                   (real_add
+                                    (real_mul (real_of_num 2)
+                                    (real_div pi (real_of_num N)))
+                                   (real_add
+                                    (real_mul (real_of_num 6)
+                                    (real_mul M
+                                    (real_div R
+                                    (real_mul d
+                                    (exp
+                                    (real_mul d (log (real_of_num N))))))))
+                                   (real_mul (real_of_num 4)
+                                   (real_div M
+                                   (real_pow
+                                    (real_mul R (log (real_of_num N)))
                                    2))))))
-                                   ((real_mul:real->real->real)
-                                    ((real_div:real->real->real)
-                                     ((real_of_num:num->real) 2)
-                                    ((real_of_num:num->real) 3))
-                                   ((real_mul:real->real->real)
-                                    (e:real)
-                                   (pi:real))))
-                              ==> (real_lt:real->real->bool)
-                                  ((distance:real^2#real^2->real)
-                                  ((vsum:(num->bool)->(num->real^2)->real^2)
-                                   ((from:num->num->bool) 1 INTER
-                                    (0..(N:num)))
-                                   (\(n:num).
-                                        (complex_div:real^2->real^2->real^2)
-                                        ((a:num->real^2) (n:num))
-                                        ((Cx:real->real^2)
-                                         ((real_of_num:num->real) 
-                                         (n:num)) cpow
-                                         (w:real^2))),
-                                   (f:real^2->real^2) (w:real^2)))
-                                  (e:real) [952]
+                                   (real_mul
+                                    (real_div (real_of_num 2)
+                                    (real_of_num 3))
+                                   (real_mul e pi)))
+                              ==> real_lt
+                                  (distance
+                                  (vsum ((from) 1 INTER (0..N))
+                                   (\n.
+                                        complex_div (a n)
+                                        (Cx (real_of_num n) cpow w)),
+                                   f w))
+                                  e [952]
                                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "2"; ""; "2a"; ""] 1 (ASM_SIMP_TAC [ARITH_RULE (parse_term "N0 + 2 <= N ==> N0 <= N")]),6,5,4,13,16,18,22,167,166,165,195,194,200,201;
                             qed
                               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "2"; ""; "2a"; "X"; ""] 1 (REMOVE_THEN "X" ((o) MP_TAC (SPEC (parse_term "N:num")))),6,5,4,13,16,18,22,167,166,165,195,194,197,200,952;
                           qed
                             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "2"; ""; "2a"; "X"] 1 (DISCH_TAC),6,5,4,13,16,18,22,167,166,165,195,194,197,199;
-                          !(n:num).
-                              (N0:num) + 2 <= (n:num)
-                              ==> (real_lt:real->real->bool)
-                                  ((distance:real^2#real^2->real)
-                                  ((vsum:(num->bool)->(num->real^2)->real^2)
-                                   ((from:num->num->bool) 1 INTER
-                                    (0..(n:num)))
-                                   (\(n:num).
-                                        (complex_div:real^2->real^2->real^2)
-                                        ((a:num->real^2) (n:num))
-                                        ((Cx:real->real^2)
-                                         ((real_of_num:num->real) 
-                                         (n:num)) cpow
-                                         (w:real^2))),
-                                   (f:real^2->real^2) (w:real^2)))
-                                  (e:real) [953]
+                          !n.
+                              N0 + 2 <= n
+                              ==> real_lt
+                                  (distance
+                                  (vsum ((from) 1 INTER (0..n))
+                                   (\n.
+                                        complex_div (a n)
+                                        (Cx (real_of_num n) cpow w)),
+                                   f w))
+                                  e [953]
                             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "2"; ""; "2a"; "X"] 1 (X_GEN_TAC (parse_term "N:num")),6,5,4,13,16,18,22,167,166,165,195,194,197,198;
                         qed
                           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "2"; ""; "2a"; "X"] 1 (EXISTS_TAC (parse_term "N0 + 2")),6,5,4,13,16,18,22,167,166,165,195,194,197,953;
-                        (?(N:num).
-                             !(n:num).
-                                 (N:num) <= (n:num)
-                                 ==> (real_lt:real->real->bool)
-                                     ((real_abs:real->real)
-                                     ((real_add:real->real->real)
-                                      ((real_mul:real->real->real)
-                                       ((real_of_num:num->real) 2)
-                                      ((real_div:real->real->real)
-                                       (pi:real)
-                                      ((real_of_num:num->real) 
-                                      (n:num))))
-                                     ((real_add:real->real->real)
-                                      ((real_mul:real->real->real)
-                                       ((real_of_num:num->real) 6)
-                                      ((real_mul:real->real->real)
-                                       (M:real)
-                                      ((real_div:real->real->real)
-                                       (R:real)
-                                      ((real_mul:real->real->real)
-                                       (d:real)
-                                      ((exp:real->real)
-                                      ((real_mul:real->real->real)
-                                       (d:real)
-                                      ((log:real->real)
-                                      ((real_of_num:num->real) 
-                                      (n:num)))))))))
-                                     ((real_mul:real->real->real)
-                                      ((real_of_num:num->real) 4)
-                                     ((real_div:real->real->real)
-                                      (M:real)
-                                     ((real_pow:real->num->real)
-                                      ((real_mul:real->real->real)
-                                       (R:real)
-                                      ((log:real->real)
-                                      ((real_of_num:num->real) 
-                                      (n:num))))
+                        (?N.
+                             !n.
+                                 N <= n
+                                 ==> real_lt
+                                     (real_abs
+                                     (real_add
+                                      (real_mul (real_of_num 2)
+                                      (real_div pi (real_of_num n)))
+                                     (real_add
+                                      (real_mul (real_of_num 6)
+                                      (real_mul M
+                                      (real_div R
+                                      (real_mul d
+                                      (exp
+                                      (real_mul d
+                                      (log (real_of_num n))))))))
+                                     (real_mul (real_of_num 4)
+                                     (real_div M
+                                     (real_pow
+                                      (real_mul R
+                                      (log (real_of_num n)))
                                      2))))))
-                                     ((real_mul:real->real->real)
-                                      ((real_div:real->real->real)
-                                       ((real_of_num:num->real) 2)
-                                      ((real_of_num:num->real) 3))
-                                     ((real_mul:real->real->real)
-                                      (e:real)
-                                     (pi:real))))
-                        ==> (?(N:num).
-                                 !(n:num).
-                                     (N:num) <= (n:num)
-                                     ==> (real_lt:real->real->bool)
-                                         ((distance:real^2#real^2->real)
-                                         ((vsum:(num->bool)->(num->real^2)->real^2)
-                                          ((from:num->num->bool) 1 INTER
-                                           (0..(n:num)))
-                                          (\(n:num).
-                                               (complex_div:real^2->real^2->real^2)
-                                               ((a:num->real^2)
-                                               (n:num))
-                                               ((Cx:real->real^2)
-                                                ((real_of_num:num->real) 
-                                                (n:num)) cpow
-                                                (w:real^2))),
-                                          (f:real^2->real^2) (w:real^2)))
-                                         (e:real)) [954]
+                                     (real_mul
+                                      (real_div (real_of_num 2)
+                                      (real_of_num 3))
+                                     (real_mul e pi)))
+                        ==> (?N.
+                                 !n.
+                                     N <= n
+                                     ==> real_lt
+                                         (distance
+                                         (vsum ((from) 1 INTER (0..n))
+                                          (\n.
+                                               complex_div (a n)
+                                               (Cx (real_of_num n) cpow
+                                                w)),
+                                          f w))
+                                         e) [954]
                           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "2"; ""; "2a"] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "N0:num") (LABEL_TAC "X"))),6,5,4,13,16,18,22,167,166,165,195,194,196;
-                        ((real_lt:real->real->bool)
-                         ((real_of_num:num->real) 0)
-                         ((real_mul:real->real->real)
-                          ((real_div:real->real->real)
-                           ((real_of_num:num->real) 2)
-                          ((real_of_num:num->real) 3))
-                         ((real_mul:real->real->real) (e:real)
-                         (pi:real)))
-                         ==> (?(N:num).
-                                  !(n:num).
-                                      (N:num) <= (n:num)
-                                      ==> (real_lt:real->real->bool)
-                                          ((real_abs:real->real)
-                                          ((real_add:real->real->real)
-                                           ((real_mul:real->real->real)
-                                            ((real_of_num:num->real) 2)
-                                           ((real_div:real->real->real)
-                                            (pi:real)
-                                           ((real_of_num:num->real) 
-                                           (n:num))))
-                                          ((real_add:real->real->real)
-                                           ((real_mul:real->real->real)
-                                            ((real_of_num:num->real) 6)
-                                           ((real_mul:real->real->real)
-                                            (M:real)
-                                           ((real_div:real->real->real)
-                                            (R:real)
-                                           ((real_mul:real->real->real)
-                                            (d:real)
-                                           ((exp:real->real)
-                                           ((real_mul:real->real->real)
-                                            (d:real)
-                                           ((log:real->real)
-                                           ((real_of_num:num->real) 
-                                           (n:num)))))))))
-                                          ((real_mul:real->real->real)
-                                           ((real_of_num:num->real) 4)
-                                          ((real_div:real->real->real)
-                                           (M:real)
-                                          ((real_pow:real->num->real)
-                                           ((real_mul:real->real->real)
-                                            (R:real)
-                                           ((log:real->real)
-                                           ((real_of_num:num->real) 
-                                           (n:num))))
+                        (real_lt (real_of_num 0)
+                         (real_mul
+                          (real_div (real_of_num 2) (real_of_num 3))
+                         (real_mul e pi))
+                         ==> (?N.
+                                  !n.
+                                      N <= n
+                                      ==> real_lt
+                                          (real_abs
+                                          (real_add
+                                           (real_mul (real_of_num 2)
+                                           (real_div pi
+                                           (real_of_num n)))
+                                          (real_add
+                                           (real_mul (real_of_num 6)
+                                           (real_mul M
+                                           (real_div R
+                                           (real_mul d
+                                           (exp
+                                           (real_mul d
+                                           (log (real_of_num n))))))))
+                                          (real_mul (real_of_num 4)
+                                          (real_div M
+                                          (real_pow
+                                           (real_mul R
+                                           (log (real_of_num n)))
                                           2))))))
-                                          ((real_mul:real->real->real)
-                                           ((real_div:real->real->real)
-                                            ((real_of_num:num->real) 2)
-                                           ((real_of_num:num->real) 3))
-                                          ((real_mul:real->real->real)
-                                           (e:real)
-                                          (pi:real)))))
-                        ==> (?(N:num).
-                                 !(n:num).
-                                     (N:num) <= (n:num)
-                                     ==> (real_lt:real->real->bool)
-                                         ((distance:real^2#real^2->real)
-                                         ((vsum:(num->bool)->(num->real^2)->real^2)
-                                          ((from:num->num->bool) 1 INTER
-                                           (0..(n:num)))
-                                          (\(n:num).
-                                               (complex_div:real^2->real^2->real^2)
-                                               ((a:num->real^2)
-                                               (n:num))
-                                               ((Cx:real->real^2)
-                                                ((real_of_num:num->real) 
-                                                (n:num)) cpow
-                                                (w:real^2))),
-                                          (f:real^2->real^2) (w:real^2)))
-                                         (e:real)) [955]
+                                          (real_mul
+                                           (real_div (real_of_num 2)
+                                           (real_of_num 3))
+                                          (real_mul e pi))))
+                        ==> (?N.
+                                 !n.
+                                     N <= n
+                                     ==> real_lt
+                                         (distance
+                                         (vsum ((from) 1 INTER (0..n))
+                                          (\n.
+                                               complex_div (a n)
+                                               (Cx (real_of_num n) cpow
+                                                w)),
+                                          f w))
+                                         e) [955]
                           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "2"; ""; "2a"] 1 (ASM_SIMP_TAC [REAL_LT_MUL; PI_POS; REAL_ARITH (parse_term "&0 < &2 / &3")]),6,5,4,13,16,18,22,167,166,165,195,194,954;
-                        (!(e:real).
-                             (real_lt:real->real->bool)
-                             ((real_of_num:num->real) 0)
-                             (e:real)
-                             ==> (?(N:num).
-                                      !(n:num).
-                                          (N:num) <= (n:num)
-                                          ==> (real_lt:real->real->bool)
-                                              ((real_abs:real->real)
-                                              ((real_add:real->real->real)
-                                               ((real_mul:real->real->real)
-                                                ((real_of_num:num->real) 2)
-                                               ((real_div:real->real->real)
-                                                (pi:real)
-                                               ((real_of_num:num->real) 
-                                               (n:num))))
-                                              ((real_add:real->real->real)
-                                               ((real_mul:real->real->real)
-                                                ((real_of_num:num->real) 6)
-                                               ((real_mul:real->real->real)
-                                                (M:real)
-                                               ((real_div:real->real->real)
-                                                (R:real)
-                                               ((real_mul:real->real->real)
-                                                (d:real)
-                                               ((exp:real->real)
-                                               ((real_mul:real->real->real)
-                                                (d:real)
-                                               ((log:real->real)
-                                               ((real_of_num:num->real) 
-                                               (n:num)))))))))
-                                              ((real_mul:real->real->real)
-                                               ((real_of_num:num->real) 4)
-                                              ((real_div:real->real->real)
-                                               (M:real)
-                                              ((real_pow:real->num->real)
-                                               ((real_mul:real->real->real)
-                                                (R:real)
-                                               ((log:real->real)
-                                               ((real_of_num:num->real) 
-                                               (n:num))))
+                        (!e.
+                             real_lt (real_of_num 0) e
+                             ==> (?N.
+                                      !n.
+                                          N <= n
+                                          ==> real_lt
+                                              (real_abs
+                                              (real_add
+                                               (real_mul
+                                                (real_of_num 2)
+                                               (real_div pi
+                                               (real_of_num n)))
+                                              (real_add
+                                               (real_mul
+                                                (real_of_num 6)
+                                               (real_mul M
+                                               (real_div R
+                                               (real_mul d
+                                               (exp
+                                               (real_mul d
+                                               (log (real_of_num n))))))))
+                                              (real_mul (real_of_num 4)
+                                              (real_div M
+                                              (real_pow
+                                               (real_mul R
+                                               (log (real_of_num n)))
                                               2))))))
-                                              (e:real)))
-                        ==> (?(N:num).
-                                 !(n:num).
-                                     (N:num) <= (n:num)
-                                     ==> (real_lt:real->real->bool)
-                                         ((distance:real^2#real^2->real)
-                                         ((vsum:(num->bool)->(num->real^2)->real^2)
-                                          ((from:num->num->bool) 1 INTER
-                                           (0..(n:num)))
-                                          (\(n:num).
-                                               (complex_div:real^2->real^2->real^2)
-                                               ((a:num->real^2)
-                                               (n:num))
-                                               ((Cx:real->real^2)
-                                                ((real_of_num:num->real) 
-                                                (n:num)) cpow
-                                                (w:real^2))),
-                                          (f:real^2->real^2) (w:real^2)))
-                                         (e:real)) [956]
+                                              e))
+                        ==> (?N.
+                                 !n.
+                                     N <= n
+                                     ==> real_lt
+                                         (distance
+                                         (vsum ((from) 1 INTER (0..n))
+                                          (\n.
+                                               complex_div (a n)
+                                               (Cx (real_of_num n) cpow
+                                                w)),
+                                          f w))
+                                         e) [956]
                           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "2"; ""; "2a"] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "&2 / &3 * e * pi")))),6,5,4,13,16,18,22,167,166,165,195,194,955;
-                        ((real_lt:real->real->bool)
-                         ((real_of_num:num->real) 0)
-                         (d:real)
-                         ==> (!(e:real).
-                                  (real_lt:real->real->bool)
-                                  ((real_of_num:num->real) 0)
-                                  (e:real)
-                                  ==> (?(N:num).
-                                           !(n:num).
-                                               (N:num) <= (n:num)
-                                               ==> (real_lt:real->real->bool)
-                                                   ((real_abs:real->real)
-                                                   ((real_add:real->real->real)
-                                                    ((real_mul:real->real->real)
-                                                     ((real_of_num:num->real) 2)
-                                                    ((real_div:real->real->real)
-                                                     (pi:real)
-                                                    ((real_of_num:num->real) 
-                                                    (n:num))))
-                                                   ((real_add:real->real->real)
-                                                    ((real_mul:real->real->real)
-                                                     ((real_of_num:num->real) 6)
-                                                    ((real_mul:real->real->real)
-                                                     (M:real)
-                                                    ((real_div:real->real->real)
-                                                     (R:real)
-                                                    ((real_mul:real->real->real)
-                                                     (d:real)
-                                                    ((exp:real->real)
-                                                    ((real_mul:real->real->real)
-                                                     (d:real)
-                                                    ((log:real->real)
-                                                    ((real_of_num:num->real) 
-                                                    (n:num)))))))))
-                                                   ((real_mul:real->real->real)
-                                                    ((real_of_num:num->real) 4)
-                                                   ((real_div:real->real->real)
-                                                    (M:real)
-                                                   ((real_pow:real->num->real)
-                                                    ((real_mul:real->real->real)
-                                                     (R:real)
-                                                    ((log:real->real)
-                                                    ((real_of_num:num->real) 
-                                                    (n:num))))
+                        (real_lt (real_of_num 0) d
+                         ==> (!e.
+                                  real_lt (real_of_num 0) e
+                                  ==> (?N.
+                                           !n.
+                                               N <= n
+                                               ==> real_lt
+                                                   (real_abs
+                                                   (real_add
+                                                    (real_mul
+                                                     (real_of_num 2)
+                                                    (real_div pi
+                                                    (real_of_num n)))
+                                                   (real_add
+                                                    (real_mul
+                                                     (real_of_num 6)
+                                                    (real_mul M
+                                                    (real_div R
+                                                    (real_mul d
+                                                    (exp
+                                                    (real_mul d
+                                                    (log
+                                                    (real_of_num n))))))))
+                                                   (real_mul
+                                                    (real_of_num 4)
+                                                   (real_div M
+                                                   (real_pow
+                                                    (real_mul R
+                                                    (log
+                                                    (real_of_num n)))
                                                    2))))))
-                                                   (e:real))))
-                        ==> (?(N:num).
-                                 !(n:num).
-                                     (N:num) <= (n:num)
-                                     ==> (real_lt:real->real->bool)
-                                         ((distance:real^2#real^2->real)
-                                         ((vsum:(num->bool)->(num->real^2)->real^2)
-                                          ((from:num->num->bool) 1 INTER
-                                           (0..(n:num)))
-                                          (\(n:num).
-                                               (complex_div:real^2->real^2->real^2)
-                                               ((a:num->real^2)
-                                               (n:num))
-                                               ((Cx:real->real^2)
-                                                ((real_of_num:num->real) 
-                                                (n:num)) cpow
-                                                (w:real^2))),
-                                          (f:real^2->real^2) (w:real^2)))
-                                         (e:real)) [957]
+                                                   e)))
+                        ==> (?N.
+                                 !n.
+                                     N <= n
+                                     ==> real_lt
+                                         (distance
+                                         (vsum ((from) 1 INTER (0..n))
+                                          (\n.
+                                               complex_div (a n)
+                                               (Cx (real_of_num n) cpow
+                                                w)),
+                                          f w))
+                                         e) [957]
                           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "2"; ""; "2a"] 1 (ASM_REWRITE_TAC []),6,5,4,13,16,18,22,167,166,165,195,194,956;
                       qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; "2"; ""; "2a"] 1 (MP_TAC
   (SPECL [parse_term "d:real"; parse_term "M:real"; parse_term "R:real"]
@@ -21620,44 +19782,23 @@ proof
     qed
       by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (X_GEN_TAC (parse_term "w:complex")),6,5,4,7;
   qed by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),3;
-  !(f:real^2->real^2) (a:num->real^2).
-      (!(n:num).
-           1 <= (n:num)
-           ==> (real_le:real->real->bool)
-               ((vector_norm:real^2->real) ((a:num->real^2) (n:num)))
-               ((real_of_num:num->real) 1)) /\
-      (!(x:real^2).
-           (real_le:real->real->bool) ((real_of_num:num->real) 1)
-           ((Re:real^2->real) (x:real^2))
-           ==> (?(e:real).
-                    (real_lt:real->real->bool)
-                    ((real_of_num:num->real) 0)
-                    (e:real) /\
-                    (f:real^2->real^2) holomorphic_on
-                    (ball:real^2#real->real^2->bool)
-                    ((x:real^2),(e:real)))) /\
-      (!(z:real^2).
-           (real_gt:real->real->bool) ((Re:real^2->real) (z:real^2))
-           ((real_of_num:num->real) 1)
-           ==> ((\(n:num).
-                     (complex_div:real^2->real^2->real^2)
-                     ((a:num->real^2) (n:num))
-                     ((Cx:real->real^2)
-                      ((real_of_num:num->real) (n:num)) cpow
-                      (z:real^2))) sums
-                (f:real^2->real^2) (z:real^2))
-               ((from:num->num->bool) 1))
-      ==> (!(z:real^2).
-               (real_le:real->real->bool) ((real_of_num:num->real) 1)
-               ((Re:real^2->real) (z:real^2))
-               ==> ((\(n:num).
-                         (complex_div:real^2->real^2->real^2)
-                         ((a:num->real^2) (n:num))
-                         ((Cx:real->real^2)
-                          ((real_of_num:num->real) (n:num)) cpow
-                          (z:real^2))) sums
-                    (f:real^2->real^2) (z:real^2))
-                   ((from:num->num->bool) 1)) [958]
+  !f a.
+      (!n. 1 <= n ==> real_le (vector_norm (a n)) (real_of_num 1)) /\
+      (!x.
+           real_le (real_of_num 1) (Re x)
+           ==> (?e.
+                    real_lt (real_of_num 0) e /\
+                    f holomorphic_on ball (x,e))) /\
+      (!z.
+           real_gt (Re z) (real_of_num 1)
+           ==> ((\n. complex_div (a n) (Cx (real_of_num n) cpow z)) sums
+                f z)
+               ((from) 1))
+      ==> (!z.
+               real_le (real_of_num 1) (Re z)
+               ==> ((\n. complex_div (a n) (Cx (real_of_num n) cpow z)) sums
+                    f z)
+                   ((from) 1)) [958]
     by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 qed
   by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [real_ge; analytic_on; IN_ELIM_THM]),958;

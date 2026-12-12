@@ -213,7 +213,6 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:23021:4:SERIES_DIRICH
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:15131:4:SERIES_DIRICHLET_BILINEAR:0	154	763	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:20737:4:POSITIVE_SEMIDEFINITE_COFACTOR:0	154	508	22
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:2440:4:BILINEAR_VSUM_CONVOLUTION_1:0	154	426	78
-100/pnt.ml	@binding:100/pnt.ml:757:4:SUMS_GAMMA:0	153	774	8
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:26787:4:URYSOHN_LOCAL_STRONG:0	153	332	103
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:16845:4:URYSOHN_LOCAL_STRONG:0	153	332	103
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:1162:4:HAS_MEASURE_STRETCH:0	152	1408	159
@@ -267,7 +266,6 @@ Multivariate/integration.ml	@binding:Multivariate/integration.ml:6176:4:DIVISION
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:2702:4:LEADSTO_EQ_LEADSTO2b_lemma:0	129	334	3
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:133:4:LEADSTO_thm3:0	129	305	1
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:12426:4:FUBINI_SIMPLE:0	128	1172	1
-100/pnt.ml	@binding:100/pnt.ml:483:4:NEARZETA_CONVERGES:0	127	865	1
 Probability/distributions.ml	@binding:Probability/distributions.ml:5409:4:POISSON_SECOND_FACTORIAL_MOMENT:0	127	529	1
 Examples/miller_rabin.ml	@binding:Examples/miller_rabin.ml:223:4:BOUND_POWER_RESIDUES_MODULO_ODD_COPRIME:0	127	460	27
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:2427:4:COMPACT_LEMMA:0	127	377	328
@@ -319,7 +317,6 @@ Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:85:4:LEADSTO_thm2:0	112	270	1
 Arithmetic/tarski.ml	@binding:Arithmetic/tarski.ml:256:4:FV_DIAGONALIZE:0	111	250	8
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:28:4:num_cases':0	110	848	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:996:4:GEOM_MVBASIS:0	110	563	1
-100/pnt.ml	@binding:100/pnt.ml:234:4:NEARZETA_CONVERGES_LEMMA:0	109	794	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:23673:4:CAUCHY_ABSOLUTELY_SUMMABLE_SUBSEQUENCE:0	107	348	1
 Multivariate/misc.ml	@binding:Multivariate/misc.ml:244:4:EPSILON_DELTA_MINIMAL:0	107	326	150
 Probability/distributions.ml	@binding:Probability/distributions.ml:4597:4:GEOMETRIC_CHAR_FN_RE:0	106	761	1
