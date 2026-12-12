@@ -116,8 +116,8 @@ def run(args):
     origin, identity = checkpoint_chain(receipt)
     source = record["entry"]
     root = Path(record["root"])
-    if args.load and not args.export_loaded and source not in args.load:
-        raise ValueError(f"original loader sequence must include the restored entry {source}")
+    if args.load and not args.export_loaded and source not in args.load and not args.source_file:
+        raise ValueError(f"select proof source files when the loader sequence omits {source}")
     pin = (args.edition / "miz3-reference/revision.txt").read_text().strip()
     if record["revision"] != pin or identity["revision"] != pin or revision(root) != pin or not record.get("own_dispatcher"):
         raise ValueError("checkpoint is outside the pinned edition or has no independent dispatcher")
