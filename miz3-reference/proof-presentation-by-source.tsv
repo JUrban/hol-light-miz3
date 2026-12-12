@@ -45,7 +45,7 @@ file	proofs	with_branch_helper	with_context_helper	branch_helper_occurrences	med
 100/morley.ml	18	3	2	133	1020	155682
 100/pascal.ml	44	8	1	78	315	265687
 100/perfect.ml	16	14	13	199	3490	43009
-100/pick.ml	40	5	5	455	4652	896930
+100/pick.ml	41	5	5	455	4652	896930
 100/piseries.ml	85	75	65	2482	14179	608627
 100/platonic.ml	70	6	5	640	313	210639
 100/pnt.ml	77	9	8	1352	3759	1475681
@@ -237,7 +237,7 @@ Jordan/real_ext_geom_series.ml	2	1	1	2	103	6524
 Jordan/tactics_ext2.ml	105	0	0	0	112	463
 LP_arith/make.ml	4	0	0	0	303	1465
 Library/agm.ml	7	3	2	89	385	80216
-Library/analysis.ml	483	53	41	1657	533	189418
+Library/analysis.ml	483	18	18	1145	518	83151
 Library/binary.ml	18	12	5	105	673	31586
 Library/binomial.ml	31	7	6	82	1121	46805
 Library/bitmatch.ml	24	4	0	24	502	4334

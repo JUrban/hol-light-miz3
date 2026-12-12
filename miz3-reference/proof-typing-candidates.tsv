@@ -2908,7 +2908,6 @@ EC/weierstrass.ml	@binding:EC/weierstrass.ml:113:4:WEIERSTRASS_POINT_ADD:0	0	13
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:21291:4:closed_ball_inter:0	0	13	
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:30205:4:graph_radius_exists:0	0	13	
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:882:4:COUNTABLE_CARD:0	0	13	
-Library/analysis.ml	@binding:Library/analysis.ml:2353:6:__miz3_local_94244:0	0	13	
 Library/card.ml	@binding:Library/card.ml:2538:4:CARD_EQ_REAL_SUBSET:0	0	13	
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:966:4:RING_CARRIER_SUBFIELD_GENERATED_SUBRING_QUOTIENTS:0	0	13	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:13909:4:SUBGROUP_ISOMORPHISM_ABELIAN_GROUP_SUM:0	0	13	

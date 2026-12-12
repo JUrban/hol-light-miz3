@@ -164,7 +164,6 @@ Logic/resolution.ml	@binding:Logic/resolution.ml:165:4:PRESPROOF_REFUTATION_COMP
 100/descartes.ml	@binding:100/descartes.ml:746:4:DESCARTES_RULE_OF_SIGNS:0	4449	29
 Examples/miller_rabin.ml	@binding:Examples/miller_rabin.ml:251:4:MILLER_RABIN_PSEUDOPRIME_BOUND_GEN:0	4434	53
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:43994:4:PARACOMPACT_SPACE_PERFECT_MAP_PREIMAGE:0	4429	51
-Library/analysis.ml	@binding:Library/analysis.ml:4002:4:BOLZANO_LEMMA:0	4421	30
 Library/transc.ml	@binding:Library/transc.ml:5961:4:MCLAURIN_LN_NEG:0	4416	26
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:16545:4:REAL_CONTINUOUS_MEASURE_IN_HALFSPACE_LE:0	4383	63
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:24881:4:POLY_DIVISION_GEN:0	4364	37
@@ -271,7 +270,6 @@ Multivariate/integration.ml	@binding:Multivariate/integration.ml:33:4:INTER_INTE
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:39271:4:FUNSPACE:0	3252	46
 100/piseries.ml	@binding:100/piseries.ml:388:4:COT_HALF_MULTIPLE:0	3249	20
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:34506:4:THETA_QUAL_PERK_IN_F0:0	3247	33
-Library/analysis.ml	@binding:Library/analysis.ml:6211:4:DIFF_INVERSE:0	3238	24
 Autoformalization/fifteen_theorem.ml	@binding:Autoformalization/fifteen_theorem.ml:673:4:IQ_113_MOD9_CORE:0	3237	7
 Autoformalization/fifteen_theorem.ml	@binding:Autoformalization/fifteen_theorem.ml:700:4:IQ_112_MOD16_CORE:0	3237	7
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:15594:4:CARLESON_ALPHA_SCALE:0	3233	56
@@ -286,7 +284,6 @@ Probability/clt.ml	@binding:Probability/clt.ml:7156:4:THREE_SERIES_SUFFICIENCY:0
 Logic/resolution.ml	@binding:Logic/resolution.ml:706:4:RESOLUTION_COMPLETE:0	3190	71
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:14291:4:STONE_WEIERSTRASS_VECTOR_POLYNOMIAL_FUNCTION_SUBSPACE:0	3190	57
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:9858:4:RING_DIVIDES_PRIMEFACTS_INJECTION:0	3187	25
-Library/analysis.ml	@binding:Library/analysis.ml:4971:4:IVT:0	3184	22
 Model/syntax.ml	@binding:Model/syntax.ml:136:4:RACONV:0	3171	29
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:20033:4:CAUCHY_IN_INTERLEAVING_GEN:0	3171	30
 100/piseries.ml	@binding:100/piseries.ml:2705:4:TAYLOR_TAN_BOUND_GENERAL:0	3164	26
@@ -301,7 +298,6 @@ Multivariate/measure.ml	@binding:Multivariate/measure.ml:30299:4:ABSOLUTELY_INTE
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:6913:4:UPPER_LOWER_HEMICONTINUOUS_EXPLICIT:0	3121	43
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:17015:4:FOUR_LEMMA_MONO:0	3120	33
 Arithmetic/godel.ml	@binding:Arithmetic/godel.ml:167:4:SIGMAPI_CLAUSES:0	3115	39
-Library/analysis.ml	@binding:Library/analysis.ml:5348:4:CONT_BOUNDED:0	3103	25
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:6534:4:INTEGRAL_SPLIT_SIGNED:0	3087	34
 100/stirling.ml	@binding:100/stirling.ml:527:4:STIRLING:0	3060	21
 100/piseries.ml	@binding:100/piseries.ml:3191:4:TAYLOR_COTXX_BOUND:0	3058	22
@@ -480,7 +476,6 @@ Library/ringtheory.ml	@binding:Library/ringtheory.ml:18590:4:POWSER_RING:0	2226	
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:14828:4:SCHWARTZ_CW_SQ_DOMINATION:0	2225	34
 Logic/unif.ml	@binding:Logic/unif.ml:1013:4:WF_CALLORDER:0	2220	45
 Logic/skolem.ml	@binding:Logic/skolem.ml:932:4:SKOMOD_WORKS:0	2219	32
-Library/analysis.ml	@binding:Library/analysis.ml:5785:4:ROLLE:0	2217	17
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:5332:4:HAS_INTEGRAL:0	2213	40
 Library/multiplicative.ml	@binding:Library/multiplicative.ml:276:4:REAL_MULTIPLICATIVE_CONVOLUTION:0	2212	46
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:25982:4:COVERING_SPACE_FINITE_SHEETS_EQ_CLOSED_MAP_STRONG:0	2205	35
@@ -563,7 +558,6 @@ Multivariate/paths.ml	@binding:Multivariate/paths.ml:737:4:ARC_JOIN:0	1975	19
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:6996:4:LOCALLY_CONNECTED_PCROSS_EQ:0	1973	23
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:840:4:Multivariate_taylor.partial_increasing_right:0	1972	23
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:26590:4:DIFF_CHAIN_WITHIN_EQUAL_AE:0	1970	25
-Library/analysis.ml	@binding:Library/analysis.ml:3901:4:NEST_LEMMA:0	1968	28
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:8458:4:par_cell_partition:0	1964	27
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:3515:4:MEASURABLE_OUTER_CLOSED_INTERVALS:0	1964	64
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:45710:4:FOURIER_L2_UNIQUE:0	1961	40
@@ -698,10 +692,8 @@ IEEE/float_thms.hl	@binding:IEEE/float_thms.hl:873:4:FLOAT_NORMALIZE_FLOAT:0	167
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:35414:4:THETATILDE_STRETCH:0	1666	16
 Logic/birkhoff.ml	@binding:Logic/birkhoff.ml:661:4:FUNCTIONS_EQCLAUSES:0	1665	30
 Examples/gcdrecurrence.ml	@binding:Examples/gcdrecurrence.ml:34:4:INT_DIVISORS_RECURRENCE:0	1664	15
-Library/analysis.ml	@binding:Library/analysis.ml:3526:4:SEQ_MONOSUB:0	1664	15
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:24237:4:COVERING_SPACE_LOCALLY_HOMEOMORPHIC_EQ:0	1659	25
 Complex/cpoly.ml	@binding:Complex/cpoly.ml:481:4:POLY_ORDER_EXISTS:0	1655	23
-Library/analysis.ml	@binding:Library/analysis.ml:3070:4:NET_INV:0	1655	21
 Formal_ineqs/verifier/m_verifier.hl	@binding:Formal_ineqs/verifier/m_verifier.hl:864:4:M_verifier.M_CELL_LIST_INCREASING_PASS_LEMMA:0	1653	33
 Formal_ineqs/verifier/m_verifier.hl	@binding:Formal_ineqs/verifier/m_verifier.hl:923:4:M_verifier.M_CELL_LIST_DECREASING_PASS_LEMMA:0	1653	33
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:2427:4:COMPACT_LEMMA:0	1653	41
@@ -753,12 +745,10 @@ Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:3543:4:ALGEBRAIC_OVER_NEG
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:7310:4:REAL_CONVEX_ON_JENSEN:0	1557	17
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:6300:4:RING_ISOMORPHISM_INVERSE:0	1554	15
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:22314:4:V3_CAP_REGION:0	1549	34
-Library/analysis.ml	@binding:Library/analysis.ml:3443:4:SEQ_ICONV:0	1548	24
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:2188:4:Multivariate_taylor.second_partial_uni_compose:0	1543	27
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1897:4:SEQITERATE_NUMSEG_SUC:0	1540	13
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:37345:4:CARLESON_THETA'_2D_MEASURABLE:0	1539	44
 Logic/skolem.ml	@binding:Logic/skolem.ml:815:4:FUNCTIONS_FORM_SKOLEMIZE:0	1539	45
-Library/analysis.ml	@binding:Library/analysis.ml:5894:4:MVT:0	1537	14
 Library/symmetric_group.ml	@binding:Library/symmetric_group.ml:176:4:NOT_SOLVABLE_SYMMETRIC_GROUP:0	1537	28
 Multivariate/complexes.ml	@binding:Multivariate/complexes.ml:2015:4:COMPLEX_POLYFUN_ROOTBOUND:0	1536	25
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:5186:4:CONGRUENT_IMAGE_STD_SIMPLEX:0	1527	29
@@ -831,7 +821,6 @@ Library/grouptheory.ml	@binding:Library/grouptheory.ml:9907:5:FINITE_CYCLIC_SUBG
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:6443:4:REAL_CAUCHY_HADAMARD_RADIUS_UNIFORM:0	1428	32
 100/lhopital.ml	@binding:100/lhopital.ml:15:4:MVT2:0	1424	15
 Autoformalization/fifteen_theorem.ml	@binding:Autoformalization/fifteen_theorem.ml:1021:4:IQ_ESCALATE_MAT2:0	1422	22
-Library/analysis.ml	@binding:Library/analysis.ml:6119:4:CONT_INJ_RANGE:0	1421	18
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:48146:4:MN_SEQ_LIMIT:0	1420	22
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:25793:4:ABSOLUTELY_CONTINUOUS_VECTOR_VARIATION:0	1418	24
 Library/words.ml	@binding:Library/words.ml:3346:14:__miz3_local_137654:0	1417	21
@@ -879,7 +868,6 @@ Logic/support.ml	@binding:Logic/support.ml:502:4:SPRESPROOF_PSRESPROOF:0	1367	18
 IEEE/float_thms.hl	@binding:IEEE/float_thms.hl:5345:4:FLOAT_GREATEST_E_OF:0	1364	20
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:35296:4:THETA'_A_ITERATE_INTEGRABLE:0	1361	23
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:1891:4:Multivariate_taylor.diff2_mul:0	1361	18
-Library/analysis.ml	@binding:Library/analysis.ml:5488:4:CONT_ATTAINS:0	1361	15
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:2634:4:Taylor_interval.second_derivative_compose_atn:0	1360	20
 Multivariate/paracompact.ml	@binding:Multivariate/paracompact.ml:4293:4:CP_INDEXED_CLOSED_COVER:0	1360	20
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:28:4:num_cases':0	1358	42
@@ -908,7 +896,6 @@ Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:14769:4:BERNO
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:14769:14:BERNOULLI_EXPANSION:0	1318	17
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:10090:4:NO_PROPER_SUBGROUPS_EQ_CYCLIC_PRIME_ORDER:0	1316	24
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:10883:4:comp_squ_right_left:0	1315	23
-Library/analysis.ml	@binding:Library/analysis.ml:6340:4:IVT_DERIVATIVE_0:0	1315	18
 Logic/prolog.ml	@binding:Logic/prolog.ml:693:4:IBACKCHAIN_SOUND:0	1315	39
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1012:4:INNER_MVBASIS:0	1314	35
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:10089:4:PRIME_ORDER_EQ_NO_PROPER_SUBGROUPS:0	1314	24
@@ -1005,7 +992,6 @@ Divstep/hull_light.ml	@binding:Divstep/hull_light.ml:21719:18:__miz3_local_15052
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:1967:4:ANTI_COMMUTATOR_SYMMETRIC:0	1207	14
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:7942:4:RPOW_MINUS1_QUOTIENT_LT:0	1204	18
 Logic/skolem.ml	@binding:Logic/skolem.ml:300:4:Skolems_EXISTENCE:0	1202	20
-Library/analysis.ml	@binding:Library/analysis.ml:5448:4:CONT_HASSUP:0	1201	12
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:21119:4:HOMEOMORPHIC_PUNCTURED_SPHERE_AFFINE_GEN:0	1200	29
 Rqe/inferisign_thms.ml	@binding:Rqe/inferisign_thms.ml:861:4:zero_neg_neg_thm:0	1200	18
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:14892:4:SCHWARTZ_CW_DOMINATION:0	1197	31
@@ -1079,7 +1065,6 @@ Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:1467:4:Multivariate_taylor.m_taylor_error_lemma:0	1115	35
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:2971:4:RING_SIMPLE_EXTENSION_SPAN:0	1114	28
 Autoformalization/fifteen_theorem.ml	@binding:Autoformalization/fifteen_theorem.ml:945:4:IQ_EMBEDS_BINARY:0	1113	18
-Library/analysis.ml	@binding:Library/analysis.ml:5178:4:DIFF_CHAIN:0	1112	16
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:30496:4:THETA_TILE_WITNESS:0	1110	29
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:42393:4:CARLESON_TILE_FIBER:0	1109	25
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:26819:4:POLY_SQUARE_DIVIDES_DERIV_EQ:0	1109	26
@@ -1236,7 +1221,6 @@ Library/grouptheory.ml	@binding:Library/grouptheory.ml:11591:4:GROUP_ISOMORPHISM
 Arithmetic/fol.ml	@binding:Arithmetic/fol.ml:56:4:form_DISTINCT:0	956	22
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:10687:4:ABSOLUTELY_INTEGRABLE_ADD:0	956	25
 Examples/pell.ml	@binding:Examples/pell.ml:1114:4:X_CONGRUENT:0	955	10
-Library/analysis.ml	@binding:Library/analysis.ml:2942:4:NET_NULL_MUL:0	953	19
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:16174:4:CONNECTED_WITH_INSIDE:0	953	22
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:16219:4:CONNECTED_WITH_OUTSIDE:0	953	22
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:12741:4:DYHO_SUBSET_ENDPOINTS:0	952	16
@@ -1270,7 +1254,6 @@ Library/ringtheory.ml	@binding:Library/ringtheory.ml:16666:4:BOOL_RING:0	929	15
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:16733:4:INTEGER_RING:0	929	18
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:17416:4:REAL_RING_CLAUSES:0	929	18
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:53665:4:L2_LIM_IMP_IN_MEASURE:0	927	30
-Library/analysis.ml	@binding:Library/analysis.ml:2425:4:mtop_istopology:0	925	18
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:4902:4:ADDITIVE_DIVISION_1:0	925	23
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:33245:4:COUNTABLE_DISCONTINUITIES_IMP_BAIRE1:0	925	22
 Logic/positive.ml	@binding:Logic/positive.ml:909:4:SEMRESPROOF2_CLAUSE:0	924	42
@@ -1411,7 +1394,6 @@ Multivariate/measure.ml	@binding:Multivariate/measure.ml:872:4:HAS_MEASURE_INNER
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:10932:4:HAS_REAL_MEASURE_INNER_OUTER:0	837	15
 Logic/prenex.ml	@binding:Logic/prenex.ml:64:4:PRENEX:0	834	17
 100/euler.ml	@binding:100/euler.ml:375:4:EULER_PARTITION_THEOREM:0	833	28
-Library/analysis.ml	@binding:Library/analysis.ml:3184:4:NET_LE:0	832	20
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:9630:46:SET_VARIATION_TRANSLATION2:0	832	18
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:11808:4:CYCLIC_PROD_GROUP:0	831	17
 Logic/positive.ml	@binding:Logic/positive.ml:327:4:PPOSRESPROOF_REFUTATION_COMPLETE_FINITE:0	830	30
@@ -1675,7 +1657,6 @@ Multivariate/integration.ml	@binding:Multivariate/integration.ml:15746:4:INDEFIN
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:19793:4:HAS_BOUNDED_VARIATION_RIGHT_LIMIT_GEN:0	694	27
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:19836:4:HAS_BOUNDED_VARIATION_LEFT_LIMIT_GEN:0	694	27
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1985:4:OUTER_SEQITERATE_SYM:0	692	14
-Library/analysis.ml	@binding:Library/analysis.ml:5150:4:DIFF_CARAT:0	692	13
 100/stirling.ml	@binding:100/stirling.ml:372:4:WALLIS_EVEN:0	691	13
 Autoformalization/fifteen_theorem.ml	@binding:Autoformalization/fifteen_theorem.ml:3685:4:IQ_UNIVERSAL_OF_DIAG112_CHILD:0	691	8
 Complex/quelim.ml	@binding:Complex/quelim.ml:537:14:__miz3_local_24261:0	691	22
@@ -1732,7 +1713,6 @@ Library/transc.ml	@binding:Library/transc.ml:2824:4:TAN_BOUND_PI2:0	666	16
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:601:4:Multivariate_taylor.real_derivative_compose_partial:0	665	32
 Logic/unif.ml	@binding:Logic/unif.ml:125:4:WF_MULTIZIP:0	665	29
 Autoformalization/fourier_transform.ml	@binding:Autoformalization/fourier_transform.ml:3581:4:SCHWARTZ_FHAT_ABSINT:0	662	25
-Library/analysis.ml	@binding:Library/analysis.ml:2973:4:NET_NULL_CMUL:0	661	17
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:1183:27:DIST_IN_OPEN_SEGMENT:0	661	17
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:1183:4:DIST_IN_CLOSED_SEGMENT:0	661	17
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:10548:27:DIST_IN_OPEN_SEGMENT:0	661	17
@@ -1802,7 +1782,6 @@ IEEE/common.hl	@binding:IEEE/common.hl:464:4:IPOW_MONOTONE_2:0	624	17
 Logic/unif.ml	@binding:Logic/unif.ml:177:4:WF_PROJ_EQ:0	623	14
 Logic/unif.ml	@binding:Logic/unif.ml:1650:4:UNIFIER_WORKS:0	622	24
 Logic/unif.ml	@binding:Logic/unif.ml:506:4:SOLVE_PRESERVES_UNIFIERS:0	622	19
-Library/analysis.ml	@binding:Library/analysis.ml:5870:4:MVT_LEMMA:0	621	11
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:3003:4:Taylor_interval.second_derivative_compose_bounds:0	620	17
 Multivariate/complexes.ml	@binding:Multivariate/complexes.ml:1919:4:COMPLEX_SUB_POLYFUN_ALT:0	620	13
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:6865:4:ANY_CLOSEST_POINT_AFFINE_ORTHOGONAL:0	620	18
@@ -1896,7 +1875,6 @@ Library/ringtheory.ml	@binding:Library/ringtheory.ml:3984:4:RING_SETMUL_IDEAL_LE
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:21851:4:RIGHT_POLAR_DECOMPOSITION_UNIQUE:0	577	12
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:11490:4:d_euclid_point:0	576	16
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:54600:4:no_k33_planar_graph_data:0	576	6
-Library/analysis.ml	@binding:Library/analysis.ml:1735:4:REAL_ARCH:0	576	14
 Probability/independence.ml	@binding:Probability/independence.ml:453:4:PROB_TAIL_SUBADDITIVE:0	576	29
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:2445:4:BALL_DIST:0	575	13
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:2463:4:BALL_DIST_CLOSED:0	575	12
@@ -2215,7 +2193,6 @@ Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:3800:4:ROTATI
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:23216:4:LEBESGUE_MEASURABLE_MEASURABLE_IMAGE:0	464	10
 IEEE/float_thms.hl	@binding:IEEE/float_thms.hl:230:4:FLOAT_GREATEST_E_EXISTS:0	463	27
 Rqe/asym.ml	@binding:Rqe/asym.ml:2182:4:PNEG_AUX_NORMALIZE_LENGTH:0	463	13
-Library/analysis.ml	@binding:Library/analysis.ml:5220:4:DIFF_POW:0	462	8
 Logic/support.ml	@binding:Logic/support.ml:385:4:SUPPORT_INDUCT_LEMMA:0	462	17
 Model/semantics.ml	@binding:Model/semantics.ml:289:4:MK_COMB_correct:0	462	22
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:29093:5:LOCALLY_CONTINUOUS_ON_EXPLICIT:0	462	11
@@ -2294,7 +2271,6 @@ Library/grouptheory.ml	@binding:Library/grouptheory.ml:7056:4:GROUP_SETMUL_NORMA
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:20095:4:RING_ISOMORPHISM_POWSER_RING_TRIVIAL:0	439	20
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:20096:4:RING_ISOMORPHISM_POLY_RING_TRIVIAL:0	439	20
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:2198:4:Taylor_interval.second_derivative_log:0	438	24
-Library/analysis.ml	@binding:Library/analysis.ml:1258:4:ABS_TRIANGLE:0	438	9
 Probability/expectation.ml	@binding:Probability/expectation.ml:17975:4:SLLN_SUMMABLE_VARIANCE:0	438	34
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:3437:4:has_size2:0	437	10
 Logic/given.ml	@binding:Logic/given.ml:602:4:ALLRESOLVENTS_CLAUSE:0	437	35
@@ -2344,7 +2320,6 @@ Probability/expectation.ml	@binding:Probability/expectation.ml:20459:4:SIGNED_ME
 Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:147:4:ISAFTERM:0	425	15
 Arithmetic/definability.ml	@binding:Arithmetic/definability.ml:550:4:ARITH_PRIMRECSTEP:0	425	31
 Formal_ineqs/trig/atn.hl	@binding:Formal_ineqs/trig/atn.hl:145:4:Atn.halfatn_mono_lt:0	425	15
-Library/analysis.ml	@binding:Library/analysis.ml:5969:4:DIFF_ISCONST_END:0	425	11
 Probability/expectation.ml	@binding:Probability/expectation.ml:3331:4:SIMPLE_SLLN_SUBSEQ:0	425	28
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:20995:4:INTEGRABLE_BOUNDED_VARIATION_BILINEAR_LMUL:0	424	20
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:2895:4:HAS_COMPLEX_REAL_DERIVATIVE_WITHIN_GEN:0	424	23
@@ -2469,7 +2444,6 @@ Library/transc.ml	@binding:Library/transc.ml:3372:4:ACS_MONO_LT:0	391	16
 Quaternions/qisom.hl	@binding:Quaternions/qisom.hl:242:4:REFLECT_ALONG_EQ_QUAT_CONJUGATION:0	391	19
 Formal_ineqs/trig/cos_eval.hl	@binding:Formal_ineqs/trig/cos_eval.hl:482:4:Cos_eval.a_neg_pi_correction:0	390	16
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:1147:4:dot_scale:0	390	11
-Library/analysis.ml	@binding:Library/analysis.ml:1761:4:REAL_ARCH_LEAST:0	390	12
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:4527:4:DOT_DROPOUT:0	390	25
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:37105:4:CARLESON_THETA_FAMILY3_MEASURABLE:0	389	37
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:1906:4:square_floor0:0	389	17
@@ -2506,7 +2480,6 @@ Multivariate/integration.ml	@binding:Multivariate/integration.ml:24885:4:SHORTES
 Unity/mk_comp_unity.ml	@binding:Unity/mk_comp_unity.ml:305:4:COMP_UNITY_cor4:0	385	19
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:970:4:PRODUCTGA_MVBASIS:0	384	31
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:3096:5:OPEN_MAP_INTERIOR_OF_IMAGE_SUBSET_ALT:0	384	9
-Library/analysis.ml	@binding:Library/analysis.ml:6398:4:IVT_DERIVATIVE_POS:0	383	14
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:3849:4:GROUP_HOMOMORPHISM_PAIRED2:0	383	23
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:12242:4:RING_IRREDUCIBLE_IMP_MAXIMAL_PRINCIPAL_IDEAL:0	383	18
 Logic/givensem.ml	@binding:Logic/givensem.ml:762:4:LEVEL_STEP:0	383	18
@@ -2556,7 +2529,6 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:7822:30:T1_SPACE_INTERS_O
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:7822:4:T1_SPACE_SING_INTERS_OPEN:0	374	11
 Complex/cpoly.ml	@binding:Complex/cpoly.ml:112:4:POLY_MUL:0	373	22
 GL/completeness.ml	@binding:GL/completeness.ml:955:4:SET_OF_LIST_EQ_GL_STANDARD_REL:0	373	14
-Library/analysis.ml	@binding:Library/analysis.ml:2323:4:CLOSED_LIMPT:0	373	11
 Library/calc_real.ml	@binding:Library/calc_real.ml:551:4:STEP_LEMMA1:0	373	14
 Logic/fol.ml	@binding:Logic/fol.ml:747:4:HOLDS_ALPHA_EXISTS:0	373	20
 Unity/mk_ensures.ml	@binding:Unity/mk_ensures.ml:289:4:EXIST_TRANSITION_thm9:0	373	17
@@ -2638,7 +2610,6 @@ Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:3593:4:ps
 Model/syntax.ml	@binding:Model/syntax.ml:250:4:TERM_UNION_THM:0	355	11
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:453:4:HAIRY_BALL_THEOREM_ALT:0	355	6
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:245:4:Multivariate_taylor.has_derivative_lambda:0	354	25
-Library/analysis.ml	@binding:Library/analysis.ml:5428:4:CONT_BOUNDED_ABS:0	354	11
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:8431:4:GROUP_EPIMORPHISM_SUBGROUP_CORRESPONDENCE:0	354	15
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:9612:4:HAS_BOUNDED_SETVARIATION_REFLECT2_EQ:0	354	16
 Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:161:4:IMPLY_WEAK_lemma4:0	354	12
@@ -2668,7 +2639,6 @@ Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:37299:4:CAR
 Examples/multiwf.ml	@binding:Examples/multiwf.ml:291:4:LEMMA_2_1:0	349	13
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:775:4:GEOMGA_ASSOC:0	349	28
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:797:4:subset_of_closure:0	349	8
-Library/analysis.ml	@binding:Library/analysis.ml:3769:4:SEQ_INV0:0	349	11
 Logic/fol.ml	@binding:Logic/fol.ml:592:4:FORMSUBST_TRIV:0	349	19
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:691:4:CFOURIER_COEFF_SUMMABLE_GEN:0	348	49
 Examples/apery.ml	@binding:Examples/apery.ml:2392:4:APPROXIMATION_BOUND:0	348	32
@@ -2799,7 +2769,6 @@ Multivariate/convex.ml	@binding:Multivariate/convex.ml:6076:4:AFF_LOWDIM_SUBSET_
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:26031:4:DIAMETERS_HAUSDIST_BOUND:0	320	31
 100/piseries.ml	@binding:100/piseries.ml:370:4:COT_HALF_NEG:0	319	14
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:507:4:UNIONS_INTER:0	319	8
-Library/analysis.ml	@binding:Library/analysis.ml:6102:4:CONT_INJ_LEMMA2:0	319	12
 Library/binomial.ml	@binding:Library/binomial.ml:80:4:BINOM_BOTTOM_STEP:0	319	6
 Library/multiplicative.ml	@binding:Library/multiplicative.ml:25:4:MULTIPLICATIVE:0	319	5
 Logic/fol_prop.ml	@binding:Logic/fol_prop.ml:187:4:FINSAT_DEDUCTION:0	319	14
@@ -2940,7 +2909,6 @@ real.ml	@binding:real.ml:1323:4:REAL_POW_LT2_ODD:0	294	9
 realax.ml	@binding:realax.ml:284:4:NADD_MULTIPLICATIVE:0	294	7
 100/perfect.ml	@binding:100/perfect.ml:138:4:SIGMA_PRIME_EQ:0	293	8
 IEEE/fixed_thms.hl	@binding:IEEE/fixed_thms.hl:670:4:FIXED_PLUS_FULP_NEG:0	293	18
-Library/analysis.ml	@binding:Library/analysis.ml:3149:4:NET_ABS:0	293	15
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:19047:4:POWSER_VAR_MUL_EQ_0:0	293	14
 Logic/positive.ml	@binding:Logic/positive.ml:542:4:PSATISFIABLE_CLAUSES_PROPFLIP:0	293	13
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:2853:4:ORTHOGONAL_MATRIX_ORTHONORMAL_ROWS_SPAN:0	293	15
@@ -2971,7 +2939,6 @@ Probability/distributions.ml	@binding:Probability/distributions.ml:5463:4:POISSO
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:17305:4:OPEN_COUNTABLE_UNION_OPEN_INTERVALS:0	286	14
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:17306:4:OPEN_COUNTABLE_UNION_CLOSED_INTERVALS:0	286	14
 EC/x25519.ml	@binding:EC/x25519.ml:24:4:MONTGOMERY_NONSINGULAR_CURVE25519X_GEN:0	285	20
-Library/analysis.ml	@binding:Library/analysis.ml:5059:4:IVT2:0	285	7
 Logic/lpo.ml	@binding:Logic/lpo.ml:555:4:LPO_SUBTERM_LEMMA:0	285	18
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:1831:4:COMMUTING_WITH_DIAGONAL_MATRIX:0	285	25
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:17981:4:MBOUNDED_REAL_EUCLIDEAN_METRIC:0	285	14
@@ -3000,7 +2967,6 @@ Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:3306:4:Taylor_interval.second_derivative_acs_bounds:0	279	20
 GL/misc.ml	@binding:GL/misc.ml:188:4:LENGTH_NOREPETITION:0	279	11
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:1175:4:point_onto:0	279	8
-Library/analysis.ml	@binding:Library/analysis.ml:1279:4:ABS_MUL:0	279	7
 Library/floor.ml	@binding:Library/floor.ml:268:4:RATIONAL_ALT:0	279	15
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:10423:4:FINITELY_GENERATED_GROUP_EPIMORPHIC_IMAGE:0	279	16
 Library/poly.ml	@binding:Library/poly.ml:1503:4:POLY_DIFF_AUX_ADD_LEMMA:0	279	14
@@ -3181,7 +3147,6 @@ Logic/fole.ml	@binding:Logic/fole.ml:1015:4:EQAXIOMS_UNION:0	256	13
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:34432:4:BOREL_MEASURABLE_CONTINUOUS_COMPOSE:0	256	10
 Complex/cpoly.ml	@binding:Complex/cpoly.ml:95:4:POLY_ADD:0	255	18
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:2610:5:CFUN_SERIES_FINITE:0	255	18
-Library/analysis.ml	@binding:Library/analysis.ml:3372:4:MAX_LEMMA:0	255	11
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:10489:5:RING_LOCALIZATION:0	255	1
 Logic/positive.ml	@binding:Logic/positive.ml:571:4:PSEMRESPROOF_REFUTATION_COMPLETE:0	255	14
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:21746:4:LOCALLY_COMPACT_HOMEOMORPHIC_CLOSED:0	255	23
@@ -3360,7 +3325,6 @@ Probability/martingale_convergence.ml	@binding:Probability/martingale_convergenc
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:2514:4:CAUCHY:0	229	10
 Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:54:4:TERM_LEMMA1:0	228	13
 Formal_ineqs/arith/float_pow.hl	@binding:Formal_ineqs/arith/float_pow.hl:78:4:Float_pow.float_pow_pos_suc_hi_th:0	228	14
-Library/analysis.ml	@binding:Library/analysis.ml:6414:4:IVT_DERIVATIVE_NEG:0	228	11
 Library/primitive.ml	@binding:Library/primitive.ml:1304:4:EULER_CRITERION:0	228	9
 Logic/positive.ml	@binding:Logic/positive.ml:362:4:PPOSRESPROOF_REFUTATION_COMPLETE:0	228	19
 Logic/resolution.ml	@binding:Logic/resolution.ml:393:4:PRESPROOF_REFUTATION_COMPLETE:0	228	19
@@ -3462,7 +3426,6 @@ Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:3148:4:Multivariate_taylor.m_taylor_matan_compose:0	213	19
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:3222:4:Taylor_interval.second_derivative_log_bounds:0	213	16
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:912:4:metric_space_zero2:0	213	9
-Library/analysis.ml	@binding:Library/analysis.ml:1138:4:REAL_INV_LT1:0	213	7
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:18150:4:COMPACT_IN_EUCLIDEANREAL:0	213	19
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:8365:4:CONTINUOUS_IMP_EMBEDDING_MAP:0	213	13
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:24475:4:SETDIST_DIFFERENCES:0	213	15
@@ -3701,7 +3664,6 @@ Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:726:4:Multivariate_taylor.derivative_translation:0	186	9
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:16927:4:HOMOTOPIC_WITH_REFLECTIONS_ALONG:0	186	29
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:2541:4:CONNECTED_SEPARATION:0	186	8
-Library/analysis.ml	@binding:Library/analysis.ml:1033:4:REAL_SUB_INV2:0	185	7
 Library/transc.ml	@binding:Library/transc.ml:1602:4:DIFF_LN:0	185	10
 Logic/fole.ml	@binding:Logic/fole.ml:78:4:HOLDS_UCLOSE_ALL_EQ:0	185	15
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:3068:4:HOMOTOPIC_ON_NEIGHBOURHOOD_INTO_ANR:0	185	9
@@ -3825,7 +3787,6 @@ Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:1169:4:Series.r
 GL/completeness.ml	@binding:GL/completeness.ml:255:4:MAXIMAL_CONSISTENT_SUBFORMULA_MEM_EQ_DERIVABLE:0	173	10
 GL/completeness.ml	@binding:GL/completeness.ml:267:4:MAXIMAL_CONSISTENT_SUBFORMULA_MEM_NEG_EQ_DERIVABLE:0	173	10
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:10310:4:rectangle_euclid:0	173	12
-Library/analysis.ml	@binding:Library/analysis.ml:5772:4:INTERVAL_LEMMA:0	173	10
 Library/word_automata.ml	@binding:Library/word_automata.ml:12:4:OVERAPPROXIMATE_REACHABLE:0	173	8
 Logic/resolution.ml	@binding:Logic/resolution.ml:150:4:HOLDS_INTERP:0	173	16
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:28146:4:SUBTOPOLOGY_KIFICATION_COMPACT:0	173	11
@@ -3939,7 +3900,6 @@ Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:1761:4:Taylor_interval.lin_approx_compose_log:0	163	13
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:576:4:Taylor_interval.derivative_compose_sqrt:0	163	11
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:1663:4:euclid1_dirac:0	163	10
-Library/analysis.ml	@binding:Library/analysis.ml:3332:4:SUBSEQ_SUC:0	163	7
 Logic/fole.ml	@binding:Logic/fole.ml:964:4:FUNCTIONS_EQAXIOM_PRED:0	163	21
 Model/semantics.ml	@binding:Model/semantics.ml:196:4:SEMANTICS_ACONV:0	163	17
 Multivariate/specialtopologies.ml	@binding:Multivariate/specialtopologies.ml:143:4:PERFECT_SET_INDISCRETE_TOPOLOGY:0	163	7
@@ -3961,7 +3921,6 @@ Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs
 Formal_ineqs/trig/matan.hl	@binding:Formal_ineqs/trig/matan.hl:339:4:Matan.matan_second_derivative_abs1_alt:0	161	15
 GL/misc.ml	@binding:GL/misc.ml:123:4:DELETE_HAS_SIZE:0	161	8
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:55139:4:jordan_curve_no_inj3:0	161	2
-Library/analysis.ml	@binding:Library/analysis.ml:778:4:REAL_LE:0	161	8
 Library/floor.ml	@binding:Library/floor.ml:604:4:HAS_SIZE_INTSEG_INT:0	161	27
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:1654:4:DIMENSION_ATMOST_RATIONAL_COORDINATES:0	161	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:35448:4:CARD_EQ_BOREL_MEASURABLE_FUNCTIONS:0	161	21
@@ -4101,7 +4060,6 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:31264:4:HOMEOMORPHISM
 miz3/Samples/other_mizs.ml	@binding:miz3/Samples/other_mizs.ml:233:4:ON_CLAUSES:0	147	16
 real.ml	@binding:real.ml:772:4:REAL_DIV_EQ_1:0	147	6
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:4071:4:two_exclusion:0	146	6
-Library/analysis.ml	@binding:Library/analysis.ml:871:4:REAL_LT_FRACTION:0	146	7
 Logic/unif.ml	@binding:Logic/unif.ml:859:4:WF_SUB1:0	146	14
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:14514:4:SUBSET_SEGMENT_OPEN_CLOSED:0	146	25
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:4764:4:HOMOLOGY_EXACTNESS_AXIOM_2:0	146	5
@@ -4190,7 +4148,6 @@ Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/tay
 Formal_ineqs/trig/matan.hl	@binding:Formal_ineqs/trig/matan.hl:35:4:Matan.log_matan_series:0	139	20
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:2003:4:COMMUTATOR_ANTI_UNBOUNDED_HERM:0	139	13
 Jordan/float.ml	@binding:Jordan/float.ml:404:4:FLOAT_ADD_PPv2:0	139	9
-Library/analysis.ml	@binding:Library/analysis.ml:1426:4:ABS_CIRCLE:0	139	9
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:18669:4:LIMIT_SEQUENTIALLY_OFFSET:0	139	12
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:28433:4:CLOSED_IN_ALEXANDROFF_COMPACTIFICATION_IMAGE_INL:0	139	20
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:12489:4:FUBINI_SIMPLE_ALT:0	139	21
@@ -4400,7 +4357,6 @@ Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:688:4:UNLESS_cor8:0	124	14
 WZ/wz.ml	@binding:WZ/wz.ml:740:4:ZEILBERGER_GEN:0	124	2
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:212:4:Taylor_interval.nth_derivative_continuous:0	123	9
 GL/modal.ml	@binding:GL/modal.ml:122:4:MINOR_CLAUSES:0	123	10
-Library/analysis.ml	@binding:Library/analysis.ml:622:4:REAL_EQ_LMUL:0	123	6
 Logic/birkhoff.ml	@binding:Logic/birkhoff.ml:31:4:FUNCTIONS_UNIV:0	123	17
 Logic/given.ml	@binding:Logic/given.ml:1120:4:INCORPORATE_CLAUSE:0	123	11
 Logic/givensem.ml	@binding:Logic/givensem.ml:497:4:INCORPORATE_CLAUSE:0	123	11
@@ -4440,7 +4396,6 @@ Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:81:4:SIGMA1_COM
 Examples/pseudoprime.ml	@binding:Examples/pseudoprime.ml:395:4:MILLER_RABIN_IMP_WEAK_EULER_PSEUDOPRIME:0	120	28
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:1883:4:Taylor_interval.lin_approx_imp_div_diff:0	120	15
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:188:4:Taylor_interval.nth_mth_diff:0	120	10
-Library/analysis.ml	@binding:Library/analysis.ml:1696:4:REAL_SUP_UBOUND:0	120	8
 Model/semantics.ml	@binding:Model/semantics.ml:109:4:SEMANTICS_EQUATION_ALT:0	120	13
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:9372:4:HOLOMORPHIC_IFF_POWER_SERIES:0	120	23
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:17094:4:HOMOTOPIC_WITH_ORTHOGONAL_TRANSFORMATIONS_GEN:0	120	25
@@ -4457,7 +4412,6 @@ Autoformalization/three_squares.ml	@binding:Autoformalization/three_squares.ml:6
 Complex/cpoly.ml	@binding:Complex/cpoly.ml:611:4:ORDER_DIVIDES:0	118	12
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:1183:4:Series.exp_series:0	118	22
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:462:4:preimage_disjoint:0	118	7
-Library/analysis.ml	@binding:Library/analysis.ml:802:4:REAL_ADD:0	118	5
 Logic/fol_prop.ml	@binding:Logic/fol_prop.ml:11:4:PHOLDS:0	118	12
 Logic/fole.ml	@binding:Logic/fole.ml:955:4:FUNCTIONS_EQAXIOM_FUNC:0	118	18
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:114:4:HAS_MEASURE_INTERVAL:0	118	22
@@ -4550,7 +4504,6 @@ Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/tay
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:11639:4:reflC_homeo:0	110	10
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:2605:4:closure_FLT:0	110	17
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:2643:4:closure_SLT:0	110	17
-Library/analysis.ml	@binding:Library/analysis.ml:682:4:REAL_INV_POS:0	110	6
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:9802:4:SUBGROUP_OF_CYCLIC_GROUP_EXPLICIT:0	110	18
 Library/prime.ml	@binding:Library/prime.ml:1620:4:COPRIME_INDEX:0	110	7
 Logic/givensem.ml	@binding:Logic/givensem.ml:188:4:ALLNTRESOLVENTS_SEM_UNION:0	110	10
@@ -4938,7 +4891,6 @@ Arithmetic/tarski.ml	@binding:Arithmetic/tarski.ml:164:4:ARITH_GNUMERAL1':0	87	1
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:36986:4:CARLESON_THETA_TERM3_MEASURABLE:0	87	19
 EC/xzprojective.ml	@binding:EC/xzprojective.ml:203:4:MONTGOMERY_ADD_YRECOVERY:0	87	1
 Examples/schnirelmann.ml	@binding:Examples/schnirelmann.ml:456:4:SCHNIRELMANN_SUMSET_POW:0	87	14
-Library/analysis.ml	@binding:Library/analysis.ml:1728:4:REAL_ARCH_SIMPLE:0	87	7
 Library/frag.ml	@binding:Library/frag.ml:55:4:DEST_FRAG_CMUL:0	87	20
 Logic/fol.ml	@binding:Logic/fol.ml:546:4:SETMAX_THM:0	87	5
 Logic/lpo.ml	@binding:Logic/lpo.ml:312:4:DESCENDANT_SMALLER:0	87	12
@@ -5161,7 +5113,6 @@ Complex/complex_transc.ml	@binding:Complex/complex_transc.ml:174:4:CSIN_NEG:0	75
 Complex/cpoly.ml	@binding:Complex/cpoly.ml:124:4:POLY_EXP:0	75	11
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:1859:4:Taylor_interval.lin_approx_imp_add_diff:0	75	13
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:1867:4:Taylor_interval.lin_approx_imp_sub_diff:0	75	13
-Library/analysis.ml	@binding:Library/analysis.ml:4475:4:SER_COMPARA:0	75	8
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:4716:4:ALGEBRAICALLY_INDEPENDENT_TRANS:0	75	24
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:1706:4:RING_PRODUCT_0:0	75	17
 Logic/birkhoff.ml	@binding:Logic/birkhoff.ml:602:4:FUNCTIONS_VAREQLIST:0	75	12
@@ -5412,7 +5363,6 @@ GL/completeness.ml	@binding:GL/completeness.ml:164:4:CONSISTENT_SUBLIST:0	64	7
 GL/modal.ml	@binding:GL/modal.ml:317:4:BISIMILAR_HOLDS_IN:0	64	14
 GL/modal.ml	@binding:GL/modal.ml:74:4:HOLDS_FORALL_LEMMA:0	64	9
 Jordan/float.ml	@binding:Jordan/float.ml:708:4:REAL_LE_ABS_MUL:0	64	8
-Library/analysis.ml	@binding:Library/analysis.ml:542:4:REAL_LT_ADD1:0	64	6
 Library/card.ml	@binding:Library/card.ml:2618:4:CARD_EXP_ADD:0	64	5
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:6032:4:SUBRING_OF_EPIMORPHIC_PREIMAGE:0	64	3
 Logic/givensem.ml	@binding:Logic/givensem.ml:798:4:level_MONO_SUBSET:0	64	11
@@ -5466,7 +5416,6 @@ EC/montwe.ml	@binding:EC/montwe.ml:60:4:MONTGOMERY_OF_WEIERSTRASS_OF_MONTGOMERY:
 EC/montwe.ml	@binding:EC/montwe.ml:73:4:WEIERSTRASS_OF_MONTGOMERY_OF_WEIERSTRASS:0	62	1
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:2495:4:Multivariate_taylor.diff2c_cos_compose:0	62	9
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:2504:4:Multivariate_taylor.diff2c_sin_compose:0	62	9
-Library/analysis.ml	@binding:Library/analysis.ml:430:4:REAL_LT_LE:0	62	4
 Library/binary.ml	@binding:Library/binary.ml:10:4:EVEN_NSUM:0	62	7
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:7285:4:PROD_RING:0	62	2
 Library/transc.ml	@binding:Library/transc.ml:1698:4:ROOT_POS_POSITIVE:0	62	10
@@ -5741,7 +5690,6 @@ Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:2727:4:CFUN_SUM
 GL/completeness.ml	@binding:GL/completeness.ml:37:4:CONJLIST_CONS:0	52	6
 IEEE/common.hl	@binding:IEEE/common.hl:284:4:IPOW_LE_NUM:0	52	7
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:1406:4:dot_zero_euclidean:0	52	7
-Library/analysis.ml	@binding:Library/analysis.ml:497:4:REAL_LE_SQUARE:0	52	5
 Library/prime.ml	@binding:Library/prime.ml:1802:4:DIVIDES_LCM:0	52	5
 Library/prime.ml	@binding:Library/prime.ml:42:4:DIVIDES_SUB:0	52	5
 Logic/fole.ml	@binding:Logic/fole.ml:152:4:MAP_FST_VARPAIRS:0	52	7
@@ -6259,7 +6207,6 @@ Examples/prog.ml	@binding:Examples/prog.ml:293:4:CORRECT_SEQ:0	37	7
 IEEE/float_thms.hl	@binding:IEEE/float_thms.hl:100:4:FLFORMAT_PREC_EXP_EQ_IPOW:0	37	14
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:18217:4:graph_isomorphic_trans:0	37	4
 Jordan/num_ext_gcd.ml	@binding:Jordan/num_ext_gcd.ml:30:4:DIVIDE_DIVIDE:0	37	6
-Library/analysis.ml	@binding:Library/analysis.ml:752:4:REAL_NEG_INV:0	37	5
 Library/bitsize.ml	@binding:Library/bitsize.ml:57:4:BITSIZE_MAX:0	37	4
 Library/bitsize.ml	@binding:Library/bitsize.ml:63:4:BITSIZE_MIN:0	37	4
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:10225:4:SUBGROUP_OF_FINITE_CYCLIC_GROUP:0	37	13
@@ -7626,7 +7573,6 @@ Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:3634:4:converge_cauchy:
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:5328:4:closed_compact:0	19	1
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:973:4:INTER_FINITE:0	19	1
 Jordan/num_ext_nabs.ml	@binding:Jordan/num_ext_nabs.ml:60:4:NABS_POS:0	19	5
-Library/analysis.ml	@binding:Library/analysis.ml:6033:4:INTERVAL_ABS:0	19	7
 Library/frag.ml	@binding:Library/frag.ml:235:4:FRAG_EXTEND_0:0	19	9
 Library/isum.ml	@binding:Library/isum.ml:240:4:ISUM_RELATED_NONEMPTY:0	19	2
 Library/primitive.ml	@binding:Library/primitive.ml:586:4:PRIMITIVE_ROOT_MODULO_2:0	19	5
@@ -8095,7 +8041,6 @@ Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:67:4:REAL_PROP_LT_RCANCEL:0	16	6
 Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:68:4:REAL_PROP_LT_LMUL:0	16	6
 Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:69:4:REAL_PROP_LT_RMUL:0	16	6
 Jordan/tactics_ext2.ml	@binding:Jordan/tactics_ext2.ml:821:26:__miz3_local_28136:0	16	7
-Library/analysis.ml	@binding:Library/analysis.ml:2353:6:__miz3_local_94244:0	16	3
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:1393:4:COPRIME_POLY_NO_COMMON_ROOT:0	16	3
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:1443:18:RING_SPAN_INC:0	16	7
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:12358:4:FINITE_GROUP_ZPOW_INJECTIVE_EQ:0	16	1
@@ -8323,7 +8268,6 @@ Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:30205:4:g
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:516:4:preimage_subset:0	15	4
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:5936:4:subseq_cauchy:0	15	1
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:882:4:COUNTABLE_CARD:0	15	2
-Library/analysis.ml	@binding:Library/analysis.ml:287:4:REAL_LDISTRIB:0	15	5
 Library/card.ml	@binding:Library/card.ml:1743:34:COUNTABLE_AS_INJECTIVE_IMAGE_SUBSET:0	15	1
 Library/card.ml	@binding:Library/card.ml:1743:4:COUNTABLE_AS_IMAGE_NUM_SUBSET:0	15	1
 Library/card.ml	@binding:Library/card.ml:2538:4:CARD_EQ_REAL_SUBSET:0	15	2
@@ -8757,8 +8701,6 @@ Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:25:4:REAL_PROP_EQ_LMUL_':0	13	5
 Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:26:4:REAL_PROP_EQ_RMUL_':0	13	5
 Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:87:4:REAL_PROP_NN_ADD2:0	13	5
 Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:93:4:REAL_PROP_NN_MUL2:0	13	5
-Library/analysis.ml	@binding:Library/analysis.ml:1534:4:pow:0	13	6
-Library/analysis.ml	@binding:Library/analysis.ml:289:5:REAL_LT_IADD:0	13	5
 Library/components.ml	@binding:Library/components.ml:104:4:WRITE_ENTIRETY:0	13	4
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:2393:4:RING_MATROID_FINITE_DIMENSIONAL:0	13	3
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:4670:4:ALGEBRAIC_OVER_MONOMORPHIC_IMAGE:0	13	5
@@ -9706,9 +9648,6 @@ Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:123:4:REAL_PROP_POS_POW:0	10	5
 Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:54:4:REAL_PROP_LE_SQRT:0	10	4
 Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:73:4:REAL_PROP_LT_SQRT:0	10	4
 Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:94:4:REAL_PROP_NN_POW:0	10	5
-Library/analysis.ml	@binding:Library/analysis.ml:102:4:LEFT_AND_OVER_OR:0	10	3
-Library/analysis.ml	@binding:Library/analysis.ml:105:4:RIGHT_AND_OVER_OR:0	10	3
-Library/analysis.ml	@binding:Library/analysis.ml:185:4:SUB_LEFT_LESS_EQ:0	10	3
 Library/binary.ml	@binding:Library/binary.ml:160:4:BINARYSUM_BOUND:0	10	4
 Library/binary.ml	@binding:Library/binary.ml:170:4:BITSET_BOUND_EQ:0	10	4
 Library/bitmatch.ml	@binding:Library/bitmatch.ml:652:4:bitpat_inverts_comp:0	10	5
@@ -10149,9 +10088,7 @@ Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:737:4:NUM
 Jordan/num_ext_gcd.ml	@binding:Jordan/num_ext_gcd.ml:246:4:divide:0	9	4
 Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:157:4:REAL_PROP_ZERO_POW:0	9	4
 Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:88:4:REAL_PROP_NN_DOUBLE:0	9	4
-Library/analysis.ml	@binding:Library/analysis.ml:165:4:LESS_LEMMA1:0	9	3
-Library/analysis.ml	@binding:Library/analysis.ml:170:4:LESS_MONO_ADD:0	9	3
-Library/analysis.ml	@binding:Library/analysis.ml:187:4:SUB_LEFT_GREATER_EQ:0	9	3
+Library/analysis.ml	@binding:Library/analysis.ml:2353:6:__miz3_local_94244:0	9	3
 Library/card.ml	@binding:Library/card.ml:1430:4:CARD_DIFF_CONG:0	9	2
 Library/card.ml	@binding:Library/card.ml:2365:4:CARD_EQ_CART:0	9	3
 Library/card.ml	@binding:Library/card.ml:3169:4:CARD_EQ_FUNSPACE:0	9	3
@@ -10597,12 +10534,6 @@ Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:60:4:REAL_MK_LT_SQUARE:0	8	4
 Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:96:4:REAL_PROP_NN_SQRT:0	8	4
 Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:97:4:REAL_PROP_NN_INV:0	8	4
 Library/agm.ml	@binding:Library/agm.ml:13:4:FORALL_2:0	8	2
-Library/analysis.ml	@binding:Library/analysis.ml:163:4:LESS_EQUAL_ANTISYM:0	8	2
-Library/analysis.ml	@binding:Library/analysis.ml:168:4:LESS_EQUAL_ADD:0	8	3
-Library/analysis.ml	@binding:Library/analysis.ml:172:4:LESS_ADD_1:0	8	3
-Library/analysis.ml	@binding:Library/analysis.ml:178:4:LESS_LESS_CASES:0	8	2
-Library/analysis.ml	@binding:Library/analysis.ml:182:4:LESS_CASES_IMP:0	8	2
-Library/analysis.ml	@binding:Library/analysis.ml:794:4:REAL_INJ:0	8	3
 Library/binary.ml	@binding:Library/binary.ml:71:4:BITSET_EQ:0	8	3
 Library/bitmatch.ml	@binding:Library/bitmatch.ml:655:4:CONSPAT_word1_inverts:0	8	7
 Library/card.ml	@binding:Library/card.ml:1246:4:CARD_LT_ADD:0	8	4
@@ -11115,12 +11046,6 @@ Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:612:4:INT
 Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:106:4:REAL_MK_POS_ABS:0	7	4
 Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:127:4:REAL_PROP_POS_ATN:0	7	4
 Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:99:4:REAL_PROP_NN_ATN:0	7	4
-Library/analysis.ml	@binding:Library/analysis.ml:169:4:LESS_EQ_IMP_LESS_SUC:0	7	3
-Library/analysis.ml	@binding:Library/analysis.ml:171:4:LESS_SUC:0	7	3
-Library/analysis.ml	@binding:Library/analysis.ml:176:4:OR_LESS:0	7	3
-Library/analysis.ml	@binding:Library/analysis.ml:177:4:NOT_SUC_LESS_EQ:0	7	3
-Library/analysis.ml	@binding:Library/analysis.ml:184:4:SUB_EQ_EQ_0:0	7	2
-Library/analysis.ml	@binding:Library/analysis.ml:189:4:LESS_OR:0	7	3
 Library/binary.ml	@binding:Library/binary.ml:33:4:BITSET_BOUND_WEAK:0	7	3
 Library/bitsize.ml	@binding:Library/bitsize.ml:48:4:BITSIZE_EQ_0:0	7	2
 Library/card.ml	@binding:Library/card.ml:2795:4:CARD_EXP_LE_REAL:0	7	3
@@ -11721,7 +11646,7 @@ Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:154:4:REAL_PROP_ZERO_INV:0	6	3
 Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:155:4:REAL_PROP_ZERO_NEG:0	6	3
 Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:158:4:REAL_PROP_ZERO_SQRT:0	6	3
 Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:79:4:REAL_MK_NN_SQUARE:0	6	4
-Library/analysis.ml	@binding:Library/analysis.ml:175:4:LESS_ADD_SUC:0	6	3
+Library/analysis.ml	@binding:Library/analysis.ml:2973:4:NET_NULL_CMUL:0	6	1
 Library/calc_real.ml	@binding:Library/calc_real.ml:947:13:__miz3_local_46416:0	6	4
 Library/card.ml	@binding:Library/card.ml:1219:4:CARD_ADD2_ABSORB_LT:0	6	3
 Library/card.ml	@binding:Library/card.ml:1305:4:CARD_LE_ADD_RCANCEL:0	6	3
@@ -12371,8 +12296,8 @@ Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:80:4:REAL_MK_NN_ABS:0	5	4
 Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:95:4:REAL_PROP_NN_SQUARE:0	5	4
 Jordan/tactics_ext2.ml	@binding:Jordan/tactics_ext2.ml:9:4:pthm:0	5	3
 Library/agm.ml	@binding:Library/agm.ml:17:4:NUMSEG_2:0	5	1
-Library/analysis.ml	@binding:Library/analysis.ml:183:4:SUB_LESS_EQ:0	5	2
 Library/analysis.ml	@binding:Library/analysis.ml:3042:4:NET_MUL:0	5	2
+Library/analysis.ml	@binding:Library/analysis.ml:3070:4:NET_INV:0	5	1
 Library/bitsize.ml	@binding:Library/bitsize.ml:79:4:BITSIZE_REV:0	5	2
 Library/bitsize.ml	@binding:Library/bitsize.ml:93:4:BITSIZE_REV_ALT:0	5	2
 Library/calc_real.ml	@binding:Library/calc_real.ml:954:13:__miz3_local_46619:0	5	3
@@ -13235,10 +13160,9 @@ Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1475:4:DO
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:562:4:UNIONS_UNIONS:0	4	2
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:646:4:in_preimage:0	4	1
 Jordan/real_ext.ml	@binding:Jordan/real_ext.ml:135:4:REAL_MK_NZ_EXP:0	4	3
-Library/analysis.ml	@binding:Library/analysis.ml:100:4:F_IMP:0	4	2
-Library/analysis.ml	@binding:Library/analysis.ml:166:4:LESS_SUC_REFL:0	4	2
-Library/analysis.ml	@binding:Library/analysis.ml:167:4:LESS_EQ_SUC_REFL:0	4	2
-Library/analysis.ml	@binding:Library/analysis.ml:174:4:SUC_SUB1:0	4	2
+Library/analysis.ml	@binding:Library/analysis.ml:163:4:LESS_EQUAL_ANTISYM:0	4	1
+Library/analysis.ml	@binding:Library/analysis.ml:178:4:LESS_LESS_CASES:0	4	1
+Library/analysis.ml	@binding:Library/analysis.ml:182:4:LESS_CASES_IMP:0	4	1
 Library/analysis.ml	@binding:Library/analysis.ml:2402:4:METRIC_TRIANGLE:0	4	4
 Library/analysis.ml	@binding:Library/analysis.ml:2880:4:NET_CONV_IBOUNDED:0	4	2
 Library/binary.ml	@binding:Library/binary.ml:43:4:BITSET_0:0	4	3
@@ -14323,9 +14247,9 @@ Jordan/tactics_ext2.ml	@binding:Jordan/tactics_ext2.ml:757:27:__miz3_local_25514
 Jordan/tactics_ext2.ml	@binding:Jordan/tactics_ext2.ml:837:27:__miz3_local_28847:0	3	1
 Jordan/tactics_ext2.ml	@binding:Jordan/tactics_ext2.ml:841:27:__miz3_local_29046:0	3	1
 Jordan/tactics_ext2.ml	@binding:Jordan/tactics_ext2.ml:843:27:__miz3_local_29146:0	3	1
-Library/analysis.ml	@binding:Library/analysis.ml:188:4:LESS_0_CASES:0	3	1
+Library/analysis.ml	@binding:Library/analysis.ml:170:4:LESS_MONO_ADD:0	3	1
+Library/analysis.ml	@binding:Library/analysis.ml:187:4:SUB_LEFT_GREATER_EQ:0	3	1
 Library/analysis.ml	@binding:Library/analysis.ml:2203:4:SUBSETA_TRANS:0	3	3
-Library/analysis.ml	@binding:Library/analysis.ml:2222:1:__miz3_local_88075:0	3	2
 Library/analysis.ml	@binding:Library/analysis.ml:2249:4:OPEN_OWN_NEIGH:0	3	3
 Library/analysis.ml	@binding:Library/analysis.ml:2375:4:METRIC_ZERO:0	3	3
 Library/analysis.ml	@binding:Library/analysis.ml:2384:4:METRIC_POS:0	3	3
@@ -14334,6 +14258,7 @@ Library/analysis.ml	@binding:Library/analysis.ml:2409:4:METRIC_NZ:0	3	1
 Library/analysis.ml	@binding:Library/analysis.ml:2475:4:BALL_OPEN:0	3	3
 Library/analysis.ml	@binding:Library/analysis.ml:2487:4:BALL_NEIGH:0	3	3
 Library/analysis.ml	@binding:Library/analysis.ml:2500:4:MTOP_LIMPT:0	3	3
+Library/analysis.ml	@binding:Library/analysis.ml:3372:4:MAX_LEMMA:0	3	2
 Library/analysis.ml	@binding:Library/analysis.ml:3405:4:SEQ_BOUNDED_2:0	3	3
 Library/analysis.ml	@binding:Library/analysis.ml:5589:4:CONT_ATTAINS_ALL:0	3	3
 Library/analysis.ml	@binding:Library/analysis.ml:6431:4:SEQ_CONT_UNIFORM:0	3	3
@@ -15889,9 +15814,11 @@ Jordan/tactics_ext2.ml	@binding:Jordan/tactics_ext2.ml:848:26:__miz3_local_29356
 Jordan/tactics_ext2.ml	@binding:Jordan/tactics_ext2.ml:851:27:__miz3_local_29483:0	2	2
 Jordan/tactics_ext2.ml	@binding:Jordan/tactics_ext2.ml:854:27:__miz3_local_29612:0	2	2
 Jordan/tactics_ext2.ml	@binding:Jordan/tactics_ext2.ml:857:28:__miz3_local_29745:0	2	2
-Library/analysis.ml	@binding:Library/analysis.ml:164:4:NOT_LESS_0:0	2	1
+Library/analysis.ml	@binding:Library/analysis.ml:168:4:LESS_EQUAL_ADD:0	2	1
+Library/analysis.ml	@binding:Library/analysis.ml:183:4:SUB_LESS_EQ:0	2	1
 Library/analysis.ml	@binding:Library/analysis.ml:2191:4:COMPL_MEM:0	2	2
 Library/analysis.ml	@binding:Library/analysis.ml:2196:4:SUBSETA_ANTISYM:0	2	2
+Library/analysis.ml	@binding:Library/analysis.ml:2222:1:__miz3_local_88075:0	2	2
 Library/analysis.ml	@binding:Library/analysis.ml:2234:4:TOPOLOGY_UNION:0	2	2
 Library/analysis.ml	@binding:Library/analysis.ml:2254:4:OPEN_UNOPEN:0	2	2
 Library/analysis.ml	@binding:Library/analysis.ml:2269:4:OPEN_SUBOPEN:0	2	2
@@ -15901,7 +15828,6 @@ Library/analysis.ml	@binding:Library/analysis.ml:2679:4:DORDER_TENDSTO:0	2	2
 Library/analysis.ml	@binding:Library/analysis.ml:2762:4:LIM_TENDS:0	2	2
 Library/analysis.ml	@binding:Library/analysis.ml:2798:4:LIM_TENDS2:0	2	2
 Library/analysis.ml	@binding:Library/analysis.ml:2821:4:MR1_BOUNDED:0	2	2
-Library/analysis.ml	@binding:Library/analysis.ml:285:4:REAL_10:0	2	1
 Library/analysis.ml	@binding:Library/analysis.ml:3029:4:NET_SUB:0	2	2
 Library/analysis.ml	@binding:Library/analysis.ml:3135:4:NET_DIV:0	2	2
 Library/analysis.ml	@binding:Library/analysis.ml:3611:4:SEQ_SBOUNDED:0	2	2
@@ -18643,6 +18569,7 @@ wf.ml	@binding:wf.ml:226:4:WF_LEX:0	2	2
 100/pick.ml	@binding:100/pick.ml:132:4:INTEGRAL_VECTOR_ADD:0	1	1
 100/pick.ml	@binding:100/pick.ml:137:4:INTEGRAL_VECTOR_SUB:0	1	1
 100/pick.ml	@binding:100/pick.ml:142:4:INTEGRAL_VECTOR_ADD_LCANCEL:0	1	1
+100/pick.ml	@binding:100/pick.ml:1532:22:__miz3_local_76969:0	1	1
 100/pick.ml	@binding:100/pick.ml:15:4:COLLINEAR_IMP_NEGLIGIBLE:0	1	1
 100/pick.ml	@binding:100/pick.ml:163:4:FINITE_TRIANGLE_INTEGER_POINTS:0	1	1
 100/pick.ml	@binding:100/pick.ml:343:4:PICK_ELEMENTARY_TRIANGLE:0	1	1
@@ -20284,7 +20211,9 @@ Jordan/tactics_ext2.ml	@binding:Jordan/tactics_ext2.ml:845:22:__miz3_local_29240
 Library/analysis.ml	@binding:Library/analysis.ml:179:4:SUB_SUB:0	1	1
 Library/analysis.ml	@binding:Library/analysis.ml:2187:4:SUBSETA_REFL:0	1	1
 Library/analysis.ml	@binding:Library/analysis.ml:2226:4:TOPOLOGY:0	1	1
+Library/analysis.ml	@binding:Library/analysis.ml:2323:4:CLOSED_LIMPT:0	1	1
 Library/analysis.ml	@binding:Library/analysis.ml:2371:4:METRIC_ISMET:0	1	1
+Library/analysis.ml	@binding:Library/analysis.ml:2425:4:mtop_istopology:0	1	1
 Library/analysis.ml	@binding:Library/analysis.ml:2461:4:MTOP_OPEN:0	1	1
 Library/analysis.ml	@binding:Library/analysis.ml:2630:4:DORDER_LEMMA:0	1	1
 Library/analysis.ml	@binding:Library/analysis.ml:2753:4:SEQ_TENDS:0	1	1
@@ -20292,8 +20221,10 @@ Library/analysis.ml	@binding:Library/analysis.ml:2848:4:NET_NULL:0	1	1
 Library/analysis.ml	@binding:Library/analysis.ml:2855:4:NET_CONV_BOUNDED:0	1	1
 Library/analysis.ml	@binding:Library/analysis.ml:2866:4:NET_CONV_NZ:0	1	1
 Library/analysis.ml	@binding:Library/analysis.ml:2924:4:NET_NULL_ADD:0	1	1
+Library/analysis.ml	@binding:Library/analysis.ml:2942:4:NET_NULL_MUL:0	1	1
 Library/analysis.ml	@binding:Library/analysis.ml:3005:4:NET_ADD:0	1	1
 Library/analysis.ml	@binding:Library/analysis.ml:3018:4:NET_NEG:0	1	1
+Library/analysis.ml	@binding:Library/analysis.ml:3184:4:NET_LE:0	1	1
 Library/analysis.ml	@binding:Library/analysis.ml:3244:4:SEQ_ADD:0	1	1
 Library/analysis.ml	@binding:Library/analysis.ml:3250:4:SEQ_MUL:0	1	1
 Library/analysis.ml	@binding:Library/analysis.ml:3256:4:SEQ_NEG:0	1	1
@@ -20310,6 +20241,7 @@ Library/analysis.ml	@binding:Library/analysis.ml:4266:4:SER_OFFSET:0	1	1
 Library/analysis.ml	@binding:Library/analysis.ml:4409:4:SER_CAUCHY:0	1	1
 Library/analysis.ml	@binding:Library/analysis.ml:4546:4:GP_FINITE:0	1	1
 Library/analysis.ml	@binding:Library/analysis.ml:5092:4:DIFF_MUL:0	1	1
+Library/analysis.ml	@binding:Library/analysis.ml:5178:4:DIFF_CHAIN:0	1	1
 Library/binomial.ml	@binding:Library/binomial.ml:141:4:CARD_RESTRICTED_POWERSET:0	1	1
 Library/bitmatch.ml	@binding:Library/bitmatch.ml:52:11:__miz3_local_2760:0	1	1
 Library/calc_real.ml	@binding:Library/calc_real.ml:983:4:STEP_EXP_THM:0	1	1
@@ -39351,12 +39283,16 @@ LP_arith/make.ml	@binding:LP_arith/make.ml:7:0:__miz3_expression_7_0:0	0	0
 LP_arith/make.ml	@binding:LP_arith/make.ml:8:0:__miz3_expression_8_0:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1001:4:REAL_SUB_RNEG:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1005:4:REAL_SUB_NEG2:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:100:4:F_IMP:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1011:4:REAL_SUB_TRIANGLE:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1018:4:REAL_INV_MUL_WEAK:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1023:4:REAL_LE_LMUL_LOCAL:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1028:4:REAL_LE_RMUL_EQ:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:102:4:LEFT_AND_OVER_OR:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:1033:4:REAL_SUB_INV2:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1047:4:REAL_SUB_SUB2:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1052:4:REAL_MEAN:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:105:4:RIGHT_AND_OVER_OR:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1061:4:REAL_EQ_LMUL2:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1067:4:REAL_LE_MUL2V:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1091:4:REAL_LE_LDIV:0	0	0
@@ -39364,6 +39300,7 @@ Library/analysis.ml	@binding:Library/analysis.ml:1102:4:REAL_LE_RDIV:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1113:4:REAL_LT_1:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1126:4:REAL_LE_LMUL_IMP:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1134:4:REAL_LE_RMUL_IMP:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:1138:4:REAL_INV_LT1:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1161:4:REAL_LT_IMP_NZ:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1166:4:REAL_EQ_RMUL_IMP:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1171:4:REAL_EQ_LMUL_IMP:0	0	0
@@ -39378,7 +39315,9 @@ Library/analysis.ml	@binding:Library/analysis.ml:1234:4:ABS_ZERO:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1239:4:ABS_0:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1243:4:ABS_1:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1247:4:ABS_NEG:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:1258:4:ABS_TRIANGLE:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1271:4:ABS_POS:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:1279:4:ABS_MUL:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1298:4:ABS_LT_MUL2:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1304:4:ABS_SUB:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1310:4:ABS_NZ:0	0	0
@@ -39395,10 +39334,12 @@ Library/analysis.ml	@binding:Library/analysis.ml:1396:4:ABS_BETWEEN1:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1406:4:ABS_SIGN:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1411:4:ABS_SIGN2:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1420:4:ABS_DIV:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:1426:4:ABS_CIRCLE:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1435:4:REAL_SUB_ABS:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1447:4:ABS_SUB_ABS:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1456:4:ABS_BETWEEN2:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1515:4:ABS_BOUNDS:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:1534:4:pow:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1536:4:POW_0:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1540:4:POW_NZ:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1545:4:POW_INV:0	0	0
@@ -39417,25 +39358,44 @@ Library/analysis.ml	@binding:Library/analysis.ml:1627:4:REAL_LE1_POW2:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1633:4:REAL_LT1_POW2:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1639:4:POW_POS_LT:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1648:4:POW_2_LE1:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:164:4:NOT_LESS_0:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1655:4:POW_2_LT:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:165:4:LESS_LEMMA1:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1661:4:POW_MINUS1:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:166:4:LESS_SUC_REFL:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1675:4:REAL_SUP_EXISTS:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:167:4:LESS_EQ_SUC_REFL:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1685:4:sup:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1690:4:REAL_SUP:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:1696:4:REAL_SUP_UBOUND:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:169:4:LESS_EQ_IMP_LESS_SUC:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1706:4:SETOK_LE_LT:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1714:4:REAL_SUP_LE:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1719:4:REAL_SUP_UBOUND_LE:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:171:4:LESS_SUC:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:1728:4:REAL_ARCH_SIMPLE:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:172:4:LESS_ADD_1:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:1735:4:REAL_ARCH:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:174:4:SUC_SUB1:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:175:4:LESS_ADD_SUC:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:1761:4:REAL_ARCH_LEAST:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:176:4:OR_LESS:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:177:4:NOT_SUC_LESS_EQ:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1780:4:REAL_POW_LBOUND:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1791:4:REAL_ARCH_POW:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1802:4:REAL_ARCH_POW2:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1817:4:sum_EXISTS:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1828:4:sum:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:184:4:SUB_EQ_EQ_0:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1856:4:PSUM_SUM_NUMSEG:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:185:4:SUB_LEFT_LESS_EQ:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1867:4:SUM_TWO:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1873:4:SUM_DIFF:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1878:4:ABS_SUM:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1886:4:SUM_LE:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:188:4:LESS_0_CASES:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1899:4:SUM_EQ:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:189:4:LESS_OR:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1907:4:SUM_POS:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:190:4:SUB_OLD:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:1913:4:SUM_POS_GEN:0	0	0
@@ -39476,10 +39436,14 @@ Library/analysis.ml	@binding:Library/analysis.ml:2575:4:MR1_BETWEEN1:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:2583:4:MR1_LIMPT:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:2728:4:MTOP_TENDS_UNIQ:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:277:4:real_le:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:285:4:REAL_10:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:287:4:REAL_LDISTRIB:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:289:5:REAL_LT_IADD:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:295:4:REAL_MUL_RID:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:300:4:REAL_MUL_RINV:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:305:4:REAL_RDISTRIB:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:310:4:REAL_EQ_LADD:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:3149:4:NET_ABS:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:3163:4:NET_SUM:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:317:4:REAL_EQ_RADD:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:322:4:REAL_ADD_LID_UNIQ:0	0	0
@@ -39488,12 +39452,15 @@ Library/analysis.ml	@binding:Library/analysis.ml:3287:4:SEQ_NULL:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:328:4:REAL_ADD_RID_UNIQ:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:3300:4:SEQ_TRANSFORM:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:3319:4:SEQ_LIM:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:3332:4:SUBSEQ_SUC:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:333:4:REAL_LNEG_UNIQ:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:338:4:REAL_RNEG_UNIQ:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:343:4:REAL_NEG_ADD:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:3443:4:SEQ_ICONV:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:3499:4:SEQ_NEG_CONV:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:3512:4:SEQ_BCONV:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:351:4:REAL_MUL_LZERO:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:3526:4:SEQ_MONOSUB:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:356:4:REAL_MUL_RZERO:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:361:4:REAL_NEG_LMUL:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:3621:4:SEQ_SUBLE:0	0	0
@@ -39505,6 +39472,7 @@ Library/analysis.ml	@binding:Library/analysis.ml:372:4:REAL_NEG_NEG:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:3732:4:SEQ_SUC:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:3751:4:SEQ_ABS:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:3760:4:SEQ_ABS_IMP:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:3769:4:SEQ_INV0:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:377:4:REAL_NEG_MUL2:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:3801:4:SEQ_POWER_ABS:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:381:4:REAL_LT_LADD:0	0	0
@@ -39513,8 +39481,10 @@ Library/analysis.ml	@binding:Library/analysis.ml:3863:4:SEQ_HARMONIC:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:3882:4:SEQ_SUBSEQ:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:388:4:REAL_LT_RADD:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:3891:4:SEQ_POW:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:3901:4:NEST_LEMMA:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:393:4:REAL_NOT_LT:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:397:4:REAL_LT_ANTISYM:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:4002:4:BOLZANO_LEMMA:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:402:4:REAL_LT_GT:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:408:4:REAL_NOT_LE:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:412:4:REAL_LE_TOTAL:0	0	0
@@ -39531,6 +39501,7 @@ Library/analysis.ml	@binding:Library/analysis.ml:4243:4:SER_GROUP:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:4260:4:SER_PAIR:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:4283:4:SER_OFFSET_REV:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:4304:4:SER_POS_LT_PAIR:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:430:4:REAL_LT_LE:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:4374:4:SER_ADD:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:4381:4:SER_CMUL:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:4388:4:SER_NEG:0	0	0
@@ -39540,6 +39511,7 @@ Library/analysis.ml	@binding:Library/analysis.ml:4399:4:SER_CDIV:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:4434:4:SER_ZERO:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:443:4:REAL_LTE_TRANS:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:4449:4:SER_COMPAR:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:4475:4:SER_COMPARA:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:4488:4:SER_LE:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:449:4:REAL_LE_TRANS:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:4502:4:SER_LE2:0	0	0
@@ -39580,7 +39552,10 @@ Library/analysis.ml	@binding:Library/analysis.ml:4927:4:CONT_SUB:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:4932:4:CONT_DIV:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:4938:4:CONT_ABS:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:4947:4:CONT_COMPOSE:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:4971:4:IVT:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:497:4:REAL_LE_SQUARE:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:503:4:REAL_LT_01:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:5059:4:IVT2:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:5074:4:DIFF_CONST:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:5080:4:DIFF_ADD:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:509:4:REAL_LE_LADD:0	0	0
@@ -39588,15 +39563,22 @@ Library/analysis.ml	@binding:Library/analysis.ml:5123:4:DIFF_CMUL:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:5133:4:DIFF_NEG:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:5138:4:DIFF_SUB:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:514:4:REAL_LE_RADD:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:5150:4:DIFF_CARAT:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:519:4:REAL_LT_ADD2:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:5209:4:DIFF_X:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:5220:4:DIFF_POW:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:5242:4:DIFF_XM1:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:525:4:REAL_LT_ADD:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:5295:4:DIFF_INV:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:5305:4:DIFF_DIV:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:530:4:REAL_LT_ADDNEG:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:5331:4:DIFF_SUM:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:5348:4:CONT_BOUNDED:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:536:4:REAL_LT_ADDNEG2:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:5428:4:CONT_BOUNDED_ABS:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:542:4:REAL_LT_ADD1:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:5448:4:CONT_HASSUP:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:5488:4:CONT_ATTAINS:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:552:4:REAL_SUB_ADD:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:5570:4:CONT_ATTAINS2:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:557:4:REAL_SUB_ADD2:0	0	0
@@ -39609,22 +39591,35 @@ Library/analysis.ml	@binding:Library/analysis.ml:5720:4:DIFF_LMIN:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:5733:4:DIFF_LCONST:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:573:4:REAL_LE_DOUBLE:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:5748:4:INTERVAL_LEMMA_LT:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:5772:4:INTERVAL_LEMMA:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:5785:4:ROLLE:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:581:4:REAL_LE_NEGL:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:586:4:REAL_LE_NEGR:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:5870:4:MVT_LEMMA:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:5894:4:MVT:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:593:4:REAL_NEG_EQ0:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:5947:4:MVT_ALT:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:5969:4:DIFF_ISCONST_END:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:5991:4:DIFF_ISCONST:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:6007:4:DIFF_ISCONST_END_SIMPLE:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:6014:4:DIFF_ISCONST_ALL:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:601:4:REAL_NEG_0:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:6033:4:INTERVAL_ABS:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:6041:4:CONT_INJ_LEMMA:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:605:4:REAL_NEG_SUB:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:6102:4:CONT_INJ_LEMMA2:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:610:4:REAL_SUB_LT:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:6119:4:CONT_INJ_RANGE:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:6167:4:CONT_INVERSE:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:616:4:REAL_SUB_LE:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:6211:4:DIFF_INVERSE:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:622:4:REAL_EQ_LMUL:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:6323:4:DIFF_INVERSE_LT:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:633:4:REAL_EQ_RMUL:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:6340:4:IVT_DERIVATIVE_0:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:638:4:REAL_SUB_LDISTRIB:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:6398:4:IVT_DERIVATIVE_POS:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:6414:4:IVT_DERIVATIVE_NEG:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:642:4:REAL_SUB_RDISTRIB:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:647:4:REAL_NEG_EQ:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:653:4:REAL_NEG_MINUS1:0	0	0
@@ -39632,6 +39627,7 @@ Library/analysis.ml	@binding:Library/analysis.ml:6548:4:CONTL_SEQ:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:658:4:REAL_INV_NZ:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:665:4:REAL_INVINV:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:676:4:REAL_LT_IMP_NE:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:682:4:REAL_INV_POS:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:697:4:REAL_LT_LMUL_0:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:709:4:REAL_LT_RMUL_0:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:714:4:REAL_LT_LMUL_EQ:0	0	0
@@ -39640,10 +39636,14 @@ Library/analysis.ml	@binding:Library/analysis.ml:726:4:REAL_LT_RMUL_IMP:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:731:4:REAL_LT_LMUL_IMP:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:736:4:REAL_LINV_UNIQ:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:747:4:REAL_RINV_UNIQ:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:752:4:REAL_NEG_INV:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:759:4:REAL_INV_1OVER:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:767:4:REAL:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:771:4:REAL_POS:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:778:4:REAL_LE:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:789:4:REAL_LT:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:794:4:REAL_INJ:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:802:4:REAL_ADD:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:808:4:REAL_MUL:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:819:4:REAL_INV1:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:824:4:REAL_DIV_LZERO:0	0	0
@@ -39653,6 +39653,7 @@ Library/analysis.ml	@binding:Library/analysis.ml:838:4:REAL_LT_RDIV_0:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:844:4:REAL_LT_RDIV:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:850:4:REAL_LT_FRACTION_0:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:855:4:REAL_LT_MULTIPLE:0	0	0
+Library/analysis.ml	@binding:Library/analysis.ml:871:4:REAL_LT_FRACTION:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:885:4:REAL_LT_HALF1:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:890:4:REAL_LT_HALF2:0	0	0
 Library/analysis.ml	@binding:Library/analysis.ml:896:4:REAL_DOUBLE:0	0	0

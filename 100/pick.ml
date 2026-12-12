@@ -19639,26 +19639,58 @@ let POLYGON_CHOP_IN_TWO = prove
     ==> !P. (!f x. transform f ==> (P(f x) <=> P x)) /\
             (!x. nice x ==> P x)
             ==> !x. P x` in
-  let between_lemma = prove
+  let between_lemma = Miz3_inline.prove
    (`!a c u v m:real^N.
           collinear {a,c,u,v,m} /\ m IN segment[u,v] /\ m IN segment(a,c)
           ==> u IN segment(a,c) \/ v IN segment(a,c) \/
               segment[a,c] SUBSET segment[u,v]`,
-    REPEAT GEN_TAC THEN
-    ONCE_REWRITE_TAC[IMP_CONJ] THEN REWRITE_TAC[COLLINEAR_AFFINE_HULL] THEN
-    REWRITE_TAC[INSERT_SUBSET; LEFT_IMP_EXISTS_THM; EMPTY_SUBSET] THEN
-    MAP_EVERY X_GEN_TAC [`origin:real^N`; `dir:real^N`] THEN
-    GEOM_ORIGIN_TAC `origin:real^N` THEN
-    REWRITE_TAC[AFFINE_HULL_2; VECTOR_MUL_RZERO; VECTOR_ADD_LID] THEN
-    REWRITE_TAC[IN_ELIM_THM] THEN REPEAT GEN_TAC THEN STRIP_TAC THEN
-    ASM_REWRITE_TAC[] THEN ASM_CASES_TAC `dir:real^N = vec 0` THENL
-     [ASM_REWRITE_TAC[VECTOR_MUL_RZERO; SEGMENT_REFL; SUBSET_REFL];
-      ALL_TAC] THEN
-    REWRITE_TAC[SUBSET_SEGMENT] THEN
-    ASM_SIMP_TAC[SEGMENT_SCALAR_MULTIPLE; IN_ELIM_THM] THEN
-    ASM_REWRITE_TAC[VECTOR_MUL_RCANCEL] THEN
-    REWRITE_TAC[ONCE_REWRITE_RULE[CONJ_SYM] UNWIND_THM1] THEN
-    REAL_ARITH_TAC) in
+    ("@binding:100/pick.ml:1532:22:__miz3_local_76969:0", {miz|!(a:real^N) c u v m. (collinear {a, c, u, v, m} /\ m IN segment [u,v] /\ m IN segment (a,c)
+==> u IN segment (a,c) \/
+    v IN segment (a,c) \/
+    segment [a,c] SUBSET segment [u,v]) by then_
+  (then_
+     (then_
+        (then_
+           (then_
+              (thenl_
+                 (then_
+                    (then_
+                       (then_
+                          (then_
+                             (then_
+                                (then_
+                                   (then_
+                                      (then_
+                                         (then_
+                                            (then_
+                                               (then_ (REPEAT GEN_TAC)
+                                                  (ONCE_REWRITE_TAC
+                                                     [IMP_CONJ]))
+                                               (REWRITE_TAC
+                                                  [COLLINEAR_AFFINE_HULL]))
+                                            (REWRITE_TAC
+                                               [INSERT_SUBSET;
+                                               LEFT_IMP_EXISTS_THM;
+                                               EMPTY_SUBSET]))
+                                         (MAP_EVERY X_GEN_TAC
+                                            [`origin:real^N`;
+                                            `dir:real^N`]))
+                                      (GEOM_ORIGIN_TAC
+                                         `origin:real^N`))
+                                   (REWRITE_TAC
+                                      [AFFINE_HULL_2;
+                                      VECTOR_MUL_RZERO;
+                                      VECTOR_ADD_LID]))
+                                (REWRITE_TAC [IN_ELIM_THM])) (REPEAT GEN_TAC))
+                          STRIP_TAC) (ASM_REWRITE_TAC []))
+                    (ASM_CASES_TAC `dir:real^N = vec 0`))
+                 [ASM_REWRITE_TAC
+                    [VECTOR_MUL_RZERO; SEGMENT_REFL; SUBSET_REFL];
+                 ALL_TAC]) (REWRITE_TAC [SUBSET_SEGMENT]))
+           (ASM_SIMP_TAC [SEGMENT_SCALAR_MULTIPLE; IN_ELIM_THM]))
+        (ASM_REWRITE_TAC [VECTOR_MUL_RCANCEL]))
+     (REWRITE_TAC [ONCE_REWRITE_RULE [CONJ_SYM] UNWIND_THM1])) REAL_ARITH_TAC;
+|miz})) in
   MATCH_MP_TAC(MATCH_MP wlog_lemma DISTINGUISHING_ROTATION_EXISTS_POLYGON) THEN
   CONJ_TAC THENL
    [REWRITE_TAC[MESON[] `(!x y. (?z. P z /\ x = f z) ==> Q x y) <=>

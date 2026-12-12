@@ -23,7 +23,6 @@ Multivariate/paracompact.ml	35	50476	178
 Logic/given.ml	73	47024	169
 Examples/pell.ml	69	44349	119
 100/transcendence.ml	958	44147	184
-Library/analysis.ml	483	43918	113
 Multivariate/determinants.ml	321	42552	165
 Library/primitive.ml	57	40733	114
 Autoformalization/fifteen_theorem.ml	961	36869	65
@@ -57,7 +56,7 @@ Arithmetic/fol.ml	53	17521	79
 Probability/clt.ml	223	17054	105
 define.ml	40	16652	89
 100/stirling.ml	33	16492	54
-100/pick.ml	40	16273	127
+100/pick.ml	41	16274	127
 GL/completeness.ml	48	16250	106
 Logic/resolution.ml	38	16138	130
 100/reciprocity.ml	36	16044	99
@@ -250,6 +249,7 @@ Rqe/rqe_list.ml	18	673	17
 RichterHilbertAxiomGeometry/TarskiAxiomGeometry_read.ml	36	664	21
 Jordan/real_ext.ml	79	652	24
 EC/family25519.ml	16	648	36
+Library/analysis.ml	483	644	66
 Examples/mccarthy.ml	5	640	28
 EC/projective.ml	23	630	2
 100/cantor.ml	10	609	25

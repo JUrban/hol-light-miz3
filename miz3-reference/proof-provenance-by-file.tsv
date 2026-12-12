@@ -45,7 +45,7 @@ file	proofs	exporter_recorded	archived_automatic	hand_edited	upstream_miz3	chang
 100/morley.ml	18	18	0	0	0	0	0	0
 100/pascal.ml	44	3	41	0	0	0	0	0
 100/perfect.ml	16	0	0	0	0	0	16	0
-100/pick.ml	40	0	40	0	0	0	0	0
+100/pick.ml	41	1	40	0	0	0	0	0
 100/piseries.ml	85	0	0	1	0	0	84	0
 100/platonic.ml	70	12	58	0	0	0	0	0
 100/pnt.ml	77	8	68	0	0	0	1	0
@@ -322,7 +322,7 @@ LP_arith/lp_arith.ml	0	0	0	0	0	0	0	0
 LP_arith/lp_tests.ml	0	0	0	0	0	0	0	0
 LP_arith/make.ml	4	0	0	0	0	0	4	0
 Library/agm.ml	7	0	0	0	0	0	7	0
-Library/analysis.ml	483	0	396	0	0	0	87	0
+Library/analysis.ml	483	87	396	0	0	0	0	0
 Library/bdd.ml	0	0	0	0	0	0	0	0
 Library/binary.ml	18	0	0	0	0	0	18	0
 Library/binomial.ml	31	0	12	0	0	0	19	0

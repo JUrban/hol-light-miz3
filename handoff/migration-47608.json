@@ -1,0 +1,48 @@
+{
+  "tag": "miz3-migration-47608",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_files": 677,
+  "source_positions": 47608,
+  "files_with_proofs": 463,
+  "complete_file_receipts": 459,
+  "positions_with_original_inventory": 47355,
+  "original_call_digests": 41537,
+  "positions_with_source_window_checks": 199,
+  "proof_provenance": {
+    "proofs": 47608,
+    "exporter_recorded": 7846,
+    "archived_automatic": 31530,
+    "hand_edited": 13,
+    "upstream_miz3": 210,
+    "changed_after_export": 0,
+    "unknown": 8009,
+    "repaired_source_context": 408
+  },
+  "importer_runtime_commit": "056c44d66ae9c9523e6f304fe182188d625eeee1",
+  "ocaml": "4.14.1",
+  "camlp5": "8.02.01",
+  "zarith": "1.14",
+  "native_import_regression": "passed",
+  "updated_sources": {
+    "100/pick.ml": 41,
+    "Library/analysis.ml": 483
+  },
+  "assets": {
+    "hol-light-miz3-source-release.zip": {
+      "bytes": 75431503,
+      "sha256": "2f487a1ec5c4e94867617d6e73a9904f760c1763300f68c8c9658d5e7f7cfe92"
+    },
+    "hol-light-miz3-checked-corpus.zip": {
+      "bytes": 250791194,
+      "sha256": "e7780b0a37dd34f48face8c3c627ff97a0e23c31c06a374cc6126a7fcbec4206"
+    },
+    "hol-light-miz3-original-file-coverage-47608.csv": {
+      "bytes": 79427,
+      "sha256": "68feac3d74134dbdc91759336418b5671f9a895112bd4a799d541e808264d329"
+    },
+    "hol-light-miz3-file-evidence-47608.jsonl.gz": {
+      "bytes": 3327733,
+      "sha256": "c11b4520b7d86fa86513aae962f2fd386eec4edc92c05d295647da4f51891563"
+    }
+  }
+}

@@ -27,7 +27,7 @@ file	run	load_files	released_sha256	run_status
 100/minkowski.ml	extension-minkowski-inline	100/minkowski.ml	e46c2ae67eca7adb07950d127965922966dfc8ec25b53acd7f1424cd002a0913	completed
 100/morley.ml	extension-morley-checker-first-original-context-inline	100/morley.ml	f35a51c94394843ade380925bbca00ecd9809755ee2b398ea63af13d0d556cee	completed
 100/pascal.ml	extension-100-pascal-original-prerequisites-original-ranked-pascal-typing-inline	100/pascal.ml	7272445d162535456ff1af2d2ac7293c365993e93539af7837fb2e9e2116510e	completed
-100/pick.ml	extension-pick-inline	100/pick.ml	24a6e281fbd32294236b84b6059efa8ce003dbc2d8868201a62b36ac178b5604	completed
+100/pick.ml	extension-100-pick-original-prerequisites-original-exact-retained-call-offsets-inline	100/pick.ml	f6544850838437bfba106318dab53455c027ed6d58958c7f184446e81d719db6	completed
 100/piseries.ml	extension-piseries-polynomial-zero-original-context-inline	100/piseries.ml	7a11048b8b3c38957b2a05362727a757c30a62d0586565d4fce079db08489f24	completed
 100/platonic.ml	extension-platonic-compact-cramer-complete-inline	100/platonic.ml	12569d064f0c8d880771986facc6a9e038045ef579d43c64d2023ff347634cec	completed
 100/pnt.ml	extension-100-pnt-original-prerequisites-original-exact-retained-call-offsets-inline	100/pnt.ml	e637edb553952781a638648f4c31f707458f1810b624817f4f227c9537b78c07	completed
@@ -184,7 +184,7 @@ Jordan/misc_defs_and_lemmas.ml	extension-jordan-original-misc-defs-and-lemmas-ea
 Jordan/real_ext.ml	extension-jordan-real-ext-original-exercised-local-cancellations-inline	Jordan/real_ext.ml	2b236a75d8ff6e22a8146e5a5be0b8234bc17fb707e2b57e8815c10eb9d78bf0	completed
 Jordan/tactics_ext2.ml	extension-jordan-original-tactics-ext2-retained-selectors-local-provers-compact-inline	Jordan/tactics_ext2.ml	30076d07ff747bdf223887e74ffc3765c357b025ea0526e973630695ddb7624a	completed
 LP_arith/make.ml	80-checked-78755b84438b00	LP_arith/make.ml	8a27285c06e30c9826d4b2ec6f123ae7fab23bd964ee6125a8ea367fe6933909	completed
-Library/analysis.ml	80-checked-9498ab766daf03-stated	Library/analysis.ml	2b1c8c0d57a44f02c174548711ba02cc4f985bcab652745ffb63c295580dc833	completed
+Library/analysis.ml	extension-analysis-inline	Library/analysis.ml|Library/transc.ml|Library/calc_real.ml|Examples/machin.ml|Examples/polylog.ml|Library/poly.ml	2b47222808e1b23a0d0102eee9d233df3f361ad7c02aa8b50c618c726aea5a3a	completed
 Library/bitmatch.ml	extension-library-bitmatch-original-prerequisites-quoted-witness-inline	Library/bitmatch.ml	ac0d40c56719e4d8c82c9532dd99a5741390c8fd8f69a5fe567a60c77516b9eb	completed
 Library/calc_real.ml	extension-real-transcendental-original-ranked-typing-inline	Library/analysis.ml|Library/transc.ml|Library/calc_real.ml|Examples/machin.ml|Examples/polylog.ml|Library/poly.ml	da92b27aff3a66a550c0d8d9d0dfa751847158487b5b7fd43bdac3e3f9b7503b	completed
 Library/card.ml	extension-library-card-original-prerequisites-unknown-provenance-replay-inline	Library/card.ml	b54d9fef671aabe4a7a62e082492460272c07f53ab462647e6468476fe012957	completed
