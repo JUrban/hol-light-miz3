@@ -795,3 +795,4 @@
 @binding:Multivariate/flyspeck.ml:97:4:COLLINEAR_SCALE_ALL:0	independently checked proof outside this source update
 @binding:Multivariate/flyspeck.ml:985:4:AFF_GT_1_2:0	independently checked proof outside this source update
 @binding:Multivariate/flyspeck.ml:995:4:AFF_GT_2_1:0	independently checked proof outside this source update
+@binding:Probability/measure.ml:183:12:__miz3_local_7731:0	independently checked proof outside this source update

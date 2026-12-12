@@ -84,7 +84,7 @@ GL/make	checked	GL/make.ml	runs/corpus-main/63852ef5d1180f787139/|runs/gl-typing
 Library/primitive	checked	Library/primitive.ml	runs/corpus-main/48389512bb6ce2306e4d/|runs/repair-wave-74-Library-primitive/48389512bb6ce2306e4d/
 Library/word_automata	checked	Library/word_automata.ml	runs/corpus-main/221f52f4dde5de657136/
 100/four_squares	checked	100/four_squares.ml	runs/corpus-main/bba4977e53eb40e170bc/
-Library/bitmatch	checked	Library/bitmatch.ml	runs/corpus-main/0705bafb8b6893d4041a/|runs/automatic-local-library-bitmatch-provenance-inferred-2760/c7644710861e056b28a8/
+Library/bitmatch	checked	Library/bitmatch.ml	runs/automatic-local-library-bitmatch-provenance-inferred-2760/c7644710861e056b28a8/|runs/corpus-main/0705bafb8b6893d4041a/
 IEEE/make	checked	IEEE/make.ml	runs/corpus-main/8aaa01689d1ecfe54833/|runs/repair-wave-353-type-definition-witnesses/witnesses/
 Examples/schnirelmann	checked	Examples/schnirelmann.ml	runs/corpus-main/ae00ee351ca3c7e3d48c/
 Examples/bitblast_generic	checked	Examples/bitblast_generic.ml	runs/corpus-main/180de86921243ed4933b/|runs/repair-wave-08-anonymous/180de86921243ed4933b/
@@ -102,7 +102,7 @@ Examples/pseudoprime	checked	Examples/pseudoprime.ml	runs/repair-wave-129-mathem
 100/cubic	checked	100/cubic.ml	runs/repair-wave-180-cubic-development/76b1a42ff62cd5dff2f6/|runs/repair-wave-181-cubic-field-rules/76b1a42ff62cd5dff2f6/|runs/repair-wave-185-100-cubic/76b1a42ff62cd5dff2f6/
 100/triangular	checked	100/triangular.ml	runs/corpus-main/a1405cf4ef4aae42d3ee/
 100/derangements	checked	100/derangements.ml	runs/repair-wave-122-transcendental-examples/41dda1c5708d0f5b8879/|runs/repair-wave-141-100-derangement-count/adec946e579d0e21623c/
-Examples/pell	checked	Examples/pell.ml	runs/repair-wave-27-analytic/39a45a3ec04afc51eb04/|runs/automatic-local-examples-pell-provenance-inferred-specification-witness/111592a2d93c26d86056/
+Examples/pell	checked	Examples/pell.ml	runs/automatic-local-examples-pell-provenance-inferred-specification-witness/111592a2d93c26d86056/|runs/repair-wave-27-analytic/39a45a3ec04afc51eb04/
 Library/analysis-transc	checked	Library/analysis.ml|Library/transc.ml|Library/calc_real.ml|Examples/machin.ml|Examples/polylog.ml|Library/poly.ml	runs/repair-wave-115-large-presentations/8a50ed75862643da3189/|runs/repair-wave-27-analytic/01f80553f17c9449bbad/
 Complex/make	checked	Complex/make.ml	runs/repair-wave-69-frozen-shared-analysis/2f6fa637a08db711881c/|runs/repair-wave-81-complex-early-checker/cc0f8dd18f9676ae1e32/|runs/repair-wave-88-complex-transc-prefix/complex-transc-source/
 100/piseries	checked	100/piseries.ml	runs/piseries-polynomial-zero-original-context/piseries-poly-zero/|runs/repair-wave-58-shared-analysis/f83379527f140227141e/|runs/repair-wave-69-frozen-shared-analysis/f83379527f140227141e/|runs/repair-wave-75-100-piseries/bb96e2a864426fa45704/
@@ -188,7 +188,7 @@ Formal_ineqs/make-ineqs	selected bindings partial	Formal_ineqs/make.ml|Formal_in
 Multivariate/make_complex	pending	Multivariate/make_complex.ml	
 Autoformalization/carleson	selected bindings checked	Autoformalization/carleson.ml	runs/carleson-three-original-retries/3072a8f61661c2fca551/|runs/fourier-carleson/d661f31e1fb03b0a441d/
 100/transcendence	selected bindings partial	100/transcendence.ml	runs/repair-wave-131-mathematics-products/eeedac8b8708a376c8d6/|runs/transcendence-progressive/1884678e095929b9ff04/|runs/transcendence-progressive/189a9435f7c944966144/|runs/transcendence-progressive/1a28c25d2d500efb2d34/|runs/transcendence-progressive/2044a02cd66d76c1a9d6/|runs/transcendence-progressive/2b2f0c6d4ca6e4aad812/|runs/transcendence-progressive/3550a9fd141066cab9c6/|runs/transcendence-progressive/56fe99503e1b13560162/|runs/transcendence-progressive/62c5b2b6ff676b089d3f/|runs/transcendence-progressive/797e0f0bfbd4361e25a3/|runs/transcendence-progressive/7cb7d8e643281629da22/|runs/transcendence-progressive/84611796bbdd581d54bc/|runs/transcendence-progressive/959d6a3e14750e485d52/|runs/transcendence-progressive/a7064eba86339e0242c9/|runs/transcendence-progressive/a9596d495cf3d0db6a3a/|runs/transcendence-progressive/ab71fa3327c65bbcb789/|runs/transcendence-progressive/b4ef02813b000068512a/|runs/transcendence-progressive/ca45d997737b2e072268/|runs/transcendence-progressive/ce87e0cf20627abf2173/|runs/transcendence-progressive/e42591f7ca759e218b13/|runs/transcendence-progressive/e75681c960cb0673d8f1/|runs/transcendence-progressive/f00c0095440d5db4e871/
-Probability/make	pending	Probability/make.ml	
+Probability/make	selected bindings checked	Probability/make.ml	runs/probability-original-driver-through-independence/d94a6e2f26ad7c8d0e4a/
 source/miz3/Samples/bug3.ml	checked	miz3/Samples/bug3.ml	runs/repair-wave-31-upstream-miz3/bdf425dfc00176ff270a/|runs/repair-wave-34-upstream-miz3/bdf425dfc00176ff270a/
 source/Rqe/matinsert_thms.ml	loaded as dependency	Rqe/matinsert_thms.ml	
 source/miz3/Samples/bug2.ml	checked	miz3/Samples/bug2.ml	runs/repair-wave-37-native-samples/6273e75f4b17944e1d0d/
@@ -561,8 +561,8 @@ source/Formal_ineqs/trig/atn.hl	selected bindings checked	Formal_ineqs/trig/atn.
 source/Formal_ineqs/trig/exp_log.hl	source load observed; binding coverage pending	Formal_ineqs/trig/exp_log.hl	
 source/Formal_ineqs/trig/matan.hl	selected bindings checked	Formal_ineqs/trig/matan.hl	runs/formal-arctangent-retry/9d3fbebc373744dc687a/
 source/Probability/measure.ml	selected bindings checked	Probability/measure.ml	runs/probability-measure-original-context/10545d5d9902ff01c5ed/|runs/probability-measure-original-context/87374acd61e9579c7b01/
-source/Probability/random_variables.ml	pending	Probability/random_variables.ml	
-source/Probability/independence.ml	pending	Probability/independence.ml	
+source/Probability/random_variables.ml	loaded as dependency	Probability/random_variables.ml	
+source/Probability/independence.ml	loaded as dependency	Probability/independence.ml	
 source/Multivariate/moretop.ml	selected bindings partial	Multivariate/moretop.ml	runs/moretop-from-realanalysis-image/7d9d881784ae87996895/|runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/
 source/Formal_ineqs/trig/atn_eval.hl	loaded as dependency	Formal_ineqs/trig/atn_eval.hl	
 source/Formal_ineqs/trig/test.hl	pending	Formal_ineqs/trig/test.hl	

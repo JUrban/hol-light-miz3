@@ -182,6 +182,7 @@ Examples/padics.ml	61	2609	32
 calc_rat.ml	30	2535	31
 Rqe/rol.ml	25	2475	38
 Logic/herbrand.ml	13	2460	61
+Probability/independence.ml	38	2457	59
 normalizer.ml	2	2440	21
 GL/misc.ml	24	2413	68
 Rqe/signs_thms.ml	22	2337	16
@@ -189,6 +190,7 @@ Library/agm.ml	7	2329	25
 100/bernoulli.ml	34	2309	26
 Library/binary.ml	18	2307	48
 Formal_ineqs/lib/ssrbool.hl	113	2278	19
+Probability/random_variables.ml	35	2272	61
 Examples/digit_serial_methods.ml	22	2267	40
 Functionspaces/L2.ml	13	2250	42
 Examples/harmonicsum.ml	2	2138	30
@@ -538,11 +540,9 @@ Probability/clt.ml	0	0	0
 Probability/distributions.ml	0	0	0
 Probability/ergodic.ml	0	0	0
 Probability/expectation.ml	0	0	0
-Probability/independence.ml	0	0	0
 Probability/make.ml	0	0	0
 Probability/martingale_convergence.ml	0	0	0
 Probability/martingales.ml	0	0	0
-Probability/random_variables.ml	0	0	0
 ProofTrace/proofs.ml	0	0	0
 Proofrecording/diffs/basics.ml	0	0	0
 Proofrecording/diffs/bool.ml	0	0	0

@@ -1,0 +1,18 @@
+{
+  "files": {
+    "Probability/independence.ml": "9db7bfda5a975d980159af2809d671ed412884026a5b315a881265b8cd318731",
+    "Probability/random_variables.ml": "864ac6869ca0b58e483c1e6ef009e294d07e79b97ae72ac266016b638d404bc4"
+  },
+  "loads": [
+    "Probability/make.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_driver_prefix_sha256": "07ba25a6e5638917a26cdd16f52d2b68d2688457220c0eb46e55deb36a6dff12",
+  "original_driver_prefix_bytes": 1087,
+  "shared_needs_in_order": [
+    "100/inclusion_exclusion.ml",
+    "Library/card.ml",
+    "Multivariate/realanalysis.ml",
+    "100/fourier.ml"
+  ]
+}

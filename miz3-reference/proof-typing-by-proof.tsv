@@ -1027,6 +1027,7 @@ Library/analysis.ml	@binding:Library/analysis.ml:6340:4:IVT_DERIVATIVE_0:0	1315	
 Logic/prolog.ml	@binding:Logic/prolog.ml:693:4:IBACKCHAIN_SOUND:0	1315	39
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1012:4:INNER_MVBASIS:0	1314	35
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:10089:4:PRIME_ORDER_EQ_NO_PROPER_SUBGROUPS:0	1314	24
+Probability/random_variables.ml	@binding:Probability/random_variables.ml:339:4:RANDOM_VARIABLE_LIMIT:0	1312	40
 Rqe/inferpsign_thms.ml	@binding:Rqe/inferpsign_thms.ml:116:4:NEG_ODD_LEM:0	1312	21
 100/perfect.ml	@binding:100/perfect.ml:184:4:SIGMA_MULTIPLICATIVE:0	1311	36
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:18570:27:HOMOTOPIC_NEARBY_LOOPS:0	1309	26
@@ -2024,6 +2025,7 @@ Library/calc_real.ml	@binding:Library/calc_real.ml:43:4:REAL_OPPSIGN_LEMMA:0	627
 Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:557:4:FV_SUBSET_VARS:0	626	23
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:277:4:Multivariate_taylor.has_derivative_mul:0	626	14
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:3585:4:Taylor_interval.taylor_x:0	626	28
+Probability/random_variables.ml	@binding:Probability/random_variables.ml:780:4:DISTRIBUTION_COUNTABLY_ADDITIVE:0	626	31
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:8015:4:GROUP_MONOMORPHISM:0	625	13
 Library/words.ml	@binding:Library/words.ml:2916:4:BIT_WORD_ISHR:0	625	17
 Multivariate/misc.ml	@binding:Multivariate/misc.ml:1506:4:ARBITRARY_INTERSECTION_OF_RELATIVE_TO:0	625	25
@@ -2152,6 +2154,7 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:21851:4:RIGHT_POLAR_D
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:11490:4:d_euclid_point:0	576	16
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:54600:4:no_k33_planar_graph_data:0	576	6
 Library/analysis.ml	@binding:Library/analysis.ml:1735:4:REAL_ARCH:0	576	14
+Probability/independence.ml	@binding:Probability/independence.ml:453:4:PROB_TAIL_SUBADDITIVE:0	576	29
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:2718:4:LEADSTO_EQ_LEADSTO2b:0	576	16
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:2445:4:BALL_DIST:0	575	13
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:2463:4:BALL_DIST_CLOSED:0	575	12
@@ -2701,6 +2704,7 @@ Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:11180:4:a
 Rqe/dedmatrix_thms.ml	@binding:Rqe/dedmatrix_thms.ml:124:4:INTERPSIGNS_SUBSET:0	419	13
 Library/iter.ml	@binding:Library/iter.ml:52:4:ORDER_EXISTENCE_GEN:0	418	7
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:9246:4:TUBE_LEMMA_GEN:0	418	19
+Probability/independence.ml	@binding:Probability/independence.ml:324:4:PROB_COUNTABLE_SUBADDITIVE_INDEXED:0	418	32
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:5608:4:TUBE_LEMMA_GEN:0	418	19
 Rqe/asym.ml	@binding:Rqe/asym.ml:2356:4:POLY_DIFF_AUX_NORMAL:0	418	12
 100/liouville.ml	@binding:100/liouville.ml:288:4:LIOUVILLE_SUMS:0	417	20
@@ -2800,6 +2804,7 @@ Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:2424:4:Multivariate_taylor.diff2c_sqrt_compose:0	396	23
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:3747:4:edge_midend:0	396	19
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:7648:4:GROUP_ISOMORPHISM_RELATIVE_HOMOLOGY_GROUP_UPPER_HEMISPHERE:0	396	21
+Probability/independence.ml	@binding:Probability/independence.ml:534:4:FIRST_BOREL_CANTELLI:0	396	30
 Autoformalization/fourier_transform.ml	@binding:Autoformalization/fourier_transform.ml:524:4:SIN_STRETCH_OVER_X_INTEGRABLE:0	395	15
 Formal_ineqs/trig/matan.hl	@binding:Formal_ineqs/trig/matan.hl:213:4:Matan.matan_real_derivative_abs1:0	395	30
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:18391:4:HAS_BOUNDED_VARIATION_AFFINITY_EQ:0	395	11
@@ -3686,6 +3691,7 @@ Multivariate/convex.ml	@binding:Multivariate/convex.ml:16479:4:CONTINUOUS_MIDPOI
 Multivariate/lpspaces.ml	@binding:Multivariate/lpspaces.ml:1348:4:LSPACE_DOMINATED_CONVERGENCE:0	259	16
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:10192:4:MEASURABLE_ON_PREIMAGE_ORTHANT_LE:0	259	32
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:10239:4:MEASURABLE_ON_PREIMAGE_ORTHANT_LT:0	259	32
+Probability/independence.ml	@binding:Probability/independence.ml:297:4:FINITE_UNION_BOUNDED_BY_INFSUM:0	259	23
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:98:4:LEADSTO_thm2a:0	259	14
 Examples/doomsday.ml	@binding:Examples/doomsday.ml:340:4:WITHIN_CENTURY:0	258	7
 Examples/gcdrecurrence.ml	@binding:Examples/gcdrecurrence.ml:110:4:GCD_MERSENNE:0	258	15
@@ -4446,6 +4452,7 @@ Library/products.ml	@binding:Library/products.ml:203:4:CONG_NPRODUCT:0	184	14
 Library/products.ml	@binding:Library/products.ml:421:4:IPRODUCT_CLAUSES_NUMSEG:0	184	9
 Library/products.ml	@binding:Library/products.ml:728:4:PRODUCT_CLAUSES_NUMSEG:0	184	9
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:1400:4:VSUM_CLAUSES_NUMSEG:0	184	9
+Probability/independence.ml	@binding:Probability/independence.ml:349:4:PROB_COUNTABLE_UNION_ZERO:0	184	23
 Unity/mk_ensures.ml	@binding:Unity/mk_ensures.ml:217:4:APPEND_lemma03:0	184	9
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:2121:4:LEADSTO2_thm0:0	184	16
 iterate.ml	@binding:iterate.ml:1897:4:CONG_NSUM:0	184	13
@@ -4801,6 +4808,7 @@ Multivariate/paths.ml	@binding:Multivariate/paths.ml:21370:4:FINITE_COMPONENTS_P
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:31051:4:BOREL_INDUCT_COMPACT_ALT:0	160	10
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:5180:4:BOUNDED_SUMS_IMAGES:0	160	25
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:2159:4:LINEAR_COMPOSE_CMUL:0	160	7
+Probability/random_variables.ml	@binding:Probability/random_variables.ml:291:4:RV_LIMIT_GT_EQ:0	160	20
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:2123:4:BOUNDED_SUMS_IMAGES:0	160	25
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:1285:4:LEADSTO_thm28:0	160	12
 lists.ml	@binding:lists.ml:727:4:MONO_ALL2:0	160	14
@@ -5040,6 +5048,7 @@ Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:2627:4:EXTEND_MAP_AFFIN
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:12530:4:FUBINI_SIMPLE_CONVEX_STRONG:0	142	22
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:12555:4:FUBINI_SIMPLE_OPEN_STRONG:0	142	22
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:26216:4:COMPLETE_HAUSDIST_UNIV:0	142	15
+Probability/independence.ml	@binding:Probability/independence.ml:509:4:TAIL_INFSUM_TENDS_TO_ZERO:0	142	25
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:1915:4:LEADSTO2Imply_1:0	142	5
 Examples/cooper.ml	@binding:Examples/cooper.ml:995:4:INT_DIVIDES_NUM:0	141	10
 Examples/gcdrecurrence.ml	@binding:Examples/gcdrecurrence.ml:167:4:FIB_EQ_1:0	141	3
@@ -5100,6 +5109,7 @@ Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:1979:4:POSITI
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:1705:4:VSUM_SWAP:0	138	11
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:5008:4:SPAN_BREAKDOWN_EQ:0	138	8
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:6105:4:LINEAR_EQ_STDBASIS:0	138	24
+Probability/independence.ml	@binding:Probability/independence.ml:930:4:PRODUCT_ONE_MINUS_TENDS_TO_ZERO:0	138	28
 calc_rat.ml	@binding:calc_rat.ml:43:4:RAT_LEMMA3:0	138	13
 Examples/reduct.ml	@binding:Examples/reduct.ml:336:4:BOUND_SN:0	137	12
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:530:4:Taylor_interval.derivative_compose_log:0	137	11
@@ -5222,6 +5232,7 @@ Library/products.ml	@binding:Library/products.ml:569:4:IPRODUCT_CLOSED_NONEMPTY:
 Library/products.ml	@binding:Library/products.ml:888:4:PRODUCT_CLOSED_NONEMPTY:0	132	10
 Library/transc.ml	@binding:Library/transc.ml:1105:4:SIN_NEGLEMMA:0	132	11
 Library/words.ml	@binding:Library/words.ml:855:4:WORD_OF_BITS_AS_WORD_FINITE:0	132	11
+Probability/independence.ml	@binding:Probability/independence.ml:650:4:INDEP_COMPL_INTERS_NUMSEG_BOTH:0	132	1
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:3494:4:LEADSTO_thm35:0	132	15
 Examples/prog.ml	@binding:Examples/prog.ml:136:4:SEM_SEQ:0	131	14
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:411:4:Multivariate_taylor.diff_imp_real_diff:0	131	11
@@ -6090,6 +6101,7 @@ Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:6177:4:INVERTIBLE_TRANS
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:701:4:NORM_LT_SQUARE_ALT:0	90	8
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:9127:4:MATRIX_MUL_RCANCEL:0	90	7
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:9701:4:DOT_CAUCHY_SCHWARZ_EQUAL:0	90	10
+Probability/random_variables.ml	@binding:Probability/random_variables.ml:544:4:PROB_CONTINUITY_FROM_BELOW:0	90	17
 100/bernoulli.ml	@binding:100/bernoulli.ml:270:0:__miz3_expression_270_0:0	89	9
 100/cantor.ml	@binding:100/cantor.ml:87:4:CANTOR_JOHNSTONE:0	89	10
 Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:859:4:impex:0	89	14
@@ -6686,6 +6698,7 @@ Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:5639:4:LOWDIM_EXPAND_DI
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:6717:4:DOT_ROWVECTOR_COLUMNVECTOR:0	69	20
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:9887:4:BETWEEN_1:0	69	9
 Permutation/permuted.ml	@binding:Permutation/permuted.ml:33:4:PERMUTED_SYM:0	69	16
+Probability/independence.ml	@binding:Probability/independence.ml:995:4:TAIL_UNION_PROB_ONE:0	69	12
 Unity/mk_ensures.ml	@binding:Unity/mk_ensures.ml:694:4:ENSURES_cor7:0	69	12
 arith.ml	@binding:arith.ml:1175:13:MOD_MULT:0	69	2
 cart.ml	@binding:cart.ml:227:4:PASTECART_FST_SND:0	69	17
@@ -7287,6 +7300,7 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:9868:4:BOUNDED_HALFSP
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:4777:4:SPAN_EMPTY:0	53	8
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:5387:4:INDEPENDENT_SPAN_BOUND:0	53	7
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:9290:4:MATRIX_TRANSP_MULTIPLE_INV_LEFT:0	53	4
+Probability/independence.ml	@binding:Probability/independence.ml:1072:4:SECOND_BOREL_CANTELLI:0	53	16
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:6138:4:BOUNDED_HALFSPACE_LE:0	53	22
 calc_rat.ml	@binding:calc_rat.ml:195:12:__miz3_local_8390:0	53	7
 100/transcendence.ml	@binding:100/transcendence.ml:11061:4:coprimes_sharing_root:0	52	8
@@ -7750,6 +7764,7 @@ Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:6492:4:LINEAR_INJECTIVE
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:9282:4:MATRIX_INV_MULTIPLE_TRANP_LEFT:0	43	4
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:9373:4:IDEMPOTENT_MATRIX_MUL_RINV:0	43	3
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:9440:4:INFNORM_EQ_0:0	43	9
+Probability/independence.ml	@binding:Probability/independence.ml:899:4:NONNEG_PARTIAL_SUMS_UNBOUNDED:0	43	9
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:11403:4:HOMEOMORPHIC_PCROSS_SING:0	43	4
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:862:4:LIMPT_SEQUENTIAL_INJ:0	43	2
 Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:1035:4:UNLESS_cor22:0	43	11
@@ -12710,6 +12725,7 @@ Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:6894:4:MATRIX_FULL_LINE
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:9457:4:INFNORM_SUB:0	10	4
 Probability/measure.ml	@binding:Probability/measure.ml:1678:4:HAHN_DECOMPOSITION:0	10	1
 Probability/measure.ml	@binding:Probability/measure.ml:1964:4:ABSOLUTELY_CONTINUOUS_SUBSET:0	10	1
+Probability/random_variables.ml	@binding:Probability/random_variables.ml:810:4:JOINT_RECTANGLE_IN_EVENTS:0	10	1
 RichterHilbertAxiomGeometry/HilbertAxiom_read.ml	@binding:RichterHilbertAxiomGeometry/HilbertAxiom_read.ml:1991:4:CongRightImpliesRight:0	10	4
 RichterHilbertAxiomGeometry/HilbertAxiom_read.ml	@binding:RichterHilbertAxiomGeometry/HilbertAxiom_read.ml:322:4:ExistsNewPointOnLine:0	10	4
 RichterHilbertAxiomGeometry/TarskiAxiomGeometry_read.ml	@binding:RichterHilbertAxiomGeometry/TarskiAxiomGeometry_read.ml:100:4:Baaa_THM:0	10	3
@@ -13757,6 +13773,10 @@ Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:9984:4:MIDPOINT_SYM:0	8
 Permutation/morelist.ml	@binding:Permutation/morelist.ml:158:4:MEM_COUNT:0	8	4
 Permutation/permuted.ml	@binding:Permutation/permuted.ml:132:4:PERMUTED_LIST_UNIQ:0	8	3
 Permutation/qsort.ml	@binding:Permutation/qsort.ml:87:4:LENGTH_QSORT:0	8	4
+Probability/independence.ml	@binding:Probability/independence.ml:598:4:INDEP_COMPL_SINGLE_INTER:0	8	3
+Probability/random_variables.ml	@binding:Probability/random_variables.ml:112:4:RV_PREIMAGE_GT:0	8	1
+Probability/random_variables.ml	@binding:Probability/random_variables.ml:127:4:RV_PREIMAGE_REAL_INTERVAL:0	8	1
+Probability/random_variables.ml	@binding:Probability/random_variables.ml:97:4:RV_PREIMAGE_GE:0	8	1
 RichterHilbertAxiomGeometry/HilbertAxiom_read.ml	@binding:RichterHilbertAxiomGeometry/HilbertAxiom_read.ml:1427:4:IntervalSymmetry:0	8	3
 RichterHilbertAxiomGeometry/HilbertAxiom_read.ml	@binding:RichterHilbertAxiomGeometry/HilbertAxiom_read.ml:1431:4:SegmentSymmetry:0	8	3
 RichterHilbertAxiomGeometry/HilbertAxiom_read.ml	@binding:RichterHilbertAxiomGeometry/HilbertAxiom_read.ml:1916:4:SupplementImpliesAngle:0	8	3
@@ -14307,6 +14327,7 @@ Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:5512:4:BASIS_HAS_SIZE_U
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:9067:4:TRANSP_MATRIX_INV:0	7	3
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:9501:4:INFNORM_POS_LT:0	7	5
 Probability/measure.ml	@binding:Probability/measure.ml:1198:4:NOT_POSITIVE_HAS_NEG_INV:0	7	3
+Probability/random_variables.ml	@binding:Probability/random_variables.ml:500:4:INCREASING_UNION_DECOMP:0	7	1
 RichterHilbertAxiomGeometry/HilbertAxiom_read.ml	@binding:RichterHilbertAxiomGeometry/HilbertAxiom_read.ml:257:4:IN_PlaneComplement:0	7	3
 RichterHilbertAxiomGeometry/Topology.ml	@binding:RichterHilbertAxiomGeometry/Topology.ml:104:4:ExistsTopology:0	7	4
 RichterHilbertAxiomGeometry/Topology.ml	@binding:RichterHilbertAxiomGeometry/Topology.ml:1344:4:InteriorUniv:0	7	3
@@ -14953,7 +14974,9 @@ Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:9467:4:REAL_ABS_INFNORM
 Multivariate/wlog.ml	@binding:Multivariate/wlog.ml:256:4:INJECTIVE_PAD2D3D:0	6	2
 Permutation/morelist.ml	@binding:Permutation/morelist.ml:254:4:LIST_UNIQ_LIST_OF_SET:0	6	4
 Permutation/qsort.ml	@binding:Permutation/qsort.ml:79:4:QSORT_PERMUTED:0	6	3
+Probability/independence.ml	@binding:Probability/independence.ml:372:4:PROB_COUNTABLE_INTER_ONE:0	6	2
 Probability/measure.ml	@binding:Probability/measure.ml:1181:4:POSITIVE_SET_MONOTONE:0	6	1
+Probability/random_variables.ml	@binding:Probability/random_variables.ml:521:4:INCREASING_A0_DISJOINT_DIFFS:0	6	1
 Quaternions/qanal.hl	@binding:Quaternions/qanal.hl:209:4:LIM_NULL_QUAT_RMUL_BOUNDED:0	6	2
 Quaternions/qanal.hl	@binding:Quaternions/qanal.hl:446:4:CONTINUOUS_HX_DROP:0	6	2
 Quaternions/quaternion.hl	@binding:Quaternions/quaternion.hl:1239:4:QUAT_NORM_VSUM_SUM_RE:0	6	2
@@ -15632,6 +15655,7 @@ Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:99:4:DOT_1:0	5	3
 Multivariate/wlog_examples.ml	@binding:Multivariate/wlog_examples.ml:230:4:TRUONG_OPPOSITE_THM:0	5	1
 Multivariate/wlog_examples.ml	@binding:Multivariate/wlog_examples.ml:385:4:IN_AFFSIGN_TRANSLATION:0	5	2
 Permutation/permutation.ml	@binding:Permutation/permutation.ml:55:4:PERMUTATION_LIST_UNIQ:0	5	3
+Probability/random_variables.ml	@binding:Probability/random_variables.ml:487:4:INCREASING_MONO:0	5	1
 RichterHilbertAxiomGeometry/HilbertAxiom_read.ml	@binding:RichterHilbertAxiomGeometry/HilbertAxiom_read.ml:1929:4:RightImpliesAngle:0	5	3
 RichterHilbertAxiomGeometry/Topology.ml	@binding:RichterHilbertAxiomGeometry/Topology.ml:181:4:OpenInTopspace:0	5	3
 RichterHilbertAxiomGeometry/Topology.ml	@binding:RichterHilbertAxiomGeometry/Topology.ml:195:4:OPEN_IN_TOPSPACE:0	5	3
@@ -16498,10 +16522,12 @@ Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:4523:4:DROPOUT_0:0	4	3
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:4590:4:LINEAR_DROPOUT:0	4	3
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:4631:4:SUBSPACE_0:0	4	3
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:4830:4:SPAN_INC:0	4	2
+Probability/independence.ml	@binding:Probability/independence.ml:870:4:PRODUCT_ONE_MINUS_LE_EXP_NEG:0	4	3
 Probability/measure.ml	@binding:Probability/measure.ml:1003:4:NEGATIVE_SET_EMPTY:0	4	1
 Probability/measure.ml	@binding:Probability/measure.ml:1627:4:SUP_POSITIVE_MEASURE_BOUNDED:0	4	4
 Probability/measure.ml	@binding:Probability/measure.ml:357:4:PROB_COMPL_IN_EVENTS:0	4	2
 Probability/measure.ml	@binding:Probability/measure.ml:996:4:POSITIVE_SET_EMPTY:0	4	1
+Probability/random_variables.ml	@binding:Probability/random_variables.ml:623:4:PROB_CONTINUITY_FROM_ABOVE:0	4	3
 Quaternions/qanal.hl	@binding:Quaternions/qanal.hl:136:4:LIM_QUAT_POW:0	4	2
 Quaternions/qanal.hl	@binding:Quaternions/qanal.hl:233:4:LIM_QUAT_RE_UBOUND:0	4	2
 Quaternions/qanal.hl	@binding:Quaternions/qanal.hl:243:4:LIM_IM1_UBOUND:0	4	2
@@ -17560,6 +17586,7 @@ Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:9447:4:INFNORM_0:0	3	3
 Probability/measure.ml	@binding:Probability/measure.ml:1931:4:JORDAN_DECOMPOSITION:0	3	2
 Probability/measure.ml	@binding:Probability/measure.ml:566:4:PROB_UNION_3:0	3	2
 Probability/measure.ml	@binding:Probability/measure.ml:721:4:BAYES_THEOREM:0	3	3
+Probability/random_variables.ml	@binding:Probability/random_variables.ml:276:4:RANDOM_VARIABLE_GT_SUFFICIENT:0	3	1
 QBF/qbf.ml	@binding:QBF/qbf.ml:552:4:FORALL_SIMP2:0	3	2
 RichterHilbertAxiomGeometry/Topology.ml	@binding:RichterHilbertAxiomGeometry/Topology.ml:116:4:topology_tybij_th:0	3	2
 RichterHilbertAxiomGeometry/Topology.ml	@binding:RichterHilbertAxiomGeometry/Topology.ml:1340:4:InteriorEmpty:0	3	2
@@ -19995,6 +20022,12 @@ Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:4236:4:LINEAR_SNDCART:0
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:6930:4:RANK_0:0	2	2
 Multivariate/wlog.ml	@binding:Multivariate/wlog.ml:154:12:__miz3_local_7471:0	2	2
 Multivariate/wlog_examples.ml	@binding:Multivariate/wlog_examples.ml:300:4:AFFSIGN_INJECTIVE_LINEAR_IMAGE:0	2	2
+Probability/independence.ml	@binding:Probability/independence.ml:113:4:LIMSUP_EVENTS_ALT:0	2	1
+Probability/independence.ml	@binding:Probability/independence.ml:134:4:COND_PROB_SELF:0	2	2
+Probability/independence.ml	@binding:Probability/independence.ml:152:4:INDEP_EVENTS_COND_PROB:0	2	2
+Probability/independence.ml	@binding:Probability/independence.ml:177:4:LIMSUP_EVENTS_IN_EVENTS:0	2	2
+Probability/independence.ml	@binding:Probability/independence.ml:274:4:FINITE_UNION_CONVERGENCE:0	2	2
+Probability/independence.ml	@binding:Probability/independence.ml:76:4:INDEP_EVENTS_PROB_ONE:0	2	2
 Probability/measure.ml	@binding:Probability/measure.ml:161:4:BOREL_IN_SIGMA_ALGEBRA:0	2	2
 Probability/measure.ml	@binding:Probability/measure.ml:1877:4:HAHN_POS_SET_WORKS:0	2	1
 Probability/measure.ml	@binding:Probability/measure.ml:540:4:PROB_UNION:0	2	2
@@ -20002,6 +20035,10 @@ Probability/measure.ml	@binding:Probability/measure.ml:59:4:SIGMA_ALGEBRA_INTER:
 Probability/measure.ml	@binding:Probability/measure.ml:650:4:PROB_DIFF:0	2	1
 Probability/measure.ml	@binding:Probability/measure.ml:73:4:SIGMA_ALGEBRA_DIFF:0	2	2
 Probability/measure.ml	@binding:Probability/measure.ml:750:4:PROB_TOTAL_TWO:0	2	1
+Probability/random_variables.ml	@binding:Probability/random_variables.ml:18:4:RANDOM_VARIABLE_CONST:0	2	1
+Probability/random_variables.ml	@binding:Probability/random_variables.ml:234:4:RANDOM_VARIABLE_BOREL_MEASURABLE_COMPOSE:0	2	2
+Probability/random_variables.ml	@binding:Probability/random_variables.ml:453:4:PROB_FINITE_SUBADDITIVE:0	2	2
+Probability/random_variables.ml	@binding:Probability/random_variables.ml:55:4:RV_PREIMAGE_LT_EQ_UNIONS:0	2	2
 Quaternions/qanal.hl	@binding:Quaternions/qanal.hl:37:4:UNIFORM_LIM_QUAT_MUL:0	2	2
 Quaternions/quaternion.hl	@binding:Quaternions/quaternion.hl:1164:4:IN_SEGMENT_HX:0	2	1
 Quaternions/quaternion.hl	@binding:Quaternions/quaternion.hl:1260:4:QUAT_NORM_VSUM_BOUND_SUBSET:0	2	2
@@ -29813,6 +29850,23 @@ Multivariate/wlog_examples.ml	@binding:Multivariate/wlog_examples.ml:468:4:AFF_L
 Multivariate/wlog_examples.ml	@binding:Multivariate/wlog_examples.ml:485:4:NOT_COPLANAR_NOT_COLLINEAR:0	1	1
 Multivariate/wlog_examples.ml	@binding:Multivariate/wlog_examples.ml:726:4:THEOREM:0	1	1
 Permutation/permutation.ml	@binding:Permutation/permutation.ml:51:4:PERMUTATION_NIL:0	1	1
+Probability/independence.ml	@binding:Probability/independence.ml:144:4:COND_PROB_INTER:0	1	1
+Probability/independence.ml	@binding:Probability/independence.ml:14:4:INDEP_EVENTS_SYM:0	1	1
+Probability/independence.ml	@binding:Probability/independence.ml:19:4:INDEP_EVENTS_EMPTY:0	1	1
+Probability/independence.ml	@binding:Probability/independence.ml:202:4:LIMSUP_SUBSET_TAIL:0	1	1
+Probability/independence.ml	@binding:Probability/independence.ml:211:4:TAIL_UNION_DECREASING:0	1	1
+Probability/independence.ml	@binding:Probability/independence.ml:219:4:COUNTABLE_GSPEC_NUM:0	1	1
+Probability/independence.ml	@binding:Probability/independence.ml:226:4:TAIL_UNION_IN_EVENTS:0	1	1
+Probability/independence.ml	@binding:Probability/independence.ml:243:4:UNIONS_IMAGE_NUMSEG_FULL:0	1	1
+Probability/independence.ml	@binding:Probability/independence.ml:254:4:PROB_FINITE_SUBADDITIVE':0	1	1
+Probability/independence.ml	@binding:Probability/independence.ml:25:4:INDEP_EVENTS_SPACE:0	1	1
+Probability/independence.ml	@binding:Probability/independence.ml:264:4:PROB_CONTINUITY_FROM_BELOW':0	1	1
+Probability/independence.ml	@binding:Probability/independence.ml:33:4:INDEP_EVENTS_COMPL:0	1	1
+Probability/independence.ml	@binding:Probability/independence.ml:438:4:UNIONS_GEQ_SHIFT:0	1	1
+Probability/independence.ml	@binding:Probability/independence.ml:50:4:INDEP_EVENTS_COMPL_BOTH:0	1	1
+Probability/independence.ml	@binding:Probability/independence.ml:589:4:INTERS_IMAGE_NUMSEG_SUC:0	1	1
+Probability/independence.ml	@binding:Probability/independence.ml:62:4:INDEP_EVENTS_PROB_ZERO:0	1	1
+Probability/independence.ml	@binding:Probability/independence.ml:862:4:INDEP_COMPL_INTERS_NUMSEG:0	1	1
 Probability/measure.ml	@binding:Probability/measure.ml:103:4:SIGMA_ALGEBRA_INTERS_FINITE:0	1	1
 Probability/measure.ml	@binding:Probability/measure.ml:1083:4:IMAGE_NUMSEG_IN_EVENTS:0	1	1
 Probability/measure.ml	@binding:Probability/measure.ml:127:4:SIGMA_ALGEBRA_INTERS_COUNTABLE:0	1	1
@@ -29852,6 +29906,23 @@ Probability/measure.ml	@binding:Probability/measure.ml:84:4:SIGMA_ALGEBRA_UNIONS
 Probability/measure.ml	@binding:Probability/measure.ml:883:4:SIGNED_MEASURE_EMPTY:0	1	1
 Probability/measure.ml	@binding:Probability/measure.ml:91:4:INTERS_COMPL_UNIONS:0	1	1
 Probability/measure.ml	@binding:Probability/measure.ml:972:4:SIGNED_MEASURE_DIFF:0	1	1
+Probability/random_variables.ml	@binding:Probability/random_variables.ml:170:4:RV_PREIMAGE_REAL_OPEN:0	1	1
+Probability/random_variables.ml	@binding:Probability/random_variables.ml:195:4:RANDOM_VARIABLE_PREIMAGE_BOREL_IN:0	1	1
+Probability/random_variables.ml	@binding:Probability/random_variables.ml:257:4:RANDOM_VARIABLE_CONTINUOUS_MAP_COMPOSE:0	1	1
+Probability/random_variables.ml	@binding:Probability/random_variables.ml:385:4:RANDOM_VARIABLE_NEG:0	1	1
+Probability/random_variables.ml	@binding:Probability/random_variables.ml:395:4:RANDOM_VARIABLE_SCALE:0	1	1
+Probability/random_variables.ml	@binding:Probability/random_variables.ml:411:4:PROB_INDEXED_UNION_IN_EVENTS:0	1	1
+Probability/random_variables.ml	@binding:Probability/random_variables.ml:422:4:PROB_INDEXED_INTER_IN_EVENTS:0	1	1
+Probability/random_variables.ml	@binding:Probability/random_variables.ml:435:4:PROB_FINITE_INDEXED_UNION_IN_EVENTS:0	1	1
+Probability/random_variables.ml	@binding:Probability/random_variables.ml:731:4:DISTRIBUTION_IN_EVENTS:0	1	1
+Probability/random_variables.ml	@binding:Probability/random_variables.ml:741:4:DISTRIBUTION_POS:0	1	1
+Probability/random_variables.ml	@binding:Probability/random_variables.ml:749:4:DISTRIBUTION_LE_1:0	1	1
+Probability/random_variables.ml	@binding:Probability/random_variables.ml:757:4:DISTRIBUTION_UNIV:0	1	1
+Probability/random_variables.ml	@binding:Probability/random_variables.ml:763:4:DISTRIBUTION_EMPTY:0	1	1
+Probability/random_variables.ml	@binding:Probability/random_variables.ml:768:4:DISTRIBUTION_MONO:0	1	1
+Probability/random_variables.ml	@binding:Probability/random_variables.ml:79:4:RV_PREIMAGE_LE:0	1	1
+Probability/random_variables.ml	@binding:Probability/random_variables.ml:833:4:JOINT_DISTRIBUTION_SYM:0	1	1
+Probability/random_variables.ml	@binding:Probability/random_variables.ml:85:4:RV_PREIMAGE_LT:0	1	1
 Quaternions/misc.hl	@binding:Quaternions/misc.hl:37:4:VECTOR_EQ_1:0	1	1
 Quaternions/misc.hl	@binding:Quaternions/misc.hl:41:4:VECTOR_EQ_2:0	1	1
 Quaternions/misc.hl	@binding:Quaternions/misc.hl:45:4:VECTOR_EQ_3:0	1	1
@@ -40194,6 +40265,8 @@ Permutation/nummax.ml	@binding:Permutation/nummax.ml:70:4:MAXL_LE:0	0	0
 Permutation/nummax.ml	@binding:Permutation/nummax.ml:75:4:LT_MAXL:0	0	0
 Permutation/nummax.ml	@binding:Permutation/nummax.ml:80:4:LE_MAXL:0	0	0
 Permutation/nummax.ml	@binding:Permutation/nummax.ml:85:4:MEM_MAXL:0	0	0
+Probability/independence.ml	@binding:Probability/independence.ml:425:4:REAL_LE_SEQUENTIALLY:0	0	0
+Probability/random_variables.ml	@binding:Probability/random_variables.ml:144:4:REAL_OPEN_COUNTABLE_UNION_REAL_INTERVAL:0	0	0
 Quaternions/qanal.hl	@binding:Quaternions/qanal.hl:13:4:QUAT_SQNORM_MUL:0	0	0
 Quaternions/qanal.hl	@binding:Quaternions/qanal.hl:142:4:LIM_QUAT_LMUL:0	0	0
 Quaternions/qanal.hl	@binding:Quaternions/qanal.hl:146:4:LIM_QUAT_RMUL:0	0	0
