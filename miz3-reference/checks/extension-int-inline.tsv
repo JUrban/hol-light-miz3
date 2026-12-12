@@ -426,6 +426,7 @@
 @binding:int.ml:2012:4:INT_DIVIDES_LCM_GCD:0	checked
 @binding:int.ml:2022:4:INT_LCM_DIVIDES:0	checked
 @binding:int.ml:2033:4:INT_LCM:0	checked
+@binding:int.ml:2058:12:__miz3_local_89769:0	checked
 @binding:int.ml:2074:4:NUM_OF_INT_OF_NUM:0	checked
 @binding:int.ml:2078:4:INT_OF_NUM_OF_INT:0	checked
 @binding:int.ml:2083:4:NUM_OF_INT:0	checked
@@ -435,6 +436,9 @@
 @binding:int.ml:2120:4:num_congruent:0	checked
 @binding:int.ml:2139:23:__miz3_local_92863:0	checked
 @binding:int.ml:2195:14:__miz3_local_95237:0	checked
+@binding:int.ml:2240:26:__miz3_local_97329:0	checked
+@binding:int.ml:2247:27:__miz3_local_97546:0	checked
+@binding:int.ml:2255:30:__miz3_local_97819:0	checked
 @binding:int.ml:2327:4:BINARY_INDUCT:0	checked
 @binding:int.ml:2334:4:NUM_CASES_BINARY:0	checked
 @binding:int.ml:2338:4:num_WF_DOWN:0	checked

@@ -31435,6 +31435,7 @@ int.ml	@binding:int.ml:1706:4:INT_CONG_DIV2:0	1	1
 int.ml	@binding:int.ml:1736:4:INT_REM_2_NEG:0	1	1
 int.ml	@binding:int.ml:1939:4:WF_INT_MEASURE_2:0	1	1
 int.ml	@binding:int.ml:2022:4:INT_LCM_DIVIDES:0	1	1
+int.ml	@binding:int.ml:2058:12:__miz3_local_89769:0	1	1
 int.ml	@binding:int.ml:217:4:INT_IMAGE:0	1	1
 int.ml	@binding:int.ml:227:4:FORALL_INT_CASES:0	1	1
 int.ml	@binding:int.ml:231:4:EXISTS_INT_CASES:0	1	1
@@ -32565,7 +32566,9 @@ wf.ml	@binding:wf.ml:60:4:WF_DHAIN_TRANSITIVE:0	1	1
 100/fourier.ml	@binding:100/fourier.ml:834:4:trigonometric_set:0	0	0
 100/fourier.ml	@binding:100/fourier.ml:844:4:TRIGONOMETRIC_SET_EVEN:0	0	0
 100/fourier.ml	@binding:100/fourier.ml:85:4:SQUARE_INTEGRABLE_LMUL:0	0	0
+100/fourier.ml	@binding:100/fourier.ml:906:15:__miz3_local_42416:0	0	0
 100/fourier.ml	@binding:100/fourier.ml:90:4:SQUARE_INTEGRABLE_RMUL:0	0	0
+100/fourier.ml	@binding:100/fourier.ml:947:15:__miz3_local_44476:0	0	0
 100/fourier.ml	@binding:100/fourier.ml:95:4:SQUARE_INTEGRABLE_IMP_ABSOLUTELY_INTEGRABLE_PRODUCT:0	0	0
 100/green.ml	@binding:100/green.ml:146:4:HAS_DERIVATIVE_CNJ:0	0	0
 100/green.ml	@binding:100/green.ml:1497:4:HAS_DERIVATIVE_CX_DROP:0	0	0
@@ -32607,6 +32610,7 @@ wf.ml	@binding:wf.ml:60:4:WF_DHAIN_TRANSITIVE:0	1	1
 100/green.ml	@binding:100/green.ml:376:4:INV_CEXP_II:0	0	0
 100/green.ml	@binding:100/green.ml:385:4:POLAR_CEXP_SIMPLIFY:0	0	0
 100/green.ml	@binding:100/green.ml:415:4:CEXP_2PII:0	0	0
+100/green.ml	@binding:100/green.ml:4180:27:__miz3_local_195173:0	0	0
 100/green.ml	@binding:100/green.ml:420:4:CEXP_0II:0	0	0
 100/green.ml	@binding:100/green.ml:430:4:NORM_CPOW_COMPLEX:0	0	0
 100/green.ml	@binding:100/green.ml:4455:4:COMPLEX_GREEN:0	0	0

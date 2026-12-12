@@ -1,0 +1,17 @@
+{
+  "files": {
+    "100/fourier.ml": "200dd7a4d8274bcea5dbeac7eb025d085fb6f4e819be105b3a30015a381dca0e"
+  },
+  "loads": [
+    "100/fourier.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Multivariate/lpspaces.ml"
+  ],
+  "restored_original_first_need_chain": [
+    "Multivariate/lpspaces.ml",
+    "Multivariate/realanalysis.ml"
+  ],
+  "original_source_sha256": "66657afda38fe46533e68f630f6d251e6ddbe588dd387eab0683372f86a54648"
+}

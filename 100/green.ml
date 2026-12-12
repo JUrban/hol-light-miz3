@@ -13763,7 +13763,7 @@ let COMPLEX_GREEN_ALT = prove
                    wirtinger_dbar f z)`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   (* Local lemma: Gauss-Green for globally C^1 functions *)
-  let complex_green_univ = prove
+  let complex_green_univ = Miz3_inline.prove
    (`!f:complex->complex g.
           f differentiable_on (:complex) /\
           (!h. (\z. frechet_derivative f (at z) h) continuous_on (:complex)) /\
@@ -13777,146 +13777,956 @@ let COMPLEX_GREEN_ALT = prove
               integral (:complex)
                 (\z. Cx(Re(winding_number(g,z))) *
                      wirtinger_dbar f z)`,
-  REPEAT GEN_TAC THEN STRIP_TAC THEN
-  (* Step 1: wirtinger_dbar f is continuous with bounded support *)
-  SUBGOAL_THEN
-    `(\z. wirtinger_dbar (f:complex->complex) z) continuous_on (:complex)`
-    ASSUME_TAC THENL
-   [MATCH_MP_TAC WIRTINGER_DBAR_CONTINUOUS THEN ASM_REWRITE_TAC[];
-    ALL_TAC] THEN
-  SUBGOAL_THEN
-    `bounded (support (+) (wirtinger_dbar (f:complex->complex)) (:complex))`
-    ASSUME_TAC THENL
-   [MATCH_MP_TAC WIRTINGER_DBAR_BOUNDED_SUPPORT THEN ASM_REWRITE_TAC[];
-    ALL_TAC] THEN
-  (* Step 2: The Cauchy transform inverts dbar *)
-  SUBGOAL_THEN
-    `!w. integral (:complex)
-           (\z. wirtinger_dbar (f:complex->complex) z / (z - w)) =
-         --(Cx pi * f w)` ASSUME_TAC THENL
-   [GEN_TAC THEN MATCH_MP_TAC CAUCHY_TRANSFORM_INVERTS_DBAR THEN
-    ASM_REWRITE_TAC[];
-    ALL_TAC] THEN
-  (* Step 3: Cx(Re(wn))*dbar f integrable + f path integrable *)
-  SUBGOAL_THEN
-    `(\z. Cx(Re(winding_number(g:real^1->complex,z))) *
-          wirtinger_dbar (f:complex->complex) z) integrable_on (:complex)`
-    ASSUME_TAC THENL
-   [MATCH_MP_TAC INTEGRABLE_WINDING_DBAR_PRODUCT THEN ASM_REWRITE_TAC[];
-    ALL_TAC] THEN
-  SUBGOAL_THEN `(f:complex->complex) path_integrable_on g` ASSUME_TAC THENL
-   [MATCH_MP_TAC PATH_INTEGRABLE_CONTINUOUS_ABSOLUTELY_CONTINUOUS THEN
-    CONJ_TAC THENL
-     [MATCH_MP_TAC CONTINUOUS_ON_SUBSET THEN
-      EXISTS_TAC `(:complex)` THEN REWRITE_TAC[SUBSET_UNIV] THEN
-      MATCH_MP_TAC DIFFERENTIABLE_IMP_CONTINUOUS_ON THEN ASM_REWRITE_TAC[];
-      ASM_REWRITE_TAC[]];
-    ALL_TAC] THEN
-  CONJ_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
-  CONJ_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
-  (* Step 4: The key equation from Fubini + Cauchy transform *)
-  SUBGOAL_THEN
-    `--(Cx pi) * path_integral g (f:complex->complex) =
-     integral (:complex)
-       (\z. wirtinger_dbar f z *
-            path_integral g (\w. Cx(&1) / (z - w)))` ASSUME_TAC THENL
-   [SUBGOAL_THEN
-      `path_integral g (\w. --(Cx pi) * (f:complex->complex) w) =
-       --(Cx pi) * path_integral g f` ASSUME_TAC THENL
-     [MATCH_MP_TAC PATH_INTEGRAL_COMPLEX_LMUL THEN ASM_REWRITE_TAC[];
-      ALL_TAC] THEN
-    SUBGOAL_THEN
-      `path_integral g
-         (\w. integral (:complex)
-                (\z. wirtinger_dbar (f:complex->complex) z / (z - w))) =
-       integral (:complex)
-         (\z. wirtinger_dbar f z *
-              path_integral g (\w. Cx(&1) / (z - w)))` ASSUME_TAC THENL
-     [MATCH_MP_TAC FUBINI_PATH_AREA THEN
-      RULE_ASSUM_TAC(REWRITE_RULE[ETA_AX]) THEN
-      REWRITE_TAC[ETA_AX] THEN ASM_REWRITE_TAC[];
-      ALL_TAC] THEN
-    SUBGOAL_THEN
-      `(\w. integral (:complex)
-              (\z. wirtinger_dbar (f:complex->complex) z / (z - w))) =
-       (\w. --(Cx pi) * f w)` ASSUME_TAC THENL
-     [REWRITE_TAC[FUN_EQ_THM] THEN GEN_TAC THEN
-      ASM_REWRITE_TAC[COMPLEX_MUL_LNEG];
-      ALL_TAC] THEN
-    ASM_MESON_TAC[];
-    ALL_TAC] THEN
-  (* Step 5: Combine Fubini equation with winding number *)
-  SUBGOAL_THEN
-    `--(Cx pi) * path_integral g (f:complex->complex) =
-     --(Cx(&2) * Cx pi * ii) *
-     integral (:complex)
-       (\z. Cx(Re(winding_number(g:real^1->complex,z))) *
-            wirtinger_dbar f z)` ASSUME_TAC THENL
-   [ASM_REWRITE_TAC[] THEN
-    SUBGOAL_THEN
-      `integral (:complex)
-         (\z. wirtinger_dbar (f:complex->complex) z *
-              path_integral g (\w. Cx(&1) / (z - w))) =
-       integral (:complex)
-         (\z. wirtinger_dbar f z *
-              (--(Cx(&2) * Cx pi * ii *
-                  Cx(Re(winding_number(g:real^1->complex,z))))))`
-      SUBST1_TAC THENL
-     [MATCH_MP_TAC INTEGRAL_SPIKE THEN
-      EXISTS_TAC `path_image(g:real^1->complex)` THEN
-      CONJ_TAC THENL
-       [ASM_MESON_TAC[NEGLIGIBLE_ABSOLUTELY_CONTINUOUS_PATH_IMAGE]; ALL_TAC] THEN
-      X_GEN_TAC `z:complex` THEN REWRITE_TAC[IN_DIFF; IN_UNIV] THEN
-      DISCH_TAC THEN AP_TERM_TAC THEN
-      SUBGOAL_THEN
-        `path_integral g (\w. Cx(&1) / (z - w)) =
-         --(Cx(&2) * Cx pi * ii * winding_number(g:real^1->complex,z))`
-        SUBST1_TAC THENL
-       [MP_TAC(ISPECL [`g:real^1->complex`; `z:complex`]
-          HAS_PATH_INTEGRAL_WINDING_NUMBER_AC) THEN
-        ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
-        FIRST_ASSUM(ASSUME_TAC o MATCH_MP HAS_PATH_INTEGRAL_INTEGRABLE) THEN
-        FIRST_ASSUM(ASSUME_TAC o MATCH_MP PATH_INTEGRAL_UNIQUE) THEN
-        SUBGOAL_THEN
-          `(\w:complex. Cx(&1) / (z - w)) =
-           (\w. --(Cx(&1) / (w - z)))` SUBST1_TAC THENL
-         [REWRITE_TAC[FUN_EQ_THM; complex_div; COMPLEX_MUL_LID] THEN
-          X_GEN_TAC `w:complex` THEN
-          GEN_REWRITE_TAC (LAND_CONV o ONCE_DEPTH_CONV)
-            [GSYM COMPLEX_NEG_SUB] THEN
-          REWRITE_TAC[COMPLEX_INV_NEG];
-          ALL_TAC] THEN
-        ASM_SIMP_TAC[PATH_INTEGRAL_NEG] THEN
-        ASM_REWRITE_TAC[] THEN SIMPLE_COMPLEX_ARITH_TAC;
-        ALL_TAC] THEN
-      REPEAT AP_TERM_TAC THEN
-      REWRITE_TAC[GSYM REAL; real] THEN
-      SUBGOAL_THEN
-        `complex_integer(winding_number(g:real^1->complex,z))` MP_TAC THENL
-       [MATCH_MP_TAC INTEGER_WINDING_NUMBER THEN
-        ASM_MESON_TAC[ABSOLUTELY_CONTINUOUS_IMP_PATH]; ALL_TAC] THEN
-      REWRITE_TAC[complex_integer] THEN SIMP_TAC[];
-      ALL_TAC] THEN
-    SUBGOAL_THEN
-      `(\z. wirtinger_dbar (f:complex->complex) z *
-            (--(Cx(&2) * Cx pi * ii *
-                Cx(Re(winding_number(g:real^1->complex,z)))))) =
-       (\z. --(Cx(&2) * Cx pi * ii) *
-            (Cx(Re(winding_number(g,z))) * wirtinger_dbar f z))`
-      SUBST1_TAC THENL
-     [REWRITE_TAC[FUN_EQ_THM] THEN GEN_TAC THEN SIMPLE_COMPLEX_ARITH_TAC;
-      ALL_TAC] THEN
-    ASM_SIMP_TAC[INTEGRAL_COMPLEX_LMUL];
-    ALL_TAC] THEN
-  (* Step 6: Derive the goal from the key equation using complex field *)
-  MP_TAC CX_2PII_NZ THEN MP_TAC CX_PI_NZ THEN
-  UNDISCH_TAC
-    `--(Cx pi) * path_integral g (f:complex->complex) =
-     --(Cx(&2) * Cx pi * ii) *
-     integral (:complex)
-       (\z. Cx(Re(winding_number(g:real^1->complex,z))) *
-            wirtinger_dbar f z)` THEN
-  REWRITE_TAC[CX_INV] THEN CONV_TAC COMPLEX_FIELD) in
+  ("@binding:100/green.ml:4180:27:__miz3_local_195173:0", {miz|!f g.
+    f differentiable_on (:real^2) /\
+    (!h. (\z. frechet_derivative f (at z) h) continuous_on (:real^2)) /\
+    bounded (support vector_add f (:real^2)) /\
+    g absolutely_continuous_on closed_interval [vec 0,vec 1] /\
+    pathfinish g = pathstart g
+    ==> (\z.
+             complex_mul (Cx (Re (winding_number (g,z))))
+             (wirtinger_dbar f z)) integrable_on
+        (:real^2) /\
+        f path_integrable_on g /\
+        complex_mul (complex_div (Cx (real_inv (real_of_num 2))) ii)
+        (path_integral g f) =
+        integral (:real^2)
+        (\z.
+             complex_mul (Cx (Re (winding_number (g,z))))
+             (wirtinger_dbar f z)) [1]
+proof
+  !g f.
+      f differentiable_on (:real^2) /\
+      (!h. (\z. frechet_derivative f (at z) h) continuous_on (:real^2)) /\
+      bounded (support vector_add f (:real^2)) /\
+      g absolutely_continuous_on closed_interval [vec 0,vec 1] /\
+      pathfinish g = pathstart g
+      ==> (\z.
+               complex_mul (Cx (Re (winding_number (g,z))))
+               (wirtinger_dbar f z)) integrable_on
+          (:real^2) /\
+          f path_integrable_on g /\
+          complex_mul (complex_div (Cx (real_inv (real_of_num 2))) ii)
+          (path_integral g f) =
+          integral (:real^2)
+          (\z.
+               complex_mul (Cx (Re (winding_number (g,z))))
+               (wirtinger_dbar f z)) [2]
+  proof
+    let g be real^1->real^2;
+    let f be real^2->real^2;
+    pathfinish g = pathstart g
+    ==> g absolutely_continuous_on closed_interval [vec 0,vec 1]
+    ==> bounded (support vector_add f (:real^2))
+    ==> (!h. (\z. frechet_derivative f (at z) h) continuous_on (:real^2))
+    ==> f differentiable_on (:real^2)
+    ==> (\z. complex_mul (Cx (Re (winding_number (g,z)))) (wirtinger_dbar f z)) integrable_on
+    (:real^2) /\
+    f path_integrable_on g /\
+    complex_mul (complex_div (Cx (real_inv (real_of_num 2))) ii)
+    (path_integral g f) =
+    integral (:real^2)
+    (\z. complex_mul (Cx (Re (winding_number (g,z)))) (wirtinger_dbar f z)) [3]
+    proof
+      assume pathfinish g = pathstart g [4];
+      assume (g absolutely_continuous_on closed_interval [vec 0,vec 1]) [5];
+      assume bounded (support vector_add f (:real^2)) [6];
+      assume !h.
+                 (\z. frechet_derivative f (at z) h) continuous_on
+                 (:real^2) [7];
+      assume f differentiable_on (:real^2) [8];
+      (\z. wirtinger_dbar f z) continuous_on (:real^2) [9]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC WIRTINGER_DBAR_CONTINUOUS),8,7,6,5,4,7;
+      (\z. wirtinger_dbar f z) continuous_on (:real^2)
+      ==> (\z.
+               complex_mul (Cx (Re (winding_number (g,z))))
+               (wirtinger_dbar f z)) integrable_on
+          (:real^2) /\
+          f path_integrable_on g /\
+          complex_mul (complex_div (Cx (real_inv (real_of_num 2))) ii)
+          (path_integral g f) =
+          integral (:real^2)
+          (\z.
+               complex_mul (Cx (Re (winding_number (g,z))))
+               (wirtinger_dbar f z)) [10]
+      proof
+        assume (\z. wirtinger_dbar f z) continuous_on (:real^2) [11];
+        f differentiable_on (:real^2) /\
+        bounded (support vector_add f (:real^2)) [12]
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),8,7,6,5,4,11;
+        bounded (support vector_add (wirtinger_dbar f) (:real^2)) [13]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC WIRTINGER_DBAR_BOUNDED_SUPPORT),8,7,6,5,4,11,12;
+        bounded (support vector_add (wirtinger_dbar f) (:real^2))
+        ==> (\z.
+                 complex_mul (Cx (Re (winding_number (g,z))))
+                 (wirtinger_dbar f z)) integrable_on
+            (:real^2) /\
+            f path_integrable_on g /\
+            complex_mul
+            (complex_div (Cx (real_inv (real_of_num 2))) ii)
+            (path_integral g f) =
+            integral (:real^2)
+            (\z.
+                 complex_mul (Cx (Re (winding_number (g,z))))
+                 (wirtinger_dbar f z)) [14]
+        proof
+          assume bounded
+                 (support vector_add (wirtinger_dbar f) (:real^2)) [15];
+          !w.
+              integral (:real^2)
+              (\z. complex_div (wirtinger_dbar f z) (vector_sub z w)) =
+              vector_neg (complex_mul (Cx pi) (f w)) [16]
+          proof
+            let w be real^2;
+            f differentiable_on (:real^2) /\
+            (!h.
+                 (\z. frechet_derivative f (at z) h) continuous_on
+                 (:real^2)) /\
+            bounded (support vector_add f (:real^2)) [17]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),8,7,6,5,4,11,15;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC CAUCHY_TRANSFORM_INVERTS_DBAR),8,7,6,5,4,11,15,17;
+          (!w.
+               integral (:real^2)
+               (\z. complex_div (wirtinger_dbar f z) (vector_sub z w)) =
+               vector_neg (complex_mul (Cx pi) (f w)))
+          ==> (\z.
+                   complex_mul (Cx (Re (winding_number (g,z))))
+                   (wirtinger_dbar f z)) integrable_on
+              (:real^2) /\
+              f path_integrable_on g /\
+              complex_mul
+              (complex_div (Cx (real_inv (real_of_num 2))) ii)
+              (path_integral g f) =
+              integral (:real^2)
+              (\z.
+                   complex_mul (Cx (Re (winding_number (g,z))))
+                   (wirtinger_dbar f z)) [18]
+          proof
+            assume !w.
+                       integral (:real^2)
+                       (\z.
+                            complex_div (wirtinger_dbar f z)
+                            (vector_sub z w)) =
+                       vector_neg (complex_mul (Cx pi) (f w)) [19];
+            (\z. wirtinger_dbar f z) continuous_on (:real^2) /\
+            bounded (support vector_add (wirtinger_dbar f) (:real^2)) /\
+            g absolutely_continuous_on closed_interval [vec 0,vec 1] /\
+            pathfinish g = pathstart g [20]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),8,7,6,5,4,11,15,19;
+            (\z.
+                 complex_mul (Cx (Re (winding_number (g,z))))
+                 (wirtinger_dbar f z)) integrable_on
+            (:real^2) [21]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC INTEGRABLE_WINDING_DBAR_PRODUCT),8,7,6,5,4,11,15,19,20;
+            (\z.
+                 complex_mul (Cx (Re (winding_number (g,z))))
+                 (wirtinger_dbar f z)) integrable_on
+            (:real^2)
+            ==> (\z.
+                     complex_mul (Cx (Re (winding_number (g,z))))
+                     (wirtinger_dbar f z)) integrable_on
+                (:real^2) /\
+                f path_integrable_on g /\
+                complex_mul
+                (complex_div (Cx (real_inv (real_of_num 2))) ii)
+                (path_integral g f) =
+                integral (:real^2)
+                (\z.
+                     complex_mul (Cx (Re (winding_number (g,z))))
+                     (wirtinger_dbar f z)) [22]
+            proof
+              assume (\z.
+                          complex_mul (Cx (Re (winding_number (g,z))))
+                          (wirtinger_dbar f z)) integrable_on
+                     (:real^2) [23];
+              f continuous_on (:real^2) [24]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC DIFFERENTIABLE_IMP_CONTINUOUS_ON),8,7,6,5,4,11,15,19,23,8;
+              f continuous_on (:real^2) /\
+              path_image g SUBSET (:real^2) [25]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSET_UNIV]),8,7,6,5,4,11,15,19,23,24;
+              ?s. f continuous_on s /\ path_image g SUBSET s [26]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "(:complex)")),8,7,6,5,4,11,15,19,23,25;
+              f continuous_on path_image g [27]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC CONTINUOUS_ON_SUBSET),8,7,6,5,4,11,15,19,23,26;
+              (f continuous_on path_image g /\
+              g absolutely_continuous_on closed_interval [vec 0,vec 1]) [28]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),8,7,6,5,4,11,15,19,23,27,5;
+              f path_integrable_on g [29]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC PATH_INTEGRABLE_CONTINUOUS_ABSOLUTELY_CONTINUOUS),8,7,6,5,4,11,15,19,23,28;
+              f path_integrable_on g
+              ==> (\z.
+                       complex_mul (Cx (Re (winding_number (g,z))))
+                       (wirtinger_dbar f z)) integrable_on
+                  (:real^2) /\
+                  f path_integrable_on g /\
+                  complex_mul
+                  (complex_div (Cx (real_inv (real_of_num 2))) ii)
+                  (path_integral g f) =
+                  integral (:real^2)
+                  (\z.
+                       complex_mul (Cx (Re (winding_number (g,z))))
+                       (wirtinger_dbar f z)) [30]
+              proof
+                assume f path_integrable_on g [31];
+                path_integral g
+                (\w. complex_mul (vector_neg (Cx pi)) (f w)) =
+                complex_mul (vector_neg (Cx pi)) (path_integral g f) [32]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC PATH_INTEGRAL_COMPLEX_LMUL),8,7,6,5,4,11,15,19,23,31,31;
+                path_integral g
+                (\w. complex_mul (vector_neg (Cx pi)) (f w)) =
+                complex_mul (vector_neg (Cx pi)) (path_integral g f)
+                ==> complex_mul (vector_neg (Cx pi))
+                    (path_integral g f) =
+                    integral (:real^2)
+                    (\z.
+                         complex_mul (wirtinger_dbar f z)
+                         (path_integral g
+                         (\w.
+                              complex_div (Cx (real_of_num 1))
+                              (vector_sub z w)))) [33]
+                proof
+                  assume path_integral g
+                         (\w. complex_mul (vector_neg (Cx pi)) (f w)) =
+                         complex_mul (vector_neg (Cx pi))
+                         (path_integral g f) [34];
+                  path_integral g
+                  (\w. complex_mul (vector_neg (Cx pi)) (f w)) =
+                  complex_mul (vector_neg (Cx pi)) (path_integral g f)
+                  ==> f path_integrable_on g
+                  ==> (\z.
+                           complex_mul (Cx (Re (winding_number (g,z))))
+                           (wirtinger_dbar f z)) integrable_on
+                      (:real^2)
+                  ==> (!w.
+                           integral (:real^2)
+                           (\z.
+                                complex_div (wirtinger_dbar f z)
+                                (vector_sub z w)) =
+                           vector_neg (complex_mul (Cx pi) (f w)))
+                  ==> bounded
+                      (support vector_add (wirtinger_dbar f) (:real^2))
+                  ==> wirtinger_dbar f continuous_on (:real^2)
+                  ==> (\z. wirtinger_dbar f z) continuous_on (:real^2) /\
+                      bounded
+                      (support vector_add (\z. wirtinger_dbar f z)
+                      (:real^2)) /\
+                      g absolutely_continuous_on
+                      closed_interval [vec 0,vec 1] /\
+                      pathfinish g = pathstart g [35]
+                  proof
+                    assume path_integral g
+                           (\w. complex_mul (vector_neg (Cx pi)) (f w)) =
+                           complex_mul (vector_neg (Cx pi))
+                           (path_integral g f) [36];
+                    assume f path_integrable_on g [37];
+                    assume (\z.
+                                complex_mul
+                                (Cx (Re (winding_number (g,z))))
+                                (wirtinger_dbar f z)) integrable_on
+                           (:real^2) [38];
+                    assume !w.
+                               integral (:real^2)
+                               (\z.
+                                    complex_div (wirtinger_dbar f z)
+                                    (vector_sub z w)) =
+                               vector_neg (complex_mul (Cx pi) (f w)) [39];
+                    assume bounded
+                           (support vector_add (wirtinger_dbar f)
+                           (:real^2)) [40];
+                    assume wirtinger_dbar f continuous_on (:real^2) [41];
+                    wirtinger_dbar f continuous_on (:real^2) /\
+                    bounded
+                    (support vector_add (wirtinger_dbar f) (:real^2)) /\
+                    g absolutely_continuous_on
+                    closed_interval [vec 0,vec 1] /\
+                    pathfinish g = pathstart g [42]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),8,7,6,5,4,41,40,39,38,37,36;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [ETA_AX]),8,7,6,5,4,41,40,39,38,37,36,42;
+                  (\z. wirtinger_dbar f z) continuous_on (:real^2) /\
+                  bounded
+                  (support vector_add (\z. wirtinger_dbar f z)
+                  (:real^2)) /\
+                  g absolutely_continuous_on
+                  closed_interval [vec 0,vec 1] /\
+                  pathfinish g = pathstart g [43]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [ETA_AX])),8,7,6,5,4,11,15,19,23,31,34,35;
+                  path_integral g
+                  (\w.
+                       integral (:real^2)
+                       (\z.
+                            complex_div (wirtinger_dbar f z)
+                            (vector_sub z w))) =
+                  integral (:real^2)
+                  (\z.
+                       complex_mul (wirtinger_dbar f z)
+                       (path_integral g
+                       (\w.
+                            complex_div (Cx (real_of_num 1))
+                            (vector_sub z w)))) [44]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC FUBINI_PATH_AREA),8,7,6,5,4,11,15,19,23,31,34,43;
+                  path_integral g
+                  (\w.
+                       integral (:real^2)
+                       (\z.
+                            complex_div (wirtinger_dbar f z)
+                            (vector_sub z w))) =
+                  integral (:real^2)
+                  (\z.
+                       complex_mul (wirtinger_dbar f z)
+                       (path_integral g
+                       (\w.
+                            complex_div (Cx (real_of_num 1))
+                            (vector_sub z w))))
+                  ==> complex_mul (vector_neg (Cx pi))
+                      (path_integral g f) =
+                      integral (:real^2)
+                      (\z.
+                           complex_mul (wirtinger_dbar f z)
+                           (path_integral g
+                           (\w.
+                                complex_div (Cx (real_of_num 1))
+                                (vector_sub z w)))) [45]
+                  proof
+                    assume path_integral g
+                           (\w.
+                                integral (:real^2)
+                                (\z.
+                                     complex_div (wirtinger_dbar f z)
+                                     (vector_sub z w))) =
+                           integral (:real^2)
+                           (\z.
+                                complex_mul (wirtinger_dbar f z)
+                                (path_integral g
+                                (\w.
+                                     complex_div (Cx (real_of_num 1))
+                                     (vector_sub z w)))) [46];
+                    !x.
+                        integral (:real^2)
+                        (\z.
+                             complex_div (wirtinger_dbar f z)
+                             (vector_sub z x)) =
+                        complex_mul (vector_neg (Cx pi)) (f x) [47]
+                    proof
+                      let x be real^2;
+                    qed
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [COMPLEX_MUL_LNEG]),8,7,6,5,4,11,15,19,23,31,34,46;
+                    (\w.
+                         integral (:real^2)
+                         (\z.
+                              complex_div (wirtinger_dbar f z)
+                              (vector_sub z w))) =
+                    (\w. complex_mul (vector_neg (Cx pi)) (f w)) [48]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FUN_EQ_THM]),8,7,6,5,4,11,15,19,23,31,34,46,47;
+                    (\w.
+                         integral (:real^2)
+                         (\z.
+                              complex_div (wirtinger_dbar f z)
+                              (vector_sub z w))) =
+                    (\w. complex_mul (vector_neg (Cx pi)) (f w))
+                    ==> complex_mul (vector_neg (Cx pi))
+                        (path_integral g f) =
+                        integral (:real^2)
+                        (\z.
+                             complex_mul (wirtinger_dbar f z)
+                             (path_integral g
+                             (\w.
+                                  complex_div (Cx (real_of_num 1))
+                                  (vector_sub z w)))) [49]
+                    proof
+                      assume (\w.
+                                  integral (:real^2)
+                                  (\z.
+                                       complex_div (wirtinger_dbar f z)
+                                       (vector_sub z w))) =
+                             (\w.
+                                  complex_mul (vector_neg (Cx pi))
+                                  (f w)) [50];
+                    qed
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),8,7,6,5,4,11,15,19,23,31,34,46,50;
+                  qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "(\\w. integral (:complex)\n              (\\z. wirtinger_dbar (f:complex->complex) z / (z - w))) =\n       (\\w. --(Cx pi) * f w)")
+  ASSUME_TAC),8,7,6,5,4,11,15,19,23,31,34,46,48,49;
+                qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "path_integral g\n         (\\w. integral (:complex)\n                (\\z. wirtinger_dbar (f:complex->complex) z / (z - w))) =\n       integral (:complex)\n         (\\z. wirtinger_dbar f z *\n              path_integral g (\\w. Cx(&1) / (z - w)))")
+  ASSUME_TAC),8,7,6,5,4,11,15,19,23,31,34,44,45;
+                complex_mul (vector_neg (Cx pi)) (path_integral g f) =
+                integral (:real^2)
+                (\z.
+                     complex_mul (wirtinger_dbar f z)
+                     (path_integral g
+                     (\w.
+                          complex_div (Cx (real_of_num 1))
+                          (vector_sub z w)))) [51] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "path_integral g (\\w. --(Cx pi) * (f:complex->complex) w) =\n       --(Cx pi) * path_integral g f")
+  ASSUME_TAC),8,7,6,5,4,11,15,19,23,31,32,33;
+                complex_mul (vector_neg (Cx pi)) (path_integral g f) =
+                integral (:real^2)
+                (\z.
+                     complex_mul (wirtinger_dbar f z)
+                     (path_integral g
+                     (\w.
+                          complex_div (Cx (real_of_num 1))
+                          (vector_sub z w))))
+                ==> complex_mul
+                    (complex_div (Cx (real_inv (real_of_num 2))) ii)
+                    (path_integral g f) =
+                    integral (:real^2)
+                    (\z.
+                         complex_mul (Cx (Re (winding_number (g,z))))
+                         (wirtinger_dbar f z)) [52]
+                proof
+                  assume complex_mul (vector_neg (Cx pi))
+                         (path_integral g f) =
+                         integral (:real^2)
+                         (\z.
+                              complex_mul (wirtinger_dbar f z)
+                              (path_integral g
+                              (\w.
+                                   complex_div (Cx (real_of_num 1))
+                                   (vector_sub z w)))) [53];
+                  negligible (path_image g) [54]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [NEGLIGIBLE_ABSOLUTELY_CONTINUOUS_PATH_IMAGE]),8,7,6,5,4,11,15,19,23,31,53;
+                  !z.
+                      z IN (:real^2) DIFF path_image g
+                      ==> (\z.
+                               complex_mul (wirtinger_dbar f z)
+                               (vector_neg
+                               (complex_mul (Cx (real_of_num 2))
+                               (complex_mul (Cx pi)
+                               (complex_mul ii
+                               (Cx (Re (winding_number (g,z)))))))))
+                          z =
+                          (\z.
+                               complex_mul (wirtinger_dbar f z)
+                               (path_integral g
+                               (\w.
+                                    complex_div (Cx (real_of_num 1))
+                                    (vector_sub z w))))
+                          z [55]
+                  proof
+                    let z be real^2;
+                    ~(z IN path_image g)
+                    ==> complex_mul (wirtinger_dbar f z)
+                        (vector_neg
+                        (complex_mul (Cx (real_of_num 2))
+                        (complex_mul (Cx pi)
+                        (complex_mul ii
+                        (Cx (Re (winding_number (g,z)))))))) =
+                        complex_mul (wirtinger_dbar f z)
+                        (path_integral g
+                        (\w.
+                             complex_div (Cx (real_of_num 1))
+                             (vector_sub z w))) [56]
+                    proof
+                      assume ~(z IN path_image g) [57];
+                      ((\w.
+                            complex_div (Cx (real_of_num 1))
+                            (vector_sub w z)) has_path_integral
+                       complex_mul (Cx (real_of_num 2))
+                       (complex_mul (Cx pi)
+                       (complex_mul ii (winding_number (g,z)))))
+                      g
+                      ==> path_integral g
+                          (\w.
+                               complex_div (Cx (real_of_num 1))
+                               (vector_sub z w)) =
+                          vector_neg
+                          (complex_mul (Cx (real_of_num 2))
+                          (complex_mul (Cx pi)
+                          (complex_mul ii (winding_number (g,z))))) [58]
+                      proof
+                        assume ((\w.
+                                     complex_div (Cx (real_of_num 1))
+                                     (vector_sub w z)) has_path_integral
+                                complex_mul (Cx (real_of_num 2))
+                                (complex_mul (Cx pi)
+                                (complex_mul ii (winding_number (g,z)))))
+                               g [59];
+                        (\w.
+                             complex_div (Cx (real_of_num 1))
+                             (vector_sub w z)) path_integrable_on
+                        g
+                        ==> path_integral g
+                            (\w.
+                                 complex_div (Cx (real_of_num 1))
+                                 (vector_sub z w)) =
+                            vector_neg
+                            (complex_mul (Cx (real_of_num 2))
+                            (complex_mul (Cx pi)
+                            (complex_mul ii (winding_number (g,z))))) [60]
+                        proof
+                          assume (\w.
+                                      complex_div (Cx (real_of_num 1))
+                                      (vector_sub w z)) path_integrable_on
+                                 g [61];
+                          path_integral g
+                          (\w.
+                               complex_div (Cx (real_of_num 1))
+                               (vector_sub w z)) =
+                          complex_mul (Cx (real_of_num 2))
+                          (complex_mul (Cx pi)
+                          (complex_mul ii (winding_number (g,z))))
+                          ==> path_integral g
+                              (\w.
+                                   complex_div (Cx (real_of_num 1))
+                                   (vector_sub z w)) =
+                              vector_neg
+                              (complex_mul (Cx (real_of_num 2))
+                              (complex_mul (Cx pi)
+                              (complex_mul ii (winding_number (g,z))))) [62]
+                          proof
+                            assume path_integral g
+                                   (\w.
+                                        complex_div
+                                        (Cx (real_of_num 1))
+                                        (vector_sub w z)) =
+                                   complex_mul (Cx (real_of_num 2))
+                                   (complex_mul (Cx pi)
+                                   (complex_mul ii
+                                   (winding_number (g,z)))) [63];
+                            !w.
+                                complex_inv (vector_sub z w) =
+                                vector_neg
+                                (complex_inv (vector_sub w z)) [64]
+                            proof
+                              let w be real^2;
+                              complex_inv (vector_neg (vector_sub w z)) =
+                              vector_neg (complex_inv (vector_sub w z)) [65]
+                                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [COMPLEX_INV_NEG]),8,7,6,5,4,11,15,19,23,31,53,57,59,61,63;
+                            qed
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (GEN_REWRITE_TAC ((o) LAND_CONV ONCE_DEPTH_CONV) [GSYM COMPLEX_NEG_SUB]),8,7,6,5,4,11,15,19,23,31,53,57,59,61,63,65;
+                            !x.
+                                complex_inv (vector_sub z x) =
+                                vector_neg
+                                (complex_inv (vector_sub x z)) [66]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "w:complex")),8,7,6,5,4,11,15,19,23,31,53,57,59,61,63,64;
+                            (\w.
+                                 complex_div (Cx (real_of_num 1))
+                                 (vector_sub z w)) =
+                            (\w.
+                                 vector_neg
+                                 (complex_div (Cx (real_of_num 1))
+                                 (vector_sub w z))) [67]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FUN_EQ_THM; complex_div; COMPLEX_MUL_LID]),8,7,6,5,4,11,15,19,23,31,53,57,59,61,63,66;
+                            path_integral g
+                            (\w.
+                                 vector_neg
+                                 (complex_div (Cx (real_of_num 1))
+                                 (vector_sub w z))) =
+                            vector_neg
+                            (complex_mul (Cx (real_of_num 2))
+                            (complex_mul (Cx pi)
+                            (complex_mul ii (winding_number (g,z))))) [68]
+                              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [PATH_INTEGRAL_NEG]),8,7,6,5,4,11,15,19,23,31,53,57,59,61,63;
+                          qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "(\\w:complex. Cx(&1) / (z - w)) =\n           (\\w. --(Cx(&1) / (w - z)))")
+  SUBST1_TAC),8,7,6,5,4,11,15,19,23,31,53,57,59,61,63,67,68;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP PATH_INTEGRAL_UNIQUE))),8,7,6,5,4,11,15,19,23,31,53,57,59,61,62;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP HAS_PATH_INTEGRAL_INTEGRABLE))),8,7,6,5,4,11,15,19,23,31,53,57,59,60;
+                      (g absolutely_continuous_on
+                       closed_interval [vec 0,vec 1] /\
+                       pathfinish g = pathstart g /\
+                       ~(z IN path_image g)
+                       ==> ((\w.
+                                 complex_div (Cx (real_of_num 1))
+                                 (vector_sub w z)) has_path_integral
+                            complex_mul (Cx (real_of_num 2))
+                            (complex_mul (Cx pi)
+                            (complex_mul ii (winding_number (g,z)))))
+                           g)
+                      ==> path_integral g
+                          (\w.
+                               complex_div (Cx (real_of_num 1))
+                               (vector_sub z w)) =
+                          vector_neg
+                          (complex_mul (Cx (real_of_num 2))
+                          (complex_mul (Cx pi)
+                          (complex_mul ii (winding_number (g,z))))) [69]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),8,7,6,5,4,11,15,19,23,31,53,57,58;
+                      path_integral g
+                      (\w.
+                           complex_div (Cx (real_of_num 1))
+                           (vector_sub z w)) =
+                      vector_neg
+                      (complex_mul (Cx (real_of_num 2))
+                      (complex_mul (Cx pi)
+                      (complex_mul ii (winding_number (g,z))))) [70]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL [parse_term "g:real^1->complex"; parse_term "z:complex"]
+     HAS_PATH_INTEGRAL_WINDING_NUMBER_AC)),8,7,6,5,4,11,15,19,23,31,53,57,69;
+                      path g /\
+                      pathfinish g = pathstart g /\
+                      ~(z IN path_image g) [71]
+                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [ABSOLUTELY_CONTINUOUS_IMP_PATH]),8,7,6,5,4,11,15,19,23,31,53,57;
+                      complex_integer (winding_number (g,z)) [72]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC INTEGER_WINDING_NUMBER),8,7,6,5,4,11,15,19,23,31,53,57,71;
+                      integer (Re (winding_number (g,z))) /\
+                      Im (winding_number (g,z)) = (real_of_num 0)
+                      ==> Im (winding_number (g,z)) = (real_of_num 0) [73]
+                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (SIMP_TAC []),8,7,6,5,4,11,15,19,23,31,53,57;
+                      complex_integer (winding_number (g,z))
+                      ==> Im (winding_number (g,z)) = (real_of_num 0) [74]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [complex_integer]),8,7,6,5,4,11,15,19,23,31,53,57,73;
+                      Im (winding_number (g,z)) = (real_of_num 0) [75]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term "complex_integer(winding_number(g:real^1->complex,z))") MP_TAC),8,7,6,5,4,11,15,19,23,31,53,57,72,74;
+                      Cx (Re (winding_number (g,z))) =
+                      winding_number (g,z) [76]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM REAL; real]),8,7,6,5,4,11,15,19,23,31,53,57,75;
+                      vector_neg
+                      (complex_mul (Cx (real_of_num 2))
+                      (complex_mul (Cx pi)
+                      (complex_mul ii (Cx (Re (winding_number (g,z))))))) =
+                      vector_neg
+                      (complex_mul (Cx (real_of_num 2))
+                      (complex_mul (Cx pi)
+                      (complex_mul ii (winding_number (g,z))))) [77]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPEAT AP_TERM_TAC),8,7,6,5,4,11,15,19,23,31,53,57,76;
+                      vector_neg
+                      (complex_mul (Cx (real_of_num 2))
+                      (complex_mul (Cx pi)
+                      (complex_mul ii (Cx (Re (winding_number (g,z))))))) =
+                      path_integral g
+                      (\w.
+                           complex_div (Cx (real_of_num 1))
+                           (vector_sub z w)) [78] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "path_integral g (\\w. Cx(&1) / (z - w)) =\n         --(Cx(&2) * Cx pi * ii * winding_number(g:real^1->complex,z))")
+  SUBST1_TAC),8,7,6,5,4,11,15,19,23,31,53,57,70,77;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (AP_TERM_TAC),8,7,6,5,4,11,15,19,23,31,53,57,78;
+                  qed
+                    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_DIFF; IN_UNIV])),8,7,6,5,4,11,15,19,23,31,53,56;
+                  !x.
+                      x IN (:real^2) DIFF path_image g
+                      ==> (\z.
+                               complex_mul (wirtinger_dbar f z)
+                               (vector_neg
+                               (complex_mul (Cx (real_of_num 2))
+                               (complex_mul (Cx pi)
+                               (complex_mul ii
+                               (Cx (Re (winding_number (g,z)))))))))
+                          x =
+                          (\z.
+                               complex_mul (wirtinger_dbar f z)
+                               (path_integral g
+                               (\w.
+                                    complex_div (Cx (real_of_num 1))
+                                    (vector_sub z w))))
+                          x [79]
+                    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "z:complex"))),8,7,6,5,4,11,15,19,23,31,53,55;
+                  negligible (path_image g) /\
+                  (!x.
+                       x IN (:real^2) DIFF path_image g
+                       ==> (\z.
+                                complex_mul (wirtinger_dbar f z)
+                                (vector_neg
+                                (complex_mul (Cx (real_of_num 2))
+                                (complex_mul (Cx pi)
+                                (complex_mul ii
+                                (Cx (Re (winding_number (g,z)))))))))
+                           x =
+                           (\z.
+                                complex_mul (wirtinger_dbar f z)
+                                (path_integral g
+                                (\w.
+                                     complex_div (Cx (real_of_num 1))
+                                     (vector_sub z w))))
+                           x) [80]
+                    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC)),8,7,6,5,4,11,15,19,23,31,53,54,79;
+                  ?s.
+                      negligible s /\
+                      (!x.
+                           x IN (:real^2) DIFF s
+                           ==> (\z.
+                                    complex_mul (wirtinger_dbar f z)
+                                    (vector_neg
+                                    (complex_mul (Cx (real_of_num 2))
+                                    (complex_mul (Cx pi)
+                                    (complex_mul ii
+                                    (Cx (Re (winding_number (g,z)))))))))
+                               x =
+                               (\z.
+                                    complex_mul (wirtinger_dbar f z)
+                                    (path_integral g
+                                    (\w.
+                                         complex_div
+                                         (Cx (real_of_num 1))
+                                         (vector_sub z w))))
+                               x) [81]
+                    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "path_image(g:real^1->complex)"))),8,7,6,5,4,11,15,19,23,31,53,80;
+                  integral (:real^2)
+                  (\z.
+                       complex_mul (wirtinger_dbar f z)
+                       (path_integral g
+                       (\w.
+                            complex_div (Cx (real_of_num 1))
+                            (vector_sub z w)))) =
+                  integral (:real^2)
+                  (\z.
+                       complex_mul (wirtinger_dbar f z)
+                       (vector_neg
+                       (complex_mul (Cx (real_of_num 2))
+                       (complex_mul (Cx pi)
+                       (complex_mul ii
+                       (Cx (Re (winding_number (g,z))))))))) [82]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC INTEGRAL_SPIKE),8,7,6,5,4,11,15,19,23,31,53,81;
+                  !x.
+                      complex_mul (wirtinger_dbar f x)
+                      (vector_neg
+                      (complex_mul (Cx (real_of_num 2))
+                      (complex_mul (Cx pi)
+                      (complex_mul ii (Cx (Re (winding_number (g,x)))))))) =
+                      complex_mul
+                      (vector_neg
+                      (complex_mul (Cx (real_of_num 2))
+                      (complex_mul (Cx pi) ii)))
+                      (complex_mul (Cx (Re (winding_number (g,x))))
+                      (wirtinger_dbar f x)) [83]
+                  proof
+                    let x be real^2;
+                  qed
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (SIMPLE_COMPLEX_ARITH_TAC),8,7,6,5,4,11,15,19,23,31,53;
+                  (\z.
+                       complex_mul (wirtinger_dbar f z)
+                       (vector_neg
+                       (complex_mul (Cx (real_of_num 2))
+                       (complex_mul (Cx pi)
+                       (complex_mul ii
+                       (Cx (Re (winding_number (g,z))))))))) =
+                  (\z.
+                       complex_mul
+                       (vector_neg
+                       (complex_mul (Cx (real_of_num 2))
+                       (complex_mul (Cx pi) ii)))
+                       (complex_mul (Cx (Re (winding_number (g,z))))
+                       (wirtinger_dbar f z))) [84]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FUN_EQ_THM]),8,7,6,5,4,11,15,19,23,31,53,83;
+                  integral (:real^2)
+                  (\z.
+                       complex_mul
+                       (vector_neg
+                       (complex_mul (Cx (real_of_num 2))
+                       (complex_mul (Cx pi) ii)))
+                       (complex_mul (Cx (Re (winding_number (g,z))))
+                       (wirtinger_dbar f z))) =
+                  complex_mul
+                  (vector_neg
+                  (complex_mul (Cx (real_of_num 2))
+                  (complex_mul (Cx pi) ii)))
+                  (integral (:real^2)
+                  (\z.
+                       complex_mul (Cx (Re (winding_number (g,z))))
+                       (wirtinger_dbar f z))) [85]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [INTEGRAL_COMPLEX_LMUL]),8,7,6,5,4,11,15,19,23,31,53;
+                  integral (:real^2)
+                  (\z.
+                       complex_mul (wirtinger_dbar f z)
+                       (vector_neg
+                       (complex_mul (Cx (real_of_num 2))
+                       (complex_mul (Cx pi)
+                       (complex_mul ii
+                       (Cx (Re (winding_number (g,z))))))))) =
+                  complex_mul
+                  (vector_neg
+                  (complex_mul (Cx (real_of_num 2))
+                  (complex_mul (Cx pi) ii)))
+                  (integral (:real^2)
+                  (\z.
+                       complex_mul (Cx (Re (winding_number (g,z))))
+                       (wirtinger_dbar f z))) [86] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "(\\z. wirtinger_dbar (f:complex->complex) z *\n            (--(Cx(&2) * Cx pi * ii *\n                Cx(Re(winding_number(g:real^1->complex,z)))))) =\n       (\\z. --(Cx(&2) * Cx pi * ii) *\n            (Cx(Re(winding_number(g,z))) * wirtinger_dbar f z))")
+  SUBST1_TAC),8,7,6,5,4,11,15,19,23,31,53,84,85;
+                  integral (:real^2)
+                  (\z.
+                       complex_mul (wirtinger_dbar f z)
+                       (path_integral g
+                       (\w.
+                            complex_div (Cx (real_of_num 1))
+                            (vector_sub z w)))) =
+                  complex_mul
+                  (vector_neg
+                  (complex_mul (Cx (real_of_num 2))
+                  (complex_mul (Cx pi) ii)))
+                  (integral (:real^2)
+                  (\z.
+                       complex_mul (Cx (Re (winding_number (g,z))))
+                       (wirtinger_dbar f z))) [87] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "integral (:complex)\n         (\\z. wirtinger_dbar (f:complex->complex) z *\n              path_integral g (\\w. Cx(&1) / (z - w))) =\n       integral (:complex)\n         (\\z. wirtinger_dbar f z *\n              (--(Cx(&2) * Cx pi * ii *\n                  Cx(Re(winding_number(g:real^1->complex,z))))))")
+  SUBST1_TAC),8,7,6,5,4,11,15,19,23,31,53,82,86;
+                  complex_mul (vector_neg (Cx pi)) (path_integral g f) =
+                  complex_mul
+                  (vector_neg
+                  (complex_mul (Cx (real_of_num 2))
+                  (complex_mul (Cx pi) ii)))
+                  (integral (:real^2)
+                  (\z.
+                       complex_mul (Cx (Re (winding_number (g,z))))
+                       (wirtinger_dbar f z))) [88]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),8,7,6,5,4,11,15,19,23,31,53,87;
+                  complex_mul (vector_neg (Cx pi)) (path_integral g f) =
+                  complex_mul
+                  (vector_neg
+                  (complex_mul (Cx (real_of_num 2))
+                  (complex_mul (Cx pi) ii)))
+                  (integral (:real^2)
+                  (\z.
+                       complex_mul (Cx (Re (winding_number (g,z))))
+                       (wirtinger_dbar f z)))
+                  ==> complex_mul
+                      (complex_div (Cx (real_inv (real_of_num 2))) ii)
+                      (path_integral g f) =
+                      integral (:real^2)
+                      (\z.
+                           complex_mul (Cx (Re (winding_number (g,z))))
+                           (wirtinger_dbar f z)) [89]
+                  proof
+                    assume complex_mul (vector_neg (Cx pi))
+                           (path_integral g f) =
+                           complex_mul
+                           (vector_neg
+                           (complex_mul (Cx (real_of_num 2))
+                           (complex_mul (Cx pi) ii)))
+                           (integral (:real^2)
+                           (\z.
+                                complex_mul
+                                (Cx (Re (winding_number (g,z))))
+                                (wirtinger_dbar f z))) [90];
+                    complex_mul (vector_neg (Cx pi))
+                    (path_integral g f) =
+                    complex_mul
+                    (vector_neg
+                    (complex_mul (Cx (real_of_num 2))
+                    (complex_mul (Cx pi) ii)))
+                    (integral (:real^2)
+                    (\z.
+                         complex_mul (Cx (Re (winding_number (g,z))))
+                         (wirtinger_dbar f z)))
+                    ==> ~(Cx pi = Cx (real_of_num 0))
+                    ==> ~(complex_mul (Cx (real_of_num 2))
+                          (complex_mul (Cx pi) ii) =
+                          Cx (real_of_num 0))
+                    ==> complex_mul
+                        (complex_div (complex_inv (Cx (real_of_num 2)))
+                        ii)
+                        (path_integral g f) =
+                        integral (:real^2)
+                        (\z.
+                             complex_mul
+                             (Cx (Re (winding_number (g,z))))
+                             (wirtinger_dbar f z)) [91]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC COMPLEX_FIELD),8,7,6,5,4,11,15,19,23,31,53;
+                    complex_mul (vector_neg (Cx pi))
+                    (path_integral g f) =
+                    complex_mul
+                    (vector_neg
+                    (complex_mul (Cx (real_of_num 2))
+                    (complex_mul (Cx pi) ii)))
+                    (integral (:real^2)
+                    (\z.
+                         complex_mul (Cx (Re (winding_number (g,z))))
+                         (wirtinger_dbar f z)))
+                    ==> ~(Cx pi = Cx (real_of_num 0))
+                    ==> ~(complex_mul (Cx (real_of_num 2))
+                          (complex_mul (Cx pi) ii) =
+                          Cx (real_of_num 0))
+                    ==> complex_mul
+                        (complex_div (Cx (real_inv (real_of_num 2)))
+                        ii)
+                        (path_integral g f) =
+                        integral (:real^2)
+                        (\z.
+                             complex_mul
+                             (Cx (Re (winding_number (g,z))))
+                             (wirtinger_dbar f z)) [92]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [CX_INV]),8,7,6,5,4,11,15,19,23,31,53,91;
+                    ~(Cx pi = Cx (real_of_num 0))
+                    ==> ~(complex_mul (Cx (real_of_num 2))
+                          (complex_mul (Cx pi) ii) =
+                          Cx (real_of_num 0))
+                    ==> complex_mul
+                        (complex_div (Cx (real_inv (real_of_num 2)))
+                        ii)
+                        (path_integral g f) =
+                        integral (:real^2)
+                        (\z.
+                             complex_mul
+                             (Cx (Re (winding_number (g,z))))
+                             (wirtinger_dbar f z)) [93]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC
+  (parse_term
+     "--(Cx pi) * path_integral g (f:complex->complex) =\n     --(Cx(&2) * Cx pi * ii) *\n     integral (:complex)\n       (\\z. Cx(Re(winding_number(g:real^1->complex,z))) *\n            wirtinger_dbar f z)")),8,7,6,5,4,11,15,19,23,31,53,90,92;
+                    ~(complex_mul (Cx (real_of_num 2))
+                      (complex_mul (Cx pi) ii) =
+                      Cx (real_of_num 0))
+                    ==> complex_mul
+                        (complex_div (Cx (real_inv (real_of_num 2)))
+                        ii)
+                        (path_integral g f) =
+                        integral (:real^2)
+                        (\z.
+                             complex_mul
+                             (Cx (Re (winding_number (g,z))))
+                             (wirtinger_dbar f z)) [94]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC CX_PI_NZ),8,7,6,5,4,11,15,19,23,31,53,90,93;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC CX_2PII_NZ),8,7,6,5,4,11,15,19,23,31,53,90,94;
+                qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "--(Cx pi) * path_integral g (f:complex->complex) =\n     --(Cx(&2) * Cx pi * ii) *\n     integral (:complex)\n       (\\z. Cx(Re(winding_number(g:real^1->complex,z))) *\n            wirtinger_dbar f z)")
+  ASSUME_TAC),8,7,6,5,4,11,15,19,23,31,53,88,89;
+                complex_mul
+                (complex_div (Cx (real_inv (real_of_num 2))) ii)
+                (path_integral g f) =
+                integral (:real^2)
+                (\z.
+                     complex_mul (Cx (Re (winding_number (g,z))))
+                     (wirtinger_dbar f z)) [95] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "--(Cx pi) * path_integral g (f:complex->complex) =\n     integral (:complex)\n       (\\z. wirtinger_dbar f z *\n            path_integral g (\\w. Cx(&1) / (z - w)))")
+  ASSUME_TAC),8,7,6,5,4,11,15,19,23,31,51,52;
+                f path_integrable_on g /\
+                complex_mul
+                (complex_div (Cx (real_inv (real_of_num 2))) ii)
+                (path_integral g f) =
+                integral (:real^2)
+                (\z.
+                     complex_mul (Cx (Re (winding_number (g,z))))
+                     (wirtinger_dbar f z)) [96]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),8,7,6,5,4,11,15,19,23,31,31,95;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),8,7,6,5,4,11,15,19,23,31,23,96;
+            qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "(f:complex->complex) path_integrable_on g")
+  ASSUME_TAC),8,7,6,5,4,11,15,19,23,29,30;
+          qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "(\\z. Cx(Re(winding_number(g:real^1->complex,z))) *\n          wirtinger_dbar (f:complex->complex) z) integrable_on (:complex)")
+  ASSUME_TAC),8,7,6,5,4,11,15,19,21,22;
+        qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "!w. integral (:complex)\n           (\\z. wirtinger_dbar (f:complex->complex) z / (z - w)) =\n         --(Cx pi * f w)")
+  ASSUME_TAC),8,7,6,5,4,11,15,16,18;
+      qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "bounded (support (+) (wirtinger_dbar (f:complex->complex)) (:complex))")
+  ASSUME_TAC),8,7,6,5,4,11,13,14;
+    qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "(\\z. wirtinger_dbar (f:complex->complex) z) continuous_on (:complex)")
+  ASSUME_TAC),8,7,6,5,4,9,10;
+  qed by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),3;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+|miz})) in
   (* Use smooth extension + local lemma to prove the result *)
   MP_TAC(ISPECL [`f:complex->complex`; `u:complex->bool`;
                   `path_image g UNION inside(path_image g):complex->bool`]

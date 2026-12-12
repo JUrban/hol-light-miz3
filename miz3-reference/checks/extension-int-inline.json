@@ -1,6 +1,6 @@
 {
   "files": {
-    "int.ml": "e56bc429442ddca67396f50d5c5fa078e5aa0e8bb47a7a202b2bafcecb6b0c38"
+    "int.ml": "4e8d59874dc20637b5bd235d588f3abb21d59f7fcc4231acceccead9c85f504c"
   },
   "loads": [
     "int.ml"
@@ -8,7 +8,6 @@
   "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
   "original_bootstrap": {
     "original_hol_prefix_sha256": "467f0efbaec3deda682838d2ac74ee69b21d690fde0c3e2c7db3c757483a30ff",
-    "original_hol_lib_prefix_sha256": "50b5ceb74a718fdf130647a7b4b3c59871ee7e9c92c04a0fca43c281762e116c",
-    "following_original_loads": []
+    "original_hol_lib_prefix_sha256": "50b5ceb74a718fdf130647a7b4b3c59871ee7e9c92c04a0fca43c281762e116c"
   }
 }

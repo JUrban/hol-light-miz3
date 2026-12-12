@@ -5808,69 +5808,319 @@ let WEIERSTRASS_TRIG_POLYNOMIAL = prove
                 !x. x IN real_interval[--pi,pi]
                     ==> abs(f x - sum(0..n) (\k. a k * sin(&k * x) +
                                                  b k * cos(&k * x))) < e`,
-  let lemma1 = prove
+  let lemma1 = Miz3_inline.prove
    (`!f. f real_continuous_on (:real) /\ (!x. f(x + &2 * pi) = f x)
          ==> !z. norm z = &1
                  ==> (f o Im o clog) real_continuous
                      at z within {w | norm w = &1}`,
-    REPEAT STRIP_TAC THEN
-    DISJ_CASES_TAC(REAL_ARITH `&0 <= Re z \/ Re z < &0`) THENL
-     [ALL_TAC;
-      REWRITE_TAC[REAL_CONTINUOUS_CONTINUOUS] THEN
-      MATCH_MP_TAC CONTINUOUS_TRANSFORM_WITHIN THEN
-      EXISTS_TAC `Cx o f o (\x. x + pi) o Im o clog o (--)` THEN
-      EXISTS_TAC `&1` THEN ASM_REWRITE_TAC[REAL_LT_01; IN_ELIM_THM] THEN
-      CONJ_TAC THENL
-       [X_GEN_TAC `w:complex` THEN ASM_CASES_TAC `w = Cx(&0)` THEN
-        ASM_REWRITE_TAC[COMPLEX_NORM_0; REAL_OF_NUM_EQ; ARITH_EQ] THEN
-        STRIP_TAC THEN ASM_SIMP_TAC[CLOG_NEG; o_THM] THEN
-        COND_CASES_TAC THEN
-        ASM_REWRITE_TAC[IM_ADD; IM_SUB; IM_MUL_II; RE_CX; REAL_SUB_ADD] THEN
-        ASM_REWRITE_TAC[REAL_ARITH `(x + pi) + pi = x + &2 * pi`];
-        REWRITE_TAC[o_ASSOC] THEN MATCH_MP_TAC CONTINUOUS_WITHIN_COMPOSE THEN
-        CONJ_TAC THENL
-         [GEN_REWRITE_TAC LAND_CONV [GSYM ETA_AX] THEN CONTINUOUS_TAC;
-          REWRITE_TAC[GSYM o_ASSOC; GSYM REAL_CONTINUOUS_CONTINUOUS]]]] THEN
-    REWRITE_TAC[o_ASSOC] THEN
-    MATCH_MP_TAC REAL_CONTINUOUS_CONTINUOUS_WITHIN_COMPOSE THEN
-    (CONJ_TAC THENL
-      [MATCH_MP_TAC CONTINUOUS_WITHIN_CLOG THEN
-       REWRITE_TAC[GSYM real] THEN DISCH_TAC THEN
-       UNDISCH_TAC `norm(z:complex) = &1` THEN
-       ASM_SIMP_TAC[REAL_NORM; RE_NEG; REAL_NEG_GT0] THEN
-       ASM_REAL_ARITH_TAC;
-       ALL_TAC]) THEN
-    MATCH_MP_TAC REAL_CONTINUOUS_WITHIN_COMPOSE THEN
-    REWRITE_TAC[REAL_CONTINUOUS_COMPLEX_COMPONENTS_WITHIN] THEN
-    TRY(MATCH_MP_TAC REAL_CONTINUOUS_WITHINREAL_COMPOSE THEN
-        SIMP_TAC[REAL_CONTINUOUS_ADD; REAL_CONTINUOUS_CONST;
-                 REAL_CONTINUOUS_WITHIN_ID]) THEN
-    MATCH_MP_TAC REAL_CONTINUOUS_ATREAL_WITHINREAL THEN
-    FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I
-     [REAL_CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN]) THEN
-    SIMP_TAC[IN_UNIV; WITHINREAL_UNIV]) in
-  let lemma2 = prove
+    ("@binding:100/fourier.ml:906:15:__miz3_local_42416:0", {miz|!f.
+    f real_continuous_on (:real) /\
+    (!x. f (real_add x (real_mul (real_of_num 2) pi)) = f x)
+    ==> (!z.
+             vector_norm z = (real_of_num 1)
+             ==> f o Im o clog real_continuous
+                 at z within {w | vector_norm w = (real_of_num 1)}) [1]
+proof
+  !f z.
+      vector_norm z = (real_of_num 1)
+      ==> (!x. f (real_add x (real_mul (real_of_num 2) pi)) = f x)
+      ==> f real_continuous_on (:real)
+      ==> f o Im o clog real_continuous
+          at z within {w | vector_norm w = (real_of_num 1)} [2]
+  proof
+    let f be real->real;
+    let z be real^2;
+    assume vector_norm z = (real_of_num 1) [3];
+    assume !x. f (real_add x (real_mul (real_of_num 2) pi)) = f x [4];
+    assume f real_continuous_on (:real) [5];
+    real_le (real_of_num 0) (Re z)
+    ==> f o Im o clog real_continuous
+    at z within {w | vector_norm w = (real_of_num 1)} [6]
+    proof
+      assume real_le (real_of_num 0) (Re z) [7];
+      (!x. x IN (:real) ==> f real_continuous atreal x within (:real))
+      ==> f real_continuous atreal (Im (clog z)) [8]
+        by MIZ3_HOL_CONTEXT [""; ""; ""] (SIMP_TAC [IN_UNIV; WITHINREAL_UNIV]),4,3,7;
+      f real_continuous atreal (Im (clog z)) [9]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MP_TAC (GEN_REWRITE_RULE I [REAL_CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN]))),5,4,3,7,8;
+      f real_continuous
+      atreal (Im (clog z)) within
+      IMAGE Im (IMAGE clog {w | vector_norm w = (real_of_num 1)}) [10]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_CONTINUOUS_ATREAL_WITHINREAL),5,4,3,7,9;
+      Im real_continuous
+      at (clog z) within
+      IMAGE clog {w | vector_norm w = (real_of_num 1)} /\
+      f real_continuous
+      atreal (Im (clog z)) within
+      IMAGE Im (IMAGE clog {w | vector_norm w = (real_of_num 1)}) [11]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [REAL_CONTINUOUS_COMPLEX_COMPONENTS_WITHIN]),5,4,3,7,10;
+      f o Im real_continuous
+      at (clog z) within
+      IMAGE clog {w | vector_norm w = (real_of_num 1)} [12]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_CONTINUOUS_WITHIN_COMPOSE),5,4,3,7,11;
+      clog continuous at z within {w | vector_norm w = (real_of_num 1)} /\
+      f o Im real_continuous
+      at (clog z) within
+      IMAGE clog {w | vector_norm w = (real_of_num 1)} [13] by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (thenl_ CONJ_TAC
+  [then_
+     (then_
+        (then_
+           (then_
+              (then_ (MATCH_MP_TAC CONTINUOUS_WITHIN_CLOG)
+                 (REWRITE_TAC [GSYM real])) DISCH_TAC)
+           (UNDISCH_TAC (parse_term "norm(z:complex) = &1")))
+        (ASM_SIMP_TAC [REAL_NORM; RE_NEG; REAL_NEG_GT0])) ASM_REAL_ARITH_TAC;
+  ALL_TAC]),5,4,3,7,12;
+      (f o Im) o clog real_continuous
+      at z within {w | vector_norm w = (real_of_num 1)} [14]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_CONTINUOUS_CONTINUOUS_WITHIN_COMPOSE),5,4,3,7,13;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [o_ASSOC]),5,4,3,7,14;
+    real_lt (Re z) (real_of_num 0)
+    ==> f o Im o clog real_continuous
+    at z within {w | vector_norm w = (real_of_num 1)} [15]
+    proof
+      assume real_lt (Re z) (real_of_num 0) [16];
+      !w.
+          vector_norm w = (real_of_num 1) /\
+          real_lt (distance (w,z)) (real_of_num 1)
+          ==> (Cx o f o (\x. real_add x pi) o Im o clog o vector_neg) w =
+              (Cx o f o Im o clog) w [17]
+      proof
+        let w be real^2;
+        w = Cx (real_of_num 0)
+        ==> vector_norm w = (real_of_num 1) /\
+            real_lt (distance (w,z)) (real_of_num 1)
+        ==> (Cx o f o (\x. real_add x pi) o Im o clog o vector_neg) w =
+            (Cx o f o Im o clog) w [18]
+        proof
+          assume w = Cx (real_of_num 0) [19];
+        qed
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_REWRITE_TAC [COMPLEX_NORM_0; REAL_OF_NUM_EQ; ARITH_EQ]),5,4,3,16,19;
+        ~(w = Cx (real_of_num 0))
+        ==> vector_norm w = (real_of_num 1) /\
+            real_lt (distance (w,z)) (real_of_num 1)
+        ==> (Cx o f o (\x. real_add x pi) o Im o clog o vector_neg) w =
+            (Cx o f o Im o clog) w [20]
+        proof
+          assume ~(w = Cx (real_of_num 0)) [21];
+          real_lt (distance (w,z)) (real_of_num 1)
+          ==> vector_norm w = (real_of_num 1)
+          ==> (Cx o f o (\x. real_add x pi) o Im o clog o vector_neg) w =
+              (Cx o f o Im o clog) w [22]
+          proof
+            assume real_lt (distance (w,z)) (real_of_num 1) [23];
+            assume vector_norm w = (real_of_num 1) [24];
+            real_le (Im w) (real_of_num 0) /\
+            ~(real_lt (Re w) (real_of_num 0) /\ Im w = (real_of_num 0))
+            ==> Cx
+                (f
+                (real_add
+                 (Im (vector_add (clog w) (complex_mul ii (Cx pi))))
+                pi)) =
+                Cx (f (Im (clog w))) [25]
+            proof
+              assume real_le (Im w) (real_of_num 0) /\
+                     ~(real_lt (Re w) (real_of_num 0) /\
+                       Im w = (real_of_num 0)) [26];
+              Cx (f (real_add (real_add (Im (clog w)) pi) pi)) =
+              Cx (f (Im (clog w))) [27]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [REAL_ARITH (parse_term "(x + pi) + pi = x + &2 * pi")]),5,4,3,16,21,24,23,26;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [IM_ADD; IM_SUB; IM_MUL_II; RE_CX; REAL_SUB_ADD]),5,4,3,16,21,24,23,26,27;
+            ~(real_le (Im w) (real_of_num 0) /\
+              ~(real_lt (Re w) (real_of_num 0) /\
+                Im w = (real_of_num 0)))
+            ==> Cx
+                (f
+                (real_add
+                 (Im (vector_sub (clog w) (complex_mul ii (Cx pi))))
+                pi)) =
+                Cx (f (Im (clog w))) [28]
+            proof
+              assume ~(real_le (Im w) (real_of_num 0) /\
+                       ~(real_lt (Re w) (real_of_num 0) /\
+                         Im w = (real_of_num 0))) [29];
+            qed
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [IM_ADD; IM_SUB; IM_MUL_II; RE_CX; REAL_SUB_ADD]),5,4,3,16,21,24,23,29;
+            Cx
+            (f
+            (real_add
+             (Im
+             (if real_le (Im w) (real_of_num 0) /\
+                 ~(real_lt (Re w) (real_of_num 0) /\
+                   Im w = (real_of_num 0))
+              then vector_add (clog w) (complex_mul ii (Cx pi))
+              else vector_sub (clog w) (complex_mul ii (Cx pi))))
+            pi)) =
+            Cx (f (Im (clog w))) [30]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),5,4,3,16,21,24,23,25,28;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [CLOG_NEG; o_THM]),5,4,3,16,21,24,23,30;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (STRIP_TAC),5,4,3,16,21,22;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "w = Cx(&0)")),5,4,3,16,18,20;
+      !x'.
+          vector_norm x' = (real_of_num 1) /\
+          real_lt (distance (x',z)) (real_of_num 1)
+          ==> (Cx o f o (\x. real_add x pi) o Im o clog o vector_neg)
+              x' =
+              (Cx o f o Im o clog) x' [31]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "w:complex")),5,4,3,16,17;
+      (\x. vector_neg x) continuous
+      at z within {w | vector_norm w = (real_of_num 1)} [32]
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (CONTINUOUS_TAC),5,4,3,16;
+      vector_neg continuous
+      at z within {w | vector_norm w = (real_of_num 1)} [33]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (GEN_REWRITE_TAC LAND_CONV [GSYM ETA_AX]),5,4,3,16,32;
+      (!x. x IN (:real) ==> f real_continuous atreal x within (:real))
+      ==> f real_continuous
+          atreal (real_add (Im (clog (vector_neg z))) pi) [34]
+        by MIZ3_HOL_CONTEXT [""; ""; ""] (SIMP_TAC [IN_UNIV; WITHINREAL_UNIV]),4,3,16;
+      f real_continuous atreal (real_add (Im (clog (vector_neg z))) pi) [35]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MP_TAC (GEN_REWRITE_RULE I [REAL_CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN]))),5,4,3,16,34;
+      f real_continuous
+      atreal (real_add (Im (clog (vector_neg z))) pi) within
+      IMAGE (\x. real_add x pi)
+      (IMAGE Im
+      (IMAGE clog
+      (IMAGE vector_neg {w | vector_norm w = (real_of_num 1)}))) [36]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_CONTINUOUS_ATREAL_WITHINREAL),5,4,3,16,35;
+      f o (\x. real_add x pi) real_continuous
+      atreal (Im (clog (vector_neg z))) within
+      IMAGE Im
+      (IMAGE clog
+      (IMAGE vector_neg {w | vector_norm w = (real_of_num 1)})) [37] by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (TRY
+  (then_ (MATCH_MP_TAC REAL_CONTINUOUS_WITHINREAL_COMPOSE)
+     (SIMP_TAC
+        [REAL_CONTINUOUS_ADD;
+        REAL_CONTINUOUS_CONST;
+        REAL_CONTINUOUS_WITHIN_ID]))),5,4,3,16,36;
+      Im real_continuous
+      at (clog (vector_neg z)) within
+      IMAGE clog
+      (IMAGE vector_neg {w | vector_norm w = (real_of_num 1)}) /\
+      f o (\x. real_add x pi) real_continuous
+      atreal (Im (clog (vector_neg z))) within
+      IMAGE Im
+      (IMAGE clog
+      (IMAGE vector_neg {w | vector_norm w = (real_of_num 1)})) [38]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [REAL_CONTINUOUS_COMPLEX_COMPONENTS_WITHIN]),5,4,3,16,37;
+      (f o (\x. real_add x pi)) o Im real_continuous
+      at (clog (vector_neg z)) within
+      IMAGE clog
+      (IMAGE vector_neg {w | vector_norm w = (real_of_num 1)}) [39]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_CONTINUOUS_WITHIN_COMPOSE),5,4,3,16,38;
+      clog continuous
+      at (vector_neg z) within
+      IMAGE vector_neg {w | vector_norm w = (real_of_num 1)} /\
+      (f o (\x. real_add x pi)) o Im real_continuous
+      at (clog (vector_neg z)) within
+      IMAGE clog
+      (IMAGE vector_neg {w | vector_norm w = (real_of_num 1)}) [40] by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (thenl_ CONJ_TAC
+  [then_
+     (then_
+        (then_
+           (then_
+              (then_ (MATCH_MP_TAC CONTINUOUS_WITHIN_CLOG)
+                 (REWRITE_TAC [GSYM real])) DISCH_TAC)
+           (UNDISCH_TAC (parse_term "norm(z:complex) = &1")))
+        (ASM_SIMP_TAC [REAL_NORM; RE_NEG; REAL_NEG_GT0])) ASM_REAL_ARITH_TAC;
+  ALL_TAC]),5,4,3,16,39;
+      ((f o (\x. real_add x pi)) o Im) o clog real_continuous
+      at (vector_neg z) within
+      IMAGE vector_neg {w | vector_norm w = (real_of_num 1)} [41]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_CONTINUOUS_CONTINUOUS_WITHIN_COMPOSE),5,4,3,16,40;
+      f o (\x. real_add x pi) o Im o clog real_continuous
+      at (vector_neg z) within
+      IMAGE vector_neg {w | vector_norm w = (real_of_num 1)} [42]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [o_ASSOC]),5,4,3,16,41;
+      (((Cx o f) o (\x. real_add x pi)) o Im) o clog continuous
+      at (vector_neg z) within
+      IMAGE vector_neg {w | vector_norm w = (real_of_num 1)} [43]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [GSYM o_ASSOC; GSYM REAL_CONTINUOUS_CONTINUOUS]),5,4,3,16,42;
+      vector_neg continuous
+      at z within {w | vector_norm w = (real_of_num 1)} /\
+      (((Cx o f) o (\x. real_add x pi)) o Im) o clog continuous
+      at (vector_neg z) within
+      IMAGE vector_neg {w | vector_norm w = (real_of_num 1)} [44]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (CONJ_TAC),5,4,3,16,33,43;
+      ((((Cx o f) o (\x. real_add x pi)) o Im) o clog) o vector_neg continuous
+      at z within {w | vector_norm w = (real_of_num 1)} [45]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC CONTINUOUS_WITHIN_COMPOSE),5,4,3,16,44;
+      Cx o f o (\x. real_add x pi) o Im o clog o vector_neg continuous
+      at z within {w | vector_norm w = (real_of_num 1)} [46]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [o_ASSOC]),5,4,3,16,45;
+      (!x'.
+           vector_norm x' = (real_of_num 1) /\
+           real_lt (distance (x',z)) (real_of_num 1)
+           ==> (Cx o f o (\x. real_add x pi) o Im o clog o vector_neg)
+               x' =
+               (Cx o f o Im o clog) x') /\
+      Cx o f o (\x. real_add x pi) o Im o clog o vector_neg continuous
+      at z within {w | vector_norm w = (real_of_num 1)} [47]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (CONJ_TAC),5,4,3,16,31,46;
+      real_lt (real_of_num 0) (real_of_num 1) /\
+      z IN {w | vector_norm w = (real_of_num 1)} /\
+      (!x'.
+           x' IN {w | vector_norm w = (real_of_num 1)} /\
+           real_lt (distance (x',z)) (real_of_num 1)
+           ==> (Cx o f o (\x. real_add x pi) o Im o clog o vector_neg)
+               x' =
+               (Cx o f o Im o clog) x') /\
+      Cx o f o (\x. real_add x pi) o Im o clog o vector_neg continuous
+      at z within {w | vector_norm w = (real_of_num 1)} [48]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_01; IN_ELIM_THM]),5,4,3,16,47;
+      ?d.
+          real_lt (real_of_num 0) d /\
+          z IN {w | vector_norm w = (real_of_num 1)} /\
+          (!x'.
+               x' IN {w | vector_norm w = (real_of_num 1)} /\
+               real_lt (distance (x',z)) d
+               ==> (Cx o
+                    f o
+                    (\x. real_add x pi) o
+                    Im o
+                    clog o
+                    vector_neg)
+                   x' =
+                   (Cx o f o Im o clog) x') /\
+          Cx o f o (\x. real_add x pi) o Im o clog o vector_neg continuous
+          at z within {w | vector_norm w = (real_of_num 1)} [49]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "&1")),5,4,3,16,48;
+      ?f' d.
+          real_lt (real_of_num 0) d /\
+          z IN {w | vector_norm w = (real_of_num 1)} /\
+          (!x'.
+               x' IN {w | vector_norm w = (real_of_num 1)} /\
+               real_lt (distance (x',z)) d
+               ==> f' x' = (Cx o f o Im o clog) x') /\
+          f' continuous
+          at z within {w | vector_norm w = (real_of_num 1)} [50]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "Cx o f o (\\x. x + pi) o Im o clog o (--)")),5,4,3,16,49;
+      Cx o f o Im o clog continuous
+      at z within {w | vector_norm w = (real_of_num 1)} [51]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC CONTINUOUS_TRANSFORM_WITHIN),5,4,3,16,50;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [REAL_CONTINUOUS_CONTINUOUS]),5,4,3,16,51;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (DISJ_CASES_TAC (REAL_ARITH (parse_term "&0 <= Re z \\/ Re z < &0"))),5,4,3,6,15;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz})) in
+  let lemma2 = Miz3_inline.prove
    (`!f. f real_continuous_on real_interval[--pi,pi] /\ f(--pi) = f pi
          ==> !z. norm z = &1
                  ==> (f o Im o clog) real_continuous
                      at z within {w | norm w = &1}`,
-    REPEAT STRIP_TAC THEN
-    MP_TAC(ISPECL
-     [`f:real->real`; `--pi`; `pi`] REAL_TIETZE_PERIODIC_INTERVAL) THEN
-    ASM_REWRITE_TAC[REAL_ARITH `pi - --pi = &2 * pi`] THEN
-    DISCH_THEN(X_CHOOSE_THEN `g:real->real` STRIP_ASSUME_TAC) THEN
-    MP_TAC(ISPEC `g:real->real` lemma1) THEN
-    ASM_REWRITE_TAC[] THEN DISCH_THEN(MP_TAC o SPEC `z:complex`) THEN
-    ASM_REWRITE_TAC[REAL_CONTINUOUS_CONTINUOUS] THEN
-    MATCH_MP_TAC(REWRITE_RULE
-     [TAUT `a /\ b /\ c /\ d ==> e <=> a /\ b /\ c ==> d ==> e`]
-      CONTINUOUS_TRANSFORM_WITHIN) THEN
-    EXISTS_TAC `&1` THEN ASM_REWRITE_TAC[IN_ELIM_THM; REAL_LT_01] THEN
-    X_GEN_TAC `w:complex` THEN ASM_CASES_TAC `w = Cx(&0)` THEN
-    ASM_REWRITE_TAC[COMPLEX_NORM_0; REAL_OF_NUM_EQ; ARITH_EQ] THEN
-    STRIP_TAC THEN REWRITE_TAC[o_THM] THEN
-    AP_TERM_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
-    ASM_SIMP_TAC[IN_REAL_INTERVAL; CLOG_WORKS; REAL_LT_IMP_LE]) in
+    ("@binding:100/fourier.ml:947:15:__miz3_local_44476:0", {miz|!f. (f real_continuous_on real_interval [--pi,pi] /\ f (--pi) = f pi
+==> (forall z.
+         norm z = &1
+         ==> f o Im o clog real_continuous
+             at z within {w | norm w = &1})) by exec_tactic "let lemma1 =\n  Miz3_import_facts.get \"@binding:100/fourier.ml:906:15:__miz3_local_42416:0\" in\nthen_\n  (then_\n     (then_\n        (then_\n           (then_\n              (then_\n                 (then_\n                    (then_\n                       (then_\n                          (then_\n                             (then_\n                                (then_\n                                   (then_\n                                      (then_\n                                         (then_\n                                            (then_\n                                               (then_\n                                                  (then_ (REPEAT STRIP_TAC)\n                                                     (MP_TAC\n                                                        (ISPECL\n                                                           [`f:real->real`;\n                                                           `--pi`;\n                                                           `pi`]\n                                                           REAL_TIETZE_PERIODIC_INTERVAL)))\n                                                  (ASM_REWRITE_TAC\n                                                     [REAL_ARITH\n                                                        `pi - --pi = &2 * pi`]))\n                                               (DISCH_THEN\n                                                  (X_CHOOSE_THEN\n                                                     `g:real->real`\n                                                     STRIP_ASSUME_TAC)))\n                                            (MP_TAC\n                                               (ISPEC\n                                                  `g:real->real`\n                                                  lemma1)))\n                                         (ASM_REWRITE_TAC []))\n                                      (DISCH_THEN\n                                         ((o) MP_TAC\n                                            (SPEC `z:complex`))))\n                                   (ASM_REWRITE_TAC\n                                      [REAL_CONTINUOUS_CONTINUOUS]))\n                                (MATCH_MP_TAC\n                                   (REWRITE_RULE\n                                      [TAUT\n                                         `a /\\ b /\\ c /\\ d ==> e <=> a /\\ b /\\ c ==> d ==> e`]\n                                      CONTINUOUS_TRANSFORM_WITHIN)))\n                             (EXISTS_TAC `&1`))\n                          (ASM_REWRITE_TAC [IN_ELIM_THM; REAL_LT_01]))\n                       (X_GEN_TAC `w:complex`))\n                    (ASM_CASES_TAC `w = Cx(&0)`))\n                 (ASM_REWRITE_TAC [COMPLEX_NORM_0; REAL_OF_NUM_EQ; ARITH_EQ]))\n              STRIP_TAC) (REWRITE_TAC [o_THM])) AP_TERM_TAC)\n     (FIRST_X_ASSUM MATCH_MP_TAC))\n  (ASM_SIMP_TAC [IN_REAL_INTERVAL; CLOG_WORKS; REAL_LT_IMP_LE])";
+|miz})) in
   REPEAT STRIP_TAC THEN
   (CHOOSE_THEN MP_TAC o prove_inductive_relations_exist)
    `(!c. poly2 (\x. c)) /\

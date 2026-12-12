@@ -6331,9 +6331,21 @@ let INTEGER_TAC =
            (fun tm -> let a,b = dest_gcd tm in SPECL [a;b] int_gcd) gts in
           MAP_EVERY MP_TAC ths THEN
           MAP_EVERY SPEC_TAC (zip gts (map (genvar o type_of) gts))) in
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`!d a b:int. d divides gcd(a,b) <=> d divides a /\ d divides b`,
-    GCD_ELIM_TAC THEN INTEGER_TAC) in
+    ("@binding:int.ml:2058:12:__miz3_local_89769:0", {miz|!(d:int) a b. (d divides gcd (a,b) <=> d divides a /\ d divides b)
+proof
+  now [sufficient]
+    let a d b be int;
+    thus forall _114203.
+        &0 <= _114203 /\
+        _114203 divides a /\
+        _114203 divides b /\
+        (exists x y. _114203 = a * x + b * y)
+        ==> (d divides _114203 <=> d divides a /\ d divides b) by INTEGER_TAC;
+  end;
+qed by exec_tactic "let GCD_ELIM_TAC =\n  let gcd_tm = parse_term \"gcd:int#int->int\" in\n  let dest_gcd tm =\n    let (l, r) = dest_comb tm in\n    if l = gcd_tm then dest_pair r else failwith \"dest_gcd\" in\n  then_ (REPEAT GEN_TAC)\n    (W\n       (fun (asl, w) ->\n          let gts = find_terms (can dest_gcd) w in\n          let ths =\n            map (fun tm -> let (a, b) = dest_gcd tm in SPECL [a; b] int_gcd)\n              gts in\n          then_ (MAP_EVERY MP_TAC ths)\n            (MAP_EVERY SPEC_TAC (zip gts (map ((o) genvar type_of) gts))))) in\nGCD_ELIM_TAC", sufficient;
+|miz})) in
   GEN_REWRITE_TAC TOP_DEPTH_CONV
    [pth; INT_DIVIDES_ABS; INT_DIVIDES_LCM_GCD; INT_LCM_DIVIDES] THEN
   REPEAT(GEN_TAC ORELSE CONJ_TAC) THEN GCD_ELIM_TAC THEN INTEGER_TAC;;
