@@ -312,7 +312,7 @@ Multivariate/geom.ml	104	11	11	214	463	220357
 Multivariate/homology.ml	329	28	28	3614	1685	1188665
 Multivariate/integration.ml	892	142	127	9307	1680	1467470
 Multivariate/lpspaces.ml	59	8	8	454	1627	212690
-Multivariate/measure.ml	767	118	117	12657	2484	1340149
+Multivariate/measure.ml	767	118	117	12657	2484	944540
 Multivariate/metric.ml	2464	235	226	12571	1031	2117213
 Multivariate/misc.ml	180	18	16	819	431	214024
 Multivariate/moretop.ml	144	34	34	2745	3724	1153854

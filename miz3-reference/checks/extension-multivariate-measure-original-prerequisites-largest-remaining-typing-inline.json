@@ -1,0 +1,16 @@
+{
+  "files": {
+    "Multivariate/measure.ml": "3fe1dd4d2cba6af14576667324b4ca843ee01ab8f22a11ac544d9fee773911c7"
+  },
+  "loads": [
+    "Multivariate/measure.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Library/card.ml",
+    "Library/permutations.ml",
+    "Multivariate/integration.ml",
+    "Multivariate/determinants.ml"
+  ],
+  "original_source_sha256": "e65274cbbcb21ee112e1eef0233ac7a3c256239871be7e5b2759abd9eeac6383"
+}

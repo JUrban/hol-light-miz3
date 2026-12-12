@@ -3,13 +3,8 @@ Multivariate/measure.ml	@binding:Multivariate/measure.ml:2866:4:COVERING_LEMMA:0
 Autoformalization/fifteen_theorem.ml	@binding:Autoformalization/fifteen_theorem.ml:3289:4:IQ_111_CORNER_CASES:0	21553	9
 100/polyhedron.ml	@binding:100/polyhedron.ml:876:4:EULER_POLYHEDRAL_CONE:0	16236	88
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:20612:4:SUBINTERVAL_MEAN_VALUE_THEOREM:0	16157	66
-Multivariate/measure.ml	@binding:Multivariate/measure.ml:5975:4:INTEGRABLE_CCONTINUOUS_EXPLICIT:0	16098	78
-Multivariate/measure.ml	@binding:Multivariate/measure.ml:26825:4:NEGLIGIBLE_IMAGE_INDEFINITE_INTEGRAL:0	15235	75
 Logic/unif.ml	@binding:Logic/unif.ml:1404:4:UNIFY_WORKS_RAW:0	14479	82
-Multivariate/measure.ml	@binding:Multivariate/measure.ml:21012:4:WEAK_LEBESGUE_POINTS_IMP_IVT:0	14168	79
-Multivariate/measure.ml	@binding:Multivariate/measure.ml:10288:4:MEASURABLE_ON_SIMPLE_FUNCTION_LIMIT_INCREASING:0	13489	54
 IEEE/float_thms.hl	@binding:IEEE/float_thms.hl:1725:4:FLOAT_RD_NEAREST_CLOSEST:0	13307	40
-Multivariate/measure.ml	@binding:Multivariate/measure.ml:22827:4:ABSOLUTE_INTEGRATION_BY_PARTS:0	13162	56
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:34229:4:LOCALLY_FCCOVERABLE_SPACE_CHAIN:0	12804	67
 Logic/given.ml	@binding:Logic/given.ml:158:4:ISARESOLVENT_SYM:0	12501	74
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:6405:4:INTEGRABLE_CCONTINUOUS_EXPLICIT_SYMMETRIC:0	11813	75
@@ -1001,6 +996,7 @@ Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:21177:4:ONORM_INVERSE_DET_LE_ONORM_POW:0	1157	32
 Rqe/inferpsign_thms.ml	@binding:Rqe/inferpsign_thms.ml:63:4:GT_DIV_LEM:0	1156	19
 Logic/lpo.ml	@binding:Logic/lpo.ml:422:4:LPO_CASES:0	1153	26
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:10288:4:MEASURABLE_ON_SIMPLE_FUNCTION_LIMIT_INCREASING:0	1153	25
 Logic/prolog.ml	@binding:Logic/prolog.ml:423:4:GBACKCHAIN_SOUND:0	1151	39
 Logic/birkhoff.ml	@binding:Logic/birkhoff.ml:1146:4:EQLOGIC_SOUND:0	1150	31
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:1549:4:Multivariate_taylor.diff2_derivative_partial_bound:0	1149	33
@@ -3413,6 +3409,7 @@ Examples/pell.ml	@binding:Examples/pell.ml:665:4:Y_INCREASES_LT:0	212	7
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:257:4:Multivariate_taylor.vector2_eq_lambda:0	212	21
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:232:4:Series.alt_sign_converges2:0	212	20
 Logic/skolem.ml	@binding:Logic/skolem.ml:675:4:UNBUMPMOD_TERM:0	212	20
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:5975:4:INTEGRABLE_CCONTINUOUS_EXPLICIT:0	212	6
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:11100:4:HAS_REAL_MEASURE_COUNTABLE_REAL_NEGLIGIBLE_UNIONS:0	212	33
 Multivariate/transcendentals.ml	@binding:Multivariate/transcendentals.ml:6916:4:SUMMABLE_ZETA:0	212	29
 100/euler.ml	@binding:100/euler.ml:38:4:INDEX_ODDPART_WORK:0	211	9
@@ -3559,6 +3556,7 @@ Library/calc_real.ml	@binding:Library/calc_real.ml:2217:4:REALCALC_LT:0	195	13
 Library/calc_real.ml	@binding:Library/calc_real.ml:2225:4:REALCALC_LE:0	195	13
 Logic/skolem.ml	@binding:Logic/skolem.ml:736:4:NUMLIST_NUM_OF_TERM:0	195	13
 Logic/unif.ml	@binding:Logic/unif.ml:311:4:loopcheck:0	195	15
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:26825:4:NEGLIGIBLE_IMAGE_INDEFINITE_INTEGRAL:0	195	24
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:11736:4:DISJOINT_MBALL:0	195	14
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:20173:4:EIGENVALUE_LOWERBOUND_DOT_EQ:0	195	12
 cart.ml	@binding:cart.ml:216:4:SNDCART_PASTECART:0	195	18
@@ -6572,6 +6570,7 @@ Logic/herbrand.ml	@binding:Logic/herbrand.ml:40:4:HERBASE_NONEMPTY:0	29	10
 Multivariate/cvectors.ml	@binding:Multivariate/cvectors.ml:902:4:CVECTOR_EQ:0	29	3
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:1081:4:HOMOTOPIC_INTO_RETRACT:0	29	3
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:8780:4:ACCESSIBLE_FRONTIER_ANR_INTER_COMPLEMENT_COMPONENT:0	29	5
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:21012:4:WEAK_LEBESGUE_POINTS_IMP_IVT:0	29	9
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:14394:4:SEPARATED_BETWEEN_CLOSURE_OF:0	29	1
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:4250:4:BORSUK_SEPARATION_THEOREM_GEN:0	29	2
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:22216:30:__miz3_local_1100533:0	29	3
@@ -8718,6 +8717,7 @@ Multivariate/integration.ml	@binding:Multivariate/integration.ml:1524:4:TAGGED_D
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:6933:4:INTEGRABLE_STRADDLE:0	13	7
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:10228:4:MEASURABLE_ON_PREIMAGE_ORTHANT_GE:0	13	2
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:10277:4:MEASURABLE_ON_PREIMAGE_ORTHANT_GT:0	13	2
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:22827:4:ABSOLUTE_INTEGRATION_BY_PARTS:0	13	3
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:11388:4:BOREL_IN_HOMEOMORPHIC_MAP_IMAGE:0	13	3
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:14701:4:CONNECTED_SPACE_IFF_COMPONENTS_EQ:0	13	2
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:22768:4:PATH_CONNECTED_SPACE_IFF_COMPONENTS_EQ:0	13	2

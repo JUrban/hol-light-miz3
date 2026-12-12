@@ -1752,6 +1752,7 @@ Library/ringtheory.ml	@binding:Library/ringtheory.ml:10490:4:RING_LOCALIZATION_M
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:23736:20:__miz3_local_1205955:0	0	217	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:10489:24:RING_LOCALIZATION_NEG:0	0	215	
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:7805:4:PERRON_FROBENIUS:0	0	212	
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:5975:4:INTEGRABLE_CCONTINUOUS_EXPLICIT:0	0	206	
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:19259:4:HAS_BOUNDED_VARIATION_ON_INTERIOR:0	0	198	
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:22899:4:CARATHEODORY_CONFORMAL_EXTENSION_LEMMA:0	0	193	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:20658:4:SUBRING_POWSER_INTO_SUBRING:0	0	190	
@@ -1954,6 +1955,7 @@ Multivariate/degree.ml	@binding:Multivariate/degree.ml:836:4:RETRACT_OF_CONTRACT
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:2720:4:PASTING_LEMMA_EXISTS_CLOSED:0	0	55	
 EC/x25519.ml	@binding:EC/x25519.ml:172:4:QUADRATIC_EXTENSION:0	0	54	
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:15972:4:LUZIN_SIGMA:0	0	54	
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:26825:4:NEGLIGIBLE_IMAGE_INDEFINITE_INTEGRAL:0	0	54	
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:4891:29:HOMOTOPIC_CIRCLEMAPS_DIV_1:0	0	54	
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:4891:4:HOMOTOPIC_CIRCLEMAPS_DIV:0	0	54	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:28348:4:ARZELA_ASCOLI:0	0	54	
