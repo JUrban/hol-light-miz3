@@ -42,7 +42,7 @@ file	proofs	exporter_recorded	archived_automatic	hand_edited	upstream_miz3	chang
 100/lhopital.ml	3	0	0	0	0	0	3	0
 100/liouville.ml	19	0	0	0	0	0	19	0
 100/minkowski.ml	4	0	4	0	0	0	0	0
-100/morley.ml	0	0	0	0	0	0	0	0
+100/morley.ml	18	18	0	0	0	0	0	0
 100/pascal.ml	44	0	44	0	0	0	0	0
 100/perfect.ml	16	0	0	0	0	0	16	0
 100/pick.ml	40	0	40	0	0	0	0	0
@@ -204,9 +204,9 @@ Examples/zolotarev.ml	13	0	0	0	0	0	13	0
 Formal_ineqs/arith/arith_cache.hl	0	0	0	0	0	0	0	0
 Formal_ineqs/arith/arith_float.hl	184	0	151	0	0	0	33	0
 Formal_ineqs/arith/arith_nat.hl	0	0	0	0	0	0	0	0
-Formal_ineqs/arith/arith_num.hl	61	0	0	0	0	0	61	0
+Formal_ineqs/arith/arith_num.hl	62	1	0	0	0	0	61	0
 Formal_ineqs/arith/eval_interval.hl	0	0	0	0	0	0	0	0
-Formal_ineqs/arith/float_pow.hl	16	0	0	0	0	0	16	0
+Formal_ineqs/arith/float_pow.hl	20	4	0	0	0	0	16	0
 Formal_ineqs/arith/float_theory.hl	14	0	0	0	0	0	14	0
 Formal_ineqs/arith/interval_arith.hl	4	0	0	0	0	0	4	0
 Formal_ineqs/arith/more_float.hl	21	0	5	0	0	0	16	0
@@ -359,7 +359,7 @@ Library/tactician_light.ml	0	0	0	0	0	0	0	0
 Library/transc.ml	312	0	227	0	0	0	85	0
 Library/wo.ml	146	0	0	0	0	0	146	0
 Library/word_automata.ml	18	0	0	0	0	0	18	0
-Library/words.ml	858	48	0	0	0	0	810	0
+Library/words.ml	858	858	0	0	0	0	0	0
 Logic/birkhoff.ml	40	0	0	0	0	0	40	0
 Logic/canon.ml	28	0	0	0	0	0	28	0
 Logic/fol.ml	64	0	0	0	0	0	64	0
@@ -411,7 +411,7 @@ Multivariate/degree.ml	375	0	375	0	0	0	0	0
 Multivariate/derivatives.ml	201	0	201	0	0	0	0	0
 Multivariate/determinants.ml	319	0	319	0	0	0	0	0
 Multivariate/flyspeck.ml	283	0	283	0	0	0	0	0
-Multivariate/gamma.ml	78	4	72	0	0	0	2	0
+Multivariate/gamma.ml	84	10	72	0	0	0	2	0
 Multivariate/geom.ml	97	0	0	0	0	0	97	0
 Multivariate/homology.ml	329	7	321	1	0	0	0	0
 Multivariate/integration.ml	863	0	863	0	0	0	0	0

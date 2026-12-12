@@ -13,7 +13,6 @@ Multivariate/topology.ml	2445	104802	293
 IEEE/float_thms.hl	78	89892	120
 Multivariate/realanalysis.ml	1351	89504	247
 Library/transc.ml	312	86615	122
-Library/words.ml	858	84111	193
 Jordan/jordan_curve_theorem.ml	1028	82990	187
 100/piseries.ml	85	80415	89
 Library/grouptheory.ml	1207	79794	205
@@ -154,6 +153,7 @@ Multivariate/transcendentals.ml	718	4100	115
 100/lagrange.ml	2	4090	47
 GL/k4lr.ml	130	4033	17
 Complex/grobner_examples.ml	29	3981	76
+Library/words.ml	858	3978	87
 Multivariate/degree.ml	375	3967	71
 100/quartic.ml	13	3948	19
 Probability/measure.ml	79	3940	67
@@ -244,15 +244,15 @@ Divstep/divstep.ml	10	984	20
 Formal_ineqs/lib/ssrfun.hl	56	961	18
 100/fta.ml	9	909	19
 Tutorial/Embedding_of_logics_deep.ml	12	887	19
-Formal_ineqs/arith/float_pow.hl	16	882	18
+Formal_ineqs/arith/float_pow.hl	20	882	18
 100/realsuncountable.ml	14	877	11
+Multivariate/gamma.ml	84	849	64
 Tutorial/Number_theory.ml	23	849	26
 Rqe/dedmatrix_thms.ml	13	847	29
 Formal_ineqs/trig/atn.hl	31	842	32
 Examples/dlo.ml	14	799	31
 ind_types.ml	30	797	33
 100/circle.ml	5	791	50
-Multivariate/gamma.ml	78	787	57
 EC/jacobian.ml	25	761	2
 Rqe/poly_ext.ml	11	755	14
 grobner.ml	4	754	17
@@ -339,6 +339,7 @@ UnitTests/basic_tests.ml	9	114	12
 Library/rabin_test.ml	17	110	13
 Tutorial/Propositional_logic.ml	2	97	35
 IsabelleLight/meta_rules.ml	17	93	8
+100/morley.ml	18	92	6
 Boyer_Moore/environment.ml	1	90	5
 Examples/bdd_examples.ml	3	90	12
 Tutorial/Recursive_definitions.ml	5	84	4
@@ -394,7 +395,7 @@ Rqe/lift_qelim.ml	3	7	4
 Functionspaces/utils.ml	3	6	2
 Rqe/rqe_tactics_ext.ml	1	6	2
 EC/excluderoots.ml	9	4	3
-Formal_ineqs/arith/arith_num.hl	61	4	3
+Formal_ineqs/arith/arith_num.hl	62	4	3
 Tutorial/Custom_tactics.ml	3	3	1
 100/arithmetic.ml	2	2	1
 100/chords.ml	4	2	1
@@ -411,7 +412,6 @@ Tutorial/Semantics_of_programming_languages_deep.ml	8	1	1
 bool.ml	1	1	1
 100/arithmetic_geometric_mean.ml	5	0	0
 100/cubedissection.ml	0	0	0
-100/morley.ml	0	0	0
 100/primerecip.ml	7	0	0
 Arithmetic/make.ml	0	0	0
 Arithmetic/pa.ml	1	0	0

@@ -54,9 +54,14 @@ let eval_eq0 =
       NUM_EQ_CONV (mk_comb (mk_comb (eq_const, i_tm), zero_const));;
 
 let eval_even =
-  let b0_th = prove(`EVEN (NUMERAL (BIT0 n)) <=> T`, REWRITE_TAC[ARITH_EVEN]) and
-      b1_th = prove(`EVEN (NUMERAL (BIT1 n)) <=> F`, REWRITE_TAC[ARITH_EVEN]) and
-      z_th = prove(`EVEN (NUMERAL _0) <=> T`, REWRITE_TAC[ARITH_EVEN]) in
+  let b0_th = Miz3_inline.prove(`EVEN (NUMERAL (BIT0 n)) <=> T`, ("@binding:Formal_ineqs/arith/float_pow.hl:57:14:Float_pow.__miz3_local_2111:0", {miz|parameter n be num;
+EVEN (NUMERAL (BIT0 n)) <=> true by REWRITE_TAC [ARITH_EVEN];
+|miz})) and
+      b1_th = Miz3_inline.prove(`EVEN (NUMERAL (BIT1 n)) <=> F`, ("@binding:Formal_ineqs/arith/float_pow.hl:58:14:Float_pow.__miz3_local_2193:0", {miz|parameter n be num;
+EVEN (NUMERAL (BIT1 n)) <=> false by REWRITE_TAC [ARITH_EVEN];
+|miz})) and
+      z_th = Miz3_inline.prove(`EVEN (NUMERAL _0) <=> T`, ("@binding:Formal_ineqs/arith/float_pow.hl:59:13:Float_pow.__miz3_local_2274:0", {miz|EVEN 0 <=> true by REWRITE_TAC [ARITH_EVEN];
+|miz})) in
     fun i_tm ->
       let m_tm = rand i_tm in
 	if m_tm = zero_const then
@@ -69,8 +74,10 @@ let eval_even =
 	      INST[n_tm, n_var_num] b1_th;;
 
 let eval_mul2 =
-  let mul2_th = prove(`2 * NUMERAL n = NUMERAL (BIT0 n)`,
-		      REWRITE_TAC[ARITH_RULE `2 * a = a + a`; BIT0; NUMERAL]) in
+  let mul2_th = Miz3_inline.prove(`2 * NUMERAL n = NUMERAL (BIT0 n)`,
+		      ("@binding:Formal_ineqs/arith/float_pow.hl:72:16:Float_pow.__miz3_local_2619:0", {miz|parameter n be num;
+2 * NUMERAL n = NUMERAL (BIT0 n) by REWRITE_TAC [ARITH_RULE `2 * a = a + a`; BIT0; NUMERAL];
+|miz})) in
     fun i_tm ->
       let n_tm = rand i_tm in
 	INST[n_tm, n_var_num] mul2_th;;

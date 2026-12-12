@@ -1,0 +1,13 @@
+{
+  "files": {
+    "Multivariate/gamma.ml": "0f9764c231aa61c3852f9d59f6212ab8db644724d92628d62dbf76675cdea6a6"
+  },
+  "loads": [
+    "Multivariate/gamma.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Multivariate/cauchy.ml"
+  ],
+  "original_source_sha256": "42a4f209bfe19c3a72e0cd55a0f952ea870067e79a2d859fbc8165a90625a60a"
+}

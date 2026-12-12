@@ -1189,11 +1189,6 @@ Multivariate/gamma	@binding:Multivariate/gamma.ml:92:4:EULER_MASCHERONI_APPROX_3
 100/isoperimetric	@binding:100/isoperimetric.ml:990:4:SCALED_WIRTINGER_INEQUALITY:0	8729f0e4f4a627e57b59fd7f852e98f4
 Library/apery	@binding:Examples/apery.ml:109:4:BINOM_MULTIPLE_DIVIDES_LCM:0	d9747eefe07c1860169d2f10a6d5ff00
 Library/apery	@binding:Examples/apery.ml:957:4:LOP_BB_1:0	51fa48b983639d21a82c98afd4505b0f
-Formal_ineqs/make-ineqs	@binding:Formal_ineqs/arith/arith_num.hl:541:15:Arith_num.__miz3_local_18477:0	ce53e0872777f9773eadbf13b958c6cf
-Formal_ineqs/make-ineqs	@binding:Formal_ineqs/arith/float_pow.hl:57:14:Float_pow.__miz3_local_2111:0	c861a9a41cab76603f312717cf1d4022
-Formal_ineqs/make-ineqs	@binding:Formal_ineqs/arith/float_pow.hl:58:14:Float_pow.__miz3_local_2193:0	017eb07257e95005f45dc883fd4bd986
-Formal_ineqs/make-ineqs	@binding:Formal_ineqs/arith/float_pow.hl:59:13:Float_pow.__miz3_local_2274:0	9a9bd5732d8f021a549445d0230143d4
-Formal_ineqs/make-ineqs	@binding:Formal_ineqs/arith/float_pow.hl:72:16:Float_pow.__miz3_local_2619:0	d82d386bdcdd26a48fcfa38bc0258826
 Formal_ineqs/make-ineqs	@binding:Formal_ineqs/arith/more_float.hl:100:4:More_float.float2_eq:0	8f43a08666a2f5555db32225216d9094
 Formal_ineqs/make-ineqs	@binding:Formal_ineqs/arith/more_float.hl:101:4:More_float.float3_eq:0	1a297b4bf6a9f9911f1296063c3ae0d3
 Formal_ineqs/make-ineqs	@binding:Formal_ineqs/arith/more_float.hl:102:4:More_float.float4_eq:0	c77282c6ebedb8c4d787e4db4ca3d351
@@ -1399,7 +1394,6 @@ source/Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:
 source/Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:416:4:Arith_num.PRE_B1_0:0	74b423fc2e94147e439e41af79b54845
 source/Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:426:4:Arith_num.PRE_B0_n1:0	1dc6c8905d3e2b7ba148dad7ddf56b08
 source/Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:454:4:Arith_num.b1_pre_thm:0	cc59b0f993d5e143e6f1aacaf3b90787
-source/Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:541:15:Arith_num.__miz3_local_18477:0	ce53e0872777f9773eadbf13b958c6cf
 source/Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:116:4:DIFF_INTER:0	cd64defdfc0311a878f08e4814c670be
 source/Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:1567:4:metric_euclidean:0	850e9a8f568c763fd3f958397018234d
 source/Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:213:4:delete_empty:0	87a6464eef60d6b1945672e1cb584b6b

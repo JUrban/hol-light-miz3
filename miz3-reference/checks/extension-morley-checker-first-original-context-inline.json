@@ -1,0 +1,14 @@
+{
+  "files": {
+    "100/morley.ml": "f35a51c94394843ade380925bbca00ecd9809755ee2b398ea63af13d0d556cee"
+  },
+  "loads": [
+    "100/morley.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Library/iter.ml",
+    "Multivariate/geom.ml"
+  ],
+  "original_source_sha256": "9c49e7db8b439cd004e8604f978638dceba835e50eccbfc7c3219e17204356e6"
+}

@@ -981,7 +981,7 @@ qed by MP_TAC (SPECL [`41`; `Cx(--inv(&2))`] TAYLOR_CLOG), sufficient;
 
 let EULER_MASCHERONI_APPROX_32 = prove
  (`abs(euler_mascheroni - &2479122403 / &4294967296) <= inv(&2 pow 32)`,
-  let lemma1 = prove
+  let lemma1 = Miz3_inline.prove
    (`!m n. 1 <= m /\ m <= n
            ==> abs((sum (1..n) (\k. inv(&k)) - log(&n)) -
                    ((sum (1..m - 1) (\k. inv(&k)) - log(&m)) +
@@ -989,144 +989,2386 @@ let EULER_MASCHERONI_APPROX_32 = prove
                     &1 / &12 * (inv(&m pow 2) - inv(&n pow 2)) +
                     -- &1 / &120 * (inv(&m pow 4) - inv(&n pow 4))))
                 <= inv(&60 * &m pow 5)`,
-    REPEAT STRIP_TAC THEN
-    MP_TAC(SPECL [`\k. inv(&k)`; `1:num`; `m - 1`; `n:num`] SUM_COMBINE_R) THEN
-    ANTS_TAC THENL [ASM_ARITH_TAC; DISCH_THEN(SUBST1_TAC o SYM)] THEN
-    ASM_SIMP_TAC[ARITH_RULE `1 <= m ==> m - 1 + 1 = m`] THEN
-    MP_TAC(ISPECL
-     [`\n x. --(&1) pow n * &(FACT n) / x pow (n + 1)`;
-      `m:num`; `n:num`; `2`] REAL_EULER_MACLAURIN) THEN
-    ASM_REWRITE_TAC[] THEN CONV_TAC NUM_REDUCE_CONV THEN ANTS_TAC THENL
-     [REWRITE_TAC[IN_REAL_INTERVAL] THEN REPEAT
-      STRIP_TAC THEN REAL_DIFF_TAC THEN
-      REWRITE_TAC[REAL_MUL_LZERO; ADD_SUB; REAL_MUL_RID; REAL_SUB_LZERO] THEN
-      REWRITE_TAC[real_div; GSYM REAL_MUL_ASSOC; REAL_POW_EQ_0;
-                  REAL_MUL_LNEG; REAL_MUL_RNEG] THEN
-      RULE_ASSUM_TAC(REWRITE_RULE[GSYM REAL_OF_NUM_LE]) THEN
-      ASM_CASES_TAC `x = &0` THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-      REWRITE_TAC[GSYM real_div; REAL_POW_POW] THEN
-      ASM_SIMP_TAC[REAL_DIV_POW2_ALT; ARITH_RULE `~((k + 1) * 2 < k)`] THEN
-      REWRITE_TAC[ARITH_RULE `(k + 1) * 2 - k = SUC(SUC k)`;
-                  ARITH_RULE `(k + 1) + 1 = SUC(SUC k)`] THEN
-      REWRITE_TAC[REAL_POW_ADD; REAL_POW_1] THEN
-      REWRITE_TAC[REAL_MUL_RNEG; REAL_MUL_LNEG; REAL_MUL_RID] THEN
-      AP_TERM_TAC THEN AP_TERM_TAC THEN REWRITE_TAC[real_div] THEN
-      REWRITE_TAC[REAL_MUL_ASSOC] THEN AP_THM_TAC THEN AP_TERM_TAC THEN
-      REWRITE_TAC[GSYM ADD1; FACT; REAL_OF_NUM_MUL; MULT_AC];
-      DISCH_THEN(MP_TAC o CONJUNCT2) THEN
-      REWRITE_TAC[real_div; REAL_MUL_LID; real_pow] THEN
-      CONV_TAC(ONCE_DEPTH_CONV EXPAND_SUM_CONV) THEN
-      CONV_TAC NUM_REDUCE_CONV THEN
-      CONV_TAC(ONCE_DEPTH_CONV BERNOULLI_CONV) THEN
-      REWRITE_TAC[GSYM(BERNOULLI_CONV `bernoulli 5 x`)] THEN
-      CONV_TAC REAL_RAT_REDUCE_CONV THEN
-      REWRITE_TAC[REAL_MUL_LNEG; REAL_MUL_LID; REAL_POW_1] THEN
-      REWRITE_TAC[real_div; REAL_MUL_LID] THEN DISCH_THEN SUBST1_TAC] THEN
-    MP_TAC(ISPECL [`\x. log x`; `\x:real. inv x`; `&m`; `&n`]
-          REAL_FUNDAMENTAL_THEOREM_OF_CALCULUS) THEN
-    ASM_REWRITE_TAC[REAL_OF_NUM_ADD; REAL_OF_NUM_LE] THEN
-    ANTS_TAC THENL
-     [REWRITE_TAC[IN_REAL_INTERVAL; GSYM REAL_OF_NUM_ADD] THEN
-      REPEAT STRIP_TAC THEN REAL_DIFF_TAC THEN
-      RULE_ASSUM_TAC(REWRITE_RULE[GSYM REAL_OF_NUM_LE]) THEN
-      ASM_REAL_ARITH_TAC;
-      DISCH_THEN(SUBST1_TAC o MATCH_MP REAL_INTEGRAL_UNIQUE)] THEN
-    MATCH_MP_TAC REAL_LE_TRANS THEN
-    EXISTS_TAC
-     `&1 / &120 *
-      abs(real_integral (real_interval[&m,&n])
-                        (\x. bernoulli 5 (frac x) *
-                             --(&120 * inv(x pow 6))))` THEN
-    CONJ_TAC THENL [REAL_ARITH_TAC; ALL_TAC] THEN
-    REWRITE_TAC[REAL_ARITH `b * --(n * inv x):real = --n * b / x`] THEN
-    SUBGOAL_THEN
-     `(\x. bernoulli 5 (frac x) / x pow 6)
-      real_measurable_on real_interval[&m,&n]`
-    ASSUME_TAC THENL
-     [MATCH_MP_TAC
-       REAL_CONTINUOUS_AE_IMP_MEASURABLE_ON_LEBESGUE_MEASURABLE_SUBSET THEN
-      EXISTS_TAC `integer` THEN
-      REWRITE_TAC[REAL_LEBESGUE_MEASURABLE_INTERVAL] THEN
-      SIMP_TAC[REAL_NEGLIGIBLE_COUNTABLE; COUNTABLE_INTEGER] THEN
-      REWRITE_TAC[REAL_CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN] THEN
-      REWRITE_TAC[IN_DIFF; IN_REAL_INTERVAL] THEN REWRITE_TAC[IN] THEN
-      X_GEN_TAC `x:real` THEN STRIP_TAC THEN
-      MATCH_MP_TAC REAL_CONTINUOUS_ATREAL_WITHINREAL THEN
-      MATCH_MP_TAC REAL_DIFFERENTIABLE_IMP_CONTINUOUS_ATREAL THEN
-      REAL_DIFFERENTIABLE_TAC THEN ASM_REWRITE_TAC[REAL_POW_EQ_0] THEN
-      RULE_ASSUM_TAC(REWRITE_RULE[GSYM REAL_OF_NUM_LE]) THEN
-      ASM_REAL_ARITH_TAC;
-      ALL_TAC] THEN
-    MP_TAC(ISPECL
-     [`\x. inv(-- &60 * x pow 5)`; `\x. inv(&12 * x pow 6)`;
-      `&m`; `&n`] REAL_FUNDAMENTAL_THEOREM_OF_CALCULUS) THEN
-    ASM_REWRITE_TAC[REAL_OF_NUM_LE] THEN ANTS_TAC THENL
-     [REWRITE_TAC[IN_REAL_INTERVAL] THEN REPEAT STRIP_TAC THEN
-      REAL_DIFF_TAC THEN CONV_TAC NUM_REDUCE_CONV THEN
-      SUBGOAL_THEN `~(x = &0)` MP_TAC THENL
-       [RULE_ASSUM_TAC(REWRITE_RULE[GSYM REAL_OF_NUM_LE]) THEN
-        ASM_REAL_ARITH_TAC;
-        CONV_TAC REAL_FIELD];
-      REWRITE_TAC[REAL_INV_MUL; REAL_ARITH
-       `inv(-- &60) * x - inv(-- &60) * y = (y - x) / &60`] THEN
-      REWRITE_TAC[GSYM REAL_INV_MUL] THEN DISCH_TAC] THEN
-    SUBGOAL_THEN
-     `!x. x IN real_interval[&m,&n]
-          ==> abs(bernoulli 5 (frac x) / x pow 6) <= inv(&12 * x pow 6)`
-    ASSUME_TAC THENL
-     [REWRITE_TAC[IN_REAL_INTERVAL] THEN REPEAT STRIP_TAC THEN
-      REWRITE_TAC[REAL_INV_MUL; real_div; REAL_ABS_MUL] THEN
-      MATCH_MP_TAC REAL_LE_MUL2 THEN REWRITE_TAC[REAL_ABS_POS] THEN
-      CONJ_TAC THENL
-       [MP_TAC(ISPECL [`5`; `frac x`] BERNOULLI_BOUND) THEN
-        SIMP_TAC[IN_REAL_INTERVAL; FLOOR_FRAC; REAL_LT_IMP_LE] THEN
-        CONV_TAC NUM_REDUCE_CONV THEN
-        REWRITE_TAC[BERNOULLI_CONV `bernoulli 4 (&0)`] THEN
-        REAL_ARITH_TAC;
-        REWRITE_TAC[REAL_ARITH `abs x <= x <=> &0 <= x`] THEN
-        REWRITE_TAC[REAL_LE_INV_EQ] THEN MATCH_MP_TAC REAL_POW_LE THEN
-        RULE_ASSUM_TAC(REWRITE_RULE[GSYM REAL_OF_NUM_LE]) THEN
-        ASM_REAL_ARITH_TAC];
-      ALL_TAC] THEN
-    SUBGOAL_THEN
-     `(\x. bernoulli 5 (frac x) / x pow 6)
-      real_integrable_on real_interval[&m,&n]`
-    ASSUME_TAC THENL
-     [MATCH_MP_TAC REAL_MEASURABLE_BOUNDED_BY_INTEGRABLE_IMP_INTEGRABLE THEN
-      EXISTS_TAC `\x:real. inv(&12 * x pow 6)` THEN
-      ASM_REWRITE_TAC[REAL_INTEGRABLE_CONST] THEN
-      ASM_MESON_TAC[real_integrable_on];
-      ASM_SIMP_TAC[REAL_INTEGRAL_LMUL; REAL_ABS_MUL; REAL_MUL_ASSOC]] THEN
-    CONV_TAC REAL_RAT_REDUCE_CONV THEN REWRITE_TAC[REAL_MUL_LID] THEN
-    TRANS_TAC REAL_LE_TRANS
-     `real_integral (real_interval [&m,&n]) (\x. inv(&12 * x pow 6))` THEN
-    CONJ_TAC THENL
-     [MATCH_MP_TAC REAL_INTEGRAL_ABS_BOUND_INTEGRAL THEN
-      ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[real_integrable_on];
-      FIRST_ASSUM(SUBST1_TAC o MATCH_MP REAL_INTEGRAL_UNIQUE) THEN
-      REWRITE_TAC[REAL_INV_MUL] THEN
-      REWRITE_TAC[REAL_LE_INV_EQ; REAL_ARITH
-       `(x - y) / &60 <= inv(&60) * x <=> &0 <= y`] THEN
-      SIMP_TAC[REAL_POW_LE; REAL_POS]])
-  and lemma2 = prove
+    ("@binding:Multivariate/gamma.ml:94:15:__miz3_local_4942:0", {miz|!m n.
+    1 <= m /\ m <= n
+    ==> real_le
+        (real_abs
+        (real_sub
+         (real_sub (sum (1..n) (\k. real_inv (real_of_num k)))
+         (log (real_of_num n)))
+        (real_add
+         (real_sub (sum (1..m - 1) (\k. real_inv (real_of_num k)))
+         (log (real_of_num m)))
+        (real_add
+         (real_div
+          (real_add (real_inv (real_of_num m))
+          (real_inv (real_of_num n)))
+         (real_of_num 2))
+        (real_add
+         (real_mul (real_div (real_of_num 1) (real_of_num 12))
+         (real_sub (real_inv (real_pow (real_of_num m) 2))
+         (real_inv (real_pow (real_of_num n) 2))))
+        (real_mul
+         (real_div (real_neg (real_of_num 1)) (real_of_num 120))
+        (real_sub (real_inv (real_pow (real_of_num m) 4))
+        (real_inv (real_pow (real_of_num n) 4)))))))))
+        (real_inv
+        (real_mul (real_of_num 60) (real_pow (real_of_num m) 5))) [1]
+proof
+  !n m.
+      m <= n
+      ==> 1 <= m
+      ==> real_le
+          (real_abs
+          (real_sub
+           (real_sub (sum (1..n) (\k. real_inv (real_of_num k)))
+           (log (real_of_num n)))
+          (real_add
+           (real_sub (sum (1..m - 1) (\k. real_inv (real_of_num k)))
+           (log (real_of_num m)))
+          (real_add
+           (real_div
+            (real_add (real_inv (real_of_num m))
+            (real_inv (real_of_num n)))
+           (real_of_num 2))
+          (real_add
+           (real_mul (real_div (real_of_num 1) (real_of_num 12))
+           (real_sub (real_inv (real_pow (real_of_num m) 2))
+           (real_inv (real_pow (real_of_num n) 2))))
+          (real_mul
+           (real_div (real_neg (real_of_num 1)) (real_of_num 120))
+          (real_sub (real_inv (real_pow (real_of_num m) 4))
+          (real_inv (real_pow (real_of_num n) 4)))))))))
+          (real_inv
+          (real_mul (real_of_num 60) (real_pow (real_of_num m) 5))) [2]
+  proof
+    let n m be num;
+    assume m <= n [3];
+    assume 1 <= m [4];
+    1 <= m - 1 + 1 /\ m - 1 <= n [5]
+      by MIZ3_HOL_CONTEXT [""; ""] (ASM_ARITH_TAC),4,3;
+    !k x.
+    real_le x (real_of_num n)
+    ==> real_le (real_of_num m) x
+    ==> k <= 5
+    ==> ((\x.
+        real_mul (real_pow (real_neg (real_of_num 1)) k)
+        (real_div (real_of_num (FACT k)) (real_pow x (k + 1)))) has_real_derivative
+    real_mul (real_pow (real_neg (real_of_num 1)) (k + 1))
+    (real_div (real_of_num (FACT (k + 1))) (real_pow x ((k + 1) + 1))))
+    (atreal x within
+    closed_real_interval [(real_of_num m),(real_of_num n)]) [6]
+    proof
+      let k be num;
+      let x be real;
+      assume real_le x (real_of_num n) [7];
+      assume real_le (real_of_num m) x [8];
+      assume k <= 5 [9];
+      real_le x (real_of_num n)
+      ==> real_le (real_of_num m) x
+      ==> real_le (real_of_num k) (real_of_num 5)
+      ==> real_le (real_of_num m) (real_of_num n)
+      ==> real_le (real_of_num 1) (real_of_num m)
+      ==> ~(x = (real_of_num 0) /\ ~(k + 1 = 0)) /\
+          real_neg
+          (real_mul (real_pow (real_neg (real_of_num 1)) k)
+          (real_mul (real_of_num (FACT k))
+          (real_mul (real_of_num (k + 1))
+          (real_mul (real_pow x k)
+          (real_inv (real_pow (real_pow x (k + 1)) 2)))))) =
+          real_mul (real_pow (real_neg (real_of_num 1)) (k + 1))
+          (real_mul (real_of_num (FACT (k + 1)))
+          (real_inv (real_pow x ((k + 1) + 1)))) [10]
+      proof
+        assume real_le x (real_of_num n) [11];
+        assume real_le (real_of_num m) x [12];
+        assume real_le (real_of_num k) (real_of_num 5) [13];
+        assume real_le (real_of_num m) (real_of_num n) [14];
+        assume real_le (real_of_num 1) (real_of_num m) [15];
+        x = (real_of_num 0)
+        ==> ~(x = (real_of_num 0) /\ ~(k + 1 = 0)) /\
+            real_neg
+            (real_mul (real_pow (real_neg (real_of_num 1)) k)
+            (real_mul (real_of_num (FACT k))
+            (real_mul (real_of_num (k + 1))
+            (real_mul (real_pow x k)
+            (real_inv (real_pow (real_pow x (k + 1)) 2)))))) =
+            real_mul (real_pow (real_neg (real_of_num 1)) (k + 1))
+            (real_mul (real_of_num (FACT (k + 1)))
+            (real_inv (real_pow x ((k + 1) + 1)))) [16]
+        proof
+          assume x = (real_of_num 0) [17];
+        qed
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),15,14,13,12,11,17;
+        ~(x = (real_of_num 0))
+        ==> ~(x = (real_of_num 0) /\ ~(k + 1 = 0)) /\
+            real_neg
+            (real_mul (real_pow (real_neg (real_of_num 1)) k)
+            (real_mul (real_of_num (FACT k))
+            (real_mul (real_of_num (k + 1))
+            (real_mul (real_pow x k)
+            (real_inv (real_pow (real_pow x (k + 1)) 2)))))) =
+            real_mul (real_pow (real_neg (real_of_num 1)) (k + 1))
+            (real_mul (real_of_num (FACT (k + 1)))
+            (real_inv (real_pow x ((k + 1) + 1)))) [18]
+        proof
+          assume ~(x = (real_of_num 0)) [19];
+          real_mul (real_of_num (FACT k)) (real_of_num (k + 1)) =
+          (real_of_num (FACT (k + 1))) [20]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (REWRITE_TAC [GSYM ADD1; FACT; REAL_OF_NUM_MUL; MULT_AC]),15,14,13,12,11,19;
+          real_mul
+          (real_mul (real_of_num (FACT k)) (real_of_num (k + 1))) =
+          real_mul (real_of_num (FACT (k + 1))) [21]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (AP_TERM_TAC),15,14,13,12,11,19,20;
+          real_mul
+          (real_mul (real_of_num (FACT k)) (real_of_num (k + 1)))
+          (real_inv (real_pow x (SUC (SUC k)))) =
+          real_mul (real_of_num (FACT (k + 1)))
+          (real_inv (real_pow x (SUC (SUC k)))) [22]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (AP_THM_TAC),15,14,13,12,11,19,21;
+          real_mul (real_of_num (FACT k))
+          (real_mul (real_of_num (k + 1))
+          (real_inv (real_pow x (SUC (SUC k))))) =
+          real_mul (real_of_num (FACT (k + 1)))
+          (real_inv (real_pow x (SUC (SUC k)))) [23]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_MUL_ASSOC]),15,14,13,12,11,19,22;
+          real_mul (real_of_num (FACT k))
+          (real_mul (real_of_num (k + 1))
+          (real_inv (real_pow x (SUC (SUC k))))) =
+          real_div (real_of_num (FACT (k + 1)))
+          (real_pow x (SUC (SUC k))) [24]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [real_div]),15,14,13,12,11,19,23;
+          real_mul (real_pow (real_neg (real_of_num 1)) k)
+          (real_mul (real_of_num (FACT k))
+          (real_mul (real_of_num (k + 1))
+          (real_inv (real_pow x (SUC (SUC k)))))) =
+          real_mul (real_pow (real_neg (real_of_num 1)) k)
+          (real_div (real_of_num (FACT (k + 1)))
+          (real_pow x (SUC (SUC k)))) [25]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (AP_TERM_TAC),15,14,13,12,11,19,24;
+          real_neg
+          (real_mul (real_pow (real_neg (real_of_num 1)) k)
+          (real_mul (real_of_num (FACT k))
+          (real_mul (real_of_num (k + 1))
+          (real_inv (real_pow x (SUC (SUC k))))))) =
+          real_neg
+          (real_mul (real_pow (real_neg (real_of_num 1)) k)
+          (real_div (real_of_num (FACT (k + 1)))
+          (real_pow x (SUC (SUC k))))) [26]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (AP_TERM_TAC),15,14,13,12,11,19,25;
+          real_neg
+          (real_mul (real_pow (real_neg (real_of_num 1)) k)
+          (real_mul (real_of_num (FACT k))
+          (real_mul (real_of_num (k + 1))
+          (real_inv (real_pow x (SUC (SUC k))))))) =
+          real_mul
+          (real_mul (real_pow (real_neg (real_of_num 1)) k)
+          (real_neg (real_of_num 1)))
+          (real_div (real_of_num (FACT (k + 1)))
+          (real_pow x (SUC (SUC k)))) [27]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_MUL_RNEG; REAL_MUL_LNEG; REAL_MUL_RID]),15,14,13,12,11,19,26;
+          real_neg
+          (real_mul (real_pow (real_neg (real_of_num 1)) k)
+          (real_mul (real_of_num (FACT k))
+          (real_mul (real_of_num (k + 1))
+          (real_inv (real_pow x (SUC (SUC k))))))) =
+          real_mul (real_pow (real_neg (real_of_num 1)) (k + 1))
+          (real_div (real_of_num (FACT (k + 1)))
+          (real_pow x (SUC (SUC k)))) [28]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_POW_ADD; REAL_POW_1]),15,14,13,12,11,19,27;
+          real_neg
+          (real_mul (real_pow (real_neg (real_of_num 1)) k)
+          (real_mul (real_of_num (FACT k))
+          (real_mul (real_of_num (k + 1))
+          (real_inv (real_pow x ((k + 1) * 2 - k)))))) =
+          real_mul (real_pow (real_neg (real_of_num 1)) (k + 1))
+          (real_div (real_of_num (FACT (k + 1)))
+          (real_pow x ((k + 1) + 1))) [29]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC
+  [ARITH_RULE (parse_term "(k + 1) * 2 - k = SUC(SUC k)");
+  ARITH_RULE (parse_term "(k + 1) + 1 = SUC(SUC k)")]),15,14,13,12,11,19,28;
+          ~(x = (real_of_num 0) /\ ~(k + 1 = 0)) /\
+          real_neg
+          (real_mul (real_pow (real_neg (real_of_num 1)) k)
+          (real_mul (real_of_num (FACT k))
+          (real_mul (real_of_num (k + 1))
+          (real_div (real_pow x k) (real_pow x ((k + 1) * 2)))))) =
+          real_mul (real_pow (real_neg (real_of_num 1)) (k + 1))
+          (real_div (real_of_num (FACT (k + 1)))
+          (real_pow x ((k + 1) + 1))) [30]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC
+  [REAL_DIV_POW2_ALT; ARITH_RULE (parse_term "~((k + 1) * 2 < k)")]),15,14,13,12,11,19,29;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM real_div; REAL_POW_POW]),15,14,13,12,11,19,30;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "x = &0")),15,14,13,12,11,16,18;
+      ~(x = (real_of_num 0) /\ ~(k + 1 = 0)) /\
+      real_neg
+      (real_mul (real_pow (real_neg (real_of_num 1)) k)
+      (real_mul (real_of_num (FACT k))
+      (real_mul (real_of_num (k + 1))
+      (real_mul (real_pow x k)
+      (real_inv (real_pow (real_pow x (k + 1)) 2)))))) =
+      real_mul (real_pow (real_neg (real_of_num 1)) (k + 1))
+      (real_mul (real_of_num (FACT (k + 1)))
+      (real_inv (real_pow x ((k + 1) + 1)))) [31]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [GSYM REAL_OF_NUM_LE])),4,3,9,8,7,10;
+      ~(real_pow x (k + 1) = (real_of_num 0)) /\
+      real_mul (real_pow (real_neg (real_of_num 1)) k)
+      (real_div
+       (real_neg
+       (real_mul (real_of_num (FACT k))
+       (real_mul (real_of_num (k + 1)) (real_pow x k))))
+      (real_pow (real_pow x (k + 1)) 2)) =
+      real_mul (real_pow (real_neg (real_of_num 1)) (k + 1))
+      (real_div (real_of_num (FACT (k + 1)))
+      (real_pow x ((k + 1) + 1))) [32] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC
+  [real_div;
+  GSYM REAL_MUL_ASSOC;
+  REAL_POW_EQ_0;
+  REAL_MUL_LNEG;
+  REAL_MUL_RNEG]),4,3,9,8,7,31;
+      ~(real_pow x (k + 1) = (real_of_num 0)) /\
+      real_mul (real_pow (real_neg (real_of_num 1)) k)
+      (real_div
+       (real_sub (real_mul (real_of_num 0) (real_pow x (k + 1)))
+       (real_mul (real_of_num (FACT k))
+       (real_mul (real_of_num (k + 1))
+       (real_mul (real_pow x ((k + 1) - 1)) (real_of_num 1)))))
+      (real_pow (real_pow x (k + 1)) 2)) =
+      real_mul (real_pow (real_neg (real_of_num 1)) (k + 1))
+      (real_div (real_of_num (FACT (k + 1)))
+      (real_pow x ((k + 1) + 1))) [33]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_MUL_LZERO; ADD_SUB; REAL_MUL_RID; REAL_SUB_LZERO]),4,3,9,8,7,32;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REAL_DIFF_TAC),4,3,9,8,7,33;
+    !k x.
+    k <= 5 /\ real_le (real_of_num m) x /\ real_le x (real_of_num n)
+    ==> ((\x.
+        real_mul (real_pow (real_neg (real_of_num 1)) k)
+        (real_div (real_of_num (FACT k)) (real_pow x (k + 1)))) has_real_derivative
+    real_mul (real_pow (real_neg (real_of_num 1)) (k + 1))
+    (real_div (real_of_num (FACT (k + 1))) (real_pow x ((k + 1) + 1))))
+    (atreal x within
+    closed_real_interval [(real_of_num m),(real_of_num n)]) [34]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REPEAT STRIP_TAC),4,3,6;
+    !k x.
+    k <= 5 /\ x IN closed_real_interval [(real_of_num m),(real_of_num n)]
+    ==> ((\x.
+        real_mul (real_pow (real_neg (real_of_num 1)) k)
+        (real_div (real_of_num (FACT k)) (real_pow x (k + 1)))) has_real_derivative
+    real_mul (real_pow (real_neg (real_of_num 1)) (k + 1))
+    (real_div (real_of_num (FACT (k + 1))) (real_pow x ((k + 1) + 1))))
+    (atreal x within
+    closed_real_interval [(real_of_num m),(real_of_num n)]) [35]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [IN_REAL_INTERVAL]),4,3,34;
+    !x.
+    real_le x (real_of_num n)
+    ==> real_le (real_of_num m) x
+    ==> ((\x. log x) has_real_derivative real_inv x)
+    (atreal x within
+    closed_real_interval [(real_of_num m),(real_of_num n)]) [36]
+    proof
+      let x be real;
+      assume real_le x (real_of_num n) [37];
+      assume real_le (real_of_num m) x [38];
+      real_le x (real_of_num n)
+      ==> real_le (real_of_num m) x
+      ==> real_le (real_of_num m) (real_of_num n)
+      ==> real_le (real_of_num 1) (real_of_num m)
+      ==> real_lt (real_of_num 0) x /\
+          real_mul (real_of_num 1) (real_inv x) = real_inv x [39]
+      proof
+        assume real_le x (real_of_num n) [40];
+        assume real_le (real_of_num m) x [41];
+        assume real_le (real_of_num m) (real_of_num n) [42];
+        assume real_le (real_of_num 1) (real_of_num m) [43];
+      qed
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REAL_ARITH_TAC),43,42,41,40;
+      real_lt (real_of_num 0) x /\
+      real_mul (real_of_num 1) (real_inv x) = real_inv x [44]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [GSYM REAL_OF_NUM_LE])),4,3,38,37,39;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REAL_DIFF_TAC),4,3,38,37,44;
+    !x.
+    real_le (real_of_num m) x /\ real_le x (real_of_num n)
+    ==> ((\x. log x) has_real_derivative real_inv x)
+    (atreal x within
+    closed_real_interval [(real_of_num m),(real_of_num n)]) [45]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REPEAT STRIP_TAC),4,3,36;
+    !x.
+    x IN closed_real_interval [(real_of_num m),(real_of_num n)]
+    ==> ((\x. log x) has_real_derivative real_inv x)
+    (atreal x within
+    closed_real_interval [(real_of_num m),(real_of_num n)]) [46]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [IN_REAL_INTERVAL; GSYM REAL_OF_NUM_ADD]),4,3,45;
+    real_le
+    (real_abs
+    (real_sub
+    (real_sub
+    (real_add (sum (1..m - 1) (\k. real_inv (real_of_num k)))
+    (real_add (real_sub (log (real_of_num n)) (log (real_of_num m)))
+    (real_add
+    (real_mul (real_add (real_inv (real_of_num m)) (real_inv (real_of_num n)))
+    (real_inv (real_of_num 2)))
+    (real_add
+    (real_add
+    (real_mul (real_inv (real_of_num 12))
+    (real_sub (real_neg (real_inv (real_pow (real_of_num n) 2)))
+    (real_neg (real_inv (real_pow (real_of_num m) 2)))))
+    (real_mul
+    (real_mul (real_neg (real_of_num 1)) (real_inv (real_of_num 720)))
+    (real_sub
+    (real_neg
+    (real_mul (real_of_num 6) (real_inv (real_pow (real_of_num n) 4))))
+    (real_neg
+    (real_mul (real_of_num 6) (real_inv (real_pow (real_of_num m) 4)))))))
+    (real_mul
+    (real_integral (closed_real_interval [(real_of_num m),(real_of_num n)])
+    (\x.
+    real_mul (bernoulli 5 (frac x))
+    (real_neg (real_mul (real_of_num 120) (real_inv (real_pow x 6))))))
+    (real_inv (real_of_num 120)))))))
+    (log (real_of_num n)))
+    (real_add
+    (real_sub (sum (1..m - 1) (\k. real_inv (real_of_num k)))
+    (log (real_of_num m)))
+    (real_add
+    (real_mul (real_add (real_inv (real_of_num m)) (real_inv (real_of_num n)))
+    (real_inv (real_of_num 2)))
+    (real_add
+    (real_mul (real_inv (real_of_num 12))
+    (real_sub (real_inv (real_pow (real_of_num m) 2))
+    (real_inv (real_pow (real_of_num n) 2))))
+    (real_mul (real_mul (real_neg (real_of_num 1)) (real_inv (real_of_num 120)))
+    (real_sub (real_inv (real_pow (real_of_num m) 4))
+    (real_inv (real_pow (real_of_num n) 4)))))))))
+    (real_mul (real_div (real_of_num 1) (real_of_num 120))
+    (real_abs
+    (real_integral (closed_real_interval [(real_of_num m),(real_of_num n)])
+    (\x.
+    real_mul (bernoulli 5 (frac x))
+    (real_neg (real_mul (real_of_num 120) (real_inv (real_pow x 6)))))))) [47]
+      by MIZ3_HOL_CONTEXT [""; ""] (REAL_ARITH_TAC),4,3;
+    !x.
+    (real_le (real_of_num m) x /\ real_le x (real_of_num n)) /\ ~integer x
+    ==> (\x. real_div (bernoulli 5 (frac x)) (real_pow x 6)) real_continuous
+    atreal x within
+    closed_real_interval [(real_of_num m),(real_of_num n)] DIFF integer [48]
+    proof
+      let x be real;
+      ~integer x
+      ==> real_le x (real_of_num n)
+      ==> real_le (real_of_num m) x
+      ==> (\x. real_div (bernoulli 5 (frac x)) (real_pow x 6)) real_continuous
+          atreal x within
+          closed_real_interval [(real_of_num m),(real_of_num n)] DIFF
+          integer [49]
+      proof
+        assume ~integer x [50];
+        assume real_le x (real_of_num n) [51];
+        assume real_le (real_of_num m) x [52];
+        ~integer x
+        ==> real_le x (real_of_num n)
+        ==> real_le (real_of_num m) x
+        ==> real_le (real_of_num m) (real_of_num n)
+        ==> real_le (real_of_num 1) (real_of_num m)
+        ==> ~(x = (real_of_num 0) /\ ~(6 = 0)) [53]
+        proof
+          assume ~integer x [54];
+          assume real_le x (real_of_num n) [55];
+          assume real_le (real_of_num m) x [56];
+          assume real_le (real_of_num m) (real_of_num n) [57];
+          assume real_le (real_of_num 1) (real_of_num m) [58];
+        qed
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),58,57,56,55,54;
+        ~(x = (real_of_num 0) /\ ~(6 = 0)) [59]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [GSYM REAL_OF_NUM_LE])),4,3,52,51,50,53;
+        ~(real_pow x 6 = (real_of_num 0)) /\ ~integer x [60]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_POW_EQ_0]),4,3,52,51,50,59;
+        (\x. real_div (bernoulli 5 (frac x)) (real_pow x 6)) real_differentiable
+        atreal x [61]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REAL_DIFFERENTIABLE_TAC),4,3,52,51,50,60;
+        (\x. real_div (bernoulli 5 (frac x)) (real_pow x 6)) real_continuous
+        atreal x [62]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_DIFFERENTIABLE_IMP_CONTINUOUS_ATREAL),4,3,52,51,50,61;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_CONTINUOUS_ATREAL_WITHINREAL),4,3,52,51,50,62;
+    qed by MIZ3_HOL_BRANCHES [""; ""] 1 (STRIP_TAC),4,3,49;
+    !x.
+    (real_le (real_of_num m) x /\ real_le x (real_of_num n)) /\
+    ~(x IN integer)
+    ==> (\x. real_div (bernoulli 5 (frac x)) (real_pow x 6)) real_continuous
+    atreal x within
+    closed_real_interval [(real_of_num m),(real_of_num n)] DIFF integer [63]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [IN]),4,3,48;
+    !x.
+    x IN closed_real_interval [(real_of_num m),(real_of_num n)] DIFF integer
+    ==> (\x. real_div (bernoulli 5 (frac x)) (real_pow x 6)) real_continuous
+    atreal x within
+    closed_real_interval [(real_of_num m),(real_of_num n)] DIFF integer [64]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [IN_DIFF; IN_REAL_INTERVAL]),4,3,63;
+    (\x. real_div (bernoulli 5 (frac x)) (real_pow x 6)) real_continuous_on
+    closed_real_interval [(real_of_num m),(real_of_num n)] DIFF integer [65]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [REAL_CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN]),4,3,64;
+    (\x. real_div (bernoulli 5 (frac x)) (real_pow x 6)) real_continuous_on
+    closed_real_interval [(real_of_num m),(real_of_num n)] DIFF integer /\
+    real_negligible integer [66]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (SIMP_TAC [REAL_NEGLIGIBLE_COUNTABLE; COUNTABLE_INTEGER]),4,3,65;
+    (\x. real_div (bernoulli 5 (frac x)) (real_pow x 6)) real_continuous_on
+    closed_real_interval [(real_of_num m),(real_of_num n)] DIFF integer /\
+    real_lebesgue_measurable
+    (closed_real_interval [(real_of_num m),(real_of_num n)]) /\
+    real_negligible integer [67]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [REAL_LEBESGUE_MEASURABLE_INTERVAL]),4,3,66;
+    ?m'.
+    (\x. real_div (bernoulli 5 (frac x)) (real_pow x 6)) real_continuous_on
+    closed_real_interval [(real_of_num m),(real_of_num n)] DIFF m' /\
+    real_lebesgue_measurable
+    (closed_real_interval [(real_of_num m),(real_of_num n)]) /\
+    real_negligible m' [68]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (EXISTS_TAC (parse_term "integer")),4,3,67;
+    ((\x. real_div (bernoulli 5 (frac x)) (real_pow x 6)) real_measurable_on
+    closed_real_interval [(real_of_num m),(real_of_num n)]) [69]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC REAL_CONTINUOUS_AE_IMP_MEASURABLE_ON_LEBESGUE_MEASURABLE_SUBSET),4,3,68;
+    (\x. real_div (bernoulli 5 (frac x)) (real_pow x 6)) real_measurable_on
+    closed_real_interval [(real_of_num m),(real_of_num n)]
+    ==> real_le
+    (real_mul (real_div (real_of_num 1) (real_of_num 120))
+    (real_abs
+    (real_integral (closed_real_interval [(real_of_num m),(real_of_num n)])
+    (\x.
+    real_mul (real_neg (real_of_num 120))
+    (real_div (bernoulli 5 (frac x)) (real_pow x 6))))))
+    (real_inv (real_mul (real_of_num 60) (real_pow (real_of_num m) 5))) [70]
+    proof
+      assume ((\x. real_div (bernoulli 5 (frac x)) (real_pow x 6)) real_measurable_on
+             closed_real_interval [(real_of_num m),(real_of_num n)]) [71];
+      !x.
+          real_le x (real_of_num n)
+          ==> real_le (real_of_num m) x
+          ==> ((\x.
+                    real_inv
+                    (real_mul (real_neg (real_of_num 60))
+                    (real_pow x 5))) has_real_derivative
+               real_inv (real_mul (real_of_num 12) (real_pow x 6)))
+              (atreal x within
+               closed_real_interval [(real_of_num m),(real_of_num n)]) [72]
+      proof
+        let x be real;
+        assume real_le x (real_of_num n) [73];
+        assume real_le (real_of_num m) x [74];
+        real_le x (real_of_num n)
+        ==> real_le (real_of_num m) x
+        ==> (\x. real_div (bernoulli 5 (frac x)) (real_pow x 6)) real_measurable_on
+            closed_real_interval [(real_of_num m),(real_of_num n)]
+        ==> real_le (real_of_num m) (real_of_num n)
+        ==> real_le (real_of_num 1) (real_of_num m)
+        ==> ~(x = (real_of_num 0)) [75]
+        proof
+          assume real_le x (real_of_num n) [76];
+          assume real_le (real_of_num m) x [77];
+          assume ((\x. real_div (bernoulli 5 (frac x)) (real_pow x 6)) real_measurable_on
+                 closed_real_interval [(real_of_num m),(real_of_num n)]) [78];
+          assume real_le (real_of_num m) (real_of_num n) [79];
+          assume real_le (real_of_num 1) (real_of_num m) [80];
+        qed
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),80,79,78,77,76;
+        ~(x = (real_of_num 0)) [81]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [GSYM REAL_OF_NUM_LE])),4,3,71,74,73,75;
+        ~(x = (real_of_num 0))
+        ==> ~(real_mul (real_neg (real_of_num 60)) (real_pow x 5) =
+              (real_of_num 0)) /\
+            real_div
+            (real_neg
+            (real_mul (real_neg (real_of_num 60))
+            (real_mul (real_of_num 5)
+            (real_mul (real_pow x 4) (real_of_num 1)))))
+            (real_pow
+             (real_mul (real_neg (real_of_num 60)) (real_pow x 5))
+            2) =
+            real_inv (real_mul (real_of_num 12) (real_pow x 6)) [82]
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (CONV_TAC REAL_FIELD),4,3,71,74,73;
+        ~(real_mul (real_neg (real_of_num 60)) (real_pow x 5) =
+          (real_of_num 0)) /\
+        real_div
+        (real_neg
+        (real_mul (real_neg (real_of_num 60))
+        (real_mul (real_of_num 5)
+        (real_mul (real_pow x 4) (real_of_num 1)))))
+        (real_pow (real_mul (real_neg (real_of_num 60)) (real_pow x 5))
+        2) =
+        real_inv (real_mul (real_of_num 12) (real_pow x 6)) [83]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "~(x = &0)") MP_TAC),4,3,71,74,73,81,82;
+        ~(real_mul (real_neg (real_of_num 60)) (real_pow x 5) =
+          (real_of_num 0)) /\
+        real_div
+        (real_neg
+        (real_mul (real_neg (real_of_num 60))
+        (real_mul (real_of_num 5)
+        (real_mul (real_pow x (5 - 1)) (real_of_num 1)))))
+        (real_pow (real_mul (real_neg (real_of_num 60)) (real_pow x 5))
+        2) =
+        real_inv (real_mul (real_of_num 12) (real_pow x 6)) [84]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (CONV_TAC NUM_REDUCE_CONV),4,3,71,74,73,83;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REAL_DIFF_TAC),4,3,71,74,73,84;
+      !x.
+          real_le (real_of_num m) x /\ real_le x (real_of_num n)
+          ==> ((\x.
+                    real_inv
+                    (real_mul (real_neg (real_of_num 60))
+                    (real_pow x 5))) has_real_derivative
+               real_inv (real_mul (real_of_num 12) (real_pow x 6)))
+              (atreal x within
+               closed_real_interval [(real_of_num m),(real_of_num n)]) [85]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REPEAT STRIP_TAC),4,3,71,72;
+      !x.
+          x IN closed_real_interval [(real_of_num m),(real_of_num n)]
+          ==> ((\x.
+                    real_inv
+                    (real_mul (real_neg (real_of_num 60))
+                    (real_pow x 5))) has_real_derivative
+               real_inv (real_mul (real_of_num 12) (real_pow x 6)))
+              (atreal x within
+               closed_real_interval [(real_of_num m),(real_of_num n)]) [86]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [IN_REAL_INTERVAL]),4,3,71,85;
+      ((\x. real_inv (real_mul (real_of_num 12) (real_pow x 6))) has_real_integral
+       real_div
+       (real_sub (real_inv (real_pow (real_of_num m) 5))
+       (real_inv (real_pow (real_of_num n) 5)))
+       (real_of_num 60))
+      (closed_real_interval [(real_of_num m),(real_of_num n)])
+      ==> real_le
+          (real_mul (real_div (real_of_num 1) (real_of_num 120))
+          (real_abs
+          (real_integral
+           (closed_real_interval [(real_of_num m),(real_of_num n)])
+          (\x.
+               real_mul (real_neg (real_of_num 120))
+               (real_div (bernoulli 5 (frac x)) (real_pow x 6))))))
+          (real_inv
+          (real_mul (real_of_num 60) (real_pow (real_of_num m) 5))) [87]
+      proof
+        assume ((\x.
+                     real_inv
+                     (real_mul (real_of_num 12) (real_pow x 6))) has_real_integral
+                real_div
+                (real_sub (real_inv (real_pow (real_of_num m) 5))
+                (real_inv (real_pow (real_of_num n) 5)))
+                (real_of_num 60))
+               (closed_real_interval [(real_of_num m),(real_of_num n)]) [88];
+        !x.
+            real_le x (real_of_num n)
+            ==> real_le (real_of_num m) x
+            ==> real_le
+                (real_abs
+                (real_div (bernoulli 5 (frac x)) (real_pow x 6)))
+                (real_inv (real_mul (real_of_num 12) (real_pow x 6))) [89]
+        proof
+          let x be real;
+          assume real_le x (real_of_num n) [90];
+          assume real_le (real_of_num m) x [91];
+          real_le (real_abs (bernoulli 5 (frac x)))
+          (real_mul
+           (real_max (real_div (real_of_num 5) (real_of_num 2))
+           (real_of_num 1))
+          (real_abs
+          (real_div (real_neg (real_of_num 1)) (real_of_num 30))))
+          ==> real_le (real_abs (bernoulli 5 (frac x)))
+              (real_inv (real_of_num 12)) [92]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (REAL_ARITH_TAC),4,3,71,88,91,90;
+          real_le (real_abs (bernoulli 5 (frac x)))
+          (real_mul
+           (real_max (real_div (real_of_num 5) (real_of_num 2))
+           (real_of_num 1))
+          (real_abs (bernoulli 4 (real_of_num 0))))
+          ==> real_le (real_abs (bernoulli 5 (frac x)))
+              (real_inv (real_of_num 12)) [93]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [BERNOULLI_CONV (parse_term "bernoulli 4 (&0)")]),4,3,71,88,91,90,92;
+          real_le (real_abs (bernoulli 5 (frac x)))
+          (real_mul
+           (real_max (real_div (real_of_num 5) (real_of_num 2))
+           (real_of_num 1))
+          (real_abs (bernoulli (2 * 5 DIV 2) (real_of_num 0))))
+          ==> real_le (real_abs (bernoulli 5 (frac x)))
+              (real_inv (real_of_num 12)) [94]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (CONV_TAC NUM_REDUCE_CONV),4,3,71,88,91,90,93;
+          (frac x IN
+           closed_real_interval [(real_of_num 0),(real_of_num 1)]
+           ==> real_le (real_abs (bernoulli 5 (frac x)))
+               (real_mul
+                (real_max (real_div (real_of_num 5) (real_of_num 2))
+                (real_of_num 1))
+               (real_abs (bernoulli (2 * 5 DIV 2) (real_of_num 0)))))
+          ==> real_le (real_abs (bernoulli 5 (frac x)))
+              (real_inv (real_of_num 12)) [95]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (SIMP_TAC [IN_REAL_INTERVAL; FLOOR_FRAC; REAL_LT_IMP_LE]),4,3,71,88,91,90,94;
+          real_le (real_abs (bernoulli 5 (frac x)))
+          (real_inv (real_of_num 12)) [96]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MP_TAC (ISPECL [parse_term "5"; parse_term "frac x"] BERNOULLI_BOUND)),4,3,71,88,91,90,95;
+          real_le x (real_of_num n)
+          ==> real_le (real_of_num m) x
+          ==> ((\x.
+                    real_inv (real_mul (real_of_num 12) (real_pow x 6))) has_real_integral
+               real_div
+               (real_sub (real_inv (real_pow (real_of_num m) 5))
+               (real_inv (real_pow (real_of_num n) 5)))
+               (real_of_num 60))
+              (closed_real_interval [(real_of_num m),(real_of_num n)])
+          ==> (\x. real_div (bernoulli 5 (frac x)) (real_pow x 6)) real_measurable_on
+              closed_real_interval [(real_of_num m),(real_of_num n)]
+          ==> real_le (real_of_num m) (real_of_num n)
+          ==> real_le (real_of_num 1) (real_of_num m)
+          ==> real_le (real_of_num 0) x [97]
+          proof
+            assume real_le x (real_of_num n) [98];
+            assume real_le (real_of_num m) x [99];
+            assume ((\x.
+                         real_inv
+                         (real_mul (real_of_num 12) (real_pow x 6))) has_real_integral
+                    real_div
+                    (real_sub (real_inv (real_pow (real_of_num m) 5))
+                    (real_inv (real_pow (real_of_num n) 5)))
+                    (real_of_num 60))
+                   (closed_real_interval
+                   [(real_of_num m),(real_of_num n)]) [100];
+            assume ((\x. real_div (bernoulli 5 (frac x)) (real_pow x 6)) real_measurable_on
+                   closed_real_interval
+                   [(real_of_num m),(real_of_num n)]) [101];
+            assume real_le (real_of_num m) (real_of_num n) [102];
+            assume real_le (real_of_num 1) (real_of_num m) [103];
+          qed
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),103,102,101,100,99,98;
+          real_le (real_of_num 0) x [104]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [GSYM REAL_OF_NUM_LE])),4,3,71,88,91,90,97;
+          real_le (real_of_num 0) (real_pow x 6) [105]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_POW_LE),4,3,71,88,91,90,104;
+          real_le (real_of_num 0) (real_inv (real_pow x 6)) [106]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_LE_INV_EQ]),4,3,71,88,91,90,105;
+          real_le (real_abs (real_inv (real_pow x 6)))
+          (real_inv (real_pow x 6)) [107]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_ARITH (parse_term "abs x <= x <=> &0 <= x")]),4,3,71,88,91,90,106;
+          real_le (real_abs (bernoulli 5 (frac x)))
+          (real_inv (real_of_num 12)) /\
+          real_le (real_abs (real_inv (real_pow x 6)))
+          (real_inv (real_pow x 6)) [108]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),4,3,71,88,91,90,96,107;
+          real_le (real_of_num 0) (real_abs (bernoulli 5 (frac x))) /\
+          real_le (real_abs (bernoulli 5 (frac x)))
+          (real_inv (real_of_num 12)) /\
+          real_le (real_of_num 0) (real_abs (real_inv (real_pow x 6))) /\
+          real_le (real_abs (real_inv (real_pow x 6)))
+          (real_inv (real_pow x 6)) [109]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_ABS_POS]),4,3,71,88,91,90,108;
+          real_le
+          (real_mul (real_abs (bernoulli 5 (frac x)))
+          (real_abs (real_inv (real_pow x 6))))
+          (real_mul (real_inv (real_of_num 12))
+          (real_inv (real_pow x 6))) [110]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_MUL2),4,3,71,88,91,90,109;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_INV_MUL; real_div; REAL_ABS_MUL]),4,3,71,88,91,90,110;
+        !x.
+            real_le (real_of_num m) x /\ real_le x (real_of_num n)
+            ==> real_le
+                (real_abs
+                (real_div (bernoulli 5 (frac x)) (real_pow x 6)))
+                (real_inv (real_mul (real_of_num 12) (real_pow x 6))) [111]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT STRIP_TAC),4,3,71,88,89;
+        !x.
+            x IN closed_real_interval [(real_of_num m),(real_of_num n)]
+            ==> real_le
+                (real_abs
+                (real_div (bernoulli 5 (frac x)) (real_pow x 6)))
+                (real_inv (real_mul (real_of_num 12) (real_pow x 6))) [112]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [IN_REAL_INTERVAL]),4,3,71,88,111;
+        (!x.
+             x IN
+             closed_real_interval [(real_of_num m),(real_of_num n)]
+             ==> real_le
+                 (real_abs
+                 (real_div (bernoulli 5 (frac x)) (real_pow x 6)))
+                 (real_inv (real_mul (real_of_num 12) (real_pow x 6))))
+        ==> real_le
+            (real_mul (real_div (real_of_num 1) (real_of_num 120))
+            (real_abs
+            (real_integral
+             (closed_real_interval [(real_of_num m),(real_of_num n)])
+            (\x.
+                 real_mul (real_neg (real_of_num 120))
+                 (real_div (bernoulli 5 (frac x)) (real_pow x 6))))))
+            (real_inv
+            (real_mul (real_of_num 60) (real_pow (real_of_num m) 5))) [113]
+        proof
+          assume !x.
+                     x IN
+                     closed_real_interval
+                     [(real_of_num m),(real_of_num n)]
+                     ==> real_le
+                         (real_abs
+                         (real_div (bernoulli 5 (frac x))
+                         (real_pow x 6)))
+                         (real_inv
+                         (real_mul (real_of_num 12) (real_pow x 6))) [114];
+          ((\x. real_inv (real_mul (real_of_num 12) (real_pow x 6))) real_integrable_on
+          closed_real_interval [(real_of_num m),(real_of_num n)]) [115]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_MESON_TAC [real_integrable_on]),4,3,71,88,114;
+          (\x. real_div (bernoulli 5 (frac x)) (real_pow x 6)) real_measurable_on
+          closed_real_interval [(real_of_num m),(real_of_num n)] /\
+          (\x. real_inv (real_mul (real_of_num 12) (real_pow x 6))) real_integrable_on
+          closed_real_interval [(real_of_num m),(real_of_num n)] /\
+          (!x.
+               x IN
+               closed_real_interval [(real_of_num m),(real_of_num n)]
+               ==> real_le
+                   (real_abs
+                   ((\x.
+                         real_div (bernoulli 5 (frac x)) (real_pow x 6))
+                   x))
+                   ((\x.
+                         real_inv
+                         (real_mul (real_of_num 12) (real_pow x 6)))
+                   x)) [116]
+            by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_INTEGRABLE_CONST])),4,3,71,88,114,115;
+          ?g.
+              (\x. real_div (bernoulli 5 (frac x)) (real_pow x 6)) real_measurable_on
+              closed_real_interval [(real_of_num m),(real_of_num n)] /\
+              g real_integrable_on
+              closed_real_interval [(real_of_num m),(real_of_num n)] /\
+              (!x.
+                   x IN
+                   closed_real_interval
+                   [(real_of_num m),(real_of_num n)]
+                   ==> real_le
+                       (real_abs
+                       ((\x.
+                             real_div (bernoulli 5 (frac x))
+                             (real_pow x 6))
+                       x))
+                       (g x)) [117]
+            by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "\\x:real. inv(&12 * x pow 6)"))),4,3,71,88,114,116;
+          ((\x. real_div (bernoulli 5 (frac x)) (real_pow x 6)) real_integrable_on
+          closed_real_interval [(real_of_num m),(real_of_num n)]) [118]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_MEASURABLE_BOUNDED_BY_INTEGRABLE_IMP_INTEGRABLE),4,3,71,88,114,117;
+          (\x. real_div (bernoulli 5 (frac x)) (real_pow x 6)) real_integrable_on
+          closed_real_interval [(real_of_num m),(real_of_num n)]
+          ==> real_le
+              (real_mul (real_div (real_of_num 1) (real_of_num 120))
+              (real_abs
+              (real_integral
+               (closed_real_interval [(real_of_num m),(real_of_num n)])
+              (\x.
+                   real_mul (real_neg (real_of_num 120))
+                   (real_div (bernoulli 5 (frac x)) (real_pow x 6))))))
+              (real_inv
+              (real_mul (real_of_num 60) (real_pow (real_of_num m) 5))) [119]
+          proof
+            assume ((\x. real_div (bernoulli 5 (frac x)) (real_pow x 6)) real_integrable_on
+                   closed_real_interval
+                   [(real_of_num m),(real_of_num n)]) [120];
+            (\x. real_div (bernoulli 5 (frac x)) (real_pow x 6)) real_integrable_on
+            closed_real_interval [(real_of_num m),(real_of_num n)] /\
+            (\x. real_inv (real_mul (real_of_num 12) (real_pow x 6))) real_integrable_on
+            closed_real_interval [(real_of_num m),(real_of_num n)] /\
+            (!x.
+                 x IN
+                 closed_real_interval [(real_of_num m),(real_of_num n)]
+                 ==> real_le
+                     (real_abs
+                     ((\x.
+                           real_div (bernoulli 5 (frac x))
+                           (real_pow x 6))
+                     x))
+                     ((\x.
+                           real_inv
+                           (real_mul (real_of_num 12) (real_pow x 6)))
+                     x)) [121]
+              by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [])),4,3,71,88,114,120,115;
+            real_le
+            (real_abs
+            (real_integral
+             (closed_real_interval [(real_of_num m),(real_of_num n)])
+            (\x. real_div (bernoulli 5 (frac x)) (real_pow x 6))))
+            (real_integral
+             (closed_real_interval [(real_of_num m),(real_of_num n)])
+            (\x. real_inv (real_mul (real_of_num 12) (real_pow x 6)))) [122]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_INTEGRAL_ABS_BOUND_INTEGRAL),4,3,71,88,114,120,121;
+            real_le (real_of_num 0) (real_pow (real_of_num n) 5) [123]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (SIMP_TAC [REAL_POW_LE; REAL_POS]),4,3,71,88,114,120;
+            real_le
+            (real_div
+             (real_sub (real_inv (real_pow (real_of_num m) 5))
+             (real_inv (real_pow (real_of_num n) 5)))
+            (real_of_num 60))
+            (real_mul (real_inv (real_of_num 60))
+            (real_inv (real_pow (real_of_num m) 5))) [124]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC
+  [REAL_LE_INV_EQ;
+  REAL_ARITH (parse_term "(x - y) / &60 <= inv(&60) * x <=> &0 <= y")]),4,3,71,88,114,120,123;
+            real_le
+            (real_div
+             (real_sub (real_inv (real_pow (real_of_num m) 5))
+             (real_inv (real_pow (real_of_num n) 5)))
+            (real_of_num 60))
+            (real_inv
+            (real_mul (real_of_num 60) (real_pow (real_of_num m) 5))) [125]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_INV_MUL]),4,3,71,88,114,120,124;
+            real_le
+            (real_integral
+             (closed_real_interval [(real_of_num m),(real_of_num n)])
+            (\x. real_inv (real_mul (real_of_num 12) (real_pow x 6))))
+            (real_inv
+            (real_mul (real_of_num 60) (real_pow (real_of_num m) 5))) [126]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM ((o) SUBST1_TAC (MATCH_MP REAL_INTEGRAL_UNIQUE))),4,3,71,88,114,120,125;
+            real_le
+            (real_abs
+            (real_integral
+             (closed_real_interval [(real_of_num m),(real_of_num n)])
+            (\x. real_div (bernoulli 5 (frac x)) (real_pow x 6))))
+            (real_integral
+             (closed_real_interval [(real_of_num m),(real_of_num n)])
+            (\x. real_inv (real_mul (real_of_num 12) (real_pow x 6)))) /\
+            real_le
+            (real_integral
+             (closed_real_interval [(real_of_num m),(real_of_num n)])
+            (\x. real_inv (real_mul (real_of_num 12) (real_pow x 6))))
+            (real_inv
+            (real_mul (real_of_num 60) (real_pow (real_of_num m) 5))) [127]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),4,3,71,88,114,120,122,126;
+            real_le
+            (real_abs
+            (real_integral
+             (closed_real_interval [(real_of_num m),(real_of_num n)])
+            (\x. real_div (bernoulli 5 (frac x)) (real_pow x 6))))
+            (real_inv
+            (real_mul (real_of_num 60) (real_pow (real_of_num m) 5))) [128]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (TRANS_TAC REAL_LE_TRANS
+  (parse_term
+     "real_integral (real_interval [&m,&n]) (\\x. inv(&12 * x pow 6))")),4,3,71,88,114,120,127;
+            real_le
+            (real_mul (real_of_num 1)
+            (real_abs
+            (real_integral
+             (closed_real_interval [(real_of_num m),(real_of_num n)])
+            (\x. real_div (bernoulli 5 (frac x)) (real_pow x 6)))))
+            (real_inv
+            (real_mul (real_of_num 60) (real_pow (real_of_num m) 5))) [129]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_MUL_LID]),4,3,71,88,114,120,128;
+            real_le
+            (real_mul
+             (real_mul (real_div (real_of_num 1) (real_of_num 120))
+             (real_abs (real_neg (real_of_num 120))))
+            (real_abs
+            (real_integral
+             (closed_real_interval [(real_of_num m),(real_of_num n)])
+            (\x. real_div (bernoulli 5 (frac x)) (real_pow x 6)))))
+            (real_inv
+            (real_mul (real_of_num 60) (real_pow (real_of_num m) 5))) [130]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (CONV_TAC REAL_RAT_REDUCE_CONV),4,3,71,88,114,120,129;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [REAL_INTEGRAL_LMUL; REAL_ABS_MUL; REAL_MUL_ASSOC]),4,3,71,88,114,120,130;
+        qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "(\\x. bernoulli 5 (frac x) / x pow 6)\n      real_integrable_on real_interval[&m,&n]")
+  ASSUME_TAC),4,3,71,88,114,118,119;
+      qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "!x. x IN real_interval[&m,&n]\n          ==> abs(bernoulli 5 (frac x) / x pow 6) <= inv(&12 * x pow 6)")
+  ASSUME_TAC),4,3,71,88,112,113;
+      ((\x.
+            real_mul (real_inv (real_of_num 12))
+            (real_inv (real_pow x 6))) has_real_integral
+       real_div
+       (real_sub (real_inv (real_pow (real_of_num m) 5))
+       (real_inv (real_pow (real_of_num n) 5)))
+       (real_of_num 60))
+      (closed_real_interval [(real_of_num m),(real_of_num n)])
+      ==> real_le
+          (real_mul (real_div (real_of_num 1) (real_of_num 120))
+          (real_abs
+          (real_integral
+           (closed_real_interval [(real_of_num m),(real_of_num n)])
+          (\x.
+               real_mul (real_neg (real_of_num 120))
+               (real_div (bernoulli 5 (frac x)) (real_pow x 6))))))
+          (real_mul (real_inv (real_of_num 60))
+          (real_inv (real_pow (real_of_num m) 5))) [131]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [GSYM REAL_INV_MUL]),4,3,71,87;
+      ((\x. real_inv (real_mul (real_of_num 12) (real_pow x 6))) has_real_integral
+       real_sub
+       (real_inv
+       (real_mul (real_neg (real_of_num 60))
+       (real_pow (real_of_num n) 5)))
+       (real_inv
+       (real_mul (real_neg (real_of_num 60))
+       (real_pow (real_of_num m) 5))))
+      (closed_real_interval [(real_of_num m),(real_of_num n)])
+      ==> real_le
+          (real_mul (real_div (real_of_num 1) (real_of_num 120))
+          (real_abs
+          (real_integral
+           (closed_real_interval [(real_of_num m),(real_of_num n)])
+          (\x.
+               real_mul (real_neg (real_of_num 120))
+               (real_div (bernoulli 5 (frac x)) (real_pow x 6))))))
+          (real_inv
+          (real_mul (real_of_num 60) (real_pow (real_of_num m) 5))) [132]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC
+  [REAL_INV_MUL;
+  REAL_ARITH (parse_term "inv(-- &60) * x - inv(-- &60) * y = (y - x) / &60")]),4,3,71,131;
+      ((!x.
+            x IN closed_real_interval [(real_of_num m),(real_of_num n)]
+            ==> ((\x.
+                      real_inv
+                      (real_mul (real_neg (real_of_num 60))
+                      (real_pow x 5))) has_real_derivative
+                 real_inv (real_mul (real_of_num 12) (real_pow x 6)))
+                (atreal x within
+                 closed_real_interval [(real_of_num m),(real_of_num n)]))
+       ==> ((\x. real_inv (real_mul (real_of_num 12) (real_pow x 6))) has_real_integral
+            real_sub
+            (real_inv
+            (real_mul (real_neg (real_of_num 60))
+            (real_pow (real_of_num n) 5)))
+            (real_inv
+            (real_mul (real_neg (real_of_num 60))
+            (real_pow (real_of_num m) 5))))
+           (closed_real_interval [(real_of_num m),(real_of_num n)]))
+      ==> real_le
+          (real_mul (real_div (real_of_num 1) (real_of_num 120))
+          (real_abs
+          (real_integral
+           (closed_real_interval [(real_of_num m),(real_of_num n)])
+          (\x.
+               real_mul (real_neg (real_of_num 120))
+               (real_div (bernoulli 5 (frac x)) (real_pow x 6))))))
+          (real_inv
+          (real_mul (real_of_num 60) (real_pow (real_of_num m) 5))) [133]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ANTS_TAC),4,3,71,86,132;
+      (real_le (real_of_num m) (real_of_num n) /\
+       (!x.
+            x IN closed_real_interval [(real_of_num m),(real_of_num n)]
+            ==> ((\x.
+                      real_inv
+                      (real_mul (real_neg (real_of_num 60))
+                      (real_pow x 5))) has_real_derivative
+                 (\x.
+                      real_inv
+                      (real_mul (real_of_num 12) (real_pow x 6)))
+                 x)
+                (atreal x within
+                 closed_real_interval [(real_of_num m),(real_of_num n)]))
+       ==> ((\x. real_inv (real_mul (real_of_num 12) (real_pow x 6))) has_real_integral
+            real_sub
+            ((\x.
+                  real_inv
+                  (real_mul (real_neg (real_of_num 60)) (real_pow x 5)))
+            (real_of_num n))
+            ((\x.
+                  real_inv
+                  (real_mul (real_neg (real_of_num 60)) (real_pow x 5)))
+            (real_of_num m)))
+           (closed_real_interval [(real_of_num m),(real_of_num n)]))
+      ==> real_le
+          (real_mul (real_div (real_of_num 1) (real_of_num 120))
+          (real_abs
+          (real_integral
+           (closed_real_interval [(real_of_num m),(real_of_num n)])
+          (\x.
+               real_mul (real_neg (real_of_num 120))
+               (real_div (bernoulli 5 (frac x)) (real_pow x 6))))))
+          (real_inv
+          (real_mul (real_of_num 60) (real_pow (real_of_num m) 5))) [134]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_OF_NUM_LE])),4,3,71,133;
+    qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "\\x. inv(-- &60 * x pow 5)";
+     parse_term "\\x. inv(&12 * x pow 6)";
+     parse_term "&m";
+     parse_term "&n"] REAL_FUNDAMENTAL_THEOREM_OF_CALCULUS)),4,3,71,134;
+    real_le
+    (real_mul (real_div (real_of_num 1) (real_of_num 120))
+    (real_abs
+    (real_integral (closed_real_interval [(real_of_num m),(real_of_num n)])
+    (\x.
+    real_mul (real_neg (real_of_num 120))
+    (real_div (bernoulli 5 (frac x)) (real_pow x 6))))))
+    (real_inv (real_mul (real_of_num 60) (real_pow (real_of_num m) 5))) [135] by MIZ3_HOL_BRANCHES [""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "(\\x. bernoulli 5 (frac x) / x pow 6)\n      real_measurable_on real_interval[&m,&n]")
+  ASSUME_TAC),4,3,69,70;
+    real_le
+    (real_mul (real_div (real_of_num 1) (real_of_num 120))
+    (real_abs
+    (real_integral (closed_real_interval [(real_of_num m),(real_of_num n)])
+    (\x.
+    real_mul (bernoulli 5 (frac x))
+    (real_neg (real_mul (real_of_num 120) (real_inv (real_pow x 6))))))))
+    (real_inv (real_mul (real_of_num 60) (real_pow (real_of_num m) 5))) [136]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [REAL_ARITH (parse_term "b * --(n * inv x):real = --n * b / x")]),4,3,135;
+    real_le
+    (real_abs
+    (real_sub
+    (real_sub
+    (real_add (sum (1..m - 1) (\k. real_inv (real_of_num k)))
+    (real_add (real_sub (log (real_of_num n)) (log (real_of_num m)))
+    (real_add
+    (real_mul (real_add (real_inv (real_of_num m)) (real_inv (real_of_num n)))
+    (real_inv (real_of_num 2)))
+    (real_add
+    (real_add
+    (real_mul (real_inv (real_of_num 12))
+    (real_sub (real_neg (real_inv (real_pow (real_of_num n) 2)))
+    (real_neg (real_inv (real_pow (real_of_num m) 2)))))
+    (real_mul
+    (real_mul (real_neg (real_of_num 1)) (real_inv (real_of_num 720)))
+    (real_sub
+    (real_neg
+    (real_mul (real_of_num 6) (real_inv (real_pow (real_of_num n) 4))))
+    (real_neg
+    (real_mul (real_of_num 6) (real_inv (real_pow (real_of_num m) 4)))))))
+    (real_mul
+    (real_integral (closed_real_interval [(real_of_num m),(real_of_num n)])
+    (\x.
+    real_mul (bernoulli 5 (frac x))
+    (real_neg (real_mul (real_of_num 120) (real_inv (real_pow x 6))))))
+    (real_inv (real_of_num 120)))))))
+    (log (real_of_num n)))
+    (real_add
+    (real_sub (sum (1..m - 1) (\k. real_inv (real_of_num k)))
+    (log (real_of_num m)))
+    (real_add
+    (real_mul (real_add (real_inv (real_of_num m)) (real_inv (real_of_num n)))
+    (real_inv (real_of_num 2)))
+    (real_add
+    (real_mul (real_inv (real_of_num 12))
+    (real_sub (real_inv (real_pow (real_of_num m) 2))
+    (real_inv (real_pow (real_of_num n) 2))))
+    (real_mul (real_mul (real_neg (real_of_num 1)) (real_inv (real_of_num 120)))
+    (real_sub (real_inv (real_pow (real_of_num m) 4))
+    (real_inv (real_pow (real_of_num n) 4)))))))))
+    (real_mul (real_div (real_of_num 1) (real_of_num 120))
+    (real_abs
+    (real_integral (closed_real_interval [(real_of_num m),(real_of_num n)])
+    (\x.
+    real_mul (bernoulli 5 (frac x))
+    (real_neg (real_mul (real_of_num 120) (real_inv (real_pow x 6)))))))) /\
+    real_le
+    (real_mul (real_div (real_of_num 1) (real_of_num 120))
+    (real_abs
+    (real_integral (closed_real_interval [(real_of_num m),(real_of_num n)])
+    (\x.
+    real_mul (bernoulli 5 (frac x))
+    (real_neg (real_mul (real_of_num 120) (real_inv (real_pow x 6))))))))
+    (real_inv (real_mul (real_of_num 60) (real_pow (real_of_num m) 5))) [137]
+      by MIZ3_HOL_BRANCHES [""; ""] 2 (CONJ_TAC),4,3,47,136;
+    ?y.
+    real_le
+    (real_abs
+    (real_sub
+    (real_sub
+    (real_add (sum (1..m - 1) (\k. real_inv (real_of_num k)))
+    (real_add (real_sub (log (real_of_num n)) (log (real_of_num m)))
+    (real_add
+    (real_mul
+    (real_add (real_inv (real_of_num m)) (real_inv (real_of_num n)))
+    (real_inv (real_of_num 2)))
+    (real_add
+    (real_add
+    (real_mul (real_inv (real_of_num 12))
+    (real_sub (real_neg (real_inv (real_pow (real_of_num n) 2)))
+    (real_neg (real_inv (real_pow (real_of_num m) 2)))))
+    (real_mul
+    (real_mul (real_neg (real_of_num 1)) (real_inv (real_of_num 720)))
+    (real_sub
+    (real_neg
+    (real_mul (real_of_num 6) (real_inv (real_pow (real_of_num n) 4))))
+    (real_neg
+    (real_mul (real_of_num 6) (real_inv (real_pow (real_of_num m) 4)))))))
+    (real_mul
+    (real_integral
+    (closed_real_interval [(real_of_num m),(real_of_num n)])
+    (\x.
+      real_mul (bernoulli 5 (frac x))
+      (real_neg (real_mul (real_of_num 120) (real_inv (real_pow x 6))))))
+    (real_inv (real_of_num 120)))))))
+    (log (real_of_num n)))
+    (real_add
+    (real_sub (sum (1..m - 1) (\k. real_inv (real_of_num k)))
+    (log (real_of_num m)))
+    (real_add
+    (real_mul
+    (real_add (real_inv (real_of_num m)) (real_inv (real_of_num n)))
+    (real_inv (real_of_num 2)))
+    (real_add
+    (real_mul (real_inv (real_of_num 12))
+    (real_sub (real_inv (real_pow (real_of_num m) 2))
+    (real_inv (real_pow (real_of_num n) 2))))
+    (real_mul
+    (real_mul (real_neg (real_of_num 1)) (real_inv (real_of_num 120)))
+    (real_sub (real_inv (real_pow (real_of_num m) 4))
+    (real_inv (real_pow (real_of_num n) 4)))))))))
+    y /\
+    real_le y
+    (real_inv (real_mul (real_of_num 60) (real_pow (real_of_num m) 5))) [138]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (EXISTS_TAC
+  (parse_term
+     "&1 / &120 *\n      abs(real_integral (real_interval[&m,&n])\n                        (\\x. bernoulli 5 (frac x) *\n                             --(&120 * inv(x pow 6))))")),4,3,137;
+    real_le
+    (real_abs
+    (real_sub
+    (real_sub
+    (real_add (sum (1..m - 1) (\k. real_inv (real_of_num k)))
+    (real_add (real_sub (log (real_of_num n)) (log (real_of_num m)))
+    (real_add
+    (real_mul (real_add (real_inv (real_of_num m)) (real_inv (real_of_num n)))
+    (real_inv (real_of_num 2)))
+    (real_add
+    (real_add
+    (real_mul (real_inv (real_of_num 12))
+    (real_sub (real_neg (real_inv (real_pow (real_of_num n) 2)))
+    (real_neg (real_inv (real_pow (real_of_num m) 2)))))
+    (real_mul
+    (real_mul (real_neg (real_of_num 1)) (real_inv (real_of_num 720)))
+    (real_sub
+    (real_neg
+    (real_mul (real_of_num 6) (real_inv (real_pow (real_of_num n) 4))))
+    (real_neg
+    (real_mul (real_of_num 6) (real_inv (real_pow (real_of_num m) 4)))))))
+    (real_mul
+    (real_integral (closed_real_interval [(real_of_num m),(real_of_num n)])
+    (\x.
+    real_mul (bernoulli 5 (frac x))
+    (real_neg (real_mul (real_of_num 120) (real_inv (real_pow x 6))))))
+    (real_inv (real_of_num 120)))))))
+    (log (real_of_num n)))
+    (real_add
+    (real_sub (sum (1..m - 1) (\k. real_inv (real_of_num k)))
+    (log (real_of_num m)))
+    (real_add
+    (real_mul (real_add (real_inv (real_of_num m)) (real_inv (real_of_num n)))
+    (real_inv (real_of_num 2)))
+    (real_add
+    (real_mul (real_inv (real_of_num 12))
+    (real_sub (real_inv (real_pow (real_of_num m) 2))
+    (real_inv (real_pow (real_of_num n) 2))))
+    (real_mul (real_mul (real_neg (real_of_num 1)) (real_inv (real_of_num 120)))
+    (real_sub (real_inv (real_pow (real_of_num m) 4))
+    (real_inv (real_pow (real_of_num n) 4)))))))))
+    (real_inv (real_mul (real_of_num 60) (real_pow (real_of_num m) 5))) [139]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC REAL_LE_TRANS),4,3,138;
+    ((\x. real_inv x) has_real_integral
+    real_sub (log (real_of_num n)) (log (real_of_num m)))
+    (closed_real_interval [(real_of_num m),(real_of_num n)])
+    ==> real_le
+    (real_abs
+    (real_sub
+    (real_sub
+    (real_add (sum (1..m - 1) (\k. real_inv (real_of_num k)))
+    (real_add
+    (real_integral
+    (closed_real_interval [(real_of_num m),(real_of_num n)])
+    (\x. real_inv x))
+    (real_add
+    (real_mul
+    (real_add (real_inv (real_of_num m)) (real_inv (real_of_num n)))
+    (real_inv (real_of_num 2)))
+    (real_add
+    (real_add
+    (real_mul (real_inv (real_of_num 12))
+    (real_sub (real_neg (real_inv (real_pow (real_of_num n) 2)))
+    (real_neg (real_inv (real_pow (real_of_num m) 2)))))
+    (real_mul
+    (real_mul (real_neg (real_of_num 1)) (real_inv (real_of_num 720)))
+    (real_sub
+    (real_neg
+    (real_mul (real_of_num 6) (real_inv (real_pow (real_of_num n) 4))))
+    (real_neg
+    (real_mul (real_of_num 6) (real_inv (real_pow (real_of_num m) 4)))))))
+    (real_mul
+    (real_integral
+    (closed_real_interval [(real_of_num m),(real_of_num n)])
+    (\x.
+      real_mul (bernoulli 5 (frac x))
+      (real_neg (real_mul (real_of_num 120) (real_inv (real_pow x 6))))))
+    (real_inv (real_of_num 120)))))))
+    (log (real_of_num n)))
+    (real_add
+    (real_sub (sum (1..m - 1) (\k. real_inv (real_of_num k)))
+    (log (real_of_num m)))
+    (real_add
+    (real_mul
+    (real_add (real_inv (real_of_num m)) (real_inv (real_of_num n)))
+    (real_inv (real_of_num 2)))
+    (real_add
+    (real_mul (real_inv (real_of_num 12))
+    (real_sub (real_inv (real_pow (real_of_num m) 2))
+    (real_inv (real_pow (real_of_num n) 2))))
+    (real_mul
+    (real_mul (real_neg (real_of_num 1)) (real_inv (real_of_num 120)))
+    (real_sub (real_inv (real_pow (real_of_num m) 4))
+    (real_inv (real_pow (real_of_num n) 4)))))))))
+    (real_inv (real_mul (real_of_num 60) (real_pow (real_of_num m) 5))) [140]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN ((o) SUBST1_TAC (MATCH_MP REAL_INTEGRAL_UNIQUE))),4,3,139;
+    ((!x.
+    x IN closed_real_interval [(real_of_num m),(real_of_num n)]
+    ==> ((\x. log x) has_real_derivative real_inv x)
+    (atreal x within
+     closed_real_interval [(real_of_num m),(real_of_num n)]))
+    ==> ((\x. real_inv x) has_real_integral
+    real_sub (log (real_of_num n)) (log (real_of_num m)))
+    (closed_real_interval [(real_of_num m),(real_of_num n)]))
+    ==> real_le
+    (real_abs
+    (real_sub
+    (real_sub
+    (real_add (sum (1..m - 1) (\k. real_inv (real_of_num k)))
+    (real_add
+    (real_integral
+    (closed_real_interval [(real_of_num m),(real_of_num n)])
+    (\x. real_inv x))
+    (real_add
+    (real_mul
+    (real_add (real_inv (real_of_num m)) (real_inv (real_of_num n)))
+    (real_inv (real_of_num 2)))
+    (real_add
+    (real_add
+    (real_mul (real_inv (real_of_num 12))
+    (real_sub (real_neg (real_inv (real_pow (real_of_num n) 2)))
+    (real_neg (real_inv (real_pow (real_of_num m) 2)))))
+    (real_mul
+    (real_mul (real_neg (real_of_num 1)) (real_inv (real_of_num 720)))
+    (real_sub
+    (real_neg
+    (real_mul (real_of_num 6) (real_inv (real_pow (real_of_num n) 4))))
+    (real_neg
+    (real_mul (real_of_num 6) (real_inv (real_pow (real_of_num m) 4)))))))
+    (real_mul
+    (real_integral
+    (closed_real_interval [(real_of_num m),(real_of_num n)])
+    (\x.
+      real_mul (bernoulli 5 (frac x))
+      (real_neg (real_mul (real_of_num 120) (real_inv (real_pow x 6))))))
+    (real_inv (real_of_num 120)))))))
+    (log (real_of_num n)))
+    (real_add
+    (real_sub (sum (1..m - 1) (\k. real_inv (real_of_num k)))
+    (log (real_of_num m)))
+    (real_add
+    (real_mul
+    (real_add (real_inv (real_of_num m)) (real_inv (real_of_num n)))
+    (real_inv (real_of_num 2)))
+    (real_add
+    (real_mul (real_inv (real_of_num 12))
+    (real_sub (real_inv (real_pow (real_of_num m) 2))
+    (real_inv (real_pow (real_of_num n) 2))))
+    (real_mul
+    (real_mul (real_neg (real_of_num 1)) (real_inv (real_of_num 120)))
+    (real_sub (real_inv (real_pow (real_of_num m) 4))
+    (real_inv (real_pow (real_of_num n) 4)))))))))
+    (real_inv (real_mul (real_of_num 60) (real_pow (real_of_num m) 5))) [141]
+      by MIZ3_HOL_BRANCHES [""; ""] 2 (ANTS_TAC),4,3,46,140;
+    (real_le (real_of_num m) (real_of_num n) /\
+    (!x.
+    x IN closed_real_interval [(real_of_num m),(real_of_num n)]
+    ==> ((\x. log x) has_real_derivative (\x. real_inv x) x)
+    (atreal x within
+     closed_real_interval [(real_of_num m),(real_of_num n)]))
+    ==> ((\x. real_inv x) has_real_integral
+    real_sub ((\x. log x) (real_of_num n)) ((\x. log x) (real_of_num m)))
+    (closed_real_interval [(real_of_num m),(real_of_num n)]))
+    ==> real_le
+    (real_abs
+    (real_sub
+    (real_sub
+    (real_add (sum (1..m - 1) (\k. real_inv (real_of_num k)))
+    (real_add
+    (real_integral
+    (closed_real_interval [(real_of_num m),(real_of_num n)])
+    (\x. real_inv x))
+    (real_add
+    (real_mul
+    (real_add (real_inv (real_of_num m)) (real_inv (real_of_num n)))
+    (real_inv (real_of_num 2)))
+    (real_add
+    (real_add
+    (real_mul (real_inv (real_of_num 12))
+    (real_sub (real_neg (real_inv (real_pow (real_of_num n) 2)))
+    (real_neg (real_inv (real_pow (real_of_num m) 2)))))
+    (real_mul
+    (real_mul (real_neg (real_of_num 1)) (real_inv (real_of_num 720)))
+    (real_sub
+    (real_neg
+    (real_mul (real_of_num 6) (real_inv (real_pow (real_of_num n) 4))))
+    (real_neg
+    (real_mul (real_of_num 6) (real_inv (real_pow (real_of_num m) 4)))))))
+    (real_mul
+    (real_integral
+    (closed_real_interval [(real_of_num m),(real_of_num n)])
+    (\x.
+      real_mul (bernoulli 5 (frac x))
+      (real_neg (real_mul (real_of_num 120) (real_inv (real_pow x 6))))))
+    (real_inv (real_of_num 120)))))))
+    (log (real_of_num n)))
+    (real_add
+    (real_sub (sum (1..m - 1) (\k. real_inv (real_of_num k)))
+    (log (real_of_num m)))
+    (real_add
+    (real_mul
+    (real_add (real_inv (real_of_num m)) (real_inv (real_of_num n)))
+    (real_inv (real_of_num 2)))
+    (real_add
+    (real_mul (real_inv (real_of_num 12))
+    (real_sub (real_inv (real_pow (real_of_num m) 2))
+    (real_inv (real_pow (real_of_num n) 2))))
+    (real_mul
+    (real_mul (real_neg (real_of_num 1)) (real_inv (real_of_num 120)))
+    (real_sub (real_inv (real_pow (real_of_num m) 4))
+    (real_inv (real_pow (real_of_num n) 4)))))))))
+    (real_inv (real_mul (real_of_num 60) (real_pow (real_of_num m) 5))) [142]
+      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [REAL_OF_NUM_ADD; REAL_OF_NUM_LE])),4,3,141;
+    real_le
+    (real_abs
+    (real_sub
+    (real_sub
+    (real_add (sum (1..m - 1) (\k. real_inv (real_of_num k)))
+    (real_add
+    (real_integral (closed_real_interval [(real_of_num m),(real_of_num n)])
+    (\x. real_inv x))
+    (real_add
+    (real_mul (real_add (real_inv (real_of_num m)) (real_inv (real_of_num n)))
+    (real_inv (real_of_num 2)))
+    (real_add
+    (real_add
+    (real_mul (real_inv (real_of_num 12))
+    (real_sub (real_neg (real_inv (real_pow (real_of_num n) 2)))
+    (real_neg (real_inv (real_pow (real_of_num m) 2)))))
+    (real_mul
+    (real_mul (real_neg (real_of_num 1)) (real_inv (real_of_num 720)))
+    (real_sub
+    (real_neg
+    (real_mul (real_of_num 6) (real_inv (real_pow (real_of_num n) 4))))
+    (real_neg
+    (real_mul (real_of_num 6) (real_inv (real_pow (real_of_num m) 4)))))))
+    (real_mul
+    (real_integral (closed_real_interval [(real_of_num m),(real_of_num n)])
+    (\x.
+    real_mul (bernoulli 5 (frac x))
+    (real_neg (real_mul (real_of_num 120) (real_inv (real_pow x 6))))))
+    (real_inv (real_of_num 120)))))))
+    (log (real_of_num n)))
+    (real_add
+    (real_sub (sum (1..m - 1) (\k. real_inv (real_of_num k)))
+    (log (real_of_num m)))
+    (real_add
+    (real_mul (real_add (real_inv (real_of_num m)) (real_inv (real_of_num n)))
+    (real_inv (real_of_num 2)))
+    (real_add
+    (real_mul (real_inv (real_of_num 12))
+    (real_sub (real_inv (real_pow (real_of_num m) 2))
+    (real_inv (real_pow (real_of_num n) 2))))
+    (real_mul (real_mul (real_neg (real_of_num 1)) (real_inv (real_of_num 120)))
+    (real_sub (real_inv (real_pow (real_of_num m) 4))
+    (real_inv (real_pow (real_of_num n) 4)))))))))
+    (real_inv (real_mul (real_of_num 60) (real_pow (real_of_num m) 5))) [143] by MIZ3_HOL_BRANCHES [""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "\\x. log x";
+     parse_term "\\x:real. inv x";
+     parse_term "&m";
+     parse_term "&n"] REAL_FUNDAMENTAL_THEOREM_OF_CALCULUS)),4,3,142;
+    sum (m..n) (\i. real_inv (real_of_num i)) =
+    real_add
+    (real_integral (closed_real_interval [(real_of_num m),(real_of_num n)])
+    (\x. real_inv x))
+    (real_add
+    (real_mul (real_add (real_inv (real_of_num m)) (real_inv (real_of_num n)))
+    (real_inv (real_of_num 2)))
+    (real_add
+    (real_add
+    (real_mul (real_inv (real_of_num 12))
+    (real_sub (real_neg (real_inv (real_pow (real_of_num n) 2)))
+    (real_neg (real_inv (real_pow (real_of_num m) 2)))))
+    (real_mul (real_mul (real_neg (real_of_num 1)) (real_inv (real_of_num 720)))
+    (real_sub
+    (real_neg
+    (real_mul (real_of_num 6) (real_inv (real_pow (real_of_num n) 4))))
+    (real_neg
+    (real_mul (real_of_num 6) (real_inv (real_pow (real_of_num m) 4)))))))
+    (real_mul
+    (real_integral (closed_real_interval [(real_of_num m),(real_of_num n)])
+    (\x.
+    real_mul (bernoulli 5 (frac x))
+    (real_neg (real_mul (real_of_num 120) (real_inv (real_pow x 6))))))
+    (real_inv (real_of_num 120)))))
+    ==> real_le
+    (real_abs
+    (real_sub
+    (real_sub
+    (real_add (sum (1..m - 1) (\k. real_inv (real_of_num k)))
+    (sum (m..n) (\k. real_inv (real_of_num k))))
+    (log (real_of_num n)))
+    (real_add
+    (real_sub (sum (1..m - 1) (\k. real_inv (real_of_num k)))
+    (log (real_of_num m)))
+    (real_add
+    (real_mul
+    (real_add (real_inv (real_of_num m)) (real_inv (real_of_num n)))
+    (real_inv (real_of_num 2)))
+    (real_add
+    (real_mul (real_inv (real_of_num 12))
+    (real_sub (real_inv (real_pow (real_of_num m) 2))
+    (real_inv (real_pow (real_of_num n) 2))))
+    (real_mul
+    (real_mul (real_neg (real_of_num 1)) (real_inv (real_of_num 120)))
+    (real_sub (real_inv (real_pow (real_of_num m) 4))
+    (real_inv (real_pow (real_of_num n) 4)))))))))
+    (real_inv (real_mul (real_of_num 60) (real_pow (real_of_num m) 5))) [144]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN SUBST1_TAC),4,3,143;
+    sum (m..n) (\i. real_inv (real_of_num i)) =
+    real_add
+    (real_integral (closed_real_interval [(real_of_num m),(real_of_num n)])
+    (\x. real_inv x))
+    (real_add
+    (real_mul (real_add (real_inv (real_of_num m)) (real_inv (real_of_num n)))
+    (real_div (real_of_num 1) (real_of_num 2)))
+    (real_add
+    (real_add
+    (real_mul (real_div (real_of_num 1) (real_of_num 12))
+    (real_sub (real_neg (real_inv (real_pow (real_of_num n) 2)))
+    (real_neg (real_inv (real_pow (real_of_num m) 2)))))
+    (real_mul (real_div (real_neg (real_of_num 1)) (real_of_num 720))
+    (real_sub
+    (real_neg
+    (real_mul (real_of_num 6) (real_inv (real_pow (real_of_num n) 4))))
+    (real_neg
+    (real_mul (real_of_num 6) (real_inv (real_pow (real_of_num m) 4)))))))
+    (real_mul
+    (real_integral (closed_real_interval [(real_of_num m),(real_of_num n)])
+    (\x.
+    real_mul (bernoulli 5 (frac x))
+    (real_neg (real_mul (real_of_num 120) (real_inv (real_pow x 6))))))
+    (real_div (real_of_num 1) (real_of_num 120)))))
+    ==> real_le
+    (real_abs
+    (real_sub
+    (real_sub
+    (real_add
+    (sum (1..m - 1) (\k. real_div (real_of_num 1) (real_of_num k)))
+    (sum (m..n) (\k. real_div (real_of_num 1) (real_of_num k))))
+    (log (real_of_num n)))
+    (real_add
+    (real_sub
+    (sum (1..m - 1) (\k. real_div (real_of_num 1) (real_of_num k)))
+    (log (real_of_num m)))
+    (real_add
+    (real_mul
+    (real_add (real_div (real_of_num 1) (real_of_num m))
+    (real_div (real_of_num 1) (real_of_num n)))
+    (real_div (real_of_num 1) (real_of_num 2)))
+    (real_add
+    (real_mul (real_div (real_of_num 1) (real_of_num 12))
+    (real_sub (real_inv (real_pow (real_of_num m) 2))
+    (real_inv (real_pow (real_of_num n) 2))))
+    (real_mul (real_div (real_neg (real_of_num 1)) (real_of_num 120))
+    (real_sub (real_inv (real_pow (real_of_num m) 4))
+    (real_inv (real_pow (real_of_num n) 4)))))))))
+    (real_inv (real_mul (real_of_num 60) (real_pow (real_of_num m) 5))) [145]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [real_div; REAL_MUL_LID]),4,3,144;
+    sum (m..n) (\i. real_inv (real_pow (real_of_num i) 1)) =
+    real_add
+    (real_integral (closed_real_interval [(real_of_num m),(real_of_num n)])
+    (\x. real_inv (real_pow x 1)))
+    (real_add
+    (real_mul
+    (real_add (real_inv (real_pow (real_of_num m) 1))
+    (real_inv (real_pow (real_of_num n) 1)))
+    (real_div (real_of_num 1) (real_of_num 2)))
+    (real_add
+    (real_add
+    (real_mul (real_div (real_of_num 1) (real_of_num 12))
+    (real_sub
+    (real_mul (real_neg (real_of_num 1))
+    (real_mul (real_of_num 1) (real_inv (real_pow (real_of_num n) 2))))
+    (real_mul (real_neg (real_of_num 1))
+    (real_mul (real_of_num 1) (real_inv (real_pow (real_of_num m) 2))))))
+    (real_mul (real_div (real_neg (real_of_num 1)) (real_of_num 720))
+    (real_sub
+    (real_mul (real_neg (real_of_num 1))
+    (real_mul (real_of_num 6) (real_inv (real_pow (real_of_num n) 4))))
+    (real_mul (real_neg (real_of_num 1))
+    (real_mul (real_of_num 6) (real_inv (real_pow (real_of_num m) 4)))))))
+    (real_mul
+    (real_integral (closed_real_interval [(real_of_num m),(real_of_num n)])
+    (\x.
+    real_mul (bernoulli 5 (frac x))
+    (real_mul (real_neg (real_of_num 1))
+    (real_mul (real_of_num 120) (real_inv (real_pow x 6))))))
+    (real_div (real_of_num 1) (real_of_num 120)))))
+    ==> real_le
+    (real_abs
+    (real_sub
+    (real_sub
+    (real_add
+    (sum (1..m - 1) (\k. real_div (real_of_num 1) (real_of_num k)))
+    (sum (m..n) (\k. real_div (real_of_num 1) (real_of_num k))))
+    (log (real_of_num n)))
+    (real_add
+    (real_sub
+    (sum (1..m - 1) (\k. real_div (real_of_num 1) (real_of_num k)))
+    (log (real_of_num m)))
+    (real_add
+    (real_mul
+    (real_add (real_div (real_of_num 1) (real_of_num m))
+    (real_div (real_of_num 1) (real_of_num n)))
+    (real_div (real_of_num 1) (real_of_num 2)))
+    (real_add
+    (real_mul (real_div (real_of_num 1) (real_of_num 12))
+    (real_sub (real_inv (real_pow (real_of_num m) 2))
+    (real_inv (real_pow (real_of_num n) 2))))
+    (real_mul (real_div (real_neg (real_of_num 1)) (real_of_num 120))
+    (real_sub (real_inv (real_pow (real_of_num m) 4))
+    (real_inv (real_pow (real_of_num n) 4)))))))))
+    (real_inv (real_mul (real_of_num 60) (real_pow (real_of_num m) 5))) [146]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [REAL_MUL_LNEG; REAL_MUL_LID; REAL_POW_1]),4,3,145;
+    sum (m..n) (\i. real_inv (real_pow (real_of_num i) 1)) =
+    real_add
+    (real_integral (closed_real_interval [(real_of_num m),(real_of_num n)])
+    (\x. real_inv (real_pow x 1)))
+    (real_add
+    (real_mul
+    (real_add (real_inv (real_pow (real_of_num m) 1))
+    (real_inv (real_pow (real_of_num n) 1)))
+    (real_inv (real_of_num 2)))
+    (real_add
+    (real_add
+    (real_mul
+    (real_mul (real_div (real_of_num 1) (real_of_num 6))
+    (real_inv (real_of_num 2)))
+    (real_sub
+    (real_mul (real_pow (real_neg (real_of_num 1)) 1)
+    (real_mul (real_of_num 1) (real_inv (real_pow (real_of_num n) 2))))
+    (real_mul (real_pow (real_neg (real_of_num 1)) 1)
+    (real_mul (real_of_num 1) (real_inv (real_pow (real_of_num m) 2))))))
+    (real_mul
+    (real_mul (real_div (real_neg (real_of_num 1)) (real_of_num 30))
+    (real_inv (real_of_num 24)))
+    (real_sub
+    (real_mul (real_pow (real_neg (real_of_num 1)) 3)
+    (real_mul (real_of_num 6) (real_inv (real_pow (real_of_num n) 4))))
+    (real_mul (real_pow (real_neg (real_of_num 1)) 3)
+    (real_mul (real_of_num 6) (real_inv (real_pow (real_of_num m) 4)))))))
+    (real_mul
+    (real_integral (closed_real_interval [(real_of_num m),(real_of_num n)])
+    (\x.
+    real_mul (bernoulli 5 (frac x))
+    (real_mul (real_pow (real_neg (real_of_num 1)) 5)
+    (real_mul (real_of_num 120) (real_inv (real_pow x 6))))))
+    (real_inv (real_of_num 120)))))
+    ==> real_le
+    (real_abs
+    (real_sub
+    (real_sub
+    (real_add (sum (1..m - 1) (\k. real_inv (real_of_num k)))
+    (sum (m..n) (\k. real_inv (real_of_num k))))
+    (log (real_of_num n)))
+    (real_add
+    (real_sub (sum (1..m - 1) (\k. real_inv (real_of_num k)))
+    (log (real_of_num m)))
+    (real_add
+    (real_mul
+    (real_add (real_inv (real_of_num m)) (real_inv (real_of_num n)))
+    (real_inv (real_of_num 2)))
+    (real_add
+    (real_mul (real_inv (real_of_num 12))
+    (real_sub (real_inv (real_pow (real_of_num m) 2))
+    (real_inv (real_pow (real_of_num n) 2))))
+    (real_mul
+    (real_mul (real_neg (real_of_num 1)) (real_inv (real_of_num 120)))
+    (real_sub (real_inv (real_pow (real_of_num m) 4))
+    (real_inv (real_pow (real_of_num n) 4)))))))))
+    (real_inv (real_mul (real_of_num 60) (real_pow (real_of_num m) 5))) [147]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (CONV_TAC REAL_RAT_REDUCE_CONV),4,3,146;
+    sum (m..n) (\i. real_inv (real_pow (real_of_num i) 1)) =
+    real_add
+    (real_integral (closed_real_interval [(real_of_num m),(real_of_num n)])
+    (\x. real_inv (real_pow x 1)))
+    (real_add
+    (real_mul
+    (real_add (real_inv (real_pow (real_of_num m) 1))
+    (real_inv (real_pow (real_of_num n) 1)))
+    (real_inv (real_of_num 2)))
+    (real_add
+    (real_add
+    (real_mul
+    (real_mul (real_div (real_of_num 1) (real_of_num 6))
+    (real_inv (real_of_num 2)))
+    (real_sub
+    (real_mul (real_pow (real_neg (real_of_num 1)) 1)
+    (real_mul (real_of_num 1) (real_inv (real_pow (real_of_num n) 2))))
+    (real_mul (real_pow (real_neg (real_of_num 1)) 1)
+    (real_mul (real_of_num 1) (real_inv (real_pow (real_of_num m) 2))))))
+    (real_mul
+    (real_mul (real_div (real_neg (real_of_num 1)) (real_of_num 30))
+    (real_inv (real_of_num 24)))
+    (real_sub
+    (real_mul (real_pow (real_neg (real_of_num 1)) 3)
+    (real_mul (real_of_num 6) (real_inv (real_pow (real_of_num n) 4))))
+    (real_mul (real_pow (real_neg (real_of_num 1)) 3)
+    (real_mul (real_of_num 6) (real_inv (real_pow (real_of_num m) 4)))))))
+    (real_mul
+    (real_integral (closed_real_interval [(real_of_num m),(real_of_num n)])
+    (\x.
+    real_mul
+    (real_add (real_pow (frac x) 5)
+    (real_add
+    (real_mul (real_div (real_neg (real_of_num 5)) (real_of_num 2))
+    (real_pow (frac x) 4))
+    (real_add
+    (real_mul (real_div (real_of_num 5) (real_of_num 3))
+    (real_pow (frac x) 3))
+    (real_mul (real_div (real_neg (real_of_num 1)) (real_of_num 6))
+    (frac x)))))
+    (real_mul (real_pow (real_neg (real_of_num 1)) 5)
+    (real_mul (real_of_num 120) (real_inv (real_pow x 6))))))
+    (real_inv (real_of_num 120)))))
+    ==> real_le
+    (real_abs
+    (real_sub
+    (real_sub
+    (real_add (sum (1..m - 1) (\k. real_inv (real_of_num k)))
+    (sum (m..n) (\k. real_inv (real_of_num k))))
+    (log (real_of_num n)))
+    (real_add
+    (real_sub (sum (1..m - 1) (\k. real_inv (real_of_num k)))
+    (log (real_of_num m)))
+    (real_add
+    (real_mul
+    (real_add (real_inv (real_of_num m)) (real_inv (real_of_num n)))
+    (real_inv (real_of_num 2)))
+    (real_add
+    (real_mul (real_inv (real_of_num 12))
+    (real_sub (real_inv (real_pow (real_of_num m) 2))
+    (real_inv (real_pow (real_of_num n) 2))))
+    (real_mul
+    (real_mul (real_neg (real_of_num 1)) (real_inv (real_of_num 120)))
+    (real_sub (real_inv (real_pow (real_of_num m) 4))
+    (real_inv (real_pow (real_of_num n) 4)))))))))
+    (real_inv (real_mul (real_of_num 60) (real_pow (real_of_num m) 5))) [148]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [GSYM (BERNOULLI_CONV (parse_term "bernoulli 5 x"))]),4,3,147;
+    sum (m..n) (\i. real_inv (real_pow (real_of_num i) 1)) =
+    real_add
+    (real_integral (closed_real_interval [(real_of_num m),(real_of_num n)])
+    (\x. real_inv (real_pow x 1)))
+    (real_add
+    (real_mul
+    (real_add (real_inv (real_pow (real_of_num m) 1))
+    (real_inv (real_pow (real_of_num n) 1)))
+    (real_inv (real_of_num 2)))
+    (real_add
+    (real_add
+    (real_mul
+    (real_mul (bernoulli 2 (real_of_num 0)) (real_inv (real_of_num 2)))
+    (real_sub
+    (real_mul (real_pow (real_neg (real_of_num 1)) 1)
+    (real_mul (real_of_num 1) (real_inv (real_pow (real_of_num n) 2))))
+    (real_mul (real_pow (real_neg (real_of_num 1)) 1)
+    (real_mul (real_of_num 1) (real_inv (real_pow (real_of_num m) 2))))))
+    (real_mul
+    (real_mul (bernoulli 4 (real_of_num 0)) (real_inv (real_of_num 24)))
+    (real_sub
+    (real_mul (real_pow (real_neg (real_of_num 1)) 3)
+    (real_mul (real_of_num 6) (real_inv (real_pow (real_of_num n) 4))))
+    (real_mul (real_pow (real_neg (real_of_num 1)) 3)
+    (real_mul (real_of_num 6) (real_inv (real_pow (real_of_num m) 4)))))))
+    (real_mul
+    (real_integral (closed_real_interval [(real_of_num m),(real_of_num n)])
+    (\x.
+    real_mul (bernoulli 5 (frac x))
+    (real_mul (real_pow (real_neg (real_of_num 1)) 5)
+    (real_mul (real_of_num 120) (real_inv (real_pow x 6))))))
+    (real_inv (real_of_num 120)))))
+    ==> real_le
+    (real_abs
+    (real_sub
+    (real_sub
+    (real_add (sum (1..m - 1) (\k. real_inv (real_of_num k)))
+    (sum (m..n) (\k. real_inv (real_of_num k))))
+    (log (real_of_num n)))
+    (real_add
+    (real_sub (sum (1..m - 1) (\k. real_inv (real_of_num k)))
+    (log (real_of_num m)))
+    (real_add
+    (real_mul
+    (real_add (real_inv (real_of_num m)) (real_inv (real_of_num n)))
+    (real_inv (real_of_num 2)))
+    (real_add
+    (real_mul (real_inv (real_of_num 12))
+    (real_sub (real_inv (real_pow (real_of_num m) 2))
+    (real_inv (real_pow (real_of_num n) 2))))
+    (real_mul
+    (real_mul (real_neg (real_of_num 1)) (real_inv (real_of_num 120)))
+    (real_sub (real_inv (real_pow (real_of_num m) 4))
+    (real_inv (real_pow (real_of_num n) 4)))))))))
+    (real_inv (real_mul (real_of_num 60) (real_pow (real_of_num m) 5))) [149]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (CONV_TAC (ONCE_DEPTH_CONV BERNOULLI_CONV)),4,3,148;
+    sum (m..n) (\i. real_inv (real_pow (real_of_num i) 1)) =
+    real_add
+    (real_integral (closed_real_interval [(real_of_num m),(real_of_num n)])
+    (\x. real_inv (real_pow x 1)))
+    (real_add
+    (real_mul
+    (real_add (real_inv (real_pow (real_of_num m) 1))
+    (real_inv (real_pow (real_of_num n) 1)))
+    (real_inv (real_of_num 2)))
+    (real_add
+    (real_add
+    (real_mul
+    (real_mul (bernoulli (2 * 1) (real_of_num 0))
+    (real_inv (real_of_num (FACT (2 * 1)))))
+    (real_sub
+    (real_mul (real_pow (real_neg (real_of_num 1)) (2 * 1 - 1))
+    (real_mul (real_of_num (FACT (2 * 1 - 1)))
+    (real_inv (real_pow (real_of_num n) (2 * 1 - 1 + 1)))))
+    (real_mul (real_pow (real_neg (real_of_num 1)) (2 * 1 - 1))
+    (real_mul (real_of_num (FACT (2 * 1 - 1)))
+    (real_inv (real_pow (real_of_num m) (2 * 1 - 1 + 1)))))))
+    (real_mul
+    (real_mul (bernoulli (2 * 2) (real_of_num 0))
+    (real_inv (real_of_num (FACT (2 * 2)))))
+    (real_sub
+    (real_mul (real_pow (real_neg (real_of_num 1)) (2 * 2 - 1))
+    (real_mul (real_of_num (FACT (2 * 2 - 1)))
+    (real_inv (real_pow (real_of_num n) (2 * 2 - 1 + 1)))))
+    (real_mul (real_pow (real_neg (real_of_num 1)) (2 * 2 - 1))
+    (real_mul (real_of_num (FACT (2 * 2 - 1)))
+    (real_inv (real_pow (real_of_num m) (2 * 2 - 1 + 1))))))))
+    (real_mul
+    (real_integral (closed_real_interval [(real_of_num m),(real_of_num n)])
+    (\x.
+    real_mul (bernoulli 5 (frac x))
+    (real_mul (real_pow (real_neg (real_of_num 1)) 5)
+    (real_mul (real_of_num 120) (real_inv (real_pow x 6))))))
+    (real_inv (real_of_num 120)))))
+    ==> real_le
+    (real_abs
+    (real_sub
+    (real_sub
+    (real_add (sum (1..m - 1) (\k. real_inv (real_of_num k)))
+    (sum (m..n) (\k. real_inv (real_of_num k))))
+    (log (real_of_num n)))
+    (real_add
+    (real_sub (sum (1..m - 1) (\k. real_inv (real_of_num k)))
+    (log (real_of_num m)))
+    (real_add
+    (real_mul
+    (real_add (real_inv (real_of_num m)) (real_inv (real_of_num n)))
+    (real_inv (real_of_num 2)))
+    (real_add
+    (real_mul (real_inv (real_of_num 12))
+    (real_sub (real_inv (real_pow (real_of_num m) 2))
+    (real_inv (real_pow (real_of_num n) 2))))
+    (real_mul
+    (real_mul (real_neg (real_of_num 1)) (real_inv (real_of_num 120)))
+    (real_sub (real_inv (real_pow (real_of_num m) 4))
+    (real_inv (real_pow (real_of_num n) 4)))))))))
+    (real_inv (real_mul (real_of_num 60) (real_pow (real_of_num m) 5))) [150]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (CONV_TAC NUM_REDUCE_CONV),4,3,149;
+    sum (m..n) (\i. real_inv (real_pow (real_of_num i) 1)) =
+    real_add
+    (real_integral (closed_real_interval [(real_of_num m),(real_of_num n)])
+    (\x. real_inv (real_pow x 1)))
+    (real_add
+    (real_mul
+    (real_add (real_inv (real_pow (real_of_num m) 1))
+    (real_inv (real_pow (real_of_num n) 1)))
+    (real_inv (real_of_num 2)))
+    (real_add
+    (sum (1..2)
+    (\k.
+    real_mul
+    (real_mul (bernoulli (2 * k) (real_of_num 0))
+    (real_inv (real_of_num (FACT (2 * k)))))
+    (real_sub
+    (real_mul (real_pow (real_neg (real_of_num 1)) (2 * k - 1))
+    (real_mul (real_of_num (FACT (2 * k - 1)))
+    (real_inv (real_pow (real_of_num n) (2 * k - 1 + 1)))))
+    (real_mul (real_pow (real_neg (real_of_num 1)) (2 * k - 1))
+    (real_mul (real_of_num (FACT (2 * k - 1)))
+    (real_inv (real_pow (real_of_num m) (2 * k - 1 + 1))))))))
+    (real_mul
+    (real_integral (closed_real_interval [(real_of_num m),(real_of_num n)])
+    (\x.
+    real_mul (bernoulli 5 (frac x))
+    (real_mul (real_pow (real_neg (real_of_num 1)) 5)
+    (real_mul (real_of_num 120) (real_inv (real_pow x 6))))))
+    (real_inv (real_of_num 120)))))
+    ==> real_le
+    (real_abs
+    (real_sub
+    (real_sub
+    (real_add (sum (1..m - 1) (\k. real_inv (real_of_num k)))
+    (sum (m..n) (\k. real_inv (real_of_num k))))
+    (log (real_of_num n)))
+    (real_add
+    (real_sub (sum (1..m - 1) (\k. real_inv (real_of_num k)))
+    (log (real_of_num m)))
+    (real_add
+    (real_mul
+    (real_add (real_inv (real_of_num m)) (real_inv (real_of_num n)))
+    (real_inv (real_of_num 2)))
+    (real_add
+    (real_mul (real_inv (real_of_num 12))
+    (real_sub (real_inv (real_pow (real_of_num m) 2))
+    (real_inv (real_pow (real_of_num n) 2))))
+    (real_mul
+    (real_mul (real_neg (real_of_num 1)) (real_inv (real_of_num 120)))
+    (real_sub (real_inv (real_pow (real_of_num m) 4))
+    (real_inv (real_pow (real_of_num n) 4)))))))))
+    (real_inv (real_mul (real_of_num 60) (real_pow (real_of_num m) 5))) [151]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (CONV_TAC (ONCE_DEPTH_CONV EXPAND_SUM_CONV)),4,3,150;
+    sum (m..n)
+    (\i.
+    real_mul (real_pow (real_neg (real_of_num 1)) 0)
+    (real_div (real_of_num 1) (real_pow (real_of_num i) 1))) =
+    real_add
+    (real_integral (closed_real_interval [(real_of_num m),(real_of_num n)])
+    (\x.
+    real_mul (real_pow (real_neg (real_of_num 1)) 0)
+    (real_div (real_of_num 1) (real_pow x 1))))
+    (real_add
+    (real_div
+    (real_add
+    (real_mul (real_pow (real_neg (real_of_num 1)) 0)
+    (real_div (real_of_num 1) (real_pow (real_of_num m) 1)))
+    (real_mul (real_pow (real_neg (real_of_num 1)) 0)
+    (real_div (real_of_num 1) (real_pow (real_of_num n) 1))))
+    (real_of_num 2))
+    (real_add
+    (sum (1..2)
+    (\k.
+    real_mul
+    (real_div (bernoulli (2 * k) (real_of_num 0))
+    (real_of_num (FACT (2 * k))))
+    (real_sub
+    (real_mul (real_pow (real_neg (real_of_num 1)) (2 * k - 1))
+    (real_div (real_of_num (FACT (2 * k - 1)))
+    (real_pow (real_of_num n) (2 * k - 1 + 1))))
+    (real_mul (real_pow (real_neg (real_of_num 1)) (2 * k - 1))
+    (real_div (real_of_num (FACT (2 * k - 1)))
+    (real_pow (real_of_num m) (2 * k - 1 + 1)))))))
+    (real_div
+    (real_integral (closed_real_interval [(real_of_num m),(real_of_num n)])
+    (\x.
+    real_mul (bernoulli 5 (frac x))
+    (real_mul (real_pow (real_neg (real_of_num 1)) 5)
+    (real_div (real_of_num 120) (real_pow x 6)))))
+    (real_of_num 120))))
+    ==> real_le
+    (real_abs
+    (real_sub
+    (real_sub
+    (real_add (sum (1..m - 1) (\k. real_inv (real_of_num k)))
+    (sum (m..n) (\k. real_inv (real_of_num k))))
+    (log (real_of_num n)))
+    (real_add
+    (real_sub (sum (1..m - 1) (\k. real_inv (real_of_num k)))
+    (log (real_of_num m)))
+    (real_add
+    (real_div
+    (real_add (real_inv (real_of_num m)) (real_inv (real_of_num n)))
+    (real_of_num 2))
+    (real_add
+    (real_mul (real_div (real_of_num 1) (real_of_num 12))
+    (real_sub (real_inv (real_pow (real_of_num m) 2))
+    (real_inv (real_pow (real_of_num n) 2))))
+    (real_mul (real_div (real_neg (real_of_num 1)) (real_of_num 120))
+    (real_sub (real_inv (real_pow (real_of_num m) 4))
+    (real_inv (real_pow (real_of_num n) 4)))))))))
+    (real_inv (real_mul (real_of_num 60) (real_pow (real_of_num m) 5))) [152]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [real_div; REAL_MUL_LID; real_pow]),4,3,151;
+    (\x.
+    real_mul (bernoulli 5 (frac x))
+    (real_mul (real_pow (real_neg (real_of_num 1)) 5)
+    (real_div (real_of_num 120) (real_pow x 6)))) real_integrable_on
+    closed_real_interval [(real_of_num m),(real_of_num n)] /\
+    sum (m..n)
+    (\i.
+    real_mul (real_pow (real_neg (real_of_num 1)) 0)
+    (real_div (real_of_num 1) (real_pow (real_of_num i) 1))) =
+    real_add
+    (real_integral (closed_real_interval [(real_of_num m),(real_of_num n)])
+    (\x.
+    real_mul (real_pow (real_neg (real_of_num 1)) 0)
+    (real_div (real_of_num 1) (real_pow x 1))))
+    (real_add
+    (real_div
+    (real_add
+    (real_mul (real_pow (real_neg (real_of_num 1)) 0)
+    (real_div (real_of_num 1) (real_pow (real_of_num m) 1)))
+    (real_mul (real_pow (real_neg (real_of_num 1)) 0)
+    (real_div (real_of_num 1) (real_pow (real_of_num n) 1))))
+    (real_of_num 2))
+    (real_add
+    (sum (1..2)
+    (\k.
+    real_mul
+    (real_div (bernoulli (2 * k) (real_of_num 0))
+    (real_of_num (FACT (2 * k))))
+    (real_sub
+    (real_mul (real_pow (real_neg (real_of_num 1)) (2 * k - 1))
+    (real_div (real_of_num (FACT (2 * k - 1)))
+    (real_pow (real_of_num n) (2 * k - 1 + 1))))
+    (real_mul (real_pow (real_neg (real_of_num 1)) (2 * k - 1))
+    (real_div (real_of_num (FACT (2 * k - 1)))
+    (real_pow (real_of_num m) (2 * k - 1 + 1)))))))
+    (real_div
+    (real_integral (closed_real_interval [(real_of_num m),(real_of_num n)])
+    (\x.
+    real_mul (bernoulli 5 (frac x))
+    (real_mul (real_pow (real_neg (real_of_num 1)) 5)
+    (real_div (real_of_num 120) (real_pow x 6)))))
+    (real_of_num 120))))
+    ==> real_le
+    (real_abs
+    (real_sub
+    (real_sub
+    (real_add (sum (1..m - 1) (\k. real_inv (real_of_num k)))
+    (sum (m..n) (\k. real_inv (real_of_num k))))
+    (log (real_of_num n)))
+    (real_add
+    (real_sub (sum (1..m - 1) (\k. real_inv (real_of_num k)))
+    (log (real_of_num m)))
+    (real_add
+    (real_div
+    (real_add (real_inv (real_of_num m)) (real_inv (real_of_num n)))
+    (real_of_num 2))
+    (real_add
+    (real_mul (real_div (real_of_num 1) (real_of_num 12))
+    (real_sub (real_inv (real_pow (real_of_num m) 2))
+    (real_inv (real_pow (real_of_num n) 2))))
+    (real_mul (real_div (real_neg (real_of_num 1)) (real_of_num 120))
+    (real_sub (real_inv (real_pow (real_of_num m) 4))
+    (real_inv (real_pow (real_of_num n) 4)))))))))
+    (real_inv (real_mul (real_of_num 60) (real_pow (real_of_num m) 5))) [153]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN ((o) MP_TAC CONJUNCT2)),4,3,152;
+    ((!k x.
+    k <= 5 /\ x IN closed_real_interval [(real_of_num m),(real_of_num n)]
+    ==> ((\x.
+          real_mul (real_pow (real_neg (real_of_num 1)) k)
+          (real_div (real_of_num (FACT k)) (real_pow x (k + 1)))) has_real_derivative
+     real_mul (real_pow (real_neg (real_of_num 1)) (k + 1))
+     (real_div (real_of_num (FACT (k + 1))) (real_pow x ((k + 1) + 1))))
+    (atreal x within
+     closed_real_interval [(real_of_num m),(real_of_num n)]))
+    ==> (\x.
+    real_mul (bernoulli 5 (frac x))
+    (real_mul (real_pow (real_neg (real_of_num 1)) 5)
+    (real_div (real_of_num 120) (real_pow x 6)))) real_integrable_on
+    closed_real_interval [(real_of_num m),(real_of_num n)] /\
+    sum (m..n)
+    (\i.
+    real_mul (real_pow (real_neg (real_of_num 1)) 0)
+    (real_div (real_of_num 1) (real_pow (real_of_num i) 1))) =
+    real_add
+    (real_integral (closed_real_interval [(real_of_num m),(real_of_num n)])
+    (\x.
+    real_mul (real_pow (real_neg (real_of_num 1)) 0)
+    (real_div (real_of_num 1) (real_pow x 1))))
+    (real_add
+    (real_div
+    (real_add
+    (real_mul (real_pow (real_neg (real_of_num 1)) 0)
+    (real_div (real_of_num 1) (real_pow (real_of_num m) 1)))
+    (real_mul (real_pow (real_neg (real_of_num 1)) 0)
+    (real_div (real_of_num 1) (real_pow (real_of_num n) 1))))
+    (real_of_num 2))
+    (real_add
+    (sum (1..2)
+    (\k.
+     real_mul
+     (real_div (bernoulli (2 * k) (real_of_num 0))
+     (real_of_num (FACT (2 * k))))
+     (real_sub
+      (real_mul (real_pow (real_neg (real_of_num 1)) (2 * k - 1))
+      (real_div (real_of_num (FACT (2 * k - 1)))
+      (real_pow (real_of_num n) (2 * k - 1 + 1))))
+     (real_mul (real_pow (real_neg (real_of_num 1)) (2 * k - 1))
+     (real_div (real_of_num (FACT (2 * k - 1)))
+     (real_pow (real_of_num m) (2 * k - 1 + 1)))))))
+    (real_div
+    (real_integral (closed_real_interval [(real_of_num m),(real_of_num n)])
+    (\x.
+     real_mul (bernoulli 5 (frac x))
+     (real_mul (real_pow (real_neg (real_of_num 1)) 5)
+     (real_div (real_of_num 120) (real_pow x 6)))))
+    (real_of_num 120)))))
+    ==> real_le
+    (real_abs
+    (real_sub
+    (real_sub
+    (real_add (sum (1..m - 1) (\k. real_inv (real_of_num k)))
+    (sum (m..n) (\k. real_inv (real_of_num k))))
+    (log (real_of_num n)))
+    (real_add
+    (real_sub (sum (1..m - 1) (\k. real_inv (real_of_num k)))
+    (log (real_of_num m)))
+    (real_add
+    (real_div
+    (real_add (real_inv (real_of_num m)) (real_inv (real_of_num n)))
+    (real_of_num 2))
+    (real_add
+    (real_mul (real_div (real_of_num 1) (real_of_num 12))
+    (real_sub (real_inv (real_pow (real_of_num m) 2))
+    (real_inv (real_pow (real_of_num n) 2))))
+    (real_mul (real_div (real_neg (real_of_num 1)) (real_of_num 120))
+    (real_sub (real_inv (real_pow (real_of_num m) 4))
+    (real_inv (real_pow (real_of_num n) 4)))))))))
+    (real_inv (real_mul (real_of_num 60) (real_pow (real_of_num m) 5))) [154]
+      by MIZ3_HOL_BRANCHES [""; ""] 2 (ANTS_TAC),4,3,35,153;
+    ((!k x.
+    k <= 2 * 2 + 1 /\
+    x IN closed_real_interval [(real_of_num m),(real_of_num n)]
+    ==> ((\x.
+          real_mul (real_pow (real_neg (real_of_num 1)) k)
+          (real_div (real_of_num (FACT k)) (real_pow x (k + 1)))) has_real_derivative
+     real_mul (real_pow (real_neg (real_of_num 1)) (k + 1))
+     (real_div (real_of_num (FACT (k + 1))) (real_pow x ((k + 1) + 1))))
+    (atreal x within
+     closed_real_interval [(real_of_num m),(real_of_num n)]))
+    ==> (\x.
+    real_mul (bernoulli (2 * 2 + 1) (frac x))
+    (real_mul (real_pow (real_neg (real_of_num 1)) (2 * 2 + 1))
+    (real_div (real_of_num (FACT (2 * 2 + 1)))
+    (real_pow x ((2 * 2 + 1) + 1))))) real_integrable_on
+    closed_real_interval [(real_of_num m),(real_of_num n)] /\
+    sum (m..n)
+    (\i.
+    real_mul (real_pow (real_neg (real_of_num 1)) 0)
+    (real_div (real_of_num (FACT 0))
+    (real_pow (real_of_num i) (0 + 1)))) =
+    real_add
+    (real_integral (closed_real_interval [(real_of_num m),(real_of_num n)])
+    (\x.
+    real_mul (real_pow (real_neg (real_of_num 1)) 0)
+    (real_div (real_of_num (FACT 0)) (real_pow x (0 + 1)))))
+    (real_add
+    (real_div
+    (real_add
+    (real_mul (real_pow (real_neg (real_of_num 1)) 0)
+    (real_div (real_of_num (FACT 0)) (real_pow (real_of_num m) (0 + 1))))
+    (real_mul (real_pow (real_neg (real_of_num 1)) 0)
+    (real_div (real_of_num (FACT 0)) (real_pow (real_of_num n) (0 + 1)))))
+    (real_of_num 2))
+    (real_add
+    (sum (1..2)
+    (\k.
+     real_mul
+     (real_div (bernoulli (2 * k) (real_of_num 0))
+     (real_of_num (FACT (2 * k))))
+     (real_sub
+      (real_mul (real_pow (real_neg (real_of_num 1)) (2 * k - 1))
+      (real_div (real_of_num (FACT (2 * k - 1)))
+      (real_pow (real_of_num n) (2 * k - 1 + 1))))
+     (real_mul (real_pow (real_neg (real_of_num 1)) (2 * k - 1))
+     (real_div (real_of_num (FACT (2 * k - 1)))
+     (real_pow (real_of_num m) (2 * k - 1 + 1)))))))
+    (real_div
+    (real_integral (closed_real_interval [(real_of_num m),(real_of_num n)])
+    (\x.
+     real_mul (bernoulli (2 * 2 + 1) (frac x))
+     (real_mul (real_pow (real_neg (real_of_num 1)) (2 * 2 + 1))
+     (real_div (real_of_num (FACT (2 * 2 + 1)))
+     (real_pow x ((2 * 2 + 1) + 1))))))
+    (real_of_num (FACT (2 * 2 + 1)))))))
+    ==> real_le
+    (real_abs
+    (real_sub
+    (real_sub
+    (real_add (sum (1..m - 1) (\k. real_inv (real_of_num k)))
+    (sum (m..n) (\k. real_inv (real_of_num k))))
+    (log (real_of_num n)))
+    (real_add
+    (real_sub (sum (1..m - 1) (\k. real_inv (real_of_num k)))
+    (log (real_of_num m)))
+    (real_add
+    (real_div
+    (real_add (real_inv (real_of_num m)) (real_inv (real_of_num n)))
+    (real_of_num 2))
+    (real_add
+    (real_mul (real_div (real_of_num 1) (real_of_num 12))
+    (real_sub (real_inv (real_pow (real_of_num m) 2))
+    (real_inv (real_pow (real_of_num n) 2))))
+    (real_mul (real_div (real_neg (real_of_num 1)) (real_of_num 120))
+    (real_sub (real_inv (real_pow (real_of_num m) 4))
+    (real_inv (real_pow (real_of_num n) 4)))))))))
+    (real_inv (real_mul (real_of_num 60) (real_pow (real_of_num m) 5))) [155]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (CONV_TAC NUM_REDUCE_CONV),4,3,154;
+    (m <= n /\
+    (!k x.
+    k <= 2 * 2 + 1 /\
+    x IN closed_real_interval [(real_of_num m),(real_of_num n)]
+    ==> ((\n x.
+          real_mul (real_pow (real_neg (real_of_num 1)) n)
+          (real_div (real_of_num (FACT n)) (real_pow x (n + 1))))
+     k has_real_derivative
+     (\n x.
+          real_mul (real_pow (real_neg (real_of_num 1)) n)
+          (real_div (real_of_num (FACT n)) (real_pow x (n + 1))))
+     (k + 1)
+     x)
+    (atreal x within
+     closed_real_interval [(real_of_num m),(real_of_num n)]))
+    ==> (\x.
+    real_mul (bernoulli (2 * 2 + 1) (frac x))
+    ((\n x.
+          real_mul (real_pow (real_neg (real_of_num 1)) n)
+          (real_div (real_of_num (FACT n)) (real_pow x (n + 1))))
+     (2 * 2 + 1)
+    x)) real_integrable_on
+    closed_real_interval [(real_of_num m),(real_of_num n)] /\
+    sum (m..n)
+    (\i.
+    (\n x.
+         real_mul (real_pow (real_neg (real_of_num 1)) n)
+         (real_div (real_of_num (FACT n)) (real_pow x (n + 1))))
+    0
+    (real_of_num i)) =
+    real_add
+    (real_integral (closed_real_interval [(real_of_num m),(real_of_num n)])
+    ((\n x.
+     real_mul (real_pow (real_neg (real_of_num 1)) n)
+     (real_div (real_of_num (FACT n)) (real_pow x (n + 1))))
+    0))
+    (real_add
+    (real_div
+    (real_add
+    ((\n x.
+        real_mul (real_pow (real_neg (real_of_num 1)) n)
+        (real_div (real_of_num (FACT n)) (real_pow x (n + 1))))
+    0
+    (real_of_num m))
+    ((\n x.
+       real_mul (real_pow (real_neg (real_of_num 1)) n)
+       (real_div (real_of_num (FACT n)) (real_pow x (n + 1))))
+    0
+    (real_of_num n)))
+    (real_of_num 2))
+    (real_add
+    (sum (1..2)
+    (\k.
+     real_mul
+     (real_div (bernoulli (2 * k) (real_of_num 0))
+     (real_of_num (FACT (2 * k))))
+     (real_sub
+      ((\n x.
+            real_mul (real_pow (real_neg (real_of_num 1)) n)
+            (real_div (real_of_num (FACT n)) (real_pow x (n + 1))))
+       (2 * k - 1)
+      (real_of_num n))
+     ((\n x.
+           real_mul (real_pow (real_neg (real_of_num 1)) n)
+           (real_div (real_of_num (FACT n)) (real_pow x (n + 1))))
+      (2 * k - 1)
+     (real_of_num m)))))
+    (real_div
+    (real_integral (closed_real_interval [(real_of_num m),(real_of_num n)])
+    (\x.
+     real_mul (bernoulli (2 * 2 + 1) (frac x))
+     ((\n x.
+           real_mul (real_pow (real_neg (real_of_num 1)) n)
+           (real_div (real_of_num (FACT n)) (real_pow x (n + 1))))
+      (2 * 2 + 1)
+     x)))
+    (real_of_num (FACT (2 * 2 + 1)))))))
+    ==> real_le
+    (real_abs
+    (real_sub
+    (real_sub
+    (real_add (sum (1..m - 1) (\k. real_inv (real_of_num k)))
+    (sum (m..n) (\k. real_inv (real_of_num k))))
+    (log (real_of_num n)))
+    (real_add
+    (real_sub (sum (1..m - 1) (\k. real_inv (real_of_num k)))
+    (log (real_of_num m)))
+    (real_add
+    (real_div
+    (real_add (real_inv (real_of_num m)) (real_inv (real_of_num n)))
+    (real_of_num 2))
+    (real_add
+    (real_mul (real_div (real_of_num 1) (real_of_num 12))
+    (real_sub (real_inv (real_pow (real_of_num m) 2))
+    (real_inv (real_pow (real_of_num n) 2))))
+    (real_mul (real_div (real_neg (real_of_num 1)) (real_of_num 120))
+    (real_sub (real_inv (real_pow (real_of_num m) 4))
+    (real_inv (real_pow (real_of_num n) 4)))))))))
+    (real_inv (real_mul (real_of_num 60) (real_pow (real_of_num m) 5))) [156]
+      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [])),4,3,155;
+    real_le
+    (real_abs
+    (real_sub
+    (real_sub
+    (real_add (sum (1..m - 1) (\k. real_inv (real_of_num k)))
+    (sum (m..n) (\k. real_inv (real_of_num k))))
+    (log (real_of_num n)))
+    (real_add
+    (real_sub (sum (1..m - 1) (\k. real_inv (real_of_num k)))
+    (log (real_of_num m)))
+    (real_add
+    (real_div (real_add (real_inv (real_of_num m)) (real_inv (real_of_num n)))
+    (real_of_num 2))
+    (real_add
+    (real_mul (real_div (real_of_num 1) (real_of_num 12))
+    (real_sub (real_inv (real_pow (real_of_num m) 2))
+    (real_inv (real_pow (real_of_num n) 2))))
+    (real_mul (real_div (real_neg (real_of_num 1)) (real_of_num 120))
+    (real_sub (real_inv (real_pow (real_of_num m) 4))
+    (real_inv (real_pow (real_of_num n) 4)))))))))
+    (real_inv (real_mul (real_of_num 60) (real_pow (real_of_num m) 5))) [157] by MIZ3_HOL_BRANCHES [""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "\\n x. --(&1) pow n * &(FACT n) / x pow (n + 1)";
+     parse_term "m:num";
+     parse_term "n:num";
+     parse_term "2"] REAL_EULER_MACLAURIN)),4,3,156;
+    real_le
+    (real_abs
+    (real_sub
+    (real_sub
+    (real_add (sum (1..m - 1) (\k. real_inv (real_of_num k)))
+    (sum (m - 1 + 1..n) (\k. real_inv (real_of_num k))))
+    (log (real_of_num n)))
+    (real_add
+    (real_sub (sum (1..m - 1) (\k. real_inv (real_of_num k)))
+    (log (real_of_num m)))
+    (real_add
+    (real_div (real_add (real_inv (real_of_num m)) (real_inv (real_of_num n)))
+    (real_of_num 2))
+    (real_add
+    (real_mul (real_div (real_of_num 1) (real_of_num 12))
+    (real_sub (real_inv (real_pow (real_of_num m) 2))
+    (real_inv (real_pow (real_of_num n) 2))))
+    (real_mul (real_div (real_neg (real_of_num 1)) (real_of_num 120))
+    (real_sub (real_inv (real_pow (real_of_num m) 4))
+    (real_inv (real_pow (real_of_num n) 4)))))))))
+    (real_inv (real_mul (real_of_num 60) (real_pow (real_of_num m) 5))) [158]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_SIMP_TAC [ARITH_RULE (parse_term "1 <= m ==> m - 1 + 1 = m")]),4,3,157;
+    real_add (sum (1..m - 1) (\k. real_inv (real_of_num k)))
+    (sum (m - 1 + 1..n) (\k. real_inv (real_of_num k))) =
+    sum (1..n) (\k. real_inv (real_of_num k))
+    ==> real_le
+    (real_abs
+    (real_sub
+    (real_sub (sum (1..n) (\k. real_inv (real_of_num k)))
+    (log (real_of_num n)))
+    (real_add
+    (real_sub (sum (1..m - 1) (\k. real_inv (real_of_num k)))
+    (log (real_of_num m)))
+    (real_add
+    (real_div
+    (real_add (real_inv (real_of_num m)) (real_inv (real_of_num n)))
+    (real_of_num 2))
+    (real_add
+    (real_mul (real_div (real_of_num 1) (real_of_num 12))
+    (real_sub (real_inv (real_pow (real_of_num m) 2))
+    (real_inv (real_pow (real_of_num n) 2))))
+    (real_mul (real_div (real_neg (real_of_num 1)) (real_of_num 120))
+    (real_sub (real_inv (real_pow (real_of_num m) 4))
+    (real_inv (real_pow (real_of_num n) 4)))))))))
+    (real_inv (real_mul (real_of_num 60) (real_pow (real_of_num m) 5))) [159]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN ((o) SUBST1_TAC SYM)),4,3,158;
+    (1 <= m - 1 + 1 /\ m - 1 <= n
+    ==> real_add (sum (1..m - 1) (\k. real_inv (real_of_num k)))
+    (sum (m - 1 + 1..n) (\k. real_inv (real_of_num k))) =
+    sum (1..n) (\k. real_inv (real_of_num k)))
+    ==> real_le
+    (real_abs
+    (real_sub
+    (real_sub (sum (1..n) (\k. real_inv (real_of_num k)))
+    (log (real_of_num n)))
+    (real_add
+    (real_sub (sum (1..m - 1) (\k. real_inv (real_of_num k)))
+    (log (real_of_num m)))
+    (real_add
+    (real_div
+    (real_add (real_inv (real_of_num m)) (real_inv (real_of_num n)))
+    (real_of_num 2))
+    (real_add
+    (real_mul (real_div (real_of_num 1) (real_of_num 12))
+    (real_sub (real_inv (real_pow (real_of_num m) 2))
+    (real_inv (real_pow (real_of_num n) 2))))
+    (real_mul (real_div (real_neg (real_of_num 1)) (real_of_num 120))
+    (real_sub (real_inv (real_pow (real_of_num m) 4))
+    (real_inv (real_pow (real_of_num n) 4)))))))))
+    (real_inv (real_mul (real_of_num 60) (real_pow (real_of_num m) 5))) [160]
+      by MIZ3_HOL_BRANCHES [""; ""] 2 (ANTS_TAC),4,3,5,159;
+  qed by MIZ3_HOL_BRANCHES [""; ""] 1 (MP_TAC
+  (SPECL
+     [parse_term "\\k. inv(&k)";
+     parse_term "1:num";
+     parse_term "m - 1";
+     parse_term "n:num"] SUM_COMBINE_R)),4,3,160;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz}))
+  and lemma2 = Miz3_inline.prove
    (`!f g l m d e k.
           (f ---> l) sequentially
           ==> (g ---> m) sequentially /\
               eventually (\n. abs(f n - g n) <= d) sequentially /\
               abs(m - k) <= e - d
               ==> abs(l - k) <= e`,
-    REPEAT GEN_TAC THEN DISCH_TAC THEN
-    REPEAT(DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC)) THEN
-    MATCH_MP_TAC(REAL_ARITH
-     `abs(l - m) <= d ==> abs (m - k) <= e - d ==> abs (l - k) <= e`) THEN
-    REWRITE_TAC[REAL_ABS_BOUNDS] THEN CONJ_TAC THENL
-     [MATCH_MP_TAC(ISPEC `sequentially` REALLIM_LBOUND);
-      MATCH_MP_TAC(ISPEC `sequentially` REALLIM_UBOUND)] THEN
-    EXISTS_TAC `(\n. f n - g n):num->real` THEN
-    ASM_SIMP_TAC[REALLIM_SUB; TRIVIAL_LIMIT_SEQUENTIALLY] THEN
-    FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (ONCE_REWRITE_RULE[IMP_CONJ_ALT]
-       EVENTUALLY_MONO)) THEN
-    REAL_ARITH_TAC) in
+    ("@binding:Multivariate/gamma.ml:221:15:__miz3_local_11386:0", {miz|forall f g l m d e k.
+    (f ---> l) sequentially
+    ==> (g ---> m) sequentially /\
+        eventually (\n. abs (f n - g n) <= d) sequentially /\
+        abs (m - k) <= e - d
+    ==> abs (l - k) <= e
+proof
+  let f g be num->real;
+  let l m d e k be real;
+  assume (f ---> l) sequentially [hyp];
+  now [sufficient]
+    assume (g ---> m) sequentially [hyp2];
+    assume eventually (\n. abs (f n - g n) <= d) sequentially [hyp3];
+    thus abs (m - k) <= e - d ==> abs (l - k) <= e
+    proof
+      --d <= l - m /\ l - m <= d [sufficient3]
+      proof
+        thus --d <= l - m
+        proof
+          exists f.
+              (f ---> l - m) sequentially /\
+              ~trivial_limit sequentially /\
+              eventually (\x. --d <= f x) sequentially [sufficient7]
+          proof
+            take \n. f n - g n;
+            forall x. (\n. abs (f n - g n) <= d) x ==> (\x. --d <= f x - g x) x [sufficient9] by REAL_ARITH_TAC, hyp, hyp2;
+            eventually (\x. --d <= f x - g x) sequentially [sufficient8] by FIRST_X_ASSUM
+              ((o) MATCH_MP_TAC
+                 (MATCH_MP (ONCE_REWRITE_RULE [IMP_CONJ_ALT] EVENTUALLY_MONO))), hyp, hyp2, hyp3, sufficient9;
+          qed by ASM_SIMP_TAC [REALLIM_SUB; TRIVIAL_LIMIT_SEQUENTIALLY], hyp, hyp2, hyp3, sufficient8;
+        qed by MATCH_MP_TAC (ISPEC `sequentially` REALLIM_LBOUND), sufficient7;
+        thus l - m <= d
+        proof
+          exists f.
+              (f ---> l - m) sequentially /\
+              ~trivial_limit sequentially /\
+              eventually (\x. f x <= d) sequentially [sufficient4]
+          proof
+            take \n. f n - g n;
+            forall x. (\n. abs (f n - g n) <= d) x ==> (\x. f x - g x <= d) x [sufficient6] by REAL_ARITH_TAC, hyp, hyp2;
+            eventually (\x. f x - g x <= d) sequentially [sufficient5] by FIRST_X_ASSUM
+              ((o) MATCH_MP_TAC
+                 (MATCH_MP (ONCE_REWRITE_RULE [IMP_CONJ_ALT] EVENTUALLY_MONO))), hyp, hyp2, hyp3, sufficient6;
+          qed by ASM_SIMP_TAC [REALLIM_SUB; TRIVIAL_LIMIT_SEQUENTIALLY], hyp, hyp2, hyp3, sufficient5;
+        qed by MATCH_MP_TAC (ISPEC `sequentially` REALLIM_UBOUND), sufficient4;
+      end;
+      abs (l - m) <= d [sufficient2] by REWRITE_TAC [REAL_ABS_BOUNDS], sufficient3;
+    qed by MATCH_MP_TAC
+      (REAL_ARITH
+         `abs(l - m) <= d ==> abs (m - k) <= e - d ==> abs (l - k) <= e`), sufficient2;
+  end;
+qed by REPEAT (DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC)), hyp, sufficient;
+|miz})) in
   MATCH_MP_TAC(MATCH_MP lemma2 EULER_MASCHERONI) THEN
   MATCH_MP_TAC(MESON[]
    `(?a b c m:num. P (a m) (b m) (c m)) ==> ?a b c. P a b c`) THEN
@@ -26146,130 +28388,1737 @@ let EULER_HAS_INTEGRAL_CGAMMA = prove
        ==> ((\t.  Cx(drop t) cpow (z - Cx(&1)) / cexp(Cx(drop t)))
             has_integral cgamma(z))
            {t | &0 <= drop t}`,
-  let lemma0 = prove
+  let lemma0 = Miz3_inline.prove
    (`!z a b. &0 < Re z /\ &0 <= drop a
              ==> (\t. Cx(drop t) cpow z) continuous_on interval [a,b]`,
-    REPEAT STRIP_TAC THEN
-    REWRITE_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN] THEN
-    X_GEN_TAC `t:real^1` THEN REWRITE_TAC[IN_INTERVAL_1] THEN STRIP_TAC THEN
-    ASM_CASES_TAC `t:real^1 = vec 0` THENL
-     [ASM_SIMP_TAC[CONTINUOUS_WITHIN; cpow; CX_INJ; GSYM LIFT_EQ; LIFT_NUM;
-                   LIFT_DROP] THEN
-      ONCE_REWRITE_TAC[LIM_NULL_COMPLEX_NORM] THEN
-      REWRITE_TAC[NORM_CEXP] THEN
-      MATCH_MP_TAC LIM_TRANSFORM_WITHIN THEN
-      EXISTS_TAC `\t. Cx(exp(Re z * log(drop t)))` THEN
-      EXISTS_TAC `&1` THEN REWRITE_TAC[REAL_LT_01] THEN CONJ_TAC THENL
-       [X_GEN_TAC `u:real^1` THEN
-        REWRITE_TAC[IN_INTERVAL_1; DIST_0; NORM_POS_LT; GSYM DROP_EQ;
-                    LIFT_DROP; DROP_VEC] THEN
-        STRIP_TAC THEN SUBGOAL_THEN `&0 < drop u`
-         (fun th -> SIMP_TAC[GSYM CX_LOG; RE_MUL_CX; th]) THEN
-        ASM_REAL_ARITH_TAC;
-        REWRITE_TAC[LIM_WITHIN; IN_INTERVAL_1; DIST_CX; REAL_SUB_RZERO] THEN
-        X_GEN_TAC `e:real` THEN DISCH_TAC THEN
-        EXISTS_TAC `e rpow inv(Re z)` THEN
-        ASM_SIMP_TAC[RPOW_POS_LT; DIST_0; REAL_ABS_EXP] THEN
-        X_GEN_TAC `u:real^1` THEN STRIP_TAC THEN
-        SUBGOAL_THEN `e = exp(log e)` SUBST1_TAC THENL
-         [ASM_MESON_TAC[EXP_LOG]; REWRITE_TAC[REAL_EXP_MONO_LT]] THEN
-        ONCE_REWRITE_TAC[REAL_MUL_SYM] THEN
-        ASM_SIMP_TAC[GSYM REAL_LT_RDIV_EQ] THEN
-        REWRITE_TAC[REAL_ARITH `x / y:real = inv y * x`] THEN
-        ASM_SIMP_TAC[GSYM LOG_RPOW] THEN MATCH_MP_TAC LOG_MONO_LT_IMP THEN
-        SUBGOAL_THEN `norm u = drop u` (fun th -> ASM_MESON_TAC[th]) THEN
-        REWRITE_TAC[NORM_REAL; GSYM drop] THEN ASM_REAL_ARITH_TAC];
-      MATCH_MP_TAC DIFFERENTIABLE_IMP_CONTINUOUS_WITHIN THEN
-      SUBGOAL_THEN
-       `(\a. Cx(drop a) cpow z) = (\w. w cpow z) o Cx o drop`
-      SUBST1_TAC THENL [REWRITE_TAC[o_DEF]; ALL_TAC] THEN
-      MATCH_MP_TAC DIFFERENTIABLE_CHAIN_WITHIN THEN CONJ_TAC THENL
-       [MATCH_MP_TAC DIFFERENTIABLE_LINEAR THEN
-        REWRITE_TAC[linear; o_DEF; DROP_ADD; DROP_CMUL; CX_ADD;
-                    COMPLEX_CMUL; GSYM CX_MUL];
-        MATCH_MP_TAC COMPLEX_DIFFERENTIABLE_IMP_DIFFERENTIABLE THEN
-        COMPLEX_DIFFERENTIABLE_TAC THEN DISCH_THEN(K ALL_TAC) THEN
-        REWRITE_TAC[o_DEF; RE_CX] THEN
-        ASM_REWRITE_TAC[REAL_LT_LE; GSYM LIFT_EQ; LIFT_NUM; LIFT_DROP] THEN
-        ASM_REAL_ARITH_TAC]]) in
-  let lemma1 = prove
+    ("@binding:Multivariate/gamma.ml:2107:15:__miz3_local_107189:0", {miz|(!z a b.
+    real_lt (real_of_num 0) (Re z) /\ real_le (real_of_num 0) (drop a)
+    ==> (\t. Cx (drop t) cpow z) continuous_on closed_interval [a,b]) [1]
+proof
+  (!z a b.
+      real_le (real_of_num 0) (drop a)
+      ==> real_lt (real_of_num 0) (Re z)
+      ==> (\t. Cx (drop t) cpow z) continuous_on closed_interval [a,b]) [2]
+  proof
+    let z be real^2;
+    let a b be real^1;
+    assume real_le (real_of_num 0) (drop a) [3];
+    assume real_lt (real_of_num 0) (Re z) [4];
+    (!t.
+    t IN closed_interval [a,b]
+    ==> (\t. Cx (drop t) cpow z) continuous at t within closed_interval [a,b]) [5]
+    proof
+      let t be real^1;
+      (real_le (drop t) (drop b)
+      ==> real_le (drop a) (drop t)
+      ==> (\t. Cx (drop t) cpow z) continuous
+          at t within closed_interval [a,b]) [6]
+      proof
+        assume real_le (drop t) (drop b) [7];
+        assume real_le (drop a) (drop t) [8];
+        (t = vec 0
+        ==> (\t. Cx (drop t) cpow z) continuous
+            at t within closed_interval [a,b]) [9]
+        proof
+          assume t = vec 0 [10];
+          !u.
+              u IN closed_interval [a,b] /\
+              real_lt (real_of_num 0) (distance (u,vec 0)) /\
+              real_lt (distance (u,vec 0)) (real_of_num 1)
+              ==> Cx (exp (real_mul (Re z) (log (drop u)))) =
+                  Cx (exp (Re (complex_mul z (clog (Cx (drop u)))))) [11]
+          proof
+            let u be real^1;
+            real_lt (vector_norm u) (real_of_num 1)
+            ==> ~(drop u = (real_of_num 0))
+            ==> real_le (drop u) (drop b)
+            ==> real_le (drop a) (drop u)
+            ==> Cx (exp (real_mul (Re z) (log (drop u)))) =
+                Cx (exp (Re (complex_mul z (clog (Cx (drop u)))))) [12]
+            proof
+              assume real_lt (vector_norm u) (real_of_num 1) [13];
+              assume ~(drop u = (real_of_num 0)) [14];
+              assume real_le (drop u) (drop b) [15];
+              assume real_le (drop a) (drop u) [16];
+              real_lt (real_of_num 0) (drop u) [17]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),4,3,8,7,10,16,15,14,13;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SUBGOAL_THEN (parse_term "&0 < drop u")
+  (fun th -> SIMP_TAC [GSYM CX_LOG; RE_MUL_CX; th])),4,3,8,7,10,16,15,14,13,17;
+            (real_le (drop a) (drop u) /\ real_le (drop u) (drop b)) /\
+            ~(drop u = (real_of_num 0)) /\
+            real_lt (vector_norm u) (real_of_num 1)
+            ==> Cx (exp (real_mul (Re z) (log (drop u)))) =
+                Cx (exp (Re (complex_mul z (clog (Cx (drop u)))))) [18]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (STRIP_TAC),4,3,8,7,10,12;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC
+  [IN_INTERVAL_1; DIST_0; NORM_POS_LT; GSYM DROP_EQ; LIFT_DROP; DROP_VEC]),4,3,8,7,10,18;
+          !x'.
+              x' IN closed_interval [a,b] /\
+              real_lt (real_of_num 0) (distance (x',vec 0)) /\
+              real_lt (distance (x',vec 0)) (real_of_num 1)
+              ==> Cx (exp (real_mul (Re z) (log (drop x')))) =
+                  Cx (exp (Re (complex_mul z (clog (Cx (drop x')))))) [19]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "u:real^1")),4,3,8,7,10,11;
+          !e.
+              real_lt (real_of_num 0) e
+              ==> (?d.
+                       real_lt (real_of_num 0) d /\
+                       (!x.
+                            (real_le (drop a) (drop x) /\
+                             real_le (drop x) (drop b)) /\
+                            real_lt (real_of_num 0)
+                            (distance (x,vec 0)) /\
+                            real_lt (distance (x,vec 0)) d
+                            ==> real_lt
+                                (real_abs
+                                (exp (real_mul (Re z) (log (drop x)))))
+                                e)) [20]
+          proof
+            let e be real;
+            real_lt (real_of_num 0) e
+            ==> (?d.
+                     real_lt (real_of_num 0) d /\
+                     (!x.
+                          (real_le (drop a) (drop x) /\
+                           real_le (drop x) (drop b)) /\
+                          real_lt (real_of_num 0) (distance (x,vec 0)) /\
+                          real_lt (distance (x,vec 0)) d
+                          ==> real_lt
+                              (real_abs
+                              (exp (real_mul (Re z) (log (drop x)))))
+                              e)) [21]
+            proof
+              assume real_lt (real_of_num 0) e [22];
+              !u.
+                  (real_le (drop a) (drop u) /\
+                   real_le (drop u) (drop b)) /\
+                  real_lt (real_of_num 0) (vector_norm u) /\
+                  real_lt (vector_norm u) (e rpow real_inv (Re z))
+                  ==> real_lt (exp (real_mul (Re z) (log (drop u)))) e [23]
+              proof
+                let u be real^1;
+                real_lt (vector_norm u) (e rpow real_inv (Re z))
+                ==> real_lt (real_of_num 0) (vector_norm u)
+                ==> real_le (drop u) (drop b)
+                ==> real_le (drop a) (drop u)
+                ==> real_lt (exp (real_mul (Re z) (log (drop u)))) e [24]
+                proof
+                  assume real_lt (vector_norm u)
+                         (e rpow real_inv (Re z)) [25];
+                  assume real_lt (real_of_num 0) (vector_norm u) [26];
+                  assume real_le (drop u) (drop b) [27];
+                  assume real_le (drop a) (drop u) [28];
+                  e = exp (log e) [29]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [EXP_LOG]),4,3,8,7,10,22,28,27,26,25;
+                  real_abs (drop u) = drop u [30]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),4,3,8,7,10,22,28,27,26,25;
+                  vector_norm u = drop u [31]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [NORM_REAL; GSYM drop]),4,3,8,7,10,22,28,27,26,25,30;
+                  real_lt (real_of_num 0) (drop u) /\
+                  real_lt (drop u) (e rpow real_inv (Re z)) [32]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SUBGOAL_THEN (parse_term "norm u = drop u") (fun th -> ASM_MESON_TAC [th])),4,3,8,7,10,22,28,27,26,25,31;
+                  real_lt (log (drop u)) (log (e rpow real_inv (Re z))) [33]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC LOG_MONO_LT_IMP),4,3,8,7,10,22,28,27,26,25,32;
+                  real_lt (log (drop u))
+                  (real_mul (real_inv (Re z)) (log e)) [34]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [GSYM LOG_RPOW]),4,3,8,7,10,22,28,27,26,25,33;
+                  real_lt (log (drop u)) (real_div (log e) (Re z)) [35]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_ARITH (parse_term "x / y:real = inv y * x")]),4,3,8,7,10,22,28,27,26,25,34;
+                  real_lt (real_mul (log (drop u)) (Re z)) (log e) [36]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [GSYM REAL_LT_RDIV_EQ]),4,3,8,7,10,22,28,27,26,25,35;
+                  real_lt (real_mul (Re z) (log (drop u))) (log e) [37]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [REAL_MUL_SYM]),4,3,8,7,10,22,28,27,26,25,36;
+                  real_lt (exp (real_mul (Re z) (log (drop u))))
+                  (exp (log e)) [38]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_EXP_MONO_LT]),4,3,8,7,10,22,28,27,26,25,37;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "e = exp(log e)") SUBST1_TAC),4,3,8,7,10,22,28,27,26,25,29,38;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),4,3,8,7,10,22,24;
+              !x.
+                  (real_le (drop a) (drop x) /\
+                   real_le (drop x) (drop b)) /\
+                  real_lt (real_of_num 0) (vector_norm x) /\
+                  real_lt (vector_norm x) (e rpow real_inv (Re z))
+                  ==> real_lt (exp (real_mul (Re z) (log (drop x)))) e [39]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "u:real^1")),4,3,8,7,10,22,23;
+              real_lt (real_of_num 0) (e rpow real_inv (Re z)) /\
+              (!x.
+                   (real_le (drop a) (drop x) /\
+                    real_le (drop x) (drop b)) /\
+                   real_lt (real_of_num 0) (distance (x,vec 0)) /\
+                   real_lt (distance (x,vec 0))
+                   (e rpow real_inv (Re z))
+                   ==> real_lt
+                       (real_abs
+                       (exp (real_mul (Re z) (log (drop x)))))
+                       e) [40]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [RPOW_POS_LT; DIST_0; REAL_ABS_EXP]),4,3,8,7,10,22,39;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "e rpow inv(Re z)")),4,3,8,7,10,22,40;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (DISCH_TAC),4,3,8,7,10,21;
+          ((\t. Cx (exp (real_mul (Re z) (log (drop t))))) -->
+           Cx (real_of_num 0))
+          (at (vec 0) within closed_interval [a,b]) [41]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [LIM_WITHIN; IN_INTERVAL_1; DIST_CX; REAL_SUB_RZERO]),4,3,8,7,10,20;
+          (!x'.
+               x' IN closed_interval [a,b] /\
+               real_lt (real_of_num 0) (distance (x',vec 0)) /\
+               real_lt (distance (x',vec 0)) (real_of_num 1)
+               ==> Cx (exp (real_mul (Re z) (log (drop x')))) =
+                   Cx (exp (Re (complex_mul z (clog (Cx (drop x'))))))) /\
+          ((\t. Cx (exp (real_mul (Re z) (log (drop t))))) -->
+           Cx (real_of_num 0))
+          (at (vec 0) within closed_interval [a,b]) [42]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (CONJ_TAC),4,3,8,7,10,19,41;
+          real_lt (real_of_num 0) (real_of_num 1) /\
+          (!x'.
+               x' IN closed_interval [a,b] /\
+               real_lt (real_of_num 0) (distance (x',vec 0)) /\
+               real_lt (distance (x',vec 0)) (real_of_num 1)
+               ==> (\t. Cx (exp (real_mul (Re z) (log (drop t))))) x' =
+                   (\x.
+                        Cx
+                        (exp (Re (complex_mul z (clog (Cx (drop x)))))))
+                   x') /\
+          ((\t. Cx (exp (real_mul (Re z) (log (drop t))))) -->
+           Cx (real_of_num 0))
+          (at (vec 0) within closed_interval [a,b]) [43]
+            by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_LT_01])),4,3,8,7,10,42;
+          ?d.
+              real_lt (real_of_num 0) d /\
+              (!x'.
+                   x' IN closed_interval [a,b] /\
+                   real_lt (real_of_num 0) (distance (x',vec 0)) /\
+                   real_lt (distance (x',vec 0)) d
+                   ==> (\t. Cx (exp (real_mul (Re z) (log (drop t)))))
+                       x' =
+                       (\x.
+                            Cx
+                            (exp
+                            (Re (complex_mul z (clog (Cx (drop x)))))))
+                       x') /\
+              ((\t. Cx (exp (real_mul (Re z) (log (drop t))))) -->
+               Cx (real_of_num 0))
+              (at (vec 0) within closed_interval [a,b]) [44]
+            by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "&1"))),4,3,8,7,10,43;
+          ?f d.
+              real_lt (real_of_num 0) d /\
+              (!x'.
+                   x' IN closed_interval [a,b] /\
+                   real_lt (real_of_num 0) (distance (x',vec 0)) /\
+                   real_lt (distance (x',vec 0)) d
+                   ==> f x' =
+                       (\x.
+                            Cx
+                            (exp
+                            (Re (complex_mul z (clog (Cx (drop x)))))))
+                       x') /\
+              (f --> Cx (real_of_num 0))
+              (at (vec 0) within closed_interval [a,b]) [45]
+            by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "\\t. Cx(exp(Re z * log(drop t)))"))),4,3,8,7,10,44;
+          ((\x. Cx (exp (Re (complex_mul z (clog (Cx (drop x))))))) -->
+           Cx (real_of_num 0))
+          (at (vec 0) within closed_interval [a,b]) [46]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC LIM_TRANSFORM_WITHIN),4,3,8,7,10,45;
+          ((\x.
+                Cx
+                (vector_norm
+                ((\t'. cexp (complex_mul z (clog (Cx (drop t'))))) x))) -->
+           Cx (real_of_num 0))
+          (at (vec 0) within closed_interval [a,b]) [47]
+            by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [NORM_CEXP])),4,3,8,7,10,46;
+          ((\t'. cexp (complex_mul z (clog (Cx (drop t'))))) -->
+           Cx (real_of_num 0))
+          (at (vec 0) within closed_interval [a,b]) [48]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [LIM_NULL_COMPLEX_NORM]),4,3,8,7,10,47;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC
+  [CONTINUOUS_WITHIN; cpow; CX_INJ; GSYM LIFT_EQ; LIFT_NUM; LIFT_DROP]),4,3,8,7,10,48;
+        (~(t = vec 0)
+        ==> (\t. Cx (drop t) cpow z) continuous
+            at t within closed_interval [a,b]) [49]
+        proof
+          assume ~(t = vec 0) [50];
+          (\a. Cx (drop a) cpow z) = (\w. w cpow z) o Cx o drop [51]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (REWRITE_TAC [o_DEF]),4,3,8,7,50;
+          linear (Cx o drop) [52]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (REWRITE_TAC
+  [linear; o_DEF; DROP_ADD; DROP_CMUL; CX_ADD; COMPLEX_CMUL; GSYM CX_MUL]),4,3,8,7,50;
+          (Cx o drop differentiable at t within closed_interval [a,b]) [53]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC DIFFERENTIABLE_LINEAR),4,3,8,7,50,52;
+          real_le (real_of_num 0) (drop t) [54]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),4,3,8,7,50;
+          real_lt (real_of_num 0) (drop t) [55]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_LE; GSYM LIFT_EQ; LIFT_NUM; LIFT_DROP]),4,3,8,7,50,54;
+          real_lt (real_of_num 0) (Re ((Cx o drop) t)) [56]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [o_DEF; RE_CX]),4,3,8,7,50,55;
+          Im ((Cx o drop) t) = (real_of_num 0)
+          ==> real_lt (real_of_num 0) (Re ((Cx o drop) t)) [57]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (DISCH_THEN (K ALL_TAC)),4,3,8,7,50,56;
+          (\w. w cpow z) complex_differentiable
+          at ((Cx o drop) t) within
+          IMAGE (Cx o drop) (closed_interval [a,b]) [58]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (COMPLEX_DIFFERENTIABLE_TAC),4,3,8,7,50,57;
+          (\w. w cpow z) differentiable
+          at ((Cx o drop) t) within
+          IMAGE (Cx o drop) (closed_interval [a,b]) [59]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC COMPLEX_DIFFERENTIABLE_IMP_DIFFERENTIABLE),4,3,8,7,50,58;
+          Cx o drop differentiable at t within closed_interval [a,b] /\
+          (\w. w cpow z) differentiable
+          at ((Cx o drop) t) within
+          IMAGE (Cx o drop) (closed_interval [a,b]) [60]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (CONJ_TAC),4,3,8,7,50,53,59;
+          ((\w. w cpow z) o Cx o drop differentiable
+          at t within closed_interval [a,b]) [61]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC DIFFERENTIABLE_CHAIN_WITHIN),4,3,8,7,50,60;
+          ((\t. Cx (drop t) cpow z) differentiable
+          at t within closed_interval [a,b]) [62] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term "(\\a. Cx(drop a) cpow z) = (\\w. w cpow z) o Cx o drop")
+  SUBST1_TAC),4,3,8,7,50,51,61;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC DIFFERENTIABLE_IMP_CONTINUOUS_WITHIN),4,3,8,7,50,62;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "t:real^1 = vec 0")),4,3,8,7,9,49;
+      (real_le (drop a) (drop t) /\ real_le (drop t) (drop b)
+      ==> (\t. Cx (drop t) cpow z) continuous
+          at t within closed_interval [a,b]) [63]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (STRIP_TAC),4,3,6;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [IN_INTERVAL_1]),4,3,63;
+    (!x.
+    x IN closed_interval [a,b]
+    ==> (\t. Cx (drop t) cpow z) continuous at x within closed_interval [a,b]) [64]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (X_GEN_TAC (parse_term "t:real^1")),4,3,5;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN]),4,3,64;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz})) in
+  let lemma1 = Miz3_inline.prove
    (`!n z. &0 < Re z
            ==> ((\t. Cx(drop t) cpow (z - Cx(&1)) * Cx(&1 - drop t) pow n)
                 has_integral Cx(&(FACT n)) / cproduct (0..n) (\m. z + Cx(&m)))
                 (interval[vec 0,vec 1])`,
-    INDUCT_TAC THEN X_GEN_TAC `z:complex` THEN
-    ASM_CASES_TAC `z = Cx(&0)` THEN ASM_REWRITE_TAC[RE_CX; REAL_LT_REFL] THEN
-    DISCH_TAC THENL
-     [REWRITE_TAC[complex_pow; COMPLEX_MUL_RID; CPRODUCT_CLAUSES_NUMSEG] THEN
-      MP_TAC(ISPECL
-       [`\t. Cx(drop t) cpow z / z`;
-        `\t. Cx(drop t) cpow (z - Cx(&1))`;
-        `vec 0:real^1`; `vec 1:real^1`]
-          FUNDAMENTAL_THEOREM_OF_CALCULUS_INTERIOR) THEN
-      REWRITE_TAC[DROP_VEC; CPOW_1; CPOW_0; FACT; complex_div] THEN
-      REWRITE_TAC[COMPLEX_MUL_LZERO; COMPLEX_ADD_RID; COMPLEX_SUB_RZERO] THEN
-      DISCH_THEN MATCH_MP_TAC THEN REWRITE_TAC[REAL_POS] THEN CONJ_TAC THENL
-       [MATCH_MP_TAC CONTINUOUS_ON_COMPLEX_RMUL THEN
-        MATCH_MP_TAC lemma0 THEN ASM_REWRITE_TAC[DROP_VEC; REAL_POS];
-        REWRITE_TAC[IN_INTERVAL_1; DROP_VEC] THEN REPEAT STRIP_TAC THEN
-        REWRITE_TAC[CX_SUB] THEN
-        MATCH_MP_TAC HAS_VECTOR_DERIVATIVE_REAL_COMPLEX THEN
-        COMPLEX_DIFF_TAC THEN ASM_REWRITE_TAC[RE_CX] THEN
-        UNDISCH_TAC `~(z = Cx(&0))` THEN CONV_TAC COMPLEX_FIELD];
-      FIRST_X_ASSUM(MP_TAC o SPEC `z + Cx(&1)`) THEN
-      REWRITE_TAC[RE_ADD; RE_CX; COMPLEX_RING `(z + Cx(&1)) - Cx(&1) = z`] THEN
-      ANTS_TAC THENL [ASM_REAL_ARITH_TAC; DISCH_TAC] THEN
-      MP_TAC(ISPECL
-       [`complex_mul`;
-        `\t. Cx(drop t) cpow z`;
-        `\t. Cx(&1) / Cx(&n + &1) * Cx(&1 - drop t) pow (n + 1)`;
-        `\t. z *  Cx(drop t) cpow (z - Cx(&1))`;
-        `\t. --(Cx(&1 - drop t) pow n)`;
-        `vec 0:real^1`; `vec 1:real^1`;
-        `{vec 0:real^1}`;
-        `Cx(&(FACT n)) / cproduct (0..n) (\m. (z + Cx(&1)) + Cx(&m))`]
-        INTEGRATION_BY_PARTS) THEN
-      REWRITE_TAC[BILINEAR_COMPLEX_MUL; DROP_VEC;
-                  REAL_POS; COUNTABLE_SING] THEN
-      REWRITE_TAC[CPOW_0; REAL_SUB_REFL; COMPLEX_POW_ZERO;
-                  ADD_EQ_0; ARITH] THEN
-      REWRITE_TAC[COMPLEX_MUL_LZERO; COMPLEX_MUL_RZERO; COMPLEX_SUB_LZERO] THEN
-      REWRITE_TAC[COMPLEX_MUL_RNEG; COMPLEX_RING `--Cx(&0) - y = --y`] THEN
-      ANTS_TAC THENL
-       [REPEAT CONJ_TAC THENL
-         [MATCH_MP_TAC CONTINUOUS_ON_COMPLEX_MUL THEN
-          ASM_SIMP_TAC[lemma0; DROP_VEC; REAL_POS] THEN
-          MATCH_MP_TAC CONTINUOUS_ON_COMPLEX_LMUL THEN
-          MATCH_MP_TAC CONTINUOUS_ON_COMPLEX_POW THEN
-          REWRITE_TAC[CONTINUOUS_ON_CX_LIFT; LIFT_SUB; LIFT_DROP] THEN
-          SIMP_TAC[CONTINUOUS_ON_SUB; CONTINUOUS_ON_ID; CONTINUOUS_ON_CONST];
-          SIMP_TAC[IN_INTERVAL_1; DROP_VEC; IN_DIFF;
-                   IN_SING; GSYM DROP_EQ] THEN
-          REPEAT STRIP_TAC THEN REWRITE_TAC[CX_SUB] THEN
-          MATCH_MP_TAC HAS_VECTOR_DERIVATIVE_REAL_COMPLEX THEN
-          COMPLEX_DIFF_TAC THEN
-          ASM_REWRITE_TAC[RE_CX; COMPLEX_MUL_LID] THEN
-          REWRITE_TAC[REAL_OF_NUM_ADD; ADD_SUB; COMPLEX_MUL_ASSOC] THEN
-          MP_TAC(ARITH_RULE `~(n + 1 = 0)`) THEN
-          REWRITE_TAC[GSYM REAL_OF_NUM_EQ; GSYM CX_INJ] THEN
-          CONV_TAC COMPLEX_FIELD;
-          MATCH_MP_TAC HAS_INTEGRAL_NEG THEN ASM_REWRITE_TAC[]];
-        DISCH_THEN(MP_TAC o SPEC `Cx(&n + &1) / z` o
-          MATCH_MP HAS_INTEGRAL_COMPLEX_LMUL) THEN
-        ASM_SIMP_TAC[REAL_ARITH `~(&n + &1 = &0)`; CX_INJ; COMPLEX_FIELD
-          `~(n = Cx(&0)) /\ ~(z = Cx(&0))
-           ==> n / z * (z * p) * Cx(&1) / n * q = p * q`] THEN
-        REWRITE_TAC[GSYM ADD1] THEN MATCH_MP_TAC EQ_IMP THEN
-        AP_THM_TAC THEN AP_TERM_TAC THEN
-        SIMP_TAC[FACT; GSYM REAL_OF_NUM_MUL; CX_MUL; GSYM REAL_OF_NUM_SUC] THEN
-        REWRITE_TAC[complex_div; GSYM COMPLEX_MUL_ASSOC] THEN AP_TERM_TAC THEN
-        SIMP_TAC[CPRODUCT_CLAUSES_LEFT; ARITH_RULE `0 <= SUC n`] THEN
-        REWRITE_TAC[ADD1; COMPLEX_INV_MUL; COMPLEX_ADD_RID] THEN
-        REWRITE_TAC[ISPECL [`f:num->complex`; `m:num`; `1`]
-                    CPRODUCT_OFFSET] THEN
-        REWRITE_TAC[GSYM COMPLEX_ADD_ASSOC; GSYM CX_ADD; REAL_OF_NUM_ADD] THEN
-        REWRITE_TAC[ARITH_RULE `n + 1 = 1 + n`; COMPLEX_MUL_AC]]]) in
-  let lemma2 = prove
+    ("@binding:Multivariate/gamma.ml:2153:15:__miz3_local_109666:0", {miz|!n z.
+    real_lt (real_of_num 0) (Re z)
+    ==> ((\t.
+              complex_mul
+              (Cx (drop t) cpow vector_sub z (Cx (real_of_num 1)))
+              (complex_pow (Cx (real_sub (real_of_num 1) (drop t))) n)) has_integral
+         complex_div (Cx (real_of_num (FACT n)))
+         (cproduct (0..n) (\m. vector_add z (Cx (real_of_num m)))))
+        (closed_interval [vec 0,vec 1]) [1]
+proof
+  !z.
+      real_lt (real_of_num 0) (Re z)
+      ==> ((\t.
+                complex_mul
+                (Cx (drop t) cpow vector_sub z (Cx (real_of_num 1)))
+                (complex_pow (Cx (real_sub (real_of_num 1) (drop t)))
+                0)) has_integral
+           complex_div (Cx (real_of_num (FACT 0)))
+           (cproduct (0..0) (\m. vector_add z (Cx (real_of_num m)))))
+          (closed_interval [vec 0,vec 1]) [2]
+  proof
+    let z be real^2;
+    z = Cx (real_of_num 0)
+    ==> real_lt (real_of_num 0) (Re z)
+    ==> ((\t.
+    complex_mul (Cx (drop t) cpow vector_sub z (Cx (real_of_num 1)))
+    (complex_pow (Cx (real_sub (real_of_num 1) (drop t))) 0)) has_integral
+    complex_div (Cx (real_of_num (FACT 0)))
+    (cproduct (0..0) (\m. vector_add z (Cx (real_of_num m)))))
+    (closed_interval [vec 0,vec 1]) [3]
+    proof
+      assume z = Cx (real_of_num 0) [4];
+    qed
+      by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [RE_CX; REAL_LT_REFL]),4;
+    ~(z = Cx (real_of_num 0))
+    ==> real_lt (real_of_num 0) (Re z)
+    ==> ((\t.
+    complex_mul (Cx (drop t) cpow vector_sub z (Cx (real_of_num 1)))
+    (complex_pow (Cx (real_sub (real_of_num 1) (drop t))) 0)) has_integral
+    complex_div (Cx (real_of_num (FACT 0)))
+    (cproduct (0..0) (\m. vector_add z (Cx (real_of_num m)))))
+    (closed_interval [vec 0,vec 1]) [5]
+    proof
+      assume ~(z = Cx (real_of_num 0)) [6];
+      real_lt (real_of_num 0) (Re z)
+      ==> ((\t.
+                complex_mul
+                (Cx (drop t) cpow vector_sub z (Cx (real_of_num 1)))
+                (complex_pow (Cx (real_sub (real_of_num 1) (drop t)))
+                0)) has_integral
+           complex_div (Cx (real_of_num (FACT 0)))
+           (cproduct (0..0) (\m. vector_add z (Cx (real_of_num m)))))
+          (closed_interval [vec 0,vec 1]) [7]
+      proof
+        assume real_lt (real_of_num 0) (Re z) [8];
+        real_lt (real_of_num 0) (Re z) /\
+        real_le (real_of_num 0) (drop (vec 0)) [9]
+          by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC [DROP_VEC; REAL_POS]),6,8;
+        ((\t. Cx (drop t) cpow z) continuous_on
+        closed_interval [vec 0,vec 1]) [10]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (exec_tactic "let lemma0 =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/gamma.ml:2107:15:__miz3_local_107189:0\" in\nMATCH_MP_TAC lemma0"),6,8,9;
+        ((\t. complex_mul (Cx (drop t) cpow z) (complex_inv z)) continuous_on
+        closed_interval [vec 0,vec 1]) [11]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC CONTINUOUS_ON_COMPLEX_RMUL),6,8,10;
+        !x.
+            real_lt (drop x) (real_of_num 1)
+            ==> real_lt (real_of_num 0) (drop x)
+            ==> ((\t. complex_mul (Cx (drop t) cpow z) (complex_inv z)) has_vector_derivative
+                 Cx (drop x) cpow vector_sub z (Cx (real_of_num 1)))
+                (at x) [12]
+        proof
+          let x be real^1;
+          assume real_lt (drop x) (real_of_num 1) [13];
+          assume real_lt (real_of_num 0) (drop x) [14];
+          ~(z = Cx (real_of_num 0))
+          ==> complex_mul
+              (complex_mul (Cx (real_of_num 1))
+              (complex_mul z
+              (Cx (drop x) cpow vector_sub z (Cx (real_of_num 1)))))
+              (complex_inv z) =
+              Cx (drop x) cpow vector_sub z (Cx (real_of_num 1)) [15]
+            by MIZ3_HOL_CONTEXT [""; ""; ""] (CONV_TAC COMPLEX_FIELD),8,14,13;
+          complex_mul
+          (complex_mul (Cx (real_of_num 1))
+          (complex_mul z
+          (Cx (drop x) cpow vector_sub z (Cx (real_of_num 1)))))
+          (complex_inv z) =
+          Cx (drop x) cpow vector_sub z (Cx (real_of_num 1)) [16]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "~(z = Cx(&0))")),6,8,14,13,15;
+          (Im (Cx (drop x)) = (real_of_num 0)
+           ==> real_lt (real_of_num 0) (Re (Cx (drop x)))) /\
+          complex_mul
+          (complex_mul (Cx (real_of_num 1))
+          (complex_mul z
+          (Cx (drop x) cpow vector_sub z (Cx (real_of_num 1)))))
+          (complex_inv z) =
+          Cx (drop x) cpow vector_sub z (Cx (real_of_num 1)) [17]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [RE_CX]),6,8,14,13,16;
+          ((\(_4313537:real^2).
+                (complex_mul:real^2->real^2->real^2)
+                ((_4313537:real^2) cpow (z:real^2))
+                ((complex_inv:real^2->real^2) (z:real^2))) has_complex_derivative
+           (Cx:real->real^2) ((drop:real^1->real) (x:real^1)) cpow
+           (vector_sub:real^2->real^2->real^2) (z:real^2)
+           ((Cx:real->real^2) ((real_of_num:num->real) 1)))
+          ((at:real^2->(real^2)net)
+          ((Cx:real->real^2) ((drop:real^1->real) (x:real^1)))) [18]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (COMPLEX_DIFF_TAC),6,8,14,13,17;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC HAS_VECTOR_DERIVATIVE_REAL_COMPLEX),6,8,14,13,18;
+        !x.
+            real_lt (real_of_num 0) (drop x) /\
+            real_lt (drop x) (real_of_num 1)
+            ==> ((\t. complex_mul (Cx (drop t) cpow z) (complex_inv z)) has_vector_derivative
+                 Cx (drop x) cpow vector_sub z (Cx (real_of_num 1)))
+                (at x) [19]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REPEAT STRIP_TAC),6,8,12;
+        !x.
+            x IN open_interval (vec 0,vec 1)
+            ==> ((\t. complex_mul (Cx (drop t) cpow z) (complex_inv z)) has_vector_derivative
+                 Cx (drop x) cpow vector_sub z (Cx (real_of_num 1)))
+                (at x) [20]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [IN_INTERVAL_1; DROP_VEC]),6,8,19;
+        (\t. complex_mul (Cx (drop t) cpow z) (complex_inv z)) continuous_on
+        closed_interval [vec 0,vec 1] /\
+        (!x.
+             x IN open_interval (vec 0,vec 1)
+             ==> ((\t.
+                       complex_mul (Cx (drop t) cpow z) (complex_inv z)) has_vector_derivative
+                  Cx (drop x) cpow vector_sub z (Cx (real_of_num 1)))
+                 (at x)) [21]
+          by MIZ3_HOL_BRANCHES [""; ""] 2 (CONJ_TAC),6,8,11,20;
+        real_le (real_of_num 0) (real_of_num 1) /\
+        (\t. complex_mul (Cx (drop t) cpow z) (complex_inv z)) continuous_on
+        closed_interval [vec 0,vec 1] /\
+        (!x.
+             x IN open_interval (vec 0,vec 1)
+             ==> ((\t.
+                       complex_mul (Cx (drop t) cpow z) (complex_inv z)) has_vector_derivative
+                  Cx (drop x) cpow vector_sub z (Cx (real_of_num 1)))
+                 (at x)) [22]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [REAL_POS]),6,8,21;
+        (real_le (real_of_num 0) (real_of_num 1) /\
+         (\t. complex_mul (Cx (drop t) cpow z) (complex_inv z)) continuous_on
+         closed_interval [vec 0,vec 1] /\
+         (!x.
+              x IN open_interval (vec 0,vec 1)
+              ==> ((\t.
+                        complex_mul (Cx (drop t) cpow z)
+                        (complex_inv z)) has_vector_derivative
+                   Cx (drop x) cpow vector_sub z (Cx (real_of_num 1)))
+                  (at x))
+         ==> ((\t. Cx (drop t) cpow vector_sub z (Cx (real_of_num 1))) has_integral
+              complex_mul (Cx (real_of_num 1)) (complex_inv z))
+             (closed_interval [vec 0,vec 1]))
+        ==> ((\t. Cx (drop t) cpow vector_sub z (Cx (real_of_num 1))) has_integral
+             complex_mul (Cx (real_of_num 1)) (complex_inv z))
+            (closed_interval [vec 0,vec 1]) [23]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN MATCH_MP_TAC),6,8,22;
+        (real_le (real_of_num 0) (real_of_num 1) /\
+         (\t. complex_mul (Cx (drop t) cpow z) (complex_inv z)) continuous_on
+         closed_interval [vec 0,vec 1] /\
+         (!x.
+              x IN open_interval (vec 0,vec 1)
+              ==> ((\t.
+                        complex_mul (Cx (drop t) cpow z)
+                        (complex_inv z)) has_vector_derivative
+                   Cx (drop x) cpow vector_sub z (Cx (real_of_num 1)))
+                  (at x))
+         ==> ((\t. Cx (drop t) cpow vector_sub z (Cx (real_of_num 1))) has_integral
+              vector_sub
+              (complex_mul (Cx (real_of_num 1)) (complex_inv z))
+              (complex_mul (Cx (real_of_num 0)) (complex_inv z)))
+             (closed_interval [vec 0,vec 1]))
+        ==> ((\t. Cx (drop t) cpow vector_sub z (Cx (real_of_num 1))) has_integral
+             complex_mul (Cx (real_of_num 1))
+             (complex_inv (vector_add z (Cx (real_of_num 0)))))
+            (closed_interval [vec 0,vec 1]) [24]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [COMPLEX_MUL_LZERO; COMPLEX_ADD_RID; COMPLEX_SUB_RZERO]),6,8,23;
+        (real_le (drop (vec 0)) (drop (vec 1)) /\
+         (\t. complex_div (Cx (drop t) cpow z) z) continuous_on
+         closed_interval [vec 0,vec 1] /\
+         (!x.
+              x IN open_interval (vec 0,vec 1)
+              ==> ((\t. complex_div (Cx (drop t) cpow z) z) has_vector_derivative
+                   (\t.
+                        Cx (drop t) cpow
+                        vector_sub z (Cx (real_of_num 1)))
+                   x)
+                  (at x))
+         ==> ((\t. Cx (drop t) cpow vector_sub z (Cx (real_of_num 1))) has_integral
+              vector_sub
+              ((\t. complex_div (Cx (drop t) cpow z) z) (vec 1))
+              ((\t. complex_div (Cx (drop t) cpow z) z) (vec 0)))
+             (closed_interval [vec 0,vec 1]))
+        ==> ((\t. Cx (drop t) cpow vector_sub z (Cx (real_of_num 1))) has_integral
+             complex_div (Cx (real_of_num (FACT 0)))
+             (vector_add z (Cx (real_of_num 0))))
+            (closed_interval [vec 0,vec 1]) [25]
+          by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [DROP_VEC; CPOW_1; CPOW_0; FACT; complex_div])),6,8,24;
+        ((\t. Cx (drop t) cpow vector_sub z (Cx (real_of_num 1))) has_integral
+         complex_div (Cx (real_of_num (FACT 0)))
+         (vector_add z (Cx (real_of_num 0))))
+        (closed_interval [vec 0,vec 1]) [26]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "\\t. Cx(drop t) cpow z / z";
+     parse_term "\\t. Cx(drop t) cpow (z - Cx(&1))";
+     parse_term "vec 0:real^1";
+     parse_term "vec 1:real^1"] FUNDAMENTAL_THEOREM_OF_CALCULUS_INTERIOR)),6,8,25;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [complex_pow; COMPLEX_MUL_RID; CPRODUCT_CLAUSES_NUMSEG]),6,8,26;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (DISCH_TAC),6,7;
+  qed
+    by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "z = Cx(&0)")),3,5;
+  !n.
+      (!z.
+           real_lt (real_of_num 0) (Re z)
+           ==> ((\t.
+                     complex_mul
+                     (Cx (drop t) cpow
+                      vector_sub z (Cx (real_of_num 1)))
+                     (complex_pow
+                      (Cx (real_sub (real_of_num 1) (drop t)))
+                     n)) has_integral
+                complex_div (Cx (real_of_num (FACT n)))
+                (cproduct (0..n)
+                (\m. vector_add z (Cx (real_of_num m)))))
+               (closed_interval [vec 0,vec 1]))
+      ==> (!z.
+               real_lt (real_of_num 0) (Re z)
+               ==> ((\t.
+                         complex_mul
+                         (Cx (drop t) cpow
+                          vector_sub z (Cx (real_of_num 1)))
+                         (complex_pow
+                          (Cx (real_sub (real_of_num 1) (drop t)))
+                         (SUC n))) has_integral
+                    complex_div (Cx (real_of_num (FACT (SUC n))))
+                    (cproduct (0..SUC n)
+                    (\m. vector_add z (Cx (real_of_num m)))))
+                   (closed_interval [vec 0,vec 1])) [27]
+  proof
+    let n be num;
+    assume !z.
+               real_lt (real_of_num 0) (Re z)
+               ==> ((\t.
+                         complex_mul
+                         (Cx (drop t) cpow
+                          vector_sub z (Cx (real_of_num 1)))
+                         (complex_pow
+                          (Cx (real_sub (real_of_num 1) (drop t)))
+                         n)) has_integral
+                    complex_div (Cx (real_of_num (FACT n)))
+                    (cproduct (0..n)
+                    (\m. vector_add z (Cx (real_of_num m)))))
+                   (closed_interval [vec 0,vec 1]) [28];
+    !z.
+    real_lt (real_of_num 0) (Re z)
+    ==> ((\t.
+        complex_mul
+        (Cx (drop t) cpow vector_sub z (Cx (real_of_num 1)))
+        (complex_pow (Cx (real_sub (real_of_num 1) (drop t))) (SUC n))) has_integral
+    complex_div (Cx (real_of_num (FACT (SUC n))))
+    (cproduct (0..SUC n) (\m. vector_add z (Cx (real_of_num m)))))
+    (closed_interval [vec 0,vec 1]) [29]
+    proof
+      let z be real^2;
+      z = Cx (real_of_num 0)
+      ==> real_lt (real_of_num 0) (Re z)
+      ==> ((\t.
+                complex_mul
+                (Cx (drop t) cpow vector_sub z (Cx (real_of_num 1)))
+                (complex_pow (Cx (real_sub (real_of_num 1) (drop t)))
+                (SUC n))) has_integral
+           complex_div (Cx (real_of_num (FACT (SUC n))))
+           (cproduct (0..SUC n)
+           (\m. vector_add z (Cx (real_of_num m)))))
+          (closed_interval [vec 0,vec 1]) [30]
+      proof
+        assume z = Cx (real_of_num 0) [31];
+      qed
+        by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC [RE_CX; REAL_LT_REFL]),28,31;
+      ~(z = Cx (real_of_num 0))
+      ==> real_lt (real_of_num 0) (Re z)
+      ==> ((\t.
+                complex_mul
+                (Cx (drop t) cpow vector_sub z (Cx (real_of_num 1)))
+                (complex_pow (Cx (real_sub (real_of_num 1) (drop t)))
+                (SUC n))) has_integral
+           complex_div (Cx (real_of_num (FACT (SUC n))))
+           (cproduct (0..SUC n)
+           (\m. vector_add z (Cx (real_of_num m)))))
+          (closed_interval [vec 0,vec 1]) [32]
+      proof
+        assume ~(z = Cx (real_of_num 0)) [33];
+        real_lt (real_of_num 0) (Re z)
+        ==> ((\t.
+                  complex_mul
+                  (Cx (drop t) cpow vector_sub z (Cx (real_of_num 1)))
+                  (complex_pow (Cx (real_sub (real_of_num 1) (drop t)))
+                  (SUC n))) has_integral
+             complex_div (Cx (real_of_num (FACT (SUC n))))
+             (cproduct (0..SUC n)
+             (\m. vector_add z (Cx (real_of_num m)))))
+            (closed_interval [vec 0,vec 1]) [34]
+        proof
+          assume real_lt (real_of_num 0) (Re z) [35];
+          real_lt (real_of_num 0) (real_add (Re z) (real_of_num 1)) [36]
+            by MIZ3_HOL_CONTEXT [""; ""] (ASM_REAL_ARITH_TAC),33,35;
+          ((\t.
+                complex_mul (Cx (drop t) cpow z)
+                (complex_pow (Cx (real_sub (real_of_num 1) (drop t)))
+                n)) has_integral
+           complex_div (Cx (real_of_num (FACT n)))
+           (cproduct (0..n)
+           (\m.
+                vector_add (vector_add z (Cx (real_of_num 1)))
+                (Cx (real_of_num m)))))
+          (closed_interval [vec 0,vec 1])
+          ==> ((\t.
+                    complex_mul
+                    (Cx (drop t) cpow
+                     vector_sub z (Cx (real_of_num 1)))
+                    (complex_pow
+                     (Cx (real_sub (real_of_num 1) (drop t)))
+                    (SUC n))) has_integral
+               complex_div (Cx (real_of_num (FACT (SUC n))))
+               (cproduct (0..SUC n)
+               (\m. vector_add z (Cx (real_of_num m)))))
+              (closed_interval [vec 0,vec 1]) [37]
+          proof
+            assume ((\t.
+                         complex_mul (Cx (drop t) cpow z)
+                         (complex_pow
+                          (Cx (real_sub (real_of_num 1) (drop t)))
+                         n)) has_integral
+                    complex_div (Cx (real_of_num (FACT n)))
+                    (cproduct (0..n)
+                    (\m.
+                         vector_add (vector_add z (Cx (real_of_num 1)))
+                         (Cx (real_of_num m)))))
+                   (closed_interval [vec 0,vec 1]) [38];
+            ((\x. vector_sub (lift (real_of_num 1)) x) continuous_on
+            closed_interval [vec 0,vec 1]) [39]
+              by MIZ3_HOL_CONTEXT [""; ""; ""] (SIMP_TAC [CONTINUOUS_ON_SUB; CONTINUOUS_ON_ID; CONTINUOUS_ON_CONST]),33,35,38;
+            ((\x. Cx (real_sub (real_of_num 1) (drop x))) continuous_on
+            closed_interval [vec 0,vec 1]) [40]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [CONTINUOUS_ON_CX_LIFT; LIFT_SUB; LIFT_DROP]),33,35,38,39;
+            ((\x.
+                 complex_pow (Cx (real_sub (real_of_num 1) (drop x)))
+                 (n + 1)) continuous_on
+            closed_interval [vec 0,vec 1]) [41]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC CONTINUOUS_ON_COMPLEX_POW),33,35,38,40;
+            ((\x.
+                 complex_mul
+                 (complex_div (Cx (real_of_num 1))
+                 (Cx (real_add (real_of_num n) (real_of_num 1))))
+                 (complex_pow (Cx (real_sub (real_of_num 1) (drop x)))
+                 (n + 1))) continuous_on
+            closed_interval [vec 0,vec 1]) [42]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC CONTINUOUS_ON_COMPLEX_LMUL),33,35,38,41;
+            ((\x. Cx (drop x) cpow z) continuous_on
+            closed_interval [vec 0,vec 1] /\
+            (\x.
+                 complex_mul
+                 (complex_div (Cx (real_of_num 1))
+                 (Cx (real_add (real_of_num n) (real_of_num 1))))
+                 (complex_pow (Cx (real_sub (real_of_num 1) (drop x)))
+                 (n + 1))) continuous_on
+            closed_interval [vec 0,vec 1]) [43]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (exec_tactic "let lemma0 =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/gamma.ml:2107:15:__miz3_local_107189:0\" in\nASM_SIMP_TAC [lemma0; DROP_VEC; REAL_POS]"),33,35,38,42;
+            ((\x.
+                 complex_mul (Cx (drop x) cpow z)
+                 (complex_mul
+                  (complex_div (Cx (real_of_num 1))
+                  (Cx (real_add (real_of_num n) (real_of_num 1))))
+                 (complex_pow (Cx (real_sub (real_of_num 1) (drop x)))
+                 (n + 1)))) continuous_on
+            closed_interval [vec 0,vec 1]) [44]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC CONTINUOUS_ON_COMPLEX_MUL),33,35,38,43;
+            !x.
+                ~(drop x = (real_of_num 0))
+                ==> real_lt (drop x) (real_of_num 1)
+                ==> real_lt (real_of_num 0) (drop x)
+                ==> ((\t. Cx (drop t) cpow z) has_vector_derivative
+                     complex_mul z
+                     (Cx (drop x) cpow
+                      vector_sub z (Cx (real_of_num 1))))
+                    (at x) [45]
+            proof
+              let x be real^1;
+              assume ~(drop x = (real_of_num 0)) [46];
+              assume real_lt (drop x) (real_of_num 1) [47];
+              assume real_lt (real_of_num 0) (drop x) [48];
+              (Im (Cx (drop x)) = (real_of_num 0)
+               ==> real_lt (real_of_num 0) (Re (Cx (drop x)))) /\
+              complex_mul (Cx (real_of_num 1))
+              (complex_mul z
+              (Cx (drop x) cpow vector_sub z (Cx (real_of_num 1)))) =
+              complex_mul z
+              (Cx (drop x) cpow vector_sub z (Cx (real_of_num 1))) [49]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [RE_CX; COMPLEX_MUL_LID]),33,35,38,48,47,46;
+              ((\(_4313539:real^2). (_4313539:real^2) cpow (z:real^2)) has_complex_derivative
+               (complex_mul:real^2->real^2->real^2) (z:real^2)
+               ((Cx:real->real^2) ((drop:real^1->real) (x:real^1)) cpow
+                (vector_sub:real^2->real^2->real^2) (z:real^2)
+                ((Cx:real->real^2) ((real_of_num:num->real) 1))))
+              ((at:real^2->(real^2)net)
+              ((Cx:real->real^2) ((drop:real^1->real) (x:real^1)))) [50]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (COMPLEX_DIFF_TAC),33,35,38,48,47,46,49;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC HAS_VECTOR_DERIVATIVE_REAL_COMPLEX),33,35,38,48,47,46,50;
+            !x.
+                ~(drop x = (real_of_num 0))
+                ==> real_lt (drop x) (real_of_num 1)
+                ==> real_lt (real_of_num 0) (drop x)
+                ==> ((\t.
+                          complex_mul
+                          (complex_div (Cx (real_of_num 1))
+                          (Cx
+                          (real_add (real_of_num n) (real_of_num 1))))
+                          (complex_pow
+                           (Cx (real_sub (real_of_num 1) (drop t)))
+                          (n + 1))) has_vector_derivative
+                     vector_neg
+                     (complex_pow
+                      (Cx (real_sub (real_of_num 1) (drop x)))
+                     n))
+                    (at x) [51]
+            proof
+              let x be real^1;
+              assume ~(drop x = (real_of_num 0)) [52];
+              assume real_lt (drop x) (real_of_num 1) [53];
+              assume real_lt (real_of_num 0) (drop x) [54];
+              ~(Cx (real_of_num (n + 1)) = Cx (real_of_num 0))
+              ==> complex_mul
+                  (complex_mul
+                   (complex_mul
+                    (complex_div (Cx (real_of_num 1))
+                    (Cx (real_of_num (n + 1))))
+                   (Cx (real_of_num (n + 1))))
+                  (complex_pow
+                   (vector_sub (Cx (real_of_num 1)) (Cx (drop x)))
+                  n))
+                  (vector_sub (Cx (real_of_num 0))
+                  (Cx (real_of_num 1))) =
+                  vector_neg
+                  (complex_pow
+                   (vector_sub (Cx (real_of_num 1)) (Cx (drop x)))
+                  n) [55]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (CONV_TAC COMPLEX_FIELD),33,35,38,54,53,52;
+              ~(n + 1 = 0)
+              ==> complex_mul
+                  (complex_mul
+                   (complex_mul
+                    (complex_div (Cx (real_of_num 1))
+                    (Cx (real_of_num (n + 1))))
+                   (Cx (real_of_num (n + 1))))
+                  (complex_pow
+                   (vector_sub (Cx (real_of_num 1)) (Cx (drop x)))
+                  n))
+                  (vector_sub (Cx (real_of_num 0))
+                  (Cx (real_of_num 1))) =
+                  vector_neg
+                  (complex_pow
+                   (vector_sub (Cx (real_of_num 1)) (Cx (drop x)))
+                  n) [56]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM REAL_OF_NUM_EQ; GSYM CX_INJ]),33,35,38,54,53,52,55;
+              complex_mul
+              (complex_mul
+               (complex_mul
+                (complex_div (Cx (real_of_num 1))
+                (Cx (real_of_num (n + 1))))
+               (Cx (real_of_num (n + 1))))
+              (complex_pow
+               (vector_sub (Cx (real_of_num 1)) (Cx (drop x)))
+              n))
+              (vector_sub (Cx (real_of_num 0)) (Cx (real_of_num 1))) =
+              vector_neg
+              (complex_pow
+               (vector_sub (Cx (real_of_num 1)) (Cx (drop x)))
+              n) [57]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MP_TAC (ARITH_RULE (parse_term "~(n + 1 = 0)"))),33,35,38,54,53,52,56;
+              complex_mul
+              (complex_div (Cx (real_of_num 1))
+              (Cx (real_add (real_of_num n) (real_of_num 1))))
+              (complex_mul (Cx (real_of_num (n + 1)))
+              (complex_mul
+               (complex_pow
+                (vector_sub (Cx (real_of_num 1)) (Cx (drop x)))
+               ((n + 1) - 1))
+              (vector_sub (Cx (real_of_num 0)) (Cx (real_of_num 1))))) =
+              vector_neg
+              (complex_pow
+               (vector_sub (Cx (real_of_num 1)) (Cx (drop x)))
+              n) [58]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_OF_NUM_ADD; ADD_SUB; COMPLEX_MUL_ASSOC]),33,35,38,54,53,52,57;
+              ((\(_4313541:real^2).
+                    (complex_mul:real^2->real^2->real^2)
+                    ((complex_div:real^2->real^2->real^2)
+                     ((Cx:real->real^2) ((real_of_num:num->real) 1))
+                    ((Cx:real->real^2)
+                    ((real_add:real->real->real)
+                     ((real_of_num:num->real) (n:num))
+                    ((real_of_num:num->real) 1))))
+                    ((complex_pow:real^2->num->real^2)
+                     ((vector_sub:real^2->real^2->real^2)
+                      ((Cx:real->real^2) ((real_of_num:num->real) 1))
+                     (_4313541:real^2))
+                    ((n:num) + 1))) has_complex_derivative
+               (vector_neg:real^2->real^2)
+               ((complex_pow:real^2->num->real^2)
+                ((vector_sub:real^2->real^2->real^2)
+                 ((Cx:real->real^2) ((real_of_num:num->real) 1))
+                ((Cx:real->real^2) ((drop:real^1->real) (x:real^1))))
+               (n:num)))
+              ((at:real^2->(real^2)net)
+              ((Cx:real->real^2) ((drop:real^1->real) (x:real^1)))) [59]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (COMPLEX_DIFF_TAC),33,35,38,54,53,52,58;
+              ((\t.
+                    complex_mul
+                    (complex_div (Cx (real_of_num 1))
+                    (Cx (real_add (real_of_num n) (real_of_num 1))))
+                    (complex_pow
+                     (vector_sub (Cx (real_of_num 1)) (Cx (drop t)))
+                    (n + 1))) has_vector_derivative
+               vector_neg
+               (complex_pow
+                (vector_sub (Cx (real_of_num 1)) (Cx (drop x)))
+               n))
+              (at x) [60]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC HAS_VECTOR_DERIVATIVE_REAL_COMPLEX),33,35,38,54,53,52,59;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [CX_SUB]),33,35,38,54,53,52,60;
+            !x.
+                (real_lt (real_of_num 0) (drop x) /\
+                 real_lt (drop x) (real_of_num 1)) /\
+                ~(drop x = (real_of_num 0))
+                ==> ((\t. Cx (drop t) cpow z) has_vector_derivative
+                     complex_mul z
+                     (Cx (drop x) cpow
+                      vector_sub z (Cx (real_of_num 1))))
+                    (at x) /\
+                    ((\t.
+                          complex_mul
+                          (complex_div (Cx (real_of_num 1))
+                          (Cx
+                          (real_add (real_of_num n) (real_of_num 1))))
+                          (complex_pow
+                           (Cx (real_sub (real_of_num 1) (drop t)))
+                          (n + 1))) has_vector_derivative
+                     vector_neg
+                     (complex_pow
+                      (Cx (real_sub (real_of_num 1) (drop x)))
+                     n))
+                    (at x) [61]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (REPEAT STRIP_TAC),33,35,38,45,51;
+            !x.
+                x IN open_interval (vec 0,vec 1) DIFF {vec 0}
+                ==> ((\t. Cx (drop t) cpow z) has_vector_derivative
+                     complex_mul z
+                     (Cx (drop x) cpow
+                      vector_sub z (Cx (real_of_num 1))))
+                    (at x) /\
+                    ((\t.
+                          complex_mul
+                          (complex_div (Cx (real_of_num 1))
+                          (Cx
+                          (real_add (real_of_num n) (real_of_num 1))))
+                          (complex_pow
+                           (Cx (real_sub (real_of_num 1) (drop t)))
+                          (n + 1))) has_vector_derivative
+                     vector_neg
+                     (complex_pow
+                      (Cx (real_sub (real_of_num 1) (drop x)))
+                     n))
+                    (at x) [62]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (SIMP_TAC [IN_INTERVAL_1; DROP_VEC; IN_DIFF; IN_SING; GSYM DROP_EQ]),33,35,38,61;
+            ((\x.
+                  complex_mul (Cx (drop x) cpow z)
+                  (complex_pow (Cx (real_sub (real_of_num 1) (drop x)))
+                  n)) has_integral
+             complex_div (Cx (real_of_num (FACT n)))
+             (cproduct (0..n)
+             (\m.
+                  vector_add (vector_add z (Cx (real_of_num 1)))
+                  (Cx (real_of_num m)))))
+            (closed_interval [vec 0,vec 1]) [63] by ACCEPT_TAC,38;
+            ((\x.
+                  vector_neg
+                  (complex_mul (Cx (drop x) cpow z)
+                  (complex_pow (Cx (real_sub (real_of_num 1) (drop x)))
+                  n))) has_integral
+             vector_neg
+             (complex_div (Cx (real_of_num (FACT n)))
+             (cproduct (0..n)
+             (\m.
+                  vector_add (vector_add z (Cx (real_of_num 1)))
+                  (Cx (real_of_num m))))))
+            (closed_interval [vec 0,vec 1]) [64]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC HAS_INTEGRAL_NEG),33,35,38,63;
+            (\x.
+                 complex_mul (Cx (drop x) cpow z)
+                 (complex_mul
+                  (complex_div (Cx (real_of_num 1))
+                  (Cx (real_add (real_of_num n) (real_of_num 1))))
+                 (complex_pow (Cx (real_sub (real_of_num 1) (drop x)))
+                 (n + 1)))) continuous_on
+            closed_interval [vec 0,vec 1] /\
+            (!x.
+                 x IN open_interval (vec 0,vec 1) DIFF {vec 0}
+                 ==> ((\t. Cx (drop t) cpow z) has_vector_derivative
+                      complex_mul z
+                      (Cx (drop x) cpow
+                       vector_sub z (Cx (real_of_num 1))))
+                     (at x) /\
+                     ((\t.
+                           complex_mul
+                           (complex_div (Cx (real_of_num 1))
+                           (Cx
+                           (real_add (real_of_num n) (real_of_num 1))))
+                           (complex_pow
+                            (Cx (real_sub (real_of_num 1) (drop t)))
+                           (n + 1))) has_vector_derivative
+                      vector_neg
+                      (complex_pow
+                       (Cx (real_sub (real_of_num 1) (drop x)))
+                      n))
+                     (at x)) /\
+            ((\x.
+                  vector_neg
+                  (complex_mul (Cx (drop x) cpow z)
+                  (complex_pow (Cx (real_sub (real_of_num 1) (drop x)))
+                  n))) has_integral
+             vector_neg
+             (complex_div (Cx (real_of_num (FACT n)))
+             (cproduct (0..n)
+             (\m.
+                  vector_add (vector_add z (Cx (real_of_num 1)))
+                  (Cx (real_of_num m))))))
+            (closed_interval [vec 0,vec 1]) [65]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 3 (REPEAT CONJ_TAC),33,35,38,44,62,64;
+            complex_mul (complex_inv z)
+            (complex_mul (Cx (real_of_num (FACT n)))
+            (complex_inv
+            (cproduct (0..n)
+            (\m. vector_add z (Cx (real_of_num (1 + m))))))) =
+            complex_mul (Cx (real_of_num (FACT n)))
+            (complex_mul (complex_inv z)
+            (complex_inv
+            (cproduct (0..n)
+            (\i. vector_add z (Cx (real_of_num (i + 1))))))) [66]
+              by MIZ3_HOL_CONTEXT [""; ""; ""] (REWRITE_TAC [ARITH_RULE (parse_term "n + 1 = 1 + n"); COMPLEX_MUL_AC]),33,35,38;
+            complex_mul (complex_inv z)
+            (complex_mul (Cx (real_of_num (FACT n)))
+            (complex_inv
+            (cproduct (0..n)
+            (\m.
+                 vector_add (vector_add z (Cx (real_of_num 1)))
+                 (Cx (real_of_num m)))))) =
+            complex_mul (Cx (real_of_num (FACT n)))
+            (complex_mul (complex_inv z)
+            (complex_inv
+            (cproduct (0..n)
+            (\i. vector_add z (Cx (real_of_num (i + 1))))))) [67]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [GSYM COMPLEX_ADD_ASSOC; GSYM CX_ADD; REAL_OF_NUM_ADD]),33,35,38,66;
+            complex_mul (complex_inv z)
+            (complex_mul (Cx (real_of_num (FACT n)))
+            (complex_inv
+            (cproduct (0..n)
+            (\m.
+                 vector_add (vector_add z (Cx (real_of_num 1)))
+                 (Cx (real_of_num m)))))) =
+            complex_mul (Cx (real_of_num (FACT n)))
+            (complex_mul (complex_inv z)
+            (complex_inv
+            (cproduct (0 + 1..n + 1)
+            (\m. vector_add z (Cx (real_of_num m)))))) [68] by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC
+  [ISPECL [parse_term "f:num->complex"; parse_term "m:num"; parse_term "1"]
+     CPRODUCT_OFFSET]),33,35,38,67;
+            complex_mul (complex_inv z)
+            (complex_mul (Cx (real_of_num (FACT n)))
+            (complex_inv
+            (cproduct (0..n)
+            (\m.
+                 vector_add (vector_add z (Cx (real_of_num 1)))
+                 (Cx (real_of_num m)))))) =
+            complex_mul (Cx (real_of_num (FACT n)))
+            (complex_inv
+            (complex_mul (vector_add z (Cx (real_of_num 0)))
+            (cproduct (0 + 1..SUC n)
+            (\m. vector_add z (Cx (real_of_num m)))))) [69]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [ADD1; COMPLEX_INV_MUL; COMPLEX_ADD_RID]),33,35,38,68;
+            complex_mul (complex_inv z)
+            (complex_mul (Cx (real_of_num (FACT n)))
+            (complex_inv
+            (cproduct (0..n)
+            (\m.
+                 vector_add (vector_add z (Cx (real_of_num 1)))
+                 (Cx (real_of_num m)))))) =
+            complex_mul (Cx (real_of_num (FACT n)))
+            (complex_inv
+            (cproduct (0..SUC n)
+            (\m. vector_add z (Cx (real_of_num m))))) [70]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (SIMP_TAC [CPRODUCT_CLAUSES_LEFT; ARITH_RULE (parse_term "0 <= SUC n")]),33,35,38,69;
+            complex_mul (Cx (real_add (real_of_num n) (real_of_num 1)))
+            (complex_mul (complex_inv z)
+            (complex_mul (Cx (real_of_num (FACT n)))
+            (complex_inv
+            (cproduct (0..n)
+            (\m.
+                 vector_add (vector_add z (Cx (real_of_num 1)))
+                 (Cx (real_of_num m))))))) =
+            complex_mul (Cx (real_add (real_of_num n) (real_of_num 1)))
+            (complex_mul (Cx (real_of_num (FACT n)))
+            (complex_inv
+            (cproduct (0..SUC n)
+            (\m. vector_add z (Cx (real_of_num m)))))) [71]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (AP_TERM_TAC),33,35,38,70;
+            complex_mul
+            (complex_div
+             (Cx (real_add (real_of_num n) (real_of_num 1)))
+            z)
+            (complex_div (Cx (real_of_num (FACT n)))
+            (cproduct (0..n)
+            (\m.
+                 vector_add (vector_add z (Cx (real_of_num 1)))
+                 (Cx (real_of_num m))))) =
+            complex_div
+            (complex_mul
+             (Cx (real_add (real_of_num n) (real_of_num 1)))
+            (Cx (real_of_num (FACT n))))
+            (cproduct (0..SUC n)
+            (\m. vector_add z (Cx (real_of_num m)))) [72]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [complex_div; GSYM COMPLEX_MUL_ASSOC]),33,35,38,71;
+            complex_mul
+            (complex_div
+             (Cx (real_add (real_of_num n) (real_of_num 1)))
+            z)
+            (complex_div (Cx (real_of_num (FACT n)))
+            (cproduct (0..n)
+            (\m.
+                 vector_add (vector_add z (Cx (real_of_num 1)))
+                 (Cx (real_of_num m))))) =
+            complex_div (Cx (real_of_num (FACT (SUC n))))
+            (cproduct (0..SUC n)
+            (\m. vector_add z (Cx (real_of_num m)))) [73]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (SIMP_TAC [FACT; GSYM REAL_OF_NUM_MUL; CX_MUL; GSYM REAL_OF_NUM_SUC]),33,35,38,72;
+            ((\x.
+                  complex_mul
+                  (Cx (drop x) cpow vector_sub z (Cx (real_of_num 1)))
+                  (complex_pow (Cx (real_sub (real_of_num 1) (drop x)))
+                  (SUC n))) has_integral
+             complex_mul
+             (complex_div
+              (Cx (real_add (real_of_num n) (real_of_num 1)))
+             z)
+             (complex_div (Cx (real_of_num (FACT n)))
+             (cproduct (0..n)
+             (\m.
+                  vector_add (vector_add z (Cx (real_of_num 1)))
+                  (Cx (real_of_num m)))))) =
+            ((\t.
+                  complex_mul
+                  (Cx (drop t) cpow vector_sub z (Cx (real_of_num 1)))
+                  (complex_pow (Cx (real_sub (real_of_num 1) (drop t)))
+                  (SUC n))) has_integral
+             complex_div (Cx (real_of_num (FACT (SUC n))))
+             (cproduct (0..SUC n)
+             (\m. vector_add z (Cx (real_of_num m))))) [74]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (AP_TERM_TAC),33,35,38,73;
+            ((\x.
+                  complex_mul
+                  (Cx (drop x) cpow vector_sub z (Cx (real_of_num 1)))
+                  (complex_pow (Cx (real_sub (real_of_num 1) (drop x)))
+                  (SUC n))) has_integral
+             complex_mul
+             (complex_div
+              (Cx (real_add (real_of_num n) (real_of_num 1)))
+             z)
+             (complex_div (Cx (real_of_num (FACT n)))
+             (cproduct (0..n)
+             (\m.
+                  vector_add (vector_add z (Cx (real_of_num 1)))
+                  (Cx (real_of_num m))))))
+            (closed_interval [vec 0,vec 1]) =
+            ((\t.
+                  complex_mul
+                  (Cx (drop t) cpow vector_sub z (Cx (real_of_num 1)))
+                  (complex_pow (Cx (real_sub (real_of_num 1) (drop t)))
+                  (SUC n))) has_integral
+             complex_div (Cx (real_of_num (FACT (SUC n))))
+             (cproduct (0..SUC n)
+             (\m. vector_add z (Cx (real_of_num m)))))
+            (closed_interval [vec 0,vec 1]) [75]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (AP_THM_TAC),33,35,38,74;
+            ((\x.
+                  complex_mul
+                  (Cx (drop x) cpow vector_sub z (Cx (real_of_num 1)))
+                  (complex_pow (Cx (real_sub (real_of_num 1) (drop x)))
+                  (SUC n))) has_integral
+             complex_mul
+             (complex_div
+              (Cx (real_add (real_of_num n) (real_of_num 1)))
+             z)
+             (complex_div (Cx (real_of_num (FACT n)))
+             (cproduct (0..n)
+             (\m.
+                  vector_add (vector_add z (Cx (real_of_num 1)))
+                  (Cx (real_of_num m))))))
+            (closed_interval [vec 0,vec 1])
+            ==> ((\t.
+                      complex_mul
+                      (Cx (drop t) cpow
+                       vector_sub z (Cx (real_of_num 1)))
+                      (complex_pow
+                       (Cx (real_sub (real_of_num 1) (drop t)))
+                      (SUC n))) has_integral
+                 complex_div (Cx (real_of_num (FACT (SUC n))))
+                 (cproduct (0..SUC n)
+                 (\m. vector_add z (Cx (real_of_num m)))))
+                (closed_interval [vec 0,vec 1]) [76]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC EQ_IMP),33,35,38,75;
+            ((\x.
+                  complex_mul
+                  (Cx (drop x) cpow vector_sub z (Cx (real_of_num 1)))
+                  (complex_pow (Cx (real_sub (real_of_num 1) (drop x)))
+                  (n + 1))) has_integral
+             complex_mul
+             (complex_div
+              (Cx (real_add (real_of_num n) (real_of_num 1)))
+             z)
+             (complex_div (Cx (real_of_num (FACT n)))
+             (cproduct (0..n)
+             (\m.
+                  vector_add (vector_add z (Cx (real_of_num 1)))
+                  (Cx (real_of_num m))))))
+            (closed_interval [vec 0,vec 1])
+            ==> ((\t.
+                      complex_mul
+                      (Cx (drop t) cpow
+                       vector_sub z (Cx (real_of_num 1)))
+                      (complex_pow
+                       (Cx (real_sub (real_of_num 1) (drop t)))
+                      (SUC n))) has_integral
+                 complex_div (Cx (real_of_num (FACT (SUC n))))
+                 (cproduct (0..SUC n)
+                 (\m. vector_add z (Cx (real_of_num m)))))
+                (closed_interval [vec 0,vec 1]) [77]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [GSYM ADD1]),33,35,38,76;
+            ((\x.
+                  complex_mul
+                  (complex_div
+                   (Cx (real_add (real_of_num n) (real_of_num 1)))
+                  z)
+                  ((\x.
+                        complex_mul
+                        (complex_mul z
+                        (Cx (drop x) cpow
+                         vector_sub z (Cx (real_of_num 1))))
+                        (complex_mul
+                         (complex_div (Cx (real_of_num 1))
+                         (Cx
+                         (real_add (real_of_num n) (real_of_num 1))))
+                        (complex_pow
+                         (Cx (real_sub (real_of_num 1) (drop x)))
+                        (n + 1))))
+                  x)) has_integral
+             complex_mul
+             (complex_div
+              (Cx (real_add (real_of_num n) (real_of_num 1)))
+             z)
+             (complex_div (Cx (real_of_num (FACT n)))
+             (cproduct (0..n)
+             (\m.
+                  vector_add (vector_add z (Cx (real_of_num 1)))
+                  (Cx (real_of_num m))))))
+            (closed_interval [vec 0,vec 1])
+            ==> ((\t.
+                      complex_mul
+                      (Cx (drop t) cpow
+                       vector_sub z (Cx (real_of_num 1)))
+                      (complex_pow
+                       (Cx (real_sub (real_of_num 1) (drop t)))
+                      (SUC n))) has_integral
+                 complex_div (Cx (real_of_num (FACT (SUC n))))
+                 (cproduct (0..SUC n)
+                 (\m. vector_add z (Cx (real_of_num m)))))
+                (closed_interval [vec 0,vec 1]) [78]
+              by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC
+  [REAL_ARITH (parse_term "~(&n + &1 = &0)");
+  CX_INJ;
+  COMPLEX_FIELD
+    (parse_term
+       "~(n = Cx(&0)) /\\ ~(z = Cx(&0))\n           ==> n / z * (z * p) * Cx(&1) / n * q = p * q")])),33,35,38,77;
+            ((\x.
+                  complex_mul
+                  (complex_mul z
+                  (Cx (drop x) cpow vector_sub z (Cx (real_of_num 1))))
+                  (complex_mul
+                   (complex_div (Cx (real_of_num 1))
+                   (Cx (real_add (real_of_num n) (real_of_num 1))))
+                  (complex_pow (Cx (real_sub (real_of_num 1) (drop x)))
+                  (n + 1)))) has_integral
+             complex_div (Cx (real_of_num (FACT n)))
+             (cproduct (0..n)
+             (\m.
+                  vector_add (vector_add z (Cx (real_of_num 1)))
+                  (Cx (real_of_num m)))))
+            (closed_interval [vec 0,vec 1])
+            ==> ((\t.
+                      complex_mul
+                      (Cx (drop t) cpow
+                       vector_sub z (Cx (real_of_num 1)))
+                      (complex_pow
+                       (Cx (real_sub (real_of_num 1) (drop t)))
+                      (SUC n))) has_integral
+                 complex_div (Cx (real_of_num (FACT (SUC n))))
+                 (cproduct (0..SUC n)
+                 (\m. vector_add z (Cx (real_of_num m)))))
+                (closed_interval [vec 0,vec 1]) [79] by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN
+  ((o) ((o) MP_TAC (SPEC (parse_term "Cx(&n + &1) / z")))
+     (MATCH_MP HAS_INTEGRAL_COMPLEX_LMUL))),33,35,38,78;
+            ((\x.
+                  complex_mul (Cx (drop x) cpow z)
+                  (complex_mul
+                   (complex_div (Cx (real_of_num 1))
+                   (Cx (real_add (real_of_num n) (real_of_num 1))))
+                  (complex_pow (Cx (real_sub (real_of_num 1) (drop x)))
+                  (n + 1)))) continuous_on
+             closed_interval [vec 0,vec 1] /\
+             (!x.
+                  x IN open_interval (vec 0,vec 1) DIFF {vec 0}
+                  ==> ((\t. Cx (drop t) cpow z) has_vector_derivative
+                       complex_mul z
+                       (Cx (drop x) cpow
+                        vector_sub z (Cx (real_of_num 1))))
+                      (at x) /\
+                      ((\t.
+                            complex_mul
+                            (complex_div (Cx (real_of_num 1))
+                            (Cx
+                            (real_add (real_of_num n) (real_of_num 1))))
+                            (complex_pow
+                             (Cx (real_sub (real_of_num 1) (drop t)))
+                            (n + 1))) has_vector_derivative
+                       vector_neg
+                       (complex_pow
+                        (Cx (real_sub (real_of_num 1) (drop x)))
+                       n))
+                      (at x)) /\
+             ((\x.
+                   vector_neg
+                   (complex_mul (Cx (drop x) cpow z)
+                   (complex_pow
+                    (Cx (real_sub (real_of_num 1) (drop x)))
+                   n))) has_integral
+              vector_neg
+              (complex_div (Cx (real_of_num (FACT n)))
+              (cproduct (0..n)
+              (\m.
+                   vector_add (vector_add z (Cx (real_of_num 1)))
+                   (Cx (real_of_num m))))))
+             (closed_interval [vec 0,vec 1])
+             ==> ((\x.
+                       complex_mul
+                       (complex_mul z
+                       (Cx (drop x) cpow
+                        vector_sub z (Cx (real_of_num 1))))
+                       (complex_mul
+                        (complex_div (Cx (real_of_num 1))
+                        (Cx (real_add (real_of_num n) (real_of_num 1))))
+                       (complex_pow
+                        (Cx (real_sub (real_of_num 1) (drop x)))
+                       (n + 1)))) has_integral
+                  complex_div (Cx (real_of_num (FACT n)))
+                  (cproduct (0..n)
+                  (\m.
+                       vector_add (vector_add z (Cx (real_of_num 1)))
+                       (Cx (real_of_num m)))))
+                 (closed_interval [vec 0,vec 1]))
+            ==> ((\t.
+                      complex_mul
+                      (Cx (drop t) cpow
+                       vector_sub z (Cx (real_of_num 1)))
+                      (complex_pow
+                       (Cx (real_sub (real_of_num 1) (drop t)))
+                      (SUC n))) has_integral
+                 complex_div (Cx (real_of_num (FACT (SUC n))))
+                 (cproduct (0..SUC n)
+                 (\m. vector_add z (Cx (real_of_num m)))))
+                (closed_interval [vec 0,vec 1]) [80]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ANTS_TAC),33,35,38,65,79;
+            ((\x.
+                  complex_mul (Cx (drop x) cpow z)
+                  (complex_mul
+                   (complex_div (Cx (real_of_num 1))
+                   (Cx (real_add (real_of_num n) (real_of_num 1))))
+                  (complex_pow (Cx (real_sub (real_of_num 1) (drop x)))
+                  (n + 1)))) continuous_on
+             closed_interval [vec 0,vec 1] /\
+             (!x.
+                  x IN open_interval (vec 0,vec 1) DIFF {vec 0}
+                  ==> ((\t. Cx (drop t) cpow z) has_vector_derivative
+                       complex_mul z
+                       (Cx (drop x) cpow
+                        vector_sub z (Cx (real_of_num 1))))
+                      (at x) /\
+                      ((\t.
+                            complex_mul
+                            (complex_div (Cx (real_of_num 1))
+                            (Cx
+                            (real_add (real_of_num n) (real_of_num 1))))
+                            (complex_pow
+                             (Cx (real_sub (real_of_num 1) (drop t)))
+                            (n + 1))) has_vector_derivative
+                       vector_neg
+                       (complex_pow
+                        (Cx (real_sub (real_of_num 1) (drop x)))
+                       n))
+                      (at x)) /\
+             ((\x.
+                   complex_mul (Cx (drop x) cpow z)
+                   (vector_neg
+                   (complex_pow
+                    (Cx (real_sub (real_of_num 1) (drop x)))
+                   n))) has_integral
+              vector_sub (vector_neg (Cx (real_of_num 0)))
+              (complex_div (Cx (real_of_num (FACT n)))
+              (cproduct (0..n)
+              (\m.
+                   vector_add (vector_add z (Cx (real_of_num 1)))
+                   (Cx (real_of_num m))))))
+             (closed_interval [vec 0,vec 1])
+             ==> ((\x.
+                       complex_mul
+                       (complex_mul z
+                       (Cx (drop x) cpow
+                        vector_sub z (Cx (real_of_num 1))))
+                       (complex_mul
+                        (complex_div (Cx (real_of_num 1))
+                        (Cx (real_add (real_of_num n) (real_of_num 1))))
+                       (complex_pow
+                        (Cx (real_sub (real_of_num 1) (drop x)))
+                       (n + 1)))) has_integral
+                  complex_div (Cx (real_of_num (FACT n)))
+                  (cproduct (0..n)
+                  (\m.
+                       vector_add (vector_add z (Cx (real_of_num 1)))
+                       (Cx (real_of_num m)))))
+                 (closed_interval [vec 0,vec 1]))
+            ==> ((\t.
+                      complex_mul
+                      (Cx (drop t) cpow
+                       vector_sub z (Cx (real_of_num 1)))
+                      (complex_pow
+                       (Cx (real_sub (real_of_num 1) (drop t)))
+                      (SUC n))) has_integral
+                 complex_div (Cx (real_of_num (FACT (SUC n))))
+                 (cproduct (0..SUC n)
+                 (\m. vector_add z (Cx (real_of_num m)))))
+                (closed_interval [vec 0,vec 1]) [81]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC
+  [COMPLEX_MUL_RNEG; COMPLEX_RING (parse_term "--Cx(&0) - y = --y")]),33,35,38,80;
+            ((\x.
+                  complex_mul (Cx (drop x) cpow z)
+                  (complex_mul
+                   (complex_div (Cx (real_of_num 1))
+                   (Cx (real_add (real_of_num n) (real_of_num 1))))
+                  (complex_pow (Cx (real_sub (real_of_num 1) (drop x)))
+                  (n + 1)))) continuous_on
+             closed_interval [vec 0,vec 1] /\
+             (!x.
+                  x IN open_interval (vec 0,vec 1) DIFF {vec 0}
+                  ==> ((\t. Cx (drop t) cpow z) has_vector_derivative
+                       complex_mul z
+                       (Cx (drop x) cpow
+                        vector_sub z (Cx (real_of_num 1))))
+                      (at x) /\
+                      ((\t.
+                            complex_mul
+                            (complex_div (Cx (real_of_num 1))
+                            (Cx
+                            (real_add (real_of_num n) (real_of_num 1))))
+                            (complex_pow
+                             (Cx (real_sub (real_of_num 1) (drop t)))
+                            (n + 1))) has_vector_derivative
+                       vector_neg
+                       (complex_pow
+                        (Cx (real_sub (real_of_num 1) (drop x)))
+                       n))
+                      (at x)) /\
+             ((\x.
+                   complex_mul (Cx (drop x) cpow z)
+                   (vector_neg
+                   (complex_pow
+                    (Cx (real_sub (real_of_num 1) (drop x)))
+                   n))) has_integral
+              vector_sub
+              (vector_sub
+               (complex_mul (Cx (real_of_num 1) cpow z)
+               (complex_mul
+                (complex_div (Cx (real_of_num 1))
+                (Cx (real_add (real_of_num n) (real_of_num 1))))
+               (Cx (real_of_num 0))))
+              (complex_mul (Cx (real_of_num 0))
+              (complex_mul
+               (complex_div (Cx (real_of_num 1))
+               (Cx (real_add (real_of_num n) (real_of_num 1))))
+              (complex_pow
+               (Cx (real_sub (real_of_num 1) (real_of_num 0)))
+              (n + 1)))))
+              (complex_div (Cx (real_of_num (FACT n)))
+              (cproduct (0..n)
+              (\m.
+                   vector_add (vector_add z (Cx (real_of_num 1)))
+                   (Cx (real_of_num m))))))
+             (closed_interval [vec 0,vec 1])
+             ==> ((\x.
+                       complex_mul
+                       (complex_mul z
+                       (Cx (drop x) cpow
+                        vector_sub z (Cx (real_of_num 1))))
+                       (complex_mul
+                        (complex_div (Cx (real_of_num 1))
+                        (Cx (real_add (real_of_num n) (real_of_num 1))))
+                       (complex_pow
+                        (Cx (real_sub (real_of_num 1) (drop x)))
+                       (n + 1)))) has_integral
+                  complex_div (Cx (real_of_num (FACT n)))
+                  (cproduct (0..n)
+                  (\m.
+                       vector_add (vector_add z (Cx (real_of_num 1)))
+                       (Cx (real_of_num m)))))
+                 (closed_interval [vec 0,vec 1]))
+            ==> ((\t.
+                      complex_mul
+                      (Cx (drop t) cpow
+                       vector_sub z (Cx (real_of_num 1)))
+                      (complex_pow
+                       (Cx (real_sub (real_of_num 1) (drop t)))
+                      (SUC n))) has_integral
+                 complex_div (Cx (real_of_num (FACT (SUC n))))
+                 (cproduct (0..SUC n)
+                 (\m. vector_add z (Cx (real_of_num m)))))
+                (closed_interval [vec 0,vec 1]) [82]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [COMPLEX_MUL_LZERO; COMPLEX_MUL_RZERO; COMPLEX_SUB_LZERO]),33,35,38,81;
+            ((\x.
+                  complex_mul (Cx (drop x) cpow z)
+                  (complex_mul
+                   (complex_div (Cx (real_of_num 1))
+                   (Cx (real_add (real_of_num n) (real_of_num 1))))
+                  (complex_pow (Cx (real_sub (real_of_num 1) (drop x)))
+                  (n + 1)))) continuous_on
+             closed_interval [vec 0,vec 1] /\
+             (!x.
+                  x IN open_interval (vec 0,vec 1) DIFF {vec 0}
+                  ==> ((\t. Cx (drop t) cpow z) has_vector_derivative
+                       complex_mul z
+                       (Cx (drop x) cpow
+                        vector_sub z (Cx (real_of_num 1))))
+                      (at x) /\
+                      ((\t.
+                            complex_mul
+                            (complex_div (Cx (real_of_num 1))
+                            (Cx
+                            (real_add (real_of_num n) (real_of_num 1))))
+                            (complex_pow
+                             (Cx (real_sub (real_of_num 1) (drop t)))
+                            (n + 1))) has_vector_derivative
+                       vector_neg
+                       (complex_pow
+                        (Cx (real_sub (real_of_num 1) (drop x)))
+                       n))
+                      (at x)) /\
+             ((\x.
+                   complex_mul (Cx (drop x) cpow z)
+                   (vector_neg
+                   (complex_pow
+                    (Cx (real_sub (real_of_num 1) (drop x)))
+                   n))) has_integral
+              vector_sub
+              (vector_sub
+               (complex_mul (Cx (real_of_num 1) cpow z)
+               (complex_mul
+                (complex_div (Cx (real_of_num 1))
+                (Cx (real_add (real_of_num n) (real_of_num 1))))
+               (complex_pow
+                (Cx (real_sub (real_of_num 1) (real_of_num 1)))
+               (n + 1))))
+              (complex_mul (Cx (real_of_num 0) cpow z)
+              (complex_mul
+               (complex_div (Cx (real_of_num 1))
+               (Cx (real_add (real_of_num n) (real_of_num 1))))
+              (complex_pow
+               (Cx (real_sub (real_of_num 1) (real_of_num 0)))
+              (n + 1)))))
+              (complex_div (Cx (real_of_num (FACT n)))
+              (cproduct (0..n)
+              (\m.
+                   vector_add (vector_add z (Cx (real_of_num 1)))
+                   (Cx (real_of_num m))))))
+             (closed_interval [vec 0,vec 1])
+             ==> ((\x.
+                       complex_mul
+                       (complex_mul z
+                       (Cx (drop x) cpow
+                        vector_sub z (Cx (real_of_num 1))))
+                       (complex_mul
+                        (complex_div (Cx (real_of_num 1))
+                        (Cx (real_add (real_of_num n) (real_of_num 1))))
+                       (complex_pow
+                        (Cx (real_sub (real_of_num 1) (drop x)))
+                       (n + 1)))) has_integral
+                  complex_div (Cx (real_of_num (FACT n)))
+                  (cproduct (0..n)
+                  (\m.
+                       vector_add (vector_add z (Cx (real_of_num 1)))
+                       (Cx (real_of_num m)))))
+                 (closed_interval [vec 0,vec 1]))
+            ==> ((\t.
+                      complex_mul
+                      (Cx (drop t) cpow
+                       vector_sub z (Cx (real_of_num 1)))
+                      (complex_pow
+                       (Cx (real_sub (real_of_num 1) (drop t)))
+                      (SUC n))) has_integral
+                 complex_div (Cx (real_of_num (FACT (SUC n))))
+                 (cproduct (0..SUC n)
+                 (\m. vector_add z (Cx (real_of_num m)))))
+                (closed_interval [vec 0,vec 1]) [83]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [CPOW_0; REAL_SUB_REFL; COMPLEX_POW_ZERO; ADD_EQ_0; ARITH]),33,35,38,82;
+            (bilinear complex_mul /\
+             real_le (drop (vec 0 :real^1)) (drop (vec 1)) /\
+             COUNTABLE {(vec 0 :real^1)} /\
+             (\x.
+                  complex_mul ((\t. Cx (drop t) cpow z) x)
+                  ((\t.
+                        complex_mul
+                        (complex_div (Cx (real_of_num 1))
+                        (Cx (real_add (real_of_num n) (real_of_num 1))))
+                        (complex_pow
+                         (Cx (real_sub (real_of_num 1) (drop t)))
+                        (n + 1)))
+                  x)) continuous_on
+             closed_interval [(vec 0 :real^1),vec 1] /\
+             (!x.
+                  x IN
+                  open_interval ((vec 0 :real^1),vec 1) DIFF
+                  {(vec 0 :real^1)}
+                  ==> ((\t. Cx (drop t) cpow z) has_vector_derivative
+                       (\t.
+                            complex_mul z
+                            (Cx (drop t) cpow
+                             vector_sub z (Cx (real_of_num 1))))
+                       x)
+                      (at x) /\
+                      ((\t.
+                            complex_mul
+                            (complex_div (Cx (real_of_num 1))
+                            (Cx
+                            (real_add (real_of_num n) (real_of_num 1))))
+                            (complex_pow
+                             (Cx (real_sub (real_of_num 1) (drop t)))
+                            (n + 1))) has_vector_derivative
+                       (\t.
+                            vector_neg
+                            (complex_pow
+                             (Cx (real_sub (real_of_num 1) (drop t)))
+                            n))
+                       x)
+                      (at x)) /\
+             ((\x.
+                   complex_mul ((\t. Cx (drop t) cpow z) x)
+                   ((\t.
+                         vector_neg
+                         (complex_pow
+                          (Cx (real_sub (real_of_num 1) (drop t)))
+                         n))
+                   x)) has_integral
+              vector_sub
+              (vector_sub
+               (complex_mul ((\t. Cx (drop t) cpow z) (vec 1))
+               ((\t.
+                     complex_mul
+                     (complex_div (Cx (real_of_num 1))
+                     (Cx (real_add (real_of_num n) (real_of_num 1))))
+                     (complex_pow
+                      (Cx (real_sub (real_of_num 1) (drop t)))
+                     (n + 1)))
+               (vec 1)))
+              (complex_mul ((\t. Cx (drop t) cpow z) (vec 0 :real^1))
+              ((\t.
+                    complex_mul
+                    (complex_div (Cx (real_of_num 1))
+                    (Cx (real_add (real_of_num n) (real_of_num 1))))
+                    (complex_pow
+                     (Cx (real_sub (real_of_num 1) (drop t)))
+                    (n + 1)))
+              (vec 0 :real^1))))
+              (complex_div (Cx (real_of_num (FACT n)))
+              (cproduct (0..n)
+              (\m.
+                   vector_add (vector_add z (Cx (real_of_num 1)))
+                   (Cx (real_of_num m))))))
+             (closed_interval [(vec 0 :real^1),vec 1])
+             ==> ((\x.
+                       complex_mul
+                       ((\t.
+                             complex_mul z
+                             (Cx (drop t) cpow
+                              vector_sub z (Cx (real_of_num 1))))
+                       x)
+                       ((\t.
+                             complex_mul
+                             (complex_div (Cx (real_of_num 1))
+                             (Cx
+                             (real_add (real_of_num n) (real_of_num 1))))
+                             (complex_pow
+                              (Cx (real_sub (real_of_num 1) (drop t)))
+                             (n + 1)))
+                       x)) has_integral
+                  complex_div (Cx (real_of_num (FACT n)))
+                  (cproduct (0..n)
+                  (\m.
+                       vector_add (vector_add z (Cx (real_of_num 1)))
+                       (Cx (real_of_num m)))))
+                 (closed_interval [(vec 0 :real^1),vec 1]))
+            ==> ((\t.
+                      complex_mul
+                      (Cx (drop t) cpow
+                       vector_sub z (Cx (real_of_num 1)))
+                      (complex_pow
+                       (Cx (real_sub (real_of_num 1) (drop t)))
+                      (SUC n))) has_integral
+                 complex_div (Cx (real_of_num (FACT (SUC n))))
+                 (cproduct (0..SUC n)
+                 (\m. vector_add z (Cx (real_of_num m)))))
+                (closed_interval [(vec 0 :real^1),vec 1]) [84]
+              by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [BILINEAR_COMPLEX_MUL; DROP_VEC; REAL_POS; COUNTABLE_SING])),33,35,38,83;
+          qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "complex_mul";
+     parse_term "\\t. Cx(drop t) cpow z";
+     parse_term "\\t. Cx(&1) / Cx(&n + &1) * Cx(&1 - drop t) pow (n + 1)";
+     parse_term "\\t. z *  Cx(drop t) cpow (z - Cx(&1))";
+     parse_term "\\t. --(Cx(&1 - drop t) pow n)";
+     parse_term "vec 0:real^1";
+     parse_term "vec 1:real^1";
+     parse_term "{vec 0:real^1}";
+     parse_term
+       "Cx(&(FACT n)) / cproduct (0..n) (\\m. (z + Cx(&1)) + Cx(&m))"]
+     INTEGRATION_BY_PARTS)),33,35,38,84;
+          (real_lt (real_of_num 0) (real_add (Re z) (real_of_num 1))
+           ==> ((\t.
+                     complex_mul (Cx (drop t) cpow z)
+                     (complex_pow
+                      (Cx (real_sub (real_of_num 1) (drop t)))
+                     n)) has_integral
+                complex_div (Cx (real_of_num (FACT n)))
+                (cproduct (0..n)
+                (\m.
+                     vector_add (vector_add z (Cx (real_of_num 1)))
+                     (Cx (real_of_num m)))))
+               (closed_interval [vec 0,vec 1]))
+          ==> ((\t.
+                    complex_mul
+                    (Cx (drop t) cpow
+                     vector_sub z (Cx (real_of_num 1)))
+                    (complex_pow
+                     (Cx (real_sub (real_of_num 1) (drop t)))
+                    (SUC n))) has_integral
+               complex_div (Cx (real_of_num (FACT (SUC n))))
+               (cproduct (0..SUC n)
+               (\m. vector_add z (Cx (real_of_num m)))))
+              (closed_interval [vec 0,vec 1]) [85]
+            by MIZ3_HOL_BRANCHES [""; ""] 2 (ANTS_TAC),33,35,36,37;
+          (real_lt (real_of_num 0)
+           (Re (vector_add z (Cx (real_of_num 1))))
+           ==> ((\t.
+                     complex_mul
+                     (Cx (drop t) cpow
+                      vector_sub (vector_add z (Cx (real_of_num 1)))
+                      (Cx (real_of_num 1)))
+                     (complex_pow
+                      (Cx (real_sub (real_of_num 1) (drop t)))
+                     n)) has_integral
+                complex_div (Cx (real_of_num (FACT n)))
+                (cproduct (0..n)
+                (\m.
+                     vector_add (vector_add z (Cx (real_of_num 1)))
+                     (Cx (real_of_num m)))))
+               (closed_interval [vec 0,vec 1]))
+          ==> ((\t.
+                    complex_mul
+                    (Cx (drop t) cpow
+                     vector_sub z (Cx (real_of_num 1)))
+                    (complex_pow
+                     (Cx (real_sub (real_of_num 1) (drop t)))
+                    (SUC n))) has_integral
+               complex_div (Cx (real_of_num (FACT (SUC n))))
+               (cproduct (0..SUC n)
+               (\m. vector_add z (Cx (real_of_num m)))))
+              (closed_interval [vec 0,vec 1]) [86]
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC
+  [RE_ADD; RE_CX; COMPLEX_RING (parse_term "(z + Cx(&1)) - Cx(&1) = z")]),33,35,85;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "z + Cx(&1)")))),28,33,35,86;
+      qed by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_TAC),28,33,34;
+    qed
+      by MIZ3_HOL_BRANCHES [""] 2 (ASM_CASES_TAC (parse_term "z = Cx(&0)")),28,30,32;
+  qed
+    by MIZ3_HOL_BRANCHES [""] 1 (X_GEN_TAC (parse_term "z:complex")),28,29;
+qed by MIZ3_HOL_BRANCHES [] 2 (INDUCT_TAC),2,27;
+|miz})) in
+  let lemma2 = Miz3_inline.prove
    (`!z n. &0 < Re z
            ==> ((\t. if drop t <= &n
                      then Cx(drop t) cpow (z - Cx(&1)) *
@@ -26278,51 +30127,874 @@ let EULER_HAS_INTEGRAL_CGAMMA = prove
                 has_integral (Cx(&n) cpow z * Cx(&(FACT n))) /
                              cproduct (0..n) (\m. z + Cx(&m)))
                {t | &0 <= drop t}`,
-    REPEAT STRIP_TAC THEN ASM_CASES_TAC `n = 0` THENL
-     [ASM_REWRITE_TAC[CPOW_0; COMPLEX_MUL_LZERO; complex_div] THEN
-      MATCH_MP_TAC HAS_INTEGRAL_SPIKE THEN
-      MAP_EVERY EXISTS_TAC [`\t:real^1. Cx(&0)`; `{vec 0:real^1}`] THEN
-      REWRITE_TAC[GSYM COMPLEX_VEC_0; HAS_INTEGRAL_0; NEGLIGIBLE_SING] THEN
-      REWRITE_TAC[IN_DIFF; IN_SING; GSYM DROP_EQ; DROP_VEC; IN_ELIM_THM] THEN
-      REAL_ARITH_TAC;
-      REPEAT STRIP_TAC THEN REWRITE_TAC[GSYM COMPLEX_VEC_0] THEN
-      ONCE_REWRITE_TAC[SET_RULE `drop x <= b <=> x IN {x | drop x <= b}`] THEN
-      REWRITE_TAC[HAS_INTEGRAL_RESTRICT_INTER] THEN
-      FIRST_ASSUM(MP_TAC o SPEC `n:num` o MATCH_MP lemma1) THEN
-      DISCH_THEN(MP_TAC o SPECL [`inv(&n)`; `vec 0:real^1`] o
-       MATCH_MP (REWRITE_RULE[IMP_CONJ] HAS_INTEGRAL_AFFINITY)) THEN
-      REWRITE_TAC[DIMINDEX_1; REAL_POW_1] THEN
-      ASM_SIMP_TAC[REAL_INV_EQ_0; REAL_OF_NUM_EQ; LE_1; REAL_ABS_INV] THEN
-      REWRITE_TAC[IMAGE_AFFINITY_INTERVAL; REAL_INV_INV; REAL_POS] THEN
-      REWRITE_TAC[UNIT_INTERVAL_NONEMPTY; VECTOR_ADD_RID; REAL_ABS_NUM] THEN
-      REWRITE_TAC[VECTOR_MUL_RZERO; VECTOR_NEG_0; VECTOR_ADD_RID] THEN
-      REWRITE_TAC[DROP_CMUL; COMPLEX_CMUL] THEN
-      DISCH_THEN(MP_TAC o SPEC `Cx(&n) cpow (z - Cx(&1))` o
-            MATCH_MP HAS_INTEGRAL_COMPLEX_LMUL) THEN
-      REWRITE_TAC[COMPLEX_MUL_ASSOC;
-                  GSYM(ONCE_REWRITE_RULE[COMPLEX_MUL_SYM] CPOW_SUC)] THEN
-      REWRITE_TAC[complex_div; GSYM COMPLEX_MUL_ASSOC; GSYM LIFT_EQ_CMUL] THEN
-      REWRITE_TAC[ONCE_REWRITE_RULE[INTER_COMM] INTER; IN_ELIM_THM] THEN
-      REWRITE_TAC[GSYM DROP_VEC; LIFT_DROP; GSYM IN_INTERVAL_1] THEN
-      REWRITE_TAC[DROP_VEC; SET_RULE `{x | x IN s} = s`] THEN
-      REWRITE_TAC[COMPLEX_RING `(z - Cx(&1)) + Cx(&1) = z`] THEN
-      MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ] HAS_INTEGRAL_EQ) THEN
-      REWRITE_TAC[FORALL_LIFT; IN_INTERVAL_1; LIFT_DROP; DROP_VEC] THEN
-      X_GEN_TAC `t:real` THEN STRIP_TAC THEN
-      REWRITE_TAC[COMPLEX_MUL_ASSOC; REAL_ARITH `inv x * y:real = y / x`] THEN
-      AP_THM_TAC THEN AP_TERM_TAC THEN IMP_REWRITE_TAC[GSYM CPOW_MUL_REAL] THEN
-      ASM_SIMP_TAC[REAL_CX; RE_CX; REAL_LE_DIV; REAL_POS; GSYM CX_MUL] THEN
-      ASM_SIMP_TAC[REAL_DIV_LMUL; REAL_OF_NUM_EQ; LE_1]]) in
-  let lemma3 = prove
+    ("@binding:Multivariate/gamma.ml:2230:15:__miz3_local_113846:0", {miz|!z n.
+    real_lt (real_of_num 0) (Re z)
+    ==> ((\t.
+              if real_le (drop t) (real_of_num n)
+              then complex_mul
+                   (Cx (drop t) cpow vector_sub z (Cx (real_of_num 1)))
+                   (complex_pow
+                    (Cx
+                    (real_sub (real_of_num 1)
+                    (real_div (drop t) (real_of_num n))))
+                   n)
+              else Cx (real_of_num 0)) has_integral
+         complex_div
+         (complex_mul (Cx (real_of_num n) cpow z)
+         (Cx (real_of_num (FACT n))))
+         (cproduct (0..n) (\m. vector_add z (Cx (real_of_num m)))))
+        {t | real_le (real_of_num 0) (drop t)} [1]
+proof
+  !n z.
+      real_lt (real_of_num 0) (Re z)
+      ==> ((\t.
+                if real_le (drop t) (real_of_num n)
+                then complex_mul
+                     (Cx (drop t) cpow
+                      vector_sub z (Cx (real_of_num 1)))
+                     (complex_pow
+                      (Cx
+                      (real_sub (real_of_num 1)
+                      (real_div (drop t) (real_of_num n))))
+                     n)
+                else Cx (real_of_num 0)) has_integral
+           complex_div
+           (complex_mul (Cx (real_of_num n) cpow z)
+           (Cx (real_of_num (FACT n))))
+           (cproduct (0..n) (\m. vector_add z (Cx (real_of_num m)))))
+          {t | real_le (real_of_num 0) (drop t)} [2]
+  proof
+    let n be num;
+    let z be real^2;
+    assume real_lt (real_of_num 0) (Re z) [3];
+    n = 0
+    ==> ((\t.
+    if real_le (drop t) (real_of_num n)
+     then complex_mul
+         (Cx (drop t) cpow vector_sub z (Cx (real_of_num 1)))
+         (complex_pow
+          (Cx
+          (real_sub (real_of_num 1)
+          (real_div (drop t) (real_of_num n))))
+         n)
+     else Cx (real_of_num 0)) has_integral
+    complex_div
+    (complex_mul (Cx (real_of_num n) cpow z) (Cx (real_of_num (FACT n))))
+    (cproduct (0..n) (\m. vector_add z (Cx (real_of_num m)))))
+    {t | real_le (real_of_num 0) (drop t)} [4]
+    proof
+      assume n = 0 [5];
+      !x.
+          real_le (real_of_num 0) (drop x) /\
+          ~(drop x = (real_of_num 0))
+          ==> (if real_le (drop x) (real_of_num 0)
+               then complex_mul
+                    (Cx (drop x) cpow
+                     vector_sub z (Cx (real_of_num 1)))
+                    (complex_pow
+                     (Cx
+                     (real_sub (real_of_num 1)
+                     (real_div (drop x) (real_of_num 0))))
+                    0)
+               else vec 0) =
+              vec 0 [6]
+        by MIZ3_HOL_CONTEXT [""; ""] (REAL_ARITH_TAC),3,5;
+      !x.
+          x IN {t | real_le (real_of_num 0) (drop t)} DIFF {vec 0}
+          ==> (if real_le (drop x) (real_of_num 0)
+               then complex_mul
+                    (Cx (drop x) cpow
+                     vector_sub z (Cx (real_of_num 1)))
+                    (complex_pow
+                     (Cx
+                     (real_sub (real_of_num 1)
+                     (real_div (drop x) (real_of_num 0))))
+                    0)
+               else vec 0) =
+              vec 0 [7]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [IN_DIFF; IN_SING; GSYM DROP_EQ; DROP_VEC; IN_ELIM_THM]),3,5,6;
+      negligible {(vec 0 :real^1)} /\
+      (!x.
+           x IN
+           {t | real_le (real_of_num 0) (drop t)} DIFF
+           {(vec 0 :real^1)}
+           ==> (\t.
+                    if real_le (drop t) (real_of_num 0)
+                    then complex_mul
+                         (Cx (drop t) cpow
+                          vector_sub z (Cx (real_of_num 1)))
+                         (complex_pow
+                          (Cx
+                          (real_sub (real_of_num 1)
+                          (real_div (drop t) (real_of_num 0))))
+                         0)
+                    else Cx (real_of_num 0))
+               x =
+               (\t. Cx (real_of_num 0)) x) /\
+      ((\t. Cx (real_of_num 0)) has_integral Cx (real_of_num 0))
+      {t | real_le (real_of_num 0) (drop t)} [8]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [GSYM COMPLEX_VEC_0; HAS_INTEGRAL_0; NEGLIGIBLE_SING])),3,5,7;
+      ?f s.
+          negligible s /\
+          (!x.
+               x IN {t | real_le (real_of_num 0) (drop t)} DIFF s
+               ==> (\t.
+                        if real_le (drop t) (real_of_num 0)
+                        then complex_mul
+                             (Cx (drop t) cpow
+                              vector_sub z (Cx (real_of_num 1)))
+                             (complex_pow
+                              (Cx
+                              (real_sub (real_of_num 1)
+                              (real_div (drop t) (real_of_num 0))))
+                             0)
+                        else Cx (real_of_num 0))
+                   x =
+                   f x) /\
+          (f has_integral Cx (real_of_num 0))
+          {t | real_le (real_of_num 0) (drop t)} [9] by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""] 1 (MAP_EVERY EXISTS_TAC
+  [parse_term "\\t:real^1. Cx(&0)"; parse_term "{vec 0:real^1}"])),3,5,8;
+      ((\t.
+            if real_le (drop t) (real_of_num 0)
+            then complex_mul
+                 (Cx (drop t) cpow vector_sub z (Cx (real_of_num 1)))
+                 (complex_pow
+                  (Cx
+                  (real_sub (real_of_num 1)
+                  (real_div (drop t) (real_of_num 0))))
+                 0)
+            else Cx (real_of_num 0)) has_integral
+       Cx (real_of_num 0))
+      {t | real_le (real_of_num 0) (drop t)} [10]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC HAS_INTEGRAL_SPIKE),3,5,9;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [CPOW_0; COMPLEX_MUL_LZERO; complex_div]),3,5,10;
+    ~(n = 0)
+    ==> ((\t.
+    if real_le (drop t) (real_of_num n)
+     then complex_mul
+         (Cx (drop t) cpow vector_sub z (Cx (real_of_num 1)))
+         (complex_pow
+          (Cx
+          (real_sub (real_of_num 1)
+          (real_div (drop t) (real_of_num n))))
+         n)
+     else Cx (real_of_num 0)) has_integral
+    complex_div
+    (complex_mul (Cx (real_of_num n) cpow z) (Cx (real_of_num (FACT n))))
+    (cproduct (0..n) (\m. vector_add z (Cx (real_of_num m)))))
+    {t | real_le (real_of_num 0) (drop t)} [11]
+    proof
+      assume ~(n = 0) [12];
+      !t.
+          real_le (real_of_num 0) t /\ real_le t (real_of_num n)
+          ==> complex_mul
+              (Cx (real_of_num n) cpow
+               vector_sub z (Cx (real_of_num 1)))
+              (complex_mul
+               (Cx (real_mul (real_inv (real_of_num n)) t) cpow
+                vector_sub z (Cx (real_of_num 1)))
+              (complex_pow
+               (Cx
+               (real_sub (real_of_num 1)
+               (real_mul (real_inv (real_of_num n)) t)))
+              n)) =
+              complex_mul (Cx t cpow vector_sub z (Cx (real_of_num 1)))
+              (complex_pow
+               (Cx
+               (real_sub (real_of_num 1) (real_div t (real_of_num n))))
+              n) [13]
+      proof
+        let t be real;
+        real_le t (real_of_num n)
+        ==> real_le (real_of_num 0) t
+        ==> complex_mul
+            (Cx (real_of_num n) cpow vector_sub z (Cx (real_of_num 1)))
+            (complex_mul
+             (Cx (real_mul (real_inv (real_of_num n)) t) cpow
+              vector_sub z (Cx (real_of_num 1)))
+            (complex_pow
+             (Cx
+             (real_sub (real_of_num 1)
+             (real_mul (real_inv (real_of_num n)) t)))
+            n)) =
+            complex_mul (Cx t cpow vector_sub z (Cx (real_of_num 1)))
+            (complex_pow
+             (Cx
+             (real_sub (real_of_num 1) (real_div t (real_of_num n))))
+            n) [14]
+        proof
+          assume real_le t (real_of_num n) [15];
+          assume real_le (real_of_num 0) t [16];
+          Cx (real_mul (real_of_num n) (real_div t (real_of_num n))) cpow
+          vector_sub z (Cx (real_of_num 1)) =
+          Cx t cpow vector_sub z (Cx (real_of_num 1)) [17]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_SIMP_TAC [REAL_DIV_LMUL; REAL_OF_NUM_EQ; LE_1]),3,12,16,15;
+          complex_mul (Cx (real_of_num n))
+          (Cx (real_div t (real_of_num n))) cpow
+          vector_sub z (Cx (real_of_num 1)) =
+          Cx t cpow vector_sub z (Cx (real_of_num 1)) /\
+          real (Cx (real_of_num n)) /\
+          real (Cx (real_div t (real_of_num n))) /\
+          real_le (real_of_num 0) (Re (Cx (real_of_num n))) /\
+          real_le (real_of_num 0)
+          (Re (Cx (real_div t (real_of_num n)))) [18]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_SIMP_TAC [REAL_CX; RE_CX; REAL_LE_DIV; REAL_POS; GSYM CX_MUL]),3,12,16,15,17;
+          complex_mul
+          (Cx (real_of_num n) cpow vector_sub z (Cx (real_of_num 1)))
+          (Cx (real_div t (real_of_num n)) cpow
+           vector_sub z (Cx (real_of_num 1))) =
+          Cx t cpow vector_sub z (Cx (real_of_num 1)) [19]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (IMP_REWRITE_TAC [GSYM CPOW_MUL_REAL]),3,12,16,15,18;
+          complex_mul
+          (complex_mul
+           (Cx (real_of_num n) cpow vector_sub z (Cx (real_of_num 1)))
+          (Cx (real_div t (real_of_num n)) cpow
+           vector_sub z (Cx (real_of_num 1)))) =
+          complex_mul (Cx t cpow vector_sub z (Cx (real_of_num 1))) [20]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (AP_TERM_TAC),3,12,16,15,19;
+          complex_mul
+          (complex_mul
+           (Cx (real_of_num n) cpow vector_sub z (Cx (real_of_num 1)))
+          (Cx (real_div t (real_of_num n)) cpow
+           vector_sub z (Cx (real_of_num 1))))
+          (complex_pow
+           (Cx (real_sub (real_of_num 1) (real_div t (real_of_num n))))
+          n) =
+          complex_mul (Cx t cpow vector_sub z (Cx (real_of_num 1)))
+          (complex_pow
+           (Cx (real_sub (real_of_num 1) (real_div t (real_of_num n))))
+          n) [21]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (AP_THM_TAC),3,12,16,15,20;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC
+  [COMPLEX_MUL_ASSOC; REAL_ARITH (parse_term "inv x * y:real = y / x")]),3,12,16,15,21;
+      qed by MIZ3_HOL_BRANCHES [""; ""] 1 (STRIP_TAC),3,12,14;
+      !x.
+          real_le (real_of_num 0) x /\ real_le x (real_of_num n)
+          ==> complex_mul
+              (Cx (real_of_num n) cpow
+               vector_sub z (Cx (real_of_num 1)))
+              (complex_mul
+               (Cx (real_mul (real_inv (real_of_num n)) x) cpow
+                vector_sub z (Cx (real_of_num 1)))
+              (complex_pow
+               (Cx
+               (real_sub (real_of_num 1)
+               (real_mul (real_inv (real_of_num n)) x)))
+              n)) =
+              complex_mul (Cx x cpow vector_sub z (Cx (real_of_num 1)))
+              (complex_pow
+               (Cx
+               (real_sub (real_of_num 1) (real_div x (real_of_num n))))
+              n) [22]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (X_GEN_TAC (parse_term "t:real")),3,12,13;
+      !x.
+          x IN closed_interval [vec 0,vec n]
+          ==> (\x.
+                   complex_mul
+                   (Cx (real_of_num n) cpow
+                    vector_sub z (Cx (real_of_num 1)))
+                   (complex_mul
+                    (Cx (real_mul (real_inv (real_of_num n)) (drop x)) cpow
+                     vector_sub z (Cx (real_of_num 1)))
+                   (complex_pow
+                    (Cx
+                    (real_sub (real_of_num 1)
+                    (real_mul (real_inv (real_of_num n)) (drop x))))
+                   n)))
+              x =
+              (\t.
+                   complex_mul
+                   (Cx (drop t) cpow vector_sub z (Cx (real_of_num 1)))
+                   (complex_pow
+                    (Cx
+                    (real_sub (real_of_num 1)
+                    (real_div (drop t) (real_of_num n))))
+                   n))
+              x [23]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [FORALL_LIFT; IN_INTERVAL_1; LIFT_DROP; DROP_VEC])),3,12,22;
+      ((\x.
+            complex_mul
+            (Cx (real_of_num n) cpow vector_sub z (Cx (real_of_num 1)))
+            (complex_mul
+             (Cx (real_mul (real_inv (real_of_num n)) (drop x)) cpow
+              vector_sub z (Cx (real_of_num 1)))
+            (complex_pow
+             (Cx
+             (real_sub (real_of_num 1)
+             (real_mul (real_inv (real_of_num n)) (drop x))))
+            n))) has_integral
+       complex_mul (Cx (real_of_num n) cpow z)
+       (complex_mul (Cx (real_of_num (FACT n)))
+       (complex_inv
+       (cproduct (0..n) (\m. vector_add z (Cx (real_of_num m)))))))
+      (closed_interval [vec 0,vec n])
+      ==> ((\t.
+                complex_mul
+                (Cx (drop t) cpow vector_sub z (Cx (real_of_num 1)))
+                (complex_pow
+                 (Cx
+                 (real_sub (real_of_num 1)
+                 (real_div (drop t) (real_of_num n))))
+                n)) has_integral
+           complex_mul (Cx (real_of_num n) cpow z)
+           (complex_mul (Cx (real_of_num (FACT n)))
+           (complex_inv
+           (cproduct (0..n) (\m. vector_add z (Cx (real_of_num m)))))))
+          (closed_interval [vec 0,vec n]) [24]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ] HAS_INTEGRAL_EQ)),3,12,23;
+      ((\x.
+            complex_mul
+            (Cx (real_of_num n) cpow vector_sub z (Cx (real_of_num 1)))
+            (complex_mul
+             (Cx (real_mul (real_inv (real_of_num n)) (drop x)) cpow
+              vector_sub z (Cx (real_of_num 1)))
+            (complex_pow
+             (Cx
+             (real_sub (real_of_num 1)
+             (real_mul (real_inv (real_of_num n)) (drop x))))
+            n))) has_integral
+       complex_mul
+       (Cx (real_of_num n) cpow
+        vector_add (vector_sub z (Cx (real_of_num 1)))
+        (Cx (real_of_num 1)))
+       (complex_mul (Cx (real_of_num (FACT n)))
+       (complex_inv
+       (cproduct (0..n) (\m. vector_add z (Cx (real_of_num m)))))))
+      (closed_interval [vec 0,vec n])
+      ==> ((\t.
+                complex_mul
+                (Cx (drop t) cpow vector_sub z (Cx (real_of_num 1)))
+                (complex_pow
+                 (Cx
+                 (real_sub (real_of_num 1)
+                 (real_div (drop t) (real_of_num n))))
+                n)) has_integral
+           complex_mul (Cx (real_of_num n) cpow z)
+           (complex_mul (Cx (real_of_num (FACT n)))
+           (complex_inv
+           (cproduct (0..n) (\m. vector_add z (Cx (real_of_num m)))))))
+          (closed_interval [vec 0,vec n]) [25]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [COMPLEX_RING (parse_term "(z - Cx(&1)) + Cx(&1) = z")]),3,12,24;
+      ((\x.
+            complex_mul
+            (Cx (drop (vec n)) cpow vector_sub z (Cx (drop (vec 1))))
+            (complex_mul
+             (Cx (real_mul (real_inv (drop (vec n))) (drop x)) cpow
+              vector_sub z (Cx (drop (vec 1))))
+            (complex_pow
+             (Cx
+             (real_sub (drop (vec 1))
+             (real_mul (real_inv (drop (vec n))) (drop x))))
+            n))) has_integral
+       complex_mul
+       (Cx (drop (vec n)) cpow
+        vector_add (vector_sub z (Cx (drop (vec 1))))
+        (Cx (drop (vec 1))))
+       (complex_mul (Cx (drop (vec (FACT n))))
+       (complex_inv
+       (cproduct (0..n) (\m. vector_add z (Cx (drop (vec m))))))))
+      (closed_interval [vec 0,vec n])
+      ==> ((\t.
+                complex_mul
+                (Cx (drop t) cpow vector_sub z (Cx (drop (vec 1))))
+                (complex_pow
+                 (Cx
+                 (real_sub (drop (vec 1))
+                 (real_div (drop t) (drop (vec n)))))
+                n)) has_integral
+           complex_mul (Cx (drop (vec n)) cpow z)
+           (complex_mul (Cx (drop (vec (FACT n))))
+           (complex_inv
+           (cproduct (0..n) (\m. vector_add z (Cx (drop (vec m))))))))
+          {x | x IN closed_interval [vec 0,vec n]} [26]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [DROP_VEC; SET_RULE (parse_term "{x | x IN s} = s")]),3,12,25;
+      ((\x.
+            complex_mul
+            (Cx (real_of_num n) cpow vector_sub z (Cx (real_of_num 1)))
+            (complex_mul
+             (Cx (real_mul (real_inv (real_of_num n)) (drop x)) cpow
+              vector_sub z (Cx (real_of_num 1)))
+            (complex_pow
+             (Cx
+             (real_sub (real_of_num 1)
+             (real_mul (real_inv (real_of_num n)) (drop x))))
+            n))) has_integral
+       complex_mul
+       (Cx (real_of_num n) cpow
+        vector_add (vector_sub z (Cx (real_of_num 1)))
+        (Cx (real_of_num 1)))
+       (complex_mul (Cx (real_of_num (FACT n)))
+       (complex_inv
+       (cproduct (0..n) (\m. vector_add z (Cx (real_of_num m)))))))
+      (closed_interval [vec 0,lift (real_of_num n)])
+      ==> ((\t.
+                complex_mul
+                (Cx (drop t) cpow vector_sub z (Cx (real_of_num 1)))
+                (complex_pow
+                 (Cx
+                 (real_sub (real_of_num 1)
+                 (real_div (drop t) (real_of_num n))))
+                n)) has_integral
+           complex_mul (Cx (real_of_num n) cpow z)
+           (complex_mul (Cx (real_of_num (FACT n)))
+           (complex_inv
+           (cproduct (0..n) (\m. vector_add z (Cx (real_of_num m)))))))
+          {x | real_le (real_of_num 0) (drop x) /\
+               real_le (drop x) (real_of_num n)} [27]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [GSYM DROP_VEC; LIFT_DROP; GSYM IN_INTERVAL_1]),3,12,26;
+      ((\x.
+            complex_mul
+            (Cx (real_of_num n) cpow vector_sub z (Cx (real_of_num 1)))
+            (complex_mul
+             (Cx (real_mul (real_inv (real_of_num n)) (drop x)) cpow
+              vector_sub z (Cx (real_of_num 1)))
+            (complex_pow
+             (Cx
+             (real_sub (real_of_num 1)
+             (real_mul (real_inv (real_of_num n)) (drop x))))
+            n))) has_integral
+       complex_mul
+       (Cx (real_of_num n) cpow
+        vector_add (vector_sub z (Cx (real_of_num 1)))
+        (Cx (real_of_num 1)))
+       (complex_mul (Cx (real_of_num (FACT n)))
+       (complex_inv
+       (cproduct (0..n) (\m. vector_add z (Cx (real_of_num m)))))))
+      (closed_interval [vec 0,lift (real_of_num n)])
+      ==> ((\t.
+                complex_mul
+                (Cx (drop t) cpow vector_sub z (Cx (real_of_num 1)))
+                (complex_pow
+                 (Cx
+                 (real_sub (real_of_num 1)
+                 (real_div (drop t) (real_of_num n))))
+                n)) has_integral
+           complex_mul (Cx (real_of_num n) cpow z)
+           (complex_mul (Cx (real_of_num (FACT n)))
+           (complex_inv
+           (cproduct (0..n) (\m. vector_add z (Cx (real_of_num m)))))))
+          ({x | real_le (drop x) (real_of_num n)} INTER
+           {t | real_le (real_of_num 0) (drop t)}) [28]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [ONCE_REWRITE_RULE [INTER_COMM] INTER; IN_ELIM_THM]),3,12,27;
+      ((\x.
+            complex_mul
+            (complex_mul
+             (Cx (real_of_num n) cpow
+              vector_sub z (Cx (real_of_num 1)))
+            (Cx (real_mul (real_inv (real_of_num n)) (drop x)) cpow
+             vector_sub z (Cx (real_of_num 1))))
+            (complex_pow
+             (Cx
+             (real_sub (real_of_num 1)
+             (real_mul (real_inv (real_of_num n)) (drop x))))
+            n)) has_integral
+       complex_mul
+       (Cx (real_of_num n) cpow
+        vector_add (vector_sub z (Cx (real_of_num 1)))
+        (Cx (real_of_num 1)))
+       (complex_div (Cx (real_of_num (FACT n)))
+       (cproduct (0..n) (\m. vector_add z (Cx (real_of_num m))))))
+      (closed_interval [vec 0,(real_of_num n) % vec 1])
+      ==> ((\t.
+                complex_mul
+                (Cx (drop t) cpow vector_sub z (Cx (real_of_num 1)))
+                (complex_pow
+                 (Cx
+                 (real_sub (real_of_num 1)
+                 (real_div (drop t) (real_of_num n))))
+                n)) has_integral
+           complex_div
+           (complex_mul (Cx (real_of_num n) cpow z)
+           (Cx (real_of_num (FACT n))))
+           (cproduct (0..n) (\m. vector_add z (Cx (real_of_num m)))))
+          ({x | real_le (drop x) (real_of_num n)} INTER
+           {t | real_le (real_of_num 0) (drop t)}) [29]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [complex_div; GSYM COMPLEX_MUL_ASSOC; GSYM LIFT_EQ_CMUL]),3,12,28;
+      ((\x.
+            complex_mul
+            (Cx (real_of_num n) cpow vector_sub z (Cx (real_of_num 1)))
+            ((\x.
+                  complex_mul
+                  (Cx (real_mul (real_inv (real_of_num n)) (drop x)) cpow
+                   vector_sub z (Cx (real_of_num 1)))
+                  (complex_pow
+                   (Cx
+                   (real_sub (real_of_num 1)
+                   (real_mul (real_inv (real_of_num n)) (drop x))))
+                  n))
+            x)) has_integral
+       complex_mul
+       (Cx (real_of_num n) cpow vector_sub z (Cx (real_of_num 1)))
+       (complex_mul (Cx (real_of_num n))
+       (complex_div (Cx (real_of_num (FACT n)))
+       (cproduct (0..n) (\m. vector_add z (Cx (real_of_num m)))))))
+      (closed_interval [vec 0,(real_of_num n) % vec 1])
+      ==> ((\t.
+                complex_mul
+                (Cx (drop t) cpow vector_sub z (Cx (real_of_num 1)))
+                (complex_pow
+                 (Cx
+                 (real_sub (real_of_num 1)
+                 (real_div (drop t) (real_of_num n))))
+                n)) has_integral
+           complex_div
+           (complex_mul (Cx (real_of_num n) cpow z)
+           (Cx (real_of_num (FACT n))))
+           (cproduct (0..n) (\m. vector_add z (Cx (real_of_num m)))))
+          ({x | real_le (drop x) (real_of_num n)} INTER
+           {t | real_le (real_of_num 0) (drop t)}) [30]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC
+  [COMPLEX_MUL_ASSOC; GSYM (ONCE_REWRITE_RULE [COMPLEX_MUL_SYM] CPOW_SUC)])),3,12,29;
+      ((\x.
+            complex_mul
+            (Cx (real_mul (real_inv (real_of_num n)) (drop x)) cpow
+             vector_sub z (Cx (real_of_num 1)))
+            (complex_pow
+             (Cx
+             (real_sub (real_of_num 1)
+             (real_mul (real_inv (real_of_num n)) (drop x))))
+            n)) has_integral
+       complex_mul (Cx (real_of_num n))
+       (complex_div (Cx (real_of_num (FACT n)))
+       (cproduct (0..n) (\m. vector_add z (Cx (real_of_num m))))))
+      (closed_interval [vec 0,(real_of_num n) % vec 1])
+      ==> ((\t.
+                complex_mul
+                (Cx (drop t) cpow vector_sub z (Cx (real_of_num 1)))
+                (complex_pow
+                 (Cx
+                 (real_sub (real_of_num 1)
+                 (real_div (drop t) (real_of_num n))))
+                n)) has_integral
+           complex_div
+           (complex_mul (Cx (real_of_num n) cpow z)
+           (Cx (real_of_num (FACT n))))
+           (cproduct (0..n) (\m. vector_add z (Cx (real_of_num m)))))
+          ({x | real_le (drop x) (real_of_num n)} INTER
+           {t | real_le (real_of_num 0) (drop t)}) [31] by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN
+  ((o) ((o) MP_TAC (SPEC (parse_term "Cx(&n) cpow (z - Cx(&1))")))
+     (MATCH_MP HAS_INTEGRAL_COMPLEX_LMUL))),3,12,30;
+      ((\x.
+            complex_mul
+            (Cx (drop (real_inv (real_of_num n) % x)) cpow
+             vector_sub z (Cx (real_of_num 1)))
+            (complex_pow
+             (Cx
+             (real_sub (real_of_num 1)
+             (drop (real_inv (real_of_num n) % x))))
+            n)) has_integral
+       (real_of_num n) %
+       complex_div (Cx (real_of_num (FACT n)))
+       (cproduct (0..n) (\m. vector_add z (Cx (real_of_num m)))))
+      (closed_interval [vec 0,(real_of_num n) % vec 1])
+      ==> ((\t.
+                complex_mul
+                (Cx (drop t) cpow vector_sub z (Cx (real_of_num 1)))
+                (complex_pow
+                 (Cx
+                 (real_sub (real_of_num 1)
+                 (real_div (drop t) (real_of_num n))))
+                n)) has_integral
+           complex_div
+           (complex_mul (Cx (real_of_num n) cpow z)
+           (Cx (real_of_num (FACT n))))
+           (cproduct (0..n) (\m. vector_add z (Cx (real_of_num m)))))
+          ({x | real_le (drop x) (real_of_num n)} INTER
+           {t | real_le (real_of_num 0) (drop t)}) [32]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [DROP_CMUL; COMPLEX_CMUL]),3,12,31;
+      ((\x.
+            complex_mul
+            (Cx (drop (real_inv (real_of_num n) % x)) cpow
+             vector_sub z (Cx (real_of_num 1)))
+            (complex_pow
+             (Cx
+             (real_sub (real_of_num 1)
+             (drop (real_inv (real_of_num n) % x))))
+            n)) has_integral
+       (real_of_num n) %
+       complex_div (Cx (real_of_num (FACT n)))
+       (cproduct (0..n) (\m. vector_add z (Cx (real_of_num m)))))
+      (closed_interval
+      [vector_add ((real_of_num n) % vec 0)
+       (vector_neg ((real_of_num n) % vec 0)),
+       vector_add ((real_of_num n) % vec 1)
+       (vector_neg ((real_of_num n) % vec 0))])
+      ==> ((\t.
+                complex_mul
+                (Cx (drop t) cpow vector_sub z (Cx (real_of_num 1)))
+                (complex_pow
+                 (Cx
+                 (real_sub (real_of_num 1)
+                 (real_div (drop t) (real_of_num n))))
+                n)) has_integral
+           complex_div
+           (complex_mul (Cx (real_of_num n) cpow z)
+           (Cx (real_of_num (FACT n))))
+           (cproduct (0..n) (\m. vector_add z (Cx (real_of_num m)))))
+          ({x | real_le (drop x) (real_of_num n)} INTER
+           {t | real_le (real_of_num 0) (drop t)}) [33]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [VECTOR_MUL_RZERO; VECTOR_NEG_0; VECTOR_ADD_RID]),3,12,32;
+      ((\x.
+            complex_mul
+            (Cx
+             (drop
+             (vector_add (real_inv (real_of_num n) % x)
+             (vec 0 :real^1))) cpow
+             vector_sub z (Cx (real_of_num 1)))
+            (complex_pow
+             (Cx
+             (real_sub (real_of_num 1)
+             (drop
+             (vector_add (real_inv (real_of_num n) % x)
+             (vec 0 :real^1)))))
+            n)) has_integral
+       real_abs (real_of_num n) %
+       complex_div (Cx (real_of_num (FACT n)))
+       (cproduct (0..n) (\m. vector_add z (Cx (real_of_num m)))))
+      (if closed_interval [(vec 0 :real^1),vec 1] = {}
+       then {}
+       else closed_interval
+            [vector_add ((real_of_num n) % (vec 0 :real^1))
+             (vector_neg ((real_of_num n) % (vec 0 :real^1))),
+             vector_add ((real_of_num n) % vec 1)
+             (vector_neg ((real_of_num n) % (vec 0 :real^1)))])
+      ==> ((\t.
+                complex_mul
+                (Cx (drop t) cpow vector_sub z (Cx (real_of_num 1)))
+                (complex_pow
+                 (Cx
+                 (real_sub (real_of_num 1)
+                 (real_div (drop t) (real_of_num n))))
+                n)) has_integral
+           complex_div
+           (complex_mul (Cx (real_of_num n) cpow z)
+           (Cx (real_of_num (FACT n))))
+           (cproduct (0..n) (\m. vector_add z (Cx (real_of_num m)))))
+          ({x | real_le (drop x) (real_of_num n)} INTER
+           {t | real_le (real_of_num 0) (drop t)}) [34]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [UNIT_INTERVAL_NONEMPTY; VECTOR_ADD_RID; REAL_ABS_NUM]),3,12,33;
+      ((\x.
+            complex_mul
+            (Cx
+             (drop (vector_add (real_inv (real_of_num n) % x) (vec 0))) cpow
+             vector_sub z (Cx (real_of_num 1)))
+            (complex_pow
+             (Cx
+             (real_sub (real_of_num 1)
+             (drop (vector_add (real_inv (real_of_num n) % x) (vec 0)))))
+            n)) has_integral
+       real_inv (real_inv (real_abs (real_of_num n))) %
+       complex_div (Cx (real_of_num (FACT n)))
+       (cproduct (0..n) (\m. vector_add z (Cx (real_of_num m)))))
+      (IMAGE
+       (\x.
+            vector_add (real_inv (real_inv (real_of_num n)) % x)
+            (vector_neg (real_inv (real_inv (real_of_num n)) % vec 0)))
+      (closed_interval [vec 0,vec 1]))
+      ==> ((\t.
+                complex_mul
+                (Cx (drop t) cpow vector_sub z (Cx (real_of_num 1)))
+                (complex_pow
+                 (Cx
+                 (real_sub (real_of_num 1)
+                 (real_div (drop t) (real_of_num n))))
+                n)) has_integral
+           complex_div
+           (complex_mul (Cx (real_of_num n) cpow z)
+           (Cx (real_of_num (FACT n))))
+           (cproduct (0..n) (\m. vector_add z (Cx (real_of_num m)))))
+          ({x | real_le (drop x) (real_of_num n)} INTER
+           {t | real_le (real_of_num 0) (drop t)}) [35]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [IMAGE_AFFINITY_INTERVAL; REAL_INV_INV; REAL_POS]),3,12,34;
+      (~(real_inv (real_of_num n) = (real_of_num 0))
+       ==> ((\x.
+                 complex_mul
+                 (Cx
+                  (drop
+                  (vector_add (real_inv (real_of_num n) % x) (vec 0))) cpow
+                  vector_sub z (Cx (real_of_num 1)))
+                 (complex_pow
+                  (Cx
+                  (real_sub (real_of_num 1)
+                  (drop
+                  (vector_add (real_inv (real_of_num n) % x) (vec 0)))))
+                 n)) has_integral
+            real_inv (real_abs (real_inv (real_of_num n))) %
+            complex_div (Cx (real_of_num (FACT n)))
+            (cproduct (0..n) (\m. vector_add z (Cx (real_of_num m)))))
+           (IMAGE
+            (\x.
+                 vector_add (real_inv (real_inv (real_of_num n)) % x)
+                 (vector_neg
+                 (real_inv (real_inv (real_of_num n)) % vec 0)))
+           (closed_interval [vec 0,vec 1])))
+      ==> ((\t.
+                complex_mul
+                (Cx (drop t) cpow vector_sub z (Cx (real_of_num 1)))
+                (complex_pow
+                 (Cx
+                 (real_sub (real_of_num 1)
+                 (real_div (drop t) (real_of_num n))))
+                n)) has_integral
+           complex_div
+           (complex_mul (Cx (real_of_num n) cpow z)
+           (Cx (real_of_num (FACT n))))
+           (cproduct (0..n) (\m. vector_add z (Cx (real_of_num m)))))
+          ({x | real_le (drop x) (real_of_num n)} INTER
+           {t | real_le (real_of_num 0) (drop t)}) [36]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_SIMP_TAC [REAL_INV_EQ_0; REAL_OF_NUM_EQ; LE_1; REAL_ABS_INV]),3,12,35;
+      (~(real_inv (real_of_num n) = (real_of_num 0))
+       ==> ((\x.
+                 (\t.
+                      complex_mul
+                      (Cx (drop t) cpow
+                       vector_sub z (Cx (real_of_num 1)))
+                      (complex_pow
+                       (Cx (real_sub (real_of_num 1) (drop t)))
+                      n))
+                 (vector_add (real_inv (real_of_num n) % x) (vec 0))) has_integral
+            real_inv
+            (real_pow (real_abs (real_inv (real_of_num n)))
+            (dimindex (:1))) %
+            complex_div (Cx (real_of_num (FACT n)))
+            (cproduct (0..n) (\m. vector_add z (Cx (real_of_num m)))))
+           (IMAGE
+            (\x.
+                 vector_add (real_inv (real_inv (real_of_num n)) % x)
+                 (vector_neg
+                 (real_inv (real_inv (real_of_num n)) % vec 0)))
+           (closed_interval [vec 0,vec 1])))
+      ==> ((\t.
+                complex_mul
+                (Cx (drop t) cpow vector_sub z (Cx (real_of_num 1)))
+                (complex_pow
+                 (Cx
+                 (real_sub (real_of_num 1)
+                 (real_div (drop t) (real_of_num n))))
+                n)) has_integral
+           complex_div
+           (complex_mul (Cx (real_of_num n) cpow z)
+           (Cx (real_of_num (FACT n))))
+           (cproduct (0..n) (\m. vector_add z (Cx (real_of_num m)))))
+          ({x | real_le (drop x) (real_of_num n)} INTER
+           {t | real_le (real_of_num 0) (drop t)}) [37]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [DIMINDEX_1; REAL_POW_1])),3,12,36;
+      ((\t.
+            complex_mul
+            (Cx (drop t) cpow vector_sub z (Cx (real_of_num 1)))
+            (complex_pow (Cx (real_sub (real_of_num 1) (drop t))) n)) has_integral
+       complex_div (Cx (real_of_num (FACT n)))
+       (cproduct (0..n) (\m. vector_add z (Cx (real_of_num m)))))
+      (closed_interval [vec 0,vec 1])
+      ==> ((\t.
+                complex_mul
+                (Cx (drop t) cpow vector_sub z (Cx (real_of_num 1)))
+                (complex_pow
+                 (Cx
+                 (real_sub (real_of_num 1)
+                 (real_div (drop t) (real_of_num n))))
+                n)) has_integral
+           complex_div
+           (complex_mul (Cx (real_of_num n) cpow z)
+           (Cx (real_of_num (FACT n))))
+           (cproduct (0..n) (\m. vector_add z (Cx (real_of_num m)))))
+          ({x | real_le (drop x) (real_of_num n)} INTER
+           {t | real_le (real_of_num 0) (drop t)}) [38]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN
+  ((o) ((o) MP_TAC (SPECL [parse_term "inv(&n)"; parse_term "vec 0:real^1"]))
+     (MATCH_MP (REWRITE_RULE [IMP_CONJ] HAS_INTEGRAL_AFFINITY)))),3,12,37;
+      ((\t.
+            complex_mul
+            (Cx (drop t) cpow vector_sub z (Cx (real_of_num 1)))
+            (complex_pow
+             (Cx
+             (real_sub (real_of_num 1)
+             (real_div (drop t) (real_of_num n))))
+            n)) has_integral
+       complex_div
+       (complex_mul (Cx (real_of_num n) cpow z)
+       (Cx (real_of_num (FACT n))))
+       (cproduct (0..n) (\m. vector_add z (Cx (real_of_num m)))))
+      ({x | real_le (drop x) (real_of_num n)} INTER
+       {t | real_le (real_of_num 0) (drop t)}) [39]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (exec_tactic "let lemma1 =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/gamma.ml:2153:15:__miz3_local_109666:0\" in\nFIRST_ASSUM ((o) ((o) MP_TAC (SPEC (parse_term \"n:num\"))) (MATCH_MP lemma1))"),3,12,38;
+      ((\t.
+            if t IN {x | real_le (drop x) (real_of_num n)}
+            then complex_mul
+                 (Cx (drop t) cpow vector_sub z (Cx (real_of_num 1)))
+                 (complex_pow
+                  (Cx
+                  (real_sub (real_of_num 1)
+                  (real_div (drop t) (real_of_num n))))
+                 n)
+            else vec 0) has_integral
+       complex_div
+       (complex_mul (Cx (real_of_num n) cpow z)
+       (Cx (real_of_num (FACT n))))
+       (cproduct (0..n) (\m. vector_add z (Cx (real_of_num m)))))
+      {t | real_le (real_of_num 0) (drop t)} [40]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [HAS_INTEGRAL_RESTRICT_INTER]),3,12,39;
+      ((\t.
+            if real_le (drop t) (real_of_num n)
+            then complex_mul
+                 (Cx (drop t) cpow vector_sub z (Cx (real_of_num 1)))
+                 (complex_pow
+                  (Cx
+                  (real_sub (real_of_num 1)
+                  (real_div (drop t) (real_of_num n))))
+                 n)
+            else vec 0) has_integral
+       complex_div
+       (complex_mul (Cx (real_of_num n) cpow z)
+       (Cx (real_of_num (FACT n))))
+       (cproduct (0..n) (\m. vector_add z (Cx (real_of_num m)))))
+      {t | real_le (real_of_num 0) (drop t)} [41]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (ONCE_REWRITE_TAC
+  [SET_RULE (parse_term "drop x <= b <=> x IN {x | drop x <= b}")]),3,12,40;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [GSYM COMPLEX_VEC_0]),3,12,41;
+  qed
+    by MIZ3_HOL_BRANCHES [""] 2 (ASM_CASES_TAC (parse_term "n = 0")),3,4,11;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz})) in
+  let lemma3 = Miz3_inline.prove
    (`f integrable_on s
      ==> (\x:real^N. lift(Re(f x))) integrable_on s /\
          integral s (\x. lift(Re(f x))) = lift(Re(integral s f))`,
-    SUBGOAL_THEN `!z. lift(Re z) = (lift o Re) z`
-     (fun th -> REWRITE_TAC[th]) THENL [REWRITE_TAC[o_DEF]; ALL_TAC] THEN
-    ONCE_REWRITE_TAC[GSYM o_DEF] THEN REPEAT STRIP_TAC THENL
-     [MATCH_MP_TAC INTEGRABLE_LINEAR; MATCH_MP_TAC INTEGRAL_LINEAR] THEN
-    ASM_REWRITE_TAC[linear; COMPLEX_CMUL; o_THM; RE_ADD; RE_MUL_CX] THEN
-    REWRITE_TAC[LIFT_CMUL; LIFT_ADD]) in
+    ("@binding:Multivariate/gamma.ml:2274:15:__miz3_local_116473:0", {miz|parameter s be real^N->bool;
+parameter f be real^N->real^2;
+f integrable_on s
+==> (\x. lift (Re (f x))) integrable_on s /\
+    integral s (\x. lift (Re (f x))) = lift (Re (integral s f))
+proof
+  forall z. lift (Re z) = (lift o Re) z [first] by REWRITE_TAC [o_DEF];
+  f integrable_on s
+  ==> (\x. (lift o Re) (f x)) integrable_on s /\
+      integral s (\x. (lift o Re) (f x)) = (lift o Re) (integral s f) [second]
+  proof
+    now [first2]
+      assume f integrable_on s [hyp];
+      thus (lift o Re) o f integrable_on s
+      proof
+        f integrable_on s /\ linear (lift o Re) [sufficient2] by (ASM_REWRITE_TAC [linear; COMPLEX_CMUL; o_THM; RE_ADD; RE_MUL_CX] THEN REWRITE_TAC [LIFT_CMUL; LIFT_ADD]), hyp;
+      qed by MATCH_MP_TAC INTEGRABLE_LINEAR, sufficient2;
+    end;
+    now [second2]
+      assume f integrable_on s [hyp2];
+      thus integral s ((lift o Re) o f) = (lift o Re) (integral s f)
+      proof
+        f integrable_on s /\ linear (lift o Re) [sufficient3] by (ASM_REWRITE_TAC [linear; COMPLEX_CMUL; o_THM; RE_ADD; RE_MUL_CX] THEN REWRITE_TAC [LIFT_CMUL; LIFT_ADD]), hyp2;
+      qed by MATCH_MP_TAC INTEGRAL_LINEAR, sufficient3;
+    end;
+    f integrable_on s
+    ==> (lift o Re) o f integrable_on s /\
+        integral s ((lift o Re) o f) = (lift o Re) (integral s f) [sufficient] by REPEAT STRIP_TAC, first2, second2;
+  qed by ONCE_REWRITE_TAC [GSYM o_DEF], sufficient;
+qed by SUBGOAL_THEN `!z. lift(Re z) = (lift o Re) z`
+  (fun th -> REWRITE_TAC [th]), first, second;
+|miz})) in
   REPEAT STRIP_TAC THEN
   MP_TAC(ISPECL
    [`\n t. if drop t <= &n
