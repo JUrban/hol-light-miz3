@@ -167,12 +167,15 @@ def run(args):
         ready.unlink(missing_ok=True)
         statements.append(f"close_out (open_out {ml_string(ready)});;")
         statements.append(f"Miz3_sketch_capture.register_references {ml_string(inputs)} (Miz3_binding_log.bindings ());;")
-        if args.hol2mg and set(roots).intersection(PRIORITY):
+        if args.hol2mg and (args.only or set(roots).intersection(PRIORITY)):
             export_source = args.hol2mg / "hol_export/export.ml"
             export_target = work / "hol2mg-source.jsonl"
+            export_pending = export_target.with_suffix(".jsonl.partial")
             statements.extend([f"Unix.putenv \"HOL2MG_PROFILE\" {ml_string(key)};;",
                                f"Unix.putenv \"HOL2MG_HOL_COMMIT\" {ml_string(source_pin)};;",
-                               f"loadt {ml_string(export_source)};;", f"Hol2mg.export {ml_string(export_target)};;"])
+                               f"loadt {ml_string(export_source)};;",
+                               f"let () = Hol2mg.export {ml_string(export_pending)}; "
+                               f"Sys.rename {ml_string(export_pending)} {ml_string(export_target)};;"])
         at = " ~at:miz3_sketch_original_at" if not args.final_context else ""
         skeleton = " ~read_skeleton:true" if args.skeleton else ""
         statements.append(f"Miz3_sketch_capture.capture{at}{skeleton} ~prepare:(!Miz3_inline.before_proof) "
@@ -212,7 +215,7 @@ def main():
     p.add_argument("--host", type=Path, required=True)
     p.add_argument("--corpus", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True, help="directory staged by replay_archive.py --prepare-only")
-    p.add_argument("--hol2mg", type=Path, help="optional additional typed profile exports for major developments")
+    p.add_argument("--hol2mg", type=Path, help="export typed profiles for selected files or major developments")
     p.add_argument("--only", action="append", help="source files to replay now")
     p.add_argument("--context-jobs", type=int, default=3)
     p.add_argument("--proof-jobs", type=int, default=1)
