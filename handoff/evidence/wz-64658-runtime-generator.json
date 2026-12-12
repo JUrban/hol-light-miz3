@@ -1,0 +1,23 @@
+{
+  "archive": "wz-wz-original-prerequisites-retained-fixed-lemma-and-outer-proofs/archives/3a4b65671548947c64db.zip",
+  "archive_sha256": "c7d28e088348dffa56ae4b85c2953ef54b6b1840cf9d736cbf3501e0b6aa3665",
+  "corpus_transcript": "runs/wz-wz-original-prerequisites-retained-fixed-lemma-and-outer-proofs/3a4b65671548947c64db/original.log",
+  "enclosing_binding": "RBINOM_STEP_CONV/sth",
+  "file": "WZ/wz.ml",
+  "literal_call": "prove(lhand(concl th),\n     CONJ_TAC THENL [REPEAT CONJ_TAC THEN RATPOLYFUN_TAC; ALL_TAC] THEN\n     REPEAT CONJ_TAC THEN TRY REAL_ARITH_TAC THEN DISCH_THEN(fun th ->\n       MP_TAC( SPECL [`&1 / &12345`; `&7 / &44`] th) THEN\n       MP_TAC( SPECL [`-- &99 / &12`; `&3 / &4`] th) THEN\n       MP_TAC( SPECL [`&0`; `&55`] th)) THEN CONV_TAC REAL_RING)",
+  "ordinary_signature": "val RBINOM_STEP_CONV : thm -> term -> thm = <fun>",
+  "original_range": [
+    64658,
+    65004
+  ],
+  "original_sha256": "9278603829d9397ddbd4f2dd56c72b57e6a0122947d8c873c28bd37d86fc1b70",
+  "reason": "The conversion constructs the statement from the left-hand side of the specialized theorem for the supplied term.",
+  "reproduction_phrases": [
+    "needs \"WZ/wz.ml\";;",
+    "RBINOM_STEP_CONV;;"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 693,
+  "transcript_member": "original.log",
+  "transcript_sha256": "02935377b8e7f85e2ee74b8225669c92ed49a22d80747b7122314bad8131212b"
+}

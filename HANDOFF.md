@@ -10,6 +10,8 @@ When a full original-context replay allocates different numeric names for invent
 
 ## Migration checkpoint
 
+Checkpoint part `native-133.zip` preserves the independently checked Miz3 boundary certificate for Apéry. The [replay record](handoff/evidence/apery-boundary-certificate.json) identifies the original HOL sequent and the completed rewritten suffix through the final irrationality theorem.
+
 Checkpoint part `native-132.zip` preserves 21 Cubedissection proofs, eight Gamma proofs inside composition arguments, and four Machin conversion initializers. The [replay records](handoff/evidence/cubedissection-gamma-and-machin-replays.json) identify the original order and full-file checks.
 
 Checkpoint part `native-131.zip` preserves the automated Vectors and Wilf-Zeilberger replays. The [replay records](handoff/evidence/vectors-and-wz-replays.json) identify the exact original loading order, proof provenance, and typing changes.

@@ -9,12 +9,25 @@
   "comparison": "original HOL goal checked up to bound variable names with an empty hypothesis set",
   "manual_source_repair": true,
   "native_miz3_candidate": {
+    "archive": "apery-boundary-native-miz3-certificate-strict-types/archives/boundary-certificate.zip",
+    "checkpoint": "native-133.zip",
     "full_standalone_bytes": 37608,
     "handwritten": true,
     "independent_reader_checked": true,
+    "matched_sequents": 1,
     "original_sequent_sha256": "575c666e8df1bdebdd8d61bd797e0c4f5f8a3184170c0757325f746443bea278",
     "production_replay_checked_original_goal": true,
     "proof_block_bytes": 473,
+    "rewritten_suffix_return": {
+      "file": "Examples/apery.ml",
+      "original_range": [
+        230086,
+        251764
+      ],
+      "original_window_sha256": "2ab5bd88ed7a411bb31002d22ac38f3faa0b332c107fd66d9e2e5baa1a38c129",
+      "rewritten_window_sha256": "b7ca7cd0a243ea3565f6759b7ad77e7aa3185ff70d442188e51ae8bda376a1fc"
+    },
+    "source_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47356",
     "standalone_proof_sha256": "3810859fbbbec919e1d6792d3dddde9f60701c910a0822e39e21d08d1419d7fa"
   },
   "native_stack_bytes": 134217728,
