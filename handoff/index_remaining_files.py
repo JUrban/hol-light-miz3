@@ -5,14 +5,14 @@ from collections import defaultdict
 import csv
 from functools import cache
 import gzip
-from hashlib import sha256
+from hashlib import md5, sha256
 from io import BytesIO
 import json
 from pathlib import Path
 import re
 from zipfile import ZipFile
 
-from index_outstanding import cases, table
+from index_outstanding import cases, corpus_binding_flags, table
 
 
 REFERENCE = 'hol-light/miz3-reference/'
@@ -84,6 +84,60 @@ def archived_profile_attempt(archive, prefix):
     if unobserved := profile.get('unobserved_selected_positions'):
         result['unobserved_selected_positions'] = unobserved
     return result
+
+
+def unobserved_local_calls(source, corpus, coverage, retained_calls, prefixes, stock):
+    results = defaultdict(list)
+
+    @cache
+    def original(file):
+        if stock is not None:
+            data = (stock / file).read_bytes()
+        else:
+            with ZipFile(BytesIO(source.read(REFERENCE + 'bootstrap.zip'))) as bootstrap:
+                data = (bootstrap.read(file) if file in bootstrap.NameToInfo
+                        else source.read('hol-light/' + file))
+        return data if sha256(data).hexdigest() == coverage[file]['original_sha256'] else None
+
+    sites = {(file, int(site['original_start'])): site
+             for file, calls in retained_calls.items() for site in calls}
+    for prefix in sorted(set(prefixes)):
+        members = {name: prefix + name for name in ('profile.json', 'load-trace.tsv', 'original-loaded.ok')}
+        if any(member not in corpus.NameToInfo for member in members.values()):
+            continue
+        profile = json.loads(corpus.read(members['profile.json']))
+        if not (missing := profile.get('unobserved_local_sites')):
+            continue
+        selected = set(profile.get('selected_target_positions', ()))
+        requested = {tuple(site) for site in profile.get('local_sites', ())}
+        unobserved = set(profile.get('unobserved_selected_positions', ()))
+        trace = dict(line.split('\t', 1) for line in corpus.read(members['load-trace.tsv']).decode().splitlines())
+        for file, offset in missing:
+            site = sites.get((file, offset))
+            if site is None or (file, offset) not in requested or file not in trace:
+                continue
+            data = original(file)
+            if data is None or trace[file] != md5(data).hexdigest():
+                continue
+            stop = int(site['original_end'])
+            if sha256(data[offset:stop]).hexdigest() != site['original_call_sha256']:
+                raise ValueError(f'Archived local attempt has the wrong source range at {file}:{offset}')
+            line = data.count(b'\n', 0, offset) + 1
+            column = offset - data.rfind(b'\n', 0, offset) - 1
+            selector = f'@binding:{file}:{line}:{column}:__miz3_local_{offset}:0'
+            if selector not in selected or selector not in unobserved:
+                continue
+            flags = corpus_binding_flags(profile, selector, trace)
+            if profile.get('source_mode') == 'original hol_lib.ml bootstrap' and profile.get('roots') == [file]:
+                flags = ['--core-file', file, '--entry-bindings-only', '--binding', selector,
+                         '--local-site', f'{file}:{offset}']
+            receipt = dict(run=prefix, selector=selector, observation='observer did not record the requested call',
+                           profile=members['profile.json'], load_trace=members['load-trace.tsv'],
+                           original_load_receipt=members['original-loaded.ok'])
+            if flags:
+                receipt['replay_flags'] = flags
+            results[file, offset].append(receipt)
+    return results
 
 
 def parser_source_role(source, file, scan):
@@ -176,7 +230,7 @@ def archived_generator(source, corpus, member, pin, coverage, retained_calls, st
     return record
 
 
-def evidence_rows(source, corpus, state=None, spans=None):
+def evidence_rows(source, corpus, state=None, spans=None, stock=None):
     pin = source.read(REFERENCE + 'revision.txt').decode().strip()
     if json.loads(corpus.read('summary.json'))['commit'] != pin:
         raise ValueError('The source release and proof corpus have different original revisions')
@@ -276,9 +330,11 @@ def evidence_rows(source, corpus, state=None, spans=None):
             attempt = archived_attempt(prefix)
             context = dict(profile=profile['profile'], status=attempt['status'], entry_files='|'.join(roots),
                            runs=prefix, archived_attempts=[attempt])
+            listed_attempts.add(prefix)
             for file in roots:
                 profiles[file].append(context)
 
+    local_attempts = unobserved_local_calls(source, corpus, coverage, retained_calls, listed_attempts, stock)
     evidence_groups = (failures, gaps, unplaced, source_errors, generators, original_native, whole_file_errors, retained_calls,
                        typing_candidates, window_receipts)
     for evidence in evidence_groups:
@@ -322,6 +378,8 @@ def evidence_rows(source, corpus, state=None, spans=None):
             bindings = [binding_evidence(*position) for position in sorted(positions.get((file, start, end), ()))]
             if bindings:
                 call['original_binding_positions'] = bindings
+            if missed := local_attempts.get((file, start)):
+                call['unobserved_local_attempts'] = missed
             outer_name = site['enclosing_bindings'].split('/', 1)[0]
             outer = [dict(binding_evidence(line, column, name), original_binding_range=[first, last])
                      for first, last, line, column, name in sorted(enclosing.get((file, outer_name), ()))
@@ -355,12 +413,13 @@ if __name__ == '__main__':
     parser.add_argument('--source', required=True, type=Path)
     parser.add_argument('--corpus', required=True, type=Path)
     parser.add_argument('--state', type=Path, help='restored checkpoint to verify exact runtime modules')
+    parser.add_argument('--stock', type=Path, help='pinned original tree for validating local attempt positions')
     parser.add_argument('--spans', type=Path, help='original parser spans for linking retained calls to archived bindings')
     parser.add_argument('--file', help='emit the evidence for one original file')
     args = parser.parse_args()
     count = 0
     with ZipFile(args.source) as source, ZipFile(args.corpus) as corpus:
-        for row in evidence_rows(source, corpus, args.state, args.spans):
+        for row in evidence_rows(source, corpus, args.state, args.spans, args.stock):
             if args.file is None or args.file == row['file']:
                 print(json.dumps(row, sort_keys=True))
                 count += 1
