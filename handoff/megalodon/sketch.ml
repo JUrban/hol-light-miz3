@@ -10,6 +10,77 @@ let children = list "children"
 let before node = term "goal" (field "before" node)
 let kind = text "kind"
 
+let rec conjuncts term more = match term with
+  | App (App (Const ("/\\",_),left),right) -> conjuncts left (conjuncts right more)
+  | _ -> term :: more
+
+let rec universal_parameters = function
+  | App (Const ("!",_),Lam (_,ty,body)) ->
+      let parameters,body = universal_parameters body in ty :: parameters,body
+  | body -> [],body
+
+let finite_type_theorems source_type constructors induction recursion =
+  (* Induction gives exhaustiveness, and arbitrary constructor results in recursion give distinctness. *)
+  let predicate_cases = List.map (fun constructor -> App (Bound 0,Const (constructor,source_type))) constructors in
+  let induction_matches = match induction with
+    | { hyps = []; concl = App (Const ("!",_),Lam (_,predicate_type,
+        App (App (Const ("==>",_),premises),App (Const ("!",_),Lam (_,ty,App (Bound 1,Bound 0)))))) } ->
+        predicate_type = fun_ty source_type bool_ty && ty = source_type && conjuncts premises [] = predicate_cases
+    | _ -> false in
+  let recursion_matches = match recursion.hyps,universal_parameters recursion.concl with
+    | [], ((result_type :: _ as parameters),App (Const ("?",_),Lam (_,fn_type,body))) ->
+        let count = List.length constructors in
+        let equations = List.mapi (fun i constructor ->
+          Some (result_type,App (Bound 0,Const (constructor,source_type)),Bound (count - i))) constructors in
+        List.length parameters = count && List.for_all ((=) result_type) parameters &&
+        fn_type = fun_ty source_type result_type && List.map dest_eq (conjuncts body []) = equations
+    | _ -> false in
+  induction_matches && recursion_matches
+
+let register_finite_types (reg : Registry.t) (export : Hol.export) valid_name =
+  let theorem_hashes = Hashtbl.create (List.length export.theorems) in
+  List.iter (fun (theorem : Hol.thm_record) -> Hashtbl.replace theorem_hashes theorem.hash theorem.seq) export.theorems;
+  let register record =
+    let spec = text "spec" record in
+    match String.split_on_char '=' spec with
+    | [name;alternatives] ->
+        let name = String.trim name in
+        let constructors = List.map String.trim (String.split_on_char '|' alternatives) in
+        let source_type = TyApp (name,[]) in
+        let carrier = "hol_" ^ name in
+        let values = List.mapi (fun index constructor -> constructor,carrier ^ "_" ^ constructor,Mg.Num index) constructors in
+        let known_constructor constructor =
+          List.assoc_opt constructor export.constants = Some source_type &&
+          Registry.find_const reg constructor source_type = None in
+        let exact_inductive_type = List.assoc_opt name export.type_constructors = Some 0 &&
+          (match Hashtbl.find_opt theorem_hashes (text "induction_hash" record),
+                 Hashtbl.find_opt theorem_hashes (text "recursion_hash" record) with
+           | Some induction,Some recursion -> finite_type_theorems source_type constructors induction recursion
+           | _ -> false) in
+        let distinct_constructors = List.length constructors = List.length (List.sort_uniq String.compare constructors) in
+        let available_names = not (Mg.is_reserved carrier) &&
+          List.for_all (fun (_,target,_) -> not (Mg.is_reserved target)) values in
+        if exact_inductive_type && valid_name name && not (Hashtbl.mem reg.types name) && distinct_constructors &&
+           List.for_all (fun constructor -> valid_name constructor && known_constructor constructor) constructors && available_names then begin
+          Hashtbl.add reg.types name
+            { t_hol = name; t_arity = 0; t_carrier = Mg.Cst carrier; t_class = "native_isomorphism";
+              t_status = "auto"; t_bridge = ""; t_module = "auto"; t_notes = "finite nullary datatype" };
+          List.iter (fun (constructor,target,_) ->
+            let entry : Registry.const_entry = {
+              c_hol = constructor; c_scheme = source_type; c_args = []; c_result = Registry.RSet;
+              c_template = Mg.Cst target; c_class = "native_isomorphism"; c_status = "auto";
+              c_bridge = ""; c_notes = "finite datatype constructor"; c_source = "auto"; c_override = None } in
+            let entries = Option.value (Hashtbl.find_opt reg.consts constructor) ~default:[] in
+            Hashtbl.replace reg.consts constructor (entries @ [entry]);
+            Hashtbl.replace Mg.sig_names target ()) values;
+          Hashtbl.replace Mg.sig_names carrier ();
+          let definitions = List.map (fun (_,target,value) -> target,value) values in
+          let declaration = name ^ " = " ^ String.concat " | " constructors in
+          Some (declaration,(carrier,Mg.SetEnum (List.map snd definitions)) :: definitions)
+        end else None
+    | _ -> None in
+  List.filter_map register export.inductive_types
+
 exception Missing_step of string
 let missing reason = raise (Missing_step reason)
 
@@ -75,8 +146,21 @@ let rec rename scope = function
   | App (f,x) -> App (rename scope f,rename scope x)
   | term -> term
 
+let rec omit_vacuous_local_types known = function
+  | App ((Const ("!",_) as quantifier),Lam (name,ty,body)) ->
+      let body = omit_vacuous_local_types known body in
+      (* HOL types are inhabited, so an unused universal needs no carrier in the sketch. *)
+      if List.exists (fun name -> not (List.mem_assoc name known)) (Hol.tyvars_of_ty ty) &&
+         not (Hol.occurs_bound 0 body) then Hol.lift (-1) 1 body
+      else App (quantifier,Lam (name,ty,body))
+  | App (fn,arg) -> App (omit_vacuous_local_types known fn,omit_vacuous_local_types known arg)
+  | Lam (name,ty,body) -> Lam (name,ty,omit_vacuous_local_types known body)
+  | term -> term
+
 let elaborate ?(rewrite=true) st scope tm view =
   ignore (Hol.type_of [] tm);
+  let tm = if List.exists (fun name -> not (List.mem_assoc name st.ctx.tyvar_names)) (Hol.tyvars_of_tm tm)
+    then omit_vacuous_local_types st.ctx.tyvar_names tm else tm in
   List.iter (fun name ->
     if not (List.mem_assoc name st.ctx.tyvar_names) then
       Elab.unsupported "proof-local type variable %s has no carrier in the theorem" name)
