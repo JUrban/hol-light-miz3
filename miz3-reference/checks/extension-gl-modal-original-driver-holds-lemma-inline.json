@@ -1,0 +1,16 @@
+{
+  "files": {
+    "GL/modal.ml": "62a3eae6a61f4238d50190ec3e8ee92270cf753239334301e185e1fea1c6a1ce"
+  },
+  "loads": [
+    "GL/modal.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_loading_driver": "GL/make.ml",
+  "shared_needs_in_order": [
+    "Library/card.ml",
+    "Library/rstc.ml"
+  ],
+  "original_driver_prefix_sha256": "ec5ad933dccf9a8b42adbe6f4de1846e208326af044cfcda70380b6605f9bd06",
+  "original_driver_prefix_bytes": 474
+}

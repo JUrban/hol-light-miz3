@@ -135,7 +135,7 @@ Examples/lucas_lehmer.ml	18	5080	45
 wf.ml	29	5006	47
 IEEE/common.hl	23	4696	47
 Library/floor.ml	100	4630	62
-GL/modal.ml	19	4616	84
+GL/modal.ml	20	4616	84
 Examples/reduct.ml	32	4606	64
 Examples/inverse_bug_puzzle_tac.ml	28	4593	57
 arith.ml	249	4457	27

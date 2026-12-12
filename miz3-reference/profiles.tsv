@@ -144,7 +144,7 @@ Multivariate/tarski	selected bindings checked	Multivariate/tarski.ml	runs/tarski
 100/cayley_hamilton	selected bindings checked	100/cayley_hamilton.ml	runs/geometry-complexes/2840a4279e5d100a9ad9/
 Multivariate/cvectors	selected bindings checked	Multivariate/cvectors.ml	runs/cvectors-early-prefix/e3d261d95808d4052503/|runs/cvectors-remaining-prefix/1c58a3fae162c977331e/|runs/cvectors-retries/04e2994f470517cf1f1e/|runs/geometry-complexes/198347ab4d43fd56bf07/
 100/polyhedron	selected bindings checked	100/polyhedron.ml	runs/geometry-polytope/469ffc473820c1cc626e/
-100/platonic	selected bindings partial	100/platonic.ml	runs/polyhedral-original-context/e7bcc933454599032d48/|runs/platonic-original-eager-local-proofs/cd9e807a8d1316593ce5/|runs/100-platonic-original-prerequisites-cramer-original-prefix/45da06f921534b40eaa2/|runs/platonic-compact-cramer-complete/checked-original-tactic/
+100/platonic	selected bindings partial	100/platonic.ml	runs/100-platonic-original-prerequisites-cramer-original-prefix/45da06f921534b40eaa2/|runs/platonic-compact-cramer-complete/checked-original-tactic/|runs/platonic-original-eager-local-proofs/cd9e807a8d1316593ce5/|runs/polyhedral-original-context/e7bcc933454599032d48/
 Quaternions/make	selected bindings checked	Quaternions/make.ml	runs/quaternions/1281530de4b439e6b1bf/
 Geometric_Algebra/make	selected bindings partial	Geometric_Algebra/make.ml	runs/geometric-algebra-driver/3bc1b698e28c417bd0d0/
 100/cubedissection	selected bindings partial	100/cubedissection.ml	runs/100-cubedissection-original-prerequisites-coherent-runtime/37e6af77707ea87b505e/|runs/cubedissection-checker-first-integration/selected-original-proofs/
@@ -162,7 +162,7 @@ Examples/vitali	selected bindings checked	Examples/vitali.ml	runs/repair-wave-21
 100/circle	selected bindings checked	100/circle.ml	runs/circle-archives/0167877ea04d3de85789/|runs/geometry-measure/0167877ea04d3de85789/
 Examples/digit_serial_methods	selected bindings checked	Examples/digit_serial_methods.ml	runs/repair-wave-213-shared-realanalysis/72dfb32c3f6d7b34c437/|runs/repair-wave-264-parameterized-theorem-rules/23f4b4494448b24359a7/
 100/descartes	selected bindings partial	100/descartes.ml	runs/repair-wave-213-shared-realanalysis/138a28988b712f1738fc/
-Multivariate/geom	selected bindings checked	Multivariate/geom.ml	runs/repair-wave-264-parameterized-theorem-rules/b66a354765c31c6e69bc/|runs/geom-original-retained-proofs/21ffe19303657c11de72/
+Multivariate/geom	selected bindings checked	Multivariate/geom.ml	runs/geom-original-retained-proofs/21ffe19303657c11de72/|runs/repair-wave-264-parameterized-theorem-rules/b66a354765c31c6e69bc/
 100/isosceles	selected bindings checked	100/isosceles.ml	runs/isosceles-original-context/d791ab785f4168a49037/
 Examples/brunn_minkowski	selected bindings checked	Examples/brunn_minkowski.ml	runs/repair-wave-213-shared-realanalysis/fc2a99ad0fe1ea474f45/
 100/morley	selected bindings checked	100/morley.ml	runs/morley-checker-first-original-context/selected-original-proofs/|runs/morley-original-postload-independent-restores-compact-plain-ocaml-checker-first-typed-values/original-direct-restores/|runs/morley-original-postload-independent-restores-compact-plain-ocaml-checker-first/original-direct-restores/|runs/morley-original-postload-independent-restores-compact-plain-ocaml/original-direct-restores/
@@ -334,7 +334,7 @@ source/IEEE/float.hl	loaded as dependency	IEEE/float.hl
 source/Rqe/inferpsign.ml	loaded as dependency	Rqe/inferpsign.ml	
 source/Formal_ineqs/trig/sin_cos.hl	loaded as dependency	Formal_ineqs/trig/sin_cos.hl	
 source/Quaternions/qnormalizer.hl	selected bindings checked	Quaternions/qnormalizer.hl	runs/quaternion-normalizer-original-local-proofs/528bed1a05516ad80c94/|runs/quaternion-normalizer-typed-local-proofs/528bed1a05516ad80c94/
-source/GL/modal.ml	loaded as dependency	GL/modal.ml	
+source/GL/modal.ml	selected bindings checked	GL/modal.ml	runs/gl-modal-original-driver-holds-lemma/887d9ecbfc12e501cab3/
 source/UnitTests/printer_tests.ml	checked	UnitTests/printer_tests.ml	runs/repair-wave-24-source-UnitTests-printer_tests.ml/4dc88371ab271f793328/
 source/Proofrecording/diffs/thm.ml	HOL implementation or alternate kernel	Proofrecording/diffs/thm.ml	
 source/Boyer_Moore/environment.ml	loaded as dependency	Boyer_Moore/environment.ml	
@@ -486,7 +486,7 @@ source/Multivariate/misc.ml	selected bindings checked	Multivariate/misc.ml	runs/
 source/GL/tests.ml	upstream source error reproduced	GL/make.ml|GL/tests.ml	runs/repair-wave-231-peano-and-modal-sources/8d0eea610942be29f53d/|runs/repair-wave-237-modal-counterexample/8d0eea610942be29f53d/|runs/repair-wave-243-modal-interactive-phrases/8d0eea610942be29f53d/
 source/Tutorial/Real_analysis.ml	selected bindings checked	Tutorial/Real_analysis.ml	runs/repair-wave-245-nested-initial-needs/59aec7d9729a894c602f/
 source/Tutorial/Linking_external_tools.ml	selected bindings checked	Tutorial/Linking_external_tools.ml	runs/repair-wave-157-remaining-tutorial/0ef32db26b0f8472360b/|runs/repair-wave-245-nested-initial-needs/07414b0c523d17169dc4/
-source/Complex/complexnumbers.ml	selected bindings checked	Complex/complexnumbers.ml	runs/repair-wave-356-classical-analysis-witnesses/witnesses/|runs/complex-complexnumbers-original-prerequisites-retained-complex-ring-initializers/d6d1f35d4cccda55ba2b/
+source/Complex/complexnumbers.ml	selected bindings checked	Complex/complexnumbers.ml	runs/complex-complexnumbers-original-prerequisites-retained-complex-ring-initializers/d6d1f35d4cccda55ba2b/|runs/repair-wave-356-classical-analysis-witnesses/witnesses/
 source/Complex/cpoly.ml	loaded as dependency	Complex/cpoly.ml	
 source/Complex/complex_transc.ml	loaded as dependency	Complex/complex_transc.ml	
 source/miz3/Samples/irrat2.ml	checked	miz3/Samples/irrat2.ml	runs/repair-wave-37-native-samples/17ff831971afec0fa653/|runs/repair-wave-41-irrat2/17ff831971afec0fa653/

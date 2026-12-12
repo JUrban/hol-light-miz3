@@ -12043,6 +12043,7 @@ GL/modal.ml	@binding:GL/modal.ml:323:4:BISIMILAR_VALID:0	b99d4d0b21930b6e13157a2
 GL/modal.ml	@binding:GL/modal.ml:32:4:form_CASES:0	d72310826fce9f606f05a4a28cc1529d1ff048d3812149e324421a877d8e6b8f	unknown	0	
 GL/modal.ml	@binding:GL/modal.ml:33:4:form_DISTINCT:0	d9a3d754cc36e5d82864c8b29410a5a2d6e5f0363739ba9a305b4aa56c02dbd5	unknown	0	
 GL/modal.ml	@binding:GL/modal.ml:34:4:form_INJ:0	2e74487993bd3492999ef9603fb101b7df8fb985b94a379af6237fcf9659357f	unknown	0	
+GL/modal.ml	@binding:GL/modal.ml:41:12:__miz3_local_1702:0	28f5b5788aa10e64f170796e2c631846bd3189f2b83e1ae64a1e8b6a9f726f8a	exporter_recorded	0	runs/gl-modal-original-driver-holds-lemma/887d9ecbfc12e501cab3/proofs/34892fee145bfa4f97262e5cf477d0d6.exported.tsv
 GL/modal.ml	@binding:GL/modal.ml:74:4:HOLDS_FORALL_LEMMA:0	dc842a232204006c83ddd36afdf237e0a8b53121dbcf6f831d0fdd90d129fff4	unknown	0	
 GL/modal.ml	@binding:GL/modal.ml:91:4:MODAL_TRANS:0	bfe464601ddb98f83be823e11cae46b469f9f14dc4a9f2db49b28811674d4f16	unknown	0	
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1012:4:INNER_MVBASIS:0	eed59031ee82fa40c18e5d871e0f1ea2a38f95d1e52ac0cea924c9968633d0c7	archived_automatic	0	runs/geometric-algebra/9aa9c85a91ac1553dbc1/proofs/results.tsv

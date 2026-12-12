@@ -1,0 +1,27 @@
+{
+  "archive": "complex-complexnumbers-original-prerequisites-retained-complex-ring-initializers/archives/d6d1f35d4cccda55ba2b.zip",
+  "archive_sha256": "e2bb9bb88b581ecb77890b9dc3211f29271c3fbf72ed0f9f7dda509faf1a17c5",
+  "corpus_transcript": "runs/complex-complexnumbers-original-prerequisites-retained-complex-ring-initializers/d6d1f35d4cccda55ba2b/original.log",
+  "enclosing_binding": "SIMPLE_COMPLEX_ARITH",
+  "file": "Complex/complexnumbers.ml",
+  "literal_call": "prove(tm,SIMPLE_COMPLEX_ARITH_TAC)",
+  "ordinary_signature": "val SIMPLE_COMPLEX_ARITH : term -> thm = <fun>",
+  "original_range": [
+    4768,
+    4802
+  ],
+  "original_sha256": "05e66ffa20eb71d3a0eedda1530cd17e3cd29e21db7027e9c5f2e37386c3ce25",
+  "original_shared_needs": [
+    "Library/transc.ml"
+  ],
+  "reason": "The caller supplies the HOL term tm to the arithmetic decision procedure.",
+  "reproduction_phrases": [
+    "needs \"Library/transc.ml\";;",
+    "needs \"Complex/complexnumbers.ml\";;",
+    "SIMPLE_COMPLEX_ARITH;;"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 212,
+  "transcript_member": "original.log",
+  "transcript_sha256": "aae71bf88529ba98a210a395de2de13b6052caacb4374a19ff6be556e1dea5d9"
+}

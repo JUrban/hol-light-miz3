@@ -285,7 +285,7 @@ GL/gl.ml	140	0	0	0	0	0	140	0
 GL/k4lr.ml	130	0	0	0	0	0	130	0
 GL/make.ml	0	0	0	0	0	0	0	0
 GL/misc.ml	24	0	0	0	0	0	24	0
-GL/modal.ml	19	0	0	0	0	0	19	0
+GL/modal.ml	20	1	0	0	0	0	19	0
 GL/tests.ml	0	0	0	0	0	0	0	0
 Geometric_Algebra/geometricalgebra.ml	216	0	216	0	0	0	0	0
 Geometric_Algebra/make.ml	0	0	0	0	0	0	0	0

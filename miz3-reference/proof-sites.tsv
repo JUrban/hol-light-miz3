@@ -9818,7 +9818,7 @@ GL/misc.ml	9823	10545	HAS_SIZE_CHAR	checked call	@binding:GL/misc.ml:229:4:HAS_S
 GL/misc.ml	10567	10630	FINITE_CHAR	checked call	@binding:GL/misc.ml:248:4:FINITE_CHAR:0	2e56b0beb12fa4725a873904e7d98b5c0780fc1d71e11ea167ddaa2070f4c84b
 GL/misc.ml	10655	10730	COUNTABLE_CHAR	checked call	@binding:GL/misc.ml:252:4:COUNTABLE_CHAR:0	eff2ca931af58b596ff1dec86146c3da67303dcc44e8f9f5a2b7867f5a662eed
 GL/misc.ml	10757	10831	COUNTABLE_STRING	checked call	@binding:GL/misc.ml:256:4:COUNTABLE_STRING:0	7060ed97415739b1a07918cd1586dfe086dc744a61e21f7b346846061b2a9070
-GL/modal.ml	1702	1786	holds/pth	original call retained		aaaf61b5895a1db11223c67e535dbf36bc6819851ba83563c7e81f7d72a06f81
+GL/modal.ml	1702	1786	holds/pth	checked call	@binding:GL/modal.ml:41:12:__miz3_local_1702:0	aaaf61b5895a1db11223c67e535dbf36bc6819851ba83563c7e81f7d72a06f81
 GL/modal.ml	3008	3027	MODAL_RULE	original call retained		f153af9a171390f8db8c2888db9ec7e284a91a6e79a92dd1e57964481b272c07
 GL/modal.ml	3056	3346	HOLDS_FORALL_LEMMA	checked call	@binding:GL/modal.ml:74:4:HOLDS_FORALL_LEMMA:0	ec7886df5c82bec62134cd762ae809542c2d81c14d8357035e5a0b23ac2a66a7
 GL/modal.ml	3795	4022	MODAL_TRANS	checked call	@binding:GL/modal.ml:91:4:MODAL_TRANS:0	a7f6005401d2a7ea14b68de331701cc358095bea487dc6eb022da2e07f3cfbdb

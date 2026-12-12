@@ -132,9 +132,11 @@ let form_INJ = (Miz3_inline.theorem "@binding:GL/modal.ml:34:4:form_INJ:0" {miz|
 (* ------------------------------------------------------------------------- *)
 
 let holds =
-  let pth = prove
+  let pth = Miz3_inline.prove
     (`(!WP. P WP) <=> (!W R. P (W,R))`,
-     MATCH_ACCEPT_TAC FORALL_PAIR_THM) in
+     ("@binding:GL/modal.ml:41:12:__miz3_local_1702:0", {miz|parameter P be ?178417#?178416->bool;
+(forall WP. P WP) <=> (forall W R. P (W,R)) by MATCH_ACCEPT_TAC FORALL_PAIR_THM;
+|miz})) in
   (end_itlist CONJ o map (REWRITE_RULE[pth] o GEN_ALL) o CONJUNCTS o
    new_recursive_definition form_RECURSION)
   `(holds WR V False (w:W) <=> F) /\
