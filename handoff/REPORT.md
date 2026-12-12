@@ -172,6 +172,8 @@ Six early source files returned at their original HOL bootstrap positions with 3
 
 The original Classical Logic bootstrap returned after all 44 rewritten sequents matched. Three proof texts use compact citations of the parsed original tactics. Each passed the independent Miz3 reader. The portable early checker also replays `ind_defs.ml` at its original position. [Replay evidence](evidence/class-original-bootstrap-compact-replay.json) · [Early checker](evidence/pre-class-checker.zip)
 
+The Richter error examples matched all 36 phrases in the original interactive order. The rewritten proofs matched four complete HOL sequents, and all 18 intentional diagnostics matched byte for byte. [Phrase and diagnostic replay](evidence/richter-interactive-source-replay.zip) · [Portable runner](replay_richter_error_examples.py)
+
 ## Checkpoint reuse
 
 The working DMTCP images live under `/project/.git/miz3-recovery/dmtcp`. The exporter shares an ordinary image across runs with the same ordered original dependencies. Restoring the saved Metric prerequisites took 1.10 seconds in the timeout retry. The saved PNT prerequisites took 3.01 seconds to restore in the typing re-export. [Checkpoint setup in the importer manual](../miz3/HOL_IMPORT.md#run-the-remaining-hol-light-developments)

@@ -518,6 +518,37 @@ def prior_exact_binding_positions(ledger, pin, coverage):
     return positions
 
 
+def archived_richter_interactive_replay(source, corpus, pin, coverage):
+    member = REFERENCE + 'migration-evidence/richter-interactive-source-replay.zip'
+    if member not in source.NameToInfo:
+        return {}
+    file = 'RichterHilbertAxiomGeometry/error-checking.ml'
+    with ZipFile(BytesIO(source.read(member))) as archive:
+        record = json.loads(archive.read('interactive-replay.json'))
+        prefix = record['archived_run']
+        original = [line.split('\t') for line in archive.read('original/phrases.tsv').decode().splitlines()]
+        rewritten = [line.split('\t') for line in archive.read('rewritten/phrases.tsv').decode().splitlines()]
+        expected = corpus.read(prefix + 'stock-comparison/ordinary-phrases.tsv')
+        proofs = dict(line.split('\t') for line in archive.read('rewritten/embedded.tsv').decode().splitlines())
+        selected = {row['selector'] for row in table(corpus, 'source-proofs.tsv') if selector_file(row['selector']) == file}
+        failures = [(left[0], right[0]) for left, right in zip(original, rewritten) if left[1] == 'upstream exception']
+        if (archive.testzip() is not None or record['file'] != file or record['source_commit'] != pin or
+                record['original_source_sha256'] != coverage[file]['original_sha256'] or
+                record['rewritten_source_sha256'] != sha256(source.read('hol-light/' + file)).hexdigest() or
+                record['phrase_count'] != len(original) or archive.read('original/phrases.tsv') != expected or
+                [row[1:] for row in original] != [row[1:] for row in rewritten] or
+                [int(first) for first, _ in failures] != record['expected_exception_lines'] or
+                proofs != record['checked'] or proofs != dict.fromkeys(selected, 'checked') or
+                any(archive.read(f'original/{first}.txt') != archive.read(f'rewritten/{last}.txt')
+                    for first, last in failures) or
+                b'MIZ3_RICHTER_PHRASES_COMPLETE' not in archive.read('original/native.log').splitlines() or
+                b'MIZ3_INLINE_COMPLETE' not in archive.read('rewritten/native.log').splitlines()):
+            raise ValueError(f'Interactive phrase replay disagrees for {file}')
+    return {file: [dict(record, evidence=member,
+                        replay=['python3', 'handoff/replay_richter_error_examples.py', '--stock', 'STOCK',
+                                '--tree', 'EDITION', '--corpus', 'CORPUS', '--out', 'NEW_REPLAY'])]}
+
+
 def evidence_rows(source, corpus, state=None, spans=None, stock=None, evidence_spans=(), *, prior_evidence=None):
     pin = source.read(REFERENCE + 'revision.txt').decode().strip()
     if json.loads(corpus.read('summary.json'))['commit'] != pin:
@@ -579,6 +610,7 @@ def evidence_rows(source, corpus, state=None, spans=None, stock=None, evidence_s
     if positions or earlier_positions:
         for proof in table(corpus, 'proof-index.tsv'):
             checked.setdefault(proof['selector'], proof)
+    interactive_checks = archived_richter_interactive_replay(source, corpus, pin, coverage)
     by_position = selector_positions(checked)
     for member in sorted(source.NameToInfo):
         if member.startswith(evidence_path) and member.endswith('-runtime-generator.json'):
@@ -713,7 +745,8 @@ def evidence_rows(source, corpus, state=None, spans=None, stock=None, evidence_s
                    original_source_failures=ordinary_failures[file],
                    original_native_source_checks=original_native[file],
                    original_computed_examples=computed_examples[file],
-                   proof_generators=generators[file], retained_literal_calls=calls)
+                   proof_generators=generators[file], retained_literal_calls=calls,
+                   **({'original_interactive_source_checks': interactive_checks[file]} if file in interactive_checks else {}))
 
 
 if __name__ == '__main__':
