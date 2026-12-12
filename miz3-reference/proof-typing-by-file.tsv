@@ -151,7 +151,6 @@ Examples/gcdrecurrence.ml	15	3776	31
 real.ml	329	3627	34
 Library/binomial.ml	31	3591	44
 Library/word_automata.ml	18	3581	49
-Library/isum.ml	96	3579	72
 Multivariate/complexes.ml	310	3529	64
 RichterHilbertAxiomGeometry/HilbertAxiom_read.ml	156	3519	66
 100/two_squares.ml	20	3443	54
@@ -208,7 +207,6 @@ Multivariate/gamma.ml	92	1429	91
 int.ml	501	1421	45
 Examples/vitali.ml	1	1404	36
 Multivariate/polytope.ml	352	1384	43
-Library/rstc.ml	119	1344	28
 calc_num.ml	28	1297	20
 Multivariate/specialtopologies.ml	45	1289	29
 Permutation/qsort.ml	10	1271	39
@@ -298,6 +296,7 @@ realarith.ml	37	322	17
 Jordan/num_ext_nabs.ml	8	309	14
 Tutorial/Inductive_definitions.ml	5	306	24
 100/feuerbach.ml	4	300	7
+Library/isum.ml	96	283	12
 nums.ml	12	283	23
 EC/xzprojective.ml	8	276	1
 RichterHilbertAxiomGeometry/UniversalPropCartProd.ml	15	271	26
@@ -330,6 +329,7 @@ Examples/solovay.ml	19	147	20
 IEEE/ieee_thms.hl	32	132	22
 EC/montgomery.ml	16	124	4
 Tutorial/Changing_proof_style.ml	1	121	4
+Library/rstc.ml	119	119	4
 UnitTests/basic_tests.ml	9	114	12
 Library/rabin_test.ml	17	110	13
 Tutorial/Propositional_logic.ml	2	97	35

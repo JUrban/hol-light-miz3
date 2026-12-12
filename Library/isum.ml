@@ -4,283 +4,41 @@
 
 let ISUM_SUPPORT = Miz3_inline.prove
  (`!f s. isum (support (+) f s) f = isum s f`,
-  ("@binding:Library/isum.ml:5:4:ISUM_SUPPORT:0", {miz|!(f:?142951->int) (s:?142951->bool).
-    (isum:(?142951->bool)->(?142951->int)->int)
-    ((support:(int->int->int)->(?142951->int)->(?142951->bool)->?142951->bool)
-     (int_add:int->int->int)
-     (f:?142951->int)
-    (s:?142951->bool))
-    (f:?142951->int) =
-    (isum:(?142951->bool)->(?142951->int)->int) (s:?142951->bool)
-    (f:?142951->int) [1] by REWRITE_TAC [isum; ITERATE_SUPPORT];
+  ("@binding:Library/isum.ml:5:4:ISUM_SUPPORT:0", {miz|!(f:?142951->int) s. (isum (support (+) f s) f = isum s f) by REWRITE_TAC [isum; ITERATE_SUPPORT];
 |miz}));;
 
 let int_isum = Miz3_inline.prove
  (`!f:A->int s. real_of_int(isum s f) = sum s (\x. real_of_int(f x))`,
-  ("@binding:Library/isum.ml:9:4:int_isum:0", {miz|!(f:A->int) (s:A->bool).
-    (real_of_int:int->real)
-    ((isum:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int)) =
-    (sum:(A->bool)->(A->real)->real) (s:A->bool)
-    (\(x:A). (real_of_int:int->real) ((f:A->int) (x:A))) [1]
-proof
-  !(s:A->bool) (f:A->int).
-      (real_of_int:int->real)
-      ((isum:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int)) =
-      (sum:(A->bool)->(A->real)->real) (s:A->bool)
-      (\(x:A). (real_of_int:int->real) ((f:A->int) (x:A))) [2]
-  proof
-    let s be A->bool;
-    let f be A->int;
-    {(x:A) | (x:A) IN (s:A->bool) /\
-             ~((real_of_int:int->real) ((f:A->int) (x:A)) =
-               (real_of_num:num->real)0)} =
-    {(x:A) | (x:A) IN (s:A->bool) /\
-             ~((f:A->int) (x:A) = (int_of_num:num->int)0)} [3]
-      by REWRITE_TAC [GSYM int_of_num_th; GSYM int_eq];
-    (support:(real->real->real)->(A->real)->(A->bool)->A->bool)
-    (real_add:real->real->real)
-    (\(x:A). (real_of_int:int->real) ((f:A->int) (x:A)))
-    (s:A->bool) =
-    (support:(int->int->int)->(A->int)->(A->bool)->A->bool)
-    (int_add:int->int->int)
-    (f:A->int)
-    (s:A->bool) [4]
-      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [support; NEUTRAL_REAL_ADD; NEUTRAL_INT_ADD]),3;
-    (FINITE:(A->bool)->bool)
-    ((support:(int->int->int)->(A->int)->(A->bool)->A->bool)
-     (int_add:int->int->int)
-     (f:A->int)
-    (s:A->bool))
-    ==> (real_of_int:int->real)
-        ((iterate:(int->int->int)->(A->bool)->(A->int)->int)
-         (int_add:int->int->int)
-         ((support:(int->int->int)->(A->int)->(A->bool)->A->bool)
-          (int_add:int->int->int)
-          (f:A->int)
-         (s:A->bool))
-        (f:A->int)) =
-        (if (T:bool)
-         then (iterate:(real->real->real)->(A->bool)->(A->real)->real)
-              (real_add:real->real->real)
-              ((support:(int->int->int)->(A->int)->(A->bool)->A->bool)
-               (int_add:int->int->int)
-               (f:A->int)
-              (s:A->bool))
-              (\(x:A). (real_of_int:int->real) ((f:A->int) (x:A)))
-         else (neutral:(real->real->real)->real)
-              (real_add:real->real->real)) [5]
-    proof
-      assume (FINITE:(A->bool)->bool)
-             ((support:(int->int->int)->(A->int)->(A->bool)->A->bool)
-             (int_add:int->int->int)
-             (f:A->int)
-             (s:A->bool)) [6];
-      (real_of_int:int->real)
-      ((neutral:(int->int->int)->int) (int_add:int->int->int)) =
-      (neutral:(real->real->real)->real) (real_add:real->real->real) /\
-      (!(x:A) (s:A->bool).
-           (real_of_int:int->real)
-           ((iterate:(int->int->int)->(A->bool)->(A->int)->int)
-            (int_add:int->int->int)
-            (s:A->bool)
-           (f:A->int)) =
-           (iterate:(real->real->real)->(A->bool)->(A->real)->real)
-           (real_add:real->real->real)
-           (s:A->bool)
-           (\(x:A). (real_of_int:int->real) ((f:A->int) (x:A))) /\
-           ~((x:A) IN (s:A->bool)) /\
-           (FINITE:(A->bool)->bool) (s:A->bool)
-           ==> (real_of_int:int->real)
-               ((int_add:int->int->int) ((f:A->int) (x:A))
-               ((iterate:(int->int->int)->(A->bool)->(A->int)->int)
-                (int_add:int->int->int)
-                (s:A->bool)
-               (f:A->int))) =
-               (real_add:real->real->real)
-               ((real_of_int:int->real) ((f:A->int) (x:A)))
-               ((iterate:(real->real->real)->(A->bool)->(A->real)->real)
-                (real_add:real->real->real)
-                (s:A->bool)
-               (\(x:A). (real_of_int:int->real) ((f:A->int) (x:A))))) [7]
-        by SIMP_TAC [NEUTRAL_INT_ADD; NEUTRAL_REAL_ADD; int_of_num_th; int_add_th];
-      (real_of_int:int->real)
-      ((iterate:(int->int->int)->(A->bool)->(A->int)->int)
-       (int_add:int->int->int)
-       {}
-      (f:A->int)) =
-      (iterate:(real->real->real)->(A->bool)->(A->real)->real)
-      (real_add:real->real->real)
-      {}
-      (\(x:A). (real_of_int:int->real) ((f:A->int) (x:A))) /\
-      (!(x:A) (s:A->bool).
-           (real_of_int:int->real)
-           ((iterate:(int->int->int)->(A->bool)->(A->int)->int)
-            (int_add:int->int->int)
-            (s:A->bool)
-           (f:A->int)) =
-           (iterate:(real->real->real)->(A->bool)->(A->real)->real)
-           (real_add:real->real->real)
-           (s:A->bool)
-           (\(x:A). (real_of_int:int->real) ((f:A->int) (x:A))) /\
-           ~((x:A) IN (s:A->bool)) /\
-           (FINITE:(A->bool)->bool) (s:A->bool)
-           ==> (real_of_int:int->real)
-               ((iterate:(int->int->int)->(A->bool)->(A->int)->int)
-                (int_add:int->int->int)
-                ((x:A) INSERT (s:A->bool))
-               (f:A->int)) =
-               (iterate:(real->real->real)->(A->bool)->(A->real)->real)
-               (real_add:real->real->real)
-               ((x:A) INSERT (s:A->bool))
-               (\(x:A). (real_of_int:int->real) ((f:A->int) (x:A)))) [8]
-        by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [ITERATE_CLAUSES; MONOIDAL_INT_ADD; MONOIDAL_REAL_ADD]),7;
-      !(s:A->bool).
-          (FINITE:(A->bool)->bool) (s:A->bool)
-          ==> (real_of_int:int->real)
-              ((iterate:(int->int->int)->(A->bool)->(A->int)->int)
-               (int_add:int->int->int)
-               (s:A->bool)
-              (f:A->int)) =
-              (iterate:(real->real->real)->(A->bool)->(A->real)->real)
-              (real_add:real->real->real)
-              (s:A->bool)
-              (\(x:A). (real_of_int:int->real) ((f:A->int) (x:A))) [9]
-        by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC FINITE_INDUCT_STRONG),8;
-      (FINITE:(A->bool)->bool)
-      ((support:(int->int->int)->(A->int)->(A->bool)->A->bool)
-       (int_add:int->int->int)
-       (f:A->int)
-      (s:A->bool))
-      ==> (real_of_int:int->real)
-          ((iterate:(int->int->int)->(A->bool)->(A->int)->int)
-           (int_add:int->int->int)
-           ((support:(int->int->int)->(A->int)->(A->bool)->A->bool)
-            (int_add:int->int->int)
-            (f:A->int)
-           (s:A->bool))
-          (f:A->int)) =
-          (iterate:(real->real->real)->(A->bool)->(A->real)->real)
-          (real_add:real->real->real)
-          ((support:(int->int->int)->(A->int)->(A->bool)->A->bool)
-           (int_add:int->int->int)
-           (f:A->int)
-          (s:A->bool))
-          (\(x:A). (real_of_int:int->real) ((f:A->int) (x:A))) [10]
-        by MIZ3_HOL_BRANCHES [] 1 (SPEC_TAC ((parse_term "support(+) (f:A->int) s"), (parse_term "s:A->bool"))),9;
-      (real_of_int:int->real)
-      ((iterate:(int->int->int)->(A->bool)->(A->int)->int)
-       (int_add:int->int->int)
-       ((support:(int->int->int)->(A->int)->(A->bool)->A->bool)
-        (int_add:int->int->int)
-        (f:A->int)
-       (s:A->bool))
-      (f:A->int)) =
-      (iterate:(real->real->real)->(A->bool)->(A->real)->real)
-      (real_add:real->real->real)
-      ((support:(int->int->int)->(A->int)->(A->bool)->A->bool)
-       (int_add:int->int->int)
-       (f:A->int)
-      (s:A->bool))
-      (\(x:A). (real_of_int:int->real) ((f:A->int) (x:A))) [11]
-        by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM MP_TAC),6,10;
-    qed
-      by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [NEUTRAL_REAL_ADD; NEUTRAL_INT_ADD; int_of_num_th]),6,11;
-    ~(FINITE:(A->bool)->bool)
-     ((support:(int->int->int)->(A->int)->(A->bool)->A->bool)
-      (int_add:int->int->int)
-      (f:A->int)
-     (s:A->bool))
-    ==> (real_of_int:int->real)
-        ((neutral:(int->int->int)->int) (int_add:int->int->int)) =
-        (if (F:bool)
-         then (iterate:(real->real->real)->(A->bool)->(A->real)->real)
-              (real_add:real->real->real)
-              ((support:(int->int->int)->(A->int)->(A->bool)->A->bool)
-               (int_add:int->int->int)
-               (f:A->int)
-              (s:A->bool))
-              (\(x:A). (real_of_int:int->real) ((f:A->int) (x:A)))
-         else (neutral:(real->real->real)->real)
-              (real_add:real->real->real)) [12]
-    proof
-      assume ~(FINITE:(A->bool)->bool)
-             ((support:(int->int->int)->(A->int)->(A->bool)->A->bool)
-             (int_add:int->int->int)
-             (f:A->int)
-             (s:A->bool)) [13];
-    qed
-      by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [NEUTRAL_REAL_ADD; NEUTRAL_INT_ADD; int_of_num_th]),13;
-    (real_of_int:int->real)
-    (if (FINITE:(A->bool)->bool)
-        ((support:(int->int->int)->(A->int)->(A->bool)->A->bool)
-         (int_add:int->int->int)
-         (f:A->int)
-        (s:A->bool))
-     then (iterate:(int->int->int)->(A->bool)->(A->int)->int)
-          (int_add:int->int->int)
-          ((support:(int->int->int)->(A->int)->(A->bool)->A->bool)
-           (int_add:int->int->int)
-           (f:A->int)
-          (s:A->bool))
-          (f:A->int)
-     else (neutral:(int->int->int)->int) (int_add:int->int->int)) =
-    (if (FINITE:(A->bool)->bool)
-        ((support:(int->int->int)->(A->int)->(A->bool)->A->bool)
-         (int_add:int->int->int)
-         (f:A->int)
-        (s:A->bool))
-     then (iterate:(real->real->real)->(A->bool)->(A->real)->real)
-          (real_add:real->real->real)
-          ((support:(int->int->int)->(A->int)->(A->bool)->A->bool)
-           (int_add:int->int->int)
-           (f:A->int)
-          (s:A->bool))
-          (\(x:A). (real_of_int:int->real) ((f:A->int) (x:A)))
-     else (neutral:(real->real->real)->real)
-          (real_add:real->real->real)) [14]
-      by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),5,12;
-    (real_of_int:int->real)
-    (if (FINITE:(A->bool)->bool)
-        ((support:(int->int->int)->(A->int)->(A->bool)->A->bool)
-         (int_add:int->int->int)
-         (f:A->int)
-        (s:A->bool))
-     then (iterate:(int->int->int)->(A->bool)->(A->int)->int)
-          (int_add:int->int->int)
-          ((support:(int->int->int)->(A->int)->(A->bool)->A->bool)
-           (int_add:int->int->int)
-           (f:A->int)
-          (s:A->bool))
-          (f:A->int)
-     else (neutral:(int->int->int)->int) (int_add:int->int->int)) =
-    (if (FINITE:(A->bool)->bool)
-        ((support:(real->real->real)->(A->real)->(A->bool)->A->bool)
-         (real_add:real->real->real)
-         (\(x:A). (real_of_int:int->real) ((f:A->int) (x:A)))
-        (s:A->bool))
-     then (iterate:(real->real->real)->(A->bool)->(A->real)->real)
-          (real_add:real->real->real)
-          ((support:(real->real->real)->(A->real)->(A->bool)->A->bool)
-           (real_add:real->real->real)
-           (\(x:A). (real_of_int:int->real) ((f:A->int) (x:A)))
-          (s:A->bool))
-          (\(x:A). (real_of_int:int->real) ((f:A->int) (x:A)))
-     else (neutral:(real->real->real)->real)
-          (real_add:real->real->real)) [15] by MIZ3_HOL_BRANCHES [] 2 (SUBGOAL_THEN
-  (parse_term "support(+) (\\x:A. real_of_int(f x)) s = support(+) f s")
-  SUBST1_TAC),4,14;
-    (real_of_int:int->real)
-    ((iterate:(int->int->int)->(A->bool)->(A->int)->int)
-     (int_add:int->int->int)
-     (s:A->bool)
-    (f:A->int)) =
-    (iterate:(real->real->real)->(A->bool)->(A->real)->real)
-    (real_add:real->real->real)
-    (s:A->bool)
-    (\(x:A). (real_of_int:int->real) ((f:A->int) (x:A))) [16]
-      by MIZ3_HOL_BRANCHES [] 1 (ONCE_REWRITE_TAC [ITERATE_EXPAND_CASES]),15;
-  qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [sum; isum]),16;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+  ("@binding:Library/isum.ml:9:4:int_isum:0", {miz|!(f:A->int) s. (real_of_int (isum s f) = sum s (\x. real_of_int (f x))) by then_
+  (then_
+     (then_
+        (then_
+           (then_
+              (then_
+                 (then_
+                    (thenl_
+                       (then_
+                          (then_
+                             (then_ (REPEAT GEN_TAC)
+                                (REWRITE_TAC [sum; isum]))
+                             (ONCE_REWRITE_TAC [ITERATE_EXPAND_CASES]))
+                          (SUBGOAL_THEN
+                             `support(+) (\x:A. real_of_int(f x)) s = support(+) f s`
+                             SUBST1_TAC))
+                       [then_
+                          (REWRITE_TAC
+                             [support; NEUTRAL_REAL_ADD; NEUTRAL_INT_ADD])
+                          (REWRITE_TAC [GSYM int_of_num_th; GSYM int_eq]);
+                       ALL_TAC]) COND_CASES_TAC)
+                 (ASM_REWRITE_TAC
+                    [NEUTRAL_REAL_ADD; NEUTRAL_INT_ADD; int_of_num_th]))
+              (POP_ASSUM MP_TAC))
+           (SPEC_TAC
+              (`support(+) (f:A->int) s`,
+                `s:A->bool`)))
+        (MATCH_MP_TAC FINITE_INDUCT_STRONG))
+     (SIMP_TAC [ITERATE_CLAUSES; MONOIDAL_INT_ADD; MONOIDAL_REAL_ADD]))
+  (SIMP_TAC [NEUTRAL_INT_ADD; NEUTRAL_REAL_ADD; int_of_num_th; int_add_th]);
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -296,38 +54,14 @@ let INT_OF_REAL_THM =
        if b then real_of_int x else real_of_int y`,
     ("@binding:Library/isum.ml:34:16:__miz3_local_1481:0", {miz|parameter b be bool;
 parameter x y be int;
-(real_of_int:int->real) (if (b:bool) then (x:int) else (y:int)) =
-(if (b:bool)
- then (real_of_int:int->real) (x:int)
- else (real_of_int:int->real) (y:int)) [1]
-proof
-  (b:bool)
-  ==> (real_of_int:int->real) (x:int) =
-      (if (T:bool)
-       then (real_of_int:int->real) (x:int)
-       else (real_of_int:int->real) (y:int)) [2]
-  proof
-    assume (b:bool) [3];
-  qed by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC []),3;
-  ~(b:bool)
-  ==> (real_of_int:int->real) (y:int) =
-      (if (F:bool)
-       then (real_of_int:int->real) (x:int)
-       else (real_of_int:int->real) (y:int)) [4]
-  proof
-    assume ~(b:bool) [5];
-  qed by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC []),5;
-qed by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),2,4;
+real_of_int (if b then x else y) =
+(if b then real_of_int x else real_of_int y) by then_ COND_CASES_TAC (REWRITE_TAC []);
 |miz}))
   and compose_th = Miz3_inline.prove
    (`(\x. real_of_int((f o g) x)) = (\x. real_of_int(f x)) o g`,
-    ("@binding:Library/isum.ml:38:19:__miz3_local_1636:0", {miz|parameter f be ?151800->int;
-parameter g be ?151795->?151800;
-(\(x:?151795).
-     (real_of_int:int->real)
-     (((f:?151800->int) o (g:?151795->?151800)) (x:?151795))) =
-(\(x:?151800). (real_of_int:int->real) ((f:?151800->int) (x:?151800))) o
-(g:?151795->?151800) [1] by REWRITE_TAC [o_DEF];
+    ("@binding:Library/isum.ml:38:19:__miz3_local_1636:0", {miz|parameter f be ?143044->int;
+parameter g be ?143039->?143044;
+(\x. real_of_int ((f o g) x)) = (\x. real_of_int (f x)) o g by REWRITE_TAC [o_DEF];
 |miz})) in
   let thlist = map GSYM
    [int_eq; int_le; int_lt; int_ge; int_gt;
@@ -377,878 +111,439 @@ parameter g be ?151795->?151800;
 (* Apply it in all the cases where it works.                                 *)
 (* ------------------------------------------------------------------------- *)
 
-let CARD_EQ_ISUM = (Miz3_inline.theorem "@binding:Library/isum.ml:89:4:CARD_EQ_ISUM:0" {miz|!(s:A->bool).
-    (FINITE:(A->bool)->bool) (s:A->bool)
-    ==> (int_of_num:num->int)((CARD:(A->bool)->num) (s:A->bool)) =
-        (isum:(A->bool)->(A->int)->int) (s:A->bool)
-        (\(x:A). (int_of_num:num->int)1) [1] by ACCEPT_TAC (INT_OF_REAL_THM CARD_EQ_SUM);
+let CARD_EQ_ISUM = (Miz3_inline.theorem "@binding:Library/isum.ml:89:4:CARD_EQ_ISUM:0" {miz|(!(s :A->bool).
+ FINITE s ==> (int_of_num (CARD s)) = isum s (\x. (int_of_num 1))) [1] by ACCEPT_TAC (INT_OF_REAL_THM CARD_EQ_SUM);
 |miz});;
-let INT_SUB_POW = (Miz3_inline.theorem "@binding:Library/isum.ml:90:4:INT_SUB_POW:0" {miz|!(x:int) (y:int) (n:num).
-    1 <= (n:num)
-    ==> (int_sub:int->int->int)
-        ((int_pow:int->num->int) (x:int) (n:num))
-        ((int_pow:int->num->int) (y:int) (n:num)) =
-        (int_mul:int->int->int)
-        ((int_sub:int->int->int) (x:int) (y:int))
-        ((isum:(num->bool)->(num->int)->int) (0..(n:num) - 1)
-        (\(i:num).
-             (int_mul:int->int->int)
-             ((int_pow:int->num->int) (x:int) (i:num))
-             ((int_pow:int->num->int) (y:int) ((n:num) - 1 - (i:num))))) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SUB_POW);
+let INT_SUB_POW = (Miz3_inline.theorem "@binding:Library/isum.ml:90:4:INT_SUB_POW:0" {miz|!x y n.
+    1 <= n
+    ==> int_sub (int_pow x n) (int_pow y n) =
+        int_mul (int_sub x y)
+        (isum (0..n - 1)
+        (\i. int_mul (int_pow x i) (int_pow y (n - 1 - i)))) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_SUB_POW);
 |miz});;
-let ISUM_0 = (Miz3_inline.theorem "@binding:Library/isum.ml:91:4:ISUM_0:0" {miz|!(s:A->bool).
-    (isum:(A->bool)->(A->int)->int) (s:A->bool)
-    (\(n:A). (int_of_num:num->int)0) =
-    (int_of_num:num->int)0 [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_0);
+let ISUM_0 = (Miz3_inline.theorem "@binding:Library/isum.ml:91:4:ISUM_0:0" {miz|(!(s :A->bool). isum s (\n. (int_of_num 0)) = (int_of_num 0)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_0);
 |miz});;
-let ISUM_ABS = (Miz3_inline.theorem "@binding:Library/isum.ml:92:4:ISUM_ABS:0" {miz|!(f:A->int) (s:A->bool).
-    (FINITE:(A->bool)->bool) (s:A->bool)
-    ==> (int_le:int->int->bool)
-        ((int_abs:int->int)
-        ((isum:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int)))
-        ((isum:(A->bool)->(A->int)->int) (s:A->bool)
-        (\(x:A). (int_abs:int->int) ((f:A->int) (x:A)))) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_ABS);
+let ISUM_ABS = (Miz3_inline.theorem "@binding:Library/isum.ml:92:4:ISUM_ABS:0" {miz|!f (s :A->bool).
+    FINITE (s :A->bool)
+    ==> int_le (int_abs (isum (s :A->bool) f))
+        (isum (s :A->bool) (\x. int_abs (f x))) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_ABS);
 |miz});;
-let ISUM_ABS_BOUND = (Miz3_inline.theorem "@binding:Library/isum.ml:93:4:ISUM_ABS_BOUND:0" {miz|!(s:A->bool) (f:A->int) (b:int).
-    (FINITE:(A->bool)->bool) (s:A->bool) /\
-    (!(x:A).
-         (x:A) IN (s:A->bool)
-         ==> (int_le:int->int->bool)
-             ((int_abs:int->int) ((f:A->int) (x:A)))
-             (b:int))
-    ==> (int_le:int->int->bool)
-        ((int_abs:int->int)
-        ((isum:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int)))
-        ((int_mul:int->int->int)
-         ((int_of_num:num->int)((CARD:(A->bool)->num) (s:A->bool)))
-        (b:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_ABS_BOUND);
+let ISUM_ABS_BOUND = (Miz3_inline.theorem "@binding:Library/isum.ml:93:4:ISUM_ABS_BOUND:0" {miz|(!(s :A->bool).
+ !f b.
+     FINITE s /\ (!x. x IN s ==> int_le (int_abs (f x)) b)
+     ==> int_le (int_abs (isum s f)) (int_mul (int_of_num (CARD s)) b)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_ABS_BOUND);
 |miz});;
-let ISUM_ABS_LE = (Miz3_inline.theorem "@binding:Library/isum.ml:94:4:ISUM_ABS_LE:0" {miz|!(f:A->int) (g:A->int) (s:A->bool).
-    (FINITE:(A->bool)->bool) (s:A->bool) /\
-    (!(x:A).
-         (x:A) IN (s:A->bool)
-         ==> (int_le:int->int->bool)
-             ((int_abs:int->int) ((f:A->int) (x:A)))
-             ((g:A->int) (x:A)))
-    ==> (int_le:int->int->bool)
-        ((int_abs:int->int)
-        ((isum:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int)))
-        ((isum:(A->bool)->(A->int)->int) (s:A->bool) (g:A->int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_ABS_LE);
+let ISUM_ABS_LE = (Miz3_inline.theorem "@binding:Library/isum.ml:94:4:ISUM_ABS_LE:0" {miz|!f g (s :A->bool).
+    FINITE (s :A->bool) /\
+    (!x. x IN (s :A->bool) ==> int_le (int_abs (f x)) (g x))
+    ==> int_le (int_abs (isum (s :A->bool) f)) (isum (s :A->bool) g) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_ABS_LE);
 |miz});;
-let ISUM_ABS_NUMSEG = (Miz3_inline.theorem "@binding:Library/isum.ml:95:4:ISUM_ABS_NUMSEG:0" {miz|!(f:num->int) (m:num) (n:num).
-    (int_le:int->int->bool)
-    ((int_abs:int->int)
-    ((isum:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-    (f:num->int)))
-    ((isum:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-    (\(i:num). (int_abs:int->int) ((f:num->int) (i:num)))) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_ABS_NUMSEG);
+let ISUM_ABS_NUMSEG = (Miz3_inline.theorem "@binding:Library/isum.ml:95:4:ISUM_ABS_NUMSEG:0" {miz|!f m n.
+    int_le (int_abs (isum (m..n) f)) (isum (m..n) (\i. int_abs (f i))) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_ABS_NUMSEG);
 |miz});;
-let ISUM_ADD = (Miz3_inline.theorem "@binding:Library/isum.ml:96:4:ISUM_ADD:0" {miz|!(f:A->int) (g:A->int) (s:A->bool).
-    (FINITE:(A->bool)->bool) (s:A->bool)
-    ==> (isum:(A->bool)->(A->int)->int) (s:A->bool)
-        (\(x:A).
-             (int_add:int->int->int) ((f:A->int) (x:A))
-             ((g:A->int) (x:A))) =
-        (int_add:int->int->int)
-        ((isum:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int))
-        ((isum:(A->bool)->(A->int)->int) (s:A->bool) (g:A->int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_ADD);
+let ISUM_ADD = (Miz3_inline.theorem "@binding:Library/isum.ml:96:4:ISUM_ADD:0" {miz|!f g (s :A->bool).
+    FINITE (s :A->bool)
+    ==> isum (s :A->bool) (\x. int_add (f x) (g x)) =
+        int_add (isum (s :A->bool) f) (isum (s :A->bool) g) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_ADD);
 |miz});;
-let ISUM_ADD_NUMSEG = (Miz3_inline.theorem "@binding:Library/isum.ml:97:4:ISUM_ADD_NUMSEG:0" {miz|!(f:num->int) (g:num->int) (m:num) (n:num).
-    (isum:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-    (\(i:num).
-         (int_add:int->int->int) ((f:num->int) (i:num))
-         ((g:num->int) (i:num))) =
-    (int_add:int->int->int)
-    ((isum:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-    (f:num->int))
-    ((isum:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-    (g:num->int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_ADD_NUMSEG);
+let ISUM_ADD_NUMSEG = (Miz3_inline.theorem "@binding:Library/isum.ml:97:4:ISUM_ADD_NUMSEG:0" {miz|!f g m n.
+    isum (m..n) (\i. int_add (f i) (g i)) =
+    int_add (isum (m..n) f) (isum (m..n) g) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_ADD_NUMSEG);
 |miz});;
-let ISUM_ADD_SPLIT = (Miz3_inline.theorem "@binding:Library/isum.ml:98:4:ISUM_ADD_SPLIT:0" {miz|!(f:num->int) (m:num) (n:num) (p:num).
-    (m:num) <= (n:num) + 1
-    ==> (isum:(num->bool)->(num->int)->int)
-        ((m:num)..(n:num) + (p:num))
-        (f:num->int) =
-        (int_add:int->int->int)
-        ((isum:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-        (f:num->int))
-        ((isum:(num->bool)->(num->int)->int)
-         ((n:num) + 1..(n:num) + (p:num))
-        (f:num->int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_ADD_SPLIT);
+let ISUM_ADD_SPLIT = (Miz3_inline.theorem "@binding:Library/isum.ml:98:4:ISUM_ADD_SPLIT:0" {miz|!f m n p.
+    m <= n + 1
+    ==> isum (m..n + p) f =
+        int_add (isum (m..n) f) (isum (n + 1..n + p) f) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_ADD_SPLIT);
 |miz});;
-let ISUM_BIJECTION = (Miz3_inline.theorem "@binding:Library/isum.ml:99:4:ISUM_BIJECTION:0" {miz|!(f:A->int) (p:A->A) (s:A->bool).
-    (!(x:A). (x:A) IN (s:A->bool) ==> (p:A->A) (x:A) IN (s:A->bool)) /\
-    (!(y:A).
-         (y:A) IN (s:A->bool)
-         ==> (?!(x:A). (x:A) IN (s:A->bool) /\ (p:A->A) (x:A) = (y:A)))
-    ==> (isum:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int) =
-        (isum:(A->bool)->(A->int)->int) (s:A->bool)
-        ((f:A->int) o (p:A->A)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_BIJECTION);
+let ISUM_BIJECTION = (Miz3_inline.theorem "@binding:Library/isum.ml:99:4:ISUM_BIJECTION:0" {miz|!f p s.
+    (!(x :A). x IN s ==> p x IN s) /\
+    (!y. y IN s ==> (?!(x :A). x IN s /\ p x = y))
+    ==> isum s f = isum s (f o p) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_BIJECTION);
 |miz});;
-let ISUM_BOUND = (Miz3_inline.theorem "@binding:Library/isum.ml:100:4:ISUM_BOUND:0" {miz|!(s:A->bool) (f:A->int) (b:int).
-    (FINITE:(A->bool)->bool) (s:A->bool) /\
-    (!(x:A).
-         (x:A) IN (s:A->bool)
-         ==> (int_le:int->int->bool) ((f:A->int) (x:A)) (b:int))
-    ==> (int_le:int->int->bool)
-        ((isum:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int))
-        ((int_mul:int->int->int)
-         ((int_of_num:num->int)((CARD:(A->bool)->num) (s:A->bool)))
-        (b:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_BOUND);
+let ISUM_BOUND = (Miz3_inline.theorem "@binding:Library/isum.ml:100:4:ISUM_BOUND:0" {miz|(!(s :A->bool).
+ !f b.
+     FINITE s /\ (!x. x IN s ==> int_le (f x) b)
+     ==> int_le (isum s f) (int_mul (int_of_num (CARD s)) b)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_BOUND);
 |miz});;
-let ISUM_BOUND_LT = (Miz3_inline.theorem "@binding:Library/isum.ml:101:4:ISUM_BOUND_LT:0" {miz|!(s:A->bool) (f:A->int) (b:int).
-    (FINITE:(A->bool)->bool) (s:A->bool) /\
-    (!(x:A).
-         (x:A) IN (s:A->bool)
-         ==> (int_le:int->int->bool) ((f:A->int) (x:A)) (b:int)) /\
-    (?(x:A).
-         (x:A) IN (s:A->bool) /\
-         (int_lt:int->int->bool) ((f:A->int) (x:A)) (b:int))
-    ==> (int_lt:int->int->bool)
-        ((isum:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int))
-        ((int_mul:int->int->int)
-         ((int_of_num:num->int)((CARD:(A->bool)->num) (s:A->bool)))
-        (b:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_BOUND_LT);
+let ISUM_BOUND_LT = (Miz3_inline.theorem "@binding:Library/isum.ml:101:4:ISUM_BOUND_LT:0" {miz|(!(s :A->bool).
+ !f b.
+     FINITE s /\
+     (!x. x IN s ==> int_le (f x) b) /\
+     (?x. x IN s /\ int_lt (f x) b)
+     ==> int_lt (isum s f) (int_mul (int_of_num (CARD s)) b)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_BOUND_LT);
 |miz});;
-let ISUM_BOUND_LT_ALL = (Miz3_inline.theorem "@binding:Library/isum.ml:102:4:ISUM_BOUND_LT_ALL:0" {miz|!(s:A->bool) (f:A->int) (b:int).
-    (FINITE:(A->bool)->bool) (s:A->bool) /\
-    ~((s:A->bool) = {}) /\
-    (!(x:A).
-         (x:A) IN (s:A->bool)
-         ==> (int_lt:int->int->bool) ((f:A->int) (x:A)) (b:int))
-    ==> (int_lt:int->int->bool)
-        ((isum:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int))
-        ((int_mul:int->int->int)
-         ((int_of_num:num->int)((CARD:(A->bool)->num) (s:A->bool)))
-        (b:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_BOUND_LT_ALL);
+let ISUM_BOUND_LT_ALL = (Miz3_inline.theorem "@binding:Library/isum.ml:102:4:ISUM_BOUND_LT_ALL:0" {miz|(!(s :A->bool).
+ !f b.
+     FINITE s /\ ~(s = {}) /\ (!x. x IN s ==> int_lt (f x) b)
+     ==> int_lt (isum s f) (int_mul (int_of_num (CARD s)) b)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_BOUND_LT_ALL);
 |miz});;
-let ISUM_CASES = (Miz3_inline.theorem "@binding:Library/isum.ml:103:4:ISUM_CASES:0" {miz|!(s:A->bool) (P:A->bool) (f:A->int) (g:A->int).
-    (FINITE:(A->bool)->bool) (s:A->bool)
-    ==> (isum:(A->bool)->(A->int)->int) (s:A->bool)
-        (\(x:A).
-             if (P:A->bool) (x:A)
-             then (f:A->int) (x:A)
-             else (g:A->int) (x:A)) =
-        (int_add:int->int->int)
-        ((isum:(A->bool)->(A->int)->int)
-         {(x:A) | (x:A) IN (s:A->bool) /\ (P:A->bool) (x:A)}
-        (f:A->int))
-        ((isum:(A->bool)->(A->int)->int)
-         {(x:A) | (x:A) IN (s:A->bool) /\ ~(P:A->bool) (x:A)}
-        (g:A->int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_CASES);
+let ISUM_CASES = (Miz3_inline.theorem "@binding:Library/isum.ml:103:4:ISUM_CASES:0" {miz|(!(s :A->bool).
+ !P f g.
+     FINITE s
+     ==> isum s (\x. if P x then f x else g x) =
+         int_add (isum {x | x IN s /\ P x} f)
+         (isum {x | x IN s /\ ~P x} g)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_CASES);
 |miz});;
-let ISUM_CLAUSES_LEFT = (Miz3_inline.theorem "@binding:Library/isum.ml:104:4:ISUM_CLAUSES_LEFT:0" {miz|!(f:num->int) (m:num) (n:num).
-    (m:num) <= (n:num)
-    ==> (isum:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-        (f:num->int) =
-        (int_add:int->int->int) ((f:num->int) (m:num))
-        ((isum:(num->bool)->(num->int)->int) ((m:num) + 1..(n:num))
-        (f:num->int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_CLAUSES_LEFT);
+let ISUM_CLAUSES_LEFT = (Miz3_inline.theorem "@binding:Library/isum.ml:104:4:ISUM_CLAUSES_LEFT:0" {miz|!f m n. m <= n ==> isum (m..n) f = int_add (f m) (isum (m + 1..n) f) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_CLAUSES_LEFT);
 |miz});;
 let ISUM_CLAUSES_NUMSEG = (Miz3_inline.theorem "@binding:Library/isum.ml:105:4:ISUM_CLAUSES_NUMSEG:0" {miz|parameter f be num->int;
-(!(m:num).
-     (isum:(num->bool)->(num->int)->int) ((m:num)..0) (f:num->int) =
-     (if (m:num) = 0 then (f:num->int) 0 else (int_of_num:num->int)0)) /\
-(!(m:num) (n:num).
-     (isum:(num->bool)->(num->int)->int)
-     ((m:num)..(SUC:num->num) (n:num))
-     (f:num->int) =
-     (if (m:num) <= (SUC:num->num) (n:num)
-      then (int_add:int->int->int)
-           ((isum:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-           (f:num->int))
-           ((f:num->int) ((SUC:num->num) (n:num)))
-      else (isum:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-           (f:num->int))) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_CLAUSES_NUMSEG);
+(!m. isum (m..0) f = (if m = 0 then f 0 else (int_of_num 0))) /\
+(!m n.
+     isum (m..SUC n) f =
+     (if m <= SUC n
+      then int_add (isum (m..n) f) (f (SUC n))
+      else isum (m..n) f)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_CLAUSES_NUMSEG);
 |miz});;
-let ISUM_CLAUSES_RIGHT = (Miz3_inline.theorem "@binding:Library/isum.ml:106:4:ISUM_CLAUSES_RIGHT:0" {miz|!(f:num->int) (m:num) (n:num).
-    0 < (n:num) /\ (m:num) <= (n:num)
-    ==> (isum:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-        (f:num->int) =
-        (int_add:int->int->int)
-        ((isum:(num->bool)->(num->int)->int) ((m:num)..(n:num) - 1)
-        (f:num->int))
-        ((f:num->int) (n:num)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_CLAUSES_RIGHT);
+let ISUM_CLAUSES_RIGHT = (Miz3_inline.theorem "@binding:Library/isum.ml:106:4:ISUM_CLAUSES_RIGHT:0" {miz|!f m n.
+    0 < n /\ m <= n
+    ==> isum (m..n) f = int_add (isum (m..n - 1) f) (f n) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_CLAUSES_RIGHT);
 |miz});;
-let ISUM_COMBINE_L = (Miz3_inline.theorem "@binding:Library/isum.ml:107:4:ISUM_COMBINE_L:0" {miz|!(f:num->int) (m:num) (n:num) (p:num).
-    0 < (n:num) /\ (m:num) <= (n:num) /\ (n:num) <= (p:num) + 1
-    ==> (int_add:int->int->int)
-        ((isum:(num->bool)->(num->int)->int) ((m:num)..(n:num) - 1)
-        (f:num->int))
-        ((isum:(num->bool)->(num->int)->int) ((n:num)..(p:num))
-        (f:num->int)) =
-        (isum:(num->bool)->(num->int)->int) ((m:num)..(p:num))
-        (f:num->int) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_COMBINE_L);
+let ISUM_COMBINE_L = (Miz3_inline.theorem "@binding:Library/isum.ml:107:4:ISUM_COMBINE_L:0" {miz|!f m n p.
+    0 < n /\ m <= n /\ n <= p + 1
+    ==> int_add (isum (m..n - 1) f) (isum (n..p) f) = isum (m..p) f [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_COMBINE_L);
 |miz});;
-let ISUM_COMBINE_R = (Miz3_inline.theorem "@binding:Library/isum.ml:108:4:ISUM_COMBINE_R:0" {miz|!(f:num->int) (m:num) (n:num) (p:num).
-    (m:num) <= (n:num) + 1 /\ (n:num) <= (p:num)
-    ==> (int_add:int->int->int)
-        ((isum:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-        (f:num->int))
-        ((isum:(num->bool)->(num->int)->int) ((n:num) + 1..(p:num))
-        (f:num->int)) =
-        (isum:(num->bool)->(num->int)->int) ((m:num)..(p:num))
-        (f:num->int) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_COMBINE_R);
+let ISUM_COMBINE_R = (Miz3_inline.theorem "@binding:Library/isum.ml:108:4:ISUM_COMBINE_R:0" {miz|!f m n p.
+    m <= n + 1 /\ n <= p
+    ==> int_add (isum (m..n) f) (isum (n + 1..p) f) = isum (m..p) f [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_COMBINE_R);
 |miz});;
-let ISUM_CONST = (Miz3_inline.theorem "@binding:Library/isum.ml:109:4:ISUM_CONST:0" {miz|!(c:int) (s:A->bool).
-    (FINITE:(A->bool)->bool) (s:A->bool)
-    ==> (isum:(A->bool)->(A->int)->int) (s:A->bool) (\(n:A). (c:int)) =
-        (int_mul:int->int->int)
-        ((int_of_num:num->int)((CARD:(A->bool)->num) (s:A->bool)))
-        (c:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_CONST);
+let ISUM_CONST = (Miz3_inline.theorem "@binding:Library/isum.ml:109:4:ISUM_CONST:0" {miz|!c (s :A->bool).
+    FINITE (s :A->bool)
+    ==> isum (s :A->bool) (\n. c) =
+        int_mul (int_of_num (CARD (s :A->bool))) c [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_CONST);
 |miz});;
-let ISUM_CONST_NUMSEG = (Miz3_inline.theorem "@binding:Library/isum.ml:110:4:ISUM_CONST_NUMSEG:0" {miz|!(c:int) (m:num) (n:num).
-    (isum:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-    (\(n:num). (c:int)) =
-    (int_mul:int->int->int)
-    ((int_of_num:num->int)(((n:num) + 1) - (m:num)))
-    (c:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_CONST_NUMSEG);
+let ISUM_CONST_NUMSEG = (Miz3_inline.theorem "@binding:Library/isum.ml:110:4:ISUM_CONST_NUMSEG:0" {miz|!c m n. isum (m..n) (\n. c) = int_mul (int_of_num ((n + 1) - m)) c [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_CONST_NUMSEG);
 |miz});;
-let ISUM_DELETE = (Miz3_inline.theorem "@binding:Library/isum.ml:111:4:ISUM_DELETE:0" {miz|!(f:A->int) (s:A->bool) (a:A).
-    (FINITE:(A->bool)->bool) (s:A->bool) /\ (a:A) IN (s:A->bool)
-    ==> (isum:(A->bool)->(A->int)->int) ((s:A->bool) DELETE (a:A))
-        (f:A->int) =
-        (int_sub:int->int->int)
-        ((isum:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int))
-        ((f:A->int) (a:A)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_DELETE);
+let ISUM_DELETE = (Miz3_inline.theorem "@binding:Library/isum.ml:111:4:ISUM_DELETE:0" {miz|!f (s :A->bool) a.
+    FINITE (s :A->bool) /\ a IN (s :A->bool)
+    ==> isum ((s :A->bool) DELETE a) f =
+        int_sub (isum (s :A->bool) f) (f a) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_DELETE);
 |miz});;
-let ISUM_DELETE_CASES = (Miz3_inline.theorem "@binding:Library/isum.ml:112:4:ISUM_DELETE_CASES:0" {miz|!(f:A->int) (s:A->bool) (a:A).
-    (FINITE:(A->bool)->bool) (s:A->bool)
-    ==> (isum:(A->bool)->(A->int)->int) ((s:A->bool) DELETE (a:A))
-        (f:A->int) =
-        (if (a:A) IN (s:A->bool)
-         then (int_sub:int->int->int)
-              ((isum:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int))
-              ((f:A->int) (a:A))
-         else (isum:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_DELETE_CASES);
+let ISUM_DELETE_CASES = (Miz3_inline.theorem "@binding:Library/isum.ml:112:4:ISUM_DELETE_CASES:0" {miz|!f (s :A->bool) a.
+    FINITE (s :A->bool)
+    ==> isum ((s :A->bool) DELETE a) f =
+        (if a IN (s :A->bool)
+         then int_sub (isum (s :A->bool) f) (f a)
+         else isum (s :A->bool) f) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_DELETE_CASES);
 |miz});;
 let ISUM_DELTA = (Miz3_inline.theorem "@binding:Library/isum.ml:113:4:ISUM_DELTA:0" {miz|parameter b be int;
-!(s:A->bool) (a:A).
-    (isum:(A->bool)->(A->int)->int) (s:A->bool)
-    (\(x:A). if (x:A) = (a:A) then (b:int) else (int_of_num:num->int)0) =
-    (if (a:A) IN (s:A->bool) then (b:int) else (int_of_num:num->int)0) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_DELTA);
+(!(s :A->bool).
+ !a.
+     isum s (\x. if x = a then b else (int_of_num 0)) =
+     (if a IN s then b else (int_of_num 0))) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_DELTA);
 |miz});;
-let ISUM_DIFF = (Miz3_inline.theorem "@binding:Library/isum.ml:114:4:ISUM_DIFF:0" {miz|!(f:A->int) (s:A->bool) (t:A->bool).
-    (FINITE:(A->bool)->bool) (s:A->bool) /\
-    (t:A->bool) SUBSET (s:A->bool)
-    ==> (isum:(A->bool)->(A->int)->int) ((s:A->bool) DIFF (t:A->bool))
-        (f:A->int) =
-        (int_sub:int->int->int)
-        ((isum:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int))
-        ((isum:(A->bool)->(A->int)->int) (t:A->bool) (f:A->int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_DIFF);
+let ISUM_DIFF = (Miz3_inline.theorem "@binding:Library/isum.ml:114:4:ISUM_DIFF:0" {miz|!f (s :A->bool) t.
+    FINITE (s :A->bool) /\ t SUBSET (s :A->bool)
+    ==> isum ((s :A->bool) DIFF t) f =
+        int_sub (isum (s :A->bool) f) (isum t f) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_DIFF);
 |miz});;
 let ISUM_DIFFS = (Miz3_inline.theorem "@binding:Library/isum.ml:115:4:ISUM_DIFFS:0" {miz|parameter f be num->int;
-!(m:num) (n:num).
-    (isum:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-    (\(k:num).
-         (int_sub:int->int->int) ((f:num->int) (k:num))
-         ((f:num->int) ((k:num) + 1))) =
-    (if (m:num) <= (n:num)
-     then (int_sub:int->int->int) ((f:num->int) (m:num))
-          ((f:num->int) ((n:num) + 1))
-     else (int_of_num:num->int)0) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_DIFFS);
+!m n.
+    isum (m..n) (\k. int_sub (f k) (f (k + 1))) =
+    (if m <= n then int_sub (f m) (f (n + 1)) else (int_of_num 0)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_DIFFS);
 |miz});;
-let ISUM_EQ = (Miz3_inline.theorem "@binding:Library/isum.ml:116:4:ISUM_EQ:0" {miz|!(f:A->int) (g:A->int) (s:A->bool).
-    (!(x:A).
-         (x:A) IN (s:A->bool) ==> (f:A->int) (x:A) = (g:A->int) (x:A))
-    ==> (isum:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int) =
-        (isum:(A->bool)->(A->int)->int) (s:A->bool) (g:A->int) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_EQ);
+let ISUM_EQ = (Miz3_inline.theorem "@binding:Library/isum.ml:116:4:ISUM_EQ:0" {miz|!f g s. (!(x :A). x IN s ==> f x = g x) ==> isum s f = isum s g [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_EQ);
 |miz});;
-let ISUM_EQ_0 = (Miz3_inline.theorem "@binding:Library/isum.ml:117:4:ISUM_EQ_0:0" {miz|!(f:A->int) (s:A->bool).
-    (!(x:A).
-         (x:A) IN (s:A->bool)
-         ==> (f:A->int) (x:A) = (int_of_num:num->int)0)
-    ==> (isum:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int) =
-        (int_of_num:num->int)0 [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_EQ_0);
+let ISUM_EQ_0 = (Miz3_inline.theorem "@binding:Library/isum.ml:117:4:ISUM_EQ_0:0" {miz|!f s.
+    (!(x :A). x IN s ==> f x = (int_of_num 0))
+    ==> isum s f = (int_of_num 0) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_EQ_0);
 |miz});;
-let ISUM_EQ_0_NUMSEG = (Miz3_inline.theorem "@binding:Library/isum.ml:118:4:ISUM_EQ_0_NUMSEG:0" {miz|!(f:num->int) (m:num) (n:num).
-    (!(i:num).
-         (m:num) <= (i:num) /\ (i:num) <= (n:num)
-         ==> (f:num->int) (i:num) = (int_of_num:num->int)0)
-    ==> (isum:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-        (f:num->int) =
-        (int_of_num:num->int)0 [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_EQ_0_NUMSEG);
+let ISUM_EQ_0_NUMSEG = (Miz3_inline.theorem "@binding:Library/isum.ml:118:4:ISUM_EQ_0_NUMSEG:0" {miz|!f m n.
+    (!i. m <= i /\ i <= n ==> f i = (int_of_num 0))
+    ==> isum (m..n) f = (int_of_num 0) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_EQ_0_NUMSEG);
 |miz});;
-let ISUM_EQ_GENERAL = (Miz3_inline.theorem "@binding:Library/isum.ml:119:4:ISUM_EQ_GENERAL:0" {miz|!(s:A->bool) (t:B->bool) (f:A->int) (g:B->int) (h:A->B).
-    (!(y:B).
-         (y:B) IN (t:B->bool)
-         ==> (?!(x:A). (x:A) IN (s:A->bool) /\ (h:A->B) (x:A) = (y:B))) /\
-    (!(x:A).
-         (x:A) IN (s:A->bool)
-         ==> (h:A->B) (x:A) IN (t:B->bool) /\
-             (g:B->int) ((h:A->B) (x:A)) = (f:A->int) (x:A))
-    ==> (isum:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int) =
-        (isum:(B->bool)->(B->int)->int) (t:B->bool) (g:B->int) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_EQ_GENERAL);
+let ISUM_EQ_GENERAL = (Miz3_inline.theorem "@binding:Library/isum.ml:119:4:ISUM_EQ_GENERAL:0" {miz|!s t f g h.
+    (!(y :B). y IN t ==> (?!(x :A). x IN s /\ h x = y)) /\
+    (!(x :A). x IN s ==> h x IN t /\ g (h x) = f x)
+    ==> isum s f = isum t g [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_EQ_GENERAL);
 |miz});;
-let ISUM_EQ_GENERAL_INVERSES = (Miz3_inline.theorem "@binding:Library/isum.ml:120:4:ISUM_EQ_GENERAL_INVERSES:0" {miz|!(s:A->bool) (t:B->bool) (f:A->int) (g:B->int) (h:A->B) (k:B->A).
-    (!(y:B).
-         (y:B) IN (t:B->bool)
-         ==> (k:B->A) (y:B) IN (s:A->bool) /\
-             (h:A->B) ((k:B->A) (y:B)) = (y:B)) /\
-    (!(x:A).
-         (x:A) IN (s:A->bool)
-         ==> (h:A->B) (x:A) IN (t:B->bool) /\
-             (k:B->A) ((h:A->B) (x:A)) = (x:A) /\
-             (g:B->int) ((h:A->B) (x:A)) = (f:A->int) (x:A))
-    ==> (isum:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int) =
-        (isum:(B->bool)->(B->int)->int) (t:B->bool) (g:B->int) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_EQ_GENERAL_INVERSES);
+let ISUM_EQ_GENERAL_INVERSES = (Miz3_inline.theorem "@binding:Library/isum.ml:120:4:ISUM_EQ_GENERAL_INVERSES:0" {miz|!s t f g h (k :B->A).
+    (!y. y IN t ==> (k :B->A) y IN s /\ h ((k :B->A) y) = y) /\
+    (!x. x IN s ==> h x IN t /\ (k :B->A) (h x) = x /\ g (h x) = f x)
+    ==> isum s f = isum t g [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_EQ_GENERAL_INVERSES);
 |miz});;
-let ISUM_EQ_NUMSEG = (Miz3_inline.theorem "@binding:Library/isum.ml:121:4:ISUM_EQ_NUMSEG:0" {miz|!(f:num->int) (g:num->int) (m:num) (n:num).
-    (!(i:num).
-         (m:num) <= (i:num) /\ (i:num) <= (n:num)
-         ==> (f:num->int) (i:num) = (g:num->int) (i:num))
-    ==> (isum:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-        (f:num->int) =
-        (isum:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-        (g:num->int) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_EQ_NUMSEG);
+let ISUM_EQ_NUMSEG = (Miz3_inline.theorem "@binding:Library/isum.ml:121:4:ISUM_EQ_NUMSEG:0" {miz|!f g m n.
+    (!i. m <= i /\ i <= n ==> f i = g i)
+    ==> isum (m..n) f = isum (m..n) g [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_EQ_NUMSEG);
 |miz});;
 let ISUM_EQ_SUPERSET = (Miz3_inline.theorem "@binding:Library/isum.ml:122:4:ISUM_EQ_SUPERSET:0" {miz|parameter g be A->int;
-!(f:A->int) (s:A->bool) (t:A->bool).
-    (FINITE:(A->bool)->bool) (t:A->bool) /\
-    (t:A->bool) SUBSET (s:A->bool) /\
-    (!(x:A).
-         (x:A) IN (t:A->bool) ==> (f:A->int) (x:A) = (g:A->int) (x:A)) /\
-    (!(x:A).
-         (x:A) IN (s:A->bool) /\ ~((x:A) IN (t:A->bool))
-         ==> (f:A->int) (x:A) = (int_of_num:num->int)0)
-    ==> (isum:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int) =
-        (isum:(A->bool)->(A->int)->int) (t:A->bool) (g:A->int) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_EQ_SUPERSET);
+!f s t.
+    FINITE t /\
+    t SUBSET s /\
+    (!x. x IN t ==> f x = g x) /\
+    (!x. x IN s /\ ~(x IN t) ==> f x = (int_of_num 0))
+    ==> isum s f = isum t g [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_EQ_SUPERSET);
 |miz});;
-let ISUM_GROUP = (Miz3_inline.theorem "@binding:Library/isum.ml:123:4:ISUM_GROUP:0" {miz|!(f:A->B) (g:A->int) (s:A->bool) (t:B->bool).
-    (FINITE:(A->bool)->bool) (s:A->bool) /\
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool) SUBSET
-    (t:B->bool)
-    ==> (isum:(B->bool)->(B->int)->int) (t:B->bool)
-        (\(y:B).
-             (isum:(A->bool)->(A->int)->int)
-             {(x:A) | (x:A) IN (s:A->bool) /\ (f:A->B) (x:A) = (y:B)}
-             (g:A->int)) =
-        (isum:(A->bool)->(A->int)->int) (s:A->bool) (g:A->int) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_GROUP);
+let ISUM_GROUP = (Miz3_inline.theorem "@binding:Library/isum.ml:123:4:ISUM_GROUP:0" {miz|(!(f :A->B).
+ !g s t.
+     FINITE s /\ IMAGE f s SUBSET t
+     ==> isum t (\y. isum {x | x IN s /\ f x = y} g) = isum s g) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_GROUP);
 |miz});;
-let ISUM_IMAGE = (Miz3_inline.theorem "@binding:Library/isum.ml:124:4:ISUM_IMAGE:0" {miz|!(f:A->B) (g:B->int) (s:A->bool).
-    (!(x:A) (y:A).
-         (x:A) IN (s:A->bool) /\
-         (y:A) IN (s:A->bool) /\
-         (f:A->B) (x:A) = (f:A->B) (y:A)
-         ==> (x:A) = (y:A))
-    ==> (isum:(B->bool)->(B->int)->int)
-        ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))
-        (g:B->int) =
-        (isum:(A->bool)->(A->int)->int) (s:A->bool)
-        ((g:B->int) o (f:A->B)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_IMAGE);
+let ISUM_IMAGE = (Miz3_inline.theorem "@binding:Library/isum.ml:124:4:ISUM_IMAGE:0" {miz|(!(f :A->B).
+ !g s.
+     (!x y. x IN s /\ y IN s /\ f x = f y ==> x = y)
+     ==> isum (IMAGE f s) g = isum s (g o f)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_IMAGE);
 |miz});;
-let ISUM_IMAGE_GEN = (Miz3_inline.theorem "@binding:Library/isum.ml:125:4:ISUM_IMAGE_GEN:0" {miz|!(f:A->B) (g:A->int) (s:A->bool).
-    (FINITE:(A->bool)->bool) (s:A->bool)
-    ==> (isum:(A->bool)->(A->int)->int) (s:A->bool) (g:A->int) =
-        (isum:(B->bool)->(B->int)->int)
-        ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))
-        (\(y:B).
-             (isum:(A->bool)->(A->int)->int)
-             {(x:A) | (x:A) IN (s:A->bool) /\ (f:A->B) (x:A) = (y:B)}
-             (g:A->int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_IMAGE_GEN);
+let ISUM_IMAGE_GEN = (Miz3_inline.theorem "@binding:Library/isum.ml:125:4:ISUM_IMAGE_GEN:0" {miz|(!(f :A->B).
+ !g s.
+     FINITE s
+     ==> isum s g =
+         isum (IMAGE f s) (\y. isum {x | x IN s /\ f x = y} g)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_IMAGE_GEN);
 |miz});;
-let ISUM_IMAGE_LE = (Miz3_inline.theorem "@binding:Library/isum.ml:126:4:ISUM_IMAGE_LE:0" {miz|!(f:A->B) (g:B->int) (s:A->bool).
-    (FINITE:(A->bool)->bool) (s:A->bool) /\
-    (!(x:A).
-         (x:A) IN (s:A->bool)
-         ==> (int_le:int->int->bool) ((int_of_num:num->int)0)
-             ((g:B->int) ((f:A->B) (x:A))))
-    ==> (int_le:int->int->bool)
-        ((isum:(B->bool)->(B->int)->int)
-         ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))
-        (g:B->int))
-        ((isum:(A->bool)->(A->int)->int) (s:A->bool)
-        ((g:B->int) o (f:A->B))) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_IMAGE_LE);
+let ISUM_IMAGE_LE = (Miz3_inline.theorem "@binding:Library/isum.ml:126:4:ISUM_IMAGE_LE:0" {miz|!f (g :B->int) (s :A->bool).
+    FINITE (s :A->bool) /\
+    (!x.
+         x IN (s :A->bool)
+         ==> int_le (int_of_num 0) ((g :B->int) (f x)))
+    ==> int_le (isum (IMAGE f (s :A->bool)) (g :B->int))
+        (isum (s :A->bool) ((g :B->int) o f)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_IMAGE_LE);
 |miz});;
-let ISUM_IMAGE_NONZERO = (Miz3_inline.theorem "@binding:Library/isum.ml:127:4:ISUM_IMAGE_NONZERO:0" {miz|!(d:B->int) (i:A->B) (s:A->bool).
-    (FINITE:(A->bool)->bool) (s:A->bool) /\
-    (!(x:A) (y:A).
-         (x:A) IN (s:A->bool) /\
-         (y:A) IN (s:A->bool) /\
-         ~((x:A) = (y:A)) /\
-         (i:A->B) (x:A) = (i:A->B) (y:A)
-         ==> (d:B->int) ((i:A->B) (x:A)) = (int_of_num:num->int)0)
-    ==> (isum:(B->bool)->(B->int)->int)
-        ((IMAGE:(A->B)->(A->bool)->B->bool) (i:A->B) (s:A->bool))
-        (d:B->int) =
-        (isum:(A->bool)->(A->int)->int) (s:A->bool)
-        ((d:B->int) o (i:A->B)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_IMAGE_NONZERO);
+let ISUM_IMAGE_NONZERO = (Miz3_inline.theorem "@binding:Library/isum.ml:127:4:ISUM_IMAGE_NONZERO:0" {miz|!d (i :A->B) s.
+    FINITE s /\
+    (!x y.
+         x IN s /\ y IN s /\ ~(x = y) /\ (i :A->B) x = (i :A->B) y
+         ==> d ((i :A->B) x) = (int_of_num 0))
+    ==> isum (IMAGE (i :A->B) s) d = isum s (d o (i :A->B)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_IMAGE_NONZERO);
 |miz});;
-let ISUM_INCL_EXCL = (Miz3_inline.theorem "@binding:Library/isum.ml:128:4:ISUM_INCL_EXCL:0" {miz|!(s:A->bool) (t:A->bool) (f:A->int).
-    (FINITE:(A->bool)->bool) (s:A->bool) /\
-    (FINITE:(A->bool)->bool) (t:A->bool)
-    ==> (int_add:int->int->int)
-        ((isum:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int))
-        ((isum:(A->bool)->(A->int)->int) (t:A->bool) (f:A->int)) =
-        (int_add:int->int->int)
-        ((isum:(A->bool)->(A->int)->int)
-         ((s:A->bool) UNION (t:A->bool))
-        (f:A->int))
-        ((isum:(A->bool)->(A->int)->int)
-         ((s:A->bool) INTER (t:A->bool))
-        (f:A->int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_INCL_EXCL);
+let ISUM_INCL_EXCL = (Miz3_inline.theorem "@binding:Library/isum.ml:128:4:ISUM_INCL_EXCL:0" {miz|(!(s :A->bool).
+ !t f.
+     FINITE s /\ FINITE t
+     ==> int_add (isum s f) (isum t f) =
+         int_add (isum (s UNION t) f) (isum (s INTER t) f)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_INCL_EXCL);
 |miz});;
-let ISUM_INJECTION = (Miz3_inline.theorem "@binding:Library/isum.ml:129:4:ISUM_INJECTION:0" {miz|!(f:A->int) (p:A->A) (s:A->bool).
-    (FINITE:(A->bool)->bool) (s:A->bool) /\
-    (!(x:A). (x:A) IN (s:A->bool) ==> (p:A->A) (x:A) IN (s:A->bool)) /\
-    (!(x:A) (y:A).
-         (x:A) IN (s:A->bool) /\
-         (y:A) IN (s:A->bool) /\
-         (p:A->A) (x:A) = (p:A->A) (y:A)
-         ==> (x:A) = (y:A))
-    ==> (isum:(A->bool)->(A->int)->int) (s:A->bool)
-        ((f:A->int) o (p:A->A)) =
-        (isum:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_INJECTION);
+let ISUM_INJECTION = (Miz3_inline.theorem "@binding:Library/isum.ml:129:4:ISUM_INJECTION:0" {miz|!f p (s :A->bool).
+    FINITE (s :A->bool) /\
+    (!x. x IN (s :A->bool) ==> p x IN (s :A->bool)) /\
+    (!x y.
+         x IN (s :A->bool) /\ y IN (s :A->bool) /\ p x = p y ==> x = y)
+    ==> isum (s :A->bool) (f o p) = isum (s :A->bool) f [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_INJECTION);
 |miz});;
-let ISUM_LE = (Miz3_inline.theorem "@binding:Library/isum.ml:130:4:ISUM_LE:0" {miz|!(f:A->int) (g:A->int) (s:A->bool).
-    (FINITE:(A->bool)->bool) (s:A->bool) /\
-    (!(x:A).
-         (x:A) IN (s:A->bool)
-         ==> (int_le:int->int->bool) ((f:A->int) (x:A))
-             ((g:A->int) (x:A)))
-    ==> (int_le:int->int->bool)
-        ((isum:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int))
-        ((isum:(A->bool)->(A->int)->int) (s:A->bool) (g:A->int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_LE);
+let ISUM_LE = (Miz3_inline.theorem "@binding:Library/isum.ml:130:4:ISUM_LE:0" {miz|!f g (s :A->bool).
+    FINITE (s :A->bool) /\
+    (!x. x IN (s :A->bool) ==> int_le (f x) (g x))
+    ==> int_le (isum (s :A->bool) f) (isum (s :A->bool) g) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_LE);
 |miz});;
-let ISUM_LE_INCLUDED = (Miz3_inline.theorem "@binding:Library/isum.ml:131:4:ISUM_LE_INCLUDED:0" {miz|!(f:A->int) (g:B->int) (s:A->bool) (t:B->bool) (i:B->A).
-    (FINITE:(A->bool)->bool) (s:A->bool) /\
-    (FINITE:(B->bool)->bool) (t:B->bool) /\
-    (!(y:B).
-         (y:B) IN (t:B->bool)
-         ==> (int_le:int->int->bool) ((int_of_num:num->int)0)
-             ((g:B->int) (y:B))) /\
-    (!(x:A).
-         (x:A) IN (s:A->bool)
-         ==> (?(y:B).
-                  (y:B) IN (t:B->bool) /\
-                  (i:B->A) (y:B) = (x:A) /\
-                  (int_le:int->int->bool) ((f:A->int) (x:A))
-                  ((g:B->int) (y:B))))
-    ==> (int_le:int->int->bool)
-        ((isum:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int))
-        ((isum:(B->bool)->(B->int)->int) (t:B->bool) (g:B->int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_LE_INCLUDED);
+let ISUM_LE_INCLUDED = (Miz3_inline.theorem "@binding:Library/isum.ml:131:4:ISUM_LE_INCLUDED:0" {miz|!f g (s :A->bool) (t :B->bool) i.
+    FINITE (s :A->bool) /\
+    FINITE (t :B->bool) /\
+    (!y. y IN (t :B->bool) ==> int_le (int_of_num 0) (g y)) /\
+    (!x.
+         x IN (s :A->bool)
+         ==> (?y. y IN (t :B->bool) /\ i y = x /\ int_le (f x) (g y)))
+    ==> int_le (isum (s :A->bool) f) (isum (t :B->bool) g) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_LE_INCLUDED);
 |miz});;
-let ISUM_LE_NUMSEG = (Miz3_inline.theorem "@binding:Library/isum.ml:132:4:ISUM_LE_NUMSEG:0" {miz|!(f:num->int) (g:num->int) (m:num) (n:num).
-    (!(i:num).
-         (m:num) <= (i:num) /\ (i:num) <= (n:num)
-         ==> (int_le:int->int->bool) ((f:num->int) (i:num))
-             ((g:num->int) (i:num)))
-    ==> (int_le:int->int->bool)
-        ((isum:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-        (f:num->int))
-        ((isum:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-        (g:num->int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_LE_NUMSEG);
+let ISUM_LE_NUMSEG = (Miz3_inline.theorem "@binding:Library/isum.ml:132:4:ISUM_LE_NUMSEG:0" {miz|!f g m n.
+    (!i. m <= i /\ i <= n ==> int_le (f i) (g i))
+    ==> int_le (isum (m..n) f) (isum (m..n) g) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_LE_NUMSEG);
 |miz});;
-let ISUM_LMUL = (Miz3_inline.theorem "@binding:Library/isum.ml:133:4:ISUM_LMUL:0" {miz|!(f:A->int) (c:int) (s:A->bool).
-    (isum:(A->bool)->(A->int)->int) (s:A->bool)
-    (\(x:A). (int_mul:int->int->int) (c:int) ((f:A->int) (x:A))) =
-    (int_mul:int->int->int) (c:int)
-    ((isum:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_LMUL);
+let ISUM_LMUL = (Miz3_inline.theorem "@binding:Library/isum.ml:133:4:ISUM_LMUL:0" {miz|!f c (s :A->bool).
+    isum (s :A->bool) (\x. int_mul c (f x)) =
+    int_mul c (isum (s :A->bool) f) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_LMUL);
 |miz});;
-let ISUM_LT = (Miz3_inline.theorem "@binding:Library/isum.ml:134:4:ISUM_LT:0" {miz|!(f:A->int) (g:A->int) (s:A->bool).
-    (FINITE:(A->bool)->bool) (s:A->bool) /\
-    (!(x:A).
-         (x:A) IN (s:A->bool)
-         ==> (int_le:int->int->bool) ((f:A->int) (x:A))
-             ((g:A->int) (x:A))) /\
-    (?(x:A).
-         (x:A) IN (s:A->bool) /\
-         (int_lt:int->int->bool) ((f:A->int) (x:A)) ((g:A->int) (x:A)))
-    ==> (int_lt:int->int->bool)
-        ((isum:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int))
-        ((isum:(A->bool)->(A->int)->int) (s:A->bool) (g:A->int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_LT);
+let ISUM_LT = (Miz3_inline.theorem "@binding:Library/isum.ml:134:4:ISUM_LT:0" {miz|!f g (s :A->bool).
+    FINITE (s :A->bool) /\
+    (!x. x IN (s :A->bool) ==> int_le (f x) (g x)) /\
+    (?x. x IN (s :A->bool) /\ int_lt (f x) (g x))
+    ==> int_lt (isum (s :A->bool) f) (isum (s :A->bool) g) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_LT);
 |miz});;
-let ISUM_LT_ALL = (Miz3_inline.theorem "@binding:Library/isum.ml:135:4:ISUM_LT_ALL:0" {miz|!(f:A->int) (g:A->int) (s:A->bool).
-    (FINITE:(A->bool)->bool) (s:A->bool) /\
-    ~((s:A->bool) = {}) /\
-    (!(x:A).
-         (x:A) IN (s:A->bool)
-         ==> (int_lt:int->int->bool) ((f:A->int) (x:A))
-             ((g:A->int) (x:A)))
-    ==> (int_lt:int->int->bool)
-        ((isum:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int))
-        ((isum:(A->bool)->(A->int)->int) (s:A->bool) (g:A->int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_LT_ALL);
+let ISUM_LT_ALL = (Miz3_inline.theorem "@binding:Library/isum.ml:135:4:ISUM_LT_ALL:0" {miz|!f g (s :A->bool).
+    FINITE (s :A->bool) /\
+    ~((s :A->bool) = {}) /\
+    (!x. x IN (s :A->bool) ==> int_lt (f x) (g x))
+    ==> int_lt (isum (s :A->bool) f) (isum (s :A->bool) g) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_LT_ALL);
 |miz});;
-let ISUM_MULTICOUNT = (Miz3_inline.theorem "@binding:Library/isum.ml:136:4:ISUM_MULTICOUNT:0" {miz|!(R:A->B->bool) (s:A->bool) (t:B->bool) (k:num).
-    (FINITE:(A->bool)->bool) (s:A->bool) /\
-    (FINITE:(B->bool)->bool) (t:B->bool) /\
-    (!(j:B).
-         (j:B) IN (t:B->bool)
-         ==> (CARD:(A->bool)->num)
-             {(i:A) | (i:A) IN (s:A->bool) /\
-                      (R:A->B->bool) (i:A) (j:B)} =
-             (k:num))
-    ==> (isum:(A->bool)->(A->int)->int) (s:A->bool)
-        (\(i:A).
-             (int_of_num:num->int)((CARD:(B->bool)->num)
-                                  {(j:B) | (j:B) IN (t:B->bool) /\
-                                           (R:A->B->bool) (i:A) (j:B)})) =
-        (int_of_num:num->int)((k:num) *
-                              (CARD:(B->bool)->num) (t:B->bool)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_MULTICOUNT);
+let ISUM_MULTICOUNT = (Miz3_inline.theorem "@binding:Library/isum.ml:136:4:ISUM_MULTICOUNT:0" {miz|!R (s :A->bool) (t :B->bool) k.
+    FINITE (s :A->bool) /\
+    FINITE (t :B->bool) /\
+    (!j.
+         j IN (t :B->bool)
+         ==> CARD {i | i IN (s :A->bool) /\ R i j} = k)
+    ==> isum (s :A->bool)
+        (\i. (int_of_num (CARD {j | j IN (t :B->bool) /\ R i j}))) =
+        (int_of_num (k * CARD (t :B->bool))) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_MULTICOUNT);
 |miz});;
-let ISUM_MULTICOUNT_GEN = (Miz3_inline.theorem "@binding:Library/isum.ml:137:4:ISUM_MULTICOUNT_GEN:0" {miz|!(R:A->B->bool) (s:A->bool) (t:B->bool) (k:B->num).
-    (FINITE:(A->bool)->bool) (s:A->bool) /\
-    (FINITE:(B->bool)->bool) (t:B->bool) /\
-    (!(j:B).
-         (j:B) IN (t:B->bool)
-         ==> (CARD:(A->bool)->num)
-             {(i:A) | (i:A) IN (s:A->bool) /\
-                      (R:A->B->bool) (i:A) (j:B)} =
-             (k:B->num) (j:B))
-    ==> (isum:(A->bool)->(A->int)->int) (s:A->bool)
-        (\(i:A).
-             (int_of_num:num->int)((CARD:(B->bool)->num)
-                                  {(j:B) | (j:B) IN (t:B->bool) /\
-                                           (R:A->B->bool) (i:A) (j:B)})) =
-        (isum:(B->bool)->(B->int)->int) (t:B->bool)
-        (\(i:B). (int_of_num:num->int)((k:B->num) (i:B))) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_MULTICOUNT_GEN);
+let ISUM_MULTICOUNT_GEN = (Miz3_inline.theorem "@binding:Library/isum.ml:137:4:ISUM_MULTICOUNT_GEN:0" {miz|!R (s :A->bool) (t :B->bool) k.
+    FINITE (s :A->bool) /\
+    FINITE (t :B->bool) /\
+    (!j.
+         j IN (t :B->bool)
+         ==> CARD {i | i IN (s :A->bool) /\ R i j} = k j)
+    ==> isum (s :A->bool)
+        (\i. (int_of_num (CARD {j | j IN (t :B->bool) /\ R i j}))) =
+        isum (t :B->bool) (\i. (int_of_num (k i))) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_MULTICOUNT_GEN);
 |miz});;
-let ISUM_NEG = (Miz3_inline.theorem "@binding:Library/isum.ml:138:4:ISUM_NEG:0" {miz|!(f:A->int) (s:A->bool).
-    (isum:(A->bool)->(A->int)->int) (s:A->bool)
-    (\(x:A). (int_neg:int->int) ((f:A->int) (x:A))) =
-    (int_neg:int->int)
-    ((isum:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_NEG);
+let ISUM_NEG = (Miz3_inline.theorem "@binding:Library/isum.ml:138:4:ISUM_NEG:0" {miz|!f (s :A->bool).
+    isum (s :A->bool) (\x. int_neg (f x)) =
+    int_neg (isum (s :A->bool) f) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_NEG);
 |miz});;
-let ISUM_OFFSET = (Miz3_inline.theorem "@binding:Library/isum.ml:139:4:ISUM_OFFSET:0" {miz|!(p:num) (f:num->int) (m:num) (n:num).
-    (isum:(num->bool)->(num->int)->int)
-    ((m:num) + (p:num)..(n:num) + (p:num))
-    (f:num->int) =
-    (isum:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-    (\(i:num). (f:num->int) ((i:num) + (p:num))) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_OFFSET);
+let ISUM_OFFSET = (Miz3_inline.theorem "@binding:Library/isum.ml:139:4:ISUM_OFFSET:0" {miz|!p f m n. isum (m + p..n + p) f = isum (m..n) (\i. f (i + p)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_OFFSET);
 |miz});;
-let ISUM_OFFSET_0 = (Miz3_inline.theorem "@binding:Library/isum.ml:140:4:ISUM_OFFSET_0:0" {miz|!(f:num->int) (m:num) (n:num).
-    (m:num) <= (n:num)
-    ==> (isum:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-        (f:num->int) =
-        (isum:(num->bool)->(num->int)->int) (0..(n:num) - (m:num))
-        (\(i:num). (f:num->int) ((i:num) + (m:num))) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_OFFSET_0);
+let ISUM_OFFSET_0 = (Miz3_inline.theorem "@binding:Library/isum.ml:140:4:ISUM_OFFSET_0:0" {miz|!f m n. m <= n ==> isum (m..n) f = isum (0..n - m) (\i. f (i + m)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_OFFSET_0);
 |miz});;
-let ISUM_PARTIAL_PRE = (Miz3_inline.theorem "@binding:Library/isum.ml:141:4:ISUM_PARTIAL_PRE:0" {miz|!(f:num->int) (g:num->int) (m:num) (n:num).
-    (isum:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-    (\(k:num).
-         (int_mul:int->int->int) ((f:num->int) (k:num))
-         ((int_sub:int->int->int) ((g:num->int) (k:num))
-         ((g:num->int) ((k:num) - 1)))) =
-    (if (m:num) <= (n:num)
-     then (int_sub:int->int->int)
-          ((int_sub:int->int->int)
-           ((int_mul:int->int->int) ((f:num->int) ((n:num) + 1))
-           ((g:num->int) (n:num)))
-          ((int_mul:int->int->int) ((f:num->int) (m:num))
-          ((g:num->int) ((m:num) - 1))))
-          ((isum:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-          (\(k:num).
-               (int_mul:int->int->int) ((g:num->int) (k:num))
-               ((int_sub:int->int->int) ((f:num->int) ((k:num) + 1))
-               ((f:num->int) (k:num)))))
-     else (int_of_num:num->int)0) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_PARTIAL_PRE);
+let ISUM_PARTIAL_PRE = (Miz3_inline.theorem "@binding:Library/isum.ml:141:4:ISUM_PARTIAL_PRE:0" {miz|!f g m n.
+    isum (m..n) (\k. int_mul (f k) (int_sub (g k) (g (k - 1)))) =
+    (if m <= n
+     then int_sub
+          (int_sub (int_mul (f (n + 1)) (g n))
+          (int_mul (f m) (g (m - 1))))
+          (isum (m..n) (\k. int_mul (g k) (int_sub (f (k + 1)) (f k))))
+     else (int_of_num 0)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_PARTIAL_PRE);
 |miz});;
-let ISUM_PARTIAL_SUC = (Miz3_inline.theorem "@binding:Library/isum.ml:142:4:ISUM_PARTIAL_SUC:0" {miz|!(f:num->int) (g:num->int) (m:num) (n:num).
-    (isum:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-    (\(k:num).
-         (int_mul:int->int->int) ((f:num->int) (k:num))
-         ((int_sub:int->int->int) ((g:num->int) ((k:num) + 1))
-         ((g:num->int) (k:num)))) =
-    (if (m:num) <= (n:num)
-     then (int_sub:int->int->int)
-          ((int_sub:int->int->int)
-           ((int_mul:int->int->int) ((f:num->int) ((n:num) + 1))
-           ((g:num->int) ((n:num) + 1)))
-          ((int_mul:int->int->int) ((f:num->int) (m:num))
-          ((g:num->int) (m:num))))
-          ((isum:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-          (\(k:num).
-               (int_mul:int->int->int) ((g:num->int) ((k:num) + 1))
-               ((int_sub:int->int->int) ((f:num->int) ((k:num) + 1))
-               ((f:num->int) (k:num)))))
-     else (int_of_num:num->int)0) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_PARTIAL_SUC);
+let ISUM_PARTIAL_SUC = (Miz3_inline.theorem "@binding:Library/isum.ml:142:4:ISUM_PARTIAL_SUC:0" {miz|!f g m n.
+    isum (m..n) (\k. int_mul (f k) (int_sub (g (k + 1)) (g k))) =
+    (if m <= n
+     then int_sub
+          (int_sub (int_mul (f (n + 1)) (g (n + 1)))
+          (int_mul (f m) (g m)))
+          (isum (m..n)
+          (\k. int_mul (g (k + 1)) (int_sub (f (k + 1)) (f k))))
+     else (int_of_num 0)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_PARTIAL_SUC);
 |miz});;
-let ISUM_POS_BOUND = (Miz3_inline.theorem "@binding:Library/isum.ml:143:4:ISUM_POS_BOUND:0" {miz|!(f:A->int) (b:int) (s:A->bool).
-    (FINITE:(A->bool)->bool) (s:A->bool) /\
-    (!(x:A).
-         (x:A) IN (s:A->bool)
-         ==> (int_le:int->int->bool) ((int_of_num:num->int)0)
-             ((f:A->int) (x:A))) /\
-    (int_le:int->int->bool)
-    ((isum:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int))
-    (b:int)
-    ==> (!(x:A).
-             (x:A) IN (s:A->bool)
-             ==> (int_le:int->int->bool) ((f:A->int) (x:A)) (b:int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_POS_BOUND);
+let ISUM_POS_BOUND = (Miz3_inline.theorem "@binding:Library/isum.ml:143:4:ISUM_POS_BOUND:0" {miz|!f b (s :A->bool).
+    FINITE (s :A->bool) /\
+    (!x. x IN (s :A->bool) ==> int_le (int_of_num 0) (f x)) /\
+    int_le (isum (s :A->bool) f) b
+    ==> (!x. x IN (s :A->bool) ==> int_le (f x) b) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_POS_BOUND);
 |miz});;
-let ISUM_POS_EQ_0 = (Miz3_inline.theorem "@binding:Library/isum.ml:144:4:ISUM_POS_EQ_0:0" {miz|!(f:A->int) (s:A->bool).
-    (FINITE:(A->bool)->bool) (s:A->bool) /\
-    (!(x:A).
-         (x:A) IN (s:A->bool)
-         ==> (int_le:int->int->bool) ((int_of_num:num->int)0)
-             ((f:A->int) (x:A))) /\
-    (isum:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int) =
-    (int_of_num:num->int)0
-    ==> (!(x:A).
-             (x:A) IN (s:A->bool)
-             ==> (f:A->int) (x:A) = (int_of_num:num->int)0) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_POS_EQ_0);
+let ISUM_POS_EQ_0 = (Miz3_inline.theorem "@binding:Library/isum.ml:144:4:ISUM_POS_EQ_0:0" {miz|!f (s :A->bool).
+    FINITE (s :A->bool) /\
+    (!x. x IN (s :A->bool) ==> int_le (int_of_num 0) (f x)) /\
+    isum (s :A->bool) f = (int_of_num 0)
+    ==> (!x. x IN (s :A->bool) ==> f x = (int_of_num 0)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_POS_EQ_0);
 |miz});;
-let ISUM_POS_EQ_0_NUMSEG = (Miz3_inline.theorem "@binding:Library/isum.ml:145:4:ISUM_POS_EQ_0_NUMSEG:0" {miz|!(f:num->int) (m:num) (n:num).
-    (!(p:num).
-         (m:num) <= (p:num) /\ (p:num) <= (n:num)
-         ==> (int_le:int->int->bool) ((int_of_num:num->int)0)
-             ((f:num->int) (p:num))) /\
-    (isum:(num->bool)->(num->int)->int) ((m:num)..(n:num)) (f:num->int) =
-    (int_of_num:num->int)0
-    ==> (!(p:num).
-             (m:num) <= (p:num) /\ (p:num) <= (n:num)
-             ==> (f:num->int) (p:num) = (int_of_num:num->int)0) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_POS_EQ_0_NUMSEG);
+let ISUM_POS_EQ_0_NUMSEG = (Miz3_inline.theorem "@binding:Library/isum.ml:145:4:ISUM_POS_EQ_0_NUMSEG:0" {miz|!f m n.
+    (!p. m <= p /\ p <= n ==> int_le (int_of_num 0) (f p)) /\
+    isum (m..n) f = (int_of_num 0)
+    ==> (!p. m <= p /\ p <= n ==> f p = (int_of_num 0)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_POS_EQ_0_NUMSEG);
 |miz});;
 let ISUM_POS_LE = (Miz3_inline.theorem "@binding:Library/isum.ml:146:4:ISUM_POS_LE:0" {miz|parameter f be A->int;
-!(s:A->bool).
-    (!(x:A).
-         (x:A) IN (s:A->bool)
-         ==> (int_le:int->int->bool) ((int_of_num:num->int)0)
-             ((f:A->int) (x:A)))
-    ==> (int_le:int->int->bool) ((int_of_num:num->int)0)
-        ((isum:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_POS_LE);
+!s.
+    (!x. x IN s ==> int_le (int_of_num 0) (f x))
+    ==> int_le (int_of_num 0) (isum s f) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_POS_LE);
 |miz});;
-let ISUM_POS_LE_NUMSEG = (Miz3_inline.theorem "@binding:Library/isum.ml:147:4:ISUM_POS_LE_NUMSEG:0" {miz|!(m:num) (n:num) (f:num->int).
-    (!(p:num).
-         (m:num) <= (p:num) /\ (p:num) <= (n:num)
-         ==> (int_le:int->int->bool) ((int_of_num:num->int)0)
-             ((f:num->int) (p:num)))
-    ==> (int_le:int->int->bool) ((int_of_num:num->int)0)
-        ((isum:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-        (f:num->int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_POS_LE_NUMSEG);
+let ISUM_POS_LE_NUMSEG = (Miz3_inline.theorem "@binding:Library/isum.ml:147:4:ISUM_POS_LE_NUMSEG:0" {miz|!m n f.
+    (!p. m <= p /\ p <= n ==> int_le (int_of_num 0) (f p))
+    ==> int_le (int_of_num 0) (isum (m..n) f) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_POS_LE_NUMSEG);
 |miz});;
-let ISUM_RESTRICT = (Miz3_inline.theorem "@binding:Library/isum.ml:148:4:ISUM_RESTRICT:0" {miz|!(f:A->int) (s:A->bool).
-    (FINITE:(A->bool)->bool) (s:A->bool)
-    ==> (isum:(A->bool)->(A->int)->int) (s:A->bool)
-        (\(x:A).
-             if (x:A) IN (s:A->bool)
-             then (f:A->int) (x:A)
-             else (int_of_num:num->int)0) =
-        (isum:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_RESTRICT);
+let ISUM_RESTRICT = (Miz3_inline.theorem "@binding:Library/isum.ml:148:4:ISUM_RESTRICT:0" {miz|!f (s :A->bool).
+    FINITE (s :A->bool)
+    ==> isum (s :A->bool)
+        (\x. if x IN (s :A->bool) then f x else (int_of_num 0)) =
+        isum (s :A->bool) f [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_RESTRICT);
 |miz});;
-let ISUM_RESTRICT_SET = (Miz3_inline.theorem "@binding:Library/isum.ml:149:4:ISUM_RESTRICT_SET:0" {miz|!(P:A->bool) (s:A->bool) (f:A->int).
-    (isum:(A->bool)->(A->int)->int)
-    {(x:A) | (x:A) IN (s:A->bool) /\ (P:A->bool) (x:A)}
-    (f:A->int) =
-    (isum:(A->bool)->(A->int)->int) (s:A->bool)
-    (\(x:A).
-         if (P:A->bool) (x:A)
-         then (f:A->int) (x:A)
-         else (int_of_num:num->int)0) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_RESTRICT_SET);
+let ISUM_RESTRICT_SET = (Miz3_inline.theorem "@binding:Library/isum.ml:149:4:ISUM_RESTRICT_SET:0" {miz|!P s f.
+    isum {(x :A) | (x :A) IN s /\ P (x :A)} f =
+    isum s (\(x :A). if P x then f x else (int_of_num 0)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_RESTRICT_SET);
 |miz});;
-let ISUM_RMUL = (Miz3_inline.theorem "@binding:Library/isum.ml:150:4:ISUM_RMUL:0" {miz|!(f:A->int) (c:int) (s:A->bool).
-    (isum:(A->bool)->(A->int)->int) (s:A->bool)
-    (\(x:A). (int_mul:int->int->int) ((f:A->int) (x:A)) (c:int)) =
-    (int_mul:int->int->int)
-    ((isum:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int))
-    (c:int) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_RMUL);
+let ISUM_RMUL = (Miz3_inline.theorem "@binding:Library/isum.ml:150:4:ISUM_RMUL:0" {miz|!f c (s :A->bool).
+    isum (s :A->bool) (\x. int_mul (f x) c) =
+    int_mul (isum (s :A->bool) f) c [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_RMUL);
 |miz});;
-let ISUM_SING = (Miz3_inline.theorem "@binding:Library/isum.ml:151:4:ISUM_SING:0" {miz|!(f:A->int) (x:A).
-    (isum:(A->bool)->(A->int)->int) {(x:A)} (f:A->int) =
-    (f:A->int) (x:A) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_SING);
+let ISUM_SING = (Miz3_inline.theorem "@binding:Library/isum.ml:151:4:ISUM_SING:0" {miz|!f (x :A). isum {(x :A)} f = f (x :A) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_SING);
 |miz});;
-let ISUM_SING_NUMSEG = (Miz3_inline.theorem "@binding:Library/isum.ml:152:4:ISUM_SING_NUMSEG:0" {miz|!(f:num->int) (n:num).
-    (isum:(num->bool)->(num->int)->int) ((n:num)..(n:num)) (f:num->int) =
-    (f:num->int) (n:num) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_SING_NUMSEG);
+let ISUM_SING_NUMSEG = (Miz3_inline.theorem "@binding:Library/isum.ml:152:4:ISUM_SING_NUMSEG:0" {miz|!f n. isum (n..n) f = f n [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_SING_NUMSEG);
 |miz});;
-let ISUM_SUB = (Miz3_inline.theorem "@binding:Library/isum.ml:153:4:ISUM_SUB:0" {miz|!(f:A->int) (g:A->int) (s:A->bool).
-    (FINITE:(A->bool)->bool) (s:A->bool)
-    ==> (isum:(A->bool)->(A->int)->int) (s:A->bool)
-        (\(x:A).
-             (int_sub:int->int->int) ((f:A->int) (x:A))
-             ((g:A->int) (x:A))) =
-        (int_sub:int->int->int)
-        ((isum:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int))
-        ((isum:(A->bool)->(A->int)->int) (s:A->bool) (g:A->int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_SUB);
+let ISUM_SUB = (Miz3_inline.theorem "@binding:Library/isum.ml:153:4:ISUM_SUB:0" {miz|!f g (s :A->bool).
+    FINITE (s :A->bool)
+    ==> isum (s :A->bool) (\x. int_sub (f x) (g x)) =
+        int_sub (isum (s :A->bool) f) (isum (s :A->bool) g) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_SUB);
 |miz});;
-let ISUM_SUBSET = (Miz3_inline.theorem "@binding:Library/isum.ml:154:4:ISUM_SUBSET:0" {miz|!(u:A->bool) (v:A->bool) (f:A->int).
-    (FINITE:(A->bool)->bool) (u:A->bool) /\
-    (FINITE:(A->bool)->bool) (v:A->bool) /\
-    (!(x:A).
-         (x:A) IN (u:A->bool) DIFF (v:A->bool)
-         ==> (int_le:int->int->bool) ((f:A->int) (x:A))
-             ((int_of_num:num->int)0)) /\
-    (!(x:A).
-         (x:A) IN (v:A->bool) DIFF (u:A->bool)
-         ==> (int_le:int->int->bool) ((int_of_num:num->int)0)
-             ((f:A->int) (x:A)))
-    ==> (int_le:int->int->bool)
-        ((isum:(A->bool)->(A->int)->int) (u:A->bool) (f:A->int))
-        ((isum:(A->bool)->(A->int)->int) (v:A->bool) (f:A->int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_SUBSET);
+let ISUM_SUBSET = (Miz3_inline.theorem "@binding:Library/isum.ml:154:4:ISUM_SUBSET:0" {miz|(!(u :A->bool).
+ !v f.
+     FINITE u /\
+     FINITE v /\
+     (!x. x IN u DIFF v ==> int_le (f x) (int_of_num 0)) /\
+     (!x. x IN v DIFF u ==> int_le (int_of_num 0) (f x))
+     ==> int_le (isum u f) (isum v f)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_SUBSET);
 |miz});;
-let ISUM_SUBSET_SIMPLE = (Miz3_inline.theorem "@binding:Library/isum.ml:155:4:ISUM_SUBSET_SIMPLE:0" {miz|!(u:A->bool) (v:A->bool) (f:A->int).
-    (FINITE:(A->bool)->bool) (v:A->bool) /\
-    (u:A->bool) SUBSET (v:A->bool) /\
-    (!(x:A).
-         (x:A) IN (v:A->bool) DIFF (u:A->bool)
-         ==> (int_le:int->int->bool) ((int_of_num:num->int)0)
-             ((f:A->int) (x:A)))
-    ==> (int_le:int->int->bool)
-        ((isum:(A->bool)->(A->int)->int) (u:A->bool) (f:A->int))
-        ((isum:(A->bool)->(A->int)->int) (v:A->bool) (f:A->int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_SUBSET_SIMPLE);
+let ISUM_SUBSET_SIMPLE = (Miz3_inline.theorem "@binding:Library/isum.ml:155:4:ISUM_SUBSET_SIMPLE:0" {miz|!u (v :A->bool) f.
+    FINITE (v :A->bool) /\
+    u SUBSET (v :A->bool) /\
+    (!x. x IN (v :A->bool) DIFF u ==> int_le (int_of_num 0) (f x))
+    ==> int_le (isum u f) (isum (v :A->bool) f) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_SUBSET_SIMPLE);
 |miz});;
-let ISUM_SUB_NUMSEG = (Miz3_inline.theorem "@binding:Library/isum.ml:156:4:ISUM_SUB_NUMSEG:0" {miz|!(f:num->int) (g:num->int) (m:num) (n:num).
-    (isum:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-    (\(i:num).
-         (int_sub:int->int->int) ((f:num->int) (i:num))
-         ((g:num->int) (i:num))) =
-    (int_sub:int->int->int)
-    ((isum:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-    (f:num->int))
-    ((isum:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-    (g:num->int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_SUB_NUMSEG);
+let ISUM_SUB_NUMSEG = (Miz3_inline.theorem "@binding:Library/isum.ml:156:4:ISUM_SUB_NUMSEG:0" {miz|!f g m n.
+    isum (m..n) (\i. int_sub (f i) (g i)) =
+    int_sub (isum (m..n) f) (isum (m..n) g) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_SUB_NUMSEG);
 |miz});;
-let ISUM_ISUM_RESTRICT = (Miz3_inline.theorem "@binding:Library/isum.ml:157:4:ISUM_ISUM_RESTRICT:0" {miz|!(R:A->B->bool) (f:A->B->int) (s:A->bool) (t:B->bool).
-    (FINITE:(A->bool)->bool) (s:A->bool) /\
-    (FINITE:(B->bool)->bool) (t:B->bool)
-    ==> (isum:(A->bool)->(A->int)->int) (s:A->bool)
-        (\(x:A).
-             (isum:(B->bool)->(B->int)->int)
-             {(y:B) | (y:B) IN (t:B->bool) /\
-                      (R:A->B->bool) (x:A) (y:B)}
-             ((f:A->B->int) (x:A))) =
-        (isum:(B->bool)->(B->int)->int) (t:B->bool)
-        (\(y:B).
-             (isum:(A->bool)->(A->int)->int)
-             {(x:A) | (x:A) IN (s:A->bool) /\
-                      (R:A->B->bool) (x:A) (y:B)}
-             (\(x:A). (f:A->B->int) (x:A) (y:B))) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_SUM_RESTRICT);
+let ISUM_ISUM_RESTRICT = (Miz3_inline.theorem "@binding:Library/isum.ml:157:4:ISUM_ISUM_RESTRICT:0" {miz|!R f (s :A->bool) (t :B->bool).
+    FINITE (s :A->bool) /\ FINITE (t :B->bool)
+    ==> isum (s :A->bool)
+        (\x. isum {y | y IN (t :B->bool) /\ R x y} (f x)) =
+        isum (t :B->bool)
+        (\y. isum {x | x IN (s :A->bool) /\ R x y} (\x. f x y)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_SUM_RESTRICT);
 |miz});;
-let ISUM_SUPERSET = (Miz3_inline.theorem "@binding:Library/isum.ml:158:4:ISUM_SUPERSET:0" {miz|!(f:A->int) (u:A->bool) (v:A->bool).
-    (u:A->bool) SUBSET (v:A->bool) /\
-    (!(x:A).
-         (x:A) IN (v:A->bool) /\ ~((x:A) IN (u:A->bool))
-         ==> (f:A->int) (x:A) = (int_of_num:num->int)0)
-    ==> (isum:(A->bool)->(A->int)->int) (v:A->bool) (f:A->int) =
-        (isum:(A->bool)->(A->int)->int) (u:A->bool) (f:A->int) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_SUPERSET);
+let ISUM_SUPERSET = (Miz3_inline.theorem "@binding:Library/isum.ml:158:4:ISUM_SUPERSET:0" {miz|!f (u :A->bool) v.
+    (u :A->bool) SUBSET v /\
+    (!x. x IN v /\ ~(x IN (u :A->bool)) ==> f x = (int_of_num 0))
+    ==> isum v f = isum (u :A->bool) f [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_SUPERSET);
 |miz});;
-let ISUM_SWAP = (Miz3_inline.theorem "@binding:Library/isum.ml:159:4:ISUM_SWAP:0" {miz|!(f:A->B->int) (s:A->bool) (t:B->bool).
-    (FINITE:(A->bool)->bool) (s:A->bool) /\
-    (FINITE:(B->bool)->bool) (t:B->bool)
-    ==> (isum:(A->bool)->(A->int)->int) (s:A->bool)
-        (\(i:A).
-             (isum:(B->bool)->(B->int)->int) (t:B->bool)
-             ((f:A->B->int) (i:A))) =
-        (isum:(B->bool)->(B->int)->int) (t:B->bool)
-        (\(j:B).
-             (isum:(A->bool)->(A->int)->int) (s:A->bool)
-             (\(i:A). (f:A->B->int) (i:A) (j:B))) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_SWAP);
+let ISUM_SWAP = (Miz3_inline.theorem "@binding:Library/isum.ml:159:4:ISUM_SWAP:0" {miz|!f (s :A->bool) (t :B->bool).
+    FINITE (s :A->bool) /\ FINITE (t :B->bool)
+    ==> isum (s :A->bool) (\i. isum (t :B->bool) (f i)) =
+        isum (t :B->bool) (\j. isum (s :A->bool) (\i. f i j)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_SWAP);
 |miz});;
-let ISUM_SWAP_NUMSEG = (Miz3_inline.theorem "@binding:Library/isum.ml:160:4:ISUM_SWAP_NUMSEG:0" {miz|!(a:num) (b:num) (c:num) (d:num) (f:num->num->int).
-    (isum:(num->bool)->(num->int)->int) ((a:num)..(b:num))
-    (\(i:num).
-         (isum:(num->bool)->(num->int)->int) ((c:num)..(d:num))
-         ((f:num->num->int) (i:num))) =
-    (isum:(num->bool)->(num->int)->int) ((c:num)..(d:num))
-    (\(j:num).
-         (isum:(num->bool)->(num->int)->int) ((a:num)..(b:num))
-         (\(i:num). (f:num->num->int) (i:num) (j:num))) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_SWAP_NUMSEG);
+let ISUM_SWAP_NUMSEG = (Miz3_inline.theorem "@binding:Library/isum.ml:160:4:ISUM_SWAP_NUMSEG:0" {miz|!a b c d f.
+    isum (a..b) (\i. isum (c..d) (f i)) =
+    isum (c..d) (\j. isum (a..b) (\i. f i j)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_SWAP_NUMSEG);
 |miz});;
-let ISUM_TRIV_NUMSEG = (Miz3_inline.theorem "@binding:Library/isum.ml:161:4:ISUM_TRIV_NUMSEG:0" {miz|!(f:num->int) (m:num) (n:num).
-    (n:num) < (m:num)
-    ==> (isum:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-        (f:num->int) =
-        (int_of_num:num->int)0 [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_TRIV_NUMSEG);
+let ISUM_TRIV_NUMSEG = (Miz3_inline.theorem "@binding:Library/isum.ml:161:4:ISUM_TRIV_NUMSEG:0" {miz|!f m n. n < m ==> isum (m..n) f = (int_of_num 0) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_TRIV_NUMSEG);
 |miz});;
-let ISUM_UNION = (Miz3_inline.theorem "@binding:Library/isum.ml:162:4:ISUM_UNION:0" {miz|!(f:A->int) (s:A->bool) (t:A->bool).
-    (FINITE:(A->bool)->bool) (s:A->bool) /\
-    (FINITE:(A->bool)->bool) (t:A->bool) /\
-    (DISJOINT:(A->bool)->(A->bool)->bool) (s:A->bool) (t:A->bool)
-    ==> (isum:(A->bool)->(A->int)->int) ((s:A->bool) UNION (t:A->bool))
-        (f:A->int) =
-        (int_add:int->int->int)
-        ((isum:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int))
-        ((isum:(A->bool)->(A->int)->int) (t:A->bool) (f:A->int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_UNION);
+let ISUM_UNION = (Miz3_inline.theorem "@binding:Library/isum.ml:162:4:ISUM_UNION:0" {miz|!f (s :A->bool) t.
+    FINITE (s :A->bool) /\ FINITE t /\ DISJOINT (s :A->bool) t
+    ==> isum ((s :A->bool) UNION t) f =
+        int_add (isum (s :A->bool) f) (isum t f) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_UNION);
 |miz});;
-let ISUM_UNIONS_NONZERO = (Miz3_inline.theorem "@binding:Library/isum.ml:163:4:ISUM_UNIONS_NONZERO:0" {miz|!(f:A->int) (s:(A->bool)->bool).
-    (FINITE:((A->bool)->bool)->bool) (s:(A->bool)->bool) /\
-    (!(t:A->bool).
-         (t:A->bool) IN (s:(A->bool)->bool)
-         ==> (FINITE:(A->bool)->bool) (t:A->bool)) /\
-    (!(t1:A->bool) (t2:A->bool) (x:A).
-         (t1:A->bool) IN (s:(A->bool)->bool) /\
-         (t2:A->bool) IN (s:(A->bool)->bool) /\
-         ~((t1:A->bool) = (t2:A->bool)) /\
-         (x:A) IN (t1:A->bool) /\
-         (x:A) IN (t2:A->bool)
-         ==> (f:A->int) (x:A) = (int_of_num:num->int)0)
-    ==> (isum:(A->bool)->(A->int)->int)
-        ((UNIONS:((A->bool)->bool)->A->bool) (s:(A->bool)->bool))
-        (f:A->int) =
-        (isum:((A->bool)->bool)->((A->bool)->int)->int)
-        (s:(A->bool)->bool)
-        (\(t:A->bool).
-             (isum:(A->bool)->(A->int)->int) (t:A->bool) (f:A->int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_UNIONS_NONZERO);
+let ISUM_UNIONS_NONZERO = (Miz3_inline.theorem "@binding:Library/isum.ml:163:4:ISUM_UNIONS_NONZERO:0" {miz|!f (s :(A->bool)->bool).
+    FINITE (s :(A->bool)->bool) /\
+    (!t. t IN (s :(A->bool)->bool) ==> FINITE t) /\
+    (!t1 t2 x.
+         t1 IN (s :(A->bool)->bool) /\
+         t2 IN (s :(A->bool)->bool) /\
+         ~(t1 = t2) /\
+         x IN t1 /\
+         x IN t2
+         ==> f x = (int_of_num 0))
+    ==> isum (UNIONS (s :(A->bool)->bool)) f =
+        isum (s :(A->bool)->bool) (\t. isum t f) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_UNIONS_NONZERO);
 |miz});;
 let ISUM_UNION_EQ = (Miz3_inline.theorem "@binding:Library/isum.ml:164:4:ISUM_UNION_EQ:0" {miz|parameter f be A->int;
-!(s:A->bool) (t:A->bool) (u:A->bool).
-    (FINITE:(A->bool)->bool) (u:A->bool) /\
-    (s:A->bool) INTER (t:A->bool) = {} /\
-    (s:A->bool) UNION (t:A->bool) = (u:A->bool)
-    ==> (int_add:int->int->int)
-        ((isum:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int))
-        ((isum:(A->bool)->(A->int)->int) (t:A->bool) (f:A->int)) =
-        (isum:(A->bool)->(A->int)->int) (u:A->bool) (f:A->int) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_UNION_EQ);
+!s t u.
+    FINITE u /\ s INTER t = {} /\ s UNION t = u
+    ==> int_add (isum s f) (isum t f) = isum u f [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_UNION_EQ);
 |miz});;
-let ISUM_UNION_LZERO = (Miz3_inline.theorem "@binding:Library/isum.ml:165:4:ISUM_UNION_LZERO:0" {miz|!(f:A->int) (u:A->bool) (v:A->bool).
-    (FINITE:(A->bool)->bool) (v:A->bool) /\
-    (!(x:A).
-         (x:A) IN (u:A->bool) /\ ~((x:A) IN (v:A->bool))
-         ==> (f:A->int) (x:A) = (int_of_num:num->int)0)
-    ==> (isum:(A->bool)->(A->int)->int) ((u:A->bool) UNION (v:A->bool))
-        (f:A->int) =
-        (isum:(A->bool)->(A->int)->int) (v:A->bool) (f:A->int) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_UNION_LZERO);
+let ISUM_UNION_LZERO = (Miz3_inline.theorem "@binding:Library/isum.ml:165:4:ISUM_UNION_LZERO:0" {miz|!f u (v :A->bool).
+    FINITE (v :A->bool) /\
+    (!x. x IN u /\ ~(x IN (v :A->bool)) ==> f x = (int_of_num 0))
+    ==> isum (u UNION (v :A->bool)) f = isum (v :A->bool) f [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_UNION_LZERO);
 |miz});;
-let ISUM_UNION_NONZERO = (Miz3_inline.theorem "@binding:Library/isum.ml:166:4:ISUM_UNION_NONZERO:0" {miz|!(f:A->int) (s:A->bool) (t:A->bool).
-    (FINITE:(A->bool)->bool) (s:A->bool) /\
-    (FINITE:(A->bool)->bool) (t:A->bool) /\
-    (!(x:A).
-         (x:A) IN (s:A->bool) INTER (t:A->bool)
-         ==> (f:A->int) (x:A) = (int_of_num:num->int)0)
-    ==> (isum:(A->bool)->(A->int)->int) ((s:A->bool) UNION (t:A->bool))
-        (f:A->int) =
-        (int_add:int->int->int)
-        ((isum:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int))
-        ((isum:(A->bool)->(A->int)->int) (t:A->bool) (f:A->int)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_UNION_NONZERO);
+let ISUM_UNION_NONZERO = (Miz3_inline.theorem "@binding:Library/isum.ml:166:4:ISUM_UNION_NONZERO:0" {miz|!f (s :A->bool) t.
+    FINITE (s :A->bool) /\
+    FINITE t /\
+    (!x. x IN (s :A->bool) INTER t ==> f x = (int_of_num 0))
+    ==> isum ((s :A->bool) UNION t) f =
+        int_add (isum (s :A->bool) f) (isum t f) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_UNION_NONZERO);
 |miz});;
-let ISUM_UNION_RZERO = (Miz3_inline.theorem "@binding:Library/isum.ml:167:4:ISUM_UNION_RZERO:0" {miz|!(f:A->int) (u:A->bool) (v:A->bool).
-    (FINITE:(A->bool)->bool) (u:A->bool) /\
-    (!(x:A).
-         (x:A) IN (v:A->bool) /\ ~((x:A) IN (u:A->bool))
-         ==> (f:A->int) (x:A) = (int_of_num:num->int)0)
-    ==> (isum:(A->bool)->(A->int)->int) ((u:A->bool) UNION (v:A->bool))
-        (f:A->int) =
-        (isum:(A->bool)->(A->int)->int) (u:A->bool) (f:A->int) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_UNION_RZERO);
+let ISUM_UNION_RZERO = (Miz3_inline.theorem "@binding:Library/isum.ml:167:4:ISUM_UNION_RZERO:0" {miz|!f (u :A->bool) v.
+    FINITE (u :A->bool) /\
+    (!x. x IN v /\ ~(x IN (u :A->bool)) ==> f x = (int_of_num 0))
+    ==> isum ((u :A->bool) UNION v) f = isum (u :A->bool) f [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_UNION_RZERO);
 |miz});;
-let ISUM_ZERO_EXISTS = (Miz3_inline.theorem "@binding:Library/isum.ml:168:4:ISUM_ZERO_EXISTS:0" {miz|!(u:A->int) (s:A->bool).
-    (FINITE:(A->bool)->bool) (s:A->bool) /\
-    (isum:(A->bool)->(A->int)->int) (s:A->bool) (u:A->int) =
-    (int_of_num:num->int)0
-    ==> (!(i:A).
-             (i:A) IN (s:A->bool)
-             ==> (u:A->int) (i:A) = (int_of_num:num->int)0) \/
-        (?(j:A) (k:A).
-             (j:A) IN (s:A->bool) /\
-             (int_lt:int->int->bool) ((u:A->int) (j:A))
-             ((int_of_num:num->int)0) /\
-             (k:A) IN (s:A->bool) /\
-             (int_gt:int->int->bool) ((u:A->int) (k:A))
-             ((int_of_num:num->int)0)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_ZERO_EXISTS);
+let ISUM_ZERO_EXISTS = (Miz3_inline.theorem "@binding:Library/isum.ml:168:4:ISUM_ZERO_EXISTS:0" {miz|!u (s :A->bool).
+    FINITE (s :A->bool) /\ isum (s :A->bool) u = (int_of_num 0)
+    ==> (!i. i IN (s :A->bool) ==> u i = (int_of_num 0)) \/
+        (?j k.
+             j IN (s :A->bool) /\
+             int_lt (u j) (int_of_num 0) /\
+             k IN (s :A->bool) /\
+             int_gt (u k) (int_of_num 0)) [1] by ACCEPT_TAC (INT_OF_REAL_THM SUM_ZERO_EXISTS);
 |miz});;
-let REAL_OF_NUM_ISUM = (Miz3_inline.theorem "@binding:Library/isum.ml:169:4:REAL_OF_NUM_ISUM:0" {miz|!(f:A->num) (s:A->bool).
-    (FINITE:(A->bool)->bool) (s:A->bool)
-    ==> (int_of_num:num->int)((nsum:(A->bool)->(A->num)->num)
-                              (s:A->bool)
-                             (f:A->num)) =
-        (isum:(A->bool)->(A->int)->int) (s:A->bool)
-        (\(x:A). (int_of_num:num->int)((f:A->num) (x:A))) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_OF_NUM_SUM);
+let REAL_OF_NUM_ISUM = (Miz3_inline.theorem "@binding:Library/isum.ml:169:4:REAL_OF_NUM_ISUM:0" {miz|!f (s :A->bool).
+    FINITE (s :A->bool)
+    ==> (int_of_num (nsum (s :A->bool) f)) =
+        isum (s :A->bool) (\x. (int_of_num (f x))) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_OF_NUM_SUM);
 |miz});;
-let REAL_OF_NUM_ISUM_NUMSEG = (Miz3_inline.theorem "@binding:Library/isum.ml:170:4:REAL_OF_NUM_ISUM_NUMSEG:0" {miz|!(f:num->num) (m:num) (n:num).
-    (int_of_num:num->int)((nsum:(num->bool)->(num->num)->num)
-                          ((m:num)..(n:num))
-                         (f:num->num)) =
-    (isum:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-    (\(i:num). (int_of_num:num->int)((f:num->num) (i:num))) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_OF_NUM_SUM_NUMSEG);
+let REAL_OF_NUM_ISUM_NUMSEG = (Miz3_inline.theorem "@binding:Library/isum.ml:170:4:REAL_OF_NUM_ISUM_NUMSEG:0" {miz|!f m n.
+    (int_of_num (nsum (m..n) f)) = isum (m..n) (\i. (int_of_num (f i))) [1] by ACCEPT_TAC (INT_OF_REAL_THM REAL_OF_NUM_SUM_NUMSEG);
 |miz});;
 
 (* ------------------------------------------------------------------------- *)
@@ -1265,42 +560,17 @@ let ISUM_ISUM_PRODUCT = Miz3_inline.prove
         FINITE s /\ (!i. i IN s ==> FINITE(t i))
         ==> isum s (\i. isum (t i) (x i)) =
             isum {i,j | i IN s /\ j IN t i} (\(i,j). x i j)`,
-  ("@binding:Library/isum.ml:181:4:ISUM_ISUM_PRODUCT:0", {miz|!(s:A->bool) (t:A->B->bool) (x:A->B->int).
-    (FINITE:(A->bool)->bool) (s:A->bool) /\
-    (!(i:A).
-         (i:A) IN (s:A->bool)
-         ==> (FINITE:(B->bool)->bool) ((t:A->B->bool) (i:A)))
-    ==> (isum:(A->bool)->(A->int)->int) (s:A->bool)
-        (\(i:A).
-             (isum:(B->bool)->(B->int)->int) ((t:A->B->bool) (i:A))
-             ((x:A->B->int) (i:A))) =
-        (isum:(A#B->bool)->(A#B->int)->int)
-        {(i:A),(j:B) | (i:A) IN (s:A->bool) /\
-                       (j:B) IN (t:A->B->bool) (i:A)}
-        (\((i:A),(j:B)). (x:A->B->int) (i:A) (j:B)) [1]
+  ("@binding:Library/isum.ml:181:4:ISUM_ISUM_PRODUCT:0", {miz|!s (t:A->B->bool) x. (FINITE s /\ (forall i. i IN s ==> FINITE (t i))
+==> isum s (\i. isum (t i) (x i)) =
+    isum {i,j | i IN s /\ j IN t i} (\(i,j). x i j))
 proof
-  (monoidal:(int->int->int)->bool) (int_add:int->int->int) [2]
-    by REWRITE_TAC [MONOIDAL_INT_ADD];
-  !(s:A->bool) (t:A->B->bool) (x:A->B->int).
-      (FINITE:(A->bool)->bool) (s:A->bool) /\
-      (!(i:A).
-           (i:A) IN (s:A->bool)
-           ==> (FINITE:(B->bool)->bool) ((t:A->B->bool) (i:A)))
-      ==> (iterate:(int->int->int)->(A->bool)->(A->int)->int)
-          (int_add:int->int->int)
-          (s:A->bool)
-          (\(i:A).
-               (iterate:(int->int->int)->(B->bool)->(B->int)->int)
-               (int_add:int->int->int)
-               ((t:A->B->bool) (i:A))
-               ((x:A->B->int) (i:A))) =
-          (iterate:(int->int->int)->(A#B->bool)->(A#B->int)->int)
-          (int_add:int->int->int)
-          {(i:A),(j:B) | (i:A) IN (s:A->bool) /\
-                         (j:B) IN (t:A->B->bool) (i:A)}
-          (\((i:A),(j:B)). (x:A->B->int) (i:A) (j:B)) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC ITERATE_ITERATE_PRODUCT),2;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [isum]),3;
+  (monoidal :(int->int->int)->bool) (+) [sufficient2] by REWRITE_TAC [MONOIDAL_INT_ADD];
+  forall s t (x :A->B->int).
+      FINITE s /\ (forall i. i IN s ==> FINITE (t i))
+      ==> iterate (+) s (\i. iterate (+) (t i) ((x :A->B->int) i)) =
+          iterate (+) {i,j | i IN s /\ j IN t i}
+          (\(i,j). (x :A->B->int) i j) [sufficient] by MATCH_MP_TAC ITERATE_ITERATE_PRODUCT, sufficient2;
+qed by REWRITE_TAC [isum], sufficient;
 |miz}));;
 
 let ADMISSIBLE_ISUM = Miz3_inline.prove
@@ -1308,53 +578,11 @@ let ADMISSIBLE_ISUM = Miz3_inline.prove
         admissible(<<) (\f (k,x). a(x) <= k /\ k <= b(x) /\ p f x)
                        (\(k,x). s x) (\f (k,x). h f x k)
    ==> admissible(<<) p s (\f x. isum(a(x)..b(x)) (h f x))`,
-  ("@binding:Library/isum.ml:189:4:ADMISSIBLE_ISUM:0", {miz|!(v:B->A->bool) (p:(B->C)->P->bool) (s:P->A) (h:(B->C)->P->num->int) 
-    (a:P->num) (b:P->num).
-    (admissible:(B->A->bool)->((B->C)->num#P->bool)->(num#P->A)->((B->C)->num#P->int)->bool)
-    (v:B->A->bool)
-    (\(f:B->C) ((k:num),(x:P)).
-         (a:P->num) (x:P) <= (k:num) /\
-         (k:num) <= (b:P->num) (x:P) /\
-         (p:(B->C)->P->bool) (f:B->C) (x:P))
-    (\((k:num),(x:P)). (s:P->A) (x:P))
-    (\(f:B->C) ((k:num),(x:P)).
-         (h:(B->C)->P->num->int) (f:B->C) (x:P) (k:num))
-    ==> (admissible:(B->A->bool)->((B->C)->P->bool)->(P->A)->((B->C)->P->int)->bool)
-        (v:B->A->bool)
-        (p:(B->C)->P->bool)
-        (s:P->A)
-        (\(f:B->C) (x:P).
-             (isum:(num->bool)->(num->int)->int)
-             ((a:P->num) (x:P)..(b:P->num) (x:P))
-             ((h:(B->C)->P->num->int) (f:B->C) (x:P))) [1]
+  ("@binding:Library/isum.ml:189:4:ADMISSIBLE_ISUM:0", {miz|!(v:B->A->bool) (p:(B->C)->P->bool) s h a b. (admissible v (\f (k,x). a x <= k /\ k <= b x /\ p f x) (\(k,x). s x)
+(\f (k,x). h f x k)
+==> admissible v p s (\f x. isum (a x..b x) (h f x)))
 proof
-  !(p:(B->C)->P->bool) (v:B->A->bool) (s:P->A) (f:B->C) 
-      (g:B->C) (a:P->num) (b:P->num) (h:(B->C)->P->num->int) 
-      (a':P).
-      (!(z:B).
-           (v:B->A->bool) (z:B) ((s:P->A) (a':P))
-           ==> (f:B->C) (z:B) = (g:B->C) (z:B))
-      ==> (p:(B->C)->P->bool) (g:B->C) (a':P)
-      ==> (p:(B->C)->P->bool) (f:B->C) (a':P)
-      ==> (!(f:B->C) (g:B->C) (p1:num) (p2:P).
-               ((a:P->num) (p2:P) <= (p1:num) /\
-                (p1:num) <= (b:P->num) (p2:P) /\
-                (p:(B->C)->P->bool) (f:B->C) (p2:P)) /\
-               ((a:P->num) (p2:P) <= (p1:num) /\
-                (p1:num) <= (b:P->num) (p2:P) /\
-                (p:(B->C)->P->bool) (g:B->C) (p2:P)) /\
-               (!(z:B).
-                    (v:B->A->bool) (z:B) ((s:P->A) (p2:P))
-                    ==> (f:B->C) (z:B) = (g:B->C) (z:B))
-               ==> (h:(B->C)->P->num->int) (f:B->C) (p2:P) (p1:num) =
-                   (h:(B->C)->P->num->int) (g:B->C) (p2:P) (p1:num))
-      ==> (isum:(num->bool)->(num->int)->int)
-          ((a:P->num) (a':P)..(b:P->num) (a':P))
-          ((h:(B->C)->P->num->int) (f:B->C) (a':P)) =
-          (isum:(num->bool)->(num->int)->int)
-          ((a:P->num) (a':P)..(b:P->num) (a':P))
-          ((h:(B->C)->P->num->int) (g:B->C) (a':P)) [2]
-  proof
+  now [sufficient2]
     let p be (B->C)->P->bool;
     let << be B->A->bool;
     let s be P->A;
@@ -1362,197 +590,81 @@ proof
     let a b be P->num;
     let h be (B->C)->P->num->int;
     let a' be P;
-    assume !(z:B).
-               (z:B) << (s:P->A) (a':P)
-               ==> (f:B->C) (z:B) = (g:B->C) (z:B) [3];
-    assume (p:(B->C)->P->bool) (g:B->C) (a':P) [4];
-    assume (p:(B->C)->P->bool) (f:B->C) (a':P) [5];
-    assume !(f:B->C) (g:B->C) (p1:num) (p2:P).
-               ((a:P->num) (p2:P) <= (p1:num) /\
-                (p1:num) <= (b:P->num) (p2:P) /\
-                (p:(B->C)->P->bool) (f:B->C) (p2:P)) /\
-               ((a:P->num) (p2:P) <= (p1:num) /\
-                (p1:num) <= (b:P->num) (p2:P) /\
-                (p:(B->C)->P->bool) (g:B->C) (p2:P)) /\
-               (!(z:B).
-                    (z:B) << (s:P->A) (p2:P)
-                    ==> (f:B->C) (z:B) = (g:B->C) (z:B))
-               ==> (h:(B->C)->P->num->int) (f:B->C) (p2:P) (p1:num) =
-                   (h:(B->C)->P->num->int) (g:B->C) (p2:P) (p1:num) [6];
-    !(i:num).
-        (a:P->num) (a':P) <= (i:num) /\ (i:num) <= (b:P->num) (a':P)
-        ==> (h:(B->C)->P->num->int) (f:B->C) (a':P) (i:num) =
-            (h:(B->C)->P->num->int) (g:B->C) (a':P) (i:num) [7]
-      by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_MESON_TAC []),6,5,4,3;
-  qed
-    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC ISUM_EQ_NUMSEG),6,5,4,3,7;
-  !(v:B->A->bool) (p:(B->C)->P->bool) (s:P->A) (h:(B->C)->P->num->int) 
-      (a:P->num) (b:P->num).
-      (!(f:B->C) (g:B->C) (p1:num) (p2:P).
-           ((a:P->num) (p2:P) <= (p1:num) /\
-            (p1:num) <= (b:P->num) (p2:P) /\
-            (p:(B->C)->P->bool) (f:B->C) (p2:P)) /\
-           ((a:P->num) (p2:P) <= (p1:num) /\
-            (p1:num) <= (b:P->num) (p2:P) /\
-            (p:(B->C)->P->bool) (g:B->C) (p2:P)) /\
-           (!(z:B).
-                (v:B->A->bool) (z:B) ((s:P->A) (p2:P))
-                ==> (f:B->C) (z:B) = (g:B->C) (z:B))
-           ==> (h:(B->C)->P->num->int) (f:B->C) (p2:P) (p1:num) =
-               (h:(B->C)->P->num->int) (g:B->C) (p2:P) (p1:num))
-      ==> (!(f:B->C) (g:B->C) (a':P).
-               (p:(B->C)->P->bool) (f:B->C) (a':P) /\
-               (p:(B->C)->P->bool) (g:B->C) (a':P) /\
-               (!(z:B).
-                    (v:B->A->bool) (z:B) ((s:P->A) (a':P))
-                    ==> (f:B->C) (z:B) = (g:B->C) (z:B))
-               ==> (isum:(num->bool)->(num->int)->int)
-                   ((a:P->num) (a':P)..(b:P->num) (a':P))
-                   ((h:(B->C)->P->num->int) (f:B->C) (a':P)) =
-                   (isum:(num->bool)->(num->int)->int)
-                   ((a:P->num) (a':P)..(b:P->num) (a':P))
-                   ((h:(B->C)->P->num->int) (g:B->C) (a':P))) [8]
-    by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [admissible; FORALL_PAIR_THM]),8;
+    assume forall f g p1 p2.
+        (a p2 <= p1 /\ p1 <= b p2 /\ p f p2) /\
+        (a p2 <= p1 /\ p1 <= b p2 /\ p g p2) /\
+        (forall z. z << s p2 ==> f z = g z)
+        ==> h f p2 p1 = h g p2 p1 [hyp];
+    assume p f a' [hyp2];
+    assume p g a' [hyp3];
+    assume forall z. z << s a' ==> f z = g z [hyp4];
+    thus isum (a a'..b a') (h f a') = isum (a a'..b a') (h g a')
+    proof
+      forall i. a a' <= i /\ i <= b a' ==> h f a' i = h g a' i [sufficient3] by ASM_MESON_TAC [], hyp, hyp2, hyp3, hyp4;
+    qed by MATCH_MP_TAC ISUM_EQ_NUMSEG, sufficient3;
+  end;
+  (!(v :B->A->bool).
+   (!(p :(B->C)->P->bool).
+    forall s h a b.
+        (forall f g p1 p2.
+             (a p2 <= p1 /\ p1 <= b p2 /\ p f p2) /\
+             (a p2 <= p1 /\ p1 <= b p2 /\ p g p2) /\
+             (forall z. v z (s p2) ==> f z = g z)
+             ==> h f p2 p1 = h g p2 p1)
+        ==> (forall f g a'.
+                 p f a' /\ p g a' /\ (forall z. v z (s a') ==> f z = g z)
+                 ==> isum (a a'..b a') (h f a') =
+                     isum (a a'..b a') (h g a')))) [sufficient] by REPEAT STRIP_TAC, sufficient2;
+qed by REWRITE_TAC [admissible; FORALL_PAIR_THM], sufficient;
 |miz}));;
 
 let INT_SUB_POW_L1 = Miz3_inline.prove
  (`!x n. 1 <= n ==> &1 - x pow n = (&1 - x) * isum (0..n - 1) (\i. x pow i)`,
-  ("@binding:Library/isum.ml:197:4:INT_SUB_POW_L1:0", {miz|!(x:int) (n:num).
-    1 <= (n:num)
-    ==> (int_sub:int->int->int) ((int_of_num:num->int)1)
-        ((int_pow:int->num->int) (x:int) (n:num)) =
-        (int_mul:int->int->int)
-        ((int_sub:int->int->int) ((int_of_num:num->int)1) (x:int))
-        ((isum:(num->bool)->(num->int)->int) (0..(n:num) - 1)
-        (\(i:num). (int_pow:int->num->int) (x:int) (i:num))) [1] by SIMP_TAC [INT_OF_REAL_THM REAL_SUB_POW_L1; ETA_AX];
+  ("@binding:Library/isum.ml:197:4:INT_SUB_POW_L1:0", {miz|forall x n.
+    1 <= n ==> &1 - x pow n = (&1 - x) * isum (0..n - 1) (\i. x pow i) by SIMP_TAC [INT_OF_REAL_THM REAL_SUB_POW_L1; ETA_AX];
 |miz}));;
 
 let INT_SUB_POW_R1 = Miz3_inline.prove
  (`!x n. 1 <= n ==> x pow n - &1 = (x - &1) * isum (0..n - 1) (\i. x pow i)`,
-  ("@binding:Library/isum.ml:201:4:INT_SUB_POW_R1:0", {miz|!(x:int) (n:num).
-    1 <= (n:num)
-    ==> (int_sub:int->int->int)
-        ((int_pow:int->num->int) (x:int) (n:num))
-        ((int_of_num:num->int)1) =
-        (int_mul:int->int->int)
-        ((int_sub:int->int->int) (x:int) ((int_of_num:num->int)1))
-        ((isum:(num->bool)->(num->int)->int) (0..(n:num) - 1)
-        (\(i:num). (int_pow:int->num->int) (x:int) (i:num))) [1] by SIMP_TAC [INT_OF_REAL_THM REAL_SUB_POW_R1; ETA_AX];
+  ("@binding:Library/isum.ml:201:4:INT_SUB_POW_R1:0", {miz|forall x n.
+    1 <= n ==> x pow n - &1 = (x - &1) * isum (0..n - 1) (\i. x pow i) by SIMP_TAC [INT_OF_REAL_THM REAL_SUB_POW_R1; ETA_AX];
 |miz}));;
 
 let ISUM_UNIV = Miz3_inline.prove
  (`!f:A->int s. support (+) f (:A) SUBSET s ==> isum s f = isum (:A) f`,
-  ("@binding:Library/isum.ml:205:4:ISUM_UNIV:0", {miz|!(f:A->int) (s:A->bool).
-    (support:(int->int->int)->(A->int)->(A->bool)->A->bool)
-    (int_add:int->int->int)
-    (f:A->int)
-    (:A) SUBSET
-    (s:A->bool)
-    ==> (isum:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int) =
-        (isum:(A->bool)->(A->int)->int) (:A) (f:A->int) [1]
+  ("@binding:Library/isum.ml:205:4:ISUM_UNIV:0", {miz|!f s. (support (+) f (:A) SUBSET s ==> isum s f = isum (:A) f)
 proof
-  (monoidal:(int->int->int)->bool) (int_add:int->int->int) [2]
-    by REWRITE_TAC [MONOIDAL_INT_ADD];
-  !(f:A->int) (s:A->bool).
-      (support:(int->int->int)->(A->int)->(A->bool)->A->bool)
-      (int_add:int->int->int)
-      (f:A->int)
-      (:A) SUBSET
-      (s:A->bool)
-      ==> (iterate:(int->int->int)->(A->bool)->(A->int)->int)
-          (int_add:int->int->int)
-          (s:A->bool)
-          (f:A->int) =
-          (iterate:(int->int->int)->(A->bool)->(A->int)->int)
-          (int_add:int->int->int)
-          (:A)
-          (f:A->int) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC ITERATE_UNIV),2;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [isum]),3;
+  (monoidal :(int->int->int)->bool) (+) [sufficient2] by REWRITE_TAC [MONOIDAL_INT_ADD];
+  (!(f :A->int).
+   forall s.
+       support (+) f (:A) SUBSET s
+       ==> iterate (+) s f = iterate (+) (:A) f) [sufficient] by MATCH_MP_TAC ITERATE_UNIV, sufficient2;
+qed by REWRITE_TAC [isum], sufficient;
 |miz}));;
 
 let ISUM_CLOSED = Miz3_inline.prove
  (`!P f:A->int s.
         P(&0) /\ (!x y. P x /\ P y ==> P(x + y)) /\ (!a. a IN s ==> P(f a))
         ==> P(isum s f)`,
-  ("@binding:Library/isum.ml:210:4:ISUM_CLOSED:0", {miz|!(P:int->bool) (f:A->int) (s:A->bool).
-    (P:int->bool) ((int_of_num:num->int)0) /\
-    (!(x:int) (y:int).
-         (P:int->bool) (x:int) /\ (P:int->bool) (y:int)
-         ==> (P:int->bool) ((int_add:int->int->int) (x:int) (y:int))) /\
-    (!(a:A). (a:A) IN (s:A->bool) ==> (P:int->bool) ((f:A->int) (a:A)))
-    ==> (P:int->bool)
-        ((isum:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int)) [1]
+  ("@binding:Library/isum.ml:210:4:ISUM_CLOSED:0", {miz|!P (f:A->int) s. (P (&0) /\
+(forall x y. P x /\ P y ==> P (x + y)) /\
+(forall a. a IN s ==> P (f a))
+==> P (isum s f))
 proof
-  !(P:int->bool) (s:A->bool) (f:A->int).
-      (!(a:A).
-           (a:A) IN (s:A->bool) ==> (P:int->bool) ((f:A->int) (a:A)))
-      ==> (!(x:int) (y:int).
-               (P:int->bool) (x:int) /\ (P:int->bool) (y:int)
-               ==> (P:int->bool)
-                   ((int_add:int->int->int) (x:int) (y:int)))
-      ==> (P:int->bool) ((int_of_num:num->int)0)
-      ==> (P:int->bool)
-          ((isum:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int)) [2]
-  proof
-    let P be int->bool;
-    let s be A->bool;
-    let f be A->int;
-    assume !(a:A).
-               (a:A) IN (s:A->bool)
-               ==> (P:int->bool) ((f:A->int) (a:A)) [3];
-    assume !(x:int) (y:int).
-               (P:int->bool) (x:int) /\ (P:int->bool) (y:int)
-               ==> (P:int->bool)
-                   ((int_add:int->int->int) (x:int) (y:int)) [4];
-    assume (P:int->bool) ((int_of_num:num->int)0) [5];
-    ((P:int->bool)
-     ((neutral:(int->int->int)->int) (int_add:int->int->int)) /\
-     (!(x:int) (y:int).
-          (P:int->bool) (x:int) /\ (P:int->bool) (y:int)
-          ==> (P:int->bool) ((int_add:int->int->int) (x:int) (y:int)))
-     ==> (!(f:A->int) (s:A->bool).
-              (!(x:A).
-                   (x:A) IN (s:A->bool) /\
-                   ~((f:A->int) (x:A) =
-                     (neutral:(int->int->int)->int)
-                     (int_add:int->int->int))
-                   ==> (P:int->bool) ((f:A->int) (x:A)))
-              ==> (P:int->bool)
-                  ((iterate:(int->int->int)->(A->bool)->(A->int)->int)
-                   (int_add:int->int->int)
-                   (s:A->bool)
-                  (f:A->int))))
-    ==> (P:int->bool)
-        ((isum:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int)) [6]
-      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_SIMP_TAC [NEUTRAL_INT_ADD; GSYM isum]),5,4,3;
-    (!(P:int->bool).
-         (P:int->bool)
-         ((neutral:(int->int->int)->int) (int_add:int->int->int)) /\
-         (!(x:int) (y:int).
-              (P:int->bool) (x:int) /\ (P:int->bool) (y:int)
-              ==> (P:int->bool)
-                  ((int_add:int->int->int) (x:int) (y:int)))
-         ==> (!(f:A->int) (s:A->bool).
-                  (!(x:A).
-                       (x:A) IN (s:A->bool) /\
-                       ~((f:A->int) (x:A) =
-                         (neutral:(int->int->int)->int)
-                         (int_add:int->int->int))
-                       ==> (P:int->bool) ((f:A->int) (x:A)))
-                  ==> (P:int->bool)
-                      ((iterate:(int->int->int)->(A->bool)->(A->int)->int)
-                       (int_add:int->int->int)
-                       (s:A->bool)
-                      (f:A->int))))
-    ==> (P:int->bool)
-        ((isum:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int)) [7]
-      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "P:int->bool")))),5,4,3,6;
-  qed
-    by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MP_TAC (MATCH_MP ITERATE_CLOSED MONOIDAL_INT_ADD)),5,4,3,7;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+  let P be int->bool;
+  let f be A->int;
+  let s be A->bool;
+  assume P (&0) /\
+  (forall x y. P x /\ P y ==> P (x + y)) /\
+  (forall a. a IN s ==> P (f a)) [hyp];
+  (forall P.
+       P (neutral (+)) /\ (forall x y. P x /\ P y ==> P (x + y))
+       ==> (!(f :A->int).
+            forall s.
+                (forall x. x IN s /\ ~(f x = neutral (+)) ==> P (f x))
+                ==> P (iterate (+) s f)))
+  ==> P (isum s (f :A->int)) [sufficient] by (DISCH_THEN ((o) MP_TAC (SPEC `P:int->bool`)) THEN ASM_SIMP_TAC [NEUTRAL_INT_ADD; GSYM isum]), hyp;
+qed by MP_TAC (MATCH_MP ITERATE_CLOSED MONOIDAL_INT_ADD), hyp, sufficient;
 |miz}));;
 
 let ISUM_RELATED = Miz3_inline.prove
@@ -1561,149 +673,39 @@ let ISUM_RELATED = Miz3_inline.prove
         (!m n m' n'. R m n /\ R m' n' ==> R (m + m') (n + n')) /\
         FINITE s /\ (!x. x IN s ==> R (f x) (g x))
         ==> R (isum s f) (isum s g)`,
-  ("@binding:Library/isum.ml:218:4:ISUM_RELATED:0", {miz|!(R:int->int->bool) (f:A->int) (g:A->int) (s:A->bool).
-    (R:int->int->bool) ((int_of_num:num->int)0)
-    ((int_of_num:num->int)0) /\
-    (!(m:int) (n:int) (m':int) (n':int).
-         (R:int->int->bool) (m:int) (n:int) /\
-         (R:int->int->bool) (m':int) (n':int)
-         ==> (R:int->int->bool)
-             ((int_add:int->int->int) (m:int) (m':int))
-             ((int_add:int->int->int) (n:int) (n':int))) /\
-    (FINITE:(A->bool)->bool) (s:A->bool) /\
-    (!(x:A).
-         (x:A) IN (s:A->bool)
-         ==> (R:int->int->bool) ((f:A->int) (x:A)) ((g:A->int) (x:A)))
-    ==> (R:int->int->bool)
-        ((isum:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int))
-        ((isum:(A->bool)->(A->int)->int) (s:A->bool) (g:A->int)) [1]
+  ("@binding:Library/isum.ml:218:4:ISUM_RELATED:0", {miz|!R (f:A->int) g s. (R (&0) (&0) /\
+(forall m n m' n'. R m n /\ R m' n' ==> R (m + m') (n + n')) /\
+FINITE s /\
+(forall x. x IN s ==> R (f x) (g x))
+==> R (isum s f) (isum s g))
 proof
-  !(R:int->int->bool).
-      (R:int->int->bool) ((int_of_num:num->int)0)
-      ((int_of_num:num->int)0)
-      ==> (!(m:int) (n:int).
-               (R:int->int->bool) (m:int) (n:int)
-               ==> (!(m':int) (n':int).
-                        (R:int->int->bool) (m':int) (n':int)
-                        ==> (R:int->int->bool)
-                            ((int_add:int->int->int) (m:int) (m':int))
-                            ((int_add:int->int->int) (n:int) (n':int))))
-      ==> (!(f:A->int) (g:A->int) (s:A->bool).
-               (FINITE:(A->bool)->bool) (s:A->bool)
-               ==> (!(x:A).
-                        (x:A) IN (s:A->bool)
-                        ==> (R:int->int->bool) ((f:A->int) (x:A))
-                            ((g:A->int) (x:A)))
-               ==> (R:int->int->bool)
-                   ((isum:(A->bool)->(A->int)->int) (s:A->bool)
-                   (f:A->int))
-                   ((isum:(A->bool)->(A->int)->int) (s:A->bool)
-                   (g:A->int))) [2]
+  forall R.
+      R (&0) (&0)
+      ==> (forall m n.
+               R m n ==> (forall m' n'. R m' n' ==> R (m + m') (n + n')))
+      ==> (forall f g (s :A->bool).
+               FINITE (s :A->bool)
+               ==> (forall x. x IN (s :A->bool) ==> R (f x) (g x))
+               ==> R (isum (s :A->bool) f) (isum (s :A->bool) g)) [sufficient]
   proof
     let R be int->int->bool;
-    (!(m:int) (n:int).
-         (R:int->int->bool) (m:int) (n:int)
-         ==> (!(m':int) (n':int).
-                  (R:int->int->bool) (m':int) (n':int)
-                  ==> (R:int->int->bool)
-                      ((int_add:int->int->int) (m:int) (m':int))
-                      ((int_add:int->int->int) (n:int) (n':int))))
-    ==> (R:int->int->bool) ((int_of_num:num->int)0)
-        ((int_of_num:num->int)0)
-    ==> (!(f:A->int) (g:A->int) (s:A->bool).
-             (FINITE:(A->bool)->bool) (s:A->bool)
-             ==> (!(x:A).
-                      (x:A) IN (s:A->bool)
-                      ==> (R:int->int->bool) ((f:A->int) (x:A))
-                          ((g:A->int) (x:A)))
-             ==> (R:int->int->bool)
-                 ((isum:(A->bool)->(A->int)->int) (s:A->bool)
-                 (f:A->int))
-                 ((isum:(A->bool)->(A->int)->int) (s:A->bool)
-                 (g:A->int))) [3]
-    proof
-      assume !(m:int) (n:int).
-                 (R:int->int->bool) (m:int) (n:int)
-                 ==> (!(m':int) (n':int).
-                          (R:int->int->bool) (m':int) (n':int)
-                          ==> (R:int->int->bool)
-                              ((int_add:int->int->int) (m:int)
-                              (m':int))
-                              ((int_add:int->int->int) (n:int)
-                              (n':int))) [4];
-      assume (R:int->int->bool) ((int_of_num:num->int)0)
-             ((int_of_num:num->int)0) [5];
-      ((!(x1:int) (y1:int) (x2:int) (y2:int).
-            (R:int->int->bool) (x1:int) (x2:int) /\
-            (R:int->int->bool) (y1:int) (y2:int)
-            ==> (R:int->int->bool)
-                ((int_add:int->int->int) (x1:int) (y1:int))
-                ((int_add:int->int->int) (x2:int) (y2:int)))
-       ==> (!(f:A->int) (g:A->int) (s:A->bool).
-                (FINITE:(A->bool)->bool) (s:A->bool) /\
-                (!(x:A).
-                     (x:A) IN (s:A->bool)
-                     ==> (R:int->int->bool) ((f:A->int) (x:A))
-                         ((g:A->int) (x:A)))
-                ==> (R:int->int->bool)
-                    ((isum:(A->bool)->(A->int)->int) (s:A->bool)
-                    (f:A->int))
-                    ((isum:(A->bool)->(A->int)->int) (s:A->bool)
-                    (g:A->int))))
-      ==> (!(f:A->int) (g:A->int) (s:A->bool).
-               (FINITE:(A->bool)->bool) (s:A->bool)
-               ==> (!(x:A).
-                        (x:A) IN (s:A->bool)
-                        ==> (R:int->int->bool) ((f:A->int) (x:A))
-                            ((g:A->int) (x:A)))
-               ==> (R:int->int->bool)
-                   ((isum:(A->bool)->(A->int)->int) (s:A->bool)
-                   (f:A->int))
-                   ((isum:(A->bool)->(A->int)->int) (s:A->bool)
-                   (g:A->int))) [6]
-        by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC []),5,4;
-      ((R:int->int->bool)
-       ((neutral:(int->int->int)->int) (int_add:int->int->int))
-       ((neutral:(int->int->int)->int) (int_add:int->int->int)) /\
-       (!(x1:int) (y1:int) (x2:int) (y2:int).
-            (R:int->int->bool) (x1:int) (x2:int) /\
-            (R:int->int->bool) (y1:int) (y2:int)
-            ==> (R:int->int->bool)
-                ((int_add:int->int->int) (x1:int) (y1:int))
-                ((int_add:int->int->int) (x2:int) (y2:int)))
-       ==> (!(f:A->int) (g:A->int) (s:A->bool).
-                (FINITE:(A->bool)->bool) (s:A->bool) /\
-                (!(x:A).
-                     (x:A) IN (s:A->bool)
-                     ==> (R:int->int->bool) ((f:A->int) (x:A))
-                         ((g:A->int) (x:A)))
-                ==> (R:int->int->bool)
-                    ((iterate:(int->int->int)->(A->bool)->(A->int)->int)
-                     (int_add:int->int->int)
-                     (s:A->bool)
-                    (f:A->int))
-                    ((iterate:(int->int->int)->(A->bool)->(A->int)->int)
-                     (int_add:int->int->int)
-                     (s:A->bool)
-                    (g:A->int))))
-      ==> (!(f:A->int) (g:A->int) (s:A->bool).
-               (FINITE:(A->bool)->bool) (s:A->bool)
-               ==> (!(x:A).
-                        (x:A) IN (s:A->bool)
-                        ==> (R:int->int->bool) ((f:A->int) (x:A))
-                            ((g:A->int) (x:A)))
-               ==> (R:int->int->bool)
-                   ((isum:(A->bool)->(A->int)->int) (s:A->bool)
-                   (f:A->int))
-                   ((isum:(A->bool)->(A->int)->int) (s:A->bool)
-                   (g:A->int))) [7]
-        by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [GSYM isum; NEUTRAL_INT_ADD]),5,4,6;
-    qed by MIZ3_HOL_BRANCHES [""; ""] 1 (MP_TAC
-  (ISPEC (parse_term "R:int->int->bool")
-     (MATCH_MP ITERATE_RELATED MONOIDAL_INT_ADD))),5,4,7;
-  qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT DISCH_TAC),3;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [IMP_CONJ; RIGHT_FORALL_IMP_THM]),2;
+    assume R (&0) (&0) [hyp];
+    assume forall m n. R m n ==> (forall m' n'. R m' n' ==> R (m + m') (n + n')) [hyp2];
+    (R (neutral (+)) (neutral (+)) /\
+     (forall x1 y1 x2 y2. R x1 x2 /\ R y1 y2 ==> R (x1 + y1) (x2 + y2))
+     ==> (forall f g (s :A->bool).
+              FINITE (s :A->bool) /\
+              (forall x. x IN (s :A->bool) ==> R (f x) (g x))
+              ==> R (iterate (+) (s :A->bool) f)
+                  (iterate (+) (s :A->bool) g)))
+    ==> (forall f g (s :A->bool).
+             FINITE (s :A->bool)
+             ==> (forall x. x IN (s :A->bool) ==> R (f x) (g x))
+             ==> R (isum (s :A->bool) f) (isum (s :A->bool) g)) [sufficient2] by (ASM_REWRITE_TAC [GSYM isum; NEUTRAL_INT_ADD] THEN ASM_MESON_TAC []), hyp, hyp2;
+  qed by MP_TAC
+    (ISPEC `R:int->int->bool`
+       (MATCH_MP ITERATE_RELATED MONOIDAL_INT_ADD)), hyp, hyp2, sufficient2;
+qed by REWRITE_TAC [IMP_CONJ; RIGHT_FORALL_IMP_THM], sufficient;
 |miz}));;
 
 let ISUM_CLOSED_NONEMPTY = Miz3_inline.prove
@@ -1711,79 +713,27 @@ let ISUM_CLOSED_NONEMPTY = Miz3_inline.prove
         FINITE s /\ ~(s = {}) /\
         (!x y. P x /\ P y ==> P(x + y)) /\ (!a. a IN s ==> P(f a))
         ==> P(isum s f)`,
-  ("@binding:Library/isum.ml:230:4:ISUM_CLOSED_NONEMPTY:0", {miz|!(P:int->bool) (f:A->int) (s:A->bool).
-    (FINITE:(A->bool)->bool) (s:A->bool) /\
-    ~((s:A->bool) = {}) /\
-    (!(x:int) (y:int).
-         (P:int->bool) (x:int) /\ (P:int->bool) (y:int)
-         ==> (P:int->bool) ((int_add:int->int->int) (x:int) (y:int))) /\
-    (!(a:A). (a:A) IN (s:A->bool) ==> (P:int->bool) ((f:A->int) (a:A)))
-    ==> (P:int->bool)
-        ((isum:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int)) [1]
+  ("@binding:Library/isum.ml:230:4:ISUM_CLOSED_NONEMPTY:0", {miz|!P (f:A->int) s. (FINITE s /\
+~(s = {}) /\
+(forall x y. P x /\ P y ==> P (x + y)) /\
+(forall a. a IN s ==> P (f a))
+==> P (isum s f))
 proof
-  !(P:int->bool) (s:A->bool) (f:A->int).
-      (!(a:A).
-           (a:A) IN (s:A->bool) ==> (P:int->bool) ((f:A->int) (a:A)))
-      ==> (!(x:int) (y:int).
-               (P:int->bool) (x:int) /\ (P:int->bool) (y:int)
-               ==> (P:int->bool)
-                   ((int_add:int->int->int) (x:int) (y:int)))
-      ==> ~((s:A->bool) = {})
-      ==> (FINITE:(A->bool)->bool) (s:A->bool)
-      ==> (P:int->bool)
-          ((isum:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int)) [2]
-  proof
-    let P be int->bool;
-    let s be A->bool;
-    let f be A->int;
-    assume !(a:A).
-               (a:A) IN (s:A->bool)
-               ==> (P:int->bool) ((f:A->int) (a:A)) [3];
-    assume !(x:int) (y:int).
-               (P:int->bool) (x:int) /\ (P:int->bool) (y:int)
-               ==> (P:int->bool)
-                   ((int_add:int->int->int) (x:int) (y:int)) [4];
-    assume ~((s:A->bool) = {}) [5];
-    assume (FINITE:(A->bool)->bool) (s:A->bool) [6];
-    ((!(x:int) (y:int).
-          (P:int->bool) (x:int) /\ (P:int->bool) (y:int)
-          ==> (P:int->bool) ((int_add:int->int->int) (x:int) (y:int)))
-     ==> (!(f:A->int) (s:A->bool).
-              (FINITE:(A->bool)->bool) (s:A->bool) /\
-              ~((s:A->bool) = {}) /\
-              (!(x:A).
-                   (x:A) IN (s:A->bool)
-                   ==> (P:int->bool) ((f:A->int) (x:A)))
-              ==> (P:int->bool)
-                  ((iterate:(int->int->int)->(A->bool)->(A->int)->int)
-                   (int_add:int->int->int)
-                   (s:A->bool)
-                  (f:A->int))))
-    ==> (P:int->bool)
-        ((isum:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int)) [7]
-      by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_SIMP_TAC [NEUTRAL_INT_ADD; GSYM isum]),6,5,4,3;
-    (!(P:int->bool).
-         (!(x:int) (y:int).
-              (P:int->bool) (x:int) /\ (P:int->bool) (y:int)
-              ==> (P:int->bool)
-                  ((int_add:int->int->int) (x:int) (y:int)))
-         ==> (!(f:A->int) (s:A->bool).
-                  (FINITE:(A->bool)->bool) (s:A->bool) /\
-                  ~((s:A->bool) = {}) /\
-                  (!(x:A).
-                       (x:A) IN (s:A->bool)
-                       ==> (P:int->bool) ((f:A->int) (x:A)))
-                  ==> (P:int->bool)
-                      ((iterate:(int->int->int)->(A->bool)->(A->int)->int)
-                       (int_add:int->int->int)
-                       (s:A->bool)
-                      (f:A->int))))
-    ==> (P:int->bool)
-        ((isum:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int)) [8]
-      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "P:int->bool")))),6,5,4,3,7;
-  qed
-    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MP_TAC (MATCH_MP ITERATE_CLOSED_NONEMPTY MONOIDAL_INT_ADD)),6,5,4,3,8;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+  let P be int->bool;
+  let f be A->int;
+  let s be A->bool;
+  assume FINITE s /\
+  ~(s = {}) /\
+  (forall x y. P x /\ P y ==> P (x + y)) /\
+  (forall a. a IN s ==> P (f a)) [hyp];
+  (forall P.
+       (forall x y. P x /\ P y ==> P (x + y))
+       ==> (!(f :A->int).
+            forall s.
+                FINITE s /\ ~(s = {}) /\ (forall x. x IN s ==> P (f x))
+                ==> P (iterate (+) s f)))
+  ==> P (isum s (f :A->int)) [sufficient] by (DISCH_THEN ((o) MP_TAC (SPEC `P:int->bool`)) THEN ASM_SIMP_TAC [NEUTRAL_INT_ADD; GSYM isum]), hyp;
+qed by MP_TAC (MATCH_MP ITERATE_CLOSED_NONEMPTY MONOIDAL_INT_ADD), hyp, sufficient;
 |miz}));;
 
 let ISUM_RELATED_NONEMPTY = Miz3_inline.prove
@@ -1791,145 +741,39 @@ let ISUM_RELATED_NONEMPTY = Miz3_inline.prove
         (!m n m' n'. R m n /\ R m' n' ==> R (m + m') (n + n')) /\
         FINITE s /\ ~(s = {}) /\ (!x. x IN s ==> R (f x) (g x))
         ==> R (isum s f) (isum s g)`,
-  ("@binding:Library/isum.ml:240:4:ISUM_RELATED_NONEMPTY:0", {miz|!(R:int->int->bool) (f:A->int) (g:A->int) (s:A->bool).
-    (!(m:int) (n:int) (m':int) (n':int).
-         (R:int->int->bool) (m:int) (n:int) /\
-         (R:int->int->bool) (m':int) (n':int)
-         ==> (R:int->int->bool)
-             ((int_add:int->int->int) (m:int) (m':int))
-             ((int_add:int->int->int) (n:int) (n':int))) /\
-    (FINITE:(A->bool)->bool) (s:A->bool) /\
-    ~((s:A->bool) = {}) /\
-    (!(x:A).
-         (x:A) IN (s:A->bool)
-         ==> (R:int->int->bool) ((f:A->int) (x:A)) ((g:A->int) (x:A)))
-    ==> (R:int->int->bool)
-        ((isum:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int))
-        ((isum:(A->bool)->(A->int)->int) (s:A->bool) (g:A->int)) [1]
+  ("@binding:Library/isum.ml:240:4:ISUM_RELATED_NONEMPTY:0", {miz|!R (f:A->int) g s. ((forall m n m' n'. R m n /\ R m' n' ==> R (m + m') (n + n')) /\
+FINITE s /\
+~(s = {}) /\
+(forall x. x IN s ==> R (f x) (g x))
+==> R (isum s f) (isum s g))
 proof
-  !(R:int->int->bool).
-      (!(m:int) (n:int).
-           (R:int->int->bool) (m:int) (n:int)
-           ==> (!(m':int) (n':int).
-                    (R:int->int->bool) (m':int) (n':int)
-                    ==> (R:int->int->bool)
-                        ((int_add:int->int->int) (m:int) (m':int))
-                        ((int_add:int->int->int) (n:int) (n':int))))
-      ==> (!(f:A->int) (g:A->int) (s:A->bool).
-               (FINITE:(A->bool)->bool) (s:A->bool)
-               ==> ~((s:A->bool) = {})
-               ==> (!(x:A).
-                        (x:A) IN (s:A->bool)
-                        ==> (R:int->int->bool) ((f:A->int) (x:A))
-                            ((g:A->int) (x:A)))
-               ==> (R:int->int->bool)
-                   ((isum:(A->bool)->(A->int)->int) (s:A->bool)
-                   (f:A->int))
-                   ((isum:(A->bool)->(A->int)->int) (s:A->bool)
-                   (g:A->int))) [2]
+  forall R.
+      (forall m n.
+           R m n ==> (forall m' n'. R m' n' ==> R (m + m') (n + n')))
+      ==> (forall f g (s :A->bool).
+               FINITE (s :A->bool)
+               ==> ~((s :A->bool) = {})
+               ==> (forall x. x IN (s :A->bool) ==> R (f x) (g x))
+               ==> R (isum (s :A->bool) f) (isum (s :A->bool) g)) [sufficient]
   proof
     let R be int->int->bool;
-    (!(m:int) (n:int).
-         (R:int->int->bool) (m:int) (n:int)
-         ==> (!(m':int) (n':int).
-                  (R:int->int->bool) (m':int) (n':int)
-                  ==> (R:int->int->bool)
-                      ((int_add:int->int->int) (m:int) (m':int))
-                      ((int_add:int->int->int) (n:int) (n':int))))
-    ==> (!(f:A->int) (g:A->int) (s:A->bool).
-             (FINITE:(A->bool)->bool) (s:A->bool)
-             ==> ~((s:A->bool) = {})
-             ==> (!(x:A).
-                      (x:A) IN (s:A->bool)
-                      ==> (R:int->int->bool) ((f:A->int) (x:A))
-                          ((g:A->int) (x:A)))
-             ==> (R:int->int->bool)
-                 ((isum:(A->bool)->(A->int)->int) (s:A->bool)
-                 (f:A->int))
-                 ((isum:(A->bool)->(A->int)->int) (s:A->bool)
-                 (g:A->int))) [3]
-    proof
-      assume !(m:int) (n:int).
-                 (R:int->int->bool) (m:int) (n:int)
-                 ==> (!(m':int) (n':int).
-                          (R:int->int->bool) (m':int) (n':int)
-                          ==> (R:int->int->bool)
-                              ((int_add:int->int->int) (m:int)
-                              (m':int))
-                              ((int_add:int->int->int) (n:int)
-                              (n':int))) [4];
-      ((!(x1:int) (y1:int) (x2:int) (y2:int).
-            (R:int->int->bool) (x1:int) (x2:int) /\
-            (R:int->int->bool) (y1:int) (y2:int)
-            ==> (R:int->int->bool)
-                ((int_add:int->int->int) (x1:int) (y1:int))
-                ((int_add:int->int->int) (x2:int) (y2:int)))
-       ==> (!(f:A->int) (g:A->int) (s:A->bool).
-                (FINITE:(A->bool)->bool) (s:A->bool) /\
-                ~((s:A->bool) = {}) /\
-                (!(x:A).
-                     (x:A) IN (s:A->bool)
-                     ==> (R:int->int->bool) ((f:A->int) (x:A))
-                         ((g:A->int) (x:A)))
-                ==> (R:int->int->bool)
-                    ((isum:(A->bool)->(A->int)->int) (s:A->bool)
-                    (f:A->int))
-                    ((isum:(A->bool)->(A->int)->int) (s:A->bool)
-                    (g:A->int))))
-      ==> (!(f:A->int) (g:A->int) (s:A->bool).
-               (FINITE:(A->bool)->bool) (s:A->bool)
-               ==> ~((s:A->bool) = {})
-               ==> (!(x:A).
-                        (x:A) IN (s:A->bool)
-                        ==> (R:int->int->bool) ((f:A->int) (x:A))
-                            ((g:A->int) (x:A)))
-               ==> (R:int->int->bool)
-                   ((isum:(A->bool)->(A->int)->int) (s:A->bool)
-                   (f:A->int))
-                   ((isum:(A->bool)->(A->int)->int) (s:A->bool)
-                   (g:A->int))) [5]
-        by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC []),4;
-      ((!(x1:int) (y1:int) (x2:int) (y2:int).
-            (R:int->int->bool) (x1:int) (x2:int) /\
-            (R:int->int->bool) (y1:int) (y2:int)
-            ==> (R:int->int->bool)
-                ((int_add:int->int->int) (x1:int) (y1:int))
-                ((int_add:int->int->int) (x2:int) (y2:int)))
-       ==> (!(f:A->int) (g:A->int) (s:A->bool).
-                (FINITE:(A->bool)->bool) (s:A->bool) /\
-                ~((s:A->bool) = {}) /\
-                (!(x:A).
-                     (x:A) IN (s:A->bool)
-                     ==> (R:int->int->bool) ((f:A->int) (x:A))
-                         ((g:A->int) (x:A)))
-                ==> (R:int->int->bool)
-                    ((iterate:(int->int->int)->(A->bool)->(A->int)->int)
-                     (int_add:int->int->int)
-                     (s:A->bool)
-                    (f:A->int))
-                    ((iterate:(int->int->int)->(A->bool)->(A->int)->int)
-                     (int_add:int->int->int)
-                     (s:A->bool)
-                    (g:A->int))))
-      ==> (!(f:A->int) (g:A->int) (s:A->bool).
-               (FINITE:(A->bool)->bool) (s:A->bool)
-               ==> ~((s:A->bool) = {})
-               ==> (!(x:A).
-                        (x:A) IN (s:A->bool)
-                        ==> (R:int->int->bool) ((f:A->int) (x:A))
-                            ((g:A->int) (x:A)))
-               ==> (R:int->int->bool)
-                   ((isum:(A->bool)->(A->int)->int) (s:A->bool)
-                   (f:A->int))
-                   ((isum:(A->bool)->(A->int)->int) (s:A->bool)
-                   (g:A->int))) [6]
-        by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [GSYM isum; NEUTRAL_INT_ADD]),4,5;
-    qed by MIZ3_HOL_BRANCHES [""] 1 (MP_TAC
-  (ISPEC (parse_term "R:int->int->bool")
-     (MATCH_MP ITERATE_RELATED_NONEMPTY MONOIDAL_INT_ADD))),4,6;
-  qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT DISCH_TAC),3;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [IMP_CONJ; RIGHT_FORALL_IMP_THM]),2;
+    assume forall m n. R m n ==> (forall m' n'. R m' n' ==> R (m + m') (n + n')) [hyp];
+    ((forall x1 y1 x2 y2. R x1 x2 /\ R y1 y2 ==> R (x1 + y1) (x2 + y2))
+     ==> (forall f g (s :A->bool).
+              FINITE (s :A->bool) /\
+              ~((s :A->bool) = {}) /\
+              (forall x. x IN (s :A->bool) ==> R (f x) (g x))
+              ==> R (iterate (+) (s :A->bool) f)
+                  (iterate (+) (s :A->bool) g)))
+    ==> (forall f g (s :A->bool).
+             FINITE (s :A->bool)
+             ==> ~((s :A->bool) = {})
+             ==> (forall x. x IN (s :A->bool) ==> R (f x) (g x))
+             ==> R (isum (s :A->bool) f) (isum (s :A->bool) g)) [sufficient2] by (ASM_REWRITE_TAC [GSYM isum; NEUTRAL_INT_ADD] THEN ASM_MESON_TAC []), hyp;
+  qed by MP_TAC
+    (ISPEC `R:int->int->bool`
+       (MATCH_MP ITERATE_RELATED_NONEMPTY MONOIDAL_INT_ADD)), hyp, sufficient2;
+qed by REWRITE_TAC [IMP_CONJ; RIGHT_FORALL_IMP_THM], sufficient;
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -1974,170 +818,44 @@ let th = Miz3_inline.prove
               ==> isum(a..b) (\i. f(i)) = isum(a..b) g) /\
    (!f g p.   (!x. p x ==> f x = g x)
               ==> isum {y | p y} (\i. f(i)) = isum {y | p y} g)`,
-  ("@binding:Library/isum.ml:286:9:__miz3_local_13144:0", {miz|((((/\) :bool->bool->bool)
-  (((!) :((?152494->int)->bool)->bool)
-   (\(f :?152494->int).
-    (((!) :((?152494->int)->bool)->bool)
-     (\(g :?152494->int).
-      (((!) :((?152494->bool)->bool)->bool)
-       (\(s :?152494->bool).
-        ((((==>) :bool->bool->bool)
-          (((!) :(?152494->bool)->bool)
-           (\(x :?152494).
-            ((((==>) :bool->bool->bool)
-              ((((IN) :?152494->(?152494->bool)->bool) (x :?152494))
-               (s :?152494->bool)))
-             ((((=) :int->int->bool) ((f :?152494->int) (x :?152494)))
-              ((g :?152494->int) (x :?152494)))))))
-         ((((=) :int->int->bool)
-           (((isum :(?152494->bool)->(?152494->int)->int)
-             (s :?152494->bool))
-            (\(i :?152494). ((f :?152494->int) (i :?152494)))))
-          (((isum :(?152494->bool)->(?152494->int)->int)
-            (s :?152494->bool)) (g :?152494->int)))))))))))
- ((((/\) :bool->bool->bool)
-   (((!) :((num->int)->bool)->bool)
-    (\(f :num->int).
-     (((!) :((num->int)->bool)->bool)
-      (\(g :num->int).
-       (((!) :(num->bool)->bool)
-        (\(a :num).
-         (((!) :(num->bool)->bool)
-          (\(b :num).
-           ((((==>) :bool->bool->bool)
-             (((!) :(num->bool)->bool)
-              (\(i :num).
-               ((((==>) :bool->bool->bool)
-                 ((((/\) :bool->bool->bool)
-                   ((((<=) :num->num->bool) (a :num)) (i :num)))
-                  ((((<=) :num->num->bool) (i :num)) (b :num))))
-                ((((=) :int->int->bool) ((f :num->int) (i :num)))
-                 ((g :num->int) (i :num)))))))
-            ((((=) :int->int->bool)
-              (((isum :(num->bool)->(num->int)->int)
-                ((((..) :num->num->num->bool) (a :num)) (b :num)))
-               (\(i :num). ((f :num->int) (i :num)))))
-             (((isum :(num->bool)->(num->int)->int)
-               ((((..) :num->num->num->bool) (a :num)) (b :num)))
-              (g :num->int)))))))))))))
-  (((!) :((?152612->int)->bool)->bool)
-   (\(f :?152612->int).
-    (((!) :((?152612->int)->bool)->bool)
-     (\(g :?152612->int).
-      (((!) :((?152612->bool)->bool)->bool)
-       (\(p :?152612->bool).
-        ((((==>) :bool->bool->bool)
-          (((!) :(?152612->bool)->bool)
-           (\(x :?152612).
-            ((((==>) :bool->bool->bool)
-              ((p :?152612->bool) (x :?152612)))
-             ((((=) :int->int->bool) ((f :?152612->int) (x :?152612)))
-              ((g :?152612->int) (x :?152612)))))))
-         ((((=) :int->int->bool)
-           (((isum :(?152612->bool)->(?152612->int)->int)
-             ((GSPEC :(?152612->bool)->?152612->bool)
-              (\(v :?152612).
-               (((?) :(?152612->bool)->bool)
-                (\(y :?152612).
-                 ((((SETSPEC :?152612->bool->?152612->bool)
-                    (v :?152612)) ((p :?152612->bool) (y :?152612)))
-                  (y :?152612)))))))
-            (\(i :?152612). ((f :?152612->int) (i :?152612)))))
-          (((isum :(?152612->bool)->(?152612->int)->int)
-            ((GSPEC :(?152612->bool)->?152612->bool)
-             (\(v :?152612).
-              (((?) :(?152612->bool)->bool)
-               (\(y :?152612).
-                ((((SETSPEC :?152612->bool->?152612->bool)
-                   (v :?152612)) ((p :?152612->bool) (y :?152612)))
-                 (y :?152612))))))) (g :?152612->int)))))))))))) [1]
+  ("@binding:Library/isum.ml:286:9:__miz3_local_13144:0", {miz|(forall f g s.
+     (!(x :?143738). x IN s ==> f x = g x)
+     ==> isum s (\i. f i) = isum s g) /\
+(forall f g a b.
+     (forall i. a <= i /\ i <= b ==> f i = g i)
+     ==> isum (a..b) (\i. f i) = isum (a..b) g) /\
+(forall f g (p :?143856->bool).
+     (forall x. (p :?143856->bool) x ==> f x = g x)
+     ==> isum {y | (p :?143856->bool) y} (\i. f i) =
+         isum {y | (p :?143856->bool) y} g)
 proof
-  !(f:?152494->int) (g:?152494->int) (s:?152494->bool).
-      (!(x:?152494).
-           (x:?152494) IN (s:?152494->bool)
-           ==> (f:?152494->int) (x:?152494) =
-               (g:?152494->int) (x:?152494))
-      ==> (isum:(?152494->bool)->(?152494->int)->int) (s:?152494->bool)
-          (\(i:?152494). (f:?152494->int) (i:?152494)) =
-          (isum:(?152494->bool)->(?152494->int)->int) (s:?152494->bool)
-          (g:?152494->int) [2]
-  proof
-    let f g be ?152494->int;
-    let s be ?152494->bool;
-    assume !(x:?152494).
-               (x:?152494) IN (s:?152494->bool)
-               ==> (f:?152494->int) (x:?152494) =
-                   (g:?152494->int) (x:?152494) [3];
-    !(x:?152494).
-        (x:?152494) IN (s:?152494->bool)
-        ==> (\(i:?152494). (f:?152494->int) (i:?152494)) (x:?152494) =
-            (g:?152494->int) (x:?152494) [4]
-      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [IN_ELIM_THM; IN_NUMSEG])),3;
-  qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC ISUM_EQ),3,4;
-  !(f:num->int) (g:num->int) (a:num) (b:num).
-      (!(i:num).
-           (a:num) <= (i:num) /\ (i:num) <= (b:num)
-           ==> (f:num->int) (i:num) = (g:num->int) (i:num))
-      ==> (isum:(num->bool)->(num->int)->int) ((a:num)..(b:num))
-          (\(i:num). (f:num->int) (i:num)) =
-          (isum:(num->bool)->(num->int)->int) ((a:num)..(b:num))
-          (g:num->int) [5]
-  proof
+  now [branch]
+    let f g be ?143738->int;
+    let s be ?143738->bool;
+    assume forall x. x IN s ==> f x = g x [hyp];
+    thus isum s (\i. f i) = isum s g
+    proof
+      forall x. x IN s ==> (\i. f i) x = g x [sufficient] by ASM_SIMP_TAC [IN_ELIM_THM; IN_NUMSEG], hyp;
+    qed by MATCH_MP_TAC ISUM_EQ, sufficient;
+  end;
+  now [branch2]
     let f g be num->int;
     let a b be num;
-    assume !(i:num).
-               (a:num) <= (i:num) /\ (i:num) <= (b:num)
-               ==> (f:num->int) (i:num) = (g:num->int) (i:num) [6];
-    !(x:num).
-        (x:num) IN (a:num)..(b:num)
-        ==> (\(i:num). (f:num->int) (i:num)) (x:num) =
-            (g:num->int) (x:num) [7]
-      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [IN_ELIM_THM; IN_NUMSEG])),6;
-  qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC ISUM_EQ),6,7;
-  (((!) :((?152612->int)->bool)->bool)
-   (\(f :?152612->int).
-    (((!) :((?152612->int)->bool)->bool)
-     (\(g :?152612->int).
-      (((!) :((?152612->bool)->bool)->bool)
-       (\(p :?152612->bool).
-        ((((==>) :bool->bool->bool)
-          (((!) :(?152612->bool)->bool)
-           (\(x :?152612).
-            ((((==>) :bool->bool->bool)
-              ((p :?152612->bool) (x :?152612)))
-             ((((=) :int->int->bool) ((f :?152612->int) (x :?152612)))
-              ((g :?152612->int) (x :?152612)))))))
-         ((((=) :int->int->bool)
-           (((isum :(?152612->bool)->(?152612->int)->int)
-             ((GSPEC :(?152612->bool)->?152612->bool)
-              (\(v :?152612).
-               (((?) :(?152612->bool)->bool)
-                (\(y :?152612).
-                 ((((SETSPEC :?152612->bool->?152612->bool)
-                    (v :?152612)) ((p :?152612->bool) (y :?152612)))
-                  (y :?152612)))))))
-            (\(i :?152612). ((f :?152612->int) (i :?152612)))))
-          (((isum :(?152612->bool)->(?152612->int)->int)
-            ((GSPEC :(?152612->bool)->?152612->bool)
-             (\(v :?152612).
-              (((?) :(?152612->bool)->bool)
-               (\(y :?152612).
-                ((((SETSPEC :?152612->bool->?152612->bool)
-                   (v :?152612)) ((p :?152612->bool) (y :?152612)))
-                 (y :?152612))))))) (g :?152612->int)))))))))) [8]
-  proof
-    let f g be ?152612->int;
-    let p be ?152612->bool;
-    assume !(x:?152612).
-               (p:?152612->bool) (x:?152612)
-               ==> (f:?152612->int) (x:?152612) =
-                   (g:?152612->int) (x:?152612) [9];
-    !(x:?152612).
-        (x:?152612) IN {(y:?152612) | (p:?152612->bool) (y:?152612)}
-        ==> (\(i:?152612). (f:?152612->int) (i:?152612)) (x:?152612) =
-            (g:?152612->int) (x:?152612) [10]
-      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [IN_ELIM_THM; IN_NUMSEG])),9;
-  qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC ISUM_EQ),9,10;
-qed by MIZ3_HOL_BRANCHES [] 3 (REPEAT STRIP_TAC),2,5,8;
+    assume forall i. a <= i /\ i <= b ==> f i = g i [hyp2];
+    thus isum (a..b) (\i. f i) = isum (a..b) g
+    proof
+      forall x. x IN a..b ==> (\i. f i) x = g x [sufficient2] by ASM_SIMP_TAC [IN_ELIM_THM; IN_NUMSEG], hyp2;
+    qed by MATCH_MP_TAC ISUM_EQ, sufficient2;
+  end;
+  now [branch3]
+    let f g be ?143856->int;
+    let p be ?143856->bool;
+    assume forall x. p x ==> f x = g x [hyp3];
+    thus isum {y | p y} (\i. f i) = isum {y | p y} g
+    proof
+      forall x. x IN {y | p y} ==> (\i. f i) x = g x [sufficient3] by ASM_SIMP_TAC [IN_ELIM_THM; IN_NUMSEG], hyp3;
+    qed by MATCH_MP_TAC ISUM_EQ, sufficient3;
+  end;
+qed by REPEAT STRIP_TAC, branch, branch2, branch3;
 |miz})) in
   extend_basic_congs (map SPEC_ALL (CONJUNCTS th));;

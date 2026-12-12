@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Library/rstc.ml": "a555e30d5022e4d36129c7e1a4c3a43f141eeb733680e8f8d0b5625a98ee2f84"
+  },
+  "loads": [
+    "Library/rstc.ml",
+    "Examples/reduct.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_source_sha256": "3bfe6fa7995a5b272f2ea00d4271674c8f04938dc12737544aa06981ca2b4748",
+  "shared_needs_in_order": []
+}

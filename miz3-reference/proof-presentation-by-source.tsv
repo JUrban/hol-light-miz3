@@ -250,7 +250,7 @@ Library/floor.ml	100	15	12	121	459	25741
 Library/frag.ml	39	33	12	195	1487	24447
 Library/grouptheory.ml	1207	76	64	2660	725	649923
 Library/integer.ml	218	22	20	187	117	14641
-Library/isum.ml	96	10	8	37	448	11265
+Library/isum.ml	96	0	0	0	201	1559
 Library/iter.ml	12	4	4	78	450	39394
 Library/jacobi.ml	57	4	4	167	1322	243852
 Library/matroids.ml	156	8	8	156	310	31421
@@ -265,7 +265,7 @@ Library/primitive.ml	57	54	46	1321	7537	360833
 Library/products.ml	150	4	4	72	318	66099
 Library/rabin_test.ml	17	3	3	311	5504	137655
 Library/ringtheory.ml	2062	164	148	5336	637	768805
-Library/rstc.ml	119	2	1	30	130	15590
+Library/rstc.ml	119	0	0	0	120	1725
 Library/symmetric_group.ml	25	1	1	45	1992	53978
 Library/transc.ml	312	78	63	2774	954	605434
 Library/wo.ml	146	26	24	1059	287	83490
