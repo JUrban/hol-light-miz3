@@ -118,7 +118,7 @@ let missing reason = raise (Missing_step reason)
 type binding = { source : string * ty; target : string; view : Elab.view }
 
 type state = {
-  ctx : Elab.ctx;
+  mutable ctx : Elab.ctx;
   facts : Yojson.Safe.t array;
   buffer : Buffer.t;
   mutable admissions : int;
@@ -187,6 +187,10 @@ let rec omit_vacuous_local_types known = function
   | App (fn,arg) -> App (omit_vacuous_local_types known fn,omit_vacuous_local_types known arg)
   | Lam (name,ty,body) -> Lam (name,ty,omit_vacuous_local_types known body)
   | term -> term
+
+let local_type_variables st tm =
+  Hol.uniq (Hol.tyvars_of_tm tm)
+  |> List.filter (fun name -> not (List.mem_assoc name st.ctx.tyvar_names))
 
 let elaborate ?(rewrite=true) st scope tm view =
   ignore (Hol.type_of [] tm);
@@ -309,12 +313,13 @@ let witness st depth scope source goal =
   let next = subst variable value body in
   match side with Some test -> Elab.mg_and (test value) next | None -> next
 
-let assumptions st scope node =
-  List.map (function
+let assumptions ?(select = fun _ -> true) st scope node =
+  List.filter_map (function
     | `List [`String label; `Int index] ->
         if index < 0 || index >= Array.length st.facts then
           missing "source goal assumption has no typed fact";
-        label,proposition st scope (tm_of_json st.facts.(index))
+        let fact = tm_of_json st.facts.(index) in
+        if select fact then Some (label,proposition st scope fact) else None
     | _ -> missing "invalid source goal assumption") (list "assumptions" (field "before" node))
 
 let scoped_goal st depth scope node name goal render =
@@ -421,7 +426,41 @@ and render_step st depth goal scope last node =
     claim st depth name prop (fun depth -> render_just st depth prop scope just);
     name in
   match kind node with
-  | "have" | "now" -> ignore (defined_claim "Hclaim" (next_term ()) (only_child node)); unchanged ()
+  | "have" | "now" ->
+      let source = term "term" node in
+      let source,parameters = match local_type_variables st source with
+        | [] -> source,[]
+        | _ ->
+            let source = omit_vacuous_local_types st.ctx.tyvar_names source in
+            source,local_type_variables st source in
+      let just = only_child node in
+      (match parameters with
+       | [] -> ignore (defined_claim "Hclaim" (proposition st scope source) just)
+       | _ ->
+           (* A local type parameter cannot change a surrounding term's fixed carrier. *)
+           if List.exists (fun binding ->
+             List.exists (fun name -> List.mem name parameters) (Hol.tyvars_of_ty (snd binding.source))) scope
+           then missing "proof-local type variable is already used by an active term";
+           let name = tag st node "Hclaim" in
+           let outer = st.ctx and used = st.ctx.used in
+           let carriers = List.map (fun variable -> variable,fresh st (Elab.sanitize_tyvar variable)) parameters in
+           let nonempty name = Elab.mg_neq (Mg.Var name) (Mg.Cst "Empty") in
+           st.ctx <- { outer with tyvar_names = outer.tyvar_names @ carriers };
+           Fun.protect ~finally:(fun () -> st.ctx <- outer; outer.used <- used) (fun () ->
+             let prop = proposition st scope source in
+             let local_premise fact =
+               List.exists (fun variable -> List.mem variable parameters) (Hol.tyvars_of_tm fact) in
+             let premises = assumptions ~select:local_premise st scope node in
+             let conditional = List.fold_right (fun (_,fact) body -> Mg.Imp (fact,body)) premises prop in
+             let quantified = List.fold_right (fun (_,name) body ->
+               Mg.All (name,Mg.Set,Mg.Imp (nonempty name,body))) carriers conditional in
+             claim st depth name quantified (fun depth ->
+               List.iter (fun (_,name) ->
+                 emit st depth ("let " ^ name ^ ".");
+                 assume st depth (fresh st ("H" ^ name)) (nonempty name)) carriers;
+               List.iter (fun (label,fact) -> assume st depth (fresh st ("H" ^ label)) fact) premises;
+               render_just st depth prop scope just)));
+      unchanged ()
   | "thus" ->
       let prop = next_term () and just = only_child node in
       if last && same_target prop goal && kind just = "by" then begin
