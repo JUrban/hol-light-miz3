@@ -549,6 +549,42 @@ def archived_richter_interactive_replay(source, corpus, pin, coverage):
                                 '--tree', 'EDITION', '--corpus', 'CORPUS', '--out', 'NEW_REPLAY'])]}
 
 
+def archived_original_load_limits(source, pin, coverage):
+    results = defaultdict(list)
+    prefix = REFERENCE + 'migration-evidence/'
+    for member in sorted(source.NameToInfo):
+        if not (member.startswith(prefix) and member.endswith('-original-load-limit.zip')):
+            continue
+        with ZipFile(BytesIO(source.read(member))) as archive:
+            record = json.loads(archive.read('load-limit.json'))
+            file, driver = record['file'], record['driver']
+            expected = {entry: coverage[entry]['original_sha256'] for entry in (driver, file)}
+            driver_phrase = f'loadt {json.dumps(driver)};;'
+            source_phrase = f'loadt {json.dumps(file)};;'
+            if (archive.testzip() is not None or record['source_commit'] != pin or record['files'] != expected
+                    or record['reproduction_phrases'] != [driver_phrase, source_phrase]):
+                raise ValueError(f'Original load limit has a different loading context for {file}')
+            with ZipFile(BytesIO(archive.read('observed-attempt.zip'))) as attempt:
+                profile = json.loads(attempt.read('profile.json'))
+                log = attempt.read('original.log')
+                completed = re.findall(rb'(?m)^val __miz3_expression_(\d+)_\d+ : thm', log)
+                if (attempt.testzip() is not None or profile['roots'] != [file]
+                        or attempt.read('status.txt') != b'source load timeout\n'
+                        or 'original-loaded.ok' in attempt.NameToInfo
+                        or int(attempt.read('original.timeout')) != record['observed_load_budget_seconds']
+                        or not completed or int(completed[-1]) != record['last_completed_observed_expression_line']):
+                    raise ValueError(f'Original native attempt does not substantiate the load limit for {file}')
+            control = json.loads(archive.read('ordinary-control.json'))
+            if (control['source_commit'] != pin or control['files'] != expected or control['file'] != file
+                    or control['driver'] != driver or control['outcome'] != 'source load timeout'
+                    or not control['driver_returned'] or control['source_returned']
+                    or control['source_elapsed_seconds'] < control['time_budget_seconds']
+                    or sha256(archive.read('ordinary-control.log')).hexdigest() != record['ordinary_control_log_sha256']):
+                raise ValueError(f'Original source control does not substantiate the load limit for {file}')
+        results[file].append(dict(record, evidence=member, ordinary_control_budget_seconds=control['time_budget_seconds']))
+    return results
+
+
 def evidence_rows(source, corpus, state=None, spans=None, stock=None, evidence_spans=(), *, prior_evidence=None):
     pin = source.read(REFERENCE + 'revision.txt').decode().strip()
     if json.loads(corpus.read('summary.json'))['commit'] != pin:
@@ -567,6 +603,7 @@ def evidence_rows(source, corpus, state=None, spans=None, stock=None, evidence_s
     gaps = group(table(corpus, 'outstanding-profile-sequents.tsv'), lambda row: selector_file(row['selector']))
     source_errors = group(optional(corpus, 'source-exceptions.tsv'), lambda row: row['file'])
     ordinary_failures = archived_original_source_failures(source, corpus, pin, coverage, stock)
+    load_limits = archived_original_load_limits(source, pin, coverage)
     computed_examples = archived_computed_examples(source, corpus, pin, coverage, stock)
     generators = group(optional(corpus, 'proof-generators.tsv'), lambda row: row['file'])
     original_native = group(optional(corpus, 'native-original-source-checks.tsv'), lambda row: row['file'])
@@ -743,6 +780,7 @@ def evidence_rows(source, corpus, state=None, spans=None, stock=None, evidence_s
                    outstanding_attempts=failures[file], outstanding_original_sequents=gaps[file],
                    source_exceptions=source_errors[file], source_load_failures=whole_file_errors[file],
                    original_source_failures=ordinary_failures[file],
+                   **({'original_source_load_limits': load_limits[file]} if file in load_limits else {}),
                    original_native_source_checks=original_native[file],
                    original_computed_examples=computed_examples[file],
                    proof_generators=generators[file], retained_literal_calls=calls,
