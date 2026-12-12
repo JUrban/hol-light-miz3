@@ -16,6 +16,7 @@ from run_hol_miz3 import ml_string
 
 ENVIRONMENT = ('PATH', 'HOME', 'LANG', 'LC_ALL', 'OCAMLPATH', 'OCAML_TOPLEVEL_PATH',
                'CAML_LD_LIBRARY_PATH', 'LD_LIBRARY_PATH', 'HOLLIGHT_LOAD_PATH')
+STARTUP_MODULES = ('miz3_shared_context.ml', 'miz3_source_expression.ml')
 
 
 def await_file(path, process, timeout=None):
@@ -34,7 +35,7 @@ def send_file(request, source):
     temporary.replace(request)
 
 
-def original_identity(root, needs, environment, launch, preparation):
+def original_identity(root, needs, environment, launch, preparation, startup_snapshot=None):
     revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root).decode().strip()
     status = subprocess.check_output(['git', 'diff', '--name-only', '-z', 'HEAD'], cwd=root)
     modified = {}
@@ -42,11 +43,16 @@ def original_identity(root, needs, environment, launch, preparation):
         if path and not path.startswith('miz3/'):
             source = root / path
             modified[path] = sha256(source.read_bytes()).hexdigest() if source.is_file() else None
-    startup = (root / 'ocaml-hol', root / 'pa_j.cmo', launch,
-               root / 'miz3/miz3_shared_context.ml', root / 'miz3/miz3_source_expression.ml')
+    startup = [sha256(path.read_bytes()).hexdigest()
+               for path in (root / 'ocaml-hol', root / 'pa_j.cmo', launch)]
+    for module in STARTUP_MODULES:
+        path = root / 'miz3' / module
+        if startup_snapshot is not None and (startup_snapshot / module).is_file():
+            path = startup_snapshot / module
+        startup.append(sha256(path.read_bytes()).hexdigest())
     return dict(root=str(root), revision=revision, needs=list(needs), modified=modified,
                 environment=environment, abi=[platform.machine(), *platform.libc_ver()],
-                startup=[sha256(path.read_bytes()).hexdigest() for path in startup], preparation=preparation)
+                startup=startup, preparation=preparation)
 
 
 class DmtcpHOL:
@@ -58,7 +64,13 @@ class DmtcpHOL:
         environment = {name: os.environ[name] for name in ENVIRONMENT if name in os.environ}
         # Miz3 uses SIGUSR2 for its own interrupt handler.
         environment['DMTCP_SIGCKPT'] = str(signal.SIGRTMIN + 5)
-        identity = original_identity(root, needs, environment, self.bin / 'dmtcp_launch', preparation)
+        startup_snapshot = os.getenv('MIZ3_DMTCP_STARTUP_DIR') or None
+        if startup_snapshot:
+            startup_snapshot = Path(startup_snapshot).resolve()
+            if not any((startup_snapshot / module).is_file() for module in STARTUP_MODULES):
+                raise RuntimeError(f'No saved DMTCP startup modules at {startup_snapshot}')
+        identity = original_identity(root, needs, environment, self.bin / 'dmtcp_launch', preparation,
+                                     startup_snapshot=startup_snapshot)
         tracked = None
         if '@DMTCP_TRACKED@' in preparation:
             tracked = subprocess.check_output(['git', 'ls-files', '*.ml', '*.hl'], cwd=root)
@@ -69,10 +81,10 @@ class DmtcpHOL:
         stage = Path(needs[-1]).stem if needs else 'core'
         self.context = cache / f'{stage}-{key}'
         record = self.context / 'checkpoint.json'
-        reuse_only = os.environ.get('MIZ3_DMTCP_REUSE_ONLY') == '1'
+        reuse_only = bool(startup_snapshot) or os.environ.get('MIZ3_DMTCP_REUSE_ONLY') == '1'
         rebuild = os.environ.get('MIZ3_DMTCP_REBUILD') == '1'
         if reuse_only and rebuild:
-            raise RuntimeError('MIZ3_DMTCP_REUSE_ONLY and MIZ3_DMTCP_REBUILD conflict')
+            raise RuntimeError('MIZ3_DMTCP_REBUILD conflicts with reuse-only checkpoint selection')
         if reuse_only and not record.is_file():
             raise RuntimeError(f'No compatible saved DMTCP checkpoint at {record}')
         self.context.mkdir(mode=0o700, parents=True, exist_ok=True)

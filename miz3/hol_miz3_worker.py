@@ -9,7 +9,7 @@ import tempfile
 import time
 from threading import Lock
 
-from miz3_dmtcp import DmtcpHOL
+from miz3_dmtcp import DmtcpHOL, STARTUP_MODULES
 from run_hol_miz3 import ml_string, runtime_snapshot, stage_checkout, stage_prefixes, stage_runtime
 
 
@@ -45,13 +45,17 @@ class WarmHOL:
         args += ["-init", str(self.root/"hol.ml")]
         self.dmtcp = None
         cache = os.getenv('MIZ3_DMTCP_CACHE')
-        reuse_only = os.getenv('MIZ3_DMTCP_REUSE_ONLY') == '1'
+        startup_snapshot = os.getenv('MIZ3_DMTCP_STARTUP_DIR')
+        reuse_only = bool(startup_snapshot) or os.getenv('MIZ3_DMTCP_REUSE_ONLY') == '1'
         if reuse_only and checkpoint_preparation is not None and not observed and not cache:
             self.temp.cleanup()
-            raise RuntimeError('MIZ3_DMTCP_REUSE_ONLY requires MIZ3_DMTCP_CACHE')
+            setting = 'MIZ3_DMTCP_STARTUP_DIR' if startup_snapshot else 'MIZ3_DMTCP_REUSE_ONLY'
+            raise RuntimeError(f'{setting} requires MIZ3_DMTCP_CACHE')
         if cache and checkpoint_preparation is not None and not observed:
             try:
-                for module in ('miz3_shared_context.ml', 'miz3_source_expression.ml'):
+                for module in STARTUP_MODULES:
+                    if startup_snapshot and (Path(startup_snapshot) / module).is_file():
+                        continue
                     if (root/'miz3'/module).read_bytes() != (self.root/'miz3'/module).read_bytes():
                         raise RuntimeError(f'The staged {module} differs from the original warm loader')
                 self.dmtcp = DmtcpHOL(root, Path(cache).resolve(), shared_needs, prefixes or (), checkpoint_preparation)
