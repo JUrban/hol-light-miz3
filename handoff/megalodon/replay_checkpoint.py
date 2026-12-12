@@ -119,6 +119,39 @@ def checkpoint_chain(receipt):
         receipt = parent
 
 
+def open_dispatcher(dmtcp, image, root, environment, checkpoint, work, resumed, log):
+    initial = checkpoint / "request.ml"
+    if initial.exists():
+        raise ValueError("checkpoint has a pending dispatcher request")
+    for attempt in range(3):
+        process = subprocess.Popen([dmtcp, "--new-coordinator", "--coord-port", "0",
+                                    "--ckptdir", work, image], cwd=root, env=environment,
+                                   stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT,
+                                   start_new_session=True)
+        try:
+            # The saved image watches this one fixed path. Hand it off
+            # immediately and keep the new coordinator in our directory.
+            send_file(work / "handoff.ml", request_loop(work, resumed))
+            (work / "handoff.ml").replace(initial)
+            await_file(resumed, process, timeout=180)
+            (checkpoint / "active.ml").replace(work / "bootstrap-command.ml")
+            return process
+        except BaseException as error:
+            result = process.poll()
+            try:
+                os.killpg(process.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            process.wait()
+            transient = isinstance(error, RuntimeError) and result in (-signal.SIGSEGV, -signal.SIGBUS)
+            if not transient or resumed.exists() or attempt == 2:
+                raise
+            log.write(f"DMTCP restart {attempt + 1} exited with code {result}; retrying before source loads.\n".encode())
+            log.flush()
+        finally:
+            initial.unlink(missing_ok=True)
+
+
 def run(args):
     receipt = args.checkpoint / "derived.json"
     record = json.loads(receipt.read_text())
@@ -201,22 +234,8 @@ def run(args):
         try:
             with (args.checkpoint / "context.lock").open("a") as lock:
                 fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-                initial = args.checkpoint / "request.ml"
-                if initial.exists():
-                    raise ValueError("checkpoint has a pending dispatcher request")
-                process = subprocess.Popen([dmtcp, "--new-coordinator", "--coord-port", "0",
-                                            "--ckptdir", work, image], cwd=root, env=environment,
-                                           stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT,
-                                           start_new_session=True)
-                try:
-                    # The saved image watches this one fixed path. Hand it off
-                    # immediately and keep the new coordinator in our directory.
-                    send_file(work / "handoff.ml", request_loop(work, resumed))
-                    (work / "handoff.ml").replace(initial)
-                    await_file(resumed, process, timeout=180)
-                    (args.checkpoint / "active.ml").replace(work / "bootstrap-command.ml")
-                finally:
-                    initial.unlink(missing_ok=True)
+                process = open_dispatcher(dmtcp, image, root, environment,
+                                          args.checkpoint, work, resumed, log)
             sampler = Thread(target=measure, args=(process.pid, stopped, args.out / "memory.json"), daemon=True)
             sampler.start()
             send_file(control, f'let () = try loadt {ml_string(script)}; flush_all (); close_out (open_out {ml_string(ready)}) '
