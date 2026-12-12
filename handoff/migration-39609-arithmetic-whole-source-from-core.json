@@ -1,0 +1,42 @@
+{
+  "tag": "miz3-migration-39609-arithmetic-whole-source-from-core",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_files": 677,
+  "source_positions": 39609,
+  "files_with_proofs": 406,
+  "complete_file_receipts": 367,
+  "positions_with_original_inventory": 38540,
+  "original_call_digests": 41537,
+  "positions_with_source_window_checks": 198,
+  "ocaml": "4.14.1",
+  "camlp5": "8.02.01",
+  "zarith": "1.14",
+  "native_import_regression": "passed",
+  "updated_sources": {
+    "Arithmetic/fol.ml": 53,
+    "Arithmetic/definability.ml": 35,
+    "Arithmetic/tarski.ml": 24,
+    "Arithmetic/arithprov.ml": 48,
+    "Arithmetic/godel.ml": 44,
+    "Arithmetic/derived.ml": 110,
+    "Arithmetic/sigmacomplete.ml": 52
+  },
+  "assets": {
+    "hol-light-miz3-source-release.zip": {
+      "bytes": 58480255,
+      "sha256": "534b91bb5d9dfcf4bfbeaee1cd0bfba39a5c4ac17ed6b7679323bbcec98d3c43"
+    },
+    "hol-light-miz3-checked-corpus.zip": {
+      "bytes": 175749569,
+      "sha256": "0816fe36e436df6563582592e2e4ecc41930b0179b27fc5a45621ceb7e28ea5e"
+    },
+    "hol-light-miz3-original-file-coverage-39609.csv": {
+      "bytes": 79057,
+      "sha256": "8c3fd1f8df3f1fac451903395b9313a18b534b3a6926c1117920d1e171e5ef18"
+    },
+    "hol-light-miz3-file-evidence-39609.jsonl.gz": {
+      "bytes": 1003652,
+      "sha256": "08468e3dbb35beaf2f585e1cc4f9e0b46cc4f8cdd0ec7d0441fac12bf71ba0f5"
+    }
+  }
+}

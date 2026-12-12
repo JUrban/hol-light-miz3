@@ -1,0 +1,15 @@
+{
+  "files": {
+    "Arithmetic/arithprov.ml": "0f040472e6e19e852a40030e1ae75148f75effa374bb78529b3520fb9fcc394a",
+    "Arithmetic/definability.ml": "feed200b700b4ba855a7304096b82ac3c249828d7bf6f00198fca06a8197e9e2",
+    "Arithmetic/derived.ml": "6dceccf35a13f200c3c617a76ac9630707b392b8eca2a0bd3258feddb88950b0",
+    "Arithmetic/fol.ml": "de3767eb0bdd13b76d5bb822586781ee687b52f89f47bd469f34d9acb46ebdf3",
+    "Arithmetic/godel.ml": "fc7e1a2f9b098fc1251bd5e7d2827658fe907e35783410183fe5eae709e028fc",
+    "Arithmetic/sigmacomplete.ml": "db83bce84638b6a07cde979bd2e8a592584428655dbe7a0ec937672ff90186a6",
+    "Arithmetic/tarski.ml": "311b7156f9462052fe09a488f7daca948db953908df908e5f947a86cb854ff52"
+  },
+  "loads": [
+    "Arithmetic/make.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}
