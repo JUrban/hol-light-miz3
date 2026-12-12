@@ -12,6 +12,8 @@ import sys
 from tempfile import NamedTemporaryFile
 from zipfile import ZipFile
 
+from index_outstanding import corpus_binding_flags
+
 HERE = Path(__file__).resolve().parent
 PIN = '433477862bb90b328a593e012e09390e99b2439b'
 SERIES = {
@@ -198,6 +200,75 @@ def binding(args):
     print(f'Matched archived original sequent in {path}', flush=True)
 
 
+def corpus_binding(args):
+    root = args.root.resolve()
+    pin(root)
+    output = args.out.resolve()
+    if output.exists() and any(output.iterdir()):
+        raise ValueError('Choose an empty output directory for the binding replay')
+    prefix = ''
+    if args.corpus:
+        run = PurePosixPath(args.run or '')
+        if len(run.parts) != 3 or run.parts[0] != 'runs' or '..' in run.parts:
+            raise ValueError('Supply the original runs/PROFILE/ATTEMPT path with --corpus')
+        prefix = run.as_posix() + '/'
+    elif args.run:
+        raise ValueError('--run requires --corpus')
+    stem = 'proofs/' + md5(args.selector.encode()).hexdigest()
+    with ZipFile(args.corpus or args.archive) as archive:
+        if args.corpus and json.loads(archive.read('summary.json'))['commit'] != PIN:
+            raise ValueError('The selected corpus uses a different original revision')
+        profile = json.loads(archive.read(prefix + 'profile.json'))
+        traces = [line.split('\t', 1) for line in archive.read(prefix + 'load-trace.tsv').decode().splitlines()]
+        flags = corpus_binding_flags(profile, args.selector, {file for file, _ in traces})
+        if profile.get('source_commit', PIN) != PIN or flags is None:
+            raise ValueError('This attempt requires a different original source replay')
+        table = archive.read(prefix + 'toolchain-runtime.tsv')
+        reader = prefix + 'reader-toolchain-runtime.tsv'
+        if reader in archive.NameToInfo and archive.read(reader) != table:
+            raise ValueError('The archive uses different producer and reader runtimes')
+        inventory = dict(line.split('\t', 1) for line in archive.read(prefix + 'inventory.tsv').decode().splitlines())
+        expected = inventory.get(args.selector)
+        if expected is None:
+            raise ValueError('The archive did not record an original sequent for this selector')
+        member = prefix + stem + '.sequent'
+        serialized = archive.read(member) if member in archive.NameToInfo else None
+        if serialized is not None and md5(serialized).hexdigest() != expected:
+            raise ValueError('The archived sequent does not match the original inventory')
+        if not traces:
+            raise ValueError('The archive does not record original source loads')
+        for file, recorded in traces:
+            path = PurePosixPath(file)
+            if path.is_absolute() or '..' in path.parts or md5((root / file).read_bytes()).hexdigest() != recorded:
+                raise ValueError(f'The checkout differs from the original loaded source {file}')
+
+    frozen = output.with_name(output.name + '-runtime')
+    restore_runtime(table, args.state.resolve(), frozen)
+    runner = HERE.parent / 'miz3/run_hol_miz3_corpus.py'
+    command = [sys.executable, '-Bu', str(runner), '--root', str(root), '--out', str(output),
+               '--runtime-dir', str(frozen), '--profiles-at-once', '1', '--jobs', '1',
+               '--seconds', str(args.seconds), '--load-seconds', str(args.load_seconds), *flags]
+    print(f'Archived original sequent {expected} for {args.selector}', flush=True)
+    if args.plan:
+        print(join(command))
+        return
+    subprocess.run(command, check=True)
+    path, = (output / 'archives').glob('*.zip')
+    with ZipFile(path) as replay:
+        observed = json.loads(replay.read('profile.json'))
+        if (observed['roots'] != profile['roots'] or corpus_binding_flags(observed, args.selector) != flags or
+                original_sequent(replay, args.selector) != expected):
+            raise ValueError('The replay did not observe the archived original sequent in its recorded context')
+        received = stem + '.sequent'
+        if serialized is not None and received in replay.NameToInfo and replay.read(received) != serialized:
+            raise ValueError('The serialized replay sequent differs from the original archive')
+        for row in replay.read('proofs/results.tsv').decode().splitlines():
+            selector, status, detail, _ = row.split('\t', 3)
+            if selector == args.selector:
+                print(f'{selector}\t{status}\t{detail}')
+    print(f'Matched archived original sequent in {path}', flush=True)
+
+
 p=argparse.ArgumentParser(description=__doc__)
 sub=p.add_subparsers(dest='command',required=True)
 s=sub.add_parser('prepare');s.add_argument('--root',required=True,type=Path)
@@ -215,6 +286,18 @@ s.add_argument('--spans',type=Path,help='recorded parser offsets for an archived
 s.add_argument('--seconds',type=int,default=360)
 s.add_argument('--load-seconds',type=int,default=28800)
 s.add_argument('--plan',action='store_true')
+s=sub.add_parser('corpus-binding',help='replay one binding from an original corpus load profile')
+s.add_argument('--root',required=True,type=Path)
+s.add_argument('--state',required=True,type=Path)
+archive_input=s.add_mutually_exclusive_group(required=True)
+archive_input.add_argument('--archive',type=Path,help='one sealed corpus profile archive')
+archive_input.add_argument('--corpus',type=Path,help='published checked corpus ZIP')
+s.add_argument('--run',help='archived runs/PROFILE/ATTEMPT path inside the checked corpus ZIP')
+s.add_argument('--selector',required=True)
+s.add_argument('--out',required=True,type=Path)
+s.add_argument('--seconds',type=int,default=360)
+s.add_argument('--load-seconds',type=int,default=28800)
+s.add_argument('--plan',action='store_true')
 args=p.parse_args()
 if args.command=='prepare':prepare(args.root.resolve())
 elif args.command=='restore':restore(args.state.resolve())
@@ -223,4 +306,5 @@ elif args.command=='batch':
     batch(args)
 else:
     if args.seconds<1 or args.load_seconds<1:p.error('Supply positive limits.')
-    binding(args)
+    if args.command=='corpus-binding':corpus_binding(args)
+    else:binding(args)

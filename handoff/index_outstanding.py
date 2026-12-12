@@ -21,6 +21,45 @@ def restored_archive(state, run):
     return relative if (state / relative).is_file() else None
 
 
+def corpus_binding_flags(profile, selector, loaded_files=()):
+    unsupported = ('source_mode', 'source_prefix', 'ordinary_source_prefixes', 'source_compatibility',
+                   'source_window_context', 'original_driver', 'ordinary_parent_extension', 'replay_driver',
+                   'presentation_renderer', 'native_inference_seconds', 'explicit_timeouts')
+    roots = profile.get('roots', [])
+    source = selector.split(':', 2)[1] if selector.startswith('@binding:') else ''
+    directories = set(profile.get('binding_directories', []))
+    if (profile.get('scope') not in (None, 'selected bindings') or not profile.get('profile') or not roots or
+            any(profile.get(key) for key in unsupported)):
+        return None
+    if source not in roots and not any(source.startswith(d + '/') for d in directories):
+        directory = PurePosixPath(source).parent.as_posix()
+        if source not in loaded_files or directory == '.':
+            return None
+        directories.add(directory)
+    requested = profile.get('selected_target_positions', [])
+    if requested and selector not in requested:
+        return None
+    flags = ['--profile', profile['profile'], '--entry-bindings-only', '--binding', selector]
+    for key in ('ordinary_shared_parent', 'follow_first_needs', 'checker_before_source'):
+        if profile.get(key):
+            flags.append('--' + key.replace('_', '-'))
+    first = profile.get('shared_first_need')
+    needs = profile.get('shared_needs_in_order', [])
+    if needs and first != needs[0]:
+        return None
+    if first:
+        flags.extend(('--shared-first-need', first))
+    for need in needs[1:]:
+        flags.extend(('--additional-shared-need', need))
+    for directory in sorted(directories):
+        flags.extend(('--include-binding-directory', directory))
+    for source in profile.get('private_module_sources', []):
+        flags.extend(('--private-module-source', source))
+    for file, offset in profile.get('local_sites', []):
+        flags.extend(('--local-site', f'{file}:{offset}'))
+    return flags
+
+
 def binding_replay(state, failure, context, runtimes):
     profile = context.get('profile.json', {})
     selector = failure['selector']
@@ -62,6 +101,13 @@ def cases(archive, state=None):
         if path not in members:
             return {}
         return dict(line.split('\t', 1) for line in archive.read(path).decode().splitlines())
+
+    @cache
+    def loaded_files(run):
+        path = run + 'load-trace.tsv'
+        if path not in members:
+            return set()
+        return {line.split('\t', 1)[0] for line in archive.read(path).decode().splitlines()}
 
     @cache
     def module_status(digest):
@@ -149,6 +195,20 @@ def cases(archive, state=None):
                         '--seconds', str(seconds)]
                 record['jordan_replay'] = dict(archive=relative.as_posix(), argv=argv,
                                                required_environment=['MIZ3_DMTCP_CACHE'])
+            if ('binding_replay' not in record and 'jordan_replay' not in record and original and
+                    run + 'load-trace.tsv' in members and
+                    corpus_binding_flags(record['contexts'].get('profile.json', {}), selector, loaded_files(run)) is not None):
+                snapshots = record['runtime_snapshots']
+                producer, reader = snapshots['producer'], snapshots['reader']
+                if producer['status'] == 'verified' and (reader['status'] == 'manifest_missing' or
+                        (reader['status'] == 'verified' and reader['modules'] == producer['modules'])):
+                    argv = ['python3', 'handoff/resume.py', 'corpus-binding', '--root', 'STOCK',
+                            '--state', 'STATE', '--corpus', 'CORPUS', '--run', run,
+                            '--selector', selector, '--out', 'NEW_REPLAY']
+                    detail = failure['detail']
+                    if failure['producer'] == 'timeout' and detail.endswith('s') and detail[:-1].isdecimal():
+                        argv.extend(('--seconds', detail[:-1]))
+                    record['corpus_replay'] = dict(run=run, argv=argv)
         yield record
 
 

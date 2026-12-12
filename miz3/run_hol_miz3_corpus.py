@@ -496,7 +496,15 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
     refresh=getattr(args,'refresh_presentations',False)
     # Hash the same bytes the two ordinary workers will load. A seed can
     # already have a structured proof from an older, more verbose exporter.
-    runtime = runtime_snapshot(root) if refresh or workers is None else None
+    runtime_dir = getattr(args, 'runtime_dir', None)
+    if runtime_dir is not None:
+        if workers is not None or not runtime_dir.is_dir():
+            raise ValueError('A frozen runtime directory requires isolated HOL workers')
+        runtime = runtime_snapshot(root, runtime_dir)
+        if not runtime:
+            raise ValueError('The frozen runtime directory contains no Miz3 modules')
+    else:
+        runtime = runtime_snapshot(root) if refresh or workers is None else None
     renderer=''
     if refresh:
         digests={name:hashlib.sha256(runtime[name]).hexdigest() for name in PRESENTATION_SOURCES}
@@ -968,6 +976,8 @@ if __name__=='__main__':
     p.add_argument('--defer-reader',action='store_true',help='start the ordinary HOL server when the first written proof needs checking')
     p.add_argument('--checker-before-source',action='store_true',
                    help='initialize Miz3 in both HOL sessions before the original development loads')
+    p.add_argument('--runtime-dir',type=Path,
+                   help='use archived Miz3 ML files instead of the checkout runtime')
     p.add_argument('--entry-bindings-only',action='store_true',
                    help='export the entry and its proof dependencies while recording the full original load')
     p.add_argument('--include-binding-directory',action='append',default=[],metavar='DIR',

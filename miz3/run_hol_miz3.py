@@ -93,10 +93,10 @@ def has_proofs_to_check(directory):
     return False
 
 
-def runtime_snapshot(root):
+def runtime_snapshot(root, directory=None):
     # The observer's saved OCaml modules have to agree with the code its
     # children load later, possibly hours into the development sweep.
-    runtime = root / "miz3"
+    runtime = directory if directory is not None else root / "miz3"
     return {f.name: f.read_bytes() for f in sorted(runtime.glob("*.ml"))}
 
 
