@@ -2111,10 +2111,13 @@ let ODD_MOD_2 = Miz3_inline.prove
 (* ------------------------------------------------------------------------- *)
 
 let CONG_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`(x == y) (mod n) <=>
      if x <= y then n divides (y - x) else n divides (x - y)`,
-    ONCE_REWRITE_TAC[CONG_SUB_CASES] THEN REWRITE_TAC[CONG_0_DIVIDES]) in
+    ("@binding:Library/pocklington.ml:413:12:__miz3_local_16328:0", {miz|parameter n x y be num;
+(x == y) (mod n) <=>
+(if x <= y then n divides y - x else n divides x - y) by (ONCE_REWRITE_TAC [CONG_SUB_CASES] THEN REWRITE_TAC [CONG_0_DIVIDES]);
+|miz})) in
   GEN_REWRITE_CONV I [pth] THENC
   RATOR_CONV(LAND_CONV NUM_LE_CONV) THENC
   GEN_REWRITE_CONV I [COND_CLAUSES] THENC

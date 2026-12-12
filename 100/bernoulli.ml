@@ -990,11 +990,9 @@ qed by ASM_SIMP_TAC [REAL_EQ_RDIV_EQ; REAL_ARITH (parse_term "&0 < &n + &1")], s
 (* ------------------------------------------------------------------------- *)
 
 let SUM_CONV =
-  let pth = Miz3_inline.prove
+  let pth = Miz3_inline.prove_block
    (`sum(0..0) f = f 0 /\ sum(0..SUC n) f = sum(0..n) f + f(SUC n)`,
-    ("@binding:100/bernoulli.ml:152:12:__miz3_local_7558:0", {miz|parameter f be num->real;
-parameter n be num;
-sum (0..0) f = f 0 /\ sum (0..SUC n) f = sum (0..n) f + f (SUC n) by SIMP_TAC [SUM_CLAUSES_NUMSEG; LE_0];
+    ("@binding:100/bernoulli.ml:152:12:__miz3_local_7558:0", {miz|by SIMP_TAC [SUM_CLAUSES_NUMSEG; LE_0];
 |miz})) in
   let econv_0 = GEN_REWRITE_CONV I [CONJUNCT1 pth]
   and econv_1 = GEN_REWRITE_CONV I [CONJUNCT2 pth] in
@@ -1086,11 +1084,12 @@ let BERNPOLY_CONV =
     (conv_1 THENC conv_2 THENC conv_3) tm;;
 
 let SOP_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove_block
    (`sum(0..n) (\k. &k pow m) =
         (\p. (p(&n + &1) - p(&0)) / (&m + &1))
         (\x. bernpoly (SUC m) x)`,
-    REWRITE_TAC[SUM_OF_POWERS]) in
+    ("@binding:100/bernoulli.ml:221:12:__miz3_local_10004:0", {miz|by REWRITE_TAC [SUM_OF_POWERS];
+|miz})) in
   let conv_0 = REWR_CONV pth in
   REWR_CONV pth THENC
   RAND_CONV(ABS_CONV(LAND_CONV NUM_SUC_CONV THENC BERNPOLY_CONV)) THENC
@@ -1098,10 +1097,9 @@ let SOP_CONV =
   REAL_POLY_CONV;;
 
 let SOP_NUM_CONV =
-  let pth = Miz3_inline.prove
+  let pth = Miz3_inline.prove_block
    (`sum(0..n) (\k. &k pow p) = &m ==> nsum(0..n) (\k. k EXP p) = m`,
-    ("@binding:100/bernoulli.ml:233:12:__miz3_local_10369:0", {miz|parameter n p m be num;
-sum (0..n) (\k. &k pow p) = &m ==> nsum (0..n) (\k. k EXP p) = m by REWRITE_TAC [REAL_OF_NUM_POW; GSYM REAL_OF_NUM_SUM_NUMSEG; REAL_OF_NUM_EQ];
+    ("@binding:100/bernoulli.ml:233:12:__miz3_local_10369:0", {miz|by REWRITE_TAC [REAL_OF_NUM_POW; GSYM REAL_OF_NUM_SUM_NUMSEG; REAL_OF_NUM_EQ];
 |miz})) in
   let rule_1 = PART_MATCH (lhs o rand) pth in
   fun tm ->

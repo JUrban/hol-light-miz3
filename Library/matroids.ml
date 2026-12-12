@@ -11,7 +11,7 @@ needs "Library/card.ml";;
 (* ------------------------------------------------------------------------- *)
 
 let matroid_tybij =
-  let eth = prove
+  let eth = Miz3_inline.prove
    (`?m. (!s:A->bool. s SUBSET FST m ==> SND m s SUBSET FST m) /\
          (!s:A->bool. s SUBSET FST m ==> s SUBSET SND m s) /\
          (!s t. s SUBSET t /\ t SUBSET FST m ==> SND m s SUBSET SND m t) /\
@@ -21,7 +21,32 @@ let matroid_tybij =
          (!s x y. s SUBSET FST m /\ x IN FST m /\
                   y IN SND m (x INSERT s) /\ ~(y IN SND m s)
                   ==> x IN SND m (y INSERT s))`,
-    EXISTS_TAC `({}:A->bool,(\x:A->bool. x))` THEN SET_TAC[]) in
+    ("@binding:Library/matroids.ml:14:12:__miz3_local_701:0", {miz|exists m.
+    (forall (s :A->bool).
+         (s :A->bool) SUBSET FST m ==> SND m (s :A->bool) SUBSET FST m) /\
+    (forall (s :A->bool).
+         (s :A->bool) SUBSET FST m
+         ==> (s :A->bool) SUBSET SND m (s :A->bool)) /\
+    (forall (s :A->bool) t.
+         (s :A->bool) SUBSET t /\ t SUBSET FST m
+         ==> SND m (s :A->bool) SUBSET SND m t) /\
+    (forall (s :A->bool).
+         (s :A->bool) SUBSET FST m
+         ==> SND m (SND m (s :A->bool)) = SND m (s :A->bool)) /\
+    (forall (s :A->bool) x.
+         (s :A->bool) SUBSET FST m /\ x IN SND m (s :A->bool)
+         ==> (exists s'.
+                  FINITE s' /\ s' SUBSET (s :A->bool) /\ x IN SND m s')) /\
+    (forall (s :A->bool) x y.
+         (s :A->bool) SUBSET FST m /\
+         x IN FST m /\
+         y IN SND m (x INSERT (s :A->bool)) /\
+         ~(y IN SND m (s :A->bool))
+         ==> x IN SND m (y INSERT (s :A->bool)))
+proof
+  take ({} :A->bool),(\(x :A->bool). (x :A->bool));
+qed by SET_TAC [];
+|miz})) in
   new_type_definition "matroid" ("matroid","dest_matroid") eth;;
 
 let matroid_set = new_definition

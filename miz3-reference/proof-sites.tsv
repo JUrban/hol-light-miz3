@@ -38,7 +38,7 @@ file	original_start	original_end	enclosing_bindings	placement	selectors	original
 100/bernoulli.ml	6708	7286	SUM_OF_POWERS	checked call	@binding:100/bernoulli.ml:135:4:SUM_OF_POWERS:0	643118c0c91b4c0eb4f02df8729122b9cc3780b01b52a8ec4af2faacdcc0d806
 100/bernoulli.ml	7558	7672	SUM_CONV/pth	checked call	@binding:100/bernoulli.ml:152:12:__miz3_local_7558:0	47f586d33708d19aa340b9ef334c3239a07921752016d0bcd56def9df97025a3
 100/bernoulli.ml	7987	8358	BINOM_CONV/pth	checked call	@binding:100/bernoulli.ml:164:12:__miz3_local_7987:0	e67903e629639bff6f98c458b796c51c2a2af40008f59b33a19a67b021a0c278
-100/bernoulli.ml	10004	10155	SOP_CONV/pth	original call retained		616d7bba6dce09783264fdd7479139c2556dc2cab64af4ae1c8efe02138f9983
+100/bernoulli.ml	10004	10155	SOP_CONV/pth	checked call	@binding:100/bernoulli.ml:221:12:__miz3_local_10004:0	616d7bba6dce09783264fdd7479139c2556dc2cab64af4ae1c8efe02138f9983
 100/bernoulli.ml	10369	10539	SOP_NUM_CONV/pth	checked call	@binding:100/bernoulli.ml:233:12:__miz3_local_10369:0	466d9b99680767a9de41a0413429cdf2b5925f1d4fe1c0efbb4ac4b58c2ae65a
 100/bertrand.ml	1607	2133	ISQRT_WORKS	checked call	@binding:100/bertrand.ml:41:4:ISQRT_WORKS:0	473fab5ee6c9149018cb0398a345654cf1025bb3cab4f21ea57938d15c2f084f
 100/bertrand.ml	2151	2274	ISQRT_0	checked call	@binding:100/bertrand.ml:54:4:ISQRT_0:0	ec0780174a9a4b956556aaad98744636bd72bede47547d4f87fb900dc33ab828
@@ -13327,7 +13327,7 @@ Library/jacobi.ml	45982	46607	INT_JACOBI_MINUS1	checked call	@binding:Library/ja
 Library/jacobi.ml	46633	47048	INT_JACOBI_OF_2	checked call	@binding:Library/jacobi.ml:969:4:INT_JACOBI_OF_2:0	2b00f6213edbbf97739b7d551454446838b22bc040857795d3a6e706fb55ad99
 Library/jacobi.ml	47074	47407	INT_JACOBI_LNEG	checked call	@binding:Library/jacobi.ml:979:4:INT_JACOBI_LNEG:0	c0c0ec57ecf2ed6246f72a2c00d053e797cbdd8302db01e42674295a3cd3cb25
 Library/jacobi.ml	47436	48119	INT_JACOBI_SQUARED	checked call	@binding:Library/jacobi.ml:988:4:INT_JACOBI_SQUARED:0	fe8a74c3442375de63fc3b70faea67772ba39c0b8e5e8aa7a48980674d099e95
-Library/matroids.ml	701	1315	matroid_tybij/eth	original call retained		0aed4f58492ee1bbdcc3b956378488d2aa2968eb3d3626385dab044d458f1dd0
+Library/matroids.ml	701	1315	matroid_tybij/eth	checked call	@binding:Library/matroids.ml:14:12:__miz3_local_701:0	0aed4f58492ee1bbdcc3b956378488d2aa2968eb3d3626385dab044d458f1dd0
 Library/matroids.ml	2010	2151	MATROID_SPAN_INC	checked call	@binding:Library/matroids.ml:41:4:MATROID_SPAN_INC:0	38a8386f45a85bf0a9f595daed4a2d8d9d59618d3b7df48560d1c5040e4cd10a
 Library/matroids.ml	2181	2487	SUBSET_MATROID_SPAN	checked call	@binding:Library/matroids.ml:46:4:SUBSET_MATROID_SPAN:0	f03a363043b163d6b338cd623aa2432c214786c22cb8ee825f91fb18d4b5f321
 Library/matroids.ml	2518	2738	MATROID_SPAN_MINIMAL	checked call	@binding:Library/matroids.ml:54:4:MATROID_SPAN_MINIMAL:0	c80e466576865d325b4ac46cc0290b90af13ef71be11b2636801c6d985a3f655
@@ -13716,7 +13716,7 @@ Library/pocklington.ml	14835	15101	CONG_LE	checked call	@binding:Library/pocklin
 Library/pocklington.ml	15121	15567	CONG_TO_1	checked call	@binding:Library/pocklington.ml:387:4:CONG_TO_1:0	74358a2eb12347e6b86d224a30ec3beabda5531fbbf43d47f521f0a41e8b6f50
 Library/pocklington.ml	15829	15930	EVEN_MOD_2	checked call	@binding:Library/pocklington.ml:400:4:EVEN_MOD_2:0	4d8dcafb1f33a0083f7cb06a58d7b6b8db8bdeee538c34400939d4f9c70cc2f2
 Library/pocklington.ml	15950	16055	ODD_MOD_2	checked call	@binding:Library/pocklington.ml:404:4:ODD_MOD_2:0	76c60dec63d7a565034c85939fa7b6ac85b7984a3bd4f54ea25a606973244f7a
-Library/pocklington.ml	16328	16493	CONG_CONV/pth	original call retained		972dd4453811573cc42f44bf2e42e0524709741b79731aa2d149341ce993d99d
+Library/pocklington.ml	16328	16493	CONG_CONV/pth	checked call	@binding:Library/pocklington.ml:413:12:__miz3_local_16328:0	972dd4453811573cc42f44bf2e42e0524709741b79731aa2d149341ce993d99d
 Library/pocklington.ml	16924	17487	CONG_SOLVE_EQ	checked call	@binding:Library/pocklington.ml:427:4:CONG_SOLVE_EQ:0	6c5314f17003878d1b7be8379031da0c79e2be0b5b5b437a7c8d744378be9a69
 Library/pocklington.ml	17514	18050	CONG_SOLVE_LT_EQ	checked call	@binding:Library/pocklington.ml:438:4:CONG_SOLVE_LT_EQ:0	252608fff244897bf94ec561b4ec34f7bb2938c912ce599bbbe94763f9904c90
 Library/pocklington.ml	18071	18187	CONG_SOLVE	checked call	@binding:Library/pocklington.ml:450:4:CONG_SOLVE:0	be024de3cf62164e17ebb6b01bada981ea771fbec7fdc753a28576605f377396

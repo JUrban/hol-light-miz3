@@ -63949,6 +63949,8 @@ Library/matroids.ml	@binding:Library/matroids.ml:1475:4:MATROID_DIM_EQ_FINITE_CA
 Library/matroids.ml	@binding:Library/matroids.ml:1475:4:MATROID_DIM_EQ_FINITE_CARD_EQ:0	F	2
 Library/matroids.ml	@binding:Library/matroids.ml:1475:4:MATROID_DIM_EQ_FINITE_CARD_EQ:0	matroid_spanning	2
 Library/matroids.ml	@binding:Library/matroids.ml:1475:4:MATROID_DIM_EQ_FINITE_CARD_EQ:0	matroid_basis	1
+Library/matroids.ml	@binding:Library/matroids.ml:14:12:__miz3_local_701:0	s	23
+Library/matroids.ml	@binding:Library/matroids.ml:14:12:__miz3_local_701:0	x	2
 Library/matroids.ml	@binding:Library/matroids.ml:1500:4:MATROID_DIM_EMPTY:0	EMPTY	6
 Library/matroids.ml	@binding:Library/matroids.ml:1500:4:MATROID_DIM_EMPTY:0	m	6
 Library/matroids.ml	@binding:Library/matroids.ml:1500:4:MATROID_DIM_EMPTY:0	b	5

@@ -2,7 +2,7 @@ file	proofs	with_branch_helper	with_context_helper	branch_helper_occurrences	med
 100/arithmetic.ml	2	0	0	0	540	648
 100/arithmetic_geometric_mean.ml	5	0	0	0	2567	4990
 100/ballot.ml	24	17	10	190	1412	136583
-100/bernoulli.ml	33	3	2	37	1751	22441
+100/bernoulli.ml	34	3	2	37	1533	22441
 100/bertrand.ml	87	23	19	986	1531	161577
 100/birthday.ml	9	9	7	143	3600	116516
 100/cantor.ml	10	9	4	37	1096	3757
@@ -227,11 +227,11 @@ Library/integer.ml	218	89	41	381	327	31502
 Library/isum.ml	96	10	8	37	448	11265
 Library/iter.ml	12	4	4	78	450	39394
 Library/jacobi.ml	57	4	4	167	1322	243852
-Library/matroids.ml	155	91	61	641	1121	61847
+Library/matroids.ml	156	91	61	641	1118	61847
 Library/modmul_group.ml	13	2	2	29	1758	11927
 Library/multiplicative.ml	33	28	20	261	1848	72090
 Library/permutations.ml	140	79	59	684	1200	397133
-Library/pocklington.ml	200	145	110	1540	1729	38896
+Library/pocklington.ml	201	145	110	1540	1729	38896
 Library/poly.ml	118	21	19	207	996	45333
 Library/pratt.ml	41	28	21	524	2475	109001
 Library/prime.ml	286	42	38	558	349	38239

@@ -1,0 +1,14 @@
+{
+  "files": {
+    "100/bernoulli.ml": "d3a463ee191c1c3d6abe6ac07091090451d97a6934af263f40b4b5003f0f9323"
+  },
+  "loads": [
+    "100/bernoulli.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Library/binomial.ml",
+    "Library/analysis.ml",
+    "Library/transc.ml"
+  ]
+}

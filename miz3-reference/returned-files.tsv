@@ -1,5 +1,6 @@
 file	run	load_files	released_sha256	run_status
 100/ballot.ml	extension-ballot-inline	100/ballot.ml	576ecf6f8297bcc509b127defd6ab64831b509b83b7723e907a164a84a064f3b	completed
+100/bernoulli.ml	extension-automatic-local-100-bernoulli-provenance-inline	100/bernoulli.ml	d3a463ee191c1c3d6abe6ac07091090451d97a6934af263f40b4b5003f0f9323	completed
 100/bertrand.ml	80-checked-a9a321f22b441f-98278e2e09	100/bertrand.ml|100/primerecip.ml	cdccefcaedb5326a6f7ddc4fddbe829f9ca62f29b0d1562b2301a75d9163ff39	completed
 100/cayley_hamilton.ml	cayley_hamilton-whole-source	100/cayley_hamilton.ml	855c618b6b1d1c11505d6b00db7baa69aa9312468d882b341a97347399663e40	completed
 100/ceva.ml	extension-ceva-inline	100/ceva.ml	af31651a7cd15f7e351f62aeb25d4ee239a1a44f4664165884ff6cc6fecf4fbb	completed
@@ -133,7 +134,9 @@ Library/floor.ml	release-floor-2fc7050c414dd5	Library/integer.ml|Library/floor.m
 Library/grouptheory.ml	extension-grouptheory-inline	Library/grouptheory.ml	f21e4f62d3ded372a54b19c9f9eca5a9e5267f0fd8cce8081e896141d345ec5e	completed
 Library/integer.ml	80-checked-0df6b49ee4e264-ec30557777	Library/integer.ml|Library/floor.ml	9c1f47dde5f5e6eb4e32ce81e95ceeb8044f3201fb3bc142e78a3d6e716fe06e	completed
 Library/iter.ml	release-iter-ce47d623424592	Library/prime.ml|Library/pocklington.ml	ce47d6234245925b2279fd89972762ecf503a866c3af071b19e6bb27b0ea0aa9	completed
+Library/matroids.ml	extension-automatic-local-library-matroids-provenance-inline	Library/matroids.ml	34edde8c602ddd6221b812ff176e5b7776173aadc48642a16c421cd05b423674	completed
 Library/modmul_group.ml	file-d64440361a9511d3999a	Library/modmul_group.ml	3c3bb20fe99e0eba1df6455f3fa290451ae147b888d3828a3540ed957e015816	completed
+Library/pocklington.ml	extension-automatic-local-library-pocklington-provenance-inline	Library/pocklington.ml	8a85ff5eb1e5c61554ee1bc64d6356a78bbba79cde74eaffd8fb2453a0b6f818	completed
 Library/poly.ml	public-9676d63e-1-poly	Library/poly.ml	b9f17fce45c78f1dd9557a0fc7b0d2107c870b01f80b75a9491b0dcb75cc8b5a	completed
 Library/products.ml	release-products-209758456d0d32	Library/products.ml	209758456d0d32fec0f708b05af5888b8ce07f95dbfbb1447d041971b534e34d	completed
 Library/rabin_test.ml	extension-rabin-test-edition-inline	Library/rabin_test.ml	af643dfe41e26654b51bd8eb375c9ad6094751fc526db2d5a81a3c20adc7eee6	completed

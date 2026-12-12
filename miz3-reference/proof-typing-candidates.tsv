@@ -2432,6 +2432,7 @@ lists.ml	@binding:lists.ml:563:4:EL_APPEND:0	0	24
 EC/edmont.ml	@binding:EC/edmont.ml:86:4:MCURVE_OF_ECURVE_OF_MCURVE:0	0	23	
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:1247:4:FIELD_EXTENSION_SUBRING_GENERATED:0	0	23	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:15025:4:FINITELY_GENERATED_ABELIAN_GROUP_AS_SUM_OF_INTEGER_MOD_GROUPS:0	0	23	
+Library/matroids.ml	@binding:Library/matroids.ml:14:12:__miz3_local_701:0	0	23	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:10285:4:RING_MULTSYS_NONZERO:0	0	23	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:18768:4:POWSER_CLAUSES:0	0	23	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:18797:4:POLY_CLAUSES:0	0	23	

@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Library/matroids.ml": "34edde8c602ddd6221b812ff176e5b7776173aadc48642a16c421cd05b423674"
+  },
+  "loads": [
+    "Library/matroids.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Library/card.ml"
+  ]
+}

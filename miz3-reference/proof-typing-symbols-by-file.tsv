@@ -9834,11 +9834,11 @@ Library/jacobi.ml	int_coprime	1
 Library/jacobi.ml	int_lt	1
 Library/jacobi.ml	~	1
 Library/matroids.ml	m	4043
-Library/matroids.ml	s	3205
+Library/matroids.ml	s	3228
 Library/matroids.ml	b	1947
 Library/matroids.ml	matroid_span	1811
 Library/matroids.ml	t	1673
-Library/matroids.ml	x	992
+Library/matroids.ml	x	994
 Library/matroids.ml	matroid_set	824
 Library/matroids.ml	matroid_independent	489
 Library/matroids.ml	FINITE	466

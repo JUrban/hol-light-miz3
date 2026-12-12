@@ -9041,6 +9041,7 @@ Library/isum.ml	@binding:Library/isum.ml:145:4:ISUM_POS_EQ_0_NUMSEG:0	25	7
 Library/isum.ml	@binding:Library/isum.ml:160:4:ISUM_SWAP_NUMSEG:0	25	8
 Library/isum.ml	@binding:Library/isum.ml:166:4:ISUM_UNION_NONZERO:0	25	8
 Library/isum.ml	@binding:Library/isum.ml:99:4:ISUM_BIJECTION:0	25	6
+Library/matroids.ml	@binding:Library/matroids.ml:14:12:__miz3_local_701:0	25	2
 Library/primitive.ml	@binding:Library/primitive.ml:595:4:PRIMITIVE_ROOT_MODULO_4:0	25	7
 Library/products.ml	@binding:Library/products.ml:118:4:NPRODUCT_EQ_1:0	25	7
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:10285:4:RING_MULTSYS_NONZERO:0	25	1
@@ -31363,6 +31364,7 @@ wf.ml	@binding:wf.ml:60:4:WF_DHAIN_TRANSITIVE:0	1	1
 100/arithmetic_geometric_mean.ml	@binding:100/arithmetic_geometric_mean.ml:83:4:AGM_ROOT:0	0	0
 100/ballot.ml	@binding:100/ballot.ml:263:4:VALID_COUNTINGS_SUC:0	0	0
 100/bernoulli.ml	@binding:100/bernoulli.ml:152:12:__miz3_local_7558:0	0	0
+100/bernoulli.ml	@binding:100/bernoulli.ml:221:12:__miz3_local_10004:0	0	0
 100/bernoulli.ml	@binding:100/bernoulli.ml:233:12:__miz3_local_10369:0	0	0
 100/bernoulli.ml	@binding:100/bernoulli.ml:74:4:DIFF_BERNPOLY:0	0	0
 100/bertrand.ml	@binding:100/bertrand.ml:1058:14:__miz3_local_49280:0	0	0
@@ -36966,6 +36968,7 @@ Library/modmul_group.ml	@binding:Library/modmul_group.ml:86:4:ABELIAN_MODMUL_GRO
 Library/modmul_group.ml	@binding:Library/modmul_group.ml:92:4:TRIVIAL_MODMUL_GROUP:0	0	0
 Library/permutations.ml	@binding:Library/permutations.ml:197:4:PERMUTES_BIJECTIONS:0	0	0
 Library/permutations.ml	@binding:Library/permutations.ml:329:4:PERMUTES_INVERSE_INVERSE:0	0	0
+Library/pocklington.ml	@binding:Library/pocklington.ml:413:12:__miz3_local_16328:0	0	0
 Library/poly.ml	@binding:Library/poly.ml:104:4:POLY_CMUL_CLAUSES:0	0	0
 Library/poly.ml	@binding:Library/poly.ml:1074:4:RSQUAREFREE_ROOTS:0	0	0
 Library/poly.ml	@binding:Library/poly.ml:1094:4:RSQUAREFREE_DECOMP:0	0	0

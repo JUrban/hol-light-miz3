@@ -35,7 +35,7 @@ Library/primitive.ml	57	40733	114
 Library/permutations.ml	140	37135	100
 Logic/skolem.ml	31	34434	131
 Geometric_Algebra/geometricalgebra.ml	216	34315	125
-Library/pocklington.ml	200	33656	127
+Library/pocklington.ml	201	33656	127
 Arithmetic/godel.ml	44	33024	121
 100/bertrand.ml	87	32697	68
 Logic/positive.ml	53	32264	150
@@ -61,7 +61,7 @@ Model/syntax.ml	33	20705	133
 Logic/givensem.ml	45	20350	113
 Jordan/metric_spaces.ml	171	19707	129
 Divstep/idivstep.ml	45	18890	51
-Library/matroids.ml	155	18802	61
+Library/matroids.ml	156	18827	61
 Logic/prolog.ml	23	18713	120
 Arithmetic/arithprov.ml	48	17741	117
 Logic/canon.ml	28	17704	115
@@ -184,7 +184,7 @@ normalizer.ml	2	2440	21
 GL/misc.ml	24	2413	68
 Rqe/signs_thms.ml	22	2337	16
 Library/agm.ml	7	2329	25
-100/bernoulli.ml	33	2309	26
+100/bernoulli.ml	34	2309	26
 Library/binary.ml	18	2307	48
 Formal_ineqs/lib/ssrbool.hl	113	2278	19
 Examples/digit_serial_methods.ml	22	2267	40
