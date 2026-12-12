@@ -53,11 +53,12 @@ module Miz3_source_expression = struct
     | "prove",[{pexp_desc=Pexp_tuple [_;tactic];_}] -> peel [] tactic
     | _ -> None
 
+  let quotation expr = match call expr [] with
+    | "parse_term",[{pexp_desc=Pexp_constant(Pconst_string _);_}] -> true
+    | _ -> false
+
   let literal_fact expr = match call expr [] with
-    | ("TAUT"|"ARITH_RULE"|"REAL_ARITH"|"INT_ARITH"),[q] ->
-        (match call q [] with
-         | "parse_term",[{pexp_desc=Pexp_constant(Pconst_string _);_}] -> true
-         | _ -> false)
+    | ("TAUT"|"ARITH_RULE"|"REAL_ARITH"|"INT_ARITH"),[q] -> quotation q
     | _ -> false
 
   (* Keep literal arithmetic premises in the scope used by the importer.
@@ -80,14 +81,12 @@ module Miz3_source_expression = struct
     let iter={base with pat} in iter.pat iter pattern; !names,!local_module
 
   type local_dependency = Proof of Location.t | Quotation of expression
+  type local_value = Dependency of local_dependency | Prover of expression * expression * expression
 
   let rec record_quotations scope pattern value =
     match pattern.ppat_desc,value.pexp_desc with
-    | Ppat_var name,_ ->
-        (match call value [] with
-         | "parse_term",[{pexp_desc=Pexp_constant(Pconst_string _);_}] ->
-             Names.add name.Location.txt (Some(Quotation value)) scope
-         | _ -> scope)
+    | Ppat_var name,_ when quotation value ->
+        Names.add name.Location.txt (Some(Dependency(Quotation value))) scope
     | Ppat_tuple patterns,Pexp_tuple values when List.length patterns=List.length values ->
         List.fold_left2 record_quotations scope patterns values
     | _ -> scope
@@ -103,13 +102,36 @@ module Miz3_source_expression = struct
       (match e.pexp_desc with
        | Pexp_ident {Location.txt=Longident.Lident n;_} ->
            (match Names.find_opt n scope with
-            | Some(Some value) -> used:=Names.add n value !used
-            | Some None -> supported:=false
+            | Some(Some(Dependency value)) -> used:=Names.add n value !used
+            | Some _ -> supported:=false
             | None -> ())
        | _ -> ());
       if !supported then base.expr self e in
     let iter={base with expr} in iter.expr iter rhs;
     if !supported then Some(Names.bindings !used) else None
+
+  (* Some local functions close over a fixed tactic and are invoked eagerly
+     on HOL quotations. Reconstruct the tactic with the quoted statement for
+     export, while the observed source evaluates the original application. *)
+  let record_prover scope rhs = match rhs.pexp_desc with
+    | Pexp_fun(Asttypes.Nolabel,None,{ppat_desc=Ppat_var parameter;_},
+        {pexp_desc=Pexp_apply(fn,[Asttypes.Nolabel,
+          ({pexp_desc=Pexp_tuple [{pexp_desc=Pexp_ident {txt=Longident.Lident arg;_};_};tactic];_} as pair)]);_})
+        when parameter.Location.txt=arg && (match call fn [] with "prove",[] -> true | _ -> false) &&
+             local_dependencies scope fn=Some [] &&
+             local_dependencies (Names.add arg None scope) tactic=Some [] ->
+        Some(Prover(fn,pair,tactic))
+    | _ -> None
+
+  let literal_prover_application scope rhs = match call rhs [] with
+    | helper,[goal] when quotation goal ->
+        (match Names.find_opt helper scope with
+         | Some(Some(Prover(fn,pair,tactic))) when local_dependencies scope fn=Some [] &&
+                                                 local_dependencies scope tactic=Some [] ->
+             let pair={pair with pexp_desc=Pexp_tuple [goal;tactic]} in
+             Some {rhs with pexp_desc=Pexp_apply(fn,[Asttypes.Nolabel,pair])}
+         | _ -> None)
+    | _ -> None
 
   (* A type definition executes its last argument before introducing the new
      type. Only the proof argument has a standalone theorem and source span. *)
@@ -133,7 +155,11 @@ module Miz3_source_expression = struct
     | "SIMP_TAC" | "PURE_SIMP_TAC" | "ONCE_SIMP_TAC" | "ASM_SIMP_TAC" -> Some 0
     | _ -> None
 
-  let initial_expression_proofs ?terminal transform expr =
+  let initial_expression_proofs ?terminal ?(source_form=false) transform expr =
+    let proof_initializer scope rhs = match local_proof_body scope rhs with
+      | Some proof -> Option.map (fun deps -> proof.pexp_loc,deps,rhs) (local_dependencies scope rhs)
+      | None -> Option.map (fun proof -> rhs.pexp_loc,[],if source_form then proof else rhs)
+          (literal_prover_application scope rhs) in
     let rec walk scope e = match e.pexp_desc with
       | Pexp_apply _ when Option.is_some(type_witness e) ->
           let fn,a,b,proof=Option.get(type_witness e) in
@@ -170,16 +196,15 @@ module Miz3_source_expression = struct
             List.iter (fun n -> after:=Names.add n None !after) bound;
             if recursion=Asttypes.Recursive then b else
             let rhs=b.pvb_expr in
-            match b.pvb_pat.ppat_desc,local_proof_body scope rhs with
-            | Ppat_var n,Some proof ->
-                (match local_dependencies scope rhs with
-                 | Some deps ->
-                     let loc=proof.pexp_loc in
-                     after:=Names.add n.Location.txt (Some(Proof loc)) !after;
-                     {b with pvb_expr=transform (local_name loc) loc deps rhs}
-                 | None -> b)
+            match b.pvb_pat.ppat_desc,proof_initializer scope rhs with
+            | Ppat_var n,Some(loc,deps,proof) ->
+                after:=Names.add n.Location.txt (Some(Dependency(Proof loc))) !after;
+                {b with pvb_expr=transform (local_name loc) loc deps proof}
             | _ ->
                 after:=record_quotations !after b.pvb_pat rhs;
+                (match b.pvb_pat.ppat_desc,record_prover scope rhs with
+                 | Ppat_var n,Some rule -> after:=Names.add n.Location.txt (Some rule) !after
+                 | _ -> ());
                 {b with pvb_expr=walk scope rhs} in
           let bs=List.map rewrite bindings in
           let body=if !introduced_module then body else walk !after body in
@@ -199,12 +224,8 @@ module Miz3_source_expression = struct
     and walk_rules scope e = match e.pexp_desc with
       | Pexp_construct (({txt=Longident.Lident "::";_} as head),
             Some ({pexp_desc=Pexp_tuple [rule;rest];_} as pair)) ->
-          let rule=match local_proof_body scope rule with
-            | Some proof ->
-                (match local_dependencies scope rule with
-                 | Some deps ->
-                     let loc=proof.pexp_loc in transform (local_name loc) loc deps rule
-                 | None -> walk scope rule)
+          let rule=match proof_initializer scope rule with
+            | Some(loc,deps,proof) -> transform (local_name loc) loc deps proof
             | None -> walk scope rule in
           let pair={pair with pexp_desc=Pexp_tuple [rule;walk_rules scope rest]} in
           {e with pexp_desc=Pexp_construct(head,Some pair)}
@@ -244,13 +265,13 @@ module Miz3_source_expression = struct
       | _ -> item in
     let mapper={base with expr;module_expr;structure_item} in mapper.expr mapper root
 
-  let initial_local_proofs ?terminal transform outer = match outer.pvb_pat.ppat_desc with
+  let initial_local_proofs ?terminal ?source_form transform outer = match outer.pvb_pat.ppat_desc with
     | Ppat_var _ | Ppat_construct({txt=Longident.Lident "::";_},_) ->
-        {outer with pvb_expr=initial_expression_proofs ?terminal transform outer.pvb_expr}
+        {outer with pvb_expr=initial_expression_proofs ?terminal ?source_form transform outer.pvb_expr}
     | Ppat_tuple _ when Option.is_some(type_witness outer.pvb_expr) ->
-        {outer with pvb_expr=initial_expression_proofs transform outer.pvb_expr}
+        {outer with pvb_expr=initial_expression_proofs ?source_form transform outer.pvb_expr}
     | Ppat_tuple _ ->
-        let rhs=initial_expression_proofs ?terminal transform outer.pvb_expr in
+        let rhs=initial_expression_proofs ?terminal ?source_form transform outer.pvb_expr in
         {outer with pvb_expr=tuple_initializer_rules transform rhs}
     | _ -> outer
 

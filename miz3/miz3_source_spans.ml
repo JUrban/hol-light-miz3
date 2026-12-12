@@ -54,6 +54,7 @@ module Miz3_source_spans = struct
               | "time",[{pexp_desc=Pexp_ident {Location.txt=Longident.Lident "prove";_};_};
                         {pexp_desc=Pexp_tuple [_;t];_}] -> span t
               | _ -> -1,-1 in
+            let a,z = if start<=a && z<=stop then a,z else -1,-1 in
             Printf.fprintf oc "%s%s\t%d\t%d\t%s\t%d\t%d\t%d\t%d\t%s\n"
               prefix file line col name start stop a z (shape pattern);
             match Miz3_source_expression.eager_tactic source with

@@ -568,6 +568,20 @@ let test_miz3_hol_import () =
   if initializer_dependencies
      "let test = let rules = [prove (`p <=> p`, REFL_TAC)] in (REWRITE_CONV rules, REWRITE_TAC rules);;" <> [[]]
   then failwith "missing eager proof in a local list";
+  let local_prover_calls source_form source = inspect_initializer source (fun _ expression ->
+    let captured = ref [] in
+    ignore(Miz3_source_expression.initial_expression_proofs ~source_form
+      (fun _ _ _ rhs -> captured := fst(Miz3_source_expression.call rhs []) :: !captured; rhs) expression);
+    !captured) in
+  let eager_prover =
+    "let test = let prove_here goal = prove(goal,REFL_TAC) in let th = prove_here `p <=> p` in fun () -> th;;" in
+  if local_prover_calls false eager_prover <> ["prove_here"] ||
+     local_prover_calls true eager_prover <> ["prove"] ||
+     local_prover_calls false
+       "let test = let prove_here goal = prove(goal,REFL_TAC) in fun goal -> prove_here goal;;" <> [] ||
+     local_prover_calls false
+       "let test = let prove_here goal = prove(goal,REFL_TAC) in let prove_here = unavailable in let th = prove_here `p <=> p` in fun () -> th;;" <> []
+  then failwith "incorrect eager application of a local prover";
   if not (returns_functions "let test = FIRST_CONV [REWR_CONV TRUTH];;" &&
           returns_functions "let test = (REWR_CONV TRUTH, REWRITE_RULE []);;") ||
      returns_functions "let test = (REWR_CONV TRUTH, TRUTH);;" ||
