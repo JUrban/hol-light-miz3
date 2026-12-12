@@ -177,7 +177,7 @@ def index_additional_checked_proofs(corpus, reference, placed):
 
 
 def extend(stock, previous, output, updates, native_inputs, spans, proof_calls, state=None, typing_baselines=(),
-           window_updates=(), reuse_checked_corpus=False):
+           window_updates=(), reuse_checked_corpus=False, evidence_spans=()):
     if reuse_checked_corpus and native_inputs:
         raise ValueError('Reusing the checked corpus requires an update without new native inputs')
     output.mkdir(parents=True, exist_ok=False)
@@ -355,7 +355,7 @@ def extend(stock, previous, output, updates, native_inputs, spans, proof_calls, 
         (output / f'hol-light-miz3-original-file-coverage-{count}.csv').write_bytes(source.read(REFERENCE + 'original-file-coverage.csv'))
         files = set()
         with gzip.open(output / f'hol-light-miz3-file-evidence-{count}.jsonl.gz', 'wt') as report:
-            for row in evidence_rows(source, corpus, state, spans, stock):
+            for row in evidence_rows(source, corpus, state, spans, stock, evidence_spans):
                 files.add(row['file'])
                 report.write(json.dumps(row, sort_keys=True) + '\n')
         if len(files) != result['original_files']:
@@ -370,6 +370,8 @@ if __name__ == '__main__':
     parser.add_argument('--previous', required=True, type=Path, help='directory containing the previous source and corpus ZIPs')
     parser.add_argument('--out', required=True, type=Path)
     parser.add_argument('--spans', required=True, type=Path)
+    parser.add_argument('--evidence-spans', type=Path, action='append', default=[],
+                        help='additional original parser spans for the file evidence ledger')
     parser.add_argument('--proof-calls', required=True, type=Path)
     parser.add_argument('--state', type=Path, help='restored runtime modules and generator evidence')
     parser.add_argument('--update', action='append', nargs=3, default=[], metavar=('FILE', 'CANDIDATE', 'RECEIPT'))
@@ -385,4 +387,5 @@ if __name__ == '__main__':
     updated = [(file, Path(candidate), Path(receipt)) for file, candidate, receipt in args.update]
     windows = [(file, Path(candidate), Path(receipt)) for file, candidate, receipt in args.update_window]
     print(extend(args.stock, args.previous, args.out, updated, args.native, args.spans, args.proof_calls,
-                 args.state, args.typing_baseline, windows, reuse_checked_corpus=args.reuse_checked_corpus))
+                 args.state, args.typing_baseline, windows, reuse_checked_corpus=args.reuse_checked_corpus,
+                 evidence_spans=args.evidence_spans))

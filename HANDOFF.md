@@ -10,6 +10,8 @@ When a full original-context replay allocates different numeric names for invent
 
 ## Migration checkpoint
 
+Pass the supplemental parser spans to `--evidence-spans` when producing the file ledger. They link three Divstep calls, a Paths call, and the local initializer forwarded as `FSIGMA_REDUCTION_GEN` in Topology to existing original-sequent receipts and archived attempts. Regenerate them with the pinned HOL parser using `Miz3_source_spans.write` on the three original files. [Supplemental parser spans](handoff/evidence/retained-call-exact-spans.tsv)
+
 Checkpoint part `native-142.zip` preserves the Integration timeout retry, including 22 exact automatic recoveries. [Replay evidence](handoff/evidence/integration-original-timeout-recoveries.json)
 
 Checkpoint part `native-139.zip` preserves the arithmetic bootstrap initializers, the Functionspaces existence witnesses, and the original integer automation replay. [Replay evidence](handoff/evidence/bootstrap-and-specification-witnesses.json)
@@ -136,7 +138,9 @@ Checkpoint part `native-070.zip` preserves 165 independently checked elliptic-cu
 
 Checkpoint part `native-065.zip` preserves 68 independently checked proofs from the first `Tutorial/all.ml` session, one previously checked core prerequisite, and 92 additional measure proofs. It also retains the original load transcript for the later Tutorial notation conflict. The checkpoint manifest records the archive size and SHA-256.
 
-The latest source edition embeds 47,553 independently checked proofs across 463 original files and has 459 complete-file receipts. It adds 1 proofs. The original loading contexts returned the rewritten files after checking 220 embedded sequents in `Geometric_Algebra/geometricalgebra.ml`. [Download the 47,553-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47553).
+The latest source edition embeds 47,559 independently checked proofs across 463 original files and has 459 complete-file receipts. It adds 6 proofs. The original loading contexts returned the rewritten files after checking 381 embedded sequents in `Multivariate/degree.ml`. [Download the 47,559-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47559).
+
+The prior source edition embeds 47,553 independently checked proofs across 463 original files and has 459 complete-file receipts. It adds 1 proofs. The original loading contexts returned the rewritten files after checking 220 embedded sequents in `Geometric_Algebra/geometricalgebra.ml`. [Download the 47,553-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47553).
 
 The prior source edition embeds 47,552 independently checked proofs across 463 original files and has 459 complete-file receipts. It adds 5 proofs. The original loading contexts returned the rewritten files after checking 86 embedded sequents in `Jordan/misc_defs_and_lemmas.ml`, 219 embedded sequents in `Geometric_Algebra/geometricalgebra.ml`. [Download the 47,552-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47552).
 

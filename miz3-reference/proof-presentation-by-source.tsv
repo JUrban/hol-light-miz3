@@ -303,7 +303,7 @@ Multivariate/complexes.ml	310	6	5	81	110	63059
 Multivariate/convex.ml	913	72	67	3013	1251	540507
 Multivariate/cross.ml	40	0	0	0	123	95259
 Multivariate/cvectors.ml	273	7	5	96	158	170850
-Multivariate/degree.ml	375	27	27	3144	920	1116901
+Multivariate/degree.ml	381	31	31	3648	953	1116901
 Multivariate/derivatives.ml	201	19	18	1066	848	553670
 Multivariate/determinants.ml	321	22	21	612	639	181106
 Multivariate/flyspeck.ml	283	26	25	1288	909	336039

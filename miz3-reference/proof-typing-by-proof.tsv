@@ -6125,6 +6125,7 @@ Logic/positive.ml	@binding:Logic/positive.ml:988:4:FUNCTIONS_RESOLVE:0	44	10
 Model/modelset.ml	@binding:Model/modelset.ml:472:4:PAIR_IN_LEVEL:0	44	8
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:278:4:HOMOTOPIC_ORTHOGONAL_TRANSFORMATIONS_ALT:0	44	6
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:3305:4:AR_ANR:0	44	6
+Multivariate/degree.ml	@binding:Multivariate/degree.ml:4574:15:__miz3_local_217249:0	44	5
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:2794:4:ITERATED_SINGULAR_SUBDIVISION:0	44	2
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:4145:12:__miz3_local_204791:0	44	1
 Multivariate/msum.ml	@binding:Multivariate/msum.ml:172:4:MSUM_UNIV:0	44	16
@@ -9461,6 +9462,7 @@ Multivariate/degree.ml	@binding:Multivariate/degree.ml:2751:4:AR_EQ_ABSOLUTE_EXT
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:2811:4:ANR_IMP_ABSOLUTE_NEIGHBOURHOOD_EXTENSOR:0	12	5
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:2900:4:ABSOLUTE_NEIGHBOURHOOD_EXTENSOR_IMP_ANR:0	12	2
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:2932:4:ANR_EQ_ABSOLUTE_NEIGHBOURHOOD_EXTENSOR:0	12	1
+Multivariate/degree.ml	@binding:Multivariate/degree.ml:4800:15:__miz3_local_228080:0	12	2
 Multivariate/derivatives.ml	@binding:Multivariate/derivatives.ml:1047:4:DIFFERENTIAL_COMPONENT_ZERO_AT_MAXMIN:0	12	1
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:1138:4:COFACTOR_0:0	12	2
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:1410:4:AFF_GE_0_AFFINE_MULTIPLE_CONVEX:0	12	2
@@ -9810,6 +9812,7 @@ Multivariate/degree.ml	@binding:Multivariate/degree.ml:3264:4:HOMEOMORPHISM_ENRN
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:438:4:FIXPOINT_OR_NEG_MAPPING_SPHERE:0	11	2
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:8118:4:FASHODA_UNIT_PATH:0	11	6
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:9221:4:ACCESSIBLE_FRONTIER_ANR_COMPLEMENT_COMPONENT:0	11	2
+Multivariate/degree.ml	@binding:Multivariate/degree.ml:9484:14:__miz3_local_462687:0	11	3
 Multivariate/derivatives.ml	@binding:Multivariate/derivatives.ml:237:4:HAS_DERIVATIVE_VMUL_COMPONENT:0	11	3
 Multivariate/derivatives.ml	@binding:Multivariate/derivatives.ml:4434:4:HAS_DERIVATIVE_LOCALLY_INJECTIVE:0	11	2
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:2427:4:DIAGONAL_POSITIVE_DEFINITE:0	11	2
@@ -13915,6 +13918,7 @@ Multivariate/degree.ml	@binding:Multivariate/degree.ml:6407:4:HOMOTOPIC_ON_COMPO
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:7274:4:NOT_ABSOLUTE_RETRACT_COBOUNDED:0	4	1
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:7299:4:BOHL:0	4	1
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:769:4:RETRACT_OF_OPEN_UNION:0	4	2
+Multivariate/degree.ml	@binding:Multivariate/degree.ml:9305:14:__miz3_local_453434:0	4	1
 Multivariate/derivatives.ml	@binding:Multivariate/derivatives.ml:1200:4:MVT_SEGMENT:0	4	3
 Multivariate/derivatives.ml	@binding:Multivariate/derivatives.ml:1277:4:MVT_GENERAL:0	4	3
 Multivariate/derivatives.ml	@binding:Multivariate/derivatives.ml:1966:4:HAS_DERIVATIVE_INVERSE_STRONG:0	4	3
@@ -17403,6 +17407,7 @@ Multivariate/degree.ml	@binding:Multivariate/degree.ml:3759:4:AR_PCROSS:0	2	2
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:3763:4:ENR_PCROSS:0	2	2
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:3767:4:ENR_PCROSS_EQ:0	2	2
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:3773:4:AR_PCROSS_EQ:0	2	2
+Multivariate/degree.ml	@binding:Multivariate/degree.ml:4820:15:__miz3_local_228986:0	2	1
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:5254:4:ABSOLUTE_RETRACT_IMP_AR_GEN:0	2	2
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:5329:4:EXTENSION_FROM_COMPONENT:0	2	2
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:5551:4:ABSOLUTE_RETRACT_HOMEOMORPHIC_CONVEX_COMPACT:0	2	2
@@ -24562,6 +24567,7 @@ Multivariate/degree.ml	@binding:Multivariate/degree.ml:4456:4:ANR_SIMPLICIAL_COM
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:4460:4:ANR_PATH_COMPONENT_ANR:0	1	1
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:4468:4:ANR_CONNECTED_COMPONENT_ANR:0	1	1
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:4560:4:ENR_OPEN_UNION:0	1	1
+Multivariate/degree.ml	@binding:Multivariate/degree.ml:5029:15:__miz3_local_239950:0	1	1
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:5086:4:ENR_OPEN_UNIONS:0	1	1
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:5094:4:LOCALLY_ANR_ALT:0	1	1
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:5114:4:LOCALLY_ANR:0	1	1

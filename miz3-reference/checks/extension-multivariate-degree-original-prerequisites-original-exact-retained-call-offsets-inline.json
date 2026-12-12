@@ -1,0 +1,14 @@
+{
+  "files": {
+    "Multivariate/degree.ml": "5a958750417529c44b8c7b30c4c07ea9e33d27e6d636c7763a82c74e4503c523"
+  },
+  "loads": [
+    "Multivariate/degree.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Multivariate/homology.ml",
+    "Multivariate/polytope.ml"
+  ],
+  "original_source_sha256": "7371f3c29843e32c8c54e29440ff1706d6bd3d51ceeba217b73a6dccd1fa577e"
+}

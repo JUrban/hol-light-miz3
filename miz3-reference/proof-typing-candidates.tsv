@@ -2093,6 +2093,7 @@ RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometr
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:1026:4:LEADSTO_thm20:0	0	39	
 EC/jacobian.ml	@binding:EC/jacobian.ml:114:4:WEIERSTRASS_OF_JACOBIAN_EQ:0	0	38	
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:231:4:SUBFIELD_GENERATED:0	0	38	
+Multivariate/degree.ml	@binding:Multivariate/degree.ml:4574:15:__miz3_local_217249:0	0	38	
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:6586:4:COHOMOTOPICALLY_TRIVIAL_1D:0	0	38	
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:16391:4:HOMOTOPIC_WITH_EUCLIDEAN:0	0	38	
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:7241:4:REAL_CONVEX_CONVEX_COMPOSE:0	0	38	
