@@ -1,0 +1,1392 @@
+{
+  "archives": [
+    "rstc-and-isum-original-automatic-origins/archives/0c8aa9fec7dec15b0275.zip",
+    "rstc-and-isum-original-automatic-origins/archives/fb9819dd1441196dcee9.zip"
+  ],
+  "checkpoint": "native-166.zip",
+  "files": [
+    {
+      "file": "Library/rstc.ml",
+      "identical": 23,
+      "original_replay": {
+        "files": {
+          "Library/rstc.ml": "a555e30d5022e4d36129c7e1a4c3a43f141eeb733680e8f8d0b5625a98ee2f84"
+        },
+        "loads": [
+          "Library/rstc.ml",
+          "Examples/reduct.ml"
+        ],
+        "original_source_sha256": "3bfe6fa7995a5b272f2ea00d4271674c8f04938dc12737544aa06981ca2b4748",
+        "shared_needs_in_order": [],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "replaced": [
+        {
+          "new_annotations": 1,
+          "new_bytes": 69,
+          "prior_annotations": 3,
+          "prior_bytes": 77,
+          "selector": "@binding:Library/rstc.ml:120:4:TC_INC:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 86,
+          "prior_annotations": 4,
+          "prior_bytes": 98,
+          "selector": "@binding:Library/rstc.ml:124:4:TC_TRANS:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 346,
+          "prior_annotations": 2,
+          "prior_bytes": 359,
+          "selector": "@binding:Library/rstc.ml:128:4:TC_MONO:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 882,
+          "prior_annotations": 1,
+          "prior_bytes": 950,
+          "selector": "@binding:Library/rstc.ml:135:4:TC_CLOSED:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 849,
+          "prior_annotations": 1,
+          "prior_bytes": 917,
+          "selector": "@binding:Library/rstc.ml:14:4:SYM_ALT:0"
+        },
+        {
+          "new_annotations": 2,
+          "new_bytes": 794,
+          "prior_annotations": 18,
+          "prior_bytes": 1184,
+          "selector": "@binding:Library/rstc.ml:168:4:RC_TC:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 276,
+          "prior_annotations": 3,
+          "prior_bytes": 284,
+          "selector": "@binding:Library/rstc.ml:178:4:TC_SC:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 79,
+          "prior_annotations": 3,
+          "prior_bytes": 87,
+          "selector": "@binding:Library/rstc.ml:183:4:SC_TC:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 81,
+          "prior_annotations": 4,
+          "prior_bytes": 93,
+          "selector": "@binding:Library/rstc.ml:191:4:TC_TRANS_L:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 81,
+          "prior_annotations": 4,
+          "prior_bytes": 93,
+          "selector": "@binding:Library/rstc.ml:195:4:TC_TRANS_R:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 656,
+          "prior_annotations": 3,
+          "prior_bytes": 664,
+          "selector": "@binding:Library/rstc.ml:199:4:TC_CASES_L:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 656,
+          "prior_annotations": 3,
+          "prior_bytes": 664,
+          "selector": "@binding:Library/rstc.ml:204:4:TC_CASES_R:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 844,
+          "prior_annotations": 2,
+          "prior_bytes": 870,
+          "selector": "@binding:Library/rstc.ml:209:4:TC_INDUCT_L:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 861,
+          "prior_annotations": 2,
+          "prior_bytes": 887,
+          "selector": "@binding:Library/rstc.ml:218:4:TC_INDUCT_R:0"
+        },
+        {
+          "new_annotations": 2,
+          "new_bytes": 672,
+          "prior_annotations": 3,
+          "prior_bytes": 805,
+          "selector": "@binding:Library/rstc.ml:21:4:TRANS_ALT:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 1247,
+          "prior_annotations": 156,
+          "prior_bytes": 4197,
+          "selector": "@binding:Library/rstc.ml:227:4:WF_TC:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 99,
+          "prior_annotations": 3,
+          "prior_bytes": 107,
+          "selector": "@binding:Library/rstc.ml:242:4:RSC_INC:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 62,
+          "prior_annotations": 2,
+          "prior_bytes": 66,
+          "selector": "@binding:Library/rstc.ml:246:4:RSC_REFL:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 84,
+          "prior_annotations": 3,
+          "prior_bytes": 92,
+          "selector": "@binding:Library/rstc.ml:250:4:RSC_SYM:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 119,
+          "prior_annotations": 3,
+          "prior_bytes": 127,
+          "selector": "@binding:Library/rstc.ml:254:4:RSC_CASES:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 211,
+          "prior_annotations": 2,
+          "prior_bytes": 224,
+          "selector": "@binding:Library/rstc.ml:258:4:RSC_INDUCT:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 151,
+          "prior_annotations": 2,
+          "prior_bytes": 164,
+          "selector": "@binding:Library/rstc.ml:266:4:RSC_MONO:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 99,
+          "prior_annotations": 3,
+          "prior_bytes": 107,
+          "selector": "@binding:Library/rstc.ml:287:4:RTC_INC:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 62,
+          "prior_annotations": 2,
+          "prior_bytes": 66,
+          "selector": "@binding:Library/rstc.ml:291:4:RTC_REFL:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 101,
+          "prior_annotations": 4,
+          "prior_bytes": 113,
+          "selector": "@binding:Library/rstc.ml:295:4:RTC_TRANS:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 125,
+          "prior_annotations": 4,
+          "prior_bytes": 137,
+          "selector": "@binding:Library/rstc.ml:306:4:RTC_TRANS_L:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 125,
+          "prior_annotations": 4,
+          "prior_bytes": 137,
+          "selector": "@binding:Library/rstc.ml:310:4:RTC_TRANS_R:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 144,
+          "prior_annotations": 3,
+          "prior_bytes": 152,
+          "selector": "@binding:Library/rstc.ml:314:4:RTC_CASES:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 154,
+          "prior_annotations": 3,
+          "prior_bytes": 162,
+          "selector": "@binding:Library/rstc.ml:318:4:RTC_CASES_L:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 154,
+          "prior_annotations": 3,
+          "prior_bytes": 162,
+          "selector": "@binding:Library/rstc.ml:322:4:RTC_CASES_R:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 590,
+          "prior_annotations": 2,
+          "prior_bytes": 621,
+          "selector": "@binding:Library/rstc.ml:326:4:RTC_INDUCT:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 525,
+          "prior_annotations": 2,
+          "prior_bytes": 556,
+          "selector": "@binding:Library/rstc.ml:335:4:RTC_INDUCT_L:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 535,
+          "prior_annotations": 2,
+          "prior_bytes": 566,
+          "selector": "@binding:Library/rstc.ml:344:4:RTC_INDUCT_R:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 151,
+          "prior_annotations": 2,
+          "prior_bytes": 164,
+          "selector": "@binding:Library/rstc.ml:353:4:RTC_MONO:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 69,
+          "prior_annotations": 3,
+          "prior_bytes": 77,
+          "selector": "@binding:Library/rstc.ml:36:4:RC_INC:0"
+        },
+        {
+          "new_annotations": 0,
+          "new_bytes": 436,
+          "prior_annotations": 0,
+          "prior_bytes": 436,
+          "selector": "@binding:Library/rstc.ml:373:4:RTC_STUTTER:0"
+        },
+        {
+          "new_annotations": 0,
+          "new_bytes": 179,
+          "prior_annotations": 0,
+          "prior_bytes": 179,
+          "selector": "@binding:Library/rstc.ml:379:4:TC_RTC_CASES_L:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 149,
+          "prior_annotations": 1,
+          "prior_bytes": 149,
+          "selector": "@binding:Library/rstc.ml:383:4:TC_RTC_CASES_R:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 142,
+          "prior_annotations": 1,
+          "prior_bytes": 142,
+          "selector": "@binding:Library/rstc.ml:387:4:TC_TC_RTC_CASES:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 142,
+          "prior_annotations": 1,
+          "prior_bytes": 142,
+          "selector": "@binding:Library/rstc.ml:391:4:TC_RTC_TC_CASES:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 542,
+          "prior_annotations": 1,
+          "prior_bytes": 542,
+          "selector": "@binding:Library/rstc.ml:395:4:RTC_NE_IMP_TC:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 99,
+          "prior_annotations": 3,
+          "prior_bytes": 107,
+          "selector": "@binding:Library/rstc.ml:408:4:STC_INC:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 57,
+          "prior_annotations": 2,
+          "prior_bytes": 61,
+          "selector": "@binding:Library/rstc.ml:40:4:RC_REFL:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 103,
+          "prior_annotations": 3,
+          "prior_bytes": 111,
+          "selector": "@binding:Library/rstc.ml:412:4:STC_SYM:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 94,
+          "prior_annotations": 4,
+          "prior_bytes": 106,
+          "selector": "@binding:Library/rstc.ml:416:4:STC_TRANS:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 118,
+          "prior_annotations": 4,
+          "prior_bytes": 130,
+          "selector": "@binding:Library/rstc.ml:420:4:STC_TRANS_L:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 118,
+          "prior_annotations": 4,
+          "prior_bytes": 130,
+          "selector": "@binding:Library/rstc.ml:424:4:STC_TRANS_R:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 176,
+          "prior_annotations": 3,
+          "prior_bytes": 184,
+          "selector": "@binding:Library/rstc.ml:428:4:STC_CASES:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 172,
+          "prior_annotations": 3,
+          "prior_bytes": 180,
+          "selector": "@binding:Library/rstc.ml:433:4:STC_CASES_L:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 172,
+          "prior_annotations": 3,
+          "prior_bytes": 180,
+          "selector": "@binding:Library/rstc.ml:438:4:STC_CASES_R:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 585,
+          "prior_annotations": 2,
+          "prior_bytes": 616,
+          "selector": "@binding:Library/rstc.ml:443:4:STC_INDUCT:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 89,
+          "prior_annotations": 3,
+          "prior_bytes": 97,
+          "selector": "@binding:Library/rstc.ml:44:4:RC_EXPLICIT:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 151,
+          "prior_annotations": 2,
+          "prior_bytes": 164,
+          "selector": "@binding:Library/rstc.ml:452:4:STC_MONO:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 698,
+          "prior_annotations": 1,
+          "prior_bytes": 724,
+          "selector": "@binding:Library/rstc.ml:458:4:STC_CLOSED:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 109,
+          "prior_annotations": 3,
+          "prior_bytes": 117,
+          "selector": "@binding:Library/rstc.ml:480:4:RSTC_INC:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 64,
+          "prior_annotations": 2,
+          "prior_bytes": 68,
+          "selector": "@binding:Library/rstc.ml:484:4:RSTC_REFL:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 114,
+          "prior_annotations": 3,
+          "prior_bytes": 122,
+          "selector": "@binding:Library/rstc.ml:488:4:RSTC_SYM:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 116,
+          "prior_annotations": 2,
+          "prior_bytes": 129,
+          "selector": "@binding:Library/rstc.ml:48:4:RC_MONO:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 105,
+          "prior_annotations": 4,
+          "prior_bytes": 117,
+          "selector": "@binding:Library/rstc.ml:492:4:RSTC_TRANS:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 136,
+          "prior_annotations": 4,
+          "prior_bytes": 148,
+          "selector": "@binding:Library/rstc.ml:504:4:RSTC_TRANS_L:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 136,
+          "prior_annotations": 4,
+          "prior_bytes": 148,
+          "selector": "@binding:Library/rstc.ml:508:4:RSTC_TRANS_R:0"
+        },
+        {
+          "new_annotations": 2,
+          "new_bytes": 433,
+          "prior_annotations": 46,
+          "prior_bytes": 1518,
+          "selector": "@binding:Library/rstc.ml:512:4:RSTC_CASES:0"
+        },
+        {
+          "new_annotations": 2,
+          "new_bytes": 417,
+          "prior_annotations": 43,
+          "prior_bytes": 1347,
+          "selector": "@binding:Library/rstc.ml:518:4:RSTC_CASES_L:0"
+        },
+        {
+          "new_annotations": 2,
+          "new_bytes": 417,
+          "prior_annotations": 43,
+          "prior_bytes": 1359,
+          "selector": "@binding:Library/rstc.ml:524:4:RSTC_CASES_R:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 801,
+          "prior_annotations": 2,
+          "prior_bytes": 860,
+          "selector": "@binding:Library/rstc.ml:530:4:RSTC_INDUCT:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 163,
+          "prior_annotations": 2,
+          "prior_bytes": 176,
+          "selector": "@binding:Library/rstc.ml:541:4:RSTC_MONO:0"
+        },
+        {
+          "new_annotations": 3,
+          "new_bytes": 551,
+          "prior_annotations": 63,
+          "prior_bytes": 1993,
+          "selector": "@binding:Library/rstc.ml:547:4:RSTC_CLOSED:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 83,
+          "prior_annotations": 3,
+          "prior_bytes": 91,
+          "selector": "@binding:Library/rstc.ml:562:4:RSC_INC_RC:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 76,
+          "prior_annotations": 3,
+          "prior_bytes": 84,
+          "selector": "@binding:Library/rstc.ml:566:4:RSC_INC_SC:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 83,
+          "prior_annotations": 3,
+          "prior_bytes": 91,
+          "selector": "@binding:Library/rstc.ml:570:4:RTC_INC_RC:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 76,
+          "prior_annotations": 3,
+          "prior_bytes": 84,
+          "selector": "@binding:Library/rstc.ml:574:4:RTC_INC_TC:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 76,
+          "prior_annotations": 3,
+          "prior_bytes": 84,
+          "selector": "@binding:Library/rstc.ml:578:4:STC_INC_SC:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 103,
+          "prior_annotations": 3,
+          "prior_bytes": 111,
+          "selector": "@binding:Library/rstc.ml:582:4:STC_INC_TC:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 103,
+          "prior_annotations": 3,
+          "prior_bytes": 111,
+          "selector": "@binding:Library/rstc.ml:586:4:RSTC_INC_RC:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 89,
+          "prior_annotations": 3,
+          "prior_bytes": 97,
+          "selector": "@binding:Library/rstc.ml:590:4:RSTC_INC_SC:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 123,
+          "prior_annotations": 3,
+          "prior_bytes": 131,
+          "selector": "@binding:Library/rstc.ml:594:4:RSTC_INC_TC:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 91,
+          "prior_annotations": 3,
+          "prior_bytes": 99,
+          "selector": "@binding:Library/rstc.ml:598:4:RSTC_INC_RSC:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 117,
+          "prior_annotations": 3,
+          "prior_bytes": 125,
+          "selector": "@binding:Library/rstc.ml:602:4:RSTC_INC_RTC:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 89,
+          "prior_annotations": 3,
+          "prior_bytes": 97,
+          "selector": "@binding:Library/rstc.ml:606:4:RSTC_INC_STC:0"
+        },
+        {
+          "new_annotations": 0,
+          "new_bytes": 121,
+          "prior_annotations": 0,
+          "prior_bytes": 121,
+          "selector": "@binding:Library/rstc.ml:617:4:RC_INV:0"
+        },
+        {
+          "new_annotations": 0,
+          "new_bytes": 120,
+          "prior_annotations": 0,
+          "prior_bytes": 120,
+          "selector": "@binding:Library/rstc.ml:621:4:SC_INV:0"
+        },
+        {
+          "new_annotations": 0,
+          "new_bytes": 114,
+          "prior_annotations": 0,
+          "prior_bytes": 114,
+          "selector": "@binding:Library/rstc.ml:625:4:SC_INV_STRONG:0"
+        },
+        {
+          "new_annotations": 0,
+          "new_bytes": 769,
+          "prior_annotations": 0,
+          "prior_bytes": 769,
+          "selector": "@binding:Library/rstc.ml:629:4:TC_INV:0"
+        },
+        {
+          "new_annotations": 0,
+          "new_bytes": 103,
+          "prior_annotations": 0,
+          "prior_bytes": 103,
+          "selector": "@binding:Library/rstc.ml:634:4:RSC_INV:0"
+        },
+        {
+          "new_annotations": 0,
+          "new_bytes": 103,
+          "prior_annotations": 0,
+          "prior_bytes": 103,
+          "selector": "@binding:Library/rstc.ml:638:4:RTC_INV:0"
+        },
+        {
+          "new_annotations": 0,
+          "new_bytes": 103,
+          "prior_annotations": 0,
+          "prior_bytes": 103,
+          "selector": "@binding:Library/rstc.ml:642:4:STC_INV:0"
+        },
+        {
+          "new_annotations": 0,
+          "new_bytes": 114,
+          "prior_annotations": 0,
+          "prior_bytes": 114,
+          "selector": "@binding:Library/rstc.ml:646:4:RSTC_INV:0"
+        },
+        {
+          "new_annotations": 0,
+          "new_bytes": 932,
+          "prior_annotations": 0,
+          "prior_bytes": 1003,
+          "selector": "@binding:Library/rstc.ml:658:4:RELPOW_R:0"
+        },
+        {
+          "new_annotations": 0,
+          "new_bytes": 677,
+          "prior_annotations": 4,
+          "prior_bytes": 685,
+          "selector": "@binding:Library/rstc.ml:665:4:RELPOW_M:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 1199,
+          "prior_annotations": 3,
+          "prior_bytes": 1341,
+          "selector": "@binding:Library/rstc.ml:670:4:RTC_RELPOW:0"
+        },
+        {
+          "new_annotations": 5,
+          "new_bytes": 778,
+          "prior_annotations": 103,
+          "prior_bytes": 3094,
+          "selector": "@binding:Library/rstc.ml:678:4:TC_RELPOW:0"
+        },
+        {
+          "new_annotations": 3,
+          "new_bytes": 1725,
+          "prior_annotations": 640,
+          "prior_bytes": 15590,
+          "selector": "@binding:Library/rstc.ml:685:4:RELPOW_SEQUENCE:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 69,
+          "prior_annotations": 3,
+          "prior_bytes": 77,
+          "selector": "@binding:Library/rstc.ml:81:4:SC_INC:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 72,
+          "prior_annotations": 3,
+          "prior_bytes": 80,
+          "selector": "@binding:Library/rstc.ml:85:4:SC_SYM:0"
+        },
+        {
+          "new_annotations": 0,
+          "new_bytes": 411,
+          "prior_annotations": 1,
+          "prior_bytes": 420,
+          "selector": "@binding:Library/rstc.ml:89:4:SC_EXPLICIT:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 119,
+          "prior_annotations": 2,
+          "prior_bytes": 132,
+          "selector": "@binding:Library/rstc.ml:94:4:SC_MONO:0"
+        }
+      ],
+      "whole_source_sequents": 119
+    },
+    {
+      "file": "Library/isum.ml",
+      "identical": 0,
+      "original_replay": {
+        "files": {
+          "Library/isum.ml": "20e9281f48966f7fa00142249f724ba1342cfa467a509ce2e97fc322196b172f"
+        },
+        "loads": [
+          "Library/isum.ml"
+        ],
+        "original_source_sha256": "af6e11b99dacb12148d9e41267cd2a05cf7a34e6505d164d3b316dd16b3f03b1",
+        "shared_needs_in_order": [],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "replaced": [
+        {
+          "new_annotations": 1,
+          "new_bytes": 181,
+          "prior_annotations": 21,
+          "prior_bytes": 447,
+          "selector": "@binding:Library/isum.ml:100:4:ISUM_BOUND:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 228,
+          "prior_annotations": 28,
+          "prior_bytes": 560,
+          "selector": "@binding:Library/isum.ml:101:4:ISUM_BOUND_LT:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 201,
+          "prior_annotations": 22,
+          "prior_bytes": 481,
+          "selector": "@binding:Library/isum.ml:102:4:ISUM_BOUND_LT_ALL:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 221,
+          "prior_annotations": 30,
+          "prior_bytes": 589,
+          "selector": "@binding:Library/isum.ml:103:4:ISUM_CASES:0"
+        },
+        {
+          "new_annotations": 0,
+          "new_bytes": 123,
+          "prior_annotations": 16,
+          "prior_bytes": 339,
+          "selector": "@binding:Library/isum.ml:104:4:ISUM_CLAUSES_LEFT:0"
+        },
+        {
+          "new_annotations": 0,
+          "new_bytes": 272,
+          "prior_annotations": 29,
+          "prior_bytes": 667,
+          "selector": "@binding:Library/isum.ml:105:4:ISUM_CLAUSES_NUMSEG:0"
+        },
+        {
+          "new_annotations": 0,
+          "new_bytes": 141,
+          "prior_annotations": 17,
+          "prior_bytes": 363,
+          "selector": "@binding:Library/isum.ml:106:4:ISUM_CLAUSES_RIGHT:0"
+        },
+        {
+          "new_annotations": 0,
+          "new_bytes": 163,
+          "prior_annotations": 22,
+          "prior_bytes": 448,
+          "selector": "@binding:Library/isum.ml:107:4:ISUM_COMBINE_L:0"
+        },
+        {
+          "new_annotations": 0,
+          "new_bytes": 154,
+          "prior_annotations": 21,
+          "prior_bytes": 433,
+          "selector": "@binding:Library/isum.ml:108:4:ISUM_COMBINE_R:0"
+        },
+        {
+          "new_annotations": 4,
+          "new_bytes": 175,
+          "prior_annotations": 13,
+          "prior_bytes": 297,
+          "selector": "@binding:Library/isum.ml:109:4:ISUM_CONST:0"
+        },
+        {
+          "new_annotations": 0,
+          "new_bytes": 121,
+          "prior_annotations": 13,
+          "prior_bytes": 258,
+          "selector": "@binding:Library/isum.ml:110:4:ISUM_CONST_NUMSEG:0"
+        },
+        {
+          "new_annotations": 5,
+          "new_bytes": 197,
+          "prior_annotations": 17,
+          "prior_bytes": 356,
+          "selector": "@binding:Library/isum.ml:111:4:ISUM_DELETE:0"
+        },
+        {
+          "new_annotations": 6,
+          "new_bytes": 253,
+          "prior_annotations": 20,
+          "prior_bytes": 459,
+          "selector": "@binding:Library/isum.ml:112:4:ISUM_DELETE_CASES:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 189,
+          "prior_annotations": 13,
+          "prior_bytes": 280,
+          "selector": "@binding:Library/isum.ml:113:4:ISUM_DELTA:0"
+        },
+        {
+          "new_annotations": 5,
+          "new_bytes": 202,
+          "prior_annotations": 18,
+          "prior_bytes": 416,
+          "selector": "@binding:Library/isum.ml:114:4:ISUM_DIFF:0"
+        },
+        {
+          "new_annotations": 0,
+          "new_bytes": 195,
+          "prior_annotations": 19,
+          "prior_bytes": 418,
+          "selector": "@binding:Library/isum.ml:115:4:ISUM_DIFFS:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 108,
+          "prior_annotations": 16,
+          "prior_bytes": 292,
+          "selector": "@binding:Library/isum.ml:116:4:ISUM_EQ:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 133,
+          "prior_annotations": 12,
+          "prior_bytes": 266,
+          "selector": "@binding:Library/isum.ml:117:4:ISUM_EQ_0:0"
+        },
+        {
+          "new_annotations": 0,
+          "new_bytes": 152,
+          "prior_annotations": 16,
+          "prior_bytes": 326,
+          "selector": "@binding:Library/isum.ml:118:4:ISUM_EQ_0_NUMSEG:0"
+        },
+        {
+          "new_annotations": 3,
+          "new_bytes": 203,
+          "prior_annotations": 31,
+          "prior_bytes": 505,
+          "selector": "@binding:Library/isum.ml:119:4:ISUM_EQ_GENERAL:0"
+        },
+        {
+          "new_annotations": 4,
+          "new_bytes": 245,
+          "prior_annotations": 37,
+          "prior_bytes": 595,
+          "selector": "@binding:Library/isum.ml:120:4:ISUM_EQ_GENERAL_INVERSES:0"
+        },
+        {
+          "new_annotations": 0,
+          "new_bytes": 140,
+          "prior_annotations": 21,
+          "prior_bytes": 388,
+          "selector": "@binding:Library/isum.ml:121:4:ISUM_EQ_NUMSEG:0"
+        },
+        {
+          "new_annotations": 0,
+          "new_bytes": 235,
+          "prior_annotations": 28,
+          "prior_bytes": 536,
+          "selector": "@binding:Library/isum.ml:122:4:ISUM_EQ_SUPERSET:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 170,
+          "prior_annotations": 24,
+          "prior_bytes": 494,
+          "selector": "@binding:Library/isum.ml:123:4:ISUM_GROUP:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 166,
+          "prior_annotations": 24,
+          "prior_bytes": 446,
+          "selector": "@binding:Library/isum.ml:124:4:ISUM_IMAGE:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 169,
+          "prior_annotations": 21,
+          "prior_bytes": 454,
+          "selector": "@binding:Library/isum.ml:125:4:ISUM_IMAGE_GEN:0"
+        },
+        {
+          "new_annotations": 9,
+          "new_bytes": 301,
+          "prior_annotations": 23,
+          "prior_bytes": 523,
+          "selector": "@binding:Library/isum.ml:126:4:ISUM_IMAGE_LE:0"
+        },
+        {
+          "new_annotations": 6,
+          "new_bytes": 272,
+          "prior_annotations": 30,
+          "prior_bytes": 566,
+          "selector": "@binding:Library/isum.ml:127:4:ISUM_IMAGE_NONZERO:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 201,
+          "prior_annotations": 23,
+          "prior_bytes": 573,
+          "selector": "@binding:Library/isum.ml:128:4:ISUM_INCL_EXCL:0"
+        },
+        {
+          "new_annotations": 8,
+          "new_bytes": 291,
+          "prior_annotations": 30,
+          "prior_bytes": 504,
+          "selector": "@binding:Library/isum.ml:129:4:ISUM_INJECTION:0"
+        },
+        {
+          "new_annotations": 5,
+          "new_bytes": 200,
+          "prior_annotations": 20,
+          "prior_bytes": 418,
+          "selector": "@binding:Library/isum.ml:130:4:ISUM_LE:0"
+        },
+        {
+          "new_annotations": 9,
+          "new_bytes": 370,
+          "prior_annotations": 37,
+          "prior_bytes": 752,
+          "selector": "@binding:Library/isum.ml:131:4:ISUM_LE_INCLUDED:0"
+        },
+        {
+          "new_annotations": 0,
+          "new_bytes": 158,
+          "prior_annotations": 23,
+          "prior_bytes": 461,
+          "selector": "@binding:Library/isum.ml:132:4:ISUM_LE_NUMSEG:0"
+        },
+        {
+          "new_annotations": 3,
+          "new_bytes": 147,
+          "prior_annotations": 15,
+          "prior_bytes": 291,
+          "selector": "@binding:Library/isum.ml:133:4:ISUM_LMUL:0"
+        },
+        {
+          "new_annotations": 6,
+          "new_bytes": 253,
+          "prior_annotations": 28,
+          "prior_bytes": 539,
+          "selector": "@binding:Library/isum.ml:134:4:ISUM_LT:0"
+        },
+        {
+          "new_annotations": 6,
+          "new_bytes": 232,
+          "prior_annotations": 21,
+          "prior_bytes": 449,
+          "selector": "@binding:Library/isum.ml:135:4:ISUM_LT_ALL:0"
+        },
+        {
+          "new_annotations": 9,
+          "new_bytes": 370,
+          "prior_annotations": 34,
+          "prior_bytes": 760,
+          "selector": "@binding:Library/isum.ml:136:4:ISUM_MULTICOUNT:0"
+        },
+        {
+          "new_annotations": 9,
+          "new_bytes": 382,
+          "prior_annotations": 37,
+          "prior_bytes": 781,
+          "selector": "@binding:Library/isum.ml:137:4:ISUM_MULTICOUNT_GEN:0"
+        },
+        {
+          "new_annotations": 3,
+          "new_bytes": 140,
+          "prior_annotations": 12,
+          "prior_bytes": 256,
+          "selector": "@binding:Library/isum.ml:138:4:ISUM_NEG:0"
+        },
+        {
+          "new_annotations": 0,
+          "new_bytes": 110,
+          "prior_annotations": 17,
+          "prior_bytes": 297,
+          "selector": "@binding:Library/isum.ml:139:4:ISUM_OFFSET:0"
+        },
+        {
+          "new_annotations": 0,
+          "new_bytes": 117,
+          "prior_annotations": 16,
+          "prior_bytes": 310,
+          "selector": "@binding:Library/isum.ml:140:4:ISUM_OFFSET_0:0"
+        },
+        {
+          "new_annotations": 0,
+          "new_bytes": 346,
+          "prior_annotations": 43,
+          "prior_bytes": 914,
+          "selector": "@binding:Library/isum.ml:141:4:ISUM_PARTIAL_PRE:0"
+        },
+        {
+          "new_annotations": 0,
+          "new_bytes": 362,
+          "prior_annotations": 43,
+          "prior_bytes": 920,
+          "selector": "@binding:Library/isum.ml:142:4:ISUM_PARTIAL_SUC:0"
+        },
+        {
+          "new_annotations": 5,
+          "new_bytes": 246,
+          "prior_annotations": 24,
+          "prior_bytes": 490,
+          "selector": "@binding:Library/isum.ml:143:4:ISUM_POS_BOUND:0"
+        },
+        {
+          "new_annotations": 5,
+          "new_bytes": 255,
+          "prior_annotations": 21,
+          "prior_bytes": 459,
+          "selector": "@binding:Library/isum.ml:144:4:ISUM_POS_EQ_0:0"
+        },
+        {
+          "new_annotations": 0,
+          "new_bytes": 218,
+          "prior_annotations": 25,
+          "prior_bytes": 493,
+          "selector": "@binding:Library/isum.ml:145:4:ISUM_POS_EQ_0_NUMSEG:0"
+        },
+        {
+          "new_annotations": 0,
+          "new_bytes": 165,
+          "prior_annotations": 13,
+          "prior_bytes": 345,
+          "selector": "@binding:Library/isum.ml:146:4:ISUM_POS_LE:0"
+        },
+        {
+          "new_annotations": 0,
+          "new_bytes": 168,
+          "prior_annotations": 18,
+          "prior_bytes": 393,
+          "selector": "@binding:Library/isum.ml:147:4:ISUM_POS_LE_NUMSEG:0"
+        },
+        {
+          "new_annotations": 5,
+          "new_bytes": 211,
+          "prior_annotations": 15,
+          "prior_bytes": 364,
+          "selector": "@binding:Library/isum.ml:148:4:ISUM_RESTRICT:0"
+        },
+        {
+          "new_annotations": 4,
+          "new_bytes": 168,
+          "prior_annotations": 18,
+          "prior_bytes": 360,
+          "selector": "@binding:Library/isum.ml:149:4:ISUM_RESTRICT_SET:0"
+        },
+        {
+          "new_annotations": 3,
+          "new_bytes": 147,
+          "prior_annotations": 15,
+          "prior_bytes": 295,
+          "selector": "@binding:Library/isum.ml:150:4:ISUM_RMUL:0"
+        },
+        {
+          "new_annotations": 3,
+          "new_bytes": 84,
+          "prior_annotations": 7,
+          "prior_bytes": 143,
+          "selector": "@binding:Library/isum.ml:151:4:ISUM_SING:0"
+        },
+        {
+          "new_annotations": 0,
+          "new_bytes": 79,
+          "prior_annotations": 8,
+          "prior_bytes": 175,
+          "selector": "@binding:Library/isum.ml:152:4:ISUM_SING_NUMSEG:0"
+        },
+        {
+          "new_annotations": 5,
+          "new_bytes": 202,
+          "prior_annotations": 20,
+          "prior_bytes": 444,
+          "selector": "@binding:Library/isum.ml:153:4:ISUM_SUB:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 261,
+          "prior_annotations": 30,
+          "prior_bytes": 648,
+          "selector": "@binding:Library/isum.ml:154:4:ISUM_SUBSET:0"
+        },
+        {
+          "new_annotations": 5,
+          "new_bytes": 245,
+          "prior_annotations": 22,
+          "prior_bytes": 491,
+          "selector": "@binding:Library/isum.ml:155:4:ISUM_SUBSET_SIMPLE:0"
+        },
+        {
+          "new_annotations": 0,
+          "new_bytes": 150,
+          "prior_annotations": 22,
+          "prior_bytes": 445,
+          "selector": "@binding:Library/isum.ml:156:4:ISUM_SUB_NUMSEG:0"
+        },
+        {
+          "new_annotations": 8,
+          "new_bytes": 309,
+          "prior_annotations": 34,
+          "prior_bytes": 702,
+          "selector": "@binding:Library/isum.ml:157:4:ISUM_ISUM_RESTRICT:0"
+        },
+        {
+          "new_annotations": 4,
+          "new_bytes": 203,
+          "prior_annotations": 19,
+          "prior_bytes": 379,
+          "selector": "@binding:Library/isum.ml:158:4:ISUM_SUPERSET:0"
+        },
+        {
+          "new_annotations": 8,
+          "new_bytes": 243,
+          "prior_annotations": 23,
+          "prior_bytes": 511,
+          "selector": "@binding:Library/isum.ml:159:4:ISUM_SWAP:0"
+        },
+        {
+          "new_annotations": 0,
+          "new_bytes": 153,
+          "prior_annotations": 25,
+          "prior_bytes": 477,
+          "selector": "@binding:Library/isum.ml:160:4:ISUM_SWAP_NUMSEG:0"
+        },
+        {
+          "new_annotations": 0,
+          "new_bytes": 102,
+          "prior_annotations": 10,
+          "prior_bytes": 223,
+          "selector": "@binding:Library/isum.ml:161:4:ISUM_TRIV_NUMSEG:0"
+        },
+        {
+          "new_annotations": 5,
+          "new_bytes": 218,
+          "prior_annotations": 21,
+          "prior_bytes": 493,
+          "selector": "@binding:Library/isum.ml:162:4:ISUM_UNION:0"
+        },
+        {
+          "new_annotations": 7,
+          "new_bytes": 452,
+          "prior_annotations": 35,
+          "prior_bytes": 868,
+          "selector": "@binding:Library/isum.ml:163:4:ISUM_UNIONS_NONZERO:0"
+        },
+        {
+          "new_annotations": 0,
+          "new_bytes": 178,
+          "prior_annotations": 20,
+          "prior_bytes": 472,
+          "selector": "@binding:Library/isum.ml:164:4:ISUM_UNION_EQ:0"
+        },
+        {
+          "new_annotations": 5,
+          "new_bytes": 225,
+          "prior_annotations": 20,
+          "prior_bytes": 416,
+          "selector": "@binding:Library/isum.ml:165:4:ISUM_UNION_LZERO:0"
+        },
+        {
+          "new_annotations": 5,
+          "new_bytes": 267,
+          "prior_annotations": 25,
+          "prior_bytes": 552,
+          "selector": "@binding:Library/isum.ml:166:4:ISUM_UNION_NONZERO:0"
+        },
+        {
+          "new_annotations": 5,
+          "new_bytes": 225,
+          "prior_annotations": 20,
+          "prior_bytes": 416,
+          "selector": "@binding:Library/isum.ml:167:4:ISUM_UNION_RZERO:0"
+        },
+        {
+          "new_annotations": 6,
+          "new_bytes": 363,
+          "prior_annotations": 28,
+          "prior_bytes": 613,
+          "selector": "@binding:Library/isum.ml:168:4:ISUM_ZERO_EXISTS:0"
+        },
+        {
+          "new_annotations": 4,
+          "new_bytes": 190,
+          "prior_annotations": 14,
+          "prior_bytes": 376,
+          "selector": "@binding:Library/isum.ml:169:4:REAL_OF_NUM_ISUM:0"
+        },
+        {
+          "new_annotations": 0,
+          "new_bytes": 140,
+          "prior_annotations": 15,
+          "prior_bytes": 358,
+          "selector": "@binding:Library/isum.ml:170:4:REAL_OF_NUM_ISUM_NUMSEG:0"
+        },
+        {
+          "new_annotations": 5,
+          "new_bytes": 600,
+          "prior_annotations": 69,
+          "prior_bytes": 1588,
+          "selector": "@binding:Library/isum.ml:181:4:ISUM_ISUM_PRODUCT:0"
+        },
+        {
+          "new_annotations": 4,
+          "new_bytes": 1559,
+          "prior_annotations": 270,
+          "prior_bytes": 4960,
+          "selector": "@binding:Library/isum.ml:189:4:ADMISSIBLE_ISUM:0"
+        },
+        {
+          "new_annotations": 0,
+          "new_bytes": 138,
+          "prior_annotations": 18,
+          "prior_bytes": 425,
+          "selector": "@binding:Library/isum.ml:197:4:INT_SUB_POW_L1:0"
+        },
+        {
+          "new_annotations": 0,
+          "new_bytes": 138,
+          "prior_annotations": 18,
+          "prior_bytes": 433,
+          "selector": "@binding:Library/isum.ml:201:4:INT_SUB_POW_R1:0"
+        },
+        {
+          "new_annotations": 2,
+          "new_bytes": 367,
+          "prior_annotations": 26,
+          "prior_bytes": 957,
+          "selector": "@binding:Library/isum.ml:205:4:ISUM_UNIV:0"
+        },
+        {
+          "new_annotations": 3,
+          "new_bytes": 748,
+          "prior_annotations": 137,
+          "prior_bytes": 3425,
+          "selector": "@binding:Library/isum.ml:210:4:ISUM_CLOSED:0"
+        },
+        {
+          "new_annotations": 16,
+          "new_bytes": 1507,
+          "prior_annotations": 263,
+          "prior_bytes": 6682,
+          "selector": "@binding:Library/isum.ml:218:4:ISUM_RELATED:0"
+        },
+        {
+          "new_annotations": 3,
+          "new_bytes": 771,
+          "prior_annotations": 132,
+          "prior_bytes": 3259,
+          "selector": "@binding:Library/isum.ml:230:4:ISUM_CLOSED_NONEMPTY:0"
+        },
+        {
+          "new_annotations": 19,
+          "new_bytes": 1523,
+          "prior_annotations": 253,
+          "prior_bytes": 6401,
+          "selector": "@binding:Library/isum.ml:240:4:ISUM_RELATED_NONEMPTY:0"
+        },
+        {
+          "new_annotations": 5,
+          "new_bytes": 1470,
+          "prior_annotations": 244,
+          "prior_bytes": 7348,
+          "selector": "@binding:Library/isum.ml:286:9:__miz3_local_13144:0"
+        },
+        {
+          "new_annotations": 0,
+          "new_bytes": 165,
+          "prior_annotations": 27,
+          "prior_bytes": 757,
+          "selector": "@binding:Library/isum.ml:34:16:__miz3_local_1481:0"
+        },
+        {
+          "new_annotations": 0,
+          "new_bytes": 146,
+          "prior_annotations": 10,
+          "prior_bytes": 292,
+          "selector": "@binding:Library/isum.ml:38:19:__miz3_local_1636:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 99,
+          "prior_annotations": 11,
+          "prior_bytes": 392,
+          "selector": "@binding:Library/isum.ml:5:4:ISUM_SUPPORT:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 132,
+          "prior_annotations": 10,
+          "prior_bytes": 264,
+          "selector": "@binding:Library/isum.ml:89:4:CARD_EQ_ISUM:0"
+        },
+        {
+          "new_annotations": 0,
+          "new_bytes": 231,
+          "prior_annotations": 26,
+          "prior_bytes": 555,
+          "selector": "@binding:Library/isum.ml:90:4:INT_SUB_POW:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 105,
+          "prior_annotations": 6,
+          "prior_bytes": 171,
+          "selector": "@binding:Library/isum.ml:91:4:ISUM_0:0"
+        },
+        {
+          "new_annotations": 4,
+          "new_bytes": 181,
+          "prior_annotations": 15,
+          "prior_bytes": 347,
+          "selector": "@binding:Library/isum.ml:92:4:ISUM_ABS:0"
+        },
+        {
+          "new_annotations": 1,
+          "new_bytes": 205,
+          "prior_annotations": 23,
+          "prior_bytes": 527,
+          "selector": "@binding:Library/isum.ml:93:4:ISUM_ABS_BOUND:0"
+        },
+        {
+          "new_annotations": 5,
+          "new_bytes": 224,
+          "prior_annotations": 22,
+          "prior_bytes": 485,
+          "selector": "@binding:Library/isum.ml:94:4:ISUM_ABS_LE:0"
+        },
+        {
+          "new_annotations": 0,
+          "new_bytes": 131,
+          "prior_annotations": 16,
+          "prior_bytes": 333,
+          "selector": "@binding:Library/isum.ml:95:4:ISUM_ABS_NUMSEG:0"
+        },
+        {
+          "new_annotations": 5,
+          "new_bytes": 202,
+          "prior_annotations": 20,
+          "prior_bytes": 444,
+          "selector": "@binding:Library/isum.ml:96:4:ISUM_ADD:0"
+        },
+        {
+          "new_annotations": 0,
+          "new_bytes": 150,
+          "prior_annotations": 22,
+          "prior_bytes": 445,
+          "selector": "@binding:Library/isum.ml:97:4:ISUM_ADD_NUMSEG:0"
+        },
+        {
+          "new_annotations": 0,
+          "new_bytes": 160,
+          "prior_annotations": 21,
+          "prior_bytes": 448,
+          "selector": "@binding:Library/isum.ml:98:4:ISUM_ADD_SPLIT:0"
+        },
+        {
+          "new_annotations": 2,
+          "new_bytes": 182,
+          "prior_annotations": 25,
+          "prior_bytes": 421,
+          "selector": "@binding:Library/isum.ml:99:4:ISUM_BIJECTION:0"
+        },
+        {
+          "new_annotations": 2,
+          "new_bytes": 1320,
+          "prior_annotations": 327,
+          "prior_bytes": 11265,
+          "selector": "@binding:Library/isum.ml:9:4:int_isum:0"
+        }
+      ],
+      "whole_source_sequents": 96
+    }
+  ],
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47596-rstc-and-isum-exporter-provenance",
+  "newly_proven_automatic": 215
+}
