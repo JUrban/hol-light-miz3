@@ -106,7 +106,7 @@ EC/family25519.ml	16	0	0	0	1268	20514
 EC/formulary_jacobian.ml	8	2	2	19	7112	40366
 EC/formulary_projective.ml	5	2	2	18	6254	28492
 EC/formulary_xzprojective.ml	2	1	1	27	7078	79372
-EC/jacobian.ml	24	2	2	57	1142	124210
+EC/jacobian.ml	25	3	3	124	1419	262428
 EC/misc.ml	9	2	2	43	2296	38321
 EC/montgomery.ml	15	3	3	46	2523	37022
 EC/montwe.ml	12	2	2	35	4099	79489

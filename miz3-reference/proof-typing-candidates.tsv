@@ -2288,6 +2288,7 @@ Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:6740:4:LOCALLY_CONNECTE
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:19527:4:CARD_EQ_FUNDAMENTAL_GROUPS_BASEPOINTS:0	0	47	
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:3575:4:HAUSDIST_FRONTIERS_CONVEX:0	0	47	
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:4427:4:POLYHEDRON_EMPTY:0	0	47	
+EC/jacobian.ml	@binding:EC/jacobian.ml:273:4:WEIERSTRASS_OF_JACOBIAN_ADD:0	0	46	
 EC/projective.ml	@binding:EC/projective.ml:280:4:WEIERSTRASS_OF_PROJECTIVE_ADD:0	0	46	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:4135:4:RING_IDEAL_QUOTIENT_RMUL:0	0	46	
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:6312:4:HOMOTOPIC_NEIGHBOURHOOD_EXTENSION:0	0	46	

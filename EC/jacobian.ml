@@ -2147,7 +2147,7 @@ qed by REWRITE_TAC
   LET_END_DEF], sufficient;
 |miz}));;
 
-let WEIERSTRASS_OF_JACOBIAN_ADD = prove
+let WEIERSTRASS_OF_JACOBIAN_ADD = Miz3_inline.prove
  (`!(f:A ring) a b p q.
         field f /\ ~(ring_char f = 2) /\ ~(ring_char f = 3) /\
         a IN ring_carrier f /\ b IN ring_carrier f /\
@@ -2156,24 +2156,5700 @@ let WEIERSTRASS_OF_JACOBIAN_ADD = prove
             weierstrass_add (f,a,b)
              (weierstrass_of_jacobian f p)
              (weierstrass_of_jacobian f q)`,
-  REWRITE_TAC[FIELD_CHAR_NOT23; FORALL_PAIR_THM; jacobian_point] THEN
-  MAP_EVERY X_GEN_TAC
-   [`f:A ring`; `a:A`; `b:A`; `x1:A`; `y1:A`; `z1:A`;
-    `x2:A`; `y2:A`; `z2:A`] THEN
-  STRIP_TAC THEN REWRITE_TAC[weierstrass_of_jacobian; jacobian_add] THEN
-  MAP_EVERY ASM_CASES_TAC [`z1:A = ring_0 f`; `z2:A = ring_0 f`] THEN
-  ASM_REWRITE_TAC[weierstrass_of_jacobian; weierstrass_add] THEN
-  ASM_REWRITE_TAC[jacobian_eq; jacobian_neg; jacobian_0] THEN
-  ASM_SIMP_TAC[ring_div; RING_INV_POW] THEN
-  REPEAT(COND_CASES_TAC THEN ASM_REWRITE_TAC[]) THEN
-  REWRITE_TAC[LET_DEF; LET_END_DEF] THEN
-  REPEAT LET_TAC THEN REWRITE_TAC[weierstrass_of_jacobian] THEN
-  REPEAT(COND_CASES_TAC THEN ASM_REWRITE_TAC[]) THEN
-  REWRITE_TAC[option_DISTINCT; option_INJ; PAIR_EQ] THEN
-  RULE_ASSUM_TAC(REWRITE_RULE[DE_MORGAN_THM]) THEN
-  REPEAT(FIRST_X_ASSUM(DISJ_CASES_TAC) ORELSE
-         FIRST_X_ASSUM(CONJUNCTS_THEN ASSUME_TAC)) THEN
-  FIELD_TAC THEN NOT_RING_CHAR_DIVIDES_TAC);;
+  ("@binding:EC/jacobian.ml:273:4:WEIERSTRASS_OF_JACOBIAN_ADD:0", {miz|!(f :(A)ring) a b p q.
+    field (f :(A)ring) /\
+    ~(ring_char (f :(A)ring) = 2) /\
+    ~(ring_char (f :(A)ring) = 3) /\
+    a IN ring_carrier (f :(A)ring) /\
+    b IN ring_carrier (f :(A)ring) /\
+    jacobian_point (f :(A)ring) p /\
+    jacobian_point (f :(A)ring) q
+    ==> weierstrass_of_jacobian (f :(A)ring)
+        (jacobian_add ((f :(A)ring),a,b) p q) =
+        weierstrass_add ((f :(A)ring),a,b)
+        (weierstrass_of_jacobian (f :(A)ring) p)
+        (weierstrass_of_jacobian (f :(A)ring) q) [1]
+proof
+  !a b x1 y1 z1 x2 y2 z2 (f :(A)ring).
+      field (f :(A)ring) /\
+      ~num_divides (ring_char (f :(A)ring)) 2 /\
+      ~num_divides (ring_char (f :(A)ring)) 3 /\
+      a IN ring_carrier (f :(A)ring) /\
+      b IN ring_carrier (f :(A)ring) /\
+      (x1 IN ring_carrier (f :(A)ring) /\
+       y1 IN ring_carrier (f :(A)ring) /\
+       z1 IN ring_carrier (f :(A)ring)) /\
+      x2 IN ring_carrier (f :(A)ring) /\
+      y2 IN ring_carrier (f :(A)ring) /\
+      z2 IN ring_carrier (f :(A)ring)
+      ==> weierstrass_of_jacobian (f :(A)ring)
+          (jacobian_add ((f :(A)ring),a,b) (x1,y1,z1) (x2,y2,z2)) =
+          weierstrass_add ((f :(A)ring),a,b)
+          (weierstrass_of_jacobian (f :(A)ring) (x1,y1,z1))
+          (weierstrass_of_jacobian (f :(A)ring) (x2,y2,z2)) [2]
+  proof
+    let a b x1 y1 z1 x2 y2 z2 be A;
+    let f be (A)ring;
+    z2 IN ring_carrier f
+    ==> y2 IN ring_carrier f
+    ==> x2 IN ring_carrier f
+    ==> z1 IN ring_carrier f
+    ==> y1 IN ring_carrier f
+    ==> x1 IN ring_carrier f
+    ==> b IN ring_carrier f
+    ==> a IN ring_carrier f
+    ==> ~num_divides (ring_char f) 3
+    ==> ~num_divides (ring_char f) 2
+    ==> field f
+    ==> weierstrass_of_jacobian f (jacobian_add (f,a,b) (x1,y1,z1) (x2,y2,z2)) =
+    weierstrass_add (f,a,b) (weierstrass_of_jacobian f (x1,y1,z1))
+    (weierstrass_of_jacobian f (x2,y2,z2)) [3]
+    proof
+      assume z2 IN ring_carrier f [4];
+      assume y2 IN ring_carrier f [5];
+      assume x2 IN ring_carrier f [6];
+      assume z1 IN ring_carrier f [7];
+      assume y1 IN ring_carrier f [8];
+      assume x1 IN ring_carrier f [9];
+      assume b IN ring_carrier f [10];
+      assume a IN ring_carrier f [11];
+      assume ~num_divides (ring_char f) 3 [12];
+      assume ~num_divides (ring_char f) 2 [13];
+      assume field f [14];
+      z2 = ring_0 f
+      ==> z1 = ring_0 f
+      ==> weierstrass_of_jacobian f
+          (if z1 = ring_0 f
+           then x2,y2,z2
+           else if z2 = ring_0 f
+                then x1,y1,z1
+                else if jacobian_eq f (x1,y1,z1) (x2,y2,z2)
+                     then let v =
+                              ring_mul f (ring_of_num f 4)
+                              (ring_mul f x1 (ring_pow f y1 2))
+                          and w =
+                              ring_add f
+                              (ring_mul f (ring_of_num f 3)
+                              (ring_pow f x1 2))
+                              (ring_mul f a (ring_pow f z1 4)) in
+                          let x3 =
+                              ring_add f
+                              (ring_mul f
+                               (ring_neg f (ring_of_num f 2))
+                              v)
+                              (ring_pow f w 2) in
+                          x3,
+                          ring_add f
+                          (ring_mul f (ring_neg f (ring_of_num f 8))
+                          (ring_pow f y1 4))
+                          (ring_mul f (ring_sub f v x3) w),
+                          ring_mul f (ring_of_num f 2)
+                          (ring_mul f y1 z1)
+                     else if jacobian_eq f
+                             (jacobian_neg (f,a,b) (x1,y1,z1))
+                             (x2,y2,z2)
+                          then jacobian_0 (f,a,b)
+                          else let r = ring_mul f x1 (ring_pow f z2 2)
+                               and s = ring_mul f x2 (ring_pow f z1 2)
+                               and t = ring_mul f y1 (ring_pow f z2 3)
+                               and u = ring_mul f y2 (ring_pow f z1 3) in
+                               let v = ring_sub f s r
+                               and w = ring_sub f u t in
+                               let x3 =
+                                   ring_add f
+                                   (ring_sub f
+                                    (ring_neg f (ring_pow f v 3))
+                                   (ring_mul f (ring_of_num f 2)
+                                   (ring_mul f r (ring_pow f v 2))))
+                                   (ring_pow f w 2) in
+                               x3,
+                               ring_add f
+                               (ring_mul f (ring_neg f t)
+                               (ring_pow f v 3))
+                               (ring_mul f
+                                (ring_sub f
+                                 (ring_mul f r (ring_pow f v 2))
+                                x3)
+                               w),
+                               ring_mul f v (ring_mul f z1 z2)) =
+          weierstrass_add (f,a,b)
+          (if z1 = ring_0 f
+           then NONE
+           else SOME
+                (ring_div f x1 (ring_pow f z1 2),
+                 ring_div f y1 (ring_pow f z1 3)))
+          (if z2 = ring_0 f
+           then NONE
+           else SOME
+                (ring_div f x2 (ring_pow f z2 2),
+                 ring_div f y2 (ring_pow f z2 3))) [15]
+      proof
+        assume z2 = ring_0 f [16];
+        assume z1 = ring_0 f [17];
+      qed
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [weierstrass_of_jacobian; weierstrass_add]),14,13,12,11,10,9,8,7,6,5,4,17,16;
+      ~(z2 = ring_0 f)
+      ==> z1 = ring_0 f
+      ==> weierstrass_of_jacobian f
+          (if z1 = ring_0 f
+           then x2,y2,z2
+           else if z2 = ring_0 f
+                then x1,y1,z1
+                else if jacobian_eq f (x1,y1,z1) (x2,y2,z2)
+                     then let v =
+                              ring_mul f (ring_of_num f 4)
+                              (ring_mul f x1 (ring_pow f y1 2))
+                          and w =
+                              ring_add f
+                              (ring_mul f (ring_of_num f 3)
+                              (ring_pow f x1 2))
+                              (ring_mul f a (ring_pow f z1 4)) in
+                          let x3 =
+                              ring_add f
+                              (ring_mul f
+                               (ring_neg f (ring_of_num f 2))
+                              v)
+                              (ring_pow f w 2) in
+                          x3,
+                          ring_add f
+                          (ring_mul f (ring_neg f (ring_of_num f 8))
+                          (ring_pow f y1 4))
+                          (ring_mul f (ring_sub f v x3) w),
+                          ring_mul f (ring_of_num f 2)
+                          (ring_mul f y1 z1)
+                     else if jacobian_eq f
+                             (jacobian_neg (f,a,b) (x1,y1,z1))
+                             (x2,y2,z2)
+                          then jacobian_0 (f,a,b)
+                          else let r = ring_mul f x1 (ring_pow f z2 2)
+                               and s = ring_mul f x2 (ring_pow f z1 2)
+                               and t = ring_mul f y1 (ring_pow f z2 3)
+                               and u = ring_mul f y2 (ring_pow f z1 3) in
+                               let v = ring_sub f s r
+                               and w = ring_sub f u t in
+                               let x3 =
+                                   ring_add f
+                                   (ring_sub f
+                                    (ring_neg f (ring_pow f v 3))
+                                   (ring_mul f (ring_of_num f 2)
+                                   (ring_mul f r (ring_pow f v 2))))
+                                   (ring_pow f w 2) in
+                               x3,
+                               ring_add f
+                               (ring_mul f (ring_neg f t)
+                               (ring_pow f v 3))
+                               (ring_mul f
+                                (ring_sub f
+                                 (ring_mul f r (ring_pow f v 2))
+                                x3)
+                               w),
+                               ring_mul f v (ring_mul f z1 z2)) =
+          weierstrass_add (f,a,b)
+          (if z1 = ring_0 f
+           then NONE
+           else SOME
+                (ring_div f x1 (ring_pow f z1 2),
+                 ring_div f y1 (ring_pow f z1 3)))
+          (if z2 = ring_0 f
+           then NONE
+           else SOME
+                (ring_div f x2 (ring_pow f z2 2),
+                 ring_div f y2 (ring_pow f z2 3))) [18]
+      proof
+        assume ~(z2 = ring_0 f) [19];
+        assume z1 = ring_0 f [20];
+      qed
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [weierstrass_of_jacobian; weierstrass_add]),14,13,12,11,10,9,8,7,6,5,4,20,19;
+      z2 = ring_0 f
+      ==> ~(z1 = ring_0 f)
+      ==> weierstrass_of_jacobian f
+          (if z1 = ring_0 f
+           then x2,y2,z2
+           else if z2 = ring_0 f
+                then x1,y1,z1
+                else if jacobian_eq f (x1,y1,z1) (x2,y2,z2)
+                     then let v =
+                              ring_mul f (ring_of_num f 4)
+                              (ring_mul f x1 (ring_pow f y1 2))
+                          and w =
+                              ring_add f
+                              (ring_mul f (ring_of_num f 3)
+                              (ring_pow f x1 2))
+                              (ring_mul f a (ring_pow f z1 4)) in
+                          let x3 =
+                              ring_add f
+                              (ring_mul f
+                               (ring_neg f (ring_of_num f 2))
+                              v)
+                              (ring_pow f w 2) in
+                          x3,
+                          ring_add f
+                          (ring_mul f (ring_neg f (ring_of_num f 8))
+                          (ring_pow f y1 4))
+                          (ring_mul f (ring_sub f v x3) w),
+                          ring_mul f (ring_of_num f 2)
+                          (ring_mul f y1 z1)
+                     else if jacobian_eq f
+                             (jacobian_neg (f,a,b) (x1,y1,z1))
+                             (x2,y2,z2)
+                          then jacobian_0 (f,a,b)
+                          else let r = ring_mul f x1 (ring_pow f z2 2)
+                               and s = ring_mul f x2 (ring_pow f z1 2)
+                               and t = ring_mul f y1 (ring_pow f z2 3)
+                               and u = ring_mul f y2 (ring_pow f z1 3) in
+                               let v = ring_sub f s r
+                               and w = ring_sub f u t in
+                               let x3 =
+                                   ring_add f
+                                   (ring_sub f
+                                    (ring_neg f (ring_pow f v 3))
+                                   (ring_mul f (ring_of_num f 2)
+                                   (ring_mul f r (ring_pow f v 2))))
+                                   (ring_pow f w 2) in
+                               x3,
+                               ring_add f
+                               (ring_mul f (ring_neg f t)
+                               (ring_pow f v 3))
+                               (ring_mul f
+                                (ring_sub f
+                                 (ring_mul f r (ring_pow f v 2))
+                                x3)
+                               w),
+                               ring_mul f v (ring_mul f z1 z2)) =
+          weierstrass_add (f,a,b)
+          (if z1 = ring_0 f
+           then NONE
+           else SOME
+                (ring_div f x1 (ring_pow f z1 2),
+                 ring_div f y1 (ring_pow f z1 3)))
+          (if z2 = ring_0 f
+           then NONE
+           else SOME
+                (ring_div f x2 (ring_pow f z2 2),
+                 ring_div f y2 (ring_pow f z2 3))) [21]
+      proof
+        assume z2 = ring_0 f [22];
+        assume ~(z1 = ring_0 f) [23];
+      qed
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [weierstrass_of_jacobian; weierstrass_add]),14,13,12,11,10,9,8,7,6,5,4,23,22;
+      ~(z2 = ring_0 f)
+      ==> ~(z1 = ring_0 f)
+      ==> weierstrass_of_jacobian f
+          (if z1 = ring_0 f
+           then x2,y2,z2
+           else if z2 = ring_0 f
+                then x1,y1,z1
+                else if jacobian_eq f (x1,y1,z1) (x2,y2,z2)
+                     then let v =
+                              ring_mul f (ring_of_num f 4)
+                              (ring_mul f x1 (ring_pow f y1 2))
+                          and w =
+                              ring_add f
+                              (ring_mul f (ring_of_num f 3)
+                              (ring_pow f x1 2))
+                              (ring_mul f a (ring_pow f z1 4)) in
+                          let x3 =
+                              ring_add f
+                              (ring_mul f
+                               (ring_neg f (ring_of_num f 2))
+                              v)
+                              (ring_pow f w 2) in
+                          x3,
+                          ring_add f
+                          (ring_mul f (ring_neg f (ring_of_num f 8))
+                          (ring_pow f y1 4))
+                          (ring_mul f (ring_sub f v x3) w),
+                          ring_mul f (ring_of_num f 2)
+                          (ring_mul f y1 z1)
+                     else if jacobian_eq f
+                             (jacobian_neg (f,a,b) (x1,y1,z1))
+                             (x2,y2,z2)
+                          then jacobian_0 (f,a,b)
+                          else let r = ring_mul f x1 (ring_pow f z2 2)
+                               and s = ring_mul f x2 (ring_pow f z1 2)
+                               and t = ring_mul f y1 (ring_pow f z2 3)
+                               and u = ring_mul f y2 (ring_pow f z1 3) in
+                               let v = ring_sub f s r
+                               and w = ring_sub f u t in
+                               let x3 =
+                                   ring_add f
+                                   (ring_sub f
+                                    (ring_neg f (ring_pow f v 3))
+                                   (ring_mul f (ring_of_num f 2)
+                                   (ring_mul f r (ring_pow f v 2))))
+                                   (ring_pow f w 2) in
+                               x3,
+                               ring_add f
+                               (ring_mul f (ring_neg f t)
+                               (ring_pow f v 3))
+                               (ring_mul f
+                                (ring_sub f
+                                 (ring_mul f r (ring_pow f v 2))
+                                x3)
+                               w),
+                               ring_mul f v (ring_mul f z1 z2)) =
+          weierstrass_add (f,a,b)
+          (if z1 = ring_0 f
+           then NONE
+           else SOME
+                (ring_div f x1 (ring_pow f z1 2),
+                 ring_div f y1 (ring_pow f z1 3)))
+          (if z2 = ring_0 f
+           then NONE
+           else SOME
+                (ring_div f x2 (ring_pow f z2 2),
+                 ring_div f y2 (ring_pow f z2 3))) [24]
+      proof
+        assume ~(z2 = ring_0 f) [25];
+        assume ~(z1 = ring_0 f) [26];
+        ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+        ring_mul f y2 (ring_pow f (ring_inv f z2) 3) /\
+        ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) = ring_0 f)
+        ==> ring_mul f x1 (ring_pow f (ring_inv f z1) 2) =
+            ring_mul f x2 (ring_pow f (ring_inv f z2) 2)
+        ==> ring_mul f x1 (ring_pow f z2 2) =
+            ring_mul f x2 (ring_pow f z1 2) /\
+            ring_mul f y1 (ring_pow f z2 3) =
+            ring_mul f y2 (ring_pow f z1 3)
+        ==> weierstrass_of_jacobian f
+            (let v =
+                 ring_mul f (ring_of_num f 4)
+                 (ring_mul f x1 (ring_pow f y1 2))
+             and w =
+                 ring_add f
+                 (ring_mul f (ring_of_num f 3) (ring_pow f x1 2))
+                 (ring_mul f a (ring_pow f z1 4)) in
+             let x3 =
+                 ring_add f
+                 (ring_mul f (ring_neg f (ring_of_num f 2)) v)
+                 (ring_pow f w 2) in
+             x3,
+             ring_add f
+             (ring_mul f (ring_neg f (ring_of_num f 8))
+             (ring_pow f y1 4))
+             (ring_mul f (ring_sub f v x3) w),
+             ring_mul f (ring_of_num f 2) (ring_mul f y1 z1)) =
+            (let m =
+                 ring_mul f
+                 (ring_add f
+                  (ring_mul f (ring_of_num f 3)
+                  (ring_pow f
+                   (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                  2))
+                 a)
+                 (ring_inv f
+                 (ring_mul f (ring_of_num f 2)
+                 (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))) in
+             let x3 =
+                 ring_sub f (ring_pow f m 2)
+                 (ring_mul f (ring_of_num f 2)
+                 (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))) in
+             let y3 =
+                 ring_sub f
+                 (ring_mul f m
+                 (ring_sub f
+                  (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                 x3))
+                 (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)) in
+             SOME (x3,y3)) [27]
+        proof
+          assume ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                 ring_mul f y2 (ring_pow f (ring_inv f z2) 3) /\
+                 ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                   ring_0 f) [28];
+          assume ring_mul f x1 (ring_pow f (ring_inv f z1) 2) =
+                 ring_mul f x2 (ring_pow f (ring_inv f z2) 2) [29];
+          assume ring_mul f x1 (ring_pow f z2 2) =
+                 ring_mul f x2 (ring_pow f z1 2) /\
+                 ring_mul f y1 (ring_pow f z2 3) =
+                 ring_mul f y2 (ring_pow f z1 3) [30];
+          ring_mul f (ring_of_num f 2) (ring_mul f y1 z1) = ring_0 f
+          ==> NONE =
+              SOME
+              (ring_sub f
+               (ring_pow f
+                (ring_mul f
+                 (ring_add f
+                  (ring_mul f (ring_of_num f 3)
+                  (ring_pow f
+                   (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                  2))
+                 a)
+                (ring_inv f
+                (ring_mul f (ring_of_num f 2)
+                (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+               2)
+               (ring_mul f (ring_of_num f 2)
+               (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))),
+               ring_sub f
+               (ring_mul f
+                (ring_mul f
+                 (ring_add f
+                  (ring_mul f (ring_of_num f 3)
+                  (ring_pow f
+                   (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                  2))
+                 a)
+                (ring_inv f
+                (ring_mul f (ring_of_num f 2)
+                (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+               (ring_sub f
+                (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+               (ring_sub f
+                (ring_pow f
+                 (ring_mul f
+                  (ring_add f
+                   (ring_mul f (ring_of_num f 3)
+                   (ring_pow f
+                    (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                   2))
+                  a)
+                 (ring_inv f
+                 (ring_mul f (ring_of_num f 2)
+                 (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+                2)
+               (ring_mul f (ring_of_num f 2)
+               (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))))))
+               (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))) [31]
+          proof
+            assume ring_mul f (ring_of_num f 2) (ring_mul f y1 z1) =
+                   ring_0 f [32];
+            ring_mul f y1 (ring_pow f z2 3) =
+            ring_mul f y2 (ring_pow f z1 3)
+            ==> ring_mul f x1 (ring_pow f z2 2) =
+                ring_mul f x2 (ring_pow f z1 2)
+            ==> ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                  ring_0 f)
+            ==> ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                ring_mul f y2 (ring_pow f (ring_inv f z2) 3)
+            ==> F [33]
+            proof
+              assume ring_mul f y1 (ring_pow f z2 3) =
+                     ring_mul f y2 (ring_pow f z1 3) [34];
+              assume ring_mul f x1 (ring_pow f z2 2) =
+                     ring_mul f x2 (ring_pow f z1 2) [35];
+              assume ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                       ring_0 f) [36];
+              assume ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                     ring_mul f y2 (ring_pow f (ring_inv f z2) 3) [37];
+            qed
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (FIELD_TAC),14,13,12,11,10,9,8,7,6,5,4,26,25,29,32,37,36,35,34;
+            F [38]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPEAT
+  (orelse_ (FIRST_X_ASSUM DISJ_CASES_TAC)
+     (FIRST_X_ASSUM (CONJUNCTS_THEN ASSUME_TAC)))),14,13,12,11,10,9,8,7,6,5,4,26,25,30,29,28,32,33;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [option_DISTINCT; option_INJ; PAIR_EQ]),14,13,12,11,10,9,8,7,6,5,4,26,25,30,29,28,32,38;
+          ~(ring_mul f (ring_of_num f 2) (ring_mul f y1 z1) = ring_0 f)
+          ==> SOME
+              (ring_div f
+               (ring_add f
+                (ring_mul f (ring_neg f (ring_of_num f 2))
+                (ring_mul f (ring_of_num f 4)
+                (ring_mul f x1 (ring_pow f y1 2))))
+               (ring_pow f
+                (ring_add f
+                 (ring_mul f (ring_of_num f 3) (ring_pow f x1 2))
+                (ring_mul f a (ring_pow f z1 4)))
+               2))
+               (ring_pow f
+                (ring_mul f (ring_of_num f 2) (ring_mul f y1 z1))
+               2),
+               ring_div f
+               (ring_add f
+                (ring_mul f (ring_neg f (ring_of_num f 8))
+                (ring_pow f y1 4))
+               (ring_mul f
+                (ring_sub f
+                 (ring_mul f (ring_of_num f 4)
+                 (ring_mul f x1 (ring_pow f y1 2)))
+                (ring_add f
+                 (ring_mul f (ring_neg f (ring_of_num f 2))
+                 (ring_mul f (ring_of_num f 4)
+                 (ring_mul f x1 (ring_pow f y1 2))))
+                (ring_pow f
+                 (ring_add f
+                  (ring_mul f (ring_of_num f 3) (ring_pow f x1 2))
+                 (ring_mul f a (ring_pow f z1 4)))
+                2)))
+               (ring_add f
+                (ring_mul f (ring_of_num f 3) (ring_pow f x1 2))
+               (ring_mul f a (ring_pow f z1 4)))))
+               (ring_pow f
+                (ring_mul f (ring_of_num f 2) (ring_mul f y1 z1))
+               3)) =
+              SOME
+              (ring_sub f
+               (ring_pow f
+                (ring_mul f
+                 (ring_add f
+                  (ring_mul f (ring_of_num f 3)
+                  (ring_pow f
+                   (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                  2))
+                 a)
+                (ring_inv f
+                (ring_mul f (ring_of_num f 2)
+                (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+               2)
+               (ring_mul f (ring_of_num f 2)
+               (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))),
+               ring_sub f
+               (ring_mul f
+                (ring_mul f
+                 (ring_add f
+                  (ring_mul f (ring_of_num f 3)
+                  (ring_pow f
+                   (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                  2))
+                 a)
+                (ring_inv f
+                (ring_mul f (ring_of_num f 2)
+                (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+               (ring_sub f
+                (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+               (ring_sub f
+                (ring_pow f
+                 (ring_mul f
+                  (ring_add f
+                   (ring_mul f (ring_of_num f 3)
+                   (ring_pow f
+                    (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                   2))
+                  a)
+                 (ring_inv f
+                 (ring_mul f (ring_of_num f 2)
+                 (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+                2)
+               (ring_mul f (ring_of_num f 2)
+               (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))))))
+               (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))) [39]
+          proof
+            assume ~(ring_mul f (ring_of_num f 2) (ring_mul f y1 z1) =
+                     ring_0 f) [40];
+            ring_mul f y1 (ring_pow f z2 3) =
+            ring_mul f y2 (ring_pow f z1 3)
+            ==> ring_mul f x1 (ring_pow f z2 2) =
+                ring_mul f x2 (ring_pow f z1 2)
+            ==> ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                  ring_0 f)
+            ==> ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                ring_mul f y2 (ring_pow f (ring_inv f z2) 3)
+            ==> ring_div f
+                (ring_add f
+                 (ring_mul f (ring_neg f (ring_of_num f 2))
+                 (ring_mul f (ring_of_num f 4)
+                 (ring_mul f x1 (ring_pow f y1 2))))
+                (ring_pow f
+                 (ring_add f
+                  (ring_mul f (ring_of_num f 3) (ring_pow f x1 2))
+                 (ring_mul f a (ring_pow f z1 4)))
+                2))
+                (ring_pow f
+                 (ring_mul f (ring_of_num f 2) (ring_mul f y1 z1))
+                2) =
+                ring_sub f
+                (ring_pow f
+                 (ring_mul f
+                  (ring_add f
+                   (ring_mul f (ring_of_num f 3)
+                   (ring_pow f
+                    (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                   2))
+                  a)
+                 (ring_inv f
+                 (ring_mul f (ring_of_num f 2)
+                 (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+                2)
+                (ring_mul f (ring_of_num f 2)
+                (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))) /\
+                ring_div f
+                (ring_add f
+                 (ring_mul f (ring_neg f (ring_of_num f 8))
+                 (ring_pow f y1 4))
+                (ring_mul f
+                 (ring_sub f
+                  (ring_mul f (ring_of_num f 4)
+                  (ring_mul f x1 (ring_pow f y1 2)))
+                 (ring_add f
+                  (ring_mul f (ring_neg f (ring_of_num f 2))
+                  (ring_mul f (ring_of_num f 4)
+                  (ring_mul f x1 (ring_pow f y1 2))))
+                 (ring_pow f
+                  (ring_add f
+                   (ring_mul f (ring_of_num f 3) (ring_pow f x1 2))
+                  (ring_mul f a (ring_pow f z1 4)))
+                 2)))
+                (ring_add f
+                 (ring_mul f (ring_of_num f 3) (ring_pow f x1 2))
+                (ring_mul f a (ring_pow f z1 4)))))
+                (ring_pow f
+                 (ring_mul f (ring_of_num f 2) (ring_mul f y1 z1))
+                3) =
+                ring_sub f
+                (ring_mul f
+                 (ring_mul f
+                  (ring_add f
+                   (ring_mul f (ring_of_num f 3)
+                   (ring_pow f
+                    (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                   2))
+                  a)
+                 (ring_inv f
+                 (ring_mul f (ring_of_num f 2)
+                 (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+                (ring_sub f
+                 (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                (ring_sub f
+                 (ring_pow f
+                  (ring_mul f
+                   (ring_add f
+                    (ring_mul f (ring_of_num f 3)
+                    (ring_pow f
+                     (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                    2))
+                   a)
+                  (ring_inv f
+                  (ring_mul f (ring_of_num f 2)
+                  (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+                 2)
+                (ring_mul f (ring_of_num f 2)
+                (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))))))
+                (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)) [41]
+            proof
+              assume ring_mul f y1 (ring_pow f z2 3) =
+                     ring_mul f y2 (ring_pow f z1 3) [42];
+              assume ring_mul f x1 (ring_pow f z2 2) =
+                     ring_mul f x2 (ring_pow f z1 2) [43];
+              assume ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                       ring_0 f) [44];
+              assume ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                     ring_mul f y2 (ring_pow f (ring_inv f z2) 3) [45];
+              !z''''''' z'''''' z''''' z'''' z''' z'' z' z.
+                  z''''''' IN ring_carrier f
+                  ==> z'''''' IN ring_carrier f
+                  ==> z''''' IN ring_carrier f
+                  ==> z'''' IN ring_carrier f
+                  ==> z''' IN ring_carrier f
+                  ==> z'' IN ring_carrier f
+                  ==> z' IN ring_carrier f
+                  ==> z IN ring_carrier f
+                  ==> ~num_divides (ring_char f) 4 [46]
+              proof
+                let z''''''' z'''''' z''''' z'''' z''' z'' z' z be A;
+                assume z''''''' IN ring_carrier f [47];
+                assume z'''''' IN ring_carrier f [48];
+                assume z''''' IN ring_carrier f [49];
+                assume z'''' IN ring_carrier f [50];
+                assume z''' IN ring_carrier f [51];
+                assume z'' IN ring_carrier f [52];
+                assume z' IN ring_carrier f [53];
+                assume z IN ring_carrier f [54];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (NOT_RING_CHAR_DIVIDES_TAC),14,13,12,11,10,9,8,7,6,5,4,54,53,52,51,50,49,48,47;
+              !z'''''''' z''''''' z'''''' z''''' z'''' z''' z'' z' z.
+                  z'''''''' IN ring_carrier f
+                  ==> z''''''' IN ring_carrier f
+                  ==> z'''''' IN ring_carrier f
+                  ==> z''''' IN ring_carrier f
+                  ==> z'''' IN ring_carrier f
+                  ==> z''' IN ring_carrier f
+                  ==> z'' IN ring_carrier f
+                  ==> z' IN ring_carrier f
+                  ==> z IN ring_carrier f
+                  ==> ~num_divides (ring_char f) 288 [55]
+              proof
+                let z'''''''' z''''''' z'''''' z''''' z'''' z''' z'' z' z be A;
+                assume z'''''''' IN ring_carrier f [56];
+                assume z''''''' IN ring_carrier f [57];
+                assume z'''''' IN ring_carrier f [58];
+                assume z''''' IN ring_carrier f [59];
+                assume z'''' IN ring_carrier f [60];
+                assume z''' IN ring_carrier f [61];
+                assume z'' IN ring_carrier f [62];
+                assume z' IN ring_carrier f [63];
+                assume z IN ring_carrier f [64];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (NOT_RING_CHAR_DIVIDES_TAC),14,13,12,11,10,9,8,7,6,5,4,64,63,62,61,60,59,58,57,56;
+              !z''''''' z'''''' z''''' z'''' z''' z'' z' z.
+                  z''''''' IN ring_carrier f
+                  ==> z'''''' IN ring_carrier f
+                  ==> z''''' IN ring_carrier f
+                  ==> z'''' IN ring_carrier f
+                  ==> z''' IN ring_carrier f
+                  ==> z'' IN ring_carrier f
+                  ==> z' IN ring_carrier f
+                  ==> z IN ring_carrier f
+                  ==> ~num_divides (ring_char f) 8 [65]
+              proof
+                let z''''''' z'''''' z''''' z'''' z''' z'' z' z be A;
+                assume z''''''' IN ring_carrier f [66];
+                assume z'''''' IN ring_carrier f [67];
+                assume z''''' IN ring_carrier f [68];
+                assume z'''' IN ring_carrier f [69];
+                assume z''' IN ring_carrier f [70];
+                assume z'' IN ring_carrier f [71];
+                assume z' IN ring_carrier f [72];
+                assume z IN ring_carrier f [73];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (NOT_RING_CHAR_DIVIDES_TAC),14,13,12,11,10,9,8,7,6,5,4,73,72,71,70,69,68,67,66;
+              !z'''''''' z''''''' z'''''' z''''' z'''' z''' z'' z' z.
+                  z'''''''' IN ring_carrier f
+                  ==> z''''''' IN ring_carrier f
+                  ==> z'''''' IN ring_carrier f
+                  ==> z''''' IN ring_carrier f
+                  ==> z'''' IN ring_carrier f
+                  ==> z''' IN ring_carrier f
+                  ==> z'' IN ring_carrier f
+                  ==> z' IN ring_carrier f
+                  ==> z IN ring_carrier f
+                  ==> ~num_divides (ring_char f) 864 [74]
+              proof
+                let z'''''''' z''''''' z'''''' z''''' z'''' z''' z'' z' z be A;
+                assume z'''''''' IN ring_carrier f [75];
+                assume z''''''' IN ring_carrier f [76];
+                assume z'''''' IN ring_carrier f [77];
+                assume z''''' IN ring_carrier f [78];
+                assume z'''' IN ring_carrier f [79];
+                assume z''' IN ring_carrier f [80];
+                assume z'' IN ring_carrier f [81];
+                assume z' IN ring_carrier f [82];
+                assume z IN ring_carrier f [83];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (NOT_RING_CHAR_DIVIDES_TAC),14,13,12,11,10,9,8,7,6,5,4,83,82,81,80,79,78,77,76,75;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 4 (FIELD_TAC),14,13,12,11,10,9,8,7,6,5,4,26,25,29,40,45,44,43,42,46,55,65,74;
+            ring_div f
+            (ring_add f
+             (ring_mul f (ring_neg f (ring_of_num f 2))
+             (ring_mul f (ring_of_num f 4)
+             (ring_mul f x1 (ring_pow f y1 2))))
+            (ring_pow f
+             (ring_add f
+              (ring_mul f (ring_of_num f 3) (ring_pow f x1 2))
+             (ring_mul f a (ring_pow f z1 4)))
+            2))
+            (ring_pow f
+             (ring_mul f (ring_of_num f 2) (ring_mul f y1 z1))
+            2) =
+            ring_sub f
+            (ring_pow f
+             (ring_mul f
+              (ring_add f
+               (ring_mul f (ring_of_num f 3)
+               (ring_pow f
+                (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+               2))
+              a)
+             (ring_inv f
+             (ring_mul f (ring_of_num f 2)
+             (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+            2)
+            (ring_mul f (ring_of_num f 2)
+            (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))) /\
+            ring_div f
+            (ring_add f
+             (ring_mul f (ring_neg f (ring_of_num f 8))
+             (ring_pow f y1 4))
+            (ring_mul f
+             (ring_sub f
+              (ring_mul f (ring_of_num f 4)
+              (ring_mul f x1 (ring_pow f y1 2)))
+             (ring_add f
+              (ring_mul f (ring_neg f (ring_of_num f 2))
+              (ring_mul f (ring_of_num f 4)
+              (ring_mul f x1 (ring_pow f y1 2))))
+             (ring_pow f
+              (ring_add f
+               (ring_mul f (ring_of_num f 3) (ring_pow f x1 2))
+              (ring_mul f a (ring_pow f z1 4)))
+             2)))
+            (ring_add f
+             (ring_mul f (ring_of_num f 3) (ring_pow f x1 2))
+            (ring_mul f a (ring_pow f z1 4)))))
+            (ring_pow f
+             (ring_mul f (ring_of_num f 2) (ring_mul f y1 z1))
+            3) =
+            ring_sub f
+            (ring_mul f
+             (ring_mul f
+              (ring_add f
+               (ring_mul f (ring_of_num f 3)
+               (ring_pow f
+                (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+               2))
+              a)
+             (ring_inv f
+             (ring_mul f (ring_of_num f 2)
+             (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+            (ring_sub f (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+            (ring_sub f
+             (ring_pow f
+              (ring_mul f
+               (ring_add f
+                (ring_mul f (ring_of_num f 3)
+                (ring_pow f
+                 (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                2))
+               a)
+              (ring_inv f
+              (ring_mul f (ring_of_num f 2)
+              (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+             2)
+            (ring_mul f (ring_of_num f 2)
+            (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))))))
+            (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)) [84]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPEAT
+  (orelse_ (FIRST_X_ASSUM DISJ_CASES_TAC)
+     (FIRST_X_ASSUM (CONJUNCTS_THEN ASSUME_TAC)))),14,13,12,11,10,9,8,7,6,5,4,26,25,30,29,28,40,41;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [option_DISTINCT; option_INJ; PAIR_EQ]),14,13,12,11,10,9,8,7,6,5,4,26,25,30,29,28,40,84;
+          (if ring_mul f (ring_of_num f 2) (ring_mul f y1 z1) =
+              ring_0 f
+           then NONE
+           else SOME
+                (ring_div f
+                 (ring_add f
+                  (ring_mul f (ring_neg f (ring_of_num f 2))
+                  (ring_mul f (ring_of_num f 4)
+                  (ring_mul f x1 (ring_pow f y1 2))))
+                 (ring_pow f
+                  (ring_add f
+                   (ring_mul f (ring_of_num f 3) (ring_pow f x1 2))
+                  (ring_mul f a (ring_pow f z1 4)))
+                 2))
+                 (ring_pow f
+                  (ring_mul f (ring_of_num f 2) (ring_mul f y1 z1))
+                 2),
+                 ring_div f
+                 (ring_add f
+                  (ring_mul f (ring_neg f (ring_of_num f 8))
+                  (ring_pow f y1 4))
+                 (ring_mul f
+                  (ring_sub f
+                   (ring_mul f (ring_of_num f 4)
+                   (ring_mul f x1 (ring_pow f y1 2)))
+                  (ring_add f
+                   (ring_mul f (ring_neg f (ring_of_num f 2))
+                   (ring_mul f (ring_of_num f 4)
+                   (ring_mul f x1 (ring_pow f y1 2))))
+                  (ring_pow f
+                   (ring_add f
+                    (ring_mul f (ring_of_num f 3) (ring_pow f x1 2))
+                   (ring_mul f a (ring_pow f z1 4)))
+                  2)))
+                 (ring_add f
+                  (ring_mul f (ring_of_num f 3) (ring_pow f x1 2))
+                 (ring_mul f a (ring_pow f z1 4)))))
+                 (ring_pow f
+                  (ring_mul f (ring_of_num f 2) (ring_mul f y1 z1))
+                 3))) =
+          SOME
+          (ring_sub f
+           (ring_pow f
+            (ring_mul f
+             (ring_add f
+              (ring_mul f (ring_of_num f 3)
+              (ring_pow f
+               (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+              2))
+             a)
+            (ring_inv f
+            (ring_mul f (ring_of_num f 2)
+            (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+           2)
+           (ring_mul f (ring_of_num f 2)
+           (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))),
+           ring_sub f
+           (ring_mul f
+            (ring_mul f
+             (ring_add f
+              (ring_mul f (ring_of_num f 3)
+              (ring_pow f
+               (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+              2))
+             a)
+            (ring_inv f
+            (ring_mul f (ring_of_num f 2)
+            (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+           (ring_sub f (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+           (ring_sub f
+            (ring_pow f
+             (ring_mul f
+              (ring_add f
+               (ring_mul f (ring_of_num f 3)
+               (ring_pow f
+                (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+               2))
+              a)
+             (ring_inv f
+             (ring_mul f (ring_of_num f 2)
+             (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+            2)
+           (ring_mul f (ring_of_num f 2)
+           (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))))))
+           (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))) [85]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (REPEAT (then_ COND_CASES_TAC (ASM_REWRITE_TAC []))),14,13,12,11,10,9,8,7,6,5,4,26,25,30,29,28,31,39;
+          weierstrass_of_jacobian f
+          (ring_add f
+           (ring_mul f (ring_neg f (ring_of_num f 2))
+           (ring_mul f (ring_of_num f 4)
+           (ring_mul f x1 (ring_pow f y1 2))))
+           (ring_pow f
+            (ring_add f
+             (ring_mul f (ring_of_num f 3) (ring_pow f x1 2))
+            (ring_mul f a (ring_pow f z1 4)))
+           2),
+           ring_add f
+           (ring_mul f (ring_neg f (ring_of_num f 8))
+           (ring_pow f y1 4))
+           (ring_mul f
+            (ring_sub f
+             (ring_mul f (ring_of_num f 4)
+             (ring_mul f x1 (ring_pow f y1 2)))
+            (ring_add f
+             (ring_mul f (ring_neg f (ring_of_num f 2))
+             (ring_mul f (ring_of_num f 4)
+             (ring_mul f x1 (ring_pow f y1 2))))
+            (ring_pow f
+             (ring_add f
+              (ring_mul f (ring_of_num f 3) (ring_pow f x1 2))
+             (ring_mul f a (ring_pow f z1 4)))
+            2)))
+           (ring_add f (ring_mul f (ring_of_num f 3) (ring_pow f x1 2))
+           (ring_mul f a (ring_pow f z1 4)))),
+           ring_mul f (ring_of_num f 2) (ring_mul f y1 z1)) =
+          SOME
+          (ring_sub f
+           (ring_pow f
+            (ring_mul f
+             (ring_add f
+              (ring_mul f (ring_of_num f 3)
+              (ring_pow f
+               (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+              2))
+             a)
+            (ring_inv f
+            (ring_mul f (ring_of_num f 2)
+            (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+           2)
+           (ring_mul f (ring_of_num f 2)
+           (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))),
+           ring_sub f
+           (ring_mul f
+            (ring_mul f
+             (ring_add f
+              (ring_mul f (ring_of_num f 3)
+              (ring_pow f
+               (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+              2))
+             a)
+            (ring_inv f
+            (ring_mul f (ring_of_num f 2)
+            (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+           (ring_sub f (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+           (ring_sub f
+            (ring_pow f
+             (ring_mul f
+              (ring_add f
+               (ring_mul f (ring_of_num f 3)
+               (ring_pow f
+                (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+               2))
+              a)
+             (ring_inv f
+             (ring_mul f (ring_of_num f 2)
+             (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+            2)
+           (ring_mul f (ring_of_num f 2)
+           (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))))))
+           (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))) [86]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [weierstrass_of_jacobian]),14,13,12,11,10,9,8,7,6,5,4,26,25,30,29,28,85;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [LET_DEF; LET_END_DEF]),14,13,12,11,10,9,8,7,6,5,4,26,25,30,29,28,86;
+        ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+          ring_mul f y2 (ring_pow f (ring_inv f z2) 3) /\
+          ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) = ring_0 f))
+        ==> ring_mul f x1 (ring_pow f (ring_inv f z1) 2) =
+            ring_mul f x2 (ring_pow f (ring_inv f z2) 2)
+        ==> ring_mul f x1 (ring_pow f z2 2) =
+            ring_mul f x2 (ring_pow f z1 2) /\
+            ring_mul f y1 (ring_pow f z2 3) =
+            ring_mul f y2 (ring_pow f z1 3)
+        ==> weierstrass_of_jacobian f
+            (let v =
+                 ring_mul f (ring_of_num f 4)
+                 (ring_mul f x1 (ring_pow f y1 2))
+             and w =
+                 ring_add f
+                 (ring_mul f (ring_of_num f 3) (ring_pow f x1 2))
+                 (ring_mul f a (ring_pow f z1 4)) in
+             let x3 =
+                 ring_add f
+                 (ring_mul f (ring_neg f (ring_of_num f 2)) v)
+                 (ring_pow f w 2) in
+             x3,
+             ring_add f
+             (ring_mul f (ring_neg f (ring_of_num f 8))
+             (ring_pow f y1 4))
+             (ring_mul f (ring_sub f v x3) w),
+             ring_mul f (ring_of_num f 2) (ring_mul f y1 z1)) =
+            NONE [87]
+        proof
+          assume ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                   ring_mul f y2 (ring_pow f (ring_inv f z2) 3) /\
+                   ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                     ring_0 f)) [88];
+          assume ring_mul f x1 (ring_pow f (ring_inv f z1) 2) =
+                 ring_mul f x2 (ring_pow f (ring_inv f z2) 2) [89];
+          assume ring_mul f x1 (ring_pow f z2 2) =
+                 ring_mul f x2 (ring_pow f z1 2) /\
+                 ring_mul f y1 (ring_pow f z2 3) =
+                 ring_mul f y2 (ring_pow f z1 3) [90];
+          ~(ring_mul f (ring_of_num f 2) (ring_mul f y1 z1) = ring_0 f)
+          ==> SOME
+              (ring_div f
+               (ring_add f
+                (ring_mul f (ring_neg f (ring_of_num f 2))
+                (ring_mul f (ring_of_num f 4)
+                (ring_mul f x1 (ring_pow f y1 2))))
+               (ring_pow f
+                (ring_add f
+                 (ring_mul f (ring_of_num f 3) (ring_pow f x1 2))
+                (ring_mul f a (ring_pow f z1 4)))
+               2))
+               (ring_pow f
+                (ring_mul f (ring_of_num f 2) (ring_mul f y1 z1))
+               2),
+               ring_div f
+               (ring_add f
+                (ring_mul f (ring_neg f (ring_of_num f 8))
+                (ring_pow f y1 4))
+               (ring_mul f
+                (ring_sub f
+                 (ring_mul f (ring_of_num f 4)
+                 (ring_mul f x1 (ring_pow f y1 2)))
+                (ring_add f
+                 (ring_mul f (ring_neg f (ring_of_num f 2))
+                 (ring_mul f (ring_of_num f 4)
+                 (ring_mul f x1 (ring_pow f y1 2))))
+                (ring_pow f
+                 (ring_add f
+                  (ring_mul f (ring_of_num f 3) (ring_pow f x1 2))
+                 (ring_mul f a (ring_pow f z1 4)))
+                2)))
+               (ring_add f
+                (ring_mul f (ring_of_num f 3) (ring_pow f x1 2))
+               (ring_mul f a (ring_pow f z1 4)))))
+               (ring_pow f
+                (ring_mul f (ring_of_num f 2) (ring_mul f y1 z1))
+               3)) =
+              NONE [91]
+          proof
+            assume ~(ring_mul f (ring_of_num f 2) (ring_mul f y1 z1) =
+                     ring_0 f) [92];
+            ~(ring_mul f (ring_of_num f 2) (ring_mul f y1 z1) =
+              ring_0 f)
+            ==> ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                  ring_mul f y2 (ring_pow f (ring_inv f z2) 3)) \/
+                ring_mul f y1 (ring_pow f (ring_inv f z1) 3) = ring_0 f
+            ==> F [93]
+            proof
+              assume ~(ring_mul f (ring_of_num f 2) (ring_mul f y1 z1) =
+                       ring_0 f) [94];
+              assume ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                       ring_mul f y2 (ring_pow f (ring_inv f z2) 3)) \/
+                     ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                     ring_0 f [95];
+              ring_mul f y1 (ring_pow f z2 3) =
+              ring_mul f y2 (ring_pow f z1 3)
+              ==> ring_mul f x1 (ring_pow f z2 2) =
+                  ring_mul f x2 (ring_pow f z1 2)
+              ==> ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                    ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+              ==> F [96]
+              proof
+                assume ring_mul f y1 (ring_pow f z2 3) =
+                       ring_mul f y2 (ring_pow f z1 3) [97];
+                assume ring_mul f x1 (ring_pow f z2 2) =
+                       ring_mul f x2 (ring_pow f z1 2) [98];
+                assume ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                         ring_mul f y2 (ring_pow f (ring_inv f z2) 3)) [99];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (FIELD_TAC),14,13,12,11,10,9,8,7,6,5,4,26,25,89,94,99,98,97;
+              ring_mul f y1 (ring_pow f z2 3) =
+              ring_mul f y2 (ring_pow f z1 3)
+              ==> ring_mul f x1 (ring_pow f z2 2) =
+                  ring_mul f x2 (ring_pow f z1 2)
+              ==> ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                  ring_0 f
+              ==> F [100]
+              proof
+                assume ring_mul f y1 (ring_pow f z2 3) =
+                       ring_mul f y2 (ring_pow f z1 3) [101];
+                assume ring_mul f x1 (ring_pow f z2 2) =
+                       ring_mul f x2 (ring_pow f z1 2) [102];
+                assume ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                       ring_0 f [103];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (FIELD_TAC),14,13,12,11,10,9,8,7,6,5,4,26,25,89,94,103,102,101;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (REPEAT
+  (orelse_ (FIRST_X_ASSUM DISJ_CASES_TAC)
+     (FIRST_X_ASSUM (CONJUNCTS_THEN ASSUME_TAC)))),14,13,12,11,10,9,8,7,6,5,4,26,25,90,89,95,94,96,100;
+            F [104]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [DE_MORGAN_THM])),14,13,12,11,10,9,8,7,6,5,4,26,25,90,89,88,92,93;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [option_DISTINCT; option_INJ; PAIR_EQ]),14,13,12,11,10,9,8,7,6,5,4,26,25,90,89,88,92,104;
+          (if ring_mul f (ring_of_num f 2) (ring_mul f y1 z1) =
+              ring_0 f
+           then NONE
+           else SOME
+                (ring_div f
+                 (ring_add f
+                  (ring_mul f (ring_neg f (ring_of_num f 2))
+                  (ring_mul f (ring_of_num f 4)
+                  (ring_mul f x1 (ring_pow f y1 2))))
+                 (ring_pow f
+                  (ring_add f
+                   (ring_mul f (ring_of_num f 3) (ring_pow f x1 2))
+                  (ring_mul f a (ring_pow f z1 4)))
+                 2))
+                 (ring_pow f
+                  (ring_mul f (ring_of_num f 2) (ring_mul f y1 z1))
+                 2),
+                 ring_div f
+                 (ring_add f
+                  (ring_mul f (ring_neg f (ring_of_num f 8))
+                  (ring_pow f y1 4))
+                 (ring_mul f
+                  (ring_sub f
+                   (ring_mul f (ring_of_num f 4)
+                   (ring_mul f x1 (ring_pow f y1 2)))
+                  (ring_add f
+                   (ring_mul f (ring_neg f (ring_of_num f 2))
+                   (ring_mul f (ring_of_num f 4)
+                   (ring_mul f x1 (ring_pow f y1 2))))
+                  (ring_pow f
+                   (ring_add f
+                    (ring_mul f (ring_of_num f 3) (ring_pow f x1 2))
+                   (ring_mul f a (ring_pow f z1 4)))
+                  2)))
+                 (ring_add f
+                  (ring_mul f (ring_of_num f 3) (ring_pow f x1 2))
+                 (ring_mul f a (ring_pow f z1 4)))))
+                 (ring_pow f
+                  (ring_mul f (ring_of_num f 2) (ring_mul f y1 z1))
+                 3))) =
+          NONE [105]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPEAT (then_ COND_CASES_TAC (ASM_REWRITE_TAC []))),14,13,12,11,10,9,8,7,6,5,4,26,25,90,89,88,91;
+          weierstrass_of_jacobian f
+          (ring_add f
+           (ring_mul f (ring_neg f (ring_of_num f 2))
+           (ring_mul f (ring_of_num f 4)
+           (ring_mul f x1 (ring_pow f y1 2))))
+           (ring_pow f
+            (ring_add f
+             (ring_mul f (ring_of_num f 3) (ring_pow f x1 2))
+            (ring_mul f a (ring_pow f z1 4)))
+           2),
+           ring_add f
+           (ring_mul f (ring_neg f (ring_of_num f 8))
+           (ring_pow f y1 4))
+           (ring_mul f
+            (ring_sub f
+             (ring_mul f (ring_of_num f 4)
+             (ring_mul f x1 (ring_pow f y1 2)))
+            (ring_add f
+             (ring_mul f (ring_neg f (ring_of_num f 2))
+             (ring_mul f (ring_of_num f 4)
+             (ring_mul f x1 (ring_pow f y1 2))))
+            (ring_pow f
+             (ring_add f
+              (ring_mul f (ring_of_num f 3) (ring_pow f x1 2))
+             (ring_mul f a (ring_pow f z1 4)))
+            2)))
+           (ring_add f (ring_mul f (ring_of_num f 3) (ring_pow f x1 2))
+           (ring_mul f a (ring_pow f z1 4)))),
+           ring_mul f (ring_of_num f 2) (ring_mul f y1 z1)) =
+          NONE [106]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [weierstrass_of_jacobian]),14,13,12,11,10,9,8,7,6,5,4,26,25,90,89,88,105;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [LET_DEF; LET_END_DEF]),14,13,12,11,10,9,8,7,6,5,4,26,25,90,89,88,106;
+        ~(ring_mul f x1 (ring_pow f (ring_inv f z1) 2) =
+          ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+        ==> ring_mul f x1 (ring_pow f z2 2) =
+            ring_mul f x2 (ring_pow f z1 2) /\
+            ring_mul f y1 (ring_pow f z2 3) =
+            ring_mul f y2 (ring_pow f z1 3)
+        ==> weierstrass_of_jacobian f
+            (let v =
+                 ring_mul f (ring_of_num f 4)
+                 (ring_mul f x1 (ring_pow f y1 2))
+             and w =
+                 ring_add f
+                 (ring_mul f (ring_of_num f 3) (ring_pow f x1 2))
+                 (ring_mul f a (ring_pow f z1 4)) in
+             let x3 =
+                 ring_add f
+                 (ring_mul f (ring_neg f (ring_of_num f 2)) v)
+                 (ring_pow f w 2) in
+             x3,
+             ring_add f
+             (ring_mul f (ring_neg f (ring_of_num f 8))
+             (ring_pow f y1 4))
+             (ring_mul f (ring_sub f v x3) w),
+             ring_mul f (ring_of_num f 2) (ring_mul f y1 z1)) =
+            (let m =
+                 ring_mul f
+                 (ring_sub f
+                  (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+                 (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+                 (ring_inv f
+                 (ring_sub f
+                  (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                 (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))) in
+             let x3 =
+                 ring_sub f (ring_pow f m 2)
+                 (ring_add f
+                  (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+                 (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))) in
+             let y3 =
+                 ring_sub f
+                 (ring_mul f m
+                 (ring_sub f
+                  (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+                 x3))
+                 (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)) in
+             SOME (x3,y3)) [107]
+        proof
+          assume ~(ring_mul f x1 (ring_pow f (ring_inv f z1) 2) =
+                   ring_mul f x2 (ring_pow f (ring_inv f z2) 2)) [108];
+          assume ring_mul f x1 (ring_pow f z2 2) =
+                 ring_mul f x2 (ring_pow f z1 2) /\
+                 ring_mul f y1 (ring_pow f z2 3) =
+                 ring_mul f y2 (ring_pow f z1 3) [109];
+          ring_mul f (ring_of_num f 2) (ring_mul f y1 z1) = ring_0 f
+          ==> NONE =
+              SOME
+              (ring_sub f
+               (ring_pow f
+                (ring_mul f
+                 (ring_sub f
+                  (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+                 (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+                (ring_inv f
+                (ring_sub f
+                 (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+               2)
+               (ring_add f
+                (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+               (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))),
+               ring_sub f
+               (ring_mul f
+                (ring_mul f
+                 (ring_sub f
+                  (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+                 (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+                (ring_inv f
+                (ring_sub f
+                 (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+               (ring_sub f
+                (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+               (ring_sub f
+                (ring_pow f
+                 (ring_mul f
+                  (ring_sub f
+                   (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+                  (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+                 (ring_inv f
+                 (ring_sub f
+                  (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                 (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+                2)
+               (ring_add f
+                (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+               (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))))))
+               (ring_mul f y1 (ring_pow f (ring_inv f z1) 3))) [110]
+          proof
+            assume ring_mul f (ring_of_num f 2) (ring_mul f y1 z1) =
+                   ring_0 f [111];
+            ring_mul f y1 (ring_pow f z2 3) =
+            ring_mul f y2 (ring_pow f z1 3)
+            ==> ring_mul f x1 (ring_pow f z2 2) =
+                ring_mul f x2 (ring_pow f z1 2)
+            ==> F [112]
+            proof
+              assume ring_mul f y1 (ring_pow f z2 3) =
+                     ring_mul f y2 (ring_pow f z1 3) [113];
+              assume ring_mul f x1 (ring_pow f z2 2) =
+                     ring_mul f x2 (ring_pow f z1 2) [114];
+            qed
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (FIELD_TAC),14,13,12,11,10,9,8,7,6,5,4,26,25,108,111,114,113;
+            F [115]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPEAT
+  (orelse_ (FIRST_X_ASSUM DISJ_CASES_TAC)
+     (FIRST_X_ASSUM (CONJUNCTS_THEN ASSUME_TAC)))),14,13,12,11,10,9,8,7,6,5,4,26,25,109,108,111,112;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [option_DISTINCT; option_INJ; PAIR_EQ]),14,13,12,11,10,9,8,7,6,5,4,26,25,109,108,111,115;
+          ~(ring_mul f (ring_of_num f 2) (ring_mul f y1 z1) = ring_0 f)
+          ==> SOME
+              (ring_div f
+               (ring_add f
+                (ring_mul f (ring_neg f (ring_of_num f 2))
+                (ring_mul f (ring_of_num f 4)
+                (ring_mul f x1 (ring_pow f y1 2))))
+               (ring_pow f
+                (ring_add f
+                 (ring_mul f (ring_of_num f 3) (ring_pow f x1 2))
+                (ring_mul f a (ring_pow f z1 4)))
+               2))
+               (ring_pow f
+                (ring_mul f (ring_of_num f 2) (ring_mul f y1 z1))
+               2),
+               ring_div f
+               (ring_add f
+                (ring_mul f (ring_neg f (ring_of_num f 8))
+                (ring_pow f y1 4))
+               (ring_mul f
+                (ring_sub f
+                 (ring_mul f (ring_of_num f 4)
+                 (ring_mul f x1 (ring_pow f y1 2)))
+                (ring_add f
+                 (ring_mul f (ring_neg f (ring_of_num f 2))
+                 (ring_mul f (ring_of_num f 4)
+                 (ring_mul f x1 (ring_pow f y1 2))))
+                (ring_pow f
+                 (ring_add f
+                  (ring_mul f (ring_of_num f 3) (ring_pow f x1 2))
+                 (ring_mul f a (ring_pow f z1 4)))
+                2)))
+               (ring_add f
+                (ring_mul f (ring_of_num f 3) (ring_pow f x1 2))
+               (ring_mul f a (ring_pow f z1 4)))))
+               (ring_pow f
+                (ring_mul f (ring_of_num f 2) (ring_mul f y1 z1))
+               3)) =
+              SOME
+              (ring_sub f
+               (ring_pow f
+                (ring_mul f
+                 (ring_sub f
+                  (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+                 (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+                (ring_inv f
+                (ring_sub f
+                 (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+               2)
+               (ring_add f
+                (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+               (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))),
+               ring_sub f
+               (ring_mul f
+                (ring_mul f
+                 (ring_sub f
+                  (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+                 (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+                (ring_inv f
+                (ring_sub f
+                 (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+               (ring_sub f
+                (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+               (ring_sub f
+                (ring_pow f
+                 (ring_mul f
+                  (ring_sub f
+                   (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+                  (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+                 (ring_inv f
+                 (ring_sub f
+                  (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                 (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+                2)
+               (ring_add f
+                (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+               (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))))))
+               (ring_mul f y1 (ring_pow f (ring_inv f z1) 3))) [116]
+          proof
+            assume ~(ring_mul f (ring_of_num f 2) (ring_mul f y1 z1) =
+                     ring_0 f) [117];
+            ring_mul f y1 (ring_pow f z2 3) =
+            ring_mul f y2 (ring_pow f z1 3)
+            ==> ring_mul f x1 (ring_pow f z2 2) =
+                ring_mul f x2 (ring_pow f z1 2)
+            ==> ring_div f
+                (ring_add f
+                 (ring_mul f (ring_neg f (ring_of_num f 2))
+                 (ring_mul f (ring_of_num f 4)
+                 (ring_mul f x1 (ring_pow f y1 2))))
+                (ring_pow f
+                 (ring_add f
+                  (ring_mul f (ring_of_num f 3) (ring_pow f x1 2))
+                 (ring_mul f a (ring_pow f z1 4)))
+                2))
+                (ring_pow f
+                 (ring_mul f (ring_of_num f 2) (ring_mul f y1 z1))
+                2) =
+                ring_sub f
+                (ring_pow f
+                 (ring_mul f
+                  (ring_sub f
+                   (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+                  (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+                 (ring_inv f
+                 (ring_sub f
+                  (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                 (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+                2)
+                (ring_add f
+                 (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+                (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))) /\
+                ring_div f
+                (ring_add f
+                 (ring_mul f (ring_neg f (ring_of_num f 8))
+                 (ring_pow f y1 4))
+                (ring_mul f
+                 (ring_sub f
+                  (ring_mul f (ring_of_num f 4)
+                  (ring_mul f x1 (ring_pow f y1 2)))
+                 (ring_add f
+                  (ring_mul f (ring_neg f (ring_of_num f 2))
+                  (ring_mul f (ring_of_num f 4)
+                  (ring_mul f x1 (ring_pow f y1 2))))
+                 (ring_pow f
+                  (ring_add f
+                   (ring_mul f (ring_of_num f 3) (ring_pow f x1 2))
+                  (ring_mul f a (ring_pow f z1 4)))
+                 2)))
+                (ring_add f
+                 (ring_mul f (ring_of_num f 3) (ring_pow f x1 2))
+                (ring_mul f a (ring_pow f z1 4)))))
+                (ring_pow f
+                 (ring_mul f (ring_of_num f 2) (ring_mul f y1 z1))
+                3) =
+                ring_sub f
+                (ring_mul f
+                 (ring_mul f
+                  (ring_sub f
+                   (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+                  (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+                 (ring_inv f
+                 (ring_sub f
+                  (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                 (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+                (ring_sub f
+                 (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+                (ring_sub f
+                 (ring_pow f
+                  (ring_mul f
+                   (ring_sub f
+                    (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+                   (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+                  (ring_inv f
+                  (ring_sub f
+                   (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                  (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+                 2)
+                (ring_add f
+                 (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+                (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))))))
+                (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)) [118]
+            proof
+              assume ring_mul f y1 (ring_pow f z2 3) =
+                     ring_mul f y2 (ring_pow f z1 3) [119];
+              assume ring_mul f x1 (ring_pow f z2 2) =
+                     ring_mul f x2 (ring_pow f z1 2) [120];
+              !z'''''' z''''' z'''' z''' z'' z' z.
+                  z'''''' IN ring_carrier f
+                  ==> z''''' IN ring_carrier f
+                  ==> z'''' IN ring_carrier f
+                  ==> z''' IN ring_carrier f
+                  ==> z'' IN ring_carrier f
+                  ==> z' IN ring_carrier f
+                  ==> z IN ring_carrier f
+                  ==> ~num_divides (ring_char f) 4 [121]
+              proof
+                let z'''''' z''''' z'''' z''' z'' z' z be A;
+                assume z'''''' IN ring_carrier f [122];
+                assume z''''' IN ring_carrier f [123];
+                assume z'''' IN ring_carrier f [124];
+                assume z''' IN ring_carrier f [125];
+                assume z'' IN ring_carrier f [126];
+                assume z' IN ring_carrier f [127];
+                assume z IN ring_carrier f [128];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (NOT_RING_CHAR_DIVIDES_TAC),14,13,12,11,10,9,8,7,6,5,4,128,127,126,125,124,123,122;
+              !z''''''' z'''''' z''''' z'''' z''' z'' z' z.
+                  z''''''' IN ring_carrier f
+                  ==> z'''''' IN ring_carrier f
+                  ==> z''''' IN ring_carrier f
+                  ==> z'''' IN ring_carrier f
+                  ==> z''' IN ring_carrier f
+                  ==> z'' IN ring_carrier f
+                  ==> z' IN ring_carrier f
+                  ==> z IN ring_carrier f
+                  ==> ~num_divides (ring_char f) 4 [129]
+              proof
+                let z''''''' z'''''' z''''' z'''' z''' z'' z' z be A;
+                assume z''''''' IN ring_carrier f [130];
+                assume z'''''' IN ring_carrier f [131];
+                assume z''''' IN ring_carrier f [132];
+                assume z'''' IN ring_carrier f [133];
+                assume z''' IN ring_carrier f [134];
+                assume z'' IN ring_carrier f [135];
+                assume z' IN ring_carrier f [136];
+                assume z IN ring_carrier f [137];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (NOT_RING_CHAR_DIVIDES_TAC),14,13,12,11,10,9,8,7,6,5,4,137,136,135,134,133,132,131,130;
+              !z'''''' z''''' z'''' z''' z'' z' z.
+                  z'''''' IN ring_carrier f
+                  ==> z''''' IN ring_carrier f
+                  ==> z'''' IN ring_carrier f
+                  ==> z''' IN ring_carrier f
+                  ==> z'' IN ring_carrier f
+                  ==> z' IN ring_carrier f
+                  ==> z IN ring_carrier f
+                  ==> ~num_divides (ring_char f) 8 [138]
+              proof
+                let z'''''' z''''' z'''' z''' z'' z' z be A;
+                assume z'''''' IN ring_carrier f [139];
+                assume z''''' IN ring_carrier f [140];
+                assume z'''' IN ring_carrier f [141];
+                assume z''' IN ring_carrier f [142];
+                assume z'' IN ring_carrier f [143];
+                assume z' IN ring_carrier f [144];
+                assume z IN ring_carrier f [145];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (NOT_RING_CHAR_DIVIDES_TAC),14,13,12,11,10,9,8,7,6,5,4,145,144,143,142,141,140,139;
+              !z''''''' z'''''' z''''' z'''' z''' z'' z' z.
+                  z''''''' IN ring_carrier f
+                  ==> z'''''' IN ring_carrier f
+                  ==> z''''' IN ring_carrier f
+                  ==> z'''' IN ring_carrier f
+                  ==> z''' IN ring_carrier f
+                  ==> z'' IN ring_carrier f
+                  ==> z' IN ring_carrier f
+                  ==> z IN ring_carrier f
+                  ==> ~num_divides (ring_char f) 8 [146]
+              proof
+                let z''''''' z'''''' z''''' z'''' z''' z'' z' z be A;
+                assume z''''''' IN ring_carrier f [147];
+                assume z'''''' IN ring_carrier f [148];
+                assume z''''' IN ring_carrier f [149];
+                assume z'''' IN ring_carrier f [150];
+                assume z''' IN ring_carrier f [151];
+                assume z'' IN ring_carrier f [152];
+                assume z' IN ring_carrier f [153];
+                assume z IN ring_carrier f [154];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (NOT_RING_CHAR_DIVIDES_TAC),14,13,12,11,10,9,8,7,6,5,4,154,153,152,151,150,149,148,147;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 4 (FIELD_TAC),14,13,12,11,10,9,8,7,6,5,4,26,25,108,117,120,119,121,129,138,146;
+            ring_div f
+            (ring_add f
+             (ring_mul f (ring_neg f (ring_of_num f 2))
+             (ring_mul f (ring_of_num f 4)
+             (ring_mul f x1 (ring_pow f y1 2))))
+            (ring_pow f
+             (ring_add f
+              (ring_mul f (ring_of_num f 3) (ring_pow f x1 2))
+             (ring_mul f a (ring_pow f z1 4)))
+            2))
+            (ring_pow f
+             (ring_mul f (ring_of_num f 2) (ring_mul f y1 z1))
+            2) =
+            ring_sub f
+            (ring_pow f
+             (ring_mul f
+              (ring_sub f
+               (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+              (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+             (ring_inv f
+             (ring_sub f (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+             (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+            2)
+            (ring_add f (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+            (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))) /\
+            ring_div f
+            (ring_add f
+             (ring_mul f (ring_neg f (ring_of_num f 8))
+             (ring_pow f y1 4))
+            (ring_mul f
+             (ring_sub f
+              (ring_mul f (ring_of_num f 4)
+              (ring_mul f x1 (ring_pow f y1 2)))
+             (ring_add f
+              (ring_mul f (ring_neg f (ring_of_num f 2))
+              (ring_mul f (ring_of_num f 4)
+              (ring_mul f x1 (ring_pow f y1 2))))
+             (ring_pow f
+              (ring_add f
+               (ring_mul f (ring_of_num f 3) (ring_pow f x1 2))
+              (ring_mul f a (ring_pow f z1 4)))
+             2)))
+            (ring_add f
+             (ring_mul f (ring_of_num f 3) (ring_pow f x1 2))
+            (ring_mul f a (ring_pow f z1 4)))))
+            (ring_pow f
+             (ring_mul f (ring_of_num f 2) (ring_mul f y1 z1))
+            3) =
+            ring_sub f
+            (ring_mul f
+             (ring_mul f
+              (ring_sub f
+               (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+              (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+             (ring_inv f
+             (ring_sub f (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+             (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+            (ring_sub f (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+            (ring_sub f
+             (ring_pow f
+              (ring_mul f
+               (ring_sub f
+                (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+               (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+              (ring_inv f
+              (ring_sub f
+               (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+              (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+             2)
+            (ring_add f (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+            (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))))))
+            (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)) [155]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPEAT
+  (orelse_ (FIRST_X_ASSUM DISJ_CASES_TAC)
+     (FIRST_X_ASSUM (CONJUNCTS_THEN ASSUME_TAC)))),14,13,12,11,10,9,8,7,6,5,4,26,25,109,108,117,118;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [option_DISTINCT; option_INJ; PAIR_EQ]),14,13,12,11,10,9,8,7,6,5,4,26,25,109,108,117,155;
+          (if ring_mul f (ring_of_num f 2) (ring_mul f y1 z1) =
+              ring_0 f
+           then NONE
+           else SOME
+                (ring_div f
+                 (ring_add f
+                  (ring_mul f (ring_neg f (ring_of_num f 2))
+                  (ring_mul f (ring_of_num f 4)
+                  (ring_mul f x1 (ring_pow f y1 2))))
+                 (ring_pow f
+                  (ring_add f
+                   (ring_mul f (ring_of_num f 3) (ring_pow f x1 2))
+                  (ring_mul f a (ring_pow f z1 4)))
+                 2))
+                 (ring_pow f
+                  (ring_mul f (ring_of_num f 2) (ring_mul f y1 z1))
+                 2),
+                 ring_div f
+                 (ring_add f
+                  (ring_mul f (ring_neg f (ring_of_num f 8))
+                  (ring_pow f y1 4))
+                 (ring_mul f
+                  (ring_sub f
+                   (ring_mul f (ring_of_num f 4)
+                   (ring_mul f x1 (ring_pow f y1 2)))
+                  (ring_add f
+                   (ring_mul f (ring_neg f (ring_of_num f 2))
+                   (ring_mul f (ring_of_num f 4)
+                   (ring_mul f x1 (ring_pow f y1 2))))
+                  (ring_pow f
+                   (ring_add f
+                    (ring_mul f (ring_of_num f 3) (ring_pow f x1 2))
+                   (ring_mul f a (ring_pow f z1 4)))
+                  2)))
+                 (ring_add f
+                  (ring_mul f (ring_of_num f 3) (ring_pow f x1 2))
+                 (ring_mul f a (ring_pow f z1 4)))))
+                 (ring_pow f
+                  (ring_mul f (ring_of_num f 2) (ring_mul f y1 z1))
+                 3))) =
+          SOME
+          (ring_sub f
+           (ring_pow f
+            (ring_mul f
+             (ring_sub f (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+             (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+            (ring_inv f
+            (ring_sub f (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+            (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+           2)
+           (ring_add f (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+           (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))),
+           ring_sub f
+           (ring_mul f
+            (ring_mul f
+             (ring_sub f (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+             (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+            (ring_inv f
+            (ring_sub f (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+            (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+           (ring_sub f (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+           (ring_sub f
+            (ring_pow f
+             (ring_mul f
+              (ring_sub f
+               (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+              (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+             (ring_inv f
+             (ring_sub f (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+             (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+            2)
+           (ring_add f (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+           (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))))))
+           (ring_mul f y1 (ring_pow f (ring_inv f z1) 3))) [156]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (REPEAT (then_ COND_CASES_TAC (ASM_REWRITE_TAC []))),14,13,12,11,10,9,8,7,6,5,4,26,25,109,108,110,116;
+          weierstrass_of_jacobian f
+          (ring_add f
+           (ring_mul f (ring_neg f (ring_of_num f 2))
+           (ring_mul f (ring_of_num f 4)
+           (ring_mul f x1 (ring_pow f y1 2))))
+           (ring_pow f
+            (ring_add f
+             (ring_mul f (ring_of_num f 3) (ring_pow f x1 2))
+            (ring_mul f a (ring_pow f z1 4)))
+           2),
+           ring_add f
+           (ring_mul f (ring_neg f (ring_of_num f 8))
+           (ring_pow f y1 4))
+           (ring_mul f
+            (ring_sub f
+             (ring_mul f (ring_of_num f 4)
+             (ring_mul f x1 (ring_pow f y1 2)))
+            (ring_add f
+             (ring_mul f (ring_neg f (ring_of_num f 2))
+             (ring_mul f (ring_of_num f 4)
+             (ring_mul f x1 (ring_pow f y1 2))))
+            (ring_pow f
+             (ring_add f
+              (ring_mul f (ring_of_num f 3) (ring_pow f x1 2))
+             (ring_mul f a (ring_pow f z1 4)))
+            2)))
+           (ring_add f (ring_mul f (ring_of_num f 3) (ring_pow f x1 2))
+           (ring_mul f a (ring_pow f z1 4)))),
+           ring_mul f (ring_of_num f 2) (ring_mul f y1 z1)) =
+          SOME
+          (ring_sub f
+           (ring_pow f
+            (ring_mul f
+             (ring_sub f (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+             (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+            (ring_inv f
+            (ring_sub f (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+            (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+           2)
+           (ring_add f (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+           (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))),
+           ring_sub f
+           (ring_mul f
+            (ring_mul f
+             (ring_sub f (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+             (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+            (ring_inv f
+            (ring_sub f (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+            (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+           (ring_sub f (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+           (ring_sub f
+            (ring_pow f
+             (ring_mul f
+              (ring_sub f
+               (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+              (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+             (ring_inv f
+             (ring_sub f (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+             (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+            2)
+           (ring_add f (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+           (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))))))
+           (ring_mul f y1 (ring_pow f (ring_inv f z1) 3))) [157]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [weierstrass_of_jacobian]),14,13,12,11,10,9,8,7,6,5,4,26,25,109,108,156;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [LET_DEF; LET_END_DEF]),14,13,12,11,10,9,8,7,6,5,4,26,25,109,108,157;
+        ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+        ring_mul f y2 (ring_pow f (ring_inv f z2) 3) /\
+        ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) = ring_0 f)
+        ==> ring_mul f x1 (ring_pow f (ring_inv f z1) 2) =
+            ring_mul f x2 (ring_pow f (ring_inv f z2) 2)
+        ==> ring_mul f x1 (ring_pow f z2 2) =
+            ring_mul f x2 (ring_pow f z1 2) /\
+            ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+            ring_mul f y2 (ring_pow f z1 3)
+        ==> ~(ring_mul f x1 (ring_pow f z2 2) =
+              ring_mul f x2 (ring_pow f z1 2) /\
+              ring_mul f y1 (ring_pow f z2 3) =
+              ring_mul f y2 (ring_pow f z1 3))
+        ==> weierstrass_of_jacobian f (ring_1 f,ring_1 f,ring_0 f) =
+            (let m =
+                 ring_mul f
+                 (ring_add f
+                  (ring_mul f (ring_of_num f 3)
+                  (ring_pow f
+                   (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                  2))
+                 a)
+                 (ring_inv f
+                 (ring_mul f (ring_of_num f 2)
+                 (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))) in
+             let x3 =
+                 ring_sub f (ring_pow f m 2)
+                 (ring_mul f (ring_of_num f 2)
+                 (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))) in
+             let y3 =
+                 ring_sub f
+                 (ring_mul f m
+                 (ring_sub f
+                  (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                 x3))
+                 (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)) in
+             SOME (x3,y3)) [158]
+        proof
+          assume ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                 ring_mul f y2 (ring_pow f (ring_inv f z2) 3) /\
+                 ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                   ring_0 f) [159];
+          assume ring_mul f x1 (ring_pow f (ring_inv f z1) 2) =
+                 ring_mul f x2 (ring_pow f (ring_inv f z2) 2) [160];
+          assume ring_mul f x1 (ring_pow f z2 2) =
+                 ring_mul f x2 (ring_pow f z1 2) /\
+                 ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+                 ring_mul f y2 (ring_pow f z1 3) [161];
+          assume ~(ring_mul f x1 (ring_pow f z2 2) =
+                   ring_mul f x2 (ring_pow f z1 2) /\
+                   ring_mul f y1 (ring_pow f z2 3) =
+                   ring_mul f y2 (ring_pow f z1 3)) [162];
+          ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+          ring_mul f y2 (ring_pow f (ring_inv f z2) 3) /\
+          ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) = ring_0 f)
+          ==> ring_mul f x1 (ring_pow f (ring_inv f z1) 2) =
+              ring_mul f x2 (ring_pow f (ring_inv f z2) 2)
+          ==> ring_mul f x1 (ring_pow f z2 2) =
+              ring_mul f x2 (ring_pow f z1 2) /\
+              ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+              ring_mul f y2 (ring_pow f z1 3)
+          ==> ~(ring_mul f x1 (ring_pow f z2 2) =
+                ring_mul f x2 (ring_pow f z1 2)) \/
+              ~(ring_mul f y1 (ring_pow f z2 3) =
+                ring_mul f y2 (ring_pow f z1 3))
+          ==> F [163]
+          proof
+            assume ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                   ring_mul f y2 (ring_pow f (ring_inv f z2) 3) /\
+                   ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                     ring_0 f) [164];
+            assume ring_mul f x1 (ring_pow f (ring_inv f z1) 2) =
+                   ring_mul f x2 (ring_pow f (ring_inv f z2) 2) [165];
+            assume ring_mul f x1 (ring_pow f z2 2) =
+                   ring_mul f x2 (ring_pow f z1 2) /\
+                   ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+                   ring_mul f y2 (ring_pow f z1 3) [166];
+            assume ~(ring_mul f x1 (ring_pow f z2 2) =
+                     ring_mul f x2 (ring_pow f z1 2)) \/
+                   ~(ring_mul f y1 (ring_pow f z2 3) =
+                     ring_mul f y2 (ring_pow f z1 3)) [167];
+            ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+            ring_mul f y2 (ring_pow f z1 3)
+            ==> ring_mul f x1 (ring_pow f z2 2) =
+                ring_mul f x2 (ring_pow f z1 2)
+            ==> ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                  ring_0 f)
+            ==> ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                ring_mul f y2 (ring_pow f (ring_inv f z2) 3)
+            ==> ~(ring_mul f x1 (ring_pow f z2 2) =
+                  ring_mul f x2 (ring_pow f z1 2))
+            ==> F [168]
+            proof
+              assume ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+                     ring_mul f y2 (ring_pow f z1 3) [169];
+              assume ring_mul f x1 (ring_pow f z2 2) =
+                     ring_mul f x2 (ring_pow f z1 2) [170];
+              assume ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                       ring_0 f) [171];
+              assume ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                     ring_mul f y2 (ring_pow f (ring_inv f z2) 3) [172];
+              assume ~(ring_mul f x1 (ring_pow f z2 2) =
+                       ring_mul f x2 (ring_pow f z1 2)) [173];
+            qed
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (FIELD_TAC),14,13,12,11,10,9,8,7,6,5,4,26,25,165,173,172,171,170,169;
+            ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+            ring_mul f y2 (ring_pow f z1 3)
+            ==> ring_mul f x1 (ring_pow f z2 2) =
+                ring_mul f x2 (ring_pow f z1 2)
+            ==> ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                  ring_0 f)
+            ==> ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                ring_mul f y2 (ring_pow f (ring_inv f z2) 3)
+            ==> ~(ring_mul f y1 (ring_pow f z2 3) =
+                  ring_mul f y2 (ring_pow f z1 3))
+            ==> F [174]
+            proof
+              assume ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+                     ring_mul f y2 (ring_pow f z1 3) [175];
+              assume ring_mul f x1 (ring_pow f z2 2) =
+                     ring_mul f x2 (ring_pow f z1 2) [176];
+              assume ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                       ring_0 f) [177];
+              assume ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                     ring_mul f y2 (ring_pow f (ring_inv f z2) 3) [178];
+              assume ~(ring_mul f y1 (ring_pow f z2 3) =
+                       ring_mul f y2 (ring_pow f z1 3)) [179];
+              !z''''' z'''' z''' z'' z' z.
+                  z''''' IN ring_carrier f
+                  ==> z'''' IN ring_carrier f
+                  ==> z''' IN ring_carrier f
+                  ==> z'' IN ring_carrier f
+                  ==> z' IN ring_carrier f
+                  ==> z IN ring_carrier f
+                  ==> ~num_divides (ring_char f) 4 [180]
+              proof
+                let z''''' z'''' z''' z'' z' z be A;
+                assume z''''' IN ring_carrier f [181];
+                assume z'''' IN ring_carrier f [182];
+                assume z''' IN ring_carrier f [183];
+                assume z'' IN ring_carrier f [184];
+                assume z' IN ring_carrier f [185];
+                assume z IN ring_carrier f [186];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (NOT_RING_CHAR_DIVIDES_TAC),14,13,12,11,10,9,8,7,6,5,4,186,185,184,183,182,181;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIELD_TAC),14,13,12,11,10,9,8,7,6,5,4,26,25,165,179,178,177,176,175,180;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (REPEAT
+  (orelse_ (FIRST_X_ASSUM DISJ_CASES_TAC)
+     (FIRST_X_ASSUM (CONJUNCTS_THEN ASSUME_TAC)))),14,13,12,11,10,9,8,7,6,5,4,26,25,167,166,165,164,168,174;
+          F [187]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [DE_MORGAN_THM])),14,13,12,11,10,9,8,7,6,5,4,26,25,162,161,160,159,163;
+          NONE =
+          SOME
+          (ring_sub f
+           (ring_pow f
+            (ring_mul f
+             (ring_add f
+              (ring_mul f (ring_of_num f 3)
+              (ring_pow f
+               (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+              2))
+             a)
+            (ring_inv f
+            (ring_mul f (ring_of_num f 2)
+            (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+           2)
+           (ring_mul f (ring_of_num f 2)
+           (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))),
+           ring_sub f
+           (ring_mul f
+            (ring_mul f
+             (ring_add f
+              (ring_mul f (ring_of_num f 3)
+              (ring_pow f
+               (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+              2))
+             a)
+            (ring_inv f
+            (ring_mul f (ring_of_num f 2)
+            (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+           (ring_sub f (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+           (ring_sub f
+            (ring_pow f
+             (ring_mul f
+              (ring_add f
+               (ring_mul f (ring_of_num f 3)
+               (ring_pow f
+                (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+               2))
+              a)
+             (ring_inv f
+             (ring_mul f (ring_of_num f 2)
+             (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+            2)
+           (ring_mul f (ring_of_num f 2)
+           (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))))))
+           (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))) [188]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [option_DISTINCT; option_INJ; PAIR_EQ]),14,13,12,11,10,9,8,7,6,5,4,26,25,162,161,160,159,187;
+          weierstrass_of_jacobian f (ring_1 f,ring_1 f,ring_0 f) =
+          SOME
+          (ring_sub f
+           (ring_pow f
+            (ring_mul f
+             (ring_add f
+              (ring_mul f (ring_of_num f 3)
+              (ring_pow f
+               (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+              2))
+             a)
+            (ring_inv f
+            (ring_mul f (ring_of_num f 2)
+            (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+           2)
+           (ring_mul f (ring_of_num f 2)
+           (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))),
+           ring_sub f
+           (ring_mul f
+            (ring_mul f
+             (ring_add f
+              (ring_mul f (ring_of_num f 3)
+              (ring_pow f
+               (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+              2))
+             a)
+            (ring_inv f
+            (ring_mul f (ring_of_num f 2)
+            (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+           (ring_sub f (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+           (ring_sub f
+            (ring_pow f
+             (ring_mul f
+              (ring_add f
+               (ring_mul f (ring_of_num f 3)
+               (ring_pow f
+                (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+               2))
+              a)
+             (ring_inv f
+             (ring_mul f (ring_of_num f 2)
+             (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+            2)
+           (ring_mul f (ring_of_num f 2)
+           (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))))))
+           (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))) [189]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [weierstrass_of_jacobian]),14,13,12,11,10,9,8,7,6,5,4,26,25,162,161,160,159,188;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [LET_DEF; LET_END_DEF]),14,13,12,11,10,9,8,7,6,5,4,26,25,162,161,160,159,189;
+        ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+          ring_mul f y2 (ring_pow f (ring_inv f z2) 3) /\
+          ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) = ring_0 f))
+        ==> ring_mul f x1 (ring_pow f (ring_inv f z1) 2) =
+            ring_mul f x2 (ring_pow f (ring_inv f z2) 2)
+        ==> ring_mul f x1 (ring_pow f z2 2) =
+            ring_mul f x2 (ring_pow f z1 2) /\
+            ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+            ring_mul f y2 (ring_pow f z1 3)
+        ==> ~(ring_mul f x1 (ring_pow f z2 2) =
+              ring_mul f x2 (ring_pow f z1 2) /\
+              ring_mul f y1 (ring_pow f z2 3) =
+              ring_mul f y2 (ring_pow f z1 3))
+        ==> weierstrass_of_jacobian f (ring_1 f,ring_1 f,ring_0 f) =
+            NONE [190]
+        proof
+          assume ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                   ring_mul f y2 (ring_pow f (ring_inv f z2) 3) /\
+                   ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                     ring_0 f)) [191];
+          assume ring_mul f x1 (ring_pow f (ring_inv f z1) 2) =
+                 ring_mul f x2 (ring_pow f (ring_inv f z2) 2) [192];
+          assume ring_mul f x1 (ring_pow f z2 2) =
+                 ring_mul f x2 (ring_pow f z1 2) /\
+                 ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+                 ring_mul f y2 (ring_pow f z1 3) [193];
+          assume ~(ring_mul f x1 (ring_pow f z2 2) =
+                   ring_mul f x2 (ring_pow f z1 2) /\
+                   ring_mul f y1 (ring_pow f z2 3) =
+                   ring_mul f y2 (ring_pow f z1 3)) [194];
+        qed
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [weierstrass_of_jacobian]),14,13,12,11,10,9,8,7,6,5,4,26,25,194,193,192,191;
+        ~(ring_mul f x1 (ring_pow f (ring_inv f z1) 2) =
+          ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+        ==> ring_mul f x1 (ring_pow f z2 2) =
+            ring_mul f x2 (ring_pow f z1 2) /\
+            ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+            ring_mul f y2 (ring_pow f z1 3)
+        ==> ~(ring_mul f x1 (ring_pow f z2 2) =
+              ring_mul f x2 (ring_pow f z1 2) /\
+              ring_mul f y1 (ring_pow f z2 3) =
+              ring_mul f y2 (ring_pow f z1 3))
+        ==> weierstrass_of_jacobian f (ring_1 f,ring_1 f,ring_0 f) =
+            (let m =
+                 ring_mul f
+                 (ring_sub f
+                  (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+                 (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+                 (ring_inv f
+                 (ring_sub f
+                  (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                 (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))) in
+             let x3 =
+                 ring_sub f (ring_pow f m 2)
+                 (ring_add f
+                  (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+                 (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))) in
+             let y3 =
+                 ring_sub f
+                 (ring_mul f m
+                 (ring_sub f
+                  (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+                 x3))
+                 (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)) in
+             SOME (x3,y3)) [195]
+        proof
+          assume ~(ring_mul f x1 (ring_pow f (ring_inv f z1) 2) =
+                   ring_mul f x2 (ring_pow f (ring_inv f z2) 2)) [196];
+          assume ring_mul f x1 (ring_pow f z2 2) =
+                 ring_mul f x2 (ring_pow f z1 2) /\
+                 ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+                 ring_mul f y2 (ring_pow f z1 3) [197];
+          assume ~(ring_mul f x1 (ring_pow f z2 2) =
+                   ring_mul f x2 (ring_pow f z1 2) /\
+                   ring_mul f y1 (ring_pow f z2 3) =
+                   ring_mul f y2 (ring_pow f z1 3)) [198];
+          ~(ring_mul f x1 (ring_pow f (ring_inv f z1) 2) =
+            ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+          ==> ring_mul f x1 (ring_pow f z2 2) =
+              ring_mul f x2 (ring_pow f z1 2) /\
+              ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+              ring_mul f y2 (ring_pow f z1 3)
+          ==> ~(ring_mul f x1 (ring_pow f z2 2) =
+                ring_mul f x2 (ring_pow f z1 2)) \/
+              ~(ring_mul f y1 (ring_pow f z2 3) =
+                ring_mul f y2 (ring_pow f z1 3))
+          ==> F [199]
+          proof
+            assume ~(ring_mul f x1 (ring_pow f (ring_inv f z1) 2) =
+                     ring_mul f x2 (ring_pow f (ring_inv f z2) 2)) [200];
+            assume ring_mul f x1 (ring_pow f z2 2) =
+                   ring_mul f x2 (ring_pow f z1 2) /\
+                   ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+                   ring_mul f y2 (ring_pow f z1 3) [201];
+            assume ~(ring_mul f x1 (ring_pow f z2 2) =
+                     ring_mul f x2 (ring_pow f z1 2)) \/
+                   ~(ring_mul f y1 (ring_pow f z2 3) =
+                     ring_mul f y2 (ring_pow f z1 3)) [202];
+            ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+            ring_mul f y2 (ring_pow f z1 3)
+            ==> ring_mul f x1 (ring_pow f z2 2) =
+                ring_mul f x2 (ring_pow f z1 2)
+            ==> ~(ring_mul f x1 (ring_pow f z2 2) =
+                  ring_mul f x2 (ring_pow f z1 2))
+            ==> F [203]
+            proof
+              assume ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+                     ring_mul f y2 (ring_pow f z1 3) [204];
+              assume ring_mul f x1 (ring_pow f z2 2) =
+                     ring_mul f x2 (ring_pow f z1 2) [205];
+              assume ~(ring_mul f x1 (ring_pow f z2 2) =
+                       ring_mul f x2 (ring_pow f z1 2)) [206];
+            qed
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (FIELD_TAC),14,13,12,11,10,9,8,7,6,5,4,26,25,200,206,205,204;
+            ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+            ring_mul f y2 (ring_pow f z1 3)
+            ==> ring_mul f x1 (ring_pow f z2 2) =
+                ring_mul f x2 (ring_pow f z1 2)
+            ==> ~(ring_mul f y1 (ring_pow f z2 3) =
+                  ring_mul f y2 (ring_pow f z1 3))
+            ==> F [207]
+            proof
+              assume ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+                     ring_mul f y2 (ring_pow f z1 3) [208];
+              assume ring_mul f x1 (ring_pow f z2 2) =
+                     ring_mul f x2 (ring_pow f z1 2) [209];
+              assume ~(ring_mul f y1 (ring_pow f z2 3) =
+                       ring_mul f y2 (ring_pow f z1 3)) [210];
+            qed
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (FIELD_TAC),14,13,12,11,10,9,8,7,6,5,4,26,25,200,210,209,208;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (REPEAT
+  (orelse_ (FIRST_X_ASSUM DISJ_CASES_TAC)
+     (FIRST_X_ASSUM (CONJUNCTS_THEN ASSUME_TAC)))),14,13,12,11,10,9,8,7,6,5,4,26,25,202,201,200,203,207;
+          F [211]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [DE_MORGAN_THM])),14,13,12,11,10,9,8,7,6,5,4,26,25,198,197,196,199;
+          NONE =
+          SOME
+          (ring_sub f
+           (ring_pow f
+            (ring_mul f
+             (ring_sub f (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+             (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+            (ring_inv f
+            (ring_sub f (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+            (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+           2)
+           (ring_add f (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+           (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))),
+           ring_sub f
+           (ring_mul f
+            (ring_mul f
+             (ring_sub f (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+             (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+            (ring_inv f
+            (ring_sub f (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+            (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+           (ring_sub f (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+           (ring_sub f
+            (ring_pow f
+             (ring_mul f
+              (ring_sub f
+               (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+              (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+             (ring_inv f
+             (ring_sub f (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+             (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+            2)
+           (ring_add f (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+           (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))))))
+           (ring_mul f y1 (ring_pow f (ring_inv f z1) 3))) [212]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [option_DISTINCT; option_INJ; PAIR_EQ]),14,13,12,11,10,9,8,7,6,5,4,26,25,198,197,196,211;
+          weierstrass_of_jacobian f (ring_1 f,ring_1 f,ring_0 f) =
+          SOME
+          (ring_sub f
+           (ring_pow f
+            (ring_mul f
+             (ring_sub f (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+             (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+            (ring_inv f
+            (ring_sub f (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+            (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+           2)
+           (ring_add f (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+           (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))),
+           ring_sub f
+           (ring_mul f
+            (ring_mul f
+             (ring_sub f (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+             (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+            (ring_inv f
+            (ring_sub f (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+            (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+           (ring_sub f (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+           (ring_sub f
+            (ring_pow f
+             (ring_mul f
+              (ring_sub f
+               (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+              (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+             (ring_inv f
+             (ring_sub f (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+             (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+            2)
+           (ring_add f (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+           (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))))))
+           (ring_mul f y1 (ring_pow f (ring_inv f z1) 3))) [213]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [weierstrass_of_jacobian]),14,13,12,11,10,9,8,7,6,5,4,26,25,198,197,196,212;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [LET_DEF; LET_END_DEF]),14,13,12,11,10,9,8,7,6,5,4,26,25,198,197,196,213;
+        ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+        ring_mul f y2 (ring_pow f (ring_inv f z2) 3) /\
+        ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) = ring_0 f)
+        ==> ring_mul f x1 (ring_pow f (ring_inv f z1) 2) =
+            ring_mul f x2 (ring_pow f (ring_inv f z2) 2)
+        ==> ~(ring_mul f x1 (ring_pow f z2 2) =
+              ring_mul f x2 (ring_pow f z1 2) /\
+              ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+              ring_mul f y2 (ring_pow f z1 3))
+        ==> ~(ring_mul f x1 (ring_pow f z2 2) =
+              ring_mul f x2 (ring_pow f z1 2) /\
+              ring_mul f y1 (ring_pow f z2 3) =
+              ring_mul f y2 (ring_pow f z1 3))
+        ==> weierstrass_of_jacobian f
+            (let r = ring_mul f x1 (ring_pow f z2 2)
+             and s = ring_mul f x2 (ring_pow f z1 2)
+             and t = ring_mul f y1 (ring_pow f z2 3)
+             and u = ring_mul f y2 (ring_pow f z1 3) in
+             let v = ring_sub f s r
+             and w = ring_sub f u t in
+             let x3 =
+                 ring_add f
+                 (ring_sub f (ring_neg f (ring_pow f v 3))
+                 (ring_mul f (ring_of_num f 2)
+                 (ring_mul f r (ring_pow f v 2))))
+                 (ring_pow f w 2) in
+             x3,
+             ring_add f (ring_mul f (ring_neg f t) (ring_pow f v 3))
+             (ring_mul f
+              (ring_sub f (ring_mul f r (ring_pow f v 2)) x3)
+             w),
+             ring_mul f v (ring_mul f z1 z2)) =
+            (let m =
+                 ring_mul f
+                 (ring_add f
+                  (ring_mul f (ring_of_num f 3)
+                  (ring_pow f
+                   (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                  2))
+                 a)
+                 (ring_inv f
+                 (ring_mul f (ring_of_num f 2)
+                 (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))) in
+             let x3 =
+                 ring_sub f (ring_pow f m 2)
+                 (ring_mul f (ring_of_num f 2)
+                 (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))) in
+             let y3 =
+                 ring_sub f
+                 (ring_mul f m
+                 (ring_sub f
+                  (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                 x3))
+                 (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)) in
+             SOME (x3,y3)) [214]
+        proof
+          assume ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                 ring_mul f y2 (ring_pow f (ring_inv f z2) 3) /\
+                 ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                   ring_0 f) [215];
+          assume ring_mul f x1 (ring_pow f (ring_inv f z1) 2) =
+                 ring_mul f x2 (ring_pow f (ring_inv f z2) 2) [216];
+          assume ~(ring_mul f x1 (ring_pow f z2 2) =
+                   ring_mul f x2 (ring_pow f z1 2) /\
+                   ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+                   ring_mul f y2 (ring_pow f z1 3)) [217];
+          assume ~(ring_mul f x1 (ring_pow f z2 2) =
+                   ring_mul f x2 (ring_pow f z1 2) /\
+                   ring_mul f y1 (ring_pow f z2 3) =
+                   ring_mul f y2 (ring_pow f z1 3)) [218];
+          ring_mul f
+          (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+          (ring_mul f x1 (ring_pow f z2 2)))
+          (ring_mul f z1 z2) =
+          ring_0 f
+          ==> NONE =
+              SOME
+              (ring_sub f
+               (ring_pow f
+                (ring_mul f
+                 (ring_add f
+                  (ring_mul f (ring_of_num f 3)
+                  (ring_pow f
+                   (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                  2))
+                 a)
+                (ring_inv f
+                (ring_mul f (ring_of_num f 2)
+                (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+               2)
+               (ring_mul f (ring_of_num f 2)
+               (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))),
+               ring_sub f
+               (ring_mul f
+                (ring_mul f
+                 (ring_add f
+                  (ring_mul f (ring_of_num f 3)
+                  (ring_pow f
+                   (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                  2))
+                 a)
+                (ring_inv f
+                (ring_mul f (ring_of_num f 2)
+                (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+               (ring_sub f
+                (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+               (ring_sub f
+                (ring_pow f
+                 (ring_mul f
+                  (ring_add f
+                   (ring_mul f (ring_of_num f 3)
+                   (ring_pow f
+                    (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                   2))
+                  a)
+                 (ring_inv f
+                 (ring_mul f (ring_of_num f 2)
+                 (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+                2)
+               (ring_mul f (ring_of_num f 2)
+               (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))))))
+               (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))) [219]
+          proof
+            assume ring_mul f
+                   (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                   (ring_mul f x1 (ring_pow f z2 2)))
+                   (ring_mul f z1 z2) =
+                   ring_0 f [220];
+            ring_mul f
+            (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+            (ring_mul f x1 (ring_pow f z2 2)))
+            (ring_mul f z1 z2) =
+            ring_0 f
+            ==> ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                ring_mul f y2 (ring_pow f (ring_inv f z2) 3) /\
+                ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                  ring_0 f)
+            ==> ring_mul f x1 (ring_pow f (ring_inv f z1) 2) =
+                ring_mul f x2 (ring_pow f (ring_inv f z2) 2)
+            ==> ~(ring_mul f x1 (ring_pow f z2 2) =
+                  ring_mul f x2 (ring_pow f z1 2)) \/
+                ~(ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+                  ring_mul f y2 (ring_pow f z1 3))
+            ==> ~(ring_mul f x1 (ring_pow f z2 2) =
+                  ring_mul f x2 (ring_pow f z1 2)) \/
+                ~(ring_mul f y1 (ring_pow f z2 3) =
+                  ring_mul f y2 (ring_pow f z1 3))
+            ==> F [221]
+            proof
+              assume ring_mul f
+                     (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                     (ring_mul f x1 (ring_pow f z2 2)))
+                     (ring_mul f z1 z2) =
+                     ring_0 f [222];
+              assume ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                     ring_mul f y2 (ring_pow f (ring_inv f z2) 3) /\
+                     ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                       ring_0 f) [223];
+              assume ring_mul f x1 (ring_pow f (ring_inv f z1) 2) =
+                     ring_mul f x2 (ring_pow f (ring_inv f z2) 2) [224];
+              assume ~(ring_mul f x1 (ring_pow f z2 2) =
+                       ring_mul f x2 (ring_pow f z1 2)) \/
+                     ~(ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+                       ring_mul f y2 (ring_pow f z1 3)) [225];
+              assume ~(ring_mul f x1 (ring_pow f z2 2) =
+                       ring_mul f x2 (ring_pow f z1 2)) \/
+                     ~(ring_mul f y1 (ring_pow f z2 3) =
+                       ring_mul f y2 (ring_pow f z1 3)) [226];
+              ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                ring_0 f)
+              ==> ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                  ring_mul f y2 (ring_pow f (ring_inv f z2) 3)
+              ==> ~(ring_mul f x1 (ring_pow f z2 2) =
+                    ring_mul f x2 (ring_pow f z1 2))
+              ==> ~(ring_mul f x1 (ring_pow f z2 2) =
+                    ring_mul f x2 (ring_pow f z1 2))
+              ==> F [227]
+              proof
+                assume ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                         ring_0 f) [228];
+                assume ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                       ring_mul f y2 (ring_pow f (ring_inv f z2) 3) [229];
+                assume ~(ring_mul f x1 (ring_pow f z2 2) =
+                         ring_mul f x2 (ring_pow f z1 2)) [230];
+                assume ~(ring_mul f x1 (ring_pow f z2 2) =
+                         ring_mul f x2 (ring_pow f z1 2)) [231];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (FIELD_TAC),14,13,12,11,10,9,8,7,6,5,4,26,25,224,222,231,231,229,228;
+              ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                ring_0 f)
+              ==> ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                  ring_mul f y2 (ring_pow f (ring_inv f z2) 3)
+              ==> ~(ring_mul f y1 (ring_pow f z2 3) =
+                    ring_mul f y2 (ring_pow f z1 3))
+              ==> ~(ring_mul f x1 (ring_pow f z2 2) =
+                    ring_mul f x2 (ring_pow f z1 2))
+              ==> F [232]
+              proof
+                assume ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                         ring_0 f) [233];
+                assume ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                       ring_mul f y2 (ring_pow f (ring_inv f z2) 3) [234];
+                assume ~(ring_mul f y1 (ring_pow f z2 3) =
+                         ring_mul f y2 (ring_pow f z1 3)) [235];
+                assume ~(ring_mul f x1 (ring_pow f z2 2) =
+                         ring_mul f x2 (ring_pow f z1 2)) [236];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (FIELD_TAC),14,13,12,11,10,9,8,7,6,5,4,26,25,224,222,236,235,234,233;
+              ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                ring_0 f)
+              ==> ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                  ring_mul f y2 (ring_pow f (ring_inv f z2) 3)
+              ==> ~(ring_mul f x1 (ring_pow f z2 2) =
+                    ring_mul f x2 (ring_pow f z1 2))
+              ==> ~(ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+                    ring_mul f y2 (ring_pow f z1 3))
+              ==> F [237]
+              proof
+                assume ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                         ring_0 f) [238];
+                assume ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                       ring_mul f y2 (ring_pow f (ring_inv f z2) 3) [239];
+                assume ~(ring_mul f x1 (ring_pow f z2 2) =
+                         ring_mul f x2 (ring_pow f z1 2)) [240];
+                assume ~(ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+                         ring_mul f y2 (ring_pow f z1 3)) [241];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (FIELD_TAC),14,13,12,11,10,9,8,7,6,5,4,26,25,224,222,241,240,239,238;
+              ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                ring_0 f)
+              ==> ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                  ring_mul f y2 (ring_pow f (ring_inv f z2) 3)
+              ==> ~(ring_mul f y1 (ring_pow f z2 3) =
+                    ring_mul f y2 (ring_pow f z1 3))
+              ==> ~(ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+                    ring_mul f y2 (ring_pow f z1 3))
+              ==> F [242]
+              proof
+                assume ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                         ring_0 f) [243];
+                assume ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                       ring_mul f y2 (ring_pow f (ring_inv f z2) 3) [244];
+                assume ~(ring_mul f y1 (ring_pow f z2 3) =
+                         ring_mul f y2 (ring_pow f z1 3)) [245];
+                assume ~(ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+                         ring_mul f y2 (ring_pow f z1 3)) [246];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (FIELD_TAC),14,13,12,11,10,9,8,7,6,5,4,26,25,224,222,246,245,244,243;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 4 (REPEAT
+  (orelse_ (FIRST_X_ASSUM DISJ_CASES_TAC)
+     (FIRST_X_ASSUM (CONJUNCTS_THEN ASSUME_TAC)))),14,13,12,11,10,9,8,7,6,5,4,26,25,226,225,224,223,222,227,232,237,242;
+            F [247]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [DE_MORGAN_THM])),14,13,12,11,10,9,8,7,6,5,4,26,25,218,217,216,215,220,221;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [option_DISTINCT; option_INJ; PAIR_EQ]),14,13,12,11,10,9,8,7,6,5,4,26,25,218,217,216,215,220,247;
+          ~(ring_mul f
+            (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+            (ring_mul f x1 (ring_pow f z2 2)))
+            (ring_mul f z1 z2) =
+            ring_0 f)
+          ==> SOME
+              (ring_div f
+               (ring_add f
+                (ring_sub f
+                 (ring_neg f
+                 (ring_pow f
+                  (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                  (ring_mul f x1 (ring_pow f z2 2)))
+                 3))
+                (ring_mul f (ring_of_num f 2)
+                (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+                (ring_pow f
+                 (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                 (ring_mul f x1 (ring_pow f z2 2)))
+                2))))
+               (ring_pow f
+                (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+                (ring_mul f y1 (ring_pow f z2 3)))
+               2))
+               (ring_pow f
+                (ring_mul f
+                 (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                 (ring_mul f x1 (ring_pow f z2 2)))
+                (ring_mul f z1 z2))
+               2),
+               ring_div f
+               (ring_add f
+                (ring_mul f
+                 (ring_neg f (ring_mul f y1 (ring_pow f z2 3)))
+                (ring_pow f
+                 (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                 (ring_mul f x1 (ring_pow f z2 2)))
+                3))
+               (ring_mul f
+                (ring_sub f
+                 (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+                 (ring_pow f
+                  (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                  (ring_mul f x1 (ring_pow f z2 2)))
+                 2))
+                (ring_add f
+                 (ring_sub f
+                  (ring_neg f
+                  (ring_pow f
+                   (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                   (ring_mul f x1 (ring_pow f z2 2)))
+                  3))
+                 (ring_mul f (ring_of_num f 2)
+                 (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+                 (ring_pow f
+                  (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                  (ring_mul f x1 (ring_pow f z2 2)))
+                 2))))
+                (ring_pow f
+                 (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+                 (ring_mul f y1 (ring_pow f z2 3)))
+                2)))
+               (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+               (ring_mul f y1 (ring_pow f z2 3)))))
+               (ring_pow f
+                (ring_mul f
+                 (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                 (ring_mul f x1 (ring_pow f z2 2)))
+                (ring_mul f z1 z2))
+               3)) =
+              SOME
+              (ring_sub f
+               (ring_pow f
+                (ring_mul f
+                 (ring_add f
+                  (ring_mul f (ring_of_num f 3)
+                  (ring_pow f
+                   (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                  2))
+                 a)
+                (ring_inv f
+                (ring_mul f (ring_of_num f 2)
+                (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+               2)
+               (ring_mul f (ring_of_num f 2)
+               (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))),
+               ring_sub f
+               (ring_mul f
+                (ring_mul f
+                 (ring_add f
+                  (ring_mul f (ring_of_num f 3)
+                  (ring_pow f
+                   (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                  2))
+                 a)
+                (ring_inv f
+                (ring_mul f (ring_of_num f 2)
+                (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+               (ring_sub f
+                (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+               (ring_sub f
+                (ring_pow f
+                 (ring_mul f
+                  (ring_add f
+                   (ring_mul f (ring_of_num f 3)
+                   (ring_pow f
+                    (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                   2))
+                  a)
+                 (ring_inv f
+                 (ring_mul f (ring_of_num f 2)
+                 (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+                2)
+               (ring_mul f (ring_of_num f 2)
+               (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))))))
+               (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))) [248]
+          proof
+            assume ~(ring_mul f
+                     (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                     (ring_mul f x1 (ring_pow f z2 2)))
+                     (ring_mul f z1 z2) =
+                     ring_0 f) [249];
+            ~(ring_mul f
+              (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+              (ring_mul f x1 (ring_pow f z2 2)))
+              (ring_mul f z1 z2) =
+              ring_0 f)
+            ==> ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                ring_mul f y2 (ring_pow f (ring_inv f z2) 3) /\
+                ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                  ring_0 f)
+            ==> ring_mul f x1 (ring_pow f (ring_inv f z1) 2) =
+                ring_mul f x2 (ring_pow f (ring_inv f z2) 2)
+            ==> ~(ring_mul f x1 (ring_pow f z2 2) =
+                  ring_mul f x2 (ring_pow f z1 2)) \/
+                ~(ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+                  ring_mul f y2 (ring_pow f z1 3))
+            ==> ~(ring_mul f x1 (ring_pow f z2 2) =
+                  ring_mul f x2 (ring_pow f z1 2)) \/
+                ~(ring_mul f y1 (ring_pow f z2 3) =
+                  ring_mul f y2 (ring_pow f z1 3))
+            ==> ring_div f
+                (ring_add f
+                 (ring_sub f
+                  (ring_neg f
+                  (ring_pow f
+                   (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                   (ring_mul f x1 (ring_pow f z2 2)))
+                  3))
+                 (ring_mul f (ring_of_num f 2)
+                 (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+                 (ring_pow f
+                  (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                  (ring_mul f x1 (ring_pow f z2 2)))
+                 2))))
+                (ring_pow f
+                 (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+                 (ring_mul f y1 (ring_pow f z2 3)))
+                2))
+                (ring_pow f
+                 (ring_mul f
+                  (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                  (ring_mul f x1 (ring_pow f z2 2)))
+                 (ring_mul f z1 z2))
+                2) =
+                ring_sub f
+                (ring_pow f
+                 (ring_mul f
+                  (ring_add f
+                   (ring_mul f (ring_of_num f 3)
+                   (ring_pow f
+                    (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                   2))
+                  a)
+                 (ring_inv f
+                 (ring_mul f (ring_of_num f 2)
+                 (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+                2)
+                (ring_mul f (ring_of_num f 2)
+                (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))) /\
+                ring_div f
+                (ring_add f
+                 (ring_mul f
+                  (ring_neg f (ring_mul f y1 (ring_pow f z2 3)))
+                 (ring_pow f
+                  (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                  (ring_mul f x1 (ring_pow f z2 2)))
+                 3))
+                (ring_mul f
+                 (ring_sub f
+                  (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+                  (ring_pow f
+                   (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                   (ring_mul f x1 (ring_pow f z2 2)))
+                  2))
+                 (ring_add f
+                  (ring_sub f
+                   (ring_neg f
+                   (ring_pow f
+                    (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                    (ring_mul f x1 (ring_pow f z2 2)))
+                   3))
+                  (ring_mul f (ring_of_num f 2)
+                  (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+                  (ring_pow f
+                   (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                   (ring_mul f x1 (ring_pow f z2 2)))
+                  2))))
+                 (ring_pow f
+                  (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+                  (ring_mul f y1 (ring_pow f z2 3)))
+                 2)))
+                (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+                (ring_mul f y1 (ring_pow f z2 3)))))
+                (ring_pow f
+                 (ring_mul f
+                  (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                  (ring_mul f x1 (ring_pow f z2 2)))
+                 (ring_mul f z1 z2))
+                3) =
+                ring_sub f
+                (ring_mul f
+                 (ring_mul f
+                  (ring_add f
+                   (ring_mul f (ring_of_num f 3)
+                   (ring_pow f
+                    (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                   2))
+                  a)
+                 (ring_inv f
+                 (ring_mul f (ring_of_num f 2)
+                 (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+                (ring_sub f
+                 (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                (ring_sub f
+                 (ring_pow f
+                  (ring_mul f
+                   (ring_add f
+                    (ring_mul f (ring_of_num f 3)
+                    (ring_pow f
+                     (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                    2))
+                   a)
+                  (ring_inv f
+                  (ring_mul f (ring_of_num f 2)
+                  (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+                 2)
+                (ring_mul f (ring_of_num f 2)
+                (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))))))
+                (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)) [250]
+            proof
+              assume ~(ring_mul f
+                       (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                       (ring_mul f x1 (ring_pow f z2 2)))
+                       (ring_mul f z1 z2) =
+                       ring_0 f) [251];
+              assume ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                     ring_mul f y2 (ring_pow f (ring_inv f z2) 3) /\
+                     ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                       ring_0 f) [252];
+              assume ring_mul f x1 (ring_pow f (ring_inv f z1) 2) =
+                     ring_mul f x2 (ring_pow f (ring_inv f z2) 2) [253];
+              assume ~(ring_mul f x1 (ring_pow f z2 2) =
+                       ring_mul f x2 (ring_pow f z1 2)) \/
+                     ~(ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+                       ring_mul f y2 (ring_pow f z1 3)) [254];
+              assume ~(ring_mul f x1 (ring_pow f z2 2) =
+                       ring_mul f x2 (ring_pow f z1 2)) \/
+                     ~(ring_mul f y1 (ring_pow f z2 3) =
+                       ring_mul f y2 (ring_pow f z1 3)) [255];
+              ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                ring_0 f)
+              ==> ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                  ring_mul f y2 (ring_pow f (ring_inv f z2) 3)
+              ==> ~(ring_mul f x1 (ring_pow f z2 2) =
+                    ring_mul f x2 (ring_pow f z1 2))
+              ==> ~(ring_mul f x1 (ring_pow f z2 2) =
+                    ring_mul f x2 (ring_pow f z1 2))
+              ==> ring_div f
+                  (ring_add f
+                   (ring_sub f
+                    (ring_neg f
+                    (ring_pow f
+                     (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                     (ring_mul f x1 (ring_pow f z2 2)))
+                    3))
+                   (ring_mul f (ring_of_num f 2)
+                   (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+                   (ring_pow f
+                    (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                    (ring_mul f x1 (ring_pow f z2 2)))
+                   2))))
+                  (ring_pow f
+                   (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+                   (ring_mul f y1 (ring_pow f z2 3)))
+                  2))
+                  (ring_pow f
+                   (ring_mul f
+                    (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                    (ring_mul f x1 (ring_pow f z2 2)))
+                   (ring_mul f z1 z2))
+                  2) =
+                  ring_sub f
+                  (ring_pow f
+                   (ring_mul f
+                    (ring_add f
+                     (ring_mul f (ring_of_num f 3)
+                     (ring_pow f
+                      (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                     2))
+                    a)
+                   (ring_inv f
+                   (ring_mul f (ring_of_num f 2)
+                   (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+                  2)
+                  (ring_mul f (ring_of_num f 2)
+                  (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))) /\
+                  ring_div f
+                  (ring_add f
+                   (ring_mul f
+                    (ring_neg f (ring_mul f y1 (ring_pow f z2 3)))
+                   (ring_pow f
+                    (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                    (ring_mul f x1 (ring_pow f z2 2)))
+                   3))
+                  (ring_mul f
+                   (ring_sub f
+                    (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+                    (ring_pow f
+                     (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                     (ring_mul f x1 (ring_pow f z2 2)))
+                    2))
+                   (ring_add f
+                    (ring_sub f
+                     (ring_neg f
+                     (ring_pow f
+                      (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                      (ring_mul f x1 (ring_pow f z2 2)))
+                     3))
+                    (ring_mul f (ring_of_num f 2)
+                    (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+                    (ring_pow f
+                     (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                     (ring_mul f x1 (ring_pow f z2 2)))
+                    2))))
+                   (ring_pow f
+                    (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+                    (ring_mul f y1 (ring_pow f z2 3)))
+                   2)))
+                  (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+                  (ring_mul f y1 (ring_pow f z2 3)))))
+                  (ring_pow f
+                   (ring_mul f
+                    (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                    (ring_mul f x1 (ring_pow f z2 2)))
+                   (ring_mul f z1 z2))
+                  3) =
+                  ring_sub f
+                  (ring_mul f
+                   (ring_mul f
+                    (ring_add f
+                     (ring_mul f (ring_of_num f 3)
+                     (ring_pow f
+                      (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                     2))
+                    a)
+                   (ring_inv f
+                   (ring_mul f (ring_of_num f 2)
+                   (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+                  (ring_sub f
+                   (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                  (ring_sub f
+                   (ring_pow f
+                    (ring_mul f
+                     (ring_add f
+                      (ring_mul f (ring_of_num f 3)
+                      (ring_pow f
+                       (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                      2))
+                     a)
+                    (ring_inv f
+                    (ring_mul f (ring_of_num f 2)
+                    (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+                   2)
+                  (ring_mul f (ring_of_num f 2)
+                  (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))))))
+                  (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)) [256]
+              proof
+                assume ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                         ring_0 f) [257];
+                assume ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                       ring_mul f y2 (ring_pow f (ring_inv f z2) 3) [258];
+                assume ~(ring_mul f x1 (ring_pow f z2 2) =
+                         ring_mul f x2 (ring_pow f z1 2)) [259];
+                assume ~(ring_mul f x1 (ring_pow f z2 2) =
+                         ring_mul f x2 (ring_pow f z1 2)) [260];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (FIELD_TAC),14,13,12,11,10,9,8,7,6,5,4,26,25,253,251,260,260,258,257;
+              ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                ring_0 f)
+              ==> ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                  ring_mul f y2 (ring_pow f (ring_inv f z2) 3)
+              ==> ~(ring_mul f y1 (ring_pow f z2 3) =
+                    ring_mul f y2 (ring_pow f z1 3))
+              ==> ~(ring_mul f x1 (ring_pow f z2 2) =
+                    ring_mul f x2 (ring_pow f z1 2))
+              ==> ring_div f
+                  (ring_add f
+                   (ring_sub f
+                    (ring_neg f
+                    (ring_pow f
+                     (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                     (ring_mul f x1 (ring_pow f z2 2)))
+                    3))
+                   (ring_mul f (ring_of_num f 2)
+                   (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+                   (ring_pow f
+                    (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                    (ring_mul f x1 (ring_pow f z2 2)))
+                   2))))
+                  (ring_pow f
+                   (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+                   (ring_mul f y1 (ring_pow f z2 3)))
+                  2))
+                  (ring_pow f
+                   (ring_mul f
+                    (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                    (ring_mul f x1 (ring_pow f z2 2)))
+                   (ring_mul f z1 z2))
+                  2) =
+                  ring_sub f
+                  (ring_pow f
+                   (ring_mul f
+                    (ring_add f
+                     (ring_mul f (ring_of_num f 3)
+                     (ring_pow f
+                      (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                     2))
+                    a)
+                   (ring_inv f
+                   (ring_mul f (ring_of_num f 2)
+                   (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+                  2)
+                  (ring_mul f (ring_of_num f 2)
+                  (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))) /\
+                  ring_div f
+                  (ring_add f
+                   (ring_mul f
+                    (ring_neg f (ring_mul f y1 (ring_pow f z2 3)))
+                   (ring_pow f
+                    (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                    (ring_mul f x1 (ring_pow f z2 2)))
+                   3))
+                  (ring_mul f
+                   (ring_sub f
+                    (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+                    (ring_pow f
+                     (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                     (ring_mul f x1 (ring_pow f z2 2)))
+                    2))
+                   (ring_add f
+                    (ring_sub f
+                     (ring_neg f
+                     (ring_pow f
+                      (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                      (ring_mul f x1 (ring_pow f z2 2)))
+                     3))
+                    (ring_mul f (ring_of_num f 2)
+                    (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+                    (ring_pow f
+                     (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                     (ring_mul f x1 (ring_pow f z2 2)))
+                    2))))
+                   (ring_pow f
+                    (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+                    (ring_mul f y1 (ring_pow f z2 3)))
+                   2)))
+                  (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+                  (ring_mul f y1 (ring_pow f z2 3)))))
+                  (ring_pow f
+                   (ring_mul f
+                    (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                    (ring_mul f x1 (ring_pow f z2 2)))
+                   (ring_mul f z1 z2))
+                  3) =
+                  ring_sub f
+                  (ring_mul f
+                   (ring_mul f
+                    (ring_add f
+                     (ring_mul f (ring_of_num f 3)
+                     (ring_pow f
+                      (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                     2))
+                    a)
+                   (ring_inv f
+                   (ring_mul f (ring_of_num f 2)
+                   (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+                  (ring_sub f
+                   (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                  (ring_sub f
+                   (ring_pow f
+                    (ring_mul f
+                     (ring_add f
+                      (ring_mul f (ring_of_num f 3)
+                      (ring_pow f
+                       (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                      2))
+                     a)
+                    (ring_inv f
+                    (ring_mul f (ring_of_num f 2)
+                    (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+                   2)
+                  (ring_mul f (ring_of_num f 2)
+                  (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))))))
+                  (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)) [261]
+              proof
+                assume ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                         ring_0 f) [262];
+                assume ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                       ring_mul f y2 (ring_pow f (ring_inv f z2) 3) [263];
+                assume ~(ring_mul f y1 (ring_pow f z2 3) =
+                         ring_mul f y2 (ring_pow f z1 3)) [264];
+                assume ~(ring_mul f x1 (ring_pow f z2 2) =
+                         ring_mul f x2 (ring_pow f z1 2)) [265];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (FIELD_TAC),14,13,12,11,10,9,8,7,6,5,4,26,25,253,251,265,264,263,262;
+              ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                ring_0 f)
+              ==> ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                  ring_mul f y2 (ring_pow f (ring_inv f z2) 3)
+              ==> ~(ring_mul f x1 (ring_pow f z2 2) =
+                    ring_mul f x2 (ring_pow f z1 2))
+              ==> ~(ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+                    ring_mul f y2 (ring_pow f z1 3))
+              ==> ring_div f
+                  (ring_add f
+                   (ring_sub f
+                    (ring_neg f
+                    (ring_pow f
+                     (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                     (ring_mul f x1 (ring_pow f z2 2)))
+                    3))
+                   (ring_mul f (ring_of_num f 2)
+                   (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+                   (ring_pow f
+                    (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                    (ring_mul f x1 (ring_pow f z2 2)))
+                   2))))
+                  (ring_pow f
+                   (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+                   (ring_mul f y1 (ring_pow f z2 3)))
+                  2))
+                  (ring_pow f
+                   (ring_mul f
+                    (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                    (ring_mul f x1 (ring_pow f z2 2)))
+                   (ring_mul f z1 z2))
+                  2) =
+                  ring_sub f
+                  (ring_pow f
+                   (ring_mul f
+                    (ring_add f
+                     (ring_mul f (ring_of_num f 3)
+                     (ring_pow f
+                      (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                     2))
+                    a)
+                   (ring_inv f
+                   (ring_mul f (ring_of_num f 2)
+                   (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+                  2)
+                  (ring_mul f (ring_of_num f 2)
+                  (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))) /\
+                  ring_div f
+                  (ring_add f
+                   (ring_mul f
+                    (ring_neg f (ring_mul f y1 (ring_pow f z2 3)))
+                   (ring_pow f
+                    (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                    (ring_mul f x1 (ring_pow f z2 2)))
+                   3))
+                  (ring_mul f
+                   (ring_sub f
+                    (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+                    (ring_pow f
+                     (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                     (ring_mul f x1 (ring_pow f z2 2)))
+                    2))
+                   (ring_add f
+                    (ring_sub f
+                     (ring_neg f
+                     (ring_pow f
+                      (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                      (ring_mul f x1 (ring_pow f z2 2)))
+                     3))
+                    (ring_mul f (ring_of_num f 2)
+                    (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+                    (ring_pow f
+                     (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                     (ring_mul f x1 (ring_pow f z2 2)))
+                    2))))
+                   (ring_pow f
+                    (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+                    (ring_mul f y1 (ring_pow f z2 3)))
+                   2)))
+                  (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+                  (ring_mul f y1 (ring_pow f z2 3)))))
+                  (ring_pow f
+                   (ring_mul f
+                    (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                    (ring_mul f x1 (ring_pow f z2 2)))
+                   (ring_mul f z1 z2))
+                  3) =
+                  ring_sub f
+                  (ring_mul f
+                   (ring_mul f
+                    (ring_add f
+                     (ring_mul f (ring_of_num f 3)
+                     (ring_pow f
+                      (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                     2))
+                    a)
+                   (ring_inv f
+                   (ring_mul f (ring_of_num f 2)
+                   (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+                  (ring_sub f
+                   (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                  (ring_sub f
+                   (ring_pow f
+                    (ring_mul f
+                     (ring_add f
+                      (ring_mul f (ring_of_num f 3)
+                      (ring_pow f
+                       (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                      2))
+                     a)
+                    (ring_inv f
+                    (ring_mul f (ring_of_num f 2)
+                    (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+                   2)
+                  (ring_mul f (ring_of_num f 2)
+                  (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))))))
+                  (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)) [266]
+              proof
+                assume ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                         ring_0 f) [267];
+                assume ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                       ring_mul f y2 (ring_pow f (ring_inv f z2) 3) [268];
+                assume ~(ring_mul f x1 (ring_pow f z2 2) =
+                         ring_mul f x2 (ring_pow f z1 2)) [269];
+                assume ~(ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+                         ring_mul f y2 (ring_pow f z1 3)) [270];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (FIELD_TAC),14,13,12,11,10,9,8,7,6,5,4,26,25,253,251,270,269,268,267;
+              ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                ring_0 f)
+              ==> ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                  ring_mul f y2 (ring_pow f (ring_inv f z2) 3)
+              ==> ~(ring_mul f y1 (ring_pow f z2 3) =
+                    ring_mul f y2 (ring_pow f z1 3))
+              ==> ~(ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+                    ring_mul f y2 (ring_pow f z1 3))
+              ==> ring_div f
+                  (ring_add f
+                   (ring_sub f
+                    (ring_neg f
+                    (ring_pow f
+                     (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                     (ring_mul f x1 (ring_pow f z2 2)))
+                    3))
+                   (ring_mul f (ring_of_num f 2)
+                   (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+                   (ring_pow f
+                    (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                    (ring_mul f x1 (ring_pow f z2 2)))
+                   2))))
+                  (ring_pow f
+                   (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+                   (ring_mul f y1 (ring_pow f z2 3)))
+                  2))
+                  (ring_pow f
+                   (ring_mul f
+                    (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                    (ring_mul f x1 (ring_pow f z2 2)))
+                   (ring_mul f z1 z2))
+                  2) =
+                  ring_sub f
+                  (ring_pow f
+                   (ring_mul f
+                    (ring_add f
+                     (ring_mul f (ring_of_num f 3)
+                     (ring_pow f
+                      (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                     2))
+                    a)
+                   (ring_inv f
+                   (ring_mul f (ring_of_num f 2)
+                   (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+                  2)
+                  (ring_mul f (ring_of_num f 2)
+                  (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))) /\
+                  ring_div f
+                  (ring_add f
+                   (ring_mul f
+                    (ring_neg f (ring_mul f y1 (ring_pow f z2 3)))
+                   (ring_pow f
+                    (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                    (ring_mul f x1 (ring_pow f z2 2)))
+                   3))
+                  (ring_mul f
+                   (ring_sub f
+                    (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+                    (ring_pow f
+                     (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                     (ring_mul f x1 (ring_pow f z2 2)))
+                    2))
+                   (ring_add f
+                    (ring_sub f
+                     (ring_neg f
+                     (ring_pow f
+                      (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                      (ring_mul f x1 (ring_pow f z2 2)))
+                     3))
+                    (ring_mul f (ring_of_num f 2)
+                    (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+                    (ring_pow f
+                     (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                     (ring_mul f x1 (ring_pow f z2 2)))
+                    2))))
+                   (ring_pow f
+                    (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+                    (ring_mul f y1 (ring_pow f z2 3)))
+                   2)))
+                  (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+                  (ring_mul f y1 (ring_pow f z2 3)))))
+                  (ring_pow f
+                   (ring_mul f
+                    (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                    (ring_mul f x1 (ring_pow f z2 2)))
+                   (ring_mul f z1 z2))
+                  3) =
+                  ring_sub f
+                  (ring_mul f
+                   (ring_mul f
+                    (ring_add f
+                     (ring_mul f (ring_of_num f 3)
+                     (ring_pow f
+                      (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                     2))
+                    a)
+                   (ring_inv f
+                   (ring_mul f (ring_of_num f 2)
+                   (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+                  (ring_sub f
+                   (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                  (ring_sub f
+                   (ring_pow f
+                    (ring_mul f
+                     (ring_add f
+                      (ring_mul f (ring_of_num f 3)
+                      (ring_pow f
+                       (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                      2))
+                     a)
+                    (ring_inv f
+                    (ring_mul f (ring_of_num f 2)
+                    (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+                   2)
+                  (ring_mul f (ring_of_num f 2)
+                  (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))))))
+                  (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)) [271]
+              proof
+                assume ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                         ring_0 f) [272];
+                assume ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                       ring_mul f y2 (ring_pow f (ring_inv f z2) 3) [273];
+                assume ~(ring_mul f y1 (ring_pow f z2 3) =
+                         ring_mul f y2 (ring_pow f z1 3)) [274];
+                assume ~(ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+                         ring_mul f y2 (ring_pow f z1 3)) [275];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (FIELD_TAC),14,13,12,11,10,9,8,7,6,5,4,26,25,253,251,275,274,273,272;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 4 (REPEAT
+  (orelse_ (FIRST_X_ASSUM DISJ_CASES_TAC)
+     (FIRST_X_ASSUM (CONJUNCTS_THEN ASSUME_TAC)))),14,13,12,11,10,9,8,7,6,5,4,26,25,255,254,253,252,251,256,261,266,271;
+            ring_div f
+            (ring_add f
+             (ring_sub f
+              (ring_neg f
+              (ring_pow f
+               (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+               (ring_mul f x1 (ring_pow f z2 2)))
+              3))
+             (ring_mul f (ring_of_num f 2)
+             (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+             (ring_pow f
+              (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+              (ring_mul f x1 (ring_pow f z2 2)))
+             2))))
+            (ring_pow f
+             (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+             (ring_mul f y1 (ring_pow f z2 3)))
+            2))
+            (ring_pow f
+             (ring_mul f
+              (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+              (ring_mul f x1 (ring_pow f z2 2)))
+             (ring_mul f z1 z2))
+            2) =
+            ring_sub f
+            (ring_pow f
+             (ring_mul f
+              (ring_add f
+               (ring_mul f (ring_of_num f 3)
+               (ring_pow f
+                (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+               2))
+              a)
+             (ring_inv f
+             (ring_mul f (ring_of_num f 2)
+             (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+            2)
+            (ring_mul f (ring_of_num f 2)
+            (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))) /\
+            ring_div f
+            (ring_add f
+             (ring_mul f (ring_neg f (ring_mul f y1 (ring_pow f z2 3)))
+             (ring_pow f
+              (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+              (ring_mul f x1 (ring_pow f z2 2)))
+             3))
+            (ring_mul f
+             (ring_sub f
+              (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+              (ring_pow f
+               (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+               (ring_mul f x1 (ring_pow f z2 2)))
+              2))
+             (ring_add f
+              (ring_sub f
+               (ring_neg f
+               (ring_pow f
+                (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                (ring_mul f x1 (ring_pow f z2 2)))
+               3))
+              (ring_mul f (ring_of_num f 2)
+              (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+              (ring_pow f
+               (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+               (ring_mul f x1 (ring_pow f z2 2)))
+              2))))
+             (ring_pow f
+              (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+              (ring_mul f y1 (ring_pow f z2 3)))
+             2)))
+            (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+            (ring_mul f y1 (ring_pow f z2 3)))))
+            (ring_pow f
+             (ring_mul f
+              (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+              (ring_mul f x1 (ring_pow f z2 2)))
+             (ring_mul f z1 z2))
+            3) =
+            ring_sub f
+            (ring_mul f
+             (ring_mul f
+              (ring_add f
+               (ring_mul f (ring_of_num f 3)
+               (ring_pow f
+                (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+               2))
+              a)
+             (ring_inv f
+             (ring_mul f (ring_of_num f 2)
+             (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+            (ring_sub f (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+            (ring_sub f
+             (ring_pow f
+              (ring_mul f
+               (ring_add f
+                (ring_mul f (ring_of_num f 3)
+                (ring_pow f
+                 (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                2))
+               a)
+              (ring_inv f
+              (ring_mul f (ring_of_num f 2)
+              (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+             2)
+            (ring_mul f (ring_of_num f 2)
+            (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))))))
+            (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)) [276]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [DE_MORGAN_THM])),14,13,12,11,10,9,8,7,6,5,4,26,25,218,217,216,215,249,250;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [option_DISTINCT; option_INJ; PAIR_EQ]),14,13,12,11,10,9,8,7,6,5,4,26,25,218,217,216,215,249,276;
+          (if ring_mul f
+              (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+              (ring_mul f x1 (ring_pow f z2 2)))
+              (ring_mul f z1 z2) =
+              ring_0 f
+           then NONE
+           else SOME
+                (ring_div f
+                 (ring_add f
+                  (ring_sub f
+                   (ring_neg f
+                   (ring_pow f
+                    (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                    (ring_mul f x1 (ring_pow f z2 2)))
+                   3))
+                  (ring_mul f (ring_of_num f 2)
+                  (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+                  (ring_pow f
+                   (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                   (ring_mul f x1 (ring_pow f z2 2)))
+                  2))))
+                 (ring_pow f
+                  (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+                  (ring_mul f y1 (ring_pow f z2 3)))
+                 2))
+                 (ring_pow f
+                  (ring_mul f
+                   (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                   (ring_mul f x1 (ring_pow f z2 2)))
+                  (ring_mul f z1 z2))
+                 2),
+                 ring_div f
+                 (ring_add f
+                  (ring_mul f
+                   (ring_neg f (ring_mul f y1 (ring_pow f z2 3)))
+                  (ring_pow f
+                   (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                   (ring_mul f x1 (ring_pow f z2 2)))
+                  3))
+                 (ring_mul f
+                  (ring_sub f
+                   (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+                   (ring_pow f
+                    (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                    (ring_mul f x1 (ring_pow f z2 2)))
+                   2))
+                  (ring_add f
+                   (ring_sub f
+                    (ring_neg f
+                    (ring_pow f
+                     (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                     (ring_mul f x1 (ring_pow f z2 2)))
+                    3))
+                   (ring_mul f (ring_of_num f 2)
+                   (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+                   (ring_pow f
+                    (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                    (ring_mul f x1 (ring_pow f z2 2)))
+                   2))))
+                  (ring_pow f
+                   (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+                   (ring_mul f y1 (ring_pow f z2 3)))
+                  2)))
+                 (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+                 (ring_mul f y1 (ring_pow f z2 3)))))
+                 (ring_pow f
+                  (ring_mul f
+                   (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                   (ring_mul f x1 (ring_pow f z2 2)))
+                  (ring_mul f z1 z2))
+                 3))) =
+          SOME
+          (ring_sub f
+           (ring_pow f
+            (ring_mul f
+             (ring_add f
+              (ring_mul f (ring_of_num f 3)
+              (ring_pow f
+               (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+              2))
+             a)
+            (ring_inv f
+            (ring_mul f (ring_of_num f 2)
+            (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+           2)
+           (ring_mul f (ring_of_num f 2)
+           (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))),
+           ring_sub f
+           (ring_mul f
+            (ring_mul f
+             (ring_add f
+              (ring_mul f (ring_of_num f 3)
+              (ring_pow f
+               (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+              2))
+             a)
+            (ring_inv f
+            (ring_mul f (ring_of_num f 2)
+            (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+           (ring_sub f (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+           (ring_sub f
+            (ring_pow f
+             (ring_mul f
+              (ring_add f
+               (ring_mul f (ring_of_num f 3)
+               (ring_pow f
+                (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+               2))
+              a)
+             (ring_inv f
+             (ring_mul f (ring_of_num f 2)
+             (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+            2)
+           (ring_mul f (ring_of_num f 2)
+           (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))))))
+           (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))) [277]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (REPEAT (then_ COND_CASES_TAC (ASM_REWRITE_TAC []))),14,13,12,11,10,9,8,7,6,5,4,26,25,218,217,216,215,219,248;
+          weierstrass_of_jacobian f
+          (ring_add f
+           (ring_sub f
+            (ring_neg f
+            (ring_pow f
+             (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+             (ring_mul f x1 (ring_pow f z2 2)))
+            3))
+           (ring_mul f (ring_of_num f 2)
+           (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+           (ring_pow f
+            (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+            (ring_mul f x1 (ring_pow f z2 2)))
+           2))))
+           (ring_pow f
+            (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+            (ring_mul f y1 (ring_pow f z2 3)))
+           2),
+           ring_add f
+           (ring_mul f (ring_neg f (ring_mul f y1 (ring_pow f z2 3)))
+           (ring_pow f
+            (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+            (ring_mul f x1 (ring_pow f z2 2)))
+           3))
+           (ring_mul f
+            (ring_sub f
+             (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+             (ring_pow f
+              (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+              (ring_mul f x1 (ring_pow f z2 2)))
+             2))
+            (ring_add f
+             (ring_sub f
+              (ring_neg f
+              (ring_pow f
+               (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+               (ring_mul f x1 (ring_pow f z2 2)))
+              3))
+             (ring_mul f (ring_of_num f 2)
+             (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+             (ring_pow f
+              (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+              (ring_mul f x1 (ring_pow f z2 2)))
+             2))))
+            (ring_pow f
+             (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+             (ring_mul f y1 (ring_pow f z2 3)))
+            2)))
+           (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+           (ring_mul f y1 (ring_pow f z2 3)))),
+           ring_mul f
+           (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+           (ring_mul f x1 (ring_pow f z2 2)))
+           (ring_mul f z1 z2)) =
+          SOME
+          (ring_sub f
+           (ring_pow f
+            (ring_mul f
+             (ring_add f
+              (ring_mul f (ring_of_num f 3)
+              (ring_pow f
+               (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+              2))
+             a)
+            (ring_inv f
+            (ring_mul f (ring_of_num f 2)
+            (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+           2)
+           (ring_mul f (ring_of_num f 2)
+           (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))),
+           ring_sub f
+           (ring_mul f
+            (ring_mul f
+             (ring_add f
+              (ring_mul f (ring_of_num f 3)
+              (ring_pow f
+               (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+              2))
+             a)
+            (ring_inv f
+            (ring_mul f (ring_of_num f 2)
+            (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+           (ring_sub f (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+           (ring_sub f
+            (ring_pow f
+             (ring_mul f
+              (ring_add f
+               (ring_mul f (ring_of_num f 3)
+               (ring_pow f
+                (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+               2))
+              a)
+             (ring_inv f
+             (ring_mul f (ring_of_num f 2)
+             (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))))
+            2)
+           (ring_mul f (ring_of_num f 2)
+           (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))))))
+           (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))) [278]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [weierstrass_of_jacobian]),14,13,12,11,10,9,8,7,6,5,4,26,25,218,217,216,215,277;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [LET_DEF; LET_END_DEF]),14,13,12,11,10,9,8,7,6,5,4,26,25,218,217,216,215,278;
+        ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+          ring_mul f y2 (ring_pow f (ring_inv f z2) 3) /\
+          ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) = ring_0 f))
+        ==> ring_mul f x1 (ring_pow f (ring_inv f z1) 2) =
+            ring_mul f x2 (ring_pow f (ring_inv f z2) 2)
+        ==> ~(ring_mul f x1 (ring_pow f z2 2) =
+              ring_mul f x2 (ring_pow f z1 2) /\
+              ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+              ring_mul f y2 (ring_pow f z1 3))
+        ==> ~(ring_mul f x1 (ring_pow f z2 2) =
+              ring_mul f x2 (ring_pow f z1 2) /\
+              ring_mul f y1 (ring_pow f z2 3) =
+              ring_mul f y2 (ring_pow f z1 3))
+        ==> weierstrass_of_jacobian f
+            (let r = ring_mul f x1 (ring_pow f z2 2)
+             and s = ring_mul f x2 (ring_pow f z1 2)
+             and t = ring_mul f y1 (ring_pow f z2 3)
+             and u = ring_mul f y2 (ring_pow f z1 3) in
+             let v = ring_sub f s r
+             and w = ring_sub f u t in
+             let x3 =
+                 ring_add f
+                 (ring_sub f (ring_neg f (ring_pow f v 3))
+                 (ring_mul f (ring_of_num f 2)
+                 (ring_mul f r (ring_pow f v 2))))
+                 (ring_pow f w 2) in
+             x3,
+             ring_add f (ring_mul f (ring_neg f t) (ring_pow f v 3))
+             (ring_mul f
+              (ring_sub f (ring_mul f r (ring_pow f v 2)) x3)
+             w),
+             ring_mul f v (ring_mul f z1 z2)) =
+            NONE [279]
+        proof
+          assume ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                   ring_mul f y2 (ring_pow f (ring_inv f z2) 3) /\
+                   ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                     ring_0 f)) [280];
+          assume ring_mul f x1 (ring_pow f (ring_inv f z1) 2) =
+                 ring_mul f x2 (ring_pow f (ring_inv f z2) 2) [281];
+          assume ~(ring_mul f x1 (ring_pow f z2 2) =
+                   ring_mul f x2 (ring_pow f z1 2) /\
+                   ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+                   ring_mul f y2 (ring_pow f z1 3)) [282];
+          assume ~(ring_mul f x1 (ring_pow f z2 2) =
+                   ring_mul f x2 (ring_pow f z1 2) /\
+                   ring_mul f y1 (ring_pow f z2 3) =
+                   ring_mul f y2 (ring_pow f z1 3)) [283];
+          ~(ring_mul f
+            (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+            (ring_mul f x1 (ring_pow f z2 2)))
+            (ring_mul f z1 z2) =
+            ring_0 f)
+          ==> SOME
+              (ring_div f
+               (ring_add f
+                (ring_sub f
+                 (ring_neg f
+                 (ring_pow f
+                  (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                  (ring_mul f x1 (ring_pow f z2 2)))
+                 3))
+                (ring_mul f (ring_of_num f 2)
+                (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+                (ring_pow f
+                 (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                 (ring_mul f x1 (ring_pow f z2 2)))
+                2))))
+               (ring_pow f
+                (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+                (ring_mul f y1 (ring_pow f z2 3)))
+               2))
+               (ring_pow f
+                (ring_mul f
+                 (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                 (ring_mul f x1 (ring_pow f z2 2)))
+                (ring_mul f z1 z2))
+               2),
+               ring_div f
+               (ring_add f
+                (ring_mul f
+                 (ring_neg f (ring_mul f y1 (ring_pow f z2 3)))
+                (ring_pow f
+                 (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                 (ring_mul f x1 (ring_pow f z2 2)))
+                3))
+               (ring_mul f
+                (ring_sub f
+                 (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+                 (ring_pow f
+                  (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                  (ring_mul f x1 (ring_pow f z2 2)))
+                 2))
+                (ring_add f
+                 (ring_sub f
+                  (ring_neg f
+                  (ring_pow f
+                   (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                   (ring_mul f x1 (ring_pow f z2 2)))
+                  3))
+                 (ring_mul f (ring_of_num f 2)
+                 (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+                 (ring_pow f
+                  (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                  (ring_mul f x1 (ring_pow f z2 2)))
+                 2))))
+                (ring_pow f
+                 (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+                 (ring_mul f y1 (ring_pow f z2 3)))
+                2)))
+               (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+               (ring_mul f y1 (ring_pow f z2 3)))))
+               (ring_pow f
+                (ring_mul f
+                 (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                 (ring_mul f x1 (ring_pow f z2 2)))
+                (ring_mul f z1 z2))
+               3)) =
+              NONE [284]
+          proof
+            assume ~(ring_mul f
+                     (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                     (ring_mul f x1 (ring_pow f z2 2)))
+                     (ring_mul f z1 z2) =
+                     ring_0 f) [285];
+            ~(ring_mul f
+              (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+              (ring_mul f x1 (ring_pow f z2 2)))
+              (ring_mul f z1 z2) =
+              ring_0 f)
+            ==> ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                  ring_mul f y2 (ring_pow f (ring_inv f z2) 3)) \/
+                ring_mul f y1 (ring_pow f (ring_inv f z1) 3) = ring_0 f
+            ==> ring_mul f x1 (ring_pow f (ring_inv f z1) 2) =
+                ring_mul f x2 (ring_pow f (ring_inv f z2) 2)
+            ==> ~(ring_mul f x1 (ring_pow f z2 2) =
+                  ring_mul f x2 (ring_pow f z1 2)) \/
+                ~(ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+                  ring_mul f y2 (ring_pow f z1 3))
+            ==> ~(ring_mul f x1 (ring_pow f z2 2) =
+                  ring_mul f x2 (ring_pow f z1 2)) \/
+                ~(ring_mul f y1 (ring_pow f z2 3) =
+                  ring_mul f y2 (ring_pow f z1 3))
+            ==> F [286]
+            proof
+              assume ~(ring_mul f
+                       (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                       (ring_mul f x1 (ring_pow f z2 2)))
+                       (ring_mul f z1 z2) =
+                       ring_0 f) [287];
+              assume ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                       ring_mul f y2 (ring_pow f (ring_inv f z2) 3)) \/
+                     ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                     ring_0 f [288];
+              assume ring_mul f x1 (ring_pow f (ring_inv f z1) 2) =
+                     ring_mul f x2 (ring_pow f (ring_inv f z2) 2) [289];
+              assume ~(ring_mul f x1 (ring_pow f z2 2) =
+                       ring_mul f x2 (ring_pow f z1 2)) \/
+                     ~(ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+                       ring_mul f y2 (ring_pow f z1 3)) [290];
+              assume ~(ring_mul f x1 (ring_pow f z2 2) =
+                       ring_mul f x2 (ring_pow f z1 2)) \/
+                     ~(ring_mul f y1 (ring_pow f z2 3) =
+                       ring_mul f y2 (ring_pow f z1 3)) [291];
+              ~(ring_mul f x1 (ring_pow f z2 2) =
+                ring_mul f x2 (ring_pow f z1 2))
+              ==> ~(ring_mul f x1 (ring_pow f z2 2) =
+                    ring_mul f x2 (ring_pow f z1 2))
+              ==> ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                    ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+              ==> F [292]
+              proof
+                assume ~(ring_mul f x1 (ring_pow f z2 2) =
+                         ring_mul f x2 (ring_pow f z1 2)) [293];
+                assume ~(ring_mul f x1 (ring_pow f z2 2) =
+                         ring_mul f x2 (ring_pow f z1 2)) [294];
+                assume ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                         ring_mul f y2 (ring_pow f (ring_inv f z2) 3)) [295];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (FIELD_TAC),14,13,12,11,10,9,8,7,6,5,4,26,25,289,287,295,294,294;
+              ~(ring_mul f y1 (ring_pow f z2 3) =
+                ring_mul f y2 (ring_pow f z1 3))
+              ==> ~(ring_mul f x1 (ring_pow f z2 2) =
+                    ring_mul f x2 (ring_pow f z1 2))
+              ==> ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                    ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+              ==> F [296]
+              proof
+                assume ~(ring_mul f y1 (ring_pow f z2 3) =
+                         ring_mul f y2 (ring_pow f z1 3)) [297];
+                assume ~(ring_mul f x1 (ring_pow f z2 2) =
+                         ring_mul f x2 (ring_pow f z1 2)) [298];
+                assume ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                         ring_mul f y2 (ring_pow f (ring_inv f z2) 3)) [299];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (FIELD_TAC),14,13,12,11,10,9,8,7,6,5,4,26,25,289,287,299,298,297;
+              ~(ring_mul f x1 (ring_pow f z2 2) =
+                ring_mul f x2 (ring_pow f z1 2))
+              ==> ~(ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+                    ring_mul f y2 (ring_pow f z1 3))
+              ==> ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                    ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+              ==> F [300]
+              proof
+                assume ~(ring_mul f x1 (ring_pow f z2 2) =
+                         ring_mul f x2 (ring_pow f z1 2)) [301];
+                assume ~(ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+                         ring_mul f y2 (ring_pow f z1 3)) [302];
+                assume ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                         ring_mul f y2 (ring_pow f (ring_inv f z2) 3)) [303];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (FIELD_TAC),14,13,12,11,10,9,8,7,6,5,4,26,25,289,287,303,302,301;
+              ~(ring_mul f y1 (ring_pow f z2 3) =
+                ring_mul f y2 (ring_pow f z1 3))
+              ==> ~(ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+                    ring_mul f y2 (ring_pow f z1 3))
+              ==> ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                    ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+              ==> F [304]
+              proof
+                assume ~(ring_mul f y1 (ring_pow f z2 3) =
+                         ring_mul f y2 (ring_pow f z1 3)) [305];
+                assume ~(ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+                         ring_mul f y2 (ring_pow f z1 3)) [306];
+                assume ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                         ring_mul f y2 (ring_pow f (ring_inv f z2) 3)) [307];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (FIELD_TAC),14,13,12,11,10,9,8,7,6,5,4,26,25,289,287,307,306,305;
+              ~(ring_mul f x1 (ring_pow f z2 2) =
+                ring_mul f x2 (ring_pow f z1 2))
+              ==> ~(ring_mul f x1 (ring_pow f z2 2) =
+                    ring_mul f x2 (ring_pow f z1 2))
+              ==> ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                  ring_0 f
+              ==> F [308]
+              proof
+                assume ~(ring_mul f x1 (ring_pow f z2 2) =
+                         ring_mul f x2 (ring_pow f z1 2)) [309];
+                assume ~(ring_mul f x1 (ring_pow f z2 2) =
+                         ring_mul f x2 (ring_pow f z1 2)) [310];
+                assume ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                       ring_0 f [311];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (FIELD_TAC),14,13,12,11,10,9,8,7,6,5,4,26,25,289,287,311,310,310;
+              ~(ring_mul f y1 (ring_pow f z2 3) =
+                ring_mul f y2 (ring_pow f z1 3))
+              ==> ~(ring_mul f x1 (ring_pow f z2 2) =
+                    ring_mul f x2 (ring_pow f z1 2))
+              ==> ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                  ring_0 f
+              ==> F [312]
+              proof
+                assume ~(ring_mul f y1 (ring_pow f z2 3) =
+                         ring_mul f y2 (ring_pow f z1 3)) [313];
+                assume ~(ring_mul f x1 (ring_pow f z2 2) =
+                         ring_mul f x2 (ring_pow f z1 2)) [314];
+                assume ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                       ring_0 f [315];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (FIELD_TAC),14,13,12,11,10,9,8,7,6,5,4,26,25,289,287,315,314,313;
+              ~(ring_mul f x1 (ring_pow f z2 2) =
+                ring_mul f x2 (ring_pow f z1 2))
+              ==> ~(ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+                    ring_mul f y2 (ring_pow f z1 3))
+              ==> ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                  ring_0 f
+              ==> F [316]
+              proof
+                assume ~(ring_mul f x1 (ring_pow f z2 2) =
+                         ring_mul f x2 (ring_pow f z1 2)) [317];
+                assume ~(ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+                         ring_mul f y2 (ring_pow f z1 3)) [318];
+                assume ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                       ring_0 f [319];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (FIELD_TAC),14,13,12,11,10,9,8,7,6,5,4,26,25,289,287,319,318,317;
+              ~(ring_mul f y1 (ring_pow f z2 3) =
+                ring_mul f y2 (ring_pow f z1 3))
+              ==> ~(ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+                    ring_mul f y2 (ring_pow f z1 3))
+              ==> ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                  ring_0 f
+              ==> F [320]
+              proof
+                assume ~(ring_mul f y1 (ring_pow f z2 3) =
+                         ring_mul f y2 (ring_pow f z1 3)) [321];
+                assume ~(ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+                         ring_mul f y2 (ring_pow f z1 3)) [322];
+                assume ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                       ring_0 f [323];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (FIELD_TAC),14,13,12,11,10,9,8,7,6,5,4,26,25,289,287,323,322,321;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 8 (REPEAT
+  (orelse_ (FIRST_X_ASSUM DISJ_CASES_TAC)
+     (FIRST_X_ASSUM (CONJUNCTS_THEN ASSUME_TAC)))),14,13,12,11,10,9,8,7,6,5,4,26,25,291,290,289,288,287,292,296,300,304,308,312,316,320;
+            F [324]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [DE_MORGAN_THM])),14,13,12,11,10,9,8,7,6,5,4,26,25,283,282,281,280,285,286;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [option_DISTINCT; option_INJ; PAIR_EQ]),14,13,12,11,10,9,8,7,6,5,4,26,25,283,282,281,280,285,324;
+          (if ring_mul f
+              (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+              (ring_mul f x1 (ring_pow f z2 2)))
+              (ring_mul f z1 z2) =
+              ring_0 f
+           then NONE
+           else SOME
+                (ring_div f
+                 (ring_add f
+                  (ring_sub f
+                   (ring_neg f
+                   (ring_pow f
+                    (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                    (ring_mul f x1 (ring_pow f z2 2)))
+                   3))
+                  (ring_mul f (ring_of_num f 2)
+                  (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+                  (ring_pow f
+                   (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                   (ring_mul f x1 (ring_pow f z2 2)))
+                  2))))
+                 (ring_pow f
+                  (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+                  (ring_mul f y1 (ring_pow f z2 3)))
+                 2))
+                 (ring_pow f
+                  (ring_mul f
+                   (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                   (ring_mul f x1 (ring_pow f z2 2)))
+                  (ring_mul f z1 z2))
+                 2),
+                 ring_div f
+                 (ring_add f
+                  (ring_mul f
+                   (ring_neg f (ring_mul f y1 (ring_pow f z2 3)))
+                  (ring_pow f
+                   (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                   (ring_mul f x1 (ring_pow f z2 2)))
+                  3))
+                 (ring_mul f
+                  (ring_sub f
+                   (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+                   (ring_pow f
+                    (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                    (ring_mul f x1 (ring_pow f z2 2)))
+                   2))
+                  (ring_add f
+                   (ring_sub f
+                    (ring_neg f
+                    (ring_pow f
+                     (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                     (ring_mul f x1 (ring_pow f z2 2)))
+                    3))
+                   (ring_mul f (ring_of_num f 2)
+                   (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+                   (ring_pow f
+                    (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                    (ring_mul f x1 (ring_pow f z2 2)))
+                   2))))
+                  (ring_pow f
+                   (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+                   (ring_mul f y1 (ring_pow f z2 3)))
+                  2)))
+                 (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+                 (ring_mul f y1 (ring_pow f z2 3)))))
+                 (ring_pow f
+                  (ring_mul f
+                   (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                   (ring_mul f x1 (ring_pow f z2 2)))
+                  (ring_mul f z1 z2))
+                 3))) =
+          NONE [325]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPEAT (then_ COND_CASES_TAC (ASM_REWRITE_TAC []))),14,13,12,11,10,9,8,7,6,5,4,26,25,283,282,281,280,284;
+          weierstrass_of_jacobian f
+          (ring_add f
+           (ring_sub f
+            (ring_neg f
+            (ring_pow f
+             (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+             (ring_mul f x1 (ring_pow f z2 2)))
+            3))
+           (ring_mul f (ring_of_num f 2)
+           (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+           (ring_pow f
+            (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+            (ring_mul f x1 (ring_pow f z2 2)))
+           2))))
+           (ring_pow f
+            (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+            (ring_mul f y1 (ring_pow f z2 3)))
+           2),
+           ring_add f
+           (ring_mul f (ring_neg f (ring_mul f y1 (ring_pow f z2 3)))
+           (ring_pow f
+            (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+            (ring_mul f x1 (ring_pow f z2 2)))
+           3))
+           (ring_mul f
+            (ring_sub f
+             (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+             (ring_pow f
+              (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+              (ring_mul f x1 (ring_pow f z2 2)))
+             2))
+            (ring_add f
+             (ring_sub f
+              (ring_neg f
+              (ring_pow f
+               (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+               (ring_mul f x1 (ring_pow f z2 2)))
+              3))
+             (ring_mul f (ring_of_num f 2)
+             (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+             (ring_pow f
+              (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+              (ring_mul f x1 (ring_pow f z2 2)))
+             2))))
+            (ring_pow f
+             (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+             (ring_mul f y1 (ring_pow f z2 3)))
+            2)))
+           (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+           (ring_mul f y1 (ring_pow f z2 3)))),
+           ring_mul f
+           (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+           (ring_mul f x1 (ring_pow f z2 2)))
+           (ring_mul f z1 z2)) =
+          NONE [326]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [weierstrass_of_jacobian]),14,13,12,11,10,9,8,7,6,5,4,26,25,283,282,281,280,325;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [LET_DEF; LET_END_DEF]),14,13,12,11,10,9,8,7,6,5,4,26,25,283,282,281,280,326;
+        ~(ring_mul f x1 (ring_pow f (ring_inv f z1) 2) =
+          ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+        ==> ~(ring_mul f x1 (ring_pow f z2 2) =
+              ring_mul f x2 (ring_pow f z1 2) /\
+              ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+              ring_mul f y2 (ring_pow f z1 3))
+        ==> ~(ring_mul f x1 (ring_pow f z2 2) =
+              ring_mul f x2 (ring_pow f z1 2) /\
+              ring_mul f y1 (ring_pow f z2 3) =
+              ring_mul f y2 (ring_pow f z1 3))
+        ==> weierstrass_of_jacobian f
+            (let r = ring_mul f x1 (ring_pow f z2 2)
+             and s = ring_mul f x2 (ring_pow f z1 2)
+             and t = ring_mul f y1 (ring_pow f z2 3)
+             and u = ring_mul f y2 (ring_pow f z1 3) in
+             let v = ring_sub f s r
+             and w = ring_sub f u t in
+             let x3 =
+                 ring_add f
+                 (ring_sub f (ring_neg f (ring_pow f v 3))
+                 (ring_mul f (ring_of_num f 2)
+                 (ring_mul f r (ring_pow f v 2))))
+                 (ring_pow f w 2) in
+             x3,
+             ring_add f (ring_mul f (ring_neg f t) (ring_pow f v 3))
+             (ring_mul f
+              (ring_sub f (ring_mul f r (ring_pow f v 2)) x3)
+             w),
+             ring_mul f v (ring_mul f z1 z2)) =
+            (let m =
+                 ring_mul f
+                 (ring_sub f
+                  (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+                 (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+                 (ring_inv f
+                 (ring_sub f
+                  (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                 (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))) in
+             let x3 =
+                 ring_sub f (ring_pow f m 2)
+                 (ring_add f
+                  (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+                 (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))) in
+             let y3 =
+                 ring_sub f
+                 (ring_mul f m
+                 (ring_sub f
+                  (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+                 x3))
+                 (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)) in
+             SOME (x3,y3)) [327]
+        proof
+          assume ~(ring_mul f x1 (ring_pow f (ring_inv f z1) 2) =
+                   ring_mul f x2 (ring_pow f (ring_inv f z2) 2)) [328];
+          assume ~(ring_mul f x1 (ring_pow f z2 2) =
+                   ring_mul f x2 (ring_pow f z1 2) /\
+                   ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+                   ring_mul f y2 (ring_pow f z1 3)) [329];
+          assume ~(ring_mul f x1 (ring_pow f z2 2) =
+                   ring_mul f x2 (ring_pow f z1 2) /\
+                   ring_mul f y1 (ring_pow f z2 3) =
+                   ring_mul f y2 (ring_pow f z1 3)) [330];
+          ring_mul f
+          (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+          (ring_mul f x1 (ring_pow f z2 2)))
+          (ring_mul f z1 z2) =
+          ring_0 f
+          ==> NONE =
+              SOME
+              (ring_sub f
+               (ring_pow f
+                (ring_mul f
+                 (ring_sub f
+                  (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+                 (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+                (ring_inv f
+                (ring_sub f
+                 (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+               2)
+               (ring_add f
+                (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+               (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))),
+               ring_sub f
+               (ring_mul f
+                (ring_mul f
+                 (ring_sub f
+                  (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+                 (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+                (ring_inv f
+                (ring_sub f
+                 (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+               (ring_sub f
+                (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+               (ring_sub f
+                (ring_pow f
+                 (ring_mul f
+                  (ring_sub f
+                   (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+                  (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+                 (ring_inv f
+                 (ring_sub f
+                  (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                 (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+                2)
+               (ring_add f
+                (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+               (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))))))
+               (ring_mul f y1 (ring_pow f (ring_inv f z1) 3))) [331]
+          proof
+            assume ring_mul f
+                   (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                   (ring_mul f x1 (ring_pow f z2 2)))
+                   (ring_mul f z1 z2) =
+                   ring_0 f [332];
+            ring_mul f
+            (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+            (ring_mul f x1 (ring_pow f z2 2)))
+            (ring_mul f z1 z2) =
+            ring_0 f
+            ==> ~(ring_mul f x1 (ring_pow f (ring_inv f z1) 2) =
+                  ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+            ==> ~(ring_mul f x1 (ring_pow f z2 2) =
+                  ring_mul f x2 (ring_pow f z1 2)) \/
+                ~(ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+                  ring_mul f y2 (ring_pow f z1 3))
+            ==> ~(ring_mul f x1 (ring_pow f z2 2) =
+                  ring_mul f x2 (ring_pow f z1 2)) \/
+                ~(ring_mul f y1 (ring_pow f z2 3) =
+                  ring_mul f y2 (ring_pow f z1 3))
+            ==> F [333]
+            proof
+              assume ring_mul f
+                     (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                     (ring_mul f x1 (ring_pow f z2 2)))
+                     (ring_mul f z1 z2) =
+                     ring_0 f [334];
+              assume ~(ring_mul f x1 (ring_pow f (ring_inv f z1) 2) =
+                       ring_mul f x2 (ring_pow f (ring_inv f z2) 2)) [335];
+              assume ~(ring_mul f x1 (ring_pow f z2 2) =
+                       ring_mul f x2 (ring_pow f z1 2)) \/
+                     ~(ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+                       ring_mul f y2 (ring_pow f z1 3)) [336];
+              assume ~(ring_mul f x1 (ring_pow f z2 2) =
+                       ring_mul f x2 (ring_pow f z1 2)) \/
+                     ~(ring_mul f y1 (ring_pow f z2 3) =
+                       ring_mul f y2 (ring_pow f z1 3)) [337];
+              ~(ring_mul f x1 (ring_pow f z2 2) =
+                ring_mul f x2 (ring_pow f z1 2))
+              ==> ~(ring_mul f x1 (ring_pow f z2 2) =
+                    ring_mul f x2 (ring_pow f z1 2))
+              ==> F [338]
+              proof
+                assume ~(ring_mul f x1 (ring_pow f z2 2) =
+                         ring_mul f x2 (ring_pow f z1 2)) [339];
+                assume ~(ring_mul f x1 (ring_pow f z2 2) =
+                         ring_mul f x2 (ring_pow f z1 2)) [340];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (FIELD_TAC),14,13,12,11,10,9,8,7,6,5,4,26,25,335,334,340,340;
+              ~(ring_mul f y1 (ring_pow f z2 3) =
+                ring_mul f y2 (ring_pow f z1 3))
+              ==> ~(ring_mul f x1 (ring_pow f z2 2) =
+                    ring_mul f x2 (ring_pow f z1 2))
+              ==> F [341]
+              proof
+                assume ~(ring_mul f y1 (ring_pow f z2 3) =
+                         ring_mul f y2 (ring_pow f z1 3)) [342];
+                assume ~(ring_mul f x1 (ring_pow f z2 2) =
+                         ring_mul f x2 (ring_pow f z1 2)) [343];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (FIELD_TAC),14,13,12,11,10,9,8,7,6,5,4,26,25,335,334,343,342;
+              ~(ring_mul f x1 (ring_pow f z2 2) =
+                ring_mul f x2 (ring_pow f z1 2))
+              ==> ~(ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+                    ring_mul f y2 (ring_pow f z1 3))
+              ==> F [344]
+              proof
+                assume ~(ring_mul f x1 (ring_pow f z2 2) =
+                         ring_mul f x2 (ring_pow f z1 2)) [345];
+                assume ~(ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+                         ring_mul f y2 (ring_pow f z1 3)) [346];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (FIELD_TAC),14,13,12,11,10,9,8,7,6,5,4,26,25,335,334,346,345;
+              ~(ring_mul f y1 (ring_pow f z2 3) =
+                ring_mul f y2 (ring_pow f z1 3))
+              ==> ~(ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+                    ring_mul f y2 (ring_pow f z1 3))
+              ==> F [347]
+              proof
+                assume ~(ring_mul f y1 (ring_pow f z2 3) =
+                         ring_mul f y2 (ring_pow f z1 3)) [348];
+                assume ~(ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+                         ring_mul f y2 (ring_pow f z1 3)) [349];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (FIELD_TAC),14,13,12,11,10,9,8,7,6,5,4,26,25,335,334,349,348;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 4 (REPEAT
+  (orelse_ (FIRST_X_ASSUM DISJ_CASES_TAC)
+     (FIRST_X_ASSUM (CONJUNCTS_THEN ASSUME_TAC)))),14,13,12,11,10,9,8,7,6,5,4,26,25,337,336,335,334,338,341,344,347;
+            F [350]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [DE_MORGAN_THM])),14,13,12,11,10,9,8,7,6,5,4,26,25,330,329,328,332,333;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [option_DISTINCT; option_INJ; PAIR_EQ]),14,13,12,11,10,9,8,7,6,5,4,26,25,330,329,328,332,350;
+          ~(ring_mul f
+            (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+            (ring_mul f x1 (ring_pow f z2 2)))
+            (ring_mul f z1 z2) =
+            ring_0 f)
+          ==> SOME
+              (ring_div f
+               (ring_add f
+                (ring_sub f
+                 (ring_neg f
+                 (ring_pow f
+                  (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                  (ring_mul f x1 (ring_pow f z2 2)))
+                 3))
+                (ring_mul f (ring_of_num f 2)
+                (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+                (ring_pow f
+                 (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                 (ring_mul f x1 (ring_pow f z2 2)))
+                2))))
+               (ring_pow f
+                (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+                (ring_mul f y1 (ring_pow f z2 3)))
+               2))
+               (ring_pow f
+                (ring_mul f
+                 (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                 (ring_mul f x1 (ring_pow f z2 2)))
+                (ring_mul f z1 z2))
+               2),
+               ring_div f
+               (ring_add f
+                (ring_mul f
+                 (ring_neg f (ring_mul f y1 (ring_pow f z2 3)))
+                (ring_pow f
+                 (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                 (ring_mul f x1 (ring_pow f z2 2)))
+                3))
+               (ring_mul f
+                (ring_sub f
+                 (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+                 (ring_pow f
+                  (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                  (ring_mul f x1 (ring_pow f z2 2)))
+                 2))
+                (ring_add f
+                 (ring_sub f
+                  (ring_neg f
+                  (ring_pow f
+                   (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                   (ring_mul f x1 (ring_pow f z2 2)))
+                  3))
+                 (ring_mul f (ring_of_num f 2)
+                 (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+                 (ring_pow f
+                  (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                  (ring_mul f x1 (ring_pow f z2 2)))
+                 2))))
+                (ring_pow f
+                 (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+                 (ring_mul f y1 (ring_pow f z2 3)))
+                2)))
+               (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+               (ring_mul f y1 (ring_pow f z2 3)))))
+               (ring_pow f
+                (ring_mul f
+                 (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                 (ring_mul f x1 (ring_pow f z2 2)))
+                (ring_mul f z1 z2))
+               3)) =
+              SOME
+              (ring_sub f
+               (ring_pow f
+                (ring_mul f
+                 (ring_sub f
+                  (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+                 (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+                (ring_inv f
+                (ring_sub f
+                 (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+               2)
+               (ring_add f
+                (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+               (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))),
+               ring_sub f
+               (ring_mul f
+                (ring_mul f
+                 (ring_sub f
+                  (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+                 (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+                (ring_inv f
+                (ring_sub f
+                 (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+               (ring_sub f
+                (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+               (ring_sub f
+                (ring_pow f
+                 (ring_mul f
+                  (ring_sub f
+                   (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+                  (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+                 (ring_inv f
+                 (ring_sub f
+                  (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                 (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+                2)
+               (ring_add f
+                (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+               (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))))))
+               (ring_mul f y1 (ring_pow f (ring_inv f z1) 3))) [351]
+          proof
+            assume ~(ring_mul f
+                     (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                     (ring_mul f x1 (ring_pow f z2 2)))
+                     (ring_mul f z1 z2) =
+                     ring_0 f) [352];
+            ~(ring_mul f
+              (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+              (ring_mul f x1 (ring_pow f z2 2)))
+              (ring_mul f z1 z2) =
+              ring_0 f)
+            ==> ~(ring_mul f x1 (ring_pow f (ring_inv f z1) 2) =
+                  ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+            ==> ~(ring_mul f x1 (ring_pow f z2 2) =
+                  ring_mul f x2 (ring_pow f z1 2)) \/
+                ~(ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+                  ring_mul f y2 (ring_pow f z1 3))
+            ==> ~(ring_mul f x1 (ring_pow f z2 2) =
+                  ring_mul f x2 (ring_pow f z1 2)) \/
+                ~(ring_mul f y1 (ring_pow f z2 3) =
+                  ring_mul f y2 (ring_pow f z1 3))
+            ==> ring_div f
+                (ring_add f
+                 (ring_sub f
+                  (ring_neg f
+                  (ring_pow f
+                   (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                   (ring_mul f x1 (ring_pow f z2 2)))
+                  3))
+                 (ring_mul f (ring_of_num f 2)
+                 (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+                 (ring_pow f
+                  (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                  (ring_mul f x1 (ring_pow f z2 2)))
+                 2))))
+                (ring_pow f
+                 (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+                 (ring_mul f y1 (ring_pow f z2 3)))
+                2))
+                (ring_pow f
+                 (ring_mul f
+                  (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                  (ring_mul f x1 (ring_pow f z2 2)))
+                 (ring_mul f z1 z2))
+                2) =
+                ring_sub f
+                (ring_pow f
+                 (ring_mul f
+                  (ring_sub f
+                   (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+                  (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+                 (ring_inv f
+                 (ring_sub f
+                  (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                 (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+                2)
+                (ring_add f
+                 (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+                (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))) /\
+                ring_div f
+                (ring_add f
+                 (ring_mul f
+                  (ring_neg f (ring_mul f y1 (ring_pow f z2 3)))
+                 (ring_pow f
+                  (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                  (ring_mul f x1 (ring_pow f z2 2)))
+                 3))
+                (ring_mul f
+                 (ring_sub f
+                  (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+                  (ring_pow f
+                   (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                   (ring_mul f x1 (ring_pow f z2 2)))
+                  2))
+                 (ring_add f
+                  (ring_sub f
+                   (ring_neg f
+                   (ring_pow f
+                    (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                    (ring_mul f x1 (ring_pow f z2 2)))
+                   3))
+                  (ring_mul f (ring_of_num f 2)
+                  (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+                  (ring_pow f
+                   (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                   (ring_mul f x1 (ring_pow f z2 2)))
+                  2))))
+                 (ring_pow f
+                  (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+                  (ring_mul f y1 (ring_pow f z2 3)))
+                 2)))
+                (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+                (ring_mul f y1 (ring_pow f z2 3)))))
+                (ring_pow f
+                 (ring_mul f
+                  (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                  (ring_mul f x1 (ring_pow f z2 2)))
+                 (ring_mul f z1 z2))
+                3) =
+                ring_sub f
+                (ring_mul f
+                 (ring_mul f
+                  (ring_sub f
+                   (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+                  (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+                 (ring_inv f
+                 (ring_sub f
+                  (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                 (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+                (ring_sub f
+                 (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+                (ring_sub f
+                 (ring_pow f
+                  (ring_mul f
+                   (ring_sub f
+                    (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+                   (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+                  (ring_inv f
+                  (ring_sub f
+                   (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                  (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+                 2)
+                (ring_add f
+                 (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+                (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))))))
+                (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)) [353]
+            proof
+              assume ~(ring_mul f
+                       (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                       (ring_mul f x1 (ring_pow f z2 2)))
+                       (ring_mul f z1 z2) =
+                       ring_0 f) [354];
+              assume ~(ring_mul f x1 (ring_pow f (ring_inv f z1) 2) =
+                       ring_mul f x2 (ring_pow f (ring_inv f z2) 2)) [355];
+              assume ~(ring_mul f x1 (ring_pow f z2 2) =
+                       ring_mul f x2 (ring_pow f z1 2)) \/
+                     ~(ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+                       ring_mul f y2 (ring_pow f z1 3)) [356];
+              assume ~(ring_mul f x1 (ring_pow f z2 2) =
+                       ring_mul f x2 (ring_pow f z1 2)) \/
+                     ~(ring_mul f y1 (ring_pow f z2 3) =
+                       ring_mul f y2 (ring_pow f z1 3)) [357];
+              ~(ring_mul f x1 (ring_pow f z2 2) =
+                ring_mul f x2 (ring_pow f z1 2))
+              ==> ~(ring_mul f x1 (ring_pow f z2 2) =
+                    ring_mul f x2 (ring_pow f z1 2))
+              ==> ring_div f
+                  (ring_add f
+                   (ring_sub f
+                    (ring_neg f
+                    (ring_pow f
+                     (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                     (ring_mul f x1 (ring_pow f z2 2)))
+                    3))
+                   (ring_mul f (ring_of_num f 2)
+                   (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+                   (ring_pow f
+                    (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                    (ring_mul f x1 (ring_pow f z2 2)))
+                   2))))
+                  (ring_pow f
+                   (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+                   (ring_mul f y1 (ring_pow f z2 3)))
+                  2))
+                  (ring_pow f
+                   (ring_mul f
+                    (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                    (ring_mul f x1 (ring_pow f z2 2)))
+                   (ring_mul f z1 z2))
+                  2) =
+                  ring_sub f
+                  (ring_pow f
+                   (ring_mul f
+                    (ring_sub f
+                     (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+                    (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+                   (ring_inv f
+                   (ring_sub f
+                    (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                   (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+                  2)
+                  (ring_add f
+                   (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+                  (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))) /\
+                  ring_div f
+                  (ring_add f
+                   (ring_mul f
+                    (ring_neg f (ring_mul f y1 (ring_pow f z2 3)))
+                   (ring_pow f
+                    (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                    (ring_mul f x1 (ring_pow f z2 2)))
+                   3))
+                  (ring_mul f
+                   (ring_sub f
+                    (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+                    (ring_pow f
+                     (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                     (ring_mul f x1 (ring_pow f z2 2)))
+                    2))
+                   (ring_add f
+                    (ring_sub f
+                     (ring_neg f
+                     (ring_pow f
+                      (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                      (ring_mul f x1 (ring_pow f z2 2)))
+                     3))
+                    (ring_mul f (ring_of_num f 2)
+                    (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+                    (ring_pow f
+                     (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                     (ring_mul f x1 (ring_pow f z2 2)))
+                    2))))
+                   (ring_pow f
+                    (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+                    (ring_mul f y1 (ring_pow f z2 3)))
+                   2)))
+                  (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+                  (ring_mul f y1 (ring_pow f z2 3)))))
+                  (ring_pow f
+                   (ring_mul f
+                    (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                    (ring_mul f x1 (ring_pow f z2 2)))
+                   (ring_mul f z1 z2))
+                  3) =
+                  ring_sub f
+                  (ring_mul f
+                   (ring_mul f
+                    (ring_sub f
+                     (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+                    (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+                   (ring_inv f
+                   (ring_sub f
+                    (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                   (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+                  (ring_sub f
+                   (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+                  (ring_sub f
+                   (ring_pow f
+                    (ring_mul f
+                     (ring_sub f
+                      (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+                     (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+                    (ring_inv f
+                    (ring_sub f
+                     (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                    (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+                   2)
+                  (ring_add f
+                   (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+                  (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))))))
+                  (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)) [358]
+              proof
+                assume ~(ring_mul f x1 (ring_pow f z2 2) =
+                         ring_mul f x2 (ring_pow f z1 2)) [359];
+                assume ~(ring_mul f x1 (ring_pow f z2 2) =
+                         ring_mul f x2 (ring_pow f z1 2)) [360];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (FIELD_TAC),14,13,12,11,10,9,8,7,6,5,4,26,25,355,354,360,360;
+              ~(ring_mul f y1 (ring_pow f z2 3) =
+                ring_mul f y2 (ring_pow f z1 3))
+              ==> ~(ring_mul f x1 (ring_pow f z2 2) =
+                    ring_mul f x2 (ring_pow f z1 2))
+              ==> ring_div f
+                  (ring_add f
+                   (ring_sub f
+                    (ring_neg f
+                    (ring_pow f
+                     (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                     (ring_mul f x1 (ring_pow f z2 2)))
+                    3))
+                   (ring_mul f (ring_of_num f 2)
+                   (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+                   (ring_pow f
+                    (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                    (ring_mul f x1 (ring_pow f z2 2)))
+                   2))))
+                  (ring_pow f
+                   (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+                   (ring_mul f y1 (ring_pow f z2 3)))
+                  2))
+                  (ring_pow f
+                   (ring_mul f
+                    (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                    (ring_mul f x1 (ring_pow f z2 2)))
+                   (ring_mul f z1 z2))
+                  2) =
+                  ring_sub f
+                  (ring_pow f
+                   (ring_mul f
+                    (ring_sub f
+                     (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+                    (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+                   (ring_inv f
+                   (ring_sub f
+                    (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                   (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+                  2)
+                  (ring_add f
+                   (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+                  (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))) /\
+                  ring_div f
+                  (ring_add f
+                   (ring_mul f
+                    (ring_neg f (ring_mul f y1 (ring_pow f z2 3)))
+                   (ring_pow f
+                    (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                    (ring_mul f x1 (ring_pow f z2 2)))
+                   3))
+                  (ring_mul f
+                   (ring_sub f
+                    (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+                    (ring_pow f
+                     (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                     (ring_mul f x1 (ring_pow f z2 2)))
+                    2))
+                   (ring_add f
+                    (ring_sub f
+                     (ring_neg f
+                     (ring_pow f
+                      (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                      (ring_mul f x1 (ring_pow f z2 2)))
+                     3))
+                    (ring_mul f (ring_of_num f 2)
+                    (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+                    (ring_pow f
+                     (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                     (ring_mul f x1 (ring_pow f z2 2)))
+                    2))))
+                   (ring_pow f
+                    (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+                    (ring_mul f y1 (ring_pow f z2 3)))
+                   2)))
+                  (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+                  (ring_mul f y1 (ring_pow f z2 3)))))
+                  (ring_pow f
+                   (ring_mul f
+                    (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                    (ring_mul f x1 (ring_pow f z2 2)))
+                   (ring_mul f z1 z2))
+                  3) =
+                  ring_sub f
+                  (ring_mul f
+                   (ring_mul f
+                    (ring_sub f
+                     (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+                    (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+                   (ring_inv f
+                   (ring_sub f
+                    (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                   (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+                  (ring_sub f
+                   (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+                  (ring_sub f
+                   (ring_pow f
+                    (ring_mul f
+                     (ring_sub f
+                      (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+                     (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+                    (ring_inv f
+                    (ring_sub f
+                     (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                    (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+                   2)
+                  (ring_add f
+                   (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+                  (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))))))
+                  (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)) [361]
+              proof
+                assume ~(ring_mul f y1 (ring_pow f z2 3) =
+                         ring_mul f y2 (ring_pow f z1 3)) [362];
+                assume ~(ring_mul f x1 (ring_pow f z2 2) =
+                         ring_mul f x2 (ring_pow f z1 2)) [363];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (FIELD_TAC),14,13,12,11,10,9,8,7,6,5,4,26,25,355,354,363,362;
+              ~(ring_mul f x1 (ring_pow f z2 2) =
+                ring_mul f x2 (ring_pow f z1 2))
+              ==> ~(ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+                    ring_mul f y2 (ring_pow f z1 3))
+              ==> ring_div f
+                  (ring_add f
+                   (ring_sub f
+                    (ring_neg f
+                    (ring_pow f
+                     (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                     (ring_mul f x1 (ring_pow f z2 2)))
+                    3))
+                   (ring_mul f (ring_of_num f 2)
+                   (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+                   (ring_pow f
+                    (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                    (ring_mul f x1 (ring_pow f z2 2)))
+                   2))))
+                  (ring_pow f
+                   (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+                   (ring_mul f y1 (ring_pow f z2 3)))
+                  2))
+                  (ring_pow f
+                   (ring_mul f
+                    (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                    (ring_mul f x1 (ring_pow f z2 2)))
+                   (ring_mul f z1 z2))
+                  2) =
+                  ring_sub f
+                  (ring_pow f
+                   (ring_mul f
+                    (ring_sub f
+                     (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+                    (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+                   (ring_inv f
+                   (ring_sub f
+                    (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                   (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+                  2)
+                  (ring_add f
+                   (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+                  (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))) /\
+                  ring_div f
+                  (ring_add f
+                   (ring_mul f
+                    (ring_neg f (ring_mul f y1 (ring_pow f z2 3)))
+                   (ring_pow f
+                    (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                    (ring_mul f x1 (ring_pow f z2 2)))
+                   3))
+                  (ring_mul f
+                   (ring_sub f
+                    (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+                    (ring_pow f
+                     (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                     (ring_mul f x1 (ring_pow f z2 2)))
+                    2))
+                   (ring_add f
+                    (ring_sub f
+                     (ring_neg f
+                     (ring_pow f
+                      (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                      (ring_mul f x1 (ring_pow f z2 2)))
+                     3))
+                    (ring_mul f (ring_of_num f 2)
+                    (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+                    (ring_pow f
+                     (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                     (ring_mul f x1 (ring_pow f z2 2)))
+                    2))))
+                   (ring_pow f
+                    (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+                    (ring_mul f y1 (ring_pow f z2 3)))
+                   2)))
+                  (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+                  (ring_mul f y1 (ring_pow f z2 3)))))
+                  (ring_pow f
+                   (ring_mul f
+                    (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                    (ring_mul f x1 (ring_pow f z2 2)))
+                   (ring_mul f z1 z2))
+                  3) =
+                  ring_sub f
+                  (ring_mul f
+                   (ring_mul f
+                    (ring_sub f
+                     (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+                    (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+                   (ring_inv f
+                   (ring_sub f
+                    (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                   (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+                  (ring_sub f
+                   (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+                  (ring_sub f
+                   (ring_pow f
+                    (ring_mul f
+                     (ring_sub f
+                      (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+                     (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+                    (ring_inv f
+                    (ring_sub f
+                     (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                    (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+                   2)
+                  (ring_add f
+                   (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+                  (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))))))
+                  (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)) [364]
+              proof
+                assume ~(ring_mul f x1 (ring_pow f z2 2) =
+                         ring_mul f x2 (ring_pow f z1 2)) [365];
+                assume ~(ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+                         ring_mul f y2 (ring_pow f z1 3)) [366];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (FIELD_TAC),14,13,12,11,10,9,8,7,6,5,4,26,25,355,354,366,365;
+              ~(ring_mul f y1 (ring_pow f z2 3) =
+                ring_mul f y2 (ring_pow f z1 3))
+              ==> ~(ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+                    ring_mul f y2 (ring_pow f z1 3))
+              ==> ring_div f
+                  (ring_add f
+                   (ring_sub f
+                    (ring_neg f
+                    (ring_pow f
+                     (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                     (ring_mul f x1 (ring_pow f z2 2)))
+                    3))
+                   (ring_mul f (ring_of_num f 2)
+                   (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+                   (ring_pow f
+                    (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                    (ring_mul f x1 (ring_pow f z2 2)))
+                   2))))
+                  (ring_pow f
+                   (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+                   (ring_mul f y1 (ring_pow f z2 3)))
+                  2))
+                  (ring_pow f
+                   (ring_mul f
+                    (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                    (ring_mul f x1 (ring_pow f z2 2)))
+                   (ring_mul f z1 z2))
+                  2) =
+                  ring_sub f
+                  (ring_pow f
+                   (ring_mul f
+                    (ring_sub f
+                     (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+                    (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+                   (ring_inv f
+                   (ring_sub f
+                    (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                   (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+                  2)
+                  (ring_add f
+                   (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+                  (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))) /\
+                  ring_div f
+                  (ring_add f
+                   (ring_mul f
+                    (ring_neg f (ring_mul f y1 (ring_pow f z2 3)))
+                   (ring_pow f
+                    (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                    (ring_mul f x1 (ring_pow f z2 2)))
+                   3))
+                  (ring_mul f
+                   (ring_sub f
+                    (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+                    (ring_pow f
+                     (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                     (ring_mul f x1 (ring_pow f z2 2)))
+                    2))
+                   (ring_add f
+                    (ring_sub f
+                     (ring_neg f
+                     (ring_pow f
+                      (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                      (ring_mul f x1 (ring_pow f z2 2)))
+                     3))
+                    (ring_mul f (ring_of_num f 2)
+                    (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+                    (ring_pow f
+                     (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                     (ring_mul f x1 (ring_pow f z2 2)))
+                    2))))
+                   (ring_pow f
+                    (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+                    (ring_mul f y1 (ring_pow f z2 3)))
+                   2)))
+                  (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+                  (ring_mul f y1 (ring_pow f z2 3)))))
+                  (ring_pow f
+                   (ring_mul f
+                    (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                    (ring_mul f x1 (ring_pow f z2 2)))
+                   (ring_mul f z1 z2))
+                  3) =
+                  ring_sub f
+                  (ring_mul f
+                   (ring_mul f
+                    (ring_sub f
+                     (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+                    (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+                   (ring_inv f
+                   (ring_sub f
+                    (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                   (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+                  (ring_sub f
+                   (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+                  (ring_sub f
+                   (ring_pow f
+                    (ring_mul f
+                     (ring_sub f
+                      (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+                     (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+                    (ring_inv f
+                    (ring_sub f
+                     (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                    (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+                   2)
+                  (ring_add f
+                   (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+                  (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))))))
+                  (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)) [367]
+              proof
+                assume ~(ring_mul f y1 (ring_pow f z2 3) =
+                         ring_mul f y2 (ring_pow f z1 3)) [368];
+                assume ~(ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+                         ring_mul f y2 (ring_pow f z1 3)) [369];
+                !z'''''''''' z''''''''' z'''''''' z''''''' z'''''' z''''' z'''' z''' z'' z' z.
+                    z'''''''''' IN ring_carrier f
+                    ==> z''''''''' IN ring_carrier f
+                    ==> z'''''''' IN ring_carrier f
+                    ==> z''''''' IN ring_carrier f
+                    ==> z'''''' IN ring_carrier f
+                    ==> z''''' IN ring_carrier f
+                    ==> z'''' IN ring_carrier f
+                    ==> z''' IN ring_carrier f
+                    ==> z'' IN ring_carrier f
+                    ==> z' IN ring_carrier f
+                    ==> z IN ring_carrier f
+                    ==> ~num_divides (ring_char f) 8 [370]
+                proof
+                  let z'''''''''' z''''''''' z'''''''' z''''''' z'''''' z''''' z'''' z''' z'' z' z be A;
+                  assume z'''''''''' IN ring_carrier f [371];
+                  assume z''''''''' IN ring_carrier f [372];
+                  assume z'''''''' IN ring_carrier f [373];
+                  assume z''''''' IN ring_carrier f [374];
+                  assume z'''''' IN ring_carrier f [375];
+                  assume z''''' IN ring_carrier f [376];
+                  assume z'''' IN ring_carrier f [377];
+                  assume z''' IN ring_carrier f [378];
+                  assume z'' IN ring_carrier f [379];
+                  assume z' IN ring_carrier f [380];
+                  assume z IN ring_carrier f [381];
+                qed
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (NOT_RING_CHAR_DIVIDES_TAC),14,13,12,11,10,9,8,7,6,5,4,381,380,379,378,377,376,375,374,373,372,371;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIELD_TAC),14,13,12,11,10,9,8,7,6,5,4,26,25,355,354,369,368,370;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 4 (REPEAT
+  (orelse_ (FIRST_X_ASSUM DISJ_CASES_TAC)
+     (FIRST_X_ASSUM (CONJUNCTS_THEN ASSUME_TAC)))),14,13,12,11,10,9,8,7,6,5,4,26,25,357,356,355,354,358,361,364,367;
+            ring_div f
+            (ring_add f
+             (ring_sub f
+              (ring_neg f
+              (ring_pow f
+               (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+               (ring_mul f x1 (ring_pow f z2 2)))
+              3))
+             (ring_mul f (ring_of_num f 2)
+             (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+             (ring_pow f
+              (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+              (ring_mul f x1 (ring_pow f z2 2)))
+             2))))
+            (ring_pow f
+             (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+             (ring_mul f y1 (ring_pow f z2 3)))
+            2))
+            (ring_pow f
+             (ring_mul f
+              (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+              (ring_mul f x1 (ring_pow f z2 2)))
+             (ring_mul f z1 z2))
+            2) =
+            ring_sub f
+            (ring_pow f
+             (ring_mul f
+              (ring_sub f
+               (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+              (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+             (ring_inv f
+             (ring_sub f (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+             (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+            2)
+            (ring_add f (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+            (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))) /\
+            ring_div f
+            (ring_add f
+             (ring_mul f (ring_neg f (ring_mul f y1 (ring_pow f z2 3)))
+             (ring_pow f
+              (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+              (ring_mul f x1 (ring_pow f z2 2)))
+             3))
+            (ring_mul f
+             (ring_sub f
+              (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+              (ring_pow f
+               (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+               (ring_mul f x1 (ring_pow f z2 2)))
+              2))
+             (ring_add f
+              (ring_sub f
+               (ring_neg f
+               (ring_pow f
+                (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                (ring_mul f x1 (ring_pow f z2 2)))
+               3))
+              (ring_mul f (ring_of_num f 2)
+              (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+              (ring_pow f
+               (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+               (ring_mul f x1 (ring_pow f z2 2)))
+              2))))
+             (ring_pow f
+              (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+              (ring_mul f y1 (ring_pow f z2 3)))
+             2)))
+            (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+            (ring_mul f y1 (ring_pow f z2 3)))))
+            (ring_pow f
+             (ring_mul f
+              (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+              (ring_mul f x1 (ring_pow f z2 2)))
+             (ring_mul f z1 z2))
+            3) =
+            ring_sub f
+            (ring_mul f
+             (ring_mul f
+              (ring_sub f
+               (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+              (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+             (ring_inv f
+             (ring_sub f (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+             (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+            (ring_sub f (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+            (ring_sub f
+             (ring_pow f
+              (ring_mul f
+               (ring_sub f
+                (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+               (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+              (ring_inv f
+              (ring_sub f
+               (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+              (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+             2)
+            (ring_add f (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+            (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))))))
+            (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)) [382]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [DE_MORGAN_THM])),14,13,12,11,10,9,8,7,6,5,4,26,25,330,329,328,352,353;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [option_DISTINCT; option_INJ; PAIR_EQ]),14,13,12,11,10,9,8,7,6,5,4,26,25,330,329,328,352,382;
+          (if ring_mul f
+              (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+              (ring_mul f x1 (ring_pow f z2 2)))
+              (ring_mul f z1 z2) =
+              ring_0 f
+           then NONE
+           else SOME
+                (ring_div f
+                 (ring_add f
+                  (ring_sub f
+                   (ring_neg f
+                   (ring_pow f
+                    (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                    (ring_mul f x1 (ring_pow f z2 2)))
+                   3))
+                  (ring_mul f (ring_of_num f 2)
+                  (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+                  (ring_pow f
+                   (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                   (ring_mul f x1 (ring_pow f z2 2)))
+                  2))))
+                 (ring_pow f
+                  (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+                  (ring_mul f y1 (ring_pow f z2 3)))
+                 2))
+                 (ring_pow f
+                  (ring_mul f
+                   (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                   (ring_mul f x1 (ring_pow f z2 2)))
+                  (ring_mul f z1 z2))
+                 2),
+                 ring_div f
+                 (ring_add f
+                  (ring_mul f
+                   (ring_neg f (ring_mul f y1 (ring_pow f z2 3)))
+                  (ring_pow f
+                   (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                   (ring_mul f x1 (ring_pow f z2 2)))
+                  3))
+                 (ring_mul f
+                  (ring_sub f
+                   (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+                   (ring_pow f
+                    (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                    (ring_mul f x1 (ring_pow f z2 2)))
+                   2))
+                  (ring_add f
+                   (ring_sub f
+                    (ring_neg f
+                    (ring_pow f
+                     (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                     (ring_mul f x1 (ring_pow f z2 2)))
+                    3))
+                   (ring_mul f (ring_of_num f 2)
+                   (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+                   (ring_pow f
+                    (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                    (ring_mul f x1 (ring_pow f z2 2)))
+                   2))))
+                  (ring_pow f
+                   (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+                   (ring_mul f y1 (ring_pow f z2 3)))
+                  2)))
+                 (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+                 (ring_mul f y1 (ring_pow f z2 3)))))
+                 (ring_pow f
+                  (ring_mul f
+                   (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+                   (ring_mul f x1 (ring_pow f z2 2)))
+                  (ring_mul f z1 z2))
+                 3))) =
+          SOME
+          (ring_sub f
+           (ring_pow f
+            (ring_mul f
+             (ring_sub f (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+             (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+            (ring_inv f
+            (ring_sub f (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+            (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+           2)
+           (ring_add f (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+           (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))),
+           ring_sub f
+           (ring_mul f
+            (ring_mul f
+             (ring_sub f (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+             (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+            (ring_inv f
+            (ring_sub f (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+            (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+           (ring_sub f (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+           (ring_sub f
+            (ring_pow f
+             (ring_mul f
+              (ring_sub f
+               (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+              (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+             (ring_inv f
+             (ring_sub f (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+             (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+            2)
+           (ring_add f (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+           (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))))))
+           (ring_mul f y1 (ring_pow f (ring_inv f z1) 3))) [383]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (REPEAT (then_ COND_CASES_TAC (ASM_REWRITE_TAC []))),14,13,12,11,10,9,8,7,6,5,4,26,25,330,329,328,331,351;
+          weierstrass_of_jacobian f
+          (ring_add f
+           (ring_sub f
+            (ring_neg f
+            (ring_pow f
+             (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+             (ring_mul f x1 (ring_pow f z2 2)))
+            3))
+           (ring_mul f (ring_of_num f 2)
+           (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+           (ring_pow f
+            (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+            (ring_mul f x1 (ring_pow f z2 2)))
+           2))))
+           (ring_pow f
+            (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+            (ring_mul f y1 (ring_pow f z2 3)))
+           2),
+           ring_add f
+           (ring_mul f (ring_neg f (ring_mul f y1 (ring_pow f z2 3)))
+           (ring_pow f
+            (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+            (ring_mul f x1 (ring_pow f z2 2)))
+           3))
+           (ring_mul f
+            (ring_sub f
+             (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+             (ring_pow f
+              (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+              (ring_mul f x1 (ring_pow f z2 2)))
+             2))
+            (ring_add f
+             (ring_sub f
+              (ring_neg f
+              (ring_pow f
+               (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+               (ring_mul f x1 (ring_pow f z2 2)))
+              3))
+             (ring_mul f (ring_of_num f 2)
+             (ring_mul f (ring_mul f x1 (ring_pow f z2 2))
+             (ring_pow f
+              (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+              (ring_mul f x1 (ring_pow f z2 2)))
+             2))))
+            (ring_pow f
+             (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+             (ring_mul f y1 (ring_pow f z2 3)))
+            2)))
+           (ring_sub f (ring_mul f y2 (ring_pow f z1 3))
+           (ring_mul f y1 (ring_pow f z2 3)))),
+           ring_mul f
+           (ring_sub f (ring_mul f x2 (ring_pow f z1 2))
+           (ring_mul f x1 (ring_pow f z2 2)))
+           (ring_mul f z1 z2)) =
+          SOME
+          (ring_sub f
+           (ring_pow f
+            (ring_mul f
+             (ring_sub f (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+             (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+            (ring_inv f
+            (ring_sub f (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+            (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+           2)
+           (ring_add f (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+           (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))),
+           ring_sub f
+           (ring_mul f
+            (ring_mul f
+             (ring_sub f (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+             (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+            (ring_inv f
+            (ring_sub f (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+            (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+           (ring_sub f (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+           (ring_sub f
+            (ring_pow f
+             (ring_mul f
+              (ring_sub f
+               (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+              (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+             (ring_inv f
+             (ring_sub f (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+             (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))))
+            2)
+           (ring_add f (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+           (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))))))
+           (ring_mul f y1 (ring_pow f (ring_inv f z1) 3))) [384]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [weierstrass_of_jacobian]),14,13,12,11,10,9,8,7,6,5,4,26,25,330,329,328,383;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [LET_DEF; LET_END_DEF]),14,13,12,11,10,9,8,7,6,5,4,26,25,330,329,328,384;
+        weierstrass_of_jacobian f
+        (if ring_mul f x1 (ring_pow f z2 2) =
+            ring_mul f x2 (ring_pow f z1 2) /\
+            ring_mul f y1 (ring_pow f z2 3) =
+            ring_mul f y2 (ring_pow f z1 3)
+         then let v =
+                  ring_mul f (ring_of_num f 4)
+                  (ring_mul f x1 (ring_pow f y1 2))
+              and w =
+                  ring_add f
+                  (ring_mul f (ring_of_num f 3) (ring_pow f x1 2))
+                  (ring_mul f a (ring_pow f z1 4)) in
+              let x3 =
+                  ring_add f
+                  (ring_mul f (ring_neg f (ring_of_num f 2)) v)
+                  (ring_pow f w 2) in
+              x3,
+              ring_add f
+              (ring_mul f (ring_neg f (ring_of_num f 8))
+              (ring_pow f y1 4))
+              (ring_mul f (ring_sub f v x3) w),
+              ring_mul f (ring_of_num f 2) (ring_mul f y1 z1)
+         else if ring_mul f x1 (ring_pow f z2 2) =
+                 ring_mul f x2 (ring_pow f z1 2) /\
+                 ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+                 ring_mul f y2 (ring_pow f z1 3)
+              then ring_1 f,ring_1 f,ring_0 f
+              else let r = ring_mul f x1 (ring_pow f z2 2)
+                   and s = ring_mul f x2 (ring_pow f z1 2)
+                   and t = ring_mul f y1 (ring_pow f z2 3)
+                   and u = ring_mul f y2 (ring_pow f z1 3) in
+                   let v = ring_sub f s r
+                   and w = ring_sub f u t in
+                   let x3 =
+                       ring_add f
+                       (ring_sub f (ring_neg f (ring_pow f v 3))
+                       (ring_mul f (ring_of_num f 2)
+                       (ring_mul f r (ring_pow f v 2))))
+                       (ring_pow f w 2) in
+                   x3,
+                   ring_add f
+                   (ring_mul f (ring_neg f t) (ring_pow f v 3))
+                   (ring_mul f
+                    (ring_sub f (ring_mul f r (ring_pow f v 2)) x3)
+                   w),
+                   ring_mul f v (ring_mul f z1 z2)) =
+        (if ring_mul f x1 (ring_pow f (ring_inv f z1) 2) =
+            ring_mul f x2 (ring_pow f (ring_inv f z2) 2)
+         then if ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                 ring_mul f y2 (ring_pow f (ring_inv f z2) 3) /\
+                 ~(ring_mul f y1 (ring_pow f (ring_inv f z1) 3) =
+                   ring_0 f)
+              then let m =
+                       ring_mul f
+                       (ring_add f
+                        (ring_mul f (ring_of_num f 3)
+                        (ring_pow f
+                         (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                        2))
+                       a)
+                       (ring_inv f
+                       (ring_mul f (ring_of_num f 2)
+                       (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)))) in
+                   let x3 =
+                       ring_sub f (ring_pow f m 2)
+                       (ring_mul f (ring_of_num f 2)
+                       (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))) in
+                   let y3 =
+                       ring_sub f
+                       (ring_mul f m
+                       (ring_sub f
+                        (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                       x3))
+                       (ring_mul f y2 (ring_pow f (ring_inv f z2) 3)) in
+                   SOME (x3,y3)
+              else NONE
+         else let m =
+                  ring_mul f
+                  (ring_sub f
+                   (ring_mul f y2 (ring_pow f (ring_inv f z2) 3))
+                  (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)))
+                  (ring_inv f
+                  (ring_sub f
+                   (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))
+                  (ring_mul f x1 (ring_pow f (ring_inv f z1) 2)))) in
+              let x3 =
+                  ring_sub f (ring_pow f m 2)
+                  (ring_add f
+                   (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+                  (ring_mul f x2 (ring_pow f (ring_inv f z2) 2))) in
+              let y3 =
+                  ring_sub f
+                  (ring_mul f m
+                  (ring_sub f
+                   (ring_mul f x1 (ring_pow f (ring_inv f z1) 2))
+                  x3))
+                  (ring_mul f y1 (ring_pow f (ring_inv f z1) 3)) in
+              SOME (x3,y3)) [385]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 9 (REPEAT (then_ COND_CASES_TAC (ASM_REWRITE_TAC []))),14,13,12,11,10,9,8,7,6,5,4,26,25,27,87,107,158,190,195,214,279,327;
+        weierstrass_of_jacobian f
+        (if ring_mul f x1 (ring_pow f z2 2) =
+            ring_mul f x2 (ring_pow f z1 2) /\
+            ring_mul f y1 (ring_pow f z2 3) =
+            ring_mul f y2 (ring_pow f z1 3)
+         then let v =
+                  ring_mul f (ring_of_num f 4)
+                  (ring_mul f x1 (ring_pow f y1 2))
+              and w =
+                  ring_add f
+                  (ring_mul f (ring_of_num f 3) (ring_pow f x1 2))
+                  (ring_mul f a (ring_pow f z1 4)) in
+              let x3 =
+                  ring_add f
+                  (ring_mul f (ring_neg f (ring_of_num f 2)) v)
+                  (ring_pow f w 2) in
+              x3,
+              ring_add f
+              (ring_mul f (ring_neg f (ring_of_num f 8))
+              (ring_pow f y1 4))
+              (ring_mul f (ring_sub f v x3) w),
+              ring_mul f (ring_of_num f 2) (ring_mul f y1 z1)
+         else if ring_mul f x1 (ring_pow f z2 2) =
+                 ring_mul f x2 (ring_pow f z1 2) /\
+                 ring_mul f (ring_neg f y1) (ring_pow f z2 3) =
+                 ring_mul f y2 (ring_pow f z1 3)
+              then ring_1 f,ring_1 f,ring_0 f
+              else let r = ring_mul f x1 (ring_pow f z2 2)
+                   and s = ring_mul f x2 (ring_pow f z1 2)
+                   and t = ring_mul f y1 (ring_pow f z2 3)
+                   and u = ring_mul f y2 (ring_pow f z1 3) in
+                   let v = ring_sub f s r
+                   and w = ring_sub f u t in
+                   let x3 =
+                       ring_add f
+                       (ring_sub f (ring_neg f (ring_pow f v 3))
+                       (ring_mul f (ring_of_num f 2)
+                       (ring_mul f r (ring_pow f v 2))))
+                       (ring_pow f w 2) in
+                   x3,
+                   ring_add f
+                   (ring_mul f (ring_neg f t) (ring_pow f v 3))
+                   (ring_mul f
+                    (ring_sub f (ring_mul f r (ring_pow f v 2)) x3)
+                   w),
+                   ring_mul f v (ring_mul f z1 z2)) =
+        (if ring_div f x1 (ring_pow f z1 2) =
+            ring_div f x2 (ring_pow f z2 2)
+         then if ring_div f y1 (ring_pow f z1 3) =
+                 ring_div f y2 (ring_pow f z2 3) /\
+                 ~(ring_div f y1 (ring_pow f z1 3) = ring_0 f)
+              then let m =
+                       ring_div f
+                       (ring_add f
+                        (ring_mul f (ring_of_num f 3)
+                        (ring_pow f (ring_div f x1 (ring_pow f z1 2))
+                        2))
+                       a)
+                       (ring_mul f (ring_of_num f 2)
+                       (ring_div f y1 (ring_pow f z1 3))) in
+                   let x3 =
+                       ring_sub f (ring_pow f m 2)
+                       (ring_mul f (ring_of_num f 2)
+                       (ring_div f x1 (ring_pow f z1 2))) in
+                   let y3 =
+                       ring_sub f
+                       (ring_mul f m
+                       (ring_sub f (ring_div f x1 (ring_pow f z1 2))
+                       x3))
+                       (ring_div f y1 (ring_pow f z1 3)) in
+                   SOME (x3,y3)
+              else NONE
+         else let m =
+                  ring_div f
+                  (ring_sub f (ring_div f y2 (ring_pow f z2 3))
+                  (ring_div f y1 (ring_pow f z1 3)))
+                  (ring_sub f (ring_div f x2 (ring_pow f z2 2))
+                  (ring_div f x1 (ring_pow f z1 2))) in
+              let x3 =
+                  ring_sub f (ring_pow f m 2)
+                  (ring_add f (ring_div f x1 (ring_pow f z1 2))
+                  (ring_div f x2 (ring_pow f z2 2))) in
+              let y3 =
+                  ring_sub f
+                  (ring_mul f m
+                  (ring_sub f (ring_div f x1 (ring_pow f z1 2)) x3))
+                  (ring_div f y1 (ring_pow f z1 3)) in
+              SOME (x3,y3)) [386]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [ring_div; RING_INV_POW]),14,13,12,11,10,9,8,7,6,5,4,26,25,385;
+        weierstrass_of_jacobian f
+        (if jacobian_eq f (x1,y1,z1) (x2,y2,z2)
+         then let v =
+                  ring_mul f (ring_of_num f 4)
+                  (ring_mul f x1 (ring_pow f y1 2))
+              and w =
+                  ring_add f
+                  (ring_mul f (ring_of_num f 3) (ring_pow f x1 2))
+                  (ring_mul f a (ring_pow f z1 4)) in
+              let x3 =
+                  ring_add f
+                  (ring_mul f (ring_neg f (ring_of_num f 2)) v)
+                  (ring_pow f w 2) in
+              x3,
+              ring_add f
+              (ring_mul f (ring_neg f (ring_of_num f 8))
+              (ring_pow f y1 4))
+              (ring_mul f (ring_sub f v x3) w),
+              ring_mul f (ring_of_num f 2) (ring_mul f y1 z1)
+         else if jacobian_eq f (jacobian_neg (f,a,b) (x1,y1,z1))
+                 (x2,y2,z2)
+              then jacobian_0 (f,a,b)
+              else let r = ring_mul f x1 (ring_pow f z2 2)
+                   and s = ring_mul f x2 (ring_pow f z1 2)
+                   and t = ring_mul f y1 (ring_pow f z2 3)
+                   and u = ring_mul f y2 (ring_pow f z1 3) in
+                   let v = ring_sub f s r
+                   and w = ring_sub f u t in
+                   let x3 =
+                       ring_add f
+                       (ring_sub f (ring_neg f (ring_pow f v 3))
+                       (ring_mul f (ring_of_num f 2)
+                       (ring_mul f r (ring_pow f v 2))))
+                       (ring_pow f w 2) in
+                   x3,
+                   ring_add f
+                   (ring_mul f (ring_neg f t) (ring_pow f v 3))
+                   (ring_mul f
+                    (ring_sub f (ring_mul f r (ring_pow f v 2)) x3)
+                   w),
+                   ring_mul f v (ring_mul f z1 z2)) =
+        (if ring_div f x1 (ring_pow f z1 2) =
+            ring_div f x2 (ring_pow f z2 2)
+         then if ring_div f y1 (ring_pow f z1 3) =
+                 ring_div f y2 (ring_pow f z2 3) /\
+                 ~(ring_div f y1 (ring_pow f z1 3) = ring_0 f)
+              then let m =
+                       ring_div f
+                       (ring_add f
+                        (ring_mul f (ring_of_num f 3)
+                        (ring_pow f (ring_div f x1 (ring_pow f z1 2))
+                        2))
+                       a)
+                       (ring_mul f (ring_of_num f 2)
+                       (ring_div f y1 (ring_pow f z1 3))) in
+                   let x3 =
+                       ring_sub f (ring_pow f m 2)
+                       (ring_mul f (ring_of_num f 2)
+                       (ring_div f x1 (ring_pow f z1 2))) in
+                   let y3 =
+                       ring_sub f
+                       (ring_mul f m
+                       (ring_sub f (ring_div f x1 (ring_pow f z1 2))
+                       x3))
+                       (ring_div f y1 (ring_pow f z1 3)) in
+                   SOME (x3,y3)
+              else NONE
+         else let m =
+                  ring_div f
+                  (ring_sub f (ring_div f y2 (ring_pow f z2 3))
+                  (ring_div f y1 (ring_pow f z1 3)))
+                  (ring_sub f (ring_div f x2 (ring_pow f z2 2))
+                  (ring_div f x1 (ring_pow f z1 2))) in
+              let x3 =
+                  ring_sub f (ring_pow f m 2)
+                  (ring_add f (ring_div f x1 (ring_pow f z1 2))
+                  (ring_div f x2 (ring_pow f z2 2))) in
+              let y3 =
+                  ring_sub f
+                  (ring_mul f m
+                  (ring_sub f (ring_div f x1 (ring_pow f z1 2)) x3))
+                  (ring_div f y1 (ring_pow f z1 3)) in
+              SOME (x3,y3)) [387]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [jacobian_eq; jacobian_neg; jacobian_0]),14,13,12,11,10,9,8,7,6,5,4,26,25,386;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [weierstrass_of_jacobian; weierstrass_add]),14,13,12,11,10,9,8,7,6,5,4,26,25,387;
+      weierstrass_of_jacobian f
+      (if z1 = ring_0 f
+       then x2,y2,z2
+       else if z2 = ring_0 f
+            then x1,y1,z1
+            else if jacobian_eq f (x1,y1,z1) (x2,y2,z2)
+                 then let v =
+                          ring_mul f (ring_of_num f 4)
+                          (ring_mul f x1 (ring_pow f y1 2))
+                      and w =
+                          ring_add f
+                          (ring_mul f (ring_of_num f 3)
+                          (ring_pow f x1 2))
+                          (ring_mul f a (ring_pow f z1 4)) in
+                      let x3 =
+                          ring_add f
+                          (ring_mul f (ring_neg f (ring_of_num f 2)) v)
+                          (ring_pow f w 2) in
+                      x3,
+                      ring_add f
+                      (ring_mul f (ring_neg f (ring_of_num f 8))
+                      (ring_pow f y1 4))
+                      (ring_mul f (ring_sub f v x3) w),
+                      ring_mul f (ring_of_num f 2) (ring_mul f y1 z1)
+                 else if jacobian_eq f
+                         (jacobian_neg (f,a,b) (x1,y1,z1))
+                         (x2,y2,z2)
+                      then jacobian_0 (f,a,b)
+                      else let r = ring_mul f x1 (ring_pow f z2 2)
+                           and s = ring_mul f x2 (ring_pow f z1 2)
+                           and t = ring_mul f y1 (ring_pow f z2 3)
+                           and u = ring_mul f y2 (ring_pow f z1 3) in
+                           let v = ring_sub f s r
+                           and w = ring_sub f u t in
+                           let x3 =
+                               ring_add f
+                               (ring_sub f
+                                (ring_neg f (ring_pow f v 3))
+                               (ring_mul f (ring_of_num f 2)
+                               (ring_mul f r (ring_pow f v 2))))
+                               (ring_pow f w 2) in
+                           x3,
+                           ring_add f
+                           (ring_mul f (ring_neg f t) (ring_pow f v 3))
+                           (ring_mul f
+                            (ring_sub f (ring_mul f r (ring_pow f v 2))
+                            x3)
+                           w),
+                           ring_mul f v (ring_mul f z1 z2)) =
+      weierstrass_add (f,a,b)
+      (if z1 = ring_0 f
+       then NONE
+       else SOME
+            (ring_div f x1 (ring_pow f z1 2),
+             ring_div f y1 (ring_pow f z1 3)))
+      (if z2 = ring_0 f
+       then NONE
+       else SOME
+            (ring_div f x2 (ring_pow f z2 2),
+             ring_div f y2 (ring_pow f z2 3))) [388]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 4 (MAP_EVERY ASM_CASES_TAC
+  [parse_term "z1:A = ring_0 f"; parse_term "z2:A = ring_0 f"]),14,13,12,11,10,9,8,7,6,5,4,15,18,21,24;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [weierstrass_of_jacobian; jacobian_add]),14,13,12,11,10,9,8,7,6,5,4,388;
+  qed by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),3;
+  !(f :(A)ring) a b p1 p1' p2 p1'' p1''' p2'.
+      field (f :(A)ring) /\
+      ~num_divides (ring_char (f :(A)ring)) 2 /\
+      ~num_divides (ring_char (f :(A)ring)) 3 /\
+      a IN ring_carrier (f :(A)ring) /\
+      b IN ring_carrier (f :(A)ring) /\
+      (p1 IN ring_carrier (f :(A)ring) /\
+       p1' IN ring_carrier (f :(A)ring) /\
+       p2 IN ring_carrier (f :(A)ring)) /\
+      p1'' IN ring_carrier (f :(A)ring) /\
+      p1''' IN ring_carrier (f :(A)ring) /\
+      p2' IN ring_carrier (f :(A)ring)
+      ==> weierstrass_of_jacobian (f :(A)ring)
+          (jacobian_add ((f :(A)ring),a,b) (p1,p1',p2)
+          (p1'',p1''',p2')) =
+          weierstrass_add ((f :(A)ring),a,b)
+          (weierstrass_of_jacobian (f :(A)ring) (p1,p1',p2))
+          (weierstrass_of_jacobian (f :(A)ring) (p1'',p1''',p2')) [389] by MIZ3_HOL_BRANCHES [] 1 (MAP_EVERY X_GEN_TAC
+  [parse_term "f:A ring";
+  parse_term "a:A";
+  parse_term "b:A";
+  parse_term "x1:A";
+  parse_term "y1:A";
+  parse_term "z1:A";
+  parse_term "x2:A";
+  parse_term "y2:A";
+  parse_term "z2:A"]),2;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [FIELD_CHAR_NOT23; FORALL_PAIR_THM; jacobian_point]),389;
+|miz}));;
 
 let JACOBIAN_EQ_ADD = Miz3_inline.prove
  (`!(f:A ring) a b p p' q q'.

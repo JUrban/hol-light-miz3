@@ -27114,6 +27114,7 @@ EC/jacobian.ml	@binding:EC/jacobian.ml:220:4:WEIERSTRASS_OF_JACOBIAN_NEG_OF_WEIE
 EC/jacobian.ml	@binding:EC/jacobian.ml:231:4:JACOBIAN_OF_WEIERSTRASS_NEG:0	f	1
 EC/jacobian.ml	@binding:EC/jacobian.ml:244:4:JACOBIAN_POINT_ADD:0	f	165
 EC/jacobian.ml	@binding:EC/jacobian.ml:257:4:JACOBIAN_CURVE_ADD:0	f	183
+EC/jacobian.ml	@binding:EC/jacobian.ml:273:4:WEIERSTRASS_OF_JACOBIAN_ADD:0	f	47
 EC/jacobian.ml	@binding:EC/jacobian.ml:301:4:JACOBIAN_EQ_ADD:0	f	1
 EC/jacobian.ml	@binding:EC/jacobian.ml:315:4:WEIERSTRASS_OF_JACOBIAN_ADD_OF_WEIERSTRASS:0	f	1
 EC/jacobian.ml	@binding:EC/jacobian.ml:329:4:JACOBIAN_OF_WEIERSTRASS_ADD:0	f	1

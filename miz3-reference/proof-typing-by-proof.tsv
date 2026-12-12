@@ -7641,6 +7641,7 @@ realax.ml	@binding:realax.ml:125:4:DIST_LE_CASES:0	48	5
 100/reciprocity.ml	@binding:100/reciprocity.ml:373:4:WILSON_LEMMA:0	47	6
 Autoformalization/fourier_transform.ml	@binding:Autoformalization/fourier_transform.ml:2530:4:GPART_INTEGRABLE:0	47	16
 Complex/grobner_examples.ml	@binding:Complex/grobner_examples.ml:12:0:__miz3_expression_12_0:0	47	10
+EC/jacobian.ml	@binding:EC/jacobian.ml:273:4:WEIERSTRASS_OF_JACOBIAN_ADD:0	47	1
 EC/projective.ml	@binding:EC/projective.ml:280:4:WEIERSTRASS_OF_PROJECTIVE_ADD:0	47	1
 Examples/holby.ml	@binding:Examples/holby.ml:784:0:__miz3_expression_784_0:0	47	8
 Examples/holby.ml	@binding:Examples/holby.ml:805:0:__miz3_expression_805_0:0	47	8

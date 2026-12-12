@@ -1,0 +1,18 @@
+{
+  "files": {
+    "EC/jacobian.ml": "f8d83b01f20850695d16d5d8a4a591f7d1490b5dafcca2496b63850e65ed7040"
+  },
+  "loads": [
+    "EC/jacobian.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_loading_driver": "EC/make.ml",
+  "shared_needs_in_order": [
+    "Library/pocklington.ml",
+    "Library/primitive.ml",
+    "Library/grouptheory.ml",
+    "Library/ringtheory.ml"
+  ],
+  "original_driver_prefix_sha256": "61753e030217eba32f72f3407dc71d9ebb0faa7b4c5b94e02bd280c8b8e555e7",
+  "original_driver_prefix_bytes": 1223
+}

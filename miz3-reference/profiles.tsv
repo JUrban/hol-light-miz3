@@ -519,7 +519,7 @@ source/EC/edwards.ml	loaded as dependency	EC/edwards.ml
 source/EC/xzprojective.ml	source load observed; binding coverage pending	EC/xzprojective.ml	
 source/EC/projective.ml	loaded as dependency	EC/projective.ml	
 source/EC/formulary_xzprojective.ml	loaded as dependency	EC/formulary_xzprojective.ml	
-source/EC/jacobian.ml	loaded as dependency	EC/jacobian.ml	
+source/EC/jacobian.ml	selected bindings checked	EC/jacobian.ml	runs/ec-jacobian-addition-current-exporter/2ec400141a556f021473/
 source/EC/secp192k1.ml	loaded as dependency	EC/secp192k1.ml	
 source/EC/secp224k1.ml	loaded as dependency	EC/secp224k1.ml	
 source/EC/nistp192.ml	loaded as dependency	EC/nistp192.ml	
