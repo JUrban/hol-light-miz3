@@ -10,7 +10,6 @@ Multivariate/integration.ml	@binding:Multivariate/integration.ml:23498:4:ABSOLUT
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:37632:5:METRIZABLE_SPACE_PRODUCT_TOPOLOGY:0	11072	78
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:37633:5:COMPLETELY_METRIZABLE_SPACE_PRODUCT_TOPOLOGY:0	11072	78
 100/pick.ml	@binding:100/pick.ml:611:4:PARITY_LEMMA:0	11014	61
-100/piseries.ml	@binding:100/piseries.ml:1200:4:COT_PARTIAL_FRACTIONS:0	10880	35
 IEEE/float_thms.hl	@binding:IEEE/float_thms.hl:2959:4:FLOAT_IS_CLOSEST_FIXED:0	10844	38
 IEEE/float_thms.hl	@binding:IEEE/float_thms.hl:1171:4:FLOAT_RD_IS_FLOAT:0	10839	39
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:11333:4:DOMINATED_CONVERGENCE:0	10783	41
@@ -76,7 +75,6 @@ Multivariate/paths.ml	@binding:Multivariate/paths.ml:4095:4:LOCALLY_LIPSCHITZ_GE
 100/transcendence.ml	@binding:100/transcendence.ml:16670:4:transcendence_ord_Hu:0	5888	55
 100/derangements.ml	@binding:100/derangements.ml:296:4:NUMBER_OF_DERANGEMENTS:0	5881	30
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:23880:4:URYSOHN_LEMMA:0	5838	49
-100/piseries.ml	@binding:100/piseries.ml:2933:4:TAYLOR_COT_BOUND_GENERAL:0	5806	27
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:3237:4:Multivariate_taylor.partial_convex_max:0	5711	64
 Multivariate/geom.ml	@binding:Multivariate/geom.ml:1136:4:ANGLE_TRIANGLE_LAW:0	5649	124
 Arithmetic/tarski.ml	@binding:Arithmetic/tarski.ml:74:4:GFORM_INJ:0	5619	28
@@ -98,7 +96,6 @@ Multivariate/convex.ml	@binding:Multivariate/convex.ml:10607:5:CONVEX_ON_MID_SEC
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:13574:4:VITALI_COVERING_LEMMA_CBALLS_BALLS:0	5235	36
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:1572:4:EXISTS_DOUBLE_ARC_EXPLICIT:0	5231	22
 Multivariate/paracompact.ml	@binding:Multivariate/paracompact.ml:1542:4:URYSOHN_FUNCTION_CLOSED_GDELTA:0	5228	55
-100/piseries.ml	@binding:100/piseries.ml:464:4:COT_HALF_KNOPP:0	5207	19
 Multivariate/cvectors.ml	@binding:Multivariate/cvectors.ml:91:4:CSQRT_MUL_LCX_LT:0	5178	20
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:15071:4:STARLIKE_COMPACT_PROJECTIVE:0	5125	45
 Examples/lucas_lehmer.ml	@binding:Examples/lucas_lehmer.ml:81:4:LUCAS_LEHMER:0	5067	45
@@ -117,7 +114,6 @@ Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:9789:4:sq
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:1075:4:HAS_MEASURE_AFFINITY:0	4630	41
 Divstep/idivstep.ml	@binding:Divstep/idivstep.ml:375:4:DIVSTEP_CONGRUENCE:0	4625	24
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:5845:4:AUSTIN_LEMMA:0	4608	44
-100/piseries.ml	@binding:100/piseries.ml:1656:4:SER_SWAPDOUBLE_POS:0	4597	41
 100/ceva.ml	@binding:100/ceva.ml:95:4:CEVA:0	4587	28
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:9067:33:QUOTIENT_RING:0	4568	27
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:41558:4:METRIC_COVER_SIGMA_LOCALLY_FINITE:0	4544	43
@@ -31791,7 +31787,11 @@ wf.ml	@binding:wf.ml:60:4:WF_DHAIN_TRANSITIVE:0	1	1
 100/pick.ml	@binding:100/pick.ml:1447:4:DISTINGUISHING_ROTATION_EXISTS_PAIR:0	0	0
 100/pick.ml	@binding:100/pick.ml:1467:4:DISTINGUISHING_ROTATION_EXISTS:0	0	0
 100/pick.ml	@binding:100/pick.ml:33:4:INTERIOR_CONVEX_HULL_3_0:0	0	0
+100/piseries.ml	@binding:100/piseries.ml:1200:4:COT_PARTIAL_FRACTIONS:0	0	0
+100/piseries.ml	@binding:100/piseries.ml:1656:4:SER_SWAPDOUBLE_POS:0	0	0
 100/piseries.ml	@binding:100/piseries.ml:2284:19:__miz3_local_108729:0	0	0
+100/piseries.ml	@binding:100/piseries.ml:2933:4:TAYLOR_COT_BOUND_GENERAL:0	0	0
+100/piseries.ml	@binding:100/piseries.ml:464:4:COT_HALF_KNOPP:0	0	0
 100/platonic.ml	@binding:100/platonic.ml:1063:14:__miz3_local_58108:0	0	0
 100/platonic.ml	@binding:100/platonic.ml:106:12:__miz3_local_3944:0	0	0
 100/platonic.ml	@binding:100/platonic.ml:1137:4:TETRAHEDRON_EDGES_PER_FACE:0	0	0
