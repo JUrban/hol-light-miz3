@@ -104,7 +104,7 @@ The original Logic and Divstep drivers matched all 1,483 rewritten sequents. Fre
 
 The next original Flyspeck replay checked 5 recovered positions and matched all 293 rewritten sequents. [Replay evidence](evidence/flyspeck-retained-tactic-archive-recheck.json)
 
-The complete original `Rqe/examples.ml` invocation reached its 7,200-second load budget. The last observed theorem came from the expression at line 461. A separate stock-source run from the original Rqe driver repeated the incomplete load at 120 seconds with the observer absent. The checked theorem is in the original source-window replay. The ledger contains both load transcripts and the exact HOL commands. [File evidence ledger](https://github.com/JUrban/hol-light-miz3/releases/download/miz3-migration-47620-original-load-evidence/hol-light-miz3-file-evidence-47620.jsonl.gz)
+The observed `Rqe/examples.ml` replay reached its 7,200-second load budget. The last observed theorem came from the expression at line 461. A separate stock-source run from the original Rqe driver reached its 120-second budget with the observer absent. The portable source-window replay matched the complete sequent of the theorem at line 1387. The file ledger links both archived load transcripts and records the exact HOL commands. [File evidence ledger](https://github.com/JUrban/hol-light-miz3/releases/download/miz3-migration-47620-original-load-evidence/hol-light-miz3-file-evidence-47620.jsonl.gz) · [Portable replay command](../HANDOFF.md#migration-checkpoint)
 
 ## Readability and the reported examples
 

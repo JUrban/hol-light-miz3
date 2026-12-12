@@ -10,6 +10,15 @@ When a full original-context replay allocates different numeric names for invent
 
 ## Migration checkpoint
 
+The original `Rqe/examples.ml` load exceeded its two-hour budget. The file ledger links that attempt and a separate 120-second run of the pinned source with the observer absent. The theorem at line 1387 has one exact source-window check. Reproduce the successful check with a built stock checkout and the extracted source ZIP.
+
+```sh
+python3 miz3/verify_miz3_sources.py --host /path/to/built-stock-hol-light \
+  --tree /path/to/extracted/hol-light --runtime /path/to/extracted/hol-light \
+  --load Rqe/make.ml --load Rqe/examples.ml --source-window 37659 37975 \
+  --step-seconds 420 --out rqe-examples-window
+```
+
 The checked corpus carries exact original sequents and replay scripts for the Formal Inequalities computed examples. The portable runner checks the source bytes, the original verifier driver prefix, each returned theorem and the original source outcome. The default float-data run reproduces the log-directory error after its first theorem. The stock logging option lets the original file return all three theorem components. [Portable replay receipt](handoff/evidence/computed-example-portable-replay.json)
 
 ```sh
