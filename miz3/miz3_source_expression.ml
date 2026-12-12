@@ -115,11 +115,36 @@ module Miz3_source_expression = struct
     | Ptyp_constr({txt=Longident.Lident "tactic";_},[]) -> true
     | _ -> false
 
+  let rec all_list accept expr = match expr.pexp_desc with
+    | Pexp_construct({txt=Longident.Lident "[]";_},None) -> true
+    | Pexp_construct({txt=Longident.Lident "::";_},Some {pexp_desc=Pexp_tuple [head;tail];_}) ->
+        accept head && all_list accept tail
+    | _ -> false
+
+  let rec named_rewrite expr = match expr.pexp_desc with
+    | Pexp_ident _ -> true
+    | _ -> (match call expr [] with "GSYM",[rule] -> named_rewrite rule | _ -> false)
+
+  let rec tactic_composition expr =
+    let tactic expr = match expr.pexp_desc with Pexp_ident _ -> true | _ -> tactic_composition expr in
+    match call expr [] with
+    | ("then_" | "orelse_"),[first;second] -> tactic first && tactic second
+    | "thenl_",[first;branches] -> tactic first && all_list tactic branches
+    | ("REWRITE_TAC" | "ASM_REWRITE_TAC" | "SIMP_TAC" | "ASM_SIMP_TAC" | "ASM_METIS_TAC"),[rules] ->
+        all_list named_rewrite rules
+    | ("ASM_CASES_TAC" | "EXISTS_TAC"),[goal] -> quotation goal
+    | "MAP_EVERY",[each;goals] -> call each []=("EXISTS_TAC",[]) && all_list quotation goals
+    | _ -> false
+
   let record_closed_tactic scope after pattern value =
+    let record name =
+      if local_dependencies scope value=Some [] then
+        Names.add name.Location.txt (Some(Dependency(Closed_expression value))) after
+      else after in
     match pattern.ppat_desc,value.pexp_desc with
     | Ppat_constraint({ppat_desc=Ppat_var name;_},typ),(Pexp_fun _ | Pexp_function _)
-        when tactic_annotation typ && local_dependencies scope value=Some [] ->
-        Names.add name.Location.txt (Some(Dependency(Closed_expression value))) after
+        when tactic_annotation typ -> record name
+    | Ppat_var name,_ when tactic_composition value -> record name
     | _ -> after
 
   (* Some local functions close over a fixed tactic and are invoked eagerly

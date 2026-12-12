@@ -616,6 +616,17 @@ let test_miz3_hol_import () =
   if initializer_dependencies
      "let test = let local = unavailable in let solve : tactic = fun g -> local g in new_specification [\"review_witness\"] (prove (`T`,solve));;" <> []
   then failwith "captured a tactic with an unsupported lexical dependency";
+  (match initializer_dependencies
+     "let test = let solve = REWRITE_TAC[GSYM NOT_FALSE_THM] THENL [REFL_TAC; MAP_EVERY EXISTS_TAC [`T`]] in let fact = prove (`T`,solve) in fun () -> fact;;"
+   with
+   | [["solve",Miz3_source_expression.Closed_expression _]] -> ()
+   | _ -> failwith "missing closed composition in an eager proof");
+  if initializer_dependencies
+     "let test = let rule = unavailable in let solve = REWRITE_TAC[rule] THEN REFL_TAC in let fact = prove (`T`,solve) in fun () -> fact;;" <> []
+  then failwith "accepted a closed composition with a private rewrite rule";
+  if initializer_dependencies
+     "let test = let solve = REWRITE_TAC[arbitrary_initializer ()] THEN REFL_TAC in let fact = prove (`T`,solve) in fun () -> fact;;" <> []
+  then failwith "accepted an arbitrary rewrite-rule initializer";
   let deferred_initializers source = inspect_initializer source (fun _ expression ->
     let captured = ref [] in
     let eager _ _ _ _ = failwith "treated a deferred proof as eager" in
