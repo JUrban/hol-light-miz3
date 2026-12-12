@@ -5,6 +5,11 @@ selector	producer	independent_checker	run	detail
 @binding:100/green.ml:3289:4:SMOOTH_EXTENSION_FROM_OPEN:0	worker_failed		runs/cauchy-descendants-original-context/f83ac13c5ea455ac3707/	worker received OCaml signal -10
 @binding:100/green.ml:4163:4:COMPLEX_GREEN_ALT:0	worker_failed		runs/cauchy-descendants-original-context/f83ac13c5ea455ac3707/	worker received OCaml signal -10
 @binding:100/independence.ml:392:4:COLLINEAR_KLEINIFY_MOEBIUS:0	worker_failed		runs/cauchy-descendants-original-context/a6218768371f04c7beca/	worker received OCaml signal -10
+@binding:100/isoperimetric.ml:1146:4:ISOPERIMETRIC_THEOREM_CONVEX:0	worker_failed		runs/cauchy-descendants-original-context/435ff0e5d1ef6c048a85/	worker received OCaml signal -10
+@binding:100/isoperimetric.ml:1730:4:STEP_LEMMA:0	worker_failed		runs/cauchy-descendants-original-context/435ff0e5d1ef6c048a85/	worker received OCaml signal -10
+@binding:100/isoperimetric.ml:2535:4:ISOPERIMETRIC_CONVEXIFICATION:0	worker_failed		runs/cauchy-descendants-original-context/435ff0e5d1ef6c048a85/	worker received OCaml signal -10
+@binding:100/isoperimetric.ml:80:4:WIRTINGER_INEQUALITY:0	worker_failed		runs/cauchy-descendants-original-context/435ff0e5d1ef6c048a85/	worker received OCaml signal -10
+@binding:100/isoperimetric.ml:990:4:SCALED_WIRTINGER_INEQUALITY:0	worker_failed		runs/cauchy-descendants-original-context/435ff0e5d1ef6c048a85/	worker received OCaml signal -10
 @binding:100/pascal.ml:317:4:HOMOGENEOUS_CONIC_BRACKET:0	timeout		runs/cross-archives/c076288c82f78b8db20e/	240s
 @binding:100/pascal.ml:494:4:COLLINEAR_PROJECTIVIZE:0	timeout		runs/cross-archives/c076288c82f78b8db20e/	240s
 @binding:100/pick.ml:1520:4:POLYGON_CHOP_IN_TWO:0	check_failed		runs/geometry-polytope/cff38ffc196c8d9f2c71/	Stack overflow

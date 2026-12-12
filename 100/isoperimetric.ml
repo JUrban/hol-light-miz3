@@ -10,72 +10,229 @@ needs "100/green.ml";;
 (* A few lemmas to switch between views of a convex curve.                   *)
 (* ------------------------------------------------------------------------- *)
 
-let lemma1 = prove
+let lemma1 = Miz3_inline.prove
  (`!g:real^1->real^2.
         simple_path g /\ pathfinish g = pathstart g /\
         convex(inside(path_image g))
         ==> convex hull (path_image g) = closure(inside(path_image g))`,
-  REPEAT STRIP_TAC THEN MATCH_MP_TAC SUBSET_ANTISYM THEN CONJ_TAC THENL
-   [MATCH_MP_TAC HULL_MINIMAL THEN ASM_SIMP_TAC[CONVEX_CLOSURE] THEN
-    REWRITE_TAC[GSYM FRONTIER_UNION_INTERIOR] THEN
-    ASM_SIMP_TAC[JORDAN_INSIDE_OUTSIDE] THEN SET_TAC[];
-    MATCH_MP_TAC CLOSURE_MINIMAL THEN
-    REWRITE_TAC[INSIDE_SUBSET_CONVEX_HULL] THEN
-    MATCH_MP_TAC COMPACT_IMP_CLOSED THEN
-    ASM_SIMP_TAC[COMPACT_CONVEX_HULL; COMPACT_PATH_IMAGE;
-                 SIMPLE_PATH_IMP_PATH]]);;
+  ("@binding:100/isoperimetric.ml:13:4:lemma1:0", {miz|!(g:real^1->real^2). (simple_path g /\
+pathfinish g = pathstart g /\
+convex (inside (path_image g))
+==> convex hull path_image g = closure (inside (path_image g)))
+proof
+  let g be real^1->real^2;
+  assume simple_path g /\
+  pathfinish g = pathstart g /\
+  convex (inside (path_image g)) [hyp];
+  convex hull path_image g SUBSET closure (inside (path_image g)) /\
+  closure (inside (path_image g)) SUBSET convex hull path_image g [sufficient]
+  proof
+    thus convex hull path_image g SUBSET closure (inside (path_image g))
+    proof
+      path_image g SUBSET
+      frontier (inside (path_image g)) UNION interior (inside (path_image g)) [sufficient7] by (ASM_SIMP_TAC [JORDAN_INSIDE_OUTSIDE] THEN SET_TAC []), hyp;
+      path_image g SUBSET closure (inside (path_image g)) [sufficient6] by REWRITE_TAC [GSYM FRONTIER_UNION_INTERIOR], sufficient7;
+      path_image g SUBSET closure (inside (path_image g)) /\
+      convex (closure (inside (path_image g))) [sufficient5] by ASM_SIMP_TAC [CONVEX_CLOSURE], hyp, sufficient6;
+    qed by MATCH_MP_TAC HULL_MINIMAL, sufficient5;
+    thus closure (inside (path_image g)) SUBSET convex hull path_image g
+    proof
+      compact (convex hull path_image g) [sufficient4] by ASM_SIMP_TAC [COMPACT_CONVEX_HULL; COMPACT_PATH_IMAGE; SIMPLE_PATH_IMP_PATH], hyp;
+      closed (convex hull path_image g) [sufficient3] by MATCH_MP_TAC COMPACT_IMP_CLOSED, sufficient4;
+      inside (path_image g) SUBSET convex hull path_image g /\
+      closed (convex hull path_image g) [sufficient2] by REWRITE_TAC [INSIDE_SUBSET_CONVEX_HULL], sufficient3;
+    qed by MATCH_MP_TAC CLOSURE_MINIMAL, sufficient2;
+  end;
+qed by MATCH_MP_TAC SUBSET_ANTISYM, sufficient;
+|miz}));;
 
-let lemma2 = prove
+let lemma2 = Miz3_inline.prove
  (`!g:real^1->real^2.
         simple_path g /\ pathfinish g = pathstart g /\
         convex(inside(path_image g))
         ==> frontier(convex hull (path_image g)) = path_image g`,
-  REPEAT STRIP_TAC THEN ASM_SIMP_TAC[lemma1; FRONTIER_CLOSURE_CONVEX] THEN
-  ASM_SIMP_TAC[JORDAN_INSIDE_OUTSIDE]);;
+  ("@binding:100/isoperimetric.ml:28:4:lemma2:0", {miz|!(g:real^1->real^2). (simple_path g /\
+pathfinish g = pathstart g /\
+convex (inside (path_image g))
+==> frontier (convex hull path_image g) = path_image g)
+proof
+  let g be real^1->real^2;
+  assume simple_path g /\
+  pathfinish g = pathstart g /\
+  convex (inside (path_image g)) [hyp];
+qed by ASM_SIMP_TAC [lemma1; FRONTIER_CLOSURE_CONVEX; JORDAN_INSIDE_OUTSIDE], hyp;
+|miz}));;
 
-let lemma3 = prove
+let lemma3 = Miz3_inline.prove
  (`!g:real^1->real^2.
         simple_path g /\
         pathfinish g = pathstart g /\
         path_image g SUBSET frontier (convex hull path_image g)
         ==> frontier (convex hull path_image g) = path_image g`,
-  REPEAT STRIP_TAC THEN
-  ASM_REWRITE_TAC[SET_RULE `t = s <=> s SUBSET t /\ ~(s PSUBSET t)`] THEN
-  DISCH_TAC THEN
-  SUBGOAL_THEN `~(inside(path_image g):real^2->bool = {})` MP_TAC THENL
-   [ASM_MESON_TAC[JORDAN_INSIDE_OUTSIDE]; REWRITE_TAC[]] THEN
-  MATCH_MP_TAC EMPTY_INSIDE_PSUBSET_CONVEX_FRONTIER THEN
-  ASM_MESON_TAC[CONVEX_CONVEX_HULL]);;
+  ("@binding:100/isoperimetric.ml:36:4:lemma3:0", {miz|!(g:real^1->real^2). (simple_path g /\
+pathfinish g = pathstart g /\
+path_image g SUBSET frontier (convex hull path_image g)
+==> frontier (convex hull path_image g) = path_image g)
+proof
+  let g be real^1->real^2;
+  assume simple_path g /\
+  pathfinish g = pathstart g /\
+  path_image g SUBSET frontier (convex hull path_image g) [hyp];
+  now [sufficient2]
+    assume path_image g PSUBSET frontier (convex hull path_image g) [hyp2];
+    thus false
+    proof
+      ~(inside (path_image g) = {}) [first] by ASM_MESON_TAC [JORDAN_INSIDE_OUTSIDE], hyp, hyp2;
+      ~(inside (path_image g) = {}) ==> false [second]
+      proof
+        exists s. convex s /\ path_image g PSUBSET frontier s [sufficient4] by ASM_MESON_TAC [CONVEX_CONVEX_HULL], hyp, hyp2;
+        inside (path_image g) = {} [sufficient3] by MATCH_MP_TAC EMPTY_INSIDE_PSUBSET_CONVEX_FRONTIER, sufficient4;
+      qed by REWRITE_TAC [], sufficient3;
+    qed by SUBGOAL_THEN `~(inside(path_image g):real^2->bool = {})` MP_TAC, hyp, hyp2, first, second;
+  end;
+  ~(path_image g PSUBSET frontier (convex hull path_image g)) [sufficient] by DISCH_TAC, hyp, sufficient2;
+qed by ASM_REWRITE_TAC
+  [SET_RULE `t = s <=> s SUBSET t /\ ~(s PSUBSET t)`], hyp, sufficient;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Part 1: The Wirtinger inequality.                                         *)
 (* ------------------------------------------------------------------------- *)
 
-let REAL_HOELDER_BOUND_2 = prove
+let REAL_HOELDER_BOUND_2 = Miz3_inline.prove
  (`!f s. real_measurable s /\
          f real_measurable_on s /\
          (\x. f x pow 2) real_integrable_on s
          ==> (real_integral s f) pow 2
              <= real_measure s * real_integral s (\x. f x pow 2)`,
-  REPEAT STRIP_TAC THEN
-  MP_TAC(ISPECL [`lift o f o drop`; `IMAGE lift s`; `&2`]
-        HOELDER_BOUND) THEN
-  CONV_TAC REAL_RAT_REDUCE_CONV THEN
-  ASM_REWRITE_TAC[lspace; IN_ELIM_THM; RPOW_POW; REAL_POW_1] THEN
-  ASM_REWRITE_TAC[GSYM real_measurable_on; GSYM REAL_MEASURABLE_MEASURABLE;
-                  GSYM ABSOLUTELY_REAL_INTEGRABLE_ON] THEN
-  FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [REAL_INTEGRABLE_ON]) THEN
-  SIMP_TAC[o_DEF; NORM_1; LIFT_DROP; REAL_POW2_ABS] THEN
-  DISCH_TAC THEN
-  DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN
-  ASM_SIMP_TAC[REAL_INTEGRAL; ABSOLUTELY_REAL_INTEGRABLE_IMP_INTEGRABLE] THEN
-  ASM_SIMP_TAC[REAL_INTEGRAL; REAL_INTEGRABLE_ON; o_DEF] THEN
-  REWRITE_TAC[GSYM REAL_MEASURE_MEASURE] THEN
-  MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ_ALT] REAL_LE_TRANS) THEN
-  MATCH_MP_TAC REAL_LE_LMUL THEN ASM_SIMP_TAC[REAL_MEASURE_POS_LE] THEN
-  REWRITE_TAC[REAL_ARITH `abs x <= x <=> &0 <= x`] THEN
-  MATCH_MP_TAC INTEGRAL_DROP_POS THEN
-  ASM_REWRITE_TAC[LIFT_DROP; REAL_LE_POW_2]);;
+  ("@binding:100/isoperimetric.ml:54:4:REAL_HOELDER_BOUND_2:0", {miz|forall f s.
+    real_measurable s /\
+    f real_measurable_on s /\
+    (\x. f x pow 2) real_integrable_on s
+    ==> real_integral s f pow 2 <=
+        real_measure s * real_integral s (\x. f x pow 2)
+proof
+  let f be real->real;
+  let s be real->bool;
+  assume real_measurable s /\
+  f real_measurable_on s /\
+  (\x. f x pow 2) real_integrable_on s [hyp];
+  real_measurable s [part] by MESON_TAC, hyp;
+  f real_measurable_on s [part2] by MESON_TAC, hyp;
+  (\x. f x pow 2) real_integrable_on s [part3] by MESON_TAC, hyp;
+  (\x. lift (f (drop x) pow 2)) integrable_on IMAGE lift s
+  ==> f absolutely_real_integrable_on s /\
+      drop (integral (IMAGE lift s) (\x. lift (f (drop x)))) pow 2 <=
+      measure (IMAGE lift s) *
+      abs (drop (integral (IMAGE lift s) (\x. lift (f (drop x) pow 2))))
+  ==> real_integral s f pow 2 <=
+      real_measure s * real_integral s (\x. f x pow 2) [sufficient6]
+  proof
+    assume (\x. lift (f (drop x) pow 2)) integrable_on IMAGE lift s [hyp2];
+    now [sufficient7]
+      assume f absolutely_real_integrable_on s [hyp3];
+      thus drop (integral (IMAGE lift s) (\x. lift (f (drop x)))) pow 2 <=
+      measure (IMAGE lift s) *
+      abs (drop (integral (IMAGE lift s) (\x. lift (f (drop x) pow 2))))
+      ==> real_integral s f pow 2 <=
+          real_measure s * real_integral s (\x. f x pow 2)
+      proof
+        (\x. lift (f (drop x) pow 2)) integrable_on IMAGE lift s /\
+        (forall x.
+             x IN IMAGE lift s ==> &0 <= drop ((\x. lift (f (drop x) pow 2)) x)) [sufficient15] by ASM_REWRITE_TAC [LIFT_DROP; REAL_LE_POW_2], hyp2;
+        &0 <= drop (integral (IMAGE lift s) (\x. lift (f (drop x) pow 2))) [sufficient14] by MATCH_MP_TAC INTEGRAL_DROP_POS, sufficient15;
+        abs (drop (integral (IMAGE lift s) (\x. lift (f (drop x) pow 2)))) <=
+        drop (integral (IMAGE lift s) (\x. lift (f (drop x) pow 2))) [sufficient13] by REWRITE_TAC [REAL_ARITH `abs x <= x <=> &0 <= x`], sufficient14;
+        &0 <= real_measure s /\
+        abs (drop (integral (IMAGE lift s) (\x. lift (f (drop x) pow 2)))) <=
+        drop (integral (IMAGE lift s) (\x. lift (f (drop x) pow 2))) [sufficient12] by ASM_SIMP_TAC [REAL_MEASURE_POS_LE], part, part2, hyp2, hyp3, sufficient13;
+        real_measure s *
+        abs (drop (integral (IMAGE lift s) (\x. lift (f (drop x) pow 2)))) <=
+        real_measure s *
+        drop (integral (IMAGE lift s) (\x. lift (f (drop x) pow 2))) [sufficient11] by MATCH_MP_TAC REAL_LE_LMUL, sufficient12;
+        drop (integral (IMAGE lift s) (\x. lift (f (drop x)))) pow 2 <=
+        real_measure s *
+        abs (drop (integral (IMAGE lift s) (\x. lift (f (drop x) pow 2))))
+        ==> drop (integral (IMAGE lift s) (\x. lift (f (drop x)))) pow 2 <=
+            real_measure s *
+            drop (integral (IMAGE lift s) (\x. lift (f (drop x) pow 2))) [sufficient10] by MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ_ALT] REAL_LE_TRANS), sufficient11;
+        drop (integral (IMAGE lift s) (\x. lift (f (drop x)))) pow 2 <=
+        measure (IMAGE lift s) *
+        abs (drop (integral (IMAGE lift s) (\x. lift (f (drop x) pow 2))))
+        ==> drop (integral (IMAGE lift s) (\x. lift (f (drop x)))) pow 2 <=
+            real_measure s *
+            drop (integral (IMAGE lift s) (\x. lift (f (drop x) pow 2))) [sufficient9] by REWRITE_TAC [GSYM REAL_MEASURE_MEASURE], sufficient10;
+        drop (integral (IMAGE lift s) (\x. lift (f (drop x)))) pow 2 <=
+        measure (IMAGE lift s) *
+        abs (drop (integral (IMAGE lift s) (\x. lift (f (drop x) pow 2))))
+        ==> drop (integral (IMAGE lift s) (lift o f o drop)) pow 2 <=
+            real_measure s * real_integral s (\x. f x pow 2) [sufficient8] by ASM_SIMP_TAC [REAL_INTEGRAL; REAL_INTEGRABLE_ON; o_DEF], part, part2, hyp2, hyp3, sufficient9;
+      qed by ASM_SIMP_TAC [REAL_INTEGRAL; ABSOLUTELY_REAL_INTEGRABLE_IMP_INTEGRABLE], part, part2, hyp2, hyp3, sufficient8;
+    end;
+  qed by DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC), part, part2, hyp2, sufficient7;
+  lift o (\x. f x pow 2) o drop integrable_on IMAGE lift s
+  ==> ((\x. lift (norm ((lift o f o drop) x) pow 2)) integrable_on
+       IMAGE lift s
+       ==> f absolutely_real_integrable_on s /\
+           norm (integral (IMAGE lift s) (lift o f o drop)) pow 2 <=
+           measure (IMAGE lift s) *
+           norm
+           (integral (IMAGE lift s)
+           (\x. lift (norm ((lift o f o drop) x) pow 2))))
+  ==> real_integral s f pow 2 <=
+      real_measure s * real_integral s (\x. f x pow 2) [sufficient5] by SIMP_TAC [o_DEF; NORM_1; LIFT_DROP; REAL_POW2_ABS], part, part2, sufficient6;
+  ((\x. lift (norm ((lift o f o drop) x) pow 2)) integrable_on
+   IMAGE lift s
+   ==> f absolutely_real_integrable_on s /\
+       norm (integral (IMAGE lift s) (lift o f o drop)) pow 2 <=
+       measure (IMAGE lift s) *
+       norm
+       (integral (IMAGE lift s)
+       (\x. lift (norm ((lift o f o drop) x) pow 2))))
+  ==> real_integral s f pow 2 <=
+      real_measure s * real_integral s (\x. f x pow 2) [sufficient4] by FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [REAL_INTEGRABLE_ON])), part, part2, part3, sufficient5;
+  (measurable (IMAGE lift s) /\
+   lift o f o drop measurable_on IMAGE lift s /\
+   (\x. lift (norm ((lift o f o drop) x) pow 2)) integrable_on
+   IMAGE lift s
+   ==> lift o f o drop absolutely_integrable_on IMAGE lift s /\
+       norm (integral (IMAGE lift s) (lift o f o drop)) pow 2 <=
+       measure (IMAGE lift s) *
+       norm
+       (integral (IMAGE lift s)
+       (\x. lift (norm ((lift o f o drop) x) pow 2))))
+  ==> real_integral s f pow 2 <=
+      real_measure s * real_integral s (\x. f x pow 2) [sufficient3] by ASM_REWRITE_TAC
+    [GSYM real_measurable_on;
+    GSYM REAL_MEASURABLE_MEASURABLE;
+    GSYM ABSOLUTELY_REAL_INTEGRABLE_ON], part, part2, part3, sufficient4;
+  (measurable (IMAGE lift s) /\
+   lift o f o drop IN lspace (IMAGE lift s) (&2)
+   ==> lift o f o drop absolutely_integrable_on IMAGE lift s /\
+       norm (integral (IMAGE lift s) (lift o f o drop)) rpow &2 <=
+       measure (IMAGE lift s) rpow &1 *
+       norm
+       (integral (IMAGE lift s)
+       (\x. lift (norm ((lift o f o drop) x) rpow &2))))
+  ==> real_integral s f pow 2 <=
+      real_measure s * real_integral s (\x. f x pow 2) [sufficient2] by ASM_REWRITE_TAC [lspace; IN_ELIM_THM; RPOW_POW; REAL_POW_1], part, part2, part3, sufficient3;
+  (&1 <= &2 /\
+   measurable (IMAGE lift s) /\
+   lift o f o drop IN lspace (IMAGE lift s) (&2)
+   ==> lift o f o drop absolutely_integrable_on IMAGE lift s /\
+       norm (integral (IMAGE lift s) (lift o f o drop)) rpow &2 <=
+       measure (IMAGE lift s) rpow (&2 - &1) *
+       norm
+       (integral (IMAGE lift s)
+       (\x. lift (norm ((lift o f o drop) x) rpow &2))))
+  ==> real_integral s f pow 2 <=
+      real_measure s * real_integral s (\x. f x pow 2) [sufficient] by CONV_TAC REAL_RAT_REDUCE_CONV, part, part2, part3, sufficient2;
+qed by MP_TAC
+  (ISPECL
+     [`lift o f o drop`;
+     `IMAGE lift s`;
+     `&2`] HOELDER_BOUND), part, part2, part3, sufficient;
+|miz}));;
 
 let WIRTINGER_INEQUALITY = prove
  (`!f f'.
@@ -1110,7 +1267,7 @@ let SCALED_WIRTINGER_INEQUALITY = prove
 (* Part 2: a very special case of Green's theorem for a convex area.         *)
 (* ------------------------------------------------------------------------- *)
 
-let GREEN_AREA_THEOREM = prove
+let GREEN_AREA_THEOREM = Miz3_inline.prove
  (`!(g:real^1->real^2) g' u a.
         simple_path g /\ pathstart g = a /\ pathfinish g = a /\
         g absolutely_continuous_on interval[vec 0,vec 1] /\
@@ -1122,22 +1279,144 @@ let GREEN_AREA_THEOREM = prove
             norm(integral (interval[vec 0,vec 1])
                           (\t. lift(g'(t)$1 * g(t)$2))) =
             measure(inside(path_image g))`,
-  REPEAT GEN_TAC THEN STRIP_TAC THEN
-  MP_TAC(SPEC `g:real^1->real^2` GREEN_AREA_ABS_ALT) THEN
-  ASM_REWRITE_TAC[] THEN
-  MATCH_MP_TAC MONO_AND THEN CONJ_TAC THENL
-   [MATCH_MP_TAC INTEGRABLE_SPIKE;
-    DISCH_THEN(SUBST1_TAC o SYM) THEN AP_TERM_TAC THEN
-    MATCH_MP_TAC INTEGRAL_SPIKE] THEN
-  EXISTS_TAC `u:real^1->bool` THEN ASM_REWRITE_TAC[] THEN
-  X_GEN_TAC `x:real^1` THEN DISCH_TAC THEN AP_TERM_TAC THEN
-  AP_THM_TAC THEN AP_TERM_TAC THEN AP_THM_TAC THEN AP_TERM_TAC THEN
-  ONCE_REWRITE_TAC[GSYM LIFT_EQ] THEN
-  MATCH_MP_TAC VECTOR_DERIVATIVE_UNIQUE_AT THEN
-  MAP_EVERY EXISTS_TAC [`g:real^1->real^2`; `x:real^1`] THEN
-  ASM_SIMP_TAC[] THEN
-  REWRITE_TAC[GSYM VECTOR_DERIVATIVE_WORKS; VECTOR_DIFFERENTIABLE] THEN
-  ASM_MESON_TAC[]);;
+  ("@binding:100/isoperimetric.ml:1113:4:GREEN_AREA_THEOREM:0", {miz|!(g:real^1->real^2) g' u a. (simple_path g /\
+pathstart g = a /\
+pathfinish g = a /\
+g absolutely_continuous_on interval [vec 0,vec 1] /\
+negligible u /\
+(forall t.
+     t IN interval [vec 0,vec 1] DIFF u
+     ==> (g has_vector_derivative g' t) (at t))
+==> (\t. lift (g' t$1 * g t$2)) integrable_on interval [vec 0,vec 1] /\
+    norm
+    (integral (interval [vec 0,vec 1]) (\t. lift (g' t$1 * g t$2))) =
+    measure (inside (path_image g)))
+proof
+  let g g' be real^1->real^2;
+  let u be real^1->bool;
+  let a be real^2;
+  assume simple_path g /\
+  pathstart g = a /\
+  pathfinish g = a /\
+  g absolutely_continuous_on interval [vec 0,vec 1] /\
+  negligible u /\
+  (forall t.
+       t IN interval [vec 0,vec 1] DIFF u
+       ==> (g has_vector_derivative g' t) (at t)) [hyp];
+  ((\t. lift (vector_derivative g (at t)$1 * g t$2)) integrable_on
+   interval [vec 0,vec 1]
+   ==> (\t. lift (g' t$1 * g t$2)) integrable_on interval [vec 0,vec 1]) /\
+  (norm
+   (integral (interval [vec 0,vec 1])
+   (\t. lift (vector_derivative g (at t)$1 * g t$2))) =
+   measure (inside (path_image g))
+   ==> norm
+       (integral (interval [vec 0,vec 1]) (\t. lift (g' t$1 * g t$2))) =
+       measure (inside (path_image g))) [sufficient3]
+  proof
+    thus ((\t. lift (vector_derivative g (at t)$1 * g t$2)) integrable_on
+    interval [vec 0,vec 1]
+    ==> (\t. lift (g' t$1 * g t$2)) integrable_on interval [vec 0,vec 1])
+    proof
+      exists s.
+          negligible s /\
+          (forall x.
+               x IN interval [vec 0,vec 1] DIFF s
+               ==> (\t. lift (g' t$1 * g t$2)) x =
+                   (\t. lift (vector_derivative g (at t)$1 * g t$2)) x) [sufficient16]
+      proof
+        take u;
+        forall x.
+            x IN interval [vec 0,vec 1] DIFF u
+            ==> lift (g' x$1 * g x$2) =
+                lift (vector_derivative g (at x)$1 * g x$2) [sufficient17]
+        proof
+          let x be real^1;
+          assume x IN interval [vec 0,vec 1] DIFF u [hyp3];
+          (g has_vector_derivative vector_derivative g (at x)) (at x) [sufficient25] by (REWRITE_TAC [GSYM VECTOR_DERIVATIVE_WORKS; VECTOR_DIFFERENTIABLE] THEN ASM_MESON_TAC []), hyp, hyp3;
+          (g has_vector_derivative g' x) (at x) /\
+          (g has_vector_derivative vector_derivative g (at x)) (at x) [sufficient24] by ASM_SIMP_TAC [], hyp, hyp3, sufficient25;
+          exists f x'.
+              (f has_vector_derivative g' x) (at x') /\
+              (f has_vector_derivative vector_derivative g (at x)) (at x') [sufficient23] by MAP_EVERY EXISTS_TAC [`g:real^1->real^2`; `x:real^1`], hyp, hyp3, sufficient24;
+          g' x = vector_derivative g (at x) [sufficient22] by MATCH_MP_TAC VECTOR_DERIVATIVE_UNIQUE_AT, sufficient23;
+          ($) (g' x) = ($) (vector_derivative g (at x)) [sufficient21] by AP_TERM_TAC, sufficient22;
+          g' x$1 = vector_derivative g (at x)$1 [sufficient20] by AP_THM_TAC, hyp, hyp3, sufficient21;
+          (*) (g' x$1) = (*) (vector_derivative g (at x)$1) [sufficient19] by AP_TERM_TAC, sufficient20;
+          g' x$1 * g x$2 = vector_derivative g (at x)$1 * g x$2 [sufficient18] by AP_THM_TAC, hyp, hyp3, sufficient19;
+        qed by AP_TERM_TAC, sufficient18;
+      qed by ASM_REWRITE_TAC [], hyp, sufficient17;
+    qed by MATCH_MP_TAC INTEGRABLE_SPIKE, sufficient16;
+    thus norm
+    (integral (interval [vec 0,vec 1])
+    (\t. lift (vector_derivative g (at t)$1 * g t$2))) =
+    measure (inside (path_image g))
+    ==> norm
+        (integral (interval [vec 0,vec 1]) (\t. lift (g' t$1 * g t$2))) =
+        measure (inside (path_image g))
+    proof
+      exists s.
+          negligible s /\
+          (forall x.
+               x IN interval [vec 0,vec 1] DIFF s
+               ==> (\t. lift (vector_derivative g (at t)$1 * g t$2)) x =
+                   (\t. lift (g' t$1 * g t$2)) x) [sufficient6]
+      proof
+        take u;
+        forall x.
+            x IN interval [vec 0,vec 1] DIFF u
+            ==> lift (vector_derivative g (at x)$1 * g x$2) =
+                lift (g' x$1 * g x$2) [sufficient7]
+        proof
+          let x be real^1;
+          assume x IN interval [vec 0,vec 1] DIFF u [hyp2];
+          (g has_vector_derivative vector_derivative g (at x)) (at x) [sufficient15] by (REWRITE_TAC [GSYM VECTOR_DERIVATIVE_WORKS; VECTOR_DIFFERENTIABLE] THEN ASM_MESON_TAC []), hyp, hyp2;
+          (g has_vector_derivative vector_derivative g (at x)) (at x) /\
+          (g has_vector_derivative g' x) (at x) [sufficient14] by ASM_SIMP_TAC [], hyp, hyp2, sufficient15;
+          exists f x'.
+              (f has_vector_derivative vector_derivative g (at x)) (at x') /\
+              (f has_vector_derivative g' x) (at x') [sufficient13] by MAP_EVERY EXISTS_TAC [`g:real^1->real^2`; `x:real^1`], hyp, hyp2, sufficient14;
+          vector_derivative g (at x) = g' x [sufficient12] by MATCH_MP_TAC VECTOR_DERIVATIVE_UNIQUE_AT, sufficient13;
+          ($) (vector_derivative g (at x)) = ($) (g' x) [sufficient11] by AP_TERM_TAC, sufficient12;
+          vector_derivative g (at x)$1 = g' x$1 [sufficient10] by AP_THM_TAC, hyp, hyp2, sufficient11;
+          (*) (vector_derivative g (at x)$1) = (*) (g' x$1) [sufficient9] by AP_TERM_TAC, sufficient10;
+          vector_derivative g (at x)$1 * g x$2 = g' x$1 * g x$2 [sufficient8] by AP_THM_TAC, hyp, hyp2, sufficient9;
+        qed by AP_TERM_TAC, sufficient8;
+      qed by ASM_REWRITE_TAC [], hyp, sufficient7;
+      integral (interval [vec 0,vec 1]) (\t. lift (g' t$1 * g t$2)) =
+      integral (interval [vec 0,vec 1])
+      (\t. lift (vector_derivative g (at t)$1 * g t$2)) [sufficient5] by MATCH_MP_TAC INTEGRAL_SPIKE, sufficient6;
+      norm (integral (interval [vec 0,vec 1]) (\t. lift (g' t$1 * g t$2))) =
+      norm
+      (integral (interval [vec 0,vec 1])
+      (\t. lift (vector_derivative g (at t)$1 * g t$2))) [sufficient4] by AP_TERM_TAC, sufficient5;
+    qed by DISCH_THEN ((o) SUBST1_TAC SYM), hyp, sufficient4;
+  end;
+  (\t. lift (vector_derivative g (at t)$1 * g t$2)) integrable_on
+  interval [vec 0,vec 1] /\
+  norm
+  (integral (interval [vec 0,vec 1])
+  (\t. lift (vector_derivative g (at t)$1 * g t$2))) =
+  measure (inside (path_image g))
+  ==> (\t. lift (g' t$1 * g t$2)) integrable_on interval [vec 0,vec 1] /\
+      norm
+      (integral (interval [vec 0,vec 1]) (\t. lift (g' t$1 * g t$2))) =
+      measure (inside (path_image g)) [sufficient2] by MATCH_MP_TAC MONO_AND, sufficient3;
+  (g absolutely_continuous_on interval [vec 0,vec 1] /\
+   simple_path g /\
+   pathfinish g = pathstart g
+   ==> (\t. lift (vector_derivative g (at t)$1 * g t$2)) integrable_on
+       interval [vec 0,vec 1] /\
+       norm
+       (integral (interval [vec 0,vec 1])
+       (\t. lift (vector_derivative g (at t)$1 * g t$2))) =
+       measure (inside (path_image g)))
+  ==> (\t. lift (g' t$1 * g t$2)) integrable_on interval [vec 0,vec 1] /\
+      norm
+      (integral (interval [vec 0,vec 1]) (\t. lift (g' t$1 * g t$2))) =
+      measure (inside (path_image g)) [sufficient] by ASM_REWRITE_TAC [], hyp, sufficient2;
+qed by MP_TAC (SPEC `g:real^1->real^2` GREEN_AREA_ABS_ALT), hyp, sufficient;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Part 3: Isoperimetric theorem for a convex curve.                         *)
@@ -3060,7 +3339,7 @@ let ISOPERIMETRIC_CONVEXIFICATION = prove
     FIRST_X_ASSUM MATCH_MP_TAC THEN REWRITE_TAC[UNIONS_GSPEC] THEN
     ASM SET_TAC[]]);;
 
-let ISOPERIMETRIC_CONVEXIFICATION_1 = prove
+let ISOPERIMETRIC_CONVEXIFICATION_1 = Miz3_inline.prove
  (`!g:real^1->real^2.
         rectifiable_path g /\
         simple_path g /\
@@ -3074,69 +3353,592 @@ let ISOPERIMETRIC_CONVEXIFICATION_1 = prove
                 convex hull path_image h = convex hull path_image g /\
                 path_image h = frontier (convex hull path_image g) /\
                 measure(inside(path_image g)) < measure(inside(path_image h))`,
-  REPEAT STRIP_TAC THEN
-  MP_TAC(ISPEC `g:real^1->real^2` ISOPERIMETRIC_CONVEXIFICATION) THEN
-  ASM_REWRITE_TAC[] THEN MATCH_MP_TAC MONO_EXISTS THEN
-  X_GEN_TAC `h:real^1->real^2` THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
-  ONCE_REWRITE_TAC[GSYM REAL_SUB_LT] THEN
-  W(MP_TAC o PART_MATCH (rand o rand) MEASURE_DIFF_SUBSET o rand o snd) THEN
-  ANTS_TAC THENL [ALL_TAC; DISCH_THEN(SUBST1_TAC o SYM)] THEN
-  ASM (CONV_TAC o GEN_SIMPLIFY_CONV TOP_DEPTH_SQCONV (basic_ss []) 6)
-   [MEASURABLE_INSIDE; COMPACT_PATH_IMAGE; SIMPLE_PATH_IMP_PATH;
-    COMPACT_FRONTIER; COMPACT_CONVEX_HULL; INSIDE_FRONTIER_EQ_INTERIOR;
-    CONVEX_CONVEX_HULL; BOUNDED_CONVEX_HULL; BOUNDED_PATH_IMAGE;
-    SIMPLE_PATH_IMP_PATH; MEASURABLE_MEASURE_POS_LT; MEASURABLE_DIFF;
-    MEASURABLE_INTERIOR] THEN
-  REWRITE_TAC[INSIDE_SUBSET_INTERIOR_CONVEX_HULL] THEN
-  DISCH_THEN(MP_TAC o MATCH_MP NEGLIGIBLE_EMPTY_INTERIOR) THEN
-  SUBGOAL_THEN
-   `~(path_image g INTER interior(convex hull path_image g):real^2->bool = {})`
-  MP_TAC THENL
-   [REWRITE_TAC[GSYM SET_DIFF_FRONTIER] THEN MATCH_MP_TAC(SET_RULE
-     `p SUBSET c /\ ~(p SUBSET f) ==> ~(p INTER (c DIFF f) = {})`) THEN
-    REWRITE_TAC[HULL_SUBSET] THEN DISCH_TAC THEN
-    MP_TAC(ISPEC `g:real^1->real^2` lemma3) THEN
-    ASM_REWRITE_TAC[] THEN DISCH_THEN(SUBST_ALL_TAC o SYM) THEN
-    FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (TAUT `~p ==> p ==> F`)) THEN
-    ASM (CONV_TAC o GEN_SIMPLIFY_CONV TOP_DEPTH_SQCONV (basic_ss []) 4)
-     [INSIDE_FRONTIER_EQ_INTERIOR; CONVEX_CONVEX_HULL; BOUNDED_CONVEX_HULL;
-      BOUNDED_PATH_IMAGE; SIMPLE_PATH_IMP_PATH; CONVEX_INTERIOR];
-    ALL_TAC] THEN
-  REWRITE_TAC[GSYM MEMBER_NOT_EMPTY; IN_INTER; IN_INTERIOR] THEN
-  DISCH_THEN(X_CHOOSE_THEN `x:real^2` (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC)) THEN
-  DISCH_THEN(X_CHOOSE_THEN `e:real` STRIP_ASSUME_TAC) THEN
-  MP_TAC(ISPEC `g:real^1->real^2` JORDAN_INSIDE_OUTSIDE) THEN
-  ASM_REWRITE_TAC[] THEN
-  DISCH_THEN(MP_TAC o last o CONJUNCTS) THEN
-  GEN_REWRITE_TAC LAND_CONV [EXTENSION] THEN
-  DISCH_THEN(MP_TAC o SPEC `x:real^2`) THEN
-  ASM_REWRITE_TAC[FRONTIER_STRADDLE] THEN
-  DISCH_THEN(MP_TAC o SPEC `e / &2`) THEN ASM_REWRITE_TAC[REAL_HALF] THEN
-  DISCH_THEN(MP_TAC o CONJUNCT1) THEN MATCH_MP_TAC MONO_EXISTS THEN
-  X_GEN_TAC `y:real^2` THEN STRIP_TAC THEN
-  MP_TAC(ISPEC `path_image g:real^2->bool` OPEN_OUTSIDE) THEN
-  ASM_SIMP_TAC[CLOSED_PATH_IMAGE; SIMPLE_PATH_IMP_PATH] THEN
-  REWRITE_TAC[OPEN_CONTAINS_BALL] THEN
-  DISCH_THEN(MP_TAC o SPEC `y:real^2`) THEN ASM_REWRITE_TAC[] THEN
-  DISCH_THEN(X_CHOOSE_THEN `d:real` STRIP_ASSUME_TAC) THEN
-  EXISTS_TAC `min d (e / &2)` THEN
-  ASM_REWRITE_TAC[REAL_LT_MIN; BALL_MIN_INTER; REAL_HALF] THEN
-  MATCH_MP_TAC(SET_RULE
-   `DISJOINT s v /\ t SUBSET u ==> s INTER t SUBSET u DIFF v`) THEN
-  CONJ_TAC THENL
-   [FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (SET_RULE
-     `b SUBSET t ==> s INTER t = {} ==> DISJOINT b s`)) THEN
-    REWRITE_TAC[INSIDE_INTER_OUTSIDE];
-    MATCH_MP_TAC INTERIOR_MAXIMAL THEN REWRITE_TAC[OPEN_BALL] THEN
-    TRANS_TAC SUBSET_TRANS `ball(x:real^2,e)` THEN ASM_REWRITE_TAC[] THEN
-    UNDISCH_TAC `dist(x:real^2,y) < e / &2` THEN
-    REWRITE_TAC[SUBSET; IN_BALL] THEN CONV_TAC NORM_ARITH]);;
+  ("@binding:100/isoperimetric.ml:3063:4:ISOPERIMETRIC_CONVEXIFICATION_1:0", {miz|!(g :real^1->real^2).
+    rectifiable_path (g :real^1->real^2) /\
+    simple_path (g :real^1->real^2) /\
+    pathfinish (g :real^1->real^2) = pathstart (g :real^1->real^2) /\
+    ~convex (inside (path_image (g :real^1->real^2)))
+    ==> (?h.
+             rectifiable_path h /\
+             simple_path h /\
+             pathfinish h = pathstart h /\
+             real_le (path_length h) (path_length (g :real^1->real^2)) /\
+             convex hull path_image h =
+             convex hull path_image (g :real^1->real^2) /\
+             path_image h =
+             frontier (convex hull path_image (g :real^1->real^2)) /\
+             real_lt
+             (measure (inside (path_image (g :real^1->real^2))))
+             (measure (inside (path_image h)))) [1]
+proof
+  !(g :real^1->real^2).
+      ~convex (inside (path_image (g :real^1->real^2)))
+      ==> pathfinish (g :real^1->real^2) =
+          pathstart (g :real^1->real^2)
+      ==> simple_path (g :real^1->real^2)
+      ==> rectifiable_path (g :real^1->real^2)
+      ==> (?h.
+               rectifiable_path h /\
+               simple_path h /\
+               pathfinish h = pathstart h /\
+               real_le (path_length h)
+               (path_length (g :real^1->real^2)) /\
+               convex hull path_image h =
+               convex hull path_image (g :real^1->real^2) /\
+               path_image h =
+               frontier (convex hull path_image (g :real^1->real^2)) /\
+               real_lt
+               (measure (inside (path_image (g :real^1->real^2))))
+               (measure (inside (path_image h)))) [2]
+  proof
+    let g be real^1->real^2;
+    assume ~convex (inside (path_image g)) [3];
+    assume pathfinish g = pathstart g [4];
+    assume simple_path g [5];
+    assume rectifiable_path g [6];
+    !h.
+    rectifiable_path h /\
+    simple_path h /\
+    pathfinish h = pathstart h /\
+    real_le (path_length h) (path_length g) /\
+    convex hull path_image h = convex hull path_image g /\
+    path_image h = frontier (convex hull path_image g)
+    ==> rectifiable_path h /\
+    simple_path h /\
+    pathfinish h = pathstart h /\
+    real_le (path_length h) (path_length g) /\
+    convex hull path_image h = convex hull path_image g /\
+    path_image h = frontier (convex hull path_image g) /\
+    real_lt (measure (inside (path_image g)))
+    (measure (inside (path_image h))) [7]
+    proof
+      let h be real^1->real^2;
+      path_image h = frontier (convex hull path_image g)
+      ==> convex hull path_image h = convex hull path_image g
+      ==> real_le (path_length h) (path_length g)
+      ==> pathfinish h = pathstart h
+      ==> simple_path h
+      ==> rectifiable_path h
+      ==> rectifiable_path h /\
+          simple_path h /\
+          pathfinish h = pathstart h /\
+          real_le (path_length h) (path_length g) /\
+          convex hull path_image h = convex hull path_image g /\
+          path_image h = frontier (convex hull path_image g) /\
+          real_lt (measure (inside (path_image g)))
+          (measure (inside (path_image h))) [8]
+      proof
+        assume path_image h = frontier (convex hull path_image g) [9];
+        assume convex hull path_image h = convex hull path_image g [10];
+        assume real_le (path_length h) (path_length g) [11];
+        assume pathfinish h = pathstart h [12];
+        assume simple_path h [13];
+        assume rectifiable_path h [14];
+        inside (path_image g) SUBSET
+        interior (convex hull path_image g) [15]
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [INSIDE_SUBSET_INTERIOR_CONVEX_HULL]),6,5,4,3,14,13,12,11,10,9;
+        measurable (inside (frontier (convex hull path_image g))) /\
+        measurable (inside (path_image g)) /\
+        inside (path_image g) SUBSET
+        inside (frontier (convex hull path_image g)) [16] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM ((o) CONV_TAC (GEN_SIMPLIFY_CONV TOP_DEPTH_SQCONV (basic_ss []) 6))
+  [MEASURABLE_INSIDE;
+  COMPACT_PATH_IMAGE;
+  SIMPLE_PATH_IMP_PATH;
+  COMPACT_FRONTIER;
+  COMPACT_CONVEX_HULL;
+  INSIDE_FRONTIER_EQ_INTERIOR;
+  CONVEX_CONVEX_HULL;
+  BOUNDED_CONVEX_HULL;
+  BOUNDED_PATH_IMAGE;
+  SIMPLE_PATH_IMP_PATH;
+  MEASURABLE_MEASURE_POS_LT;
+  MEASURABLE_DIFF;
+  MEASURABLE_INTERIOR]),6,5,4,3,14,13,12,11,10,9,15;
+        path_image g SUBSET frontier (convex hull path_image g) ==> F [17]
+        proof
+          assume path_image g SUBSET
+                 frontier (convex hull path_image g) [18];
+          frontier (convex hull path_image g) SUBSET
+          frontier (convex hull frontier (convex hull path_image g))
+          ==> path_image h =
+              frontier
+              (convex hull frontier (convex hull path_image g))
+          ==> convex hull path_image h =
+              convex hull frontier (convex hull path_image g)
+          ==> real_le (path_length h) (path_length g)
+          ==> pathfinish h = pathstart h
+          ==> simple_path h
+          ==> rectifiable_path h
+          ==> ~convex (inside (frontier (convex hull path_image g)))
+          ==> F [19]
+          proof
+            assume frontier (convex hull path_image g) SUBSET
+                   frontier
+                   (convex hull frontier (convex hull path_image g)) [20];
+            assume path_image h =
+                   frontier
+                   (convex hull frontier (convex hull path_image g)) [21];
+            assume convex hull path_image h =
+                   convex hull frontier (convex hull path_image g) [22];
+            assume real_le (path_length h) (path_length g) [23];
+            assume pathfinish h = pathstart h [24];
+            assume simple_path h [25];
+            assume rectifiable_path h [26];
+            assume ~convex
+                    (inside (frontier (convex hull path_image g))) [27];
+            convex (inside (frontier (convex hull path_image g))) [28] by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM ((o) CONV_TAC (GEN_SIMPLIFY_CONV TOP_DEPTH_SQCONV (basic_ss []) 4))
+  [INSIDE_FRONTIER_EQ_INTERIOR;
+  CONVEX_CONVEX_HULL;
+  BOUNDED_CONVEX_HULL;
+  BOUNDED_PATH_IMAGE;
+  SIMPLE_PATH_IMP_PATH;
+  CONVEX_INTERIOR]),6,5,4,26,25,24,23,22,21,20;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MATCH_MP_TAC (MATCH_MP (TAUT (parse_term "~p ==> p ==> F"))))),6,5,4,27,26,25,24,23,22,21,20,28;
+          ~(frontier (convex hull path_image g) = path_image g) [29]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) SUBST_ALL_TAC SYM)),6,5,4,3,14,13,12,11,10,9,18,19;
+          (simple_path g /\
+           pathfinish g = pathstart g /\
+           path_image g SUBSET frontier (convex hull path_image g)
+           ==> frontier (convex hull path_image g) = path_image g)
+          ==> F [30]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),6,5,4,3,14,13,12,11,10,9,18,29;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC (ISPEC (parse_term "g:real^1->real^2") lemma3)),6,5,4,3,14,13,12,11,10,9,18,30;
+        ~(path_image g SUBSET frontier (convex hull path_image g)) [31]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),6,5,4,3,14,13,12,11,10,9,17;
+        path_image g SUBSET convex hull path_image g /\
+        ~(path_image g SUBSET frontier (convex hull path_image g)) [32]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [HULL_SUBSET]),6,5,4,3,14,13,12,11,10,9,31;
+        ~(path_image g INTER
+          (convex hull path_image g DIFF
+           frontier (convex hull path_image g)) =
+          {}) [33]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (SET_RULE
+     (parse_term
+        "p SUBSET c /\\ ~(p SUBSET f) ==> ~(p INTER (c DIFF f) = {})"))),6,5,4,3,14,13,12,11,10,9,32;
+        ~(path_image g INTER interior (convex hull path_image g) = {}) [34]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM SET_DIFF_FRONTIER]),6,5,4,3,14,13,12,11,10,9,33;
+        !x.
+            x IN path_image g
+            ==> (?e.
+                     real_lt (real_of_num 0) e /\
+                     ball (x,e) SUBSET convex hull path_image g)
+            ==> (?x e.
+                     real_lt (real_of_num 0) e /\
+                     ball (x,e) SUBSET
+                     interior (convex hull path_image g) DIFF
+                     inside (path_image g)) [35]
+        proof
+          let x be real^2;
+          assume x IN path_image g [36];
+          !e.
+              ball (x,e) SUBSET convex hull path_image g
+              ==> real_lt (real_of_num 0) e
+              ==> (?x e.
+                       real_lt (real_of_num 0) e /\
+                       ball (x,e) SUBSET
+                       interior (convex hull path_image g) DIFF
+                       inside (path_image g)) [37]
+          proof
+            let e be real;
+            assume ball (x,e) SUBSET convex hull path_image g [38];
+            assume real_lt (real_of_num 0) e [39];
+            !y.
+                y IN outside (path_image g) /\
+                real_lt (distance (x,y)) (real_div e (real_of_num 2))
+                ==> (?e.
+                         real_lt (real_of_num 0) e /\
+                         ball (y,e) SUBSET
+                         interior (convex hull path_image g) DIFF
+                         inside (path_image g)) [40]
+            proof
+              let y be real^2;
+              real_lt (distance (x,y)) (real_div e (real_of_num 2))
+              ==> y IN outside (path_image g)
+              ==> (?e.
+                       real_lt (real_of_num 0) e /\
+                       ball (y,e) SUBSET
+                       interior (convex hull path_image g) DIFF
+                       inside (path_image g)) [41]
+              proof
+                assume real_lt (distance (x,y))
+                       (real_div e (real_of_num 2)) [42];
+                assume y IN outside (path_image g) [43];
+                !d.
+                    ball (y,d) SUBSET outside (path_image g)
+                    ==> real_lt (real_of_num 0) d
+                    ==> (?e.
+                             real_lt (real_of_num 0) e /\
+                             ball (y,e) SUBSET
+                             interior (convex hull path_image g) DIFF
+                             inside (path_image g)) [44]
+                proof
+                  let d be real;
+                  assume ball (y,d) SUBSET outside (path_image g) [45];
+                  assume real_lt (real_of_num 0) d [46];
+                  inside (path_image g) INTER outside (path_image g) =
+                  {} [47]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [INSIDE_INTER_OUTSIDE]),6,5,4,3,14,13,12,11,10,9,36,39,38,43,42,46;
+                  DISJOINT (ball (y,d)) (inside (path_image g)) [48]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MATCH_MP_TAC
+     (MATCH_MP
+        (SET_RULE
+           (parse_term "b SUBSET t ==> s INTER t = {} ==> DISJOINT b s"))))),6,5,4,3,14,13,12,11,10,9,36,39,38,43,42,46,45,47;
+                  real_lt (distance (x,y)) (real_div e (real_of_num 2))
+                  ==> (!x'.
+                           real_lt (distance (y,x'))
+                           (real_div e (real_of_num 2))
+                           ==> real_lt (distance (x,x')) e) [49]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC NORM_ARITH),6,5,4,3,14,13,12,11,10,9,36,39,38,43,46,45;
+                  real_lt (distance (x,y)) (real_div e (real_of_num 2))
+                  ==> ball (y,real_div e (real_of_num 2)) SUBSET
+                      ball (x,e) [50]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSET; IN_BALL]),6,5,4,3,14,13,12,11,10,9,36,39,38,43,46,45,49;
+                  ball (y,real_div e (real_of_num 2)) SUBSET ball (x,e) [51]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "dist(x:real^2,y) < e / &2")),6,5,4,3,14,13,12,11,10,9,36,39,38,43,42,46,45,50;
+                  ball (y,real_div e (real_of_num 2)) SUBSET ball (x,e) /\
+                  ball (x,e) SUBSET convex hull path_image g [52]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),6,5,4,3,14,13,12,11,10,9,36,39,38,43,42,46,45,51;
+                  ball (y,real_div e (real_of_num 2)) SUBSET
+                  convex hull path_image g [53]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (TRANS_TAC SUBSET_TRANS (parse_term "ball(x:real^2,e)")),6,5,4,3,14,13,12,11,10,9,36,39,38,43,42,46,45,52;
+                  ball (y,real_div e (real_of_num 2)) SUBSET
+                  convex hull path_image g /\
+                  open (ball (y,real_div e (real_of_num 2))) [54]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [OPEN_BALL]),6,5,4,3,14,13,12,11,10,9,36,39,38,43,42,46,45,53;
+                  ball (y,real_div e (real_of_num 2)) SUBSET
+                  interior (convex hull path_image g) [55]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC INTERIOR_MAXIMAL),6,5,4,3,14,13,12,11,10,9,36,39,38,43,42,46,45,54;
+                  DISJOINT (ball (y,d)) (inside (path_image g)) /\
+                  ball (y,real_div e (real_of_num 2)) SUBSET
+                  interior (convex hull path_image g) [56]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),6,5,4,3,14,13,12,11,10,9,36,39,38,43,42,46,45,48,55;
+                  ball (y,d) INTER ball (y,real_div e (real_of_num 2)) SUBSET
+                  interior (convex hull path_image g) DIFF
+                  inside (path_image g) [57]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (SET_RULE
+     (parse_term "DISJOINT s v /\\ t SUBSET u ==> s INTER t SUBSET u DIFF v"))),6,5,4,3,14,13,12,11,10,9,36,39,38,43,42,46,45,56;
+                  real_lt (real_of_num 0)
+                  (real_min d (real_div e (real_of_num 2))) /\
+                  ball (y,real_min d (real_div e (real_of_num 2))) SUBSET
+                  interior (convex hull path_image g) DIFF
+                  inside (path_image g) [58]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_MIN; BALL_MIN_INTER; REAL_HALF]),6,5,4,3,14,13,12,11,10,9,36,39,38,43,42,46,45,57;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "min d (e / &2)")),6,5,4,3,14,13,12,11,10,9,36,39,38,43,42,46,45,58;
+                (?e.
+                     real_lt (real_of_num 0) e /\
+                     ball (y,e) SUBSET outside (path_image g))
+                ==> (?e.
+                         real_lt (real_of_num 0) e /\
+                         ball (y,e) SUBSET
+                         interior (convex hull path_image g) DIFF
+                         inside (path_image g)) [59]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "d:real") STRIP_ASSUME_TAC)),6,5,4,3,14,13,12,11,10,9,36,39,38,43,42,44;
+                (y IN outside (path_image g)
+                 ==> (?e.
+                          real_lt (real_of_num 0) e /\
+                          ball (y,e) SUBSET outside (path_image g)))
+                ==> (?e.
+                         real_lt (real_of_num 0) e /\
+                         ball (y,e) SUBSET
+                         interior (convex hull path_image g) DIFF
+                         inside (path_image g)) [60]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),6,5,4,3,14,13,12,11,10,9,36,39,38,43,42,59;
+                (!x.
+                     x IN outside (path_image g)
+                     ==> (?e.
+                              real_lt (real_of_num 0) e /\
+                              ball (x,e) SUBSET outside (path_image g)))
+                ==> (?e.
+                         real_lt (real_of_num 0) e /\
+                         ball (y,e) SUBSET
+                         interior (convex hull path_image g) DIFF
+                         inside (path_image g)) [61]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "y:real^2")))),6,5,4,3,14,13,12,11,10,9,36,39,38,43,42,60;
+                open (outside (path_image g))
+                ==> (?e.
+                         real_lt (real_of_num 0) e /\
+                         ball (y,e) SUBSET
+                         interior (convex hull path_image g) DIFF
+                         inside (path_image g)) [62]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [OPEN_CONTAINS_BALL]),6,5,4,3,14,13,12,11,10,9,36,39,38,43,42,61;
+                (closed (path_image g)
+                 ==> open (outside (path_image g)))
+                ==> (?e.
+                         real_lt (real_of_num 0) e /\
+                         ball (y,e) SUBSET
+                         interior (convex hull path_image g) DIFF
+                         inside (path_image g)) [63]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [CLOSED_PATH_IMAGE; SIMPLE_PATH_IMP_PATH]),6,5,4,3,14,13,12,11,10,9,36,39,38,43,42,62;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC (ISPEC (parse_term "path_image g:real^2->bool") OPEN_OUTSIDE)),6,5,4,3,14,13,12,11,10,9,36,39,38,43,42,63;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),6,5,4,3,14,13,12,11,10,9,36,39,38,41;
+            !x'.
+                x' IN outside (path_image g) /\
+                real_lt (distance (x,x')) (real_div e (real_of_num 2))
+                ==> (?e.
+                         real_lt (real_of_num 0) e /\
+                         ball (x',e) SUBSET
+                         interior (convex hull path_image g) DIFF
+                         inside (path_image g)) [64]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "y:real^2")),6,5,4,3,14,13,12,11,10,9,36,39,38,40;
+            (?x'.
+                 x' IN outside (path_image g) /\
+                 real_lt (distance (x,x')) (real_div e (real_of_num 2)))
+            ==> (?x e.
+                     real_lt (real_of_num 0) e /\
+                     ball (x,e) SUBSET
+                     interior (convex hull path_image g) DIFF
+                     inside (path_image g)) [65]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC MONO_EXISTS),6,5,4,3,14,13,12,11,10,9,36,39,38,64;
+            (?x'.
+                 x' IN outside (path_image g) /\
+                 real_lt (distance (x,x')) (real_div e (real_of_num 2))) /\
+            (?x'.
+                 ~(x' IN outside (path_image g)) /\
+                 real_lt (distance (x,x')) (real_div e (real_of_num 2)))
+            ==> (?x e.
+                     real_lt (real_of_num 0) e /\
+                     ball (x,e) SUBSET
+                     interior (convex hull path_image g) DIFF
+                     inside (path_image g)) [66]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC CONJUNCT1)),6,5,4,3,14,13,12,11,10,9,36,39,38,65;
+            (real_lt (real_of_num 0) (real_div e (real_of_num 2))
+             ==> (?x'.
+                      x' IN outside (path_image g) /\
+                      real_lt (distance (x,x'))
+                      (real_div e (real_of_num 2))) /\
+                 (?x'.
+                      ~(x' IN outside (path_image g)) /\
+                      real_lt (distance (x,x'))
+                      (real_div e (real_of_num 2))))
+            ==> (?x e.
+                     real_lt (real_of_num 0) e /\
+                     ball (x,e) SUBSET
+                     interior (convex hull path_image g) DIFF
+                     inside (path_image g)) [67]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_HALF]),6,5,4,3,14,13,12,11,10,9,36,39,38,66;
+            (!e.
+                 real_lt (real_of_num 0) e
+                 ==> (?x'.
+                          x' IN outside (path_image g) /\
+                          real_lt (distance (x,x')) e) /\
+                     (?x'.
+                          ~(x' IN outside (path_image g)) /\
+                          real_lt (distance (x,x')) e))
+            ==> (?x e.
+                     real_lt (real_of_num 0) e /\
+                     ball (x,e) SUBSET
+                     interior (convex hull path_image g) DIFF
+                     inside (path_image g)) [68]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "e / &2")))),6,5,4,3,14,13,12,11,10,9,36,39,38,67;
+            (x IN frontier (outside (path_image g))) =
+            (x IN path_image g)
+            ==> (?x e.
+                     real_lt (real_of_num 0) e /\
+                     ball (x,e) SUBSET
+                     interior (convex hull path_image g) DIFF
+                     inside (path_image g)) [69]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [FRONTIER_STRADDLE]),6,5,4,3,14,13,12,11,10,9,36,39,38,68;
+            (!x.
+                 (x IN frontier (outside (path_image g))) =
+                 (x IN path_image g))
+            ==> (?x e.
+                     real_lt (real_of_num 0) e /\
+                     ball (x,e) SUBSET
+                     interior (convex hull path_image g) DIFF
+                     inside (path_image g)) [70]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "x:real^2")))),6,5,4,3,14,13,12,11,10,9,36,39,38,69;
+            frontier (outside (path_image g)) = path_image g
+            ==> (?x e.
+                     real_lt (real_of_num 0) e /\
+                     ball (x,e) SUBSET
+                     interior (convex hull path_image g) DIFF
+                     inside (path_image g)) [71]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (GEN_REWRITE_TAC LAND_CONV [EXTENSION]),6,5,4,3,14,13,12,11,10,9,36,39,38,70;
+            ~(inside (path_image g) = {}) /\
+            open (inside (path_image g)) /\
+            connected (inside (path_image g)) /\
+            ~(outside (path_image g) = {}) /\
+            open (outside (path_image g)) /\
+            connected (outside (path_image g)) /\
+            bounded (inside (path_image g)) /\
+            ~bounded (outside (path_image g)) /\
+            inside (path_image g) INTER outside (path_image g) = {} /\
+            inside (path_image g) UNION outside (path_image g) =
+            (:real^2) DIFF path_image g /\
+            frontier (inside (path_image g)) = path_image g /\
+            frontier (outside (path_image g)) = path_image g
+            ==> (?x e.
+                     real_lt (real_of_num 0) e /\
+                     ball (x,e) SUBSET
+                     interior (convex hull path_image g) DIFF
+                     inside (path_image g)) [72]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) ((o) MP_TAC last) CONJUNCTS)),6,5,4,3,14,13,12,11,10,9,36,39,38,71;
+            (simple_path g /\ pathfinish g = pathstart g
+             ==> ~(inside (path_image g) = {}) /\
+                 open (inside (path_image g)) /\
+                 connected (inside (path_image g)) /\
+                 ~(outside (path_image g) = {}) /\
+                 open (outside (path_image g)) /\
+                 connected (outside (path_image g)) /\
+                 bounded (inside (path_image g)) /\
+                 ~bounded (outside (path_image g)) /\
+                 inside (path_image g) INTER outside (path_image g) =
+                 {} /\
+                 inside (path_image g) UNION outside (path_image g) =
+                 (:real^2) DIFF path_image g /\
+                 frontier (inside (path_image g)) = path_image g /\
+                 frontier (outside (path_image g)) = path_image g)
+            ==> (?x e.
+                     real_lt (real_of_num 0) e /\
+                     ball (x,e) SUBSET
+                     interior (convex hull path_image g) DIFF
+                     inside (path_image g)) [73]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),6,5,4,3,14,13,12,11,10,9,36,39,38,72;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC (ISPEC (parse_term "g:real^1->real^2") JORDAN_INSIDE_OUTSIDE)),6,5,4,3,14,13,12,11,10,9,36,39,38,73;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "e:real") STRIP_ASSUME_TAC)),6,5,4,3,14,13,12,11,10,9,36,37;
+        (?x.
+             x IN path_image g /\
+             (?e.
+                  real_lt (real_of_num 0) e /\
+                  ball (x,e) SUBSET convex hull path_image g))
+        ==> (?x e.
+                 real_lt (real_of_num 0) e /\
+                 ball (x,e) SUBSET
+                 interior (convex hull path_image g) DIFF
+                 inside (path_image g)) [74]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN
+  (X_CHOOSE_THEN (parse_term "x:real^2") (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC))),6,5,4,3,14,13,12,11,10,9,35;
+        ~(path_image g INTER interior (convex hull path_image g) = {})
+        ==> interior
+            (interior (convex hull path_image g) DIFF
+             inside (path_image g)) =
+            {}
+        ==> F [75]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM MEMBER_NOT_EMPTY; IN_INTER; IN_INTERIOR]),6,5,4,3,14,13,12,11,10,9,74;
+        interior
+        (interior (convex hull path_image g) DIFF
+         inside (path_image g)) =
+        {}
+        ==> F [76] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "~(path_image g INTER interior(convex hull path_image g):real^2->bool = {})")
+  MP_TAC),6,5,4,3,14,13,12,11,10,9,34,75;
+        ~negligible
+         (interior (convex hull path_image g) DIFF
+          inside (path_image g)) [77]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (MATCH_MP NEGLIGIBLE_EMPTY_INTERIOR))),6,5,4,3,14,13,12,11,10,9,76;
+        real_lt (real_of_num 0)
+        (measure
+        (inside (frontier (convex hull path_image g)) DIFF
+         inside (path_image g))) [78] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM ((o) CONV_TAC (GEN_SIMPLIFY_CONV TOP_DEPTH_SQCONV (basic_ss []) 6))
+  [MEASURABLE_INSIDE;
+  COMPACT_PATH_IMAGE;
+  SIMPLE_PATH_IMP_PATH;
+  COMPACT_FRONTIER;
+  COMPACT_CONVEX_HULL;
+  INSIDE_FRONTIER_EQ_INTERIOR;
+  CONVEX_CONVEX_HULL;
+  BOUNDED_CONVEX_HULL;
+  BOUNDED_PATH_IMAGE;
+  SIMPLE_PATH_IMP_PATH;
+  MEASURABLE_MEASURE_POS_LT;
+  MEASURABLE_DIFF;
+  MEASURABLE_INTERIOR]),6,5,4,3,14,13,12,11,10,9,77;
+        measure
+        (inside (frontier (convex hull path_image g)) DIFF
+         inside (path_image g)) =
+        real_sub
+        (measure (inside (frontier (convex hull path_image g))))
+        (measure (inside (path_image g)))
+        ==> real_lt (real_of_num 0)
+            (real_sub
+             (measure (inside (frontier (convex hull path_image g))))
+            (measure (inside (path_image g)))) [79]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) SUBST1_TAC SYM)),6,5,4,3,14,13,12,11,10,9,78;
+        (measurable (inside (frontier (convex hull path_image g))) /\
+         measurable (inside (path_image g)) /\
+         inside (path_image g) SUBSET
+         inside (frontier (convex hull path_image g))
+         ==> measure
+             (inside (frontier (convex hull path_image g)) DIFF
+              inside (path_image g)) =
+             real_sub
+             (measure (inside (frontier (convex hull path_image g))))
+             (measure (inside (path_image g))))
+        ==> real_lt (real_of_num 0)
+            (real_sub
+             (measure (inside (frontier (convex hull path_image g))))
+            (measure (inside (path_image g)))) [80]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),6,5,4,3,14,13,12,11,10,9,16,79;
+        real_lt (real_of_num 0)
+        (real_sub
+         (measure (inside (frontier (convex hull path_image g))))
+        (measure (inside (path_image g)))) [81] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (W
+  ((o)
+     ((o) ((o) MP_TAC (PART_MATCH ((o) rand rand) MEASURE_DIFF_SUBSET)) rand)
+     snd)),6,5,4,3,14,13,12,11,10,9,80;
+        real_lt (measure (inside (path_image g)))
+        (measure (inside (frontier (convex hull path_image g)))) [82]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [GSYM REAL_SUB_LT]),6,5,4,3,14,13,12,11,10,9,81;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),6,5,4,3,14,13,12,11,10,9,82;
+    qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (STRIP_TAC),6,5,4,3,8;
+    (?h.
+    rectifiable_path h /\
+    simple_path h /\
+    pathfinish h = pathstart h /\
+    real_le (path_length h) (path_length g) /\
+    convex hull path_image h = convex hull path_image g /\
+    path_image h = frontier (convex hull path_image g))
+    ==> (?h.
+    rectifiable_path h /\
+    simple_path h /\
+    pathfinish h = pathstart h /\
+    real_le (path_length h) (path_length g) /\
+    convex hull path_image h = convex hull path_image g /\
+    path_image h = frontier (convex hull path_image g) /\
+    real_lt (measure (inside (path_image g)))
+    (measure (inside (path_image h)))) [83]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC MONO_EXISTS),6,5,4,3,7;
+    (rectifiable_path g /\ simple_path g /\ pathfinish g = pathstart g
+    ==> (?h.
+    rectifiable_path h /\
+    simple_path h /\
+    pathfinish h = pathstart h /\
+    real_le (path_length h) (path_length g) /\
+    convex hull path_image h = convex hull path_image g /\
+    path_image h = frontier (convex hull path_image g)))
+    ==> (?h.
+    rectifiable_path h /\
+    simple_path h /\
+    pathfinish h = pathstart h /\
+    real_le (path_length h) (path_length g) /\
+    convex hull path_image h = convex hull path_image g /\
+    path_image h = frontier (convex hull path_image g) /\
+    real_lt (measure (inside (path_image g)))
+    (measure (inside (path_image h)))) [84]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),6,5,4,3,83;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MP_TAC (ISPEC (parse_term "g:real^1->real^2") ISOPERIMETRIC_CONVEXIFICATION)),6,5,4,3,84;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* The grand finale.                                                         *)
 (* ------------------------------------------------------------------------- *)
 
-let ISOPERIMETRIC_THEOREM = prove
+let ISOPERIMETRIC_THEOREM = Miz3_inline.prove
  (`!L g:real^1->real^2.
         rectifiable_path g /\
         simple_path g /\
@@ -3145,24 +3947,117 @@ let ISOPERIMETRIC_THEOREM = prove
         ==> measure(inside(path_image g)) <= L pow 2 / (&4 * pi) /\
             (measure(inside(path_image g)) =  L pow 2 / (&4 * pi)
              ==> ?a r. path_image g = sphere(a,r))`,
-  REPEAT GEN_TAC THEN STRIP_TAC THEN
-  FIRST_ASSUM(ASSUME_TAC o MATCH_MP SIMPLE_PATH_IMP_PATH) THEN
-  ASM_CASES_TAC `convex(inside(path_image g):real^2->bool)` THENL
-   [ASM_MESON_TAC[ISOPERIMETRIC_THEOREM_CONVEX]; ALL_TAC] THEN
-  MP_TAC(SPEC `g:real^1->real^2` ISOPERIMETRIC_CONVEXIFICATION_1) THEN
-  ASM_REWRITE_TAC[] THEN
-  DISCH_THEN(X_CHOOSE_THEN `h:real^1->real^2` STRIP_ASSUME_TAC) THEN
-  MP_TAC(SPECL [`path_length(h:real^1->real^2)`; `h:real^1->real^2`]
-    ISOPERIMETRIC_THEOREM_CONVEX) THEN
-  ANTS_TAC THENL
-   [ASM_SIMP_TAC[INSIDE_FRONTIER_EQ_INTERIOR; CONVEX_CONVEX_HULL;
-                 BOUNDED_CONVEX_HULL; BOUNDED_PATH_IMAGE; CONVEX_INTERIOR];
-    MATCH_MP_TAC(TAUT
-     `(p ==> q /\ ~r) ==> (p /\ s ==> q /\ (r ==> t))`) THEN
-    REWRITE_TAC[GSYM REAL_LT_LE] THEN MATCH_MP_TAC(REAL_ARITH
-     `g:real < h /\ m <= l ==> h <= m ==> g < l`) THEN
-    ASM_SIMP_TAC[REAL_LE_DIV2_EQ; PI_POS;
-                 REAL_ARITH `&0 < &4 * x <=> &0 < x`] THEN
-    REWRITE_TAC[GSYM REAL_LE_SQUARE_ABS] THEN
-    MATCH_MP_TAC(REAL_ARITH `&0 <= x /\ x <= y ==> abs x <= abs y`) THEN
-    ASM_SIMP_TAC[PATH_LENGTH_POS_LE]]);;
+  ("@binding:100/isoperimetric.ml:3139:4:ISOPERIMETRIC_THEOREM:0", {miz|!L (g:real^1->real^2). (rectifiable_path g /\
+simple_path g /\
+pathfinish g = pathstart g /\
+path_length g = L
+==> measure (inside (path_image g)) <= L pow 2 / (&4 * pi) /\
+    (measure (inside (path_image g)) = L pow 2 / (&4 * pi)
+     ==> (exists a r. path_image g = sphere (a,r))))
+proof
+  let L be real;
+  let g be real^1->real^2;
+  assume rectifiable_path g /\
+  simple_path g /\
+  pathfinish g = pathstart g /\
+  path_length g = L [hyp];
+  rectifiable_path g [part] by MESON_TAC, hyp;
+  simple_path g [part2] by MESON_TAC, hyp;
+  pathfinish g = pathstart g [part3] by MESON_TAC, hyp;
+  path_length g = L [part4] by MESON_TAC, hyp;
+  path g [fact] by (FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP SIMPLE_PATH_IMP_PATH)) THEN FIRST_ASSUM ACCEPT_TAC), part, part2, part3, part4;
+  cases;
+  suppose convex (inside (path_image g)) [case_hyp];
+  qed by ASM_MESON_TAC [ISOPERIMETRIC_THEOREM_CONVEX], part, part2, part3, part4, fact, case_hyp;
+  suppose ~convex (inside (path_image g)) [case_hyp2];
+    now [sufficient3]
+      let h be real^1->real^2;
+      assume rectifiable_path h [hyp2];
+      assume simple_path h [hyp3];
+      assume pathfinish h = pathstart h [hyp4];
+      assume path_length h <= L [hyp5];
+      assume convex hull path_image h = convex hull path_image g [hyp6];
+      assume path_image h = frontier (convex hull path_image g) [hyp7];
+      assume measure (inside (path_image g)) < measure (inside (path_image h)) [hyp8];
+      thus measure (inside (path_image g)) <= L pow 2 / (&4 * pi) /\
+      (measure (inside (path_image g)) = L pow 2 / (&4 * pi)
+       ==> (exists a r. path_image g = sphere (a,r)))
+      proof
+        rectifiable_path h /\
+        simple_path h /\
+        pathfinish h = pathstart h /\
+        convex (inside (path_image h)) /\
+        path_length h = path_length h [first] by ASM_SIMP_TAC
+          [INSIDE_FRONTIER_EQ_INTERIOR;
+          CONVEX_CONVEX_HULL;
+          BOUNDED_CONVEX_HULL;
+          BOUNDED_PATH_IMAGE;
+          CONVEX_INTERIOR], part, part2, part3, part4, fact, case_hyp2, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8;
+        measure (inside (path_image h)) <= path_length h pow 2 / (&4 * pi) /\
+        (measure (inside (path_image h)) = path_length h pow 2 / (&4 * pi)
+         ==> (exists a r. path_image h = sphere (a,r)))
+        ==> measure (inside (path_image g)) <= L pow 2 / (&4 * pi) /\
+            (measure (inside (path_image g)) = L pow 2 / (&4 * pi)
+             ==> (exists a r. path_image g = sphere (a,r))) [second]
+        proof
+          &0 <= path_length h /\ path_length h <= L [sufficient10] by ASM_SIMP_TAC [PATH_LENGTH_POS_LE], part, part2, part3, part4, fact, case_hyp2, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8;
+          abs (path_length h) <= abs L [sufficient9] by MATCH_MP_TAC
+            (REAL_ARITH `&0 <= x /\ x <= y ==> abs x <= abs y`), sufficient10;
+          path_length h pow 2 <= L pow 2 [sufficient8] by REWRITE_TAC [GSYM REAL_LE_SQUARE_ABS], sufficient9;
+          measure (inside (path_image g)) < measure (inside (path_image h)) /\
+          path_length h pow 2 / (&4 * pi) <= L pow 2 / (&4 * pi) [sufficient7] by ASM_SIMP_TAC
+            [REAL_LE_DIV2_EQ; PI_POS; REAL_ARITH `&0 < &4 * x <=> &0 < x`], part, part2, part3, part4, fact, case_hyp2, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, sufficient8;
+          measure (inside (path_image h)) <= path_length h pow 2 / (&4 * pi)
+          ==> measure (inside (path_image g)) < L pow 2 / (&4 * pi) [sufficient6] by MATCH_MP_TAC
+            (REAL_ARITH `g:real < h /\ m <= l ==> h <= m ==> g < l`), sufficient7;
+          measure (inside (path_image h)) <= path_length h pow 2 / (&4 * pi)
+          ==> measure (inside (path_image g)) <= L pow 2 / (&4 * pi) /\
+              ~(measure (inside (path_image g)) = L pow 2 / (&4 * pi)) [sufficient5] by REWRITE_TAC [GSYM REAL_LT_LE], sufficient6;
+        qed by MATCH_MP_TAC
+          (TAUT `(p ==> q /\ ~r) ==> (p /\ s ==> q /\ (r ==> t))`), sufficient5;
+        (rectifiable_path h /\
+         simple_path h /\
+         pathfinish h = pathstart h /\
+         convex (inside (path_image h)) /\
+         path_length h = path_length h
+         ==> measure (inside (path_image h)) <= path_length h pow 2 / (&4 * pi) /\
+             (measure (inside (path_image h)) = path_length h pow 2 / (&4 * pi)
+              ==> (exists a r. path_image h = sphere (a,r))))
+        ==> measure (inside (path_image g)) <= L pow 2 / (&4 * pi) /\
+            (measure (inside (path_image g)) = L pow 2 / (&4 * pi)
+             ==> (exists a r. path_image g = sphere (a,r))) [sufficient4] by ANTS_TAC, part, part2, part3, part4, fact, case_hyp2, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, first, second;
+      qed by MP_TAC
+        (SPECL
+           [`path_length(h:real^1->real^2)`;
+           `h:real^1->real^2`] ISOPERIMETRIC_THEOREM_CONVEX), part, part2, part3, part4, fact, case_hyp2, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, sufficient4;
+    end;
+    (exists h.
+         rectifiable_path h /\
+         simple_path h /\
+         pathfinish h = pathstart h /\
+         path_length h <= L /\
+         convex hull path_image h = convex hull path_image g /\
+         path_image h = frontier (convex hull path_image g) /\
+         measure (inside (path_image g)) < measure (inside (path_image h)))
+    ==> measure (inside (path_image g)) <= L pow 2 / (&4 * pi) /\
+        (measure (inside (path_image g)) = L pow 2 / (&4 * pi)
+         ==> (exists a r. path_image g = sphere (a,r))) [sufficient2] by DISCH_THEN (X_CHOOSE_THEN `h:real^1->real^2` STRIP_ASSUME_TAC), part, part2, part3, part4, fact, case_hyp2, sufficient3;
+    (rectifiable_path g /\
+     simple_path g /\
+     pathfinish g = pathstart g /\
+     ~convex (inside (path_image g))
+     ==> (exists h.
+              rectifiable_path h /\
+              simple_path h /\
+              pathfinish h = pathstart h /\
+              path_length h <= path_length g /\
+              convex hull path_image h = convex hull path_image g /\
+              path_image h = frontier (convex hull path_image g) /\
+              measure (inside (path_image g)) <
+              measure (inside (path_image h))))
+    ==> measure (inside (path_image g)) <= L pow 2 / (&4 * pi) /\
+        (measure (inside (path_image g)) = L pow 2 / (&4 * pi)
+         ==> (exists a r. path_image g = sphere (a,r))) [sufficient] by ASM_REWRITE_TAC [], part, part2, part3, part4, fact, case_hyp2, sufficient2;
+  qed by MP_TAC (SPEC `g:real^1->real^2` ISOPERIMETRIC_CONVEXIFICATION_1), part, part2, part3, part4, fact, case_hyp2, sufficient;
+end;
+|miz}));;

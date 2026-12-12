@@ -1193,6 +1193,8 @@ file	symbol	count
 100/independence.ml	distance	2
 100/independence.ml	a'	1
 100/independence.ml	y	1
+100/isoperimetric.ml	g	25
+100/isoperimetric.ml	h	1
 100/isosceles.ml	A	10
 100/konigsberg.ml	G	766
 100/konigsberg.ml	v	565

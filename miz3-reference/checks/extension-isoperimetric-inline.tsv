@@ -1,0 +1,7 @@
+@binding:100/isoperimetric.ml:13:4:lemma1:0	checked
+@binding:100/isoperimetric.ml:28:4:lemma2:0	checked
+@binding:100/isoperimetric.ml:36:4:lemma3:0	checked
+@binding:100/isoperimetric.ml:54:4:REAL_HOELDER_BOUND_2:0	checked
+@binding:100/isoperimetric.ml:1113:4:GREEN_AREA_THEOREM:0	checked
+@binding:100/isoperimetric.ml:3063:4:ISOPERIMETRIC_CONVEXIFICATION_1:0	checked
+@binding:100/isoperimetric.ml:3139:4:ISOPERIMETRIC_THEOREM:0	checked

@@ -3903,6 +3903,13 @@ file	selector	symbol	count
 100/independence.ml	@binding:100/independence.ml:87:4:DDIST_REFL:0	x	1
 100/independence.ml	@binding:100/independence.ml:92:4:DDIST_SYM:0	x	1
 100/independence.ml	@binding:100/independence.ml:96:4:DDIST_POS_LT:0	x	1
+100/isoperimetric.ml	@binding:100/isoperimetric.ml:1113:4:GREEN_AREA_THEOREM:0	g	1
+100/isoperimetric.ml	@binding:100/isoperimetric.ml:13:4:lemma1:0	g	1
+100/isoperimetric.ml	@binding:100/isoperimetric.ml:28:4:lemma2:0	g	1
+100/isoperimetric.ml	@binding:100/isoperimetric.ml:3063:4:ISOPERIMETRIC_CONVEXIFICATION_1:0	g	20
+100/isoperimetric.ml	@binding:100/isoperimetric.ml:3139:4:ISOPERIMETRIC_THEOREM:0	g	1
+100/isoperimetric.ml	@binding:100/isoperimetric.ml:3139:4:ISOPERIMETRIC_THEOREM:0	h	1
+100/isoperimetric.ml	@binding:100/isoperimetric.ml:36:4:lemma3:0	g	1
 100/isosceles.ml	@binding:100/isosceles.ml:11:4:ISOSCELES_TRIANGLE_THEOREM:0	A	1
 100/isosceles.ml	@binding:100/isosceles.ml:138:4:ISOSCELES_TRIANGLE_4:0	A	1
 100/isosceles.ml	@binding:100/isosceles.ml:148:4:ISOSCELES_TRIANGLE_5:0	A	1

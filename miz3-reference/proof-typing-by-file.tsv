@@ -346,6 +346,7 @@ EC/formulary_projective.ml	5	29	1
 EC/formulary_xzprojective.ml	2	29	3
 Boyer_Moore/equalities.ml	1	28	4
 trivia.ml	13	27	5
+100/isoperimetric.ml	7	26	2
 Formal_ineqs/trig/exp_log.hl	10	24	15
 Formal_ineqs/taylor/m_taylor.hl	1	21	11
 Examples/sylvester_gallai.ml	3	20	3
@@ -384,7 +385,6 @@ bool.ml	1	1	1
 100/constructible.ml	0	0	0
 100/cubedissection.ml	0	0	0
 100/dirichlet.ml	0	0	0
-100/isoperimetric.ml	0	0	0
 100/morley.ml	0	0	0
 100/platonic.ml	0	0	0
 100/pnt.ml	0	0	0

@@ -9720,6 +9720,7 @@ sets.ml	@binding:sets.ml:3767:4:INFINITE_ENUMERATE_SUBSET:0	21	1
 100/euler.ml	@binding:100/euler.ml:166:4:ODD_ODD_OF_DISTINCT:0	20	6
 100/euler.ml	@binding:100/euler.ml:57:4:ODDPART_LE:0	20	3
 100/green.ml	@binding:100/green.ml:4021:4:INTEGRABLE_WINDING_DBAR_PRODUCT:0	20	12
+100/isoperimetric.ml	@binding:100/isoperimetric.ml:3063:4:ISOPERIMETRIC_CONVEXIFICATION_1:0	20	1
 100/pick.ml	@binding:100/pick.ml:172:4:LINEAR_INTEGRAL_VECTOR:0	20	3
 100/transcendence.ml	@binding:100/transcendence.ml:1633:4:ring_mul_sum_mul_delete:0	20	4
 100/transcendence.ml	@binding:100/transcendence.ml:3453:4:poly_var_o_permutes:0	20	3
@@ -17660,6 +17661,7 @@ trivia.ml	@binding:trivia.ml:76:4:one_RECURSION:0	3	2
 100/green.ml	@binding:100/green.ml:4606:4:COMPLEX_GREEN_CNJ:0	2	1
 100/independence.ml	@binding:100/independence.ml:167:4:DDIST_EQ_ORIGIN:0	2	2
 100/independence.ml	@binding:100/independence.ml:178:4:DDIST_CONGRUENT_TRIPLES_0:0	2	2
+100/isoperimetric.ml	@binding:100/isoperimetric.ml:3139:4:ISOPERIMETRIC_THEOREM:0	2	2
 100/isosceles.ml	@binding:100/isosceles.ml:190:4:ISOSCELES_TRIANGLE_6:0	2	1
 100/pick.ml	@binding:100/pick.ml:126:4:INTEGRAL_VECTOR_STDBASIS:0	2	2
 100/pick.ml	@binding:100/pick.ml:1424:4:ROTATE_LIST_TO_FRONT_0:0	2	2
@@ -20285,6 +20287,10 @@ wf.ml	@binding:wf.ml:226:4:WF_LEX:0	2	2
 100/independence.ml	@binding:100/independence.ml:87:4:DDIST_REFL:0	1	1
 100/independence.ml	@binding:100/independence.ml:92:4:DDIST_SYM:0	1	1
 100/independence.ml	@binding:100/independence.ml:96:4:DDIST_POS_LT:0	1	1
+100/isoperimetric.ml	@binding:100/isoperimetric.ml:1113:4:GREEN_AREA_THEOREM:0	1	1
+100/isoperimetric.ml	@binding:100/isoperimetric.ml:13:4:lemma1:0	1	1
+100/isoperimetric.ml	@binding:100/isoperimetric.ml:28:4:lemma2:0	1	1
+100/isoperimetric.ml	@binding:100/isoperimetric.ml:36:4:lemma3:0	1	1
 100/isosceles.ml	@binding:100/isosceles.ml:11:4:ISOSCELES_TRIANGLE_THEOREM:0	1	1
 100/isosceles.ml	@binding:100/isosceles.ml:138:4:ISOSCELES_TRIANGLE_4:0	1	1
 100/isosceles.ml	@binding:100/isosceles.ml:148:4:ISOSCELES_TRIANGLE_5:0	1	1
@@ -31822,6 +31828,7 @@ wf.ml	@binding:wf.ml:60:4:WF_DHAIN_TRANSITIVE:0	1	1
 100/independence.ml	@binding:100/independence.ml:637:4:TARSKI_AXIOM_6_NONEUCLIDEAN:0	0	0
 100/independence.ml	@binding:100/independence.ml:646:4:TARSKI_AXIOM_7_NONEUCLIDEAN:0	0	0
 100/independence.ml	@binding:100/independence.ml:774:4:TARSKI_AXIOM_11_NONEUCLIDEAN:0	0	0
+100/isoperimetric.ml	@binding:100/isoperimetric.ml:54:4:REAL_HOELDER_BOUND_2:0	0	0
 100/leibniz.ml	@binding:100/leibniz.ml:108:4:SUM_DIFFERENCES:0	0	0
 100/leibniz.ml	@binding:100/leibniz.ml:13:4:ALTERNATING_SUM_BOUNDS:0	0	0
 100/leibniz.ml	@binding:100/leibniz.ml:157:4:SUM_BOUNDS_LEMMA:0	0	0
