@@ -10,6 +10,8 @@ When a full original-context replay allocates different numeric names for invent
 
 ## Migration checkpoint
 
+Checkpoint part `native-142.zip` preserves the Integration timeout retry, including 22 exact automatic recoveries. [Replay evidence](handoff/evidence/integration-original-timeout-recoveries.json)
+
 Checkpoint part `native-139.zip` preserves the arithmetic bootstrap initializers, the Functionspaces existence witnesses, and the original integer automation replay. [Replay evidence](handoff/evidence/bootstrap-and-specification-witnesses.json)
 
 Checkpoint part `native-138.zip` preserves 175 automatic exports from the original transcendental e article and the successful 310-sequent Functionspaces replay with its earlier diagnostic. The compiler probe also records the types and exact source ranges of ten retained proof calls in integer arithmetic and the original inequalities driver. Eleven further generator receipts link to the original Tutorial and Jordan sessions. [Compiler probe](handoff/probe_generator_types.ml) · [Replay evidence](handoff/evidence/transcendental-e-original-sequents.json)

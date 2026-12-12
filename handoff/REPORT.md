@@ -104,6 +104,8 @@ The original trigonometric Series module contains two theorem bindings shadowed 
 
 A checkpoint before `itab.ml` allowed the observer to record seven input-dependent prover calls in their original bootstrap positions. The compiler receipts cover both generations of `TAUT`, and record their distinct byte ranges. The HOL88 compatibility function and the predicate tautology rule also returned with compiler receipts. Independently checked local proofs were added to Determinants, Model, Permutation and Holby. [Replay evidence](evidence/bootstrap-generators-and-fixed-original-replays.json)
 
+A retry of 26 Integration exporter timeouts recovered 22 automatic proofs. All 885 rewritten sequents matched in the complete file replay. The remaining four timeouts have exact selectors and independent run records. [Replay evidence](evidence/integration-original-timeout-recoveries.json)
+
 ## Checkpoint reuse
 
 The working DMTCP images live under `/project/.git/miz3-recovery/dmtcp`. The exporter shares an ordinary image across runs with the same ordered original dependencies. Restoring the saved Metric prerequisites took 1.10 seconds in the timeout retry. The saved PNT prerequisites took 3.01 seconds to restore in the typing re-export. [Checkpoint setup in the importer manual](../miz3/HOL_IMPORT.md#run-the-remaining-hol-light-developments)
