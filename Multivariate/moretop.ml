@@ -28066,29 +28066,79 @@ let EXTEND_MAP_AFFINE_TO_SPHERE_COFINITE_GEN = prove
                   g continuous_on (t DIFF k) /\
                   IMAGE g (t DIFF k) SUBSET relative_frontier u /\
                   !x. x IN s ==> g x = f x`,
-  let lemma0 = prove
+  let lemma0 = Miz3_inline.prove
    (`!u t s v. closed_in (subtopology euclidean u) v /\ t SUBSET u /\
                s = v INTER t
                ==> closed_in (subtopology euclidean t) s`,
-    REPEAT GEN_TAC THEN REWRITE_TAC[CLOSED_IN_CLOSED; LEFT_AND_EXISTS_THM] THEN
-    MATCH_MP_TAC MONO_EXISTS THEN SET_TAC[]) in
-  let lemma1 = prove
+    ("@binding:Multivariate/moretop.ml:2844:15:__miz3_local_145122:0", {miz|!(u:real^?1842682->bool) t s v. (closed_in (subtopology euclidean u) v /\ t SUBSET u /\ s = v INTER t
+==> closed_in (subtopology euclidean t) s)
+proof
+  let u t s v be real^?1842682->bool;
+  forall t'.
+      (closed t' /\ v = u INTER t') /\ t SUBSET u /\ s = v INTER t
+      ==> closed t' /\ s = t INTER t' [sufficient2] by SET_TAC [];
+  (exists t'.
+       (closed t' /\ v = u INTER t') /\ t SUBSET u /\ s = v INTER t)
+  ==> (exists t'. closed t' /\ s = t INTER t') [sufficient] by MATCH_MP_TAC MONO_EXISTS, sufficient2;
+qed by REWRITE_TAC [CLOSED_IN_CLOSED; LEFT_AND_EXISTS_THM], sufficient;
+|miz})) in
+  let lemma1 = Miz3_inline.prove
    (`!f:A->B->bool P k.
         INFINITE {x | P x} /\ FINITE k /\
         (!x y. P x /\ P y /\ ~(x = y) ==> DISJOINT (f x) (f y))
         ==> ?x. P x /\ DISJOINT k (f x)`,
-    REWRITE_TAC[INFINITE] THEN REPEAT STRIP_TAC THEN
-    REWRITE_TAC[SET_RULE `(?x. P x /\ DISJOINT k (f x)) <=>
-                          ~(!x. ?y. P x ==> y IN k /\ y IN f x)`] THEN
-    REWRITE_TAC[SKOLEM_THM] THEN
-    DISCH_THEN(X_CHOOSE_TAC `g:A->B`) THEN
-    MP_TAC(ISPECL [`g:A->B`; `{x:A | P x}`] FINITE_IMAGE_INJ_EQ) THEN
-    ASM_REWRITE_TAC[IN_ELIM_THM; NOT_IMP] THEN
-    CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
-    FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP
-      (REWRITE_RULE[IMP_CONJ] FINITE_SUBSET)) THEN
-    ASM SET_TAC[]) in
-  let lemma2 = prove
+    ("@binding:Multivariate/moretop.ml:2850:15:__miz3_local_145429:0", {miz|!(f:A->B->bool) P k. (INFINITE {x | P x} /\
+FINITE k /\
+(forall x y. P x /\ P y /\ ~(x = y) ==> DISJOINT (f x) (f y))
+==> (exists x. P x /\ DISJOINT k (f x)))
+proof
+  forall f (P :A->bool) (k :B->bool).
+      ~FINITE {x | (P :A->bool) x} /\
+      FINITE (k :B->bool) /\
+      (forall x y.
+           (P :A->bool) x /\ (P :A->bool) y /\ ~(x = y)
+           ==> DISJOINT (f x) (f y))
+      ==> (exists x. (P :A->bool) x /\ DISJOINT (k :B->bool) (f x)) [sufficient]
+  proof
+    let f be A->B->bool;
+    let P be A->bool;
+    let k be B->bool;
+    assume ~FINITE {x | P x} /\
+    FINITE k /\
+    (forall x y. P x /\ P y /\ ~(x = y) ==> DISJOINT (f x) (f y)) [hyp];
+    ~FINITE {x | P x} [part] by MESON_TAC, hyp;
+    FINITE k [part2] by MESON_TAC, hyp;
+    forall x y. P x /\ P y /\ ~(x = y) ==> DISJOINT (f x) (f y) [part3] by MESON_TAC, hyp;
+    now [sufficient4]
+      let g be A->B;
+      assume forall x. P x ==> g x IN k /\ g x IN f x [hyp2];
+      thus false
+      proof
+        (forall x y. P x /\ P y /\ g x = g y ==> x = y) /\
+        FINITE (IMAGE g {x | P x}) [sufficient6]
+        proof
+          thus forall x y. P x /\ P y /\ g x = g y ==> x = y by ASM SET_TAC [], part, part2, part3, hyp2;
+          thus FINITE (IMAGE g {x | P x})
+          proof
+            IMAGE g {x | P x} SUBSET k [sufficient7] by ASM SET_TAC [], part, part3, hyp2;
+          qed by FIRST_X_ASSUM
+            ((o) MATCH_MP_TAC (MATCH_MP (REWRITE_RULE [IMP_CONJ] FINITE_SUBSET))), part, part2, part3, hyp2, sufficient7;
+        end;
+        ((forall x y. x IN {x | P x} /\ y IN {x | P x} /\ g x = g y ==> x = y)
+         ==> (FINITE (IMAGE g {x | P x}) <=> FINITE {x | P x}))
+        ==> false [sufficient5] by ASM_REWRITE_TAC [IN_ELIM_THM; NOT_IMP], part, part2, part3, hyp2, sufficient6;
+      qed by MP_TAC
+        (ISPECL [`g:A->B`; `{x:A | P x}`] FINITE_IMAGE_INJ_EQ), part, part2, part3, hyp2, sufficient5;
+    end;
+    ~(exists y. forall x. P x ==> y x IN k /\ y x IN f x) [sufficient3] by DISCH_THEN (X_CHOOSE_TAC `g:A->B`), part, part2, part3, sufficient4;
+    ~(forall x. exists y. P x ==> y IN k /\ y IN f x) [sufficient2] by REWRITE_TAC [SKOLEM_THM], sufficient3;
+  qed by REWRITE_TAC
+    [SET_RULE
+       `(?x. P x /\ DISJOINT k (f x)) <=>
+                            ~(!x. ?y. P x ==> y IN k /\ y IN f x)`], sufficient2;
+qed by REWRITE_TAC [INFINITE], sufficient;
+|miz})) in
+  let lemma2 = Miz3_inline.prove
    (`!f:real^M->real^N s t k p u.
           FINITE k /\ affine u /\
           f continuous_on ((u:real^M->bool) DIFF k) /\
@@ -28099,397 +28149,4256 @@ let EXTEND_MAP_AFFINE_TO_SPHERE_COFINITE_GEN = prove
           ==> ?g. g continuous_on ((u:real^M->bool) DIFF p) /\
                   IMAGE g ((u:real^M->bool) DIFF p) SUBSET t /\
                   !x. x IN s ==> g x = f x`,
-    REPEAT GEN_TAC THEN ASM_CASES_TAC `k:real^M->bool = {}` THENL
-     [ASM_REWRITE_TAC[DIFF_EMPTY] THEN REPEAT STRIP_TAC THEN
-      EXISTS_TAC `f:real^M->real^N` THEN REWRITE_TAC[] THEN CONJ_TAC THENL
-       [ASM_MESON_TAC[CONTINUOUS_ON_SUBSET; SUBSET_DIFF]; ASM SET_TAC[]];
-      STRIP_TAC] THEN
-    FIRST_ASSUM(ASSUME_TAC o MATCH_MP CLOSED_IN_IMP_SUBSET) THEN
-    SUBGOAL_THEN `~(((u:real^M->bool) DIFF s) INTER k = {})` MP_TAC THENL
-     [ASM SET_TAC[]; ALL_TAC] THEN
-    GEN_REWRITE_TAC (LAND_CONV o RAND_CONV o LAND_CONV o LAND_CONV)
-     [UNIONS_COMPONENTS] THEN
-    REWRITE_TAC[INTER_UNIONS; EMPTY_UNIONS; FORALL_IN_GSPEC] THEN
-    REWRITE_TAC[NOT_FORALL_THM; NOT_IMP; LEFT_IMP_EXISTS_THM] THEN
-    X_GEN_TAC `co:real^M->bool` THEN STRIP_TAC THEN
-    SUBGOAL_THEN `locally connected (u:real^M->bool)` ASSUME_TAC THENL
-     [ASM_SIMP_TAC[AFFINE_IMP_CONVEX; CONVEX_IMP_LOCALLY_CONNECTED];
-      ALL_TAC] THEN
-    SUBGOAL_THEN
-     `!c. c IN components ((u:real^M->bool) DIFF s) /\ ~(c INTER k = {})
-          ==> ?a g. a IN c /\ a IN p /\
-                    g continuous_on (s UNION (c DELETE a)) /\
-                    IMAGE g (s UNION (c DELETE a)) SUBSET t /\
-                    !x. x IN s ==> g x = (f:real^M->real^N) x`
-    MP_TAC THENL
-     [X_GEN_TAC `c:real^M->bool` THEN STRIP_TAC THEN
-      FIRST_ASSUM(ASSUME_TAC o MATCH_MP IN_COMPONENTS_SUBSET) THEN
-      FIRST_X_ASSUM(MP_TAC o SPEC `c:real^M->bool`) THEN
-      ASM_REWRITE_TAC[] THEN REWRITE_TAC[GSYM MEMBER_NOT_EMPTY; IN_INTER] THEN
-      MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `a:real^M` THEN
-      STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
-      SUBGOAL_THEN `open_in (subtopology euclidean u) (c:real^M->bool)`
-      MP_TAC THENL
-       [MATCH_MP_TAC OPEN_IN_TRANS THEN
-        EXISTS_TAC `u DIFF s:real^M->bool` THEN
-        ASM_SIMP_TAC[OPEN_IN_DIFF; OPEN_IN_REFL] THEN
-        MATCH_MP_TAC OPEN_IN_COMPONENTS_LOCALLY_CONNECTED THEN
-        ASM_REWRITE_TAC[] THEN MATCH_MP_TAC LOCALLY_OPEN_SUBSET THEN
-        EXISTS_TAC `u:real^M->bool` THEN
-        ASM_SIMP_TAC[OPEN_IN_DIFF; OPEN_IN_REFL];
-        DISCH_THEN(fun th -> ASSUME_TAC th THEN MP_TAC th)] THEN
-      REWRITE_TAC[OPEN_IN_CONTAINS_CBALL] THEN
-      DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (MP_TAC o SPEC `a:real^M`)) THEN
-      ASM_REWRITE_TAC[] THEN
-      DISCH_THEN(X_CHOOSE_THEN `d:real` STRIP_ASSUME_TAC) THEN
-      SUBGOAL_THEN `ball(a:real^M,d) INTER u SUBSET c` ASSUME_TAC THENL
-       [ASM_MESON_TAC[BALL_SUBSET_CBALL; SUBSET_TRANS;
-                      SET_RULE `b SUBSET c ==> b INTER u SUBSET c INTER u`];
-        ALL_TAC] THEN
-      MP_TAC(ISPECL
-      [`ball(a:real^M,d) INTER u`; `c:real^M->bool`;
-        `s UNION c:real^M->bool`; `c INTER k:real^M->bool`]
-          HOMEOMORPHISM_GROUPING_POINTS_EXISTS_GEN) THEN
-      ASM_REWRITE_TAC[INTER_SUBSET; SUBSET_UNION; UNION_SUBSET] THEN
-      ANTS_TAC THENL
-       [REPEAT CONJ_TAC THENL
-         [MATCH_MP_TAC OPEN_IN_SUBSET_TRANS THEN
-          EXISTS_TAC `u:real^M->bool` THEN
-          ASM_SIMP_TAC[HULL_MINIMAL; HULL_SUBSET];
-          MP_TAC(ISPECL [`c:real^M->bool`; `u:real^M->bool`]
-             AFFINE_HULL_OPEN_IN) THEN
-          ASM_SIMP_TAC[HULL_P] THEN ASM SET_TAC[];
-          REWRITE_TAC[HULL_SUBSET];
-          ASM_MESON_TAC[IN_COMPONENTS_CONNECTED];
-          ASM_MESON_TAC[FINITE_SUBSET; INTER_SUBSET];
-          MATCH_MP_TAC OPEN_IN_SUBSET_TRANS THEN
-          EXISTS_TAC `u:real^M->bool` THEN
-          ASM_REWRITE_TAC[] THEN
-          ASM_MESON_TAC[OPEN_IN_OPEN_INTER; OPEN_BALL; INTER_COMM];
-          REWRITE_TAC[GSYM MEMBER_NOT_EMPTY; IN_INTER] THEN
-          EXISTS_TAC `a:real^M` THEN REWRITE_TAC[CENTRE_IN_BALL] THEN
-          ASM SET_TAC[]];
-        REWRITE_TAC[IN_INTER; LEFT_IMP_EXISTS_THM]] THEN
-      MAP_EVERY X_GEN_TAC [`h:real^M->real^M`; `k:real^M->real^M`] THEN
-      REWRITE_TAC[homeomorphism] THEN STRIP_TAC THEN
-      MP_TAC(ISPECL [`cball(a:real^M,d) INTER u`; `a:real^M`]
-          RELATIVE_FRONTIER_RETRACT_OF_PUNCTURED_AFFINE_HULL) THEN
-      MP_TAC(ISPECL [`cball(a:real^M,d)`; `u:real^M->bool`]
-          RELATIVE_INTERIOR_CONVEX_INTER_AFFINE) THEN
-      MP_TAC(ISPECL [`cball(a:real^M,d)`; `u:real^M->bool`]
-          RELATIVE_FRONTIER_CONVEX_INTER_AFFINE) THEN
-      MP_TAC(ISPECL [`u:real^M->bool`; `cball(a:real^M,d)`]
-          (ONCE_REWRITE_RULE[INTER_COMM]
-             AFFINE_HULL_AFFINE_INTER_NONEMPTY_INTERIOR)) THEN
-      ASM_SIMP_TAC[CONVEX_CBALL; FRONTIER_CBALL; INTERIOR_CBALL] THEN
-      SUBGOAL_THEN `a IN ball(a:real^M,d) INTER u` ASSUME_TAC THENL
-       [ASM_REWRITE_TAC[CENTRE_IN_BALL; IN_INTER] THEN ASM SET_TAC[];
-        ALL_TAC] THEN
-      REPLICATE_TAC 3
-       (ANTS_TAC THENL [ASM SET_TAC[]; DISCH_THEN SUBST1_TAC]) THEN
-      ASM_SIMP_TAC[CONVEX_INTER; CONVEX_CBALL; AFFINE_IMP_CONVEX] THEN
-      ANTS_TAC THENL
-       [ASM_MESON_TAC[BOUNDED_SUBSET; INTER_SUBSET; BOUNDED_CBALL];
-        ALL_TAC] THEN
-      ASM_REWRITE_TAC[retract_of; retraction] THEN
-      DISCH_THEN(X_CHOOSE_THEN `r:real^M->real^M` STRIP_ASSUME_TAC) THEN
-      EXISTS_TAC
-       `(f:real^M->real^N) o (k:real^M->real^M) o
-        (\x. if x IN ball(a,d) then r x else x)` THEN
-      REWRITE_TAC[CONJ_ASSOC] THEN CONJ_TAC THENL
-       [ALL_TAC;
-        X_GEN_TAC `x:real^M` THEN DISCH_TAC THEN REWRITE_TAC[o_THM] THEN
-        COND_CASES_TAC THENL
-         [ASM SET_TAC[]; AP_TERM_TAC THEN ASM SET_TAC[]]] THEN
-      ABBREV_TAC `j = \x:real^M. if x IN ball(a,d) then r x else x` THEN
-      SUBGOAL_THEN
-       `(j:real^M->real^M) continuous_on ((u:real^M->bool) DELETE a)`
-      ASSUME_TAC THENL
-       [EXPAND_TAC "j" THEN
-        SUBGOAL_THEN
-         `u DELETE (a:real^M) =
-          (cball(a,d) DELETE a) INTER u UNION
-          ((u:real^M->bool) DIFF ball(a,d))`
-         (fun th -> SUBST1_TAC th THEN
-                    MATCH_MP_TAC CONTINUOUS_ON_CASES_LOCAL THEN
-                    SUBST1_TAC(SYM th))
-        THENL
-         [MP_TAC(ISPECL [`a:real^M`; `d:real`] BALL_SUBSET_CBALL) THEN
-          ASM SET_TAC[];
-          ALL_TAC] THEN
-        REWRITE_TAC[IN_DIFF; IN_INTER; IN_DELETE; CONTINUOUS_ON_ID] THEN
-        REPEAT CONJ_TAC THENL
-         [ALL_TAC; ALL_TAC;
-          FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REWRITE_RULE[IMP_CONJ]
-            CONTINUOUS_ON_SUBSET)) THEN ASM SET_TAC[];
-          REWRITE_TAC[GSYM BALL_UNION_SPHERE] THEN ASM SET_TAC[]] THEN
-        REWRITE_TAC[CLOSED_IN_CLOSED] THENL
-         [EXISTS_TAC `cball(a:real^M,d)` THEN REWRITE_TAC[CLOSED_CBALL];
-          EXISTS_TAC `(:real^M) DIFF ball(a,d)` THEN
-          REWRITE_TAC[GSYM OPEN_CLOSED; OPEN_BALL]] THEN
-        MP_TAC(ISPECL [`a:real^M`; `d:real`] BALL_SUBSET_CBALL) THEN
-        MP_TAC(ISPECL [`a:real^M`; `d:real`] CENTRE_IN_BALL) THEN
-        ASM SET_TAC[];
-        ALL_TAC] THEN
-      SUBGOAL_THEN
-       `IMAGE (j:real^M->real^M) (s UNION c DELETE a) SUBSET
-        (s UNION c DIFF ball(a,d))`
-      ASSUME_TAC THENL
-       [EXPAND_TAC "j" THEN REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN
-        X_GEN_TAC `x:real^M` THEN DISCH_TAC THEN
-        COND_CASES_TAC THENL [ALL_TAC; ASM SET_TAC[]] THEN
-        SUBGOAL_THEN `(r:real^M->real^M) x IN sphere(a,d)` MP_TAC THENL
-         [MP_TAC(ISPECL [`a:real^M`; `d:real`] CENTRE_IN_BALL) THEN
-          ASM SET_TAC[];
-          REWRITE_TAC[GSYM CBALL_DIFF_BALL] THEN ASM SET_TAC[]];
-        ALL_TAC] THEN
-      CONJ_TAC THENL
-       [REPEAT(MATCH_MP_TAC CONTINUOUS_ON_COMPOSE THEN CONJ_TAC) THEN
-        FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REWRITE_RULE[IMP_CONJ]
-            CONTINUOUS_ON_SUBSET))
-        THENL [ASM SET_TAC[]; ASM SET_TAC[]; ALL_TAC];
-        ONCE_REWRITE_TAC[IMAGE_o] THEN FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP
-         (SET_RULE `IMAGE f u SUBSET t
-                    ==> s SUBSET u ==> IMAGE f s SUBSET t`))] THEN
-      REWRITE_TAC[IMAGE_o] THEN
-      FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (SET_RULE
-        `s SUBSET u ==> IMAGE f u SUBSET t ==> IMAGE f s SUBSET t`)) THEN
-      REWRITE_TAC[SUBSET; IN_UNIV; IN_DIFF; FORALL_IN_IMAGE] THEN
-      ASM SET_TAC[];
-      ALL_TAC] THEN
-    GEN_REWRITE_TAC (LAND_CONV o TOP_DEPTH_CONV) [RIGHT_IMP_EXISTS_THM] THEN
-    REWRITE_TAC[SKOLEM_THM; LEFT_IMP_EXISTS_THM] THEN
-    MAP_EVERY X_GEN_TAC
-     [`a:(real^M->bool)->real^M`; `h:(real^M->bool)->real^M->real^N`] THEN
-    DISCH_TAC THEN MP_TAC(ISPECL
-     [`subtopology euclidean
-        (s UNION UNIONS
-         { c DELETE (a c) |
-           c IN components ((u:real^M->bool) DIFF s) /\ ~(c INTER k = {})})`;
-      `euclidean:(real^N)topology`;
-      `h:(real^M->bool)->real^M->real^N`;
-      `\c:real^M->bool. s UNION (c DELETE (a c))`;
-      `{c | c IN components ((u:real^M->bool) DIFF s) /\ ~(c INTER k = {})}`]
-     PASTING_LEMMA_EXISTS_CLOSED) THEN
-    REWRITE_TAC[CONTINUOUS_MAP_EUCLIDEAN; TOPSPACE_EUCLIDEAN_SUBTOPOLOGY;
-                SUBTOPOLOGY_SUBTOPOLOGY] THEN
-    ONCE_REWRITE_TAC[TAUT`closed_in a b /\ c <=> ~(closed_in a b ==> ~c)`] THEN
-    SIMP_TAC[ISPEC `euclidean` CLOSED_IN_IMP_SUBSET;
-             SET_RULE `s SUBSET u ==> u INTER s = s`] THEN
-    REWRITE_TAC[NOT_IMP] THEN
-    SUBGOAL_THEN
-     `FINITE {c | c IN components((u:real^M->bool) DIFF s) /\
-                  ~(c INTER k = {})}`
-    ASSUME_TAC THENL
-     [MP_TAC(ISPECL
-       [`\c:real^M->bool. c INTER k`;
-        `{c | c IN components ((u:real^M->bool) DIFF s) /\ ~(c INTER k = {})}`]
-       FINITE_IMAGE_INJ_EQ) THEN
-      REWRITE_TAC[IN_ELIM_THM] THEN ANTS_TAC THENL
-       [MESON_TAC[COMPONENTS_EQ;
-                  SET_RULE
-                    `s INTER k = t INTER k /\ ~(s INTER k = {})
-                     ==> ~(s INTER t = {})`];
-        DISCH_THEN(SUBST1_TAC o SYM) THEN
-        REWRITE_TAC[GSYM SIMPLE_IMAGE; IN_ELIM_THM]] THEN
-      MP_TAC(ISPEC
-       `{c INTER k |c| c IN components((u:real^M->bool) DIFF s) /\
-                       ~(c INTER k = {})}`
-        FINITE_UNIONS) THEN
-      MATCH_MP_TAC(TAUT `p ==> (p <=> q /\ r) ==> q`) THEN
-      FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REWRITE_RULE[IMP_CONJ]
-        FINITE_SUBSET)) THEN
-      REWRITE_TAC[UNIONS_GSPEC] THEN ASM SET_TAC[];
-      ALL_TAC] THEN
-    ASM_REWRITE_TAC[IN_ELIM_THM; SUBSET_UNIV] THEN ANTS_TAC THENL
-     [REPEAT CONJ_TAC THENL
-       [REWRITE_TAC[UNIONS_GSPEC] THEN ASM SET_TAC[];
-        X_GEN_TAC `c:real^M->bool` THEN DISCH_TAC THEN ASM_SIMP_TAC[] THEN
-        MATCH_MP_TAC lemma0 THEN
-        MAP_EVERY EXISTS_TAC [`u:real^M->bool`; `s UNION c:real^M->bool`] THEN
-        REPEAT CONJ_TAC THENL
-         [MATCH_MP_TAC CLOSED_IN_UNION_COMPLEMENT_COMPONENT THEN
-          ASM_REWRITE_TAC[];
-          ASM_REWRITE_TAC[UNION_SUBSET; UNIONS_SUBSET; FORALL_IN_GSPEC] THEN
-          MESON_TAC[IN_COMPONENTS_SUBSET;
-                    SET_RULE `c SUBSET u DIFF s ==> c DELETE a SUBSET u`];
-          ASM_SIMP_TAC[CLOSED_UNION_COMPLEMENT_COMPONENT; UNIONS_GSPEC] THEN
-          MATCH_MP_TAC(SET_RULE
-           `~(a IN t) /\ c DELETE a SUBSET t
-            ==> s UNION c DELETE a = (s UNION c) INTER (s UNION t)`) THEN
-          CONJ_TAC THENL [ALL_TAC; ASM SET_TAC[]] THEN
-          REWRITE_TAC[IN_ELIM_THM; IN_DELETE] THEN
-          DISCH_THEN(X_CHOOSE_THEN `c':real^M->bool` STRIP_ASSUME_TAC) THEN
-          MP_TAC(ISPECL [`(u:real^M->bool) DIFF s`;
-                          `c:real^M->bool`; `c':real^M->bool`]
-            COMPONENTS_EQ) THEN
-          ASM_CASES_TAC `c':real^M->bool = c` THENL
-           [ASM_MESON_TAC[]; ALL_TAC] THEN
-          ASM SET_TAC[]];
-        MAP_EVERY X_GEN_TAC
-         [`c1:real^M->bool`; `c2:real^M->bool`; `x:real^M`] THEN
-        STRIP_TAC THEN ASM_CASES_TAC `c2:real^M->bool = c1` THEN
-        ASM_REWRITE_TAC[] THEN FIRST_ASSUM(MP_TAC o MATCH_MP (SET_RULE
-          `x IN u INTER (s UNION c1 DELETE a) INTER (s UNION c2 DELETE b)
-           ==> (c1 INTER c2 = {}) ==> x IN s`)) THEN
-        ANTS_TAC THENL [ASM_MESON_TAC[COMPONENTS_EQ]; ASM_SIMP_TAC[]]];
-      DISCH_THEN(X_CHOOSE_THEN `g:real^M->real^N` STRIP_ASSUME_TAC)] THEN
-    MP_TAC
-     (ISPECL [`\x. x IN s UNION
-                        UNIONS {c | c IN components((u:real^M->bool) DIFF s) /\
-                                    c INTER k = {}}`;
-              `f:real^M->real^N`;
-              `g:real^M->real^N`;
-              `s UNION
-               UNIONS {c | c IN components((u:real^M->bool) DIFF s) /\
-                           c INTER k = {}}`;
-              `s UNION
-               UNIONS { c DELETE (a c) |
-                        c IN components((u:real^M->bool) DIFF s) /\
-                        ~(c INTER k = {})}`]
-          CONTINUOUS_ON_CASES_LOCAL) THEN
-    ASM_REWRITE_TAC[] THEN ANTS_TAC THENL
-     [REPEAT CONJ_TAC THENL
-       [MATCH_MP_TAC lemma0 THEN EXISTS_TAC `u:real^M->bool` THEN
-        EXISTS_TAC `u DIFF
-                    UNIONS {c DELETE a c |
-                            c IN components ((u:real^M->bool) DIFF s) /\
-                            ~(c INTER k = {})}` THEN
-        REPEAT CONJ_TAC THENL
-          [MATCH_MP_TAC CLOSED_IN_DIFF THEN REWRITE_TAC[CLOSED_IN_REFL] THEN
-           MATCH_MP_TAC OPEN_IN_UNIONS THEN REWRITE_TAC[FORALL_IN_GSPEC] THEN
-           X_GEN_TAC `c:real^M->bool` THEN DISCH_TAC THEN
-           MATCH_MP_TAC OPEN_IN_DELETE THEN MATCH_MP_TAC OPEN_IN_TRANS THEN
-           EXISTS_TAC `u DIFF s:real^M->bool` THEN
-           ASM_SIMP_TAC[OPEN_IN_DIFF; OPEN_IN_REFL] THEN
-           MATCH_MP_TAC OPEN_IN_COMPONENTS_LOCALLY_CONNECTED THEN
-           ASM_REWRITE_TAC[] THEN MATCH_MP_TAC LOCALLY_OPEN_SUBSET THEN
-           EXISTS_TAC `u:real^M->bool` THEN
-           ASM_SIMP_TAC[OPEN_IN_DIFF; OPEN_IN_REFL];
-           ASM_REWRITE_TAC[UNION_SUBSET] THEN
-           REWRITE_TAC[UNIONS_SUBSET; IN_ELIM_THM] THEN
-           MESON_TAC[IN_COMPONENTS_SUBSET;
-                     SET_RULE `c SUBSET u DIFF s ==> c DELETE a SUBSET u /\
-                                                     c SUBSET u`];
-           REWRITE_TAC[SET_RULE
-            `(s UNION t) UNION (s UNION u) = (s UNION t) UNION u`] THEN
-           MATCH_MP_TAC(SET_RULE
-            `s SUBSET u /\ t INTER s = {}
-             ==> s = (u DIFF t) INTER (s UNION t)`) THEN
-           CONJ_TAC THENL
-            [ASM_REWRITE_TAC[UNION_SUBSET] THEN
-             REWRITE_TAC[UNIONS_SUBSET; IN_ELIM_THM] THEN
-             MESON_TAC[IN_COMPONENTS_SUBSET;
-                       SET_RULE `c SUBSET u DIFF s ==> c DELETE a SUBSET u /\
-                                                       c SUBSET u`];
-             ALL_TAC] THEN
-           REWRITE_TAC[EMPTY_UNION; SET_RULE
-            `c INTER (s UNION t) = (s INTER c) UNION (c INTER t)`] THEN
-           CONJ_TAC THENL
-            [MATCH_MP_TAC(SET_RULE
-              `t SUBSET UNIV DIFF s ==> s INTER t = {}`) THEN
-             REWRITE_TAC[UNIONS_SUBSET; FORALL_IN_GSPEC] THEN GEN_TAC THEN
-             DISCH_THEN(CONJUNCTS_THEN2
-               (MP_TAC o MATCH_MP IN_COMPONENTS_SUBSET)
-               MP_TAC) THEN ASM SET_TAC[];
-             REWRITE_TAC[INTER_UNIONS; EMPTY_UNIONS; FORALL_IN_GSPEC] THEN
-             X_GEN_TAC `c:real^M->bool` THEN STRIP_TAC THEN
-             X_GEN_TAC `c':real^M->bool` THEN STRIP_TAC THEN
-             MP_TAC(ISPECL [`(u:real^M->bool) DIFF s`;
-                            `c:real^M->bool`; `c':real^M->bool`]
-               COMPONENTS_EQ) THEN
-             ASM_CASES_TAC `c':real^M->bool = c` THENL
-              [ASM_MESON_TAC[]; ASM SET_TAC[]]]];
-        MATCH_MP_TAC lemma0 THEN EXISTS_TAC `u:real^M->bool` THEN
-        EXISTS_TAC
-         `UNIONS {s UNION c |c| c IN components ((u:real^M->bool) DIFF s) /\
-                                ~(c INTER k = {})}` THEN
-        REPEAT CONJ_TAC THENL
-         [MATCH_MP_TAC CLOSED_IN_UNIONS THEN REWRITE_TAC[FORALL_IN_GSPEC] THEN
-          ONCE_REWRITE_TAC[SIMPLE_IMAGE_GEN] THEN
-          ASM_SIMP_TAC[FINITE_IMAGE] THEN REPEAT STRIP_TAC THEN
-          MATCH_MP_TAC CLOSED_IN_UNION_COMPLEMENT_COMPONENT THEN
-          ASM_REWRITE_TAC[];
-          ASM_REWRITE_TAC[UNION_SUBSET] THEN
-          REWRITE_TAC[UNIONS_SUBSET; IN_ELIM_THM] THEN
-          MESON_TAC[IN_COMPONENTS_SUBSET;
-                    SET_RULE `c SUBSET u DIFF s ==> c DELETE a SUBSET u /\
-                                                    c SUBSET u`];
-          MATCH_MP_TAC(SET_RULE
-           `t SUBSET u /\ u INTER s SUBSET t ==> t = u INTER (s UNION t)`) THEN
-          CONJ_TAC THENL
-           [REWRITE_TAC[UNIONS_GSPEC] THEN ASM SET_TAC[]; ALL_TAC] THEN
-          MATCH_MP_TAC(SET_RULE
-           `u INTER t SUBSET s ==> u INTER (s UNION t) SUBSET s UNION v`) THEN
-          MATCH_MP_TAC(SET_RULE
-          `((UNIV DIFF s) INTER t) INTER u SUBSET s
-           ==> t INTER u SUBSET s`) THEN
-          GEN_REWRITE_TAC (LAND_CONV o LAND_CONV o TOP_DEPTH_CONV)
-           [INTER_UNIONS] THEN
-          REWRITE_TAC[SET_RULE
-           `{g x | x IN {f y | P y}} = {g(f y) | P y}`] THEN
-          REWRITE_TAC[SET_RULE
-           `(UNIV DIFF s) INTER (s UNION c) = c DIFF s`] THEN
-          REWRITE_TAC[SET_RULE
-           `t INTER u SUBSET s <=> t INTER ((UNIV DIFF s) INTER u) = {}`] THEN
-          ONCE_REWRITE_TAC[INTER_UNIONS] THEN
-          REWRITE_TAC[EMPTY_UNIONS; FORALL_IN_GSPEC; INTER_UNIONS] THEN
-          X_GEN_TAC `c:real^M->bool` THEN STRIP_TAC THEN
-          X_GEN_TAC `c':real^M->bool` THEN STRIP_TAC THEN
-          MP_TAC(ISPECL [`(u:real^M->bool) DIFF s`;
-               `c:real^M->bool`; `c':real^M->bool`]
-            COMPONENTS_EQ) THEN
-          ASM_CASES_TAC `c':real^M->bool = c` THENL
-           [ASM_MESON_TAC[]; ASM SET_TAC[]]];
-        FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REWRITE_RULE[IMP_CONJ]
-          CONTINUOUS_ON_SUBSET)) THEN
-        REWRITE_TAC[UNION_SUBSET] THEN
-        CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
-        REWRITE_TAC[UNIONS_SUBSET; IN_ELIM_THM] THEN
-        GEN_TAC THEN
-        DISCH_THEN(CONJUNCTS_THEN2 (MP_TAC o MATCH_MP IN_COMPONENTS_SUBSET)
-          MP_TAC) THEN ASM SET_TAC[];
-        REWRITE_TAC[TAUT `p /\ ~p <=> F`] THEN X_GEN_TAC `x:real^M` THEN
-        REWRITE_TAC[IN_UNION] THEN
-        ASM_CASES_TAC `(x:real^M) IN s` THEN ASM_REWRITE_TAC[] THENL
-         [ASM SET_TAC[]; ALL_TAC] THEN
-        REWRITE_TAC[UNIONS_GSPEC; IN_ELIM_THM; IN_DELETE] THEN
-        DISCH_THEN(CONJUNCTS_THEN2 (X_CHOOSE_TAC `c:real^M->bool`)
-          (X_CHOOSE_TAC `c':real^M->bool`)) THEN
-        MP_TAC(ISPECL [`(u:real^M->bool) DIFF s`;
-                        `c:real^M->bool`; `c':real^M->bool`]
-            COMPONENTS_EQ) THEN
-        ASM_CASES_TAC `c':real^M->bool = c` THENL
-         [ASM_MESON_TAC[]; ASM SET_TAC[]]];
-      MATCH_MP_TAC(MESON[CONTINUOUS_ON_SUBSET]
-       `t SUBSET s /\ P f
-        ==> f continuous_on s ==> ?g. g continuous_on t /\ P g`) THEN
-      REWRITE_TAC[] THEN CONJ_TAC THENL
-       [REWRITE_TAC[SET_RULE
-         `(s UNION t) UNION (s UNION u) = s UNION (t UNION u)`] THEN
-        MATCH_MP_TAC(SET_RULE
-         `(u DIFF s) DIFF p SUBSET t
-          ==> u DIFF p SUBSET s UNION t`) THEN
-        GEN_REWRITE_TAC (LAND_CONV o LAND_CONV) [UNIONS_COMPONENTS] THEN
-        REWRITE_TAC[UNIONS_GSPEC] THEN ASM SET_TAC[];
-        SIMP_TAC[IN_UNION]] THEN
-      REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; IN_DIFF; IN_UNION; IN_UNIV] THEN
-      X_GEN_TAC `x:real^M` THEN DISCH_TAC THEN
-      ASM_CASES_TAC `(x:real^M) IN s` THENL [ASM SET_TAC[]; ALL_TAC] THEN
-      ASM_REWRITE_TAC[IN_UNIONS; IN_ELIM_THM] THEN COND_CASES_TAC THENL
-       [ASM SET_TAC[]; ALL_TAC] THEN
-      SUBGOAL_THEN
-        `x IN ((u:real^M->bool) DIFF s)` MP_TAC THENL
-          [ASM SET_TAC[]; ALL_TAC] THEN
-      GEN_REWRITE_TAC (LAND_CONV o RAND_CONV) [UNIONS_COMPONENTS] THEN
-      REWRITE_TAC[IN_UNIONS] THEN
-      DISCH_THEN(X_CHOOSE_THEN `c:real^M->bool` STRIP_ASSUME_TAC) THEN
-      FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [NOT_EXISTS_THM]) THEN
-      DISCH_THEN(MP_TAC o SPEC `c:real^M->bool`) THEN ASM_REWRITE_TAC[] THEN
-      DISCH_TAC THEN
-      FIRST_X_ASSUM(MP_TAC o SPECL [`x:real^M`; `c:real^M->bool`]) THEN
-      ASM_REWRITE_TAC[UNIONS_GSPEC] THEN ASM SET_TAC[]]) in
-  let lemma3 = prove
+    ("@binding:Multivariate/moretop.ml:2866:15:__miz3_local_146163:0", {miz|(!(f :real^M->real^N).
+ !s t k p u.
+     FINITE k /\
+     affine u /\
+     f continuous_on u DIFF k /\
+     IMAGE f (u DIFF k) SUBSET t /\
+     (!c.
+          c IN components (u DIFF s) /\ ~(c INTER k = {})
+          ==> ~(c INTER p = {})) /\
+     closed_in (subtopology euclidean u) s /\
+     DISJOINT k s /\
+     k SUBSET u
+     ==> (?g.
+              g continuous_on u DIFF p /\
+              IMAGE g (u DIFF p) SUBSET t /\
+              (!x. x IN s ==> g x = f x))) [1]
+proof
+  !k u p s t (f :real^M->real^N).
+      FINITE k /\
+      affine u /\
+      (f :real^M->real^N) continuous_on u DIFF k /\
+      IMAGE (f :real^M->real^N) (u DIFF k) SUBSET t /\
+      (!c.
+           c IN components (u DIFF s) /\ ~(c INTER k = {})
+           ==> ~(c INTER p = {})) /\
+      closed_in (subtopology euclidean u) s /\
+      DISJOINT k s /\
+      k SUBSET u
+      ==> (?g.
+               g continuous_on u DIFF p /\
+               IMAGE g (u DIFF p) SUBSET t /\
+               (!x. x IN s ==> g x = (f :real^M->real^N) x)) [2]
+  proof
+    let k u p s be real^M->bool;
+    let t be real^N->bool;
+    let f be real^M->real^N;
+    k = {}
+    ==> FINITE k /\
+    affine u /\
+    f continuous_on u DIFF k /\
+    IMAGE f (u DIFF k) SUBSET t /\
+    (!c.
+    c IN components (u DIFF s) /\ ~(c INTER k = {})
+    ==> ~(c INTER p = {})) /\
+    closed_in (subtopology euclidean u) s /\
+    DISJOINT k s /\
+    k SUBSET u
+    ==> (?g.
+    g continuous_on u DIFF p /\
+    IMAGE g (u DIFF p) SUBSET t /\
+    (!x. x IN s ==> g x = f x)) [3]
+    proof
+      assume k = {} [4];
+      ({} :real^M->bool) SUBSET u
+      ==> DISJOINT ({} :real^M->bool) s
+      ==> closed_in (subtopology euclidean u) s
+      ==> (!c.
+               c IN components (u DIFF s) /\
+               ~(c INTER ({} :real^M->bool) = ({} :real^M->bool))
+               ==> ~(c INTER p = ({} :real^M->bool)))
+      ==> IMAGE f u SUBSET t
+      ==> f continuous_on u
+      ==> affine u
+      ==> FINITE ({} :real^M->bool)
+      ==> (?g.
+               g continuous_on u DIFF p /\
+               IMAGE g (u DIFF p) SUBSET t /\
+               (!x. x IN s ==> g x = f x)) [5]
+      proof
+        assume {} SUBSET u [6];
+        assume DISJOINT {} s [7];
+        assume closed_in (subtopology euclidean u) s [8];
+        assume !c.
+                   c IN components (u DIFF s) /\ ~(c INTER {} = {})
+                   ==> ~(c INTER p = {}) [9];
+        assume IMAGE f u SUBSET t [10];
+        assume f continuous_on u [11];
+        assume affine u [12];
+        assume (FINITE :(real^M->bool)->bool) {} [13];
+        f continuous_on u DIFF p [14]
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [CONTINUOUS_ON_SUBSET; SUBSET_DIFF]),4,13,12,11,10,9,8,7,6;
+        IMAGE f (u DIFF p) SUBSET t [15]
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),4,13,12,11,10,9,8,7,6;
+        f continuous_on u DIFF p /\ IMAGE f (u DIFF p) SUBSET t [16]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),4,13,12,11,10,9,8,7,6,14,15;
+        f continuous_on u DIFF p /\
+        IMAGE f (u DIFF p) SUBSET t /\
+        (!x. x IN s ==> f x = f x) [17]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC []),4,13,12,11,10,9,8,7,6,16;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "f:real^M->real^N")),4,13,12,11,10,9,8,7,6,17;
+      FINITE ({} :real^M->bool) /\
+      affine u /\
+      f continuous_on u /\
+      IMAGE f u SUBSET t /\
+      (!c.
+           c IN components (u DIFF s) /\
+           ~(c INTER ({} :real^M->bool) = ({} :real^M->bool))
+           ==> ~(c INTER p = ({} :real^M->bool))) /\
+      closed_in (subtopology euclidean u) s /\
+      DISJOINT ({} :real^M->bool) s /\
+      ({} :real^M->bool) SUBSET u
+      ==> (?g.
+               g continuous_on u DIFF p /\
+               IMAGE g (u DIFF p) SUBSET t /\
+               (!x. x IN s ==> g x = f x)) [18]
+        by MIZ3_HOL_BRANCHES [""] 1 (REPEAT STRIP_TAC),4,5;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [DIFF_EMPTY]),4,18;
+    ~(k = {})
+    ==> FINITE k /\
+    affine u /\
+    f continuous_on u DIFF k /\
+    IMAGE f (u DIFF k) SUBSET t /\
+    (!c.
+    c IN components (u DIFF s) /\ ~(c INTER k = {})
+    ==> ~(c INTER p = {})) /\
+    closed_in (subtopology euclidean u) s /\
+    DISJOINT k s /\
+    k SUBSET u
+    ==> (?g.
+    g continuous_on u DIFF p /\
+    IMAGE g (u DIFF p) SUBSET t /\
+    (!x. x IN s ==> g x = f x)) [19]
+    proof
+      assume ~(k = {}) [20];
+      k SUBSET u
+      ==> DISJOINT k s
+      ==> closed_in (subtopology euclidean u) s
+      ==> (!c.
+               c IN components (u DIFF s) /\ ~(c INTER k = {})
+               ==> ~(c INTER p = {}))
+      ==> IMAGE f (u DIFF k) SUBSET t
+      ==> f continuous_on u DIFF k
+      ==> affine u
+      ==> FINITE k
+      ==> (?g.
+               g continuous_on u DIFF p /\
+               IMAGE g (u DIFF p) SUBSET t /\
+               (!x. x IN s ==> g x = f x)) [21]
+      proof
+        assume k SUBSET u [22];
+        assume DISJOINT k s [23];
+        assume closed_in (subtopology euclidean u) s [24];
+        assume !c.
+                   c IN components (u DIFF s) /\ ~(c INTER k = {})
+                   ==> ~(c INTER p = {}) [25];
+        assume IMAGE f (u DIFF k) SUBSET t [26];
+        assume f continuous_on u DIFF k [27];
+        assume affine u [28];
+        assume FINITE k [29];
+        s SUBSET u
+        ==> (?g.
+                 g continuous_on u DIFF p /\
+                 IMAGE g (u DIFF p) SUBSET t /\
+                 (!x. x IN s ==> g x = f x)) [30]
+        proof
+          assume s SUBSET u [31];
+          ~((u DIFF s) INTER k = {}) [32]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),20,29,28,27,26,25,24,23,22,31;
+          !co.
+              co IN components (u DIFF s) /\ ~(co INTER k = {})
+              ==> (?g.
+                       g continuous_on u DIFF p /\
+                       IMAGE g (u DIFF p) SUBSET t /\
+                       (!x. x IN s ==> g x = f x)) [33]
+          proof
+            let co be real^M->bool;
+            ~(co INTER k = {})
+            ==> co IN components (u DIFF s)
+            ==> (?g.
+                     g continuous_on u DIFF p /\
+                     IMAGE g (u DIFF p) SUBSET t /\
+                     (!x. x IN s ==> g x = f x)) [34]
+            proof
+              assume ~(co INTER k = {}) [35];
+              assume co IN components (u DIFF s) [36];
+              locally connected u [37]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [AFFINE_IMP_CONVEX; CONVEX_IMP_LOCALLY_CONNECTED]),20,29,28,27,26,25,24,23,22,31,36,35;
+              locally connected u
+              ==> (?g.
+                       g continuous_on u DIFF p /\
+                       IMAGE g (u DIFF p) SUBSET t /\
+                       (!x. x IN s ==> g x = f x)) [38]
+              proof
+                assume locally connected u [39];
+                !c.
+                    c IN components (u DIFF s) /\ ~(c INTER k = {})
+                    ==> (?a g.
+                             a IN c /\
+                             a IN p /\
+                             g continuous_on s UNION c DELETE a /\
+                             IMAGE g (s UNION c DELETE a) SUBSET t /\
+                             (!x. x IN s ==> g x = f x)) [40]
+                proof
+                  let c be real^M->bool;
+                  ~(c INTER k = {})
+                  ==> c IN components (u DIFF s)
+                  ==> (?a g.
+                           a IN c /\
+                           a IN p /\
+                           g continuous_on s UNION c DELETE a /\
+                           IMAGE g (s UNION c DELETE a) SUBSET t /\
+                           (!x. x IN s ==> g x = f x)) [41]
+                  proof
+                    assume ~(c INTER k = {}) [42];
+                    assume c IN components (u DIFF s) [43];
+                    c SUBSET u DIFF s
+                    ==> (?a g.
+                             a IN c /\
+                             a IN p /\
+                             g continuous_on s UNION c DELETE a /\
+                             IMAGE g (s UNION c DELETE a) SUBSET t /\
+                             (!x. x IN s ==> g x = f x)) [44]
+                    proof
+                      assume c SUBSET u DIFF s [45];
+                      !a.
+                          a IN c /\ a IN p
+                          ==> (?g.
+                                   a IN c /\
+                                   a IN p /\
+                                   g continuous_on s UNION c DELETE a /\
+                                   IMAGE g (s UNION c DELETE a) SUBSET
+                                   t /\
+                                   (!x. x IN s ==> g x = f x)) [46]
+                      proof
+                        let a be real^M;
+                        a IN p
+                        ==> a IN c
+                        ==> (?g.
+                                 a IN c /\
+                                 a IN p /\
+                                 g continuous_on s UNION c DELETE a /\
+                                 IMAGE g (s UNION c DELETE a) SUBSET t /\
+                                 (!x. x IN s ==> g x = f x)) [47]
+                        proof
+                          assume a IN p [48];
+                          assume a IN c [49];
+                          locally connected u /\
+                          open_in (subtopology euclidean u) (u DIFF s) [50]
+                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [OPEN_IN_DIFF; OPEN_IN_REFL]),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48;
+                          ?s'.
+                              locally connected s' /\
+                              open_in (subtopology euclidean s')
+                              (u DIFF s) [51]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "u:real^M->bool")),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,50;
+                          locally connected (u DIFF s) [52]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC LOCALLY_OPEN_SUBSET),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,51;
+                          locally connected (u DIFF s) /\
+                          c IN components (u DIFF s) [53]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,52;
+                          open_in (subtopology euclidean (u DIFF s)) c [54]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC OPEN_IN_COMPONENTS_LOCALLY_CONNECTED),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,53;
+                          open_in (subtopology euclidean (u DIFF s)) c /\
+                          open_in (subtopology euclidean u) (u DIFF s) [55]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [OPEN_IN_DIFF; OPEN_IN_REFL]),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,54;
+                          ?t.
+                              open_in (subtopology euclidean t) c /\
+                              open_in (subtopology euclidean u) t [56]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "u DIFF s:real^M->bool")),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,55;
+                          open_in (subtopology euclidean u) c [57]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC OPEN_IN_TRANS),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,56;
+                          open_in (subtopology euclidean u) c
+                          ==> open_in (subtopology euclidean u) c
+                          ==> (?g.
+                                   g continuous_on s UNION c DELETE a /\
+                                   IMAGE g (s UNION c DELETE a) SUBSET
+                                   t /\
+                                   (!x. x IN s ==> g x = f x)) [58]
+                          proof
+                            assume open_in (subtopology euclidean u) c [59];
+                            c SUBSET u
+                            ==> (a IN c
+                                 ==> (?e.
+                                          real_lt (real_of_num 0) e /\
+                                          cball (a,e) INTER u SUBSET c))
+                            ==> (?g.
+                                     g continuous_on s UNION c DELETE a /\
+                                     IMAGE g (s UNION c DELETE a) SUBSET
+                                     t /\
+                                     (!x. x IN s ==> g x = f x)) [60]
+                            proof
+                              assume c SUBSET u [61];
+                              !d.
+                                  cball (a,d) INTER u SUBSET c
+                                  ==> real_lt (real_of_num 0) d
+                                  ==> (?g.
+                                           g continuous_on
+                                           s UNION c DELETE a /\
+                                           IMAGE g (s UNION c DELETE a) SUBSET
+                                           t /\
+                                           (!x. x IN s ==> g x = f x)) [62]
+                              proof
+                                let d be real;
+                                assume cball (a,d) INTER u SUBSET c [63];
+                                assume real_lt (real_of_num 0) d [64];
+                                ball (a,d) INTER u SUBSET c [65]
+                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC
+  [BALL_SUBSET_CBALL;
+  SUBSET_TRANS;
+  SET_RULE (parse_term "b SUBSET c ==> b INTER u SUBSET c INTER u")]),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63;
+                                ball (a,d) INTER u SUBSET c
+                                ==> (?g.
+                                         g continuous_on
+                                         s UNION c DELETE a /\
+                                         IMAGE g (s UNION c DELETE a) SUBSET
+                                         t /\
+                                         (!x. x IN s ==> g x = f x)) [66]
+                                proof
+                                  assume ball (a,d) INTER u SUBSET c [67];
+                                  open_in (subtopology euclidean u) c /\
+                                  c SUBSET affine hull c /\
+                                  affine hull c SUBSET u [68]
+                                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [HULL_MINIMAL; HULL_SUBSET]),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67;
+                                  ?u.
+                                      open_in (subtopology euclidean u)
+                                      c /\
+                                      c SUBSET affine hull c /\
+                                      affine hull c SUBSET u [69]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "u:real^M->bool")),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,68;
+                                  open_in
+                                  (subtopology euclidean
+                                  (affine hull c))
+                                  c [70]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC OPEN_IN_SUBSET_TRANS),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,69;
+                                  (~(c = {}) ==> affine hull c = u)
+                                  ==> s SUBSET affine hull c [71]
+                                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67;
+                                  (open_in
+                                   (subtopology euclidean
+                                   (affine hull u))
+                                   c /\
+                                   ~(c = {})
+                                   ==> affine hull c = affine hull u)
+                                  ==> s SUBSET affine hull c [72]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [HULL_P]),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,71;
+                                  s SUBSET affine hull c [73]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL [parse_term "c:real^M->bool"; parse_term "u:real^M->bool"]
+     AFFINE_HULL_OPEN_IN)),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,72;
+                                  c SUBSET affine hull c [74]
+                                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [HULL_SUBSET]),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67;
+                                  connected c [75]
+                                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [IN_COMPONENTS_CONNECTED]),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67;
+                                  FINITE (c INTER k) [76]
+                                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [FINITE_SUBSET; INTER_SUBSET]),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67;
+                                  open_in (subtopology euclidean u)
+                                  (ball (a,d) INTER u) [77]
+                                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [OPEN_IN_OPEN_INTER; OPEN_BALL; INTER_COMM]),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67;
+                                  open_in (subtopology euclidean u)
+                                  (ball (a,d) INTER u) /\
+                                  ball (a,d) INTER u SUBSET c /\
+                                  c SUBSET u [78]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,77;
+                                  ?u'.
+                                      open_in
+                                      (subtopology euclidean u')
+                                      (ball (a,d) INTER u) /\
+                                      ball (a,d) INTER u SUBSET c /\
+                                      c SUBSET u' [79]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "u:real^M->bool")),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,78;
+                                  open_in (subtopology euclidean c)
+                                  (ball (a,d) INTER u) [80]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC OPEN_IN_SUBSET_TRANS),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,79;
+                                  real_lt (real_of_num 0) d /\ a IN u [81]
+                                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67;
+                                  a IN ball (a,d) /\ a IN u [82]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [CENTRE_IN_BALL]),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,81;
+                                  ?x. x IN ball (a,d) /\ x IN u [83]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "a:real^M")),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,82;
+                                  ~(ball (a,d) INTER u = {}) [84]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM MEMBER_NOT_EMPTY; IN_INTER]),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,83;
+                                  open_in
+                                  (subtopology euclidean
+                                  (affine hull c))
+                                  c /\
+                                  (s SUBSET affine hull c /\
+                                   c SUBSET affine hull c) /\
+                                  connected c /\
+                                  FINITE (c INTER k) /\
+                                  open_in (subtopology euclidean c)
+                                  (ball (a,d) INTER u) /\
+                                  ~(ball (a,d) INTER u = {}) [85]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 7 (REPEAT CONJ_TAC),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,70,73,74,75,76,80,84;
+                                  !h k'.
+                                      homeomorphism
+                                      (s UNION c,s UNION c)
+                                      (h,k') /\
+                                      (!x.
+                                           x IN c /\ x IN k
+                                           ==> h x IN ball (a,d) /\
+                                               h x IN u) /\
+                                      {x | ~(h x = x /\ k' x = x)} SUBSET
+                                      c /\
+                                      bounded
+                                      {x | ~(h x = x /\ k' x = x)}
+                                      ==> (?g.
+                                               g continuous_on
+                                               s UNION c DELETE a /\
+                                               IMAGE g
+                                               (s UNION c DELETE a) SUBSET
+                                               t /\
+                                               (!x.
+                                                    x IN s
+                                                    ==> g x = f x)) [86]
+                                  proof
+                                    let h k be real^M->real^M;
+                                    bounded
+                                    {x | ~(h x = x /\
+                                           (k :real^M->real^M) x = x)}
+                                    ==> {x | ~(h x = x /\
+                                               (k :real^M->real^M) x =
+                                               x)} SUBSET
+                                        c
+                                    ==> (!x.
+                                             x IN c /\
+                                             x IN (k :real^M->bool)
+                                             ==> h x IN ball (a,d) /\
+                                                 h x IN u)
+                                    ==> (k :real^M->real^M) continuous_on
+                                        s UNION c
+                                    ==> IMAGE (k :real^M->real^M)
+                                        (s UNION c) =
+                                        s UNION c
+                                    ==> (!y.
+                                             y IN s UNION c
+                                             ==> h
+                                                 ((k :real^M->real^M)
+                                                 y) =
+                                                 y)
+                                    ==> h continuous_on s UNION c
+                                    ==> IMAGE h (s UNION c) = s UNION c
+                                    ==> (!x.
+                                             x IN s UNION c
+                                             ==> (k :real^M->real^M)
+                                                 (h x) =
+                                                 x)
+                                    ==> (?g.
+                                             g continuous_on
+                                             s UNION c DELETE a /\
+                                             IMAGE g
+                                             (s UNION c DELETE a) SUBSET
+                                             t /\
+                                             (!x. x IN s ==> g x = f x)) [87]
+                                    proof
+                                      assume bounded
+                                             {x | ~(h x = x /\
+                                                    (k :real^M->real^M)
+                                                    x =
+                                                    x)} [88];
+                                      assume {x | ~(h x = x /\
+                                                    (k :real^M->real^M)
+                                                    x =
+                                                    x)} SUBSET
+                                             c [89];
+                                      assume !x.
+                                                 x IN c /\
+                                                 x IN (k :real^M->bool)
+                                                 ==> h x IN ball (a,d) /\
+                                                     h x IN u [90];
+                                      assume (k :real^M->real^M) continuous_on
+                                             s UNION c [91];
+                                      assume IMAGE (k :real^M->real^M)
+                                             (s UNION c) =
+                                             s UNION c [92];
+                                      assume !y.
+                                                 y IN s UNION c
+                                                 ==> h
+                                                     ((k :real^M->real^M)
+                                                     y) =
+                                                     y [93];
+                                      assume h continuous_on s UNION c [94];
+                                      assume IMAGE h (s UNION c) =
+                                             s UNION c [95];
+                                      assume !x.
+                                                 x IN s UNION c
+                                                 ==> (k :real^M->real^M)
+                                                     (h x) =
+                                                     x [96];
+                                      a IN u [97]
+                                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88;
+                                      a IN ball (a,d) INTER u [98]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [CENTRE_IN_BALL; IN_INTER]),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,97;
+                                      a IN ball (a,d) INTER u
+                                      ==> (~(ball (a,d) INTER u = {})
+                                           ==> affine hull
+                                               (cball (a,d) INTER u) =
+                                               u)
+                                      ==> (~(ball (a,d) INTER u = {})
+                                           ==> relative_frontier
+                                               (cball (a,d) INTER u) =
+                                               sphere (a,d) INTER u)
+                                      ==> (~(ball (a,d) INTER u = {})
+                                           ==> relative_interior
+                                               (cball (a,d) INTER u) =
+                                               ball (a,d) INTER u)
+                                      ==> (convex (cball (a,d) INTER u) /\
+                                           bounded
+                                           (cball (a,d) INTER u) /\
+                                           a IN
+                                           relative_interior
+                                           (cball (a,d) INTER u)
+                                           ==> relative_frontier
+                                               (cball (a,d) INTER u) retract_of
+                                               (affine hull
+                                                (cball (a,d) INTER u)) DELETE
+                                               a)
+                                      ==> (?g.
+                                               g continuous_on
+                                               s UNION c DELETE a /\
+                                               IMAGE g
+                                               (s UNION c DELETE a) SUBSET
+                                               t /\
+                                               (!x.
+                                                    x IN s
+                                                    ==> g x = f x)) [99]
+                                      proof
+                                        assume a IN ball (a,d) INTER u [100];
+                                        bounded (cball (a,d) INTER u) [101]
+                                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [BOUNDED_SUBSET; INTER_SUBSET; BOUNDED_CBALL]),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100;
+                                        !r.
+                                            (!x.
+                                                 x IN
+                                                 sphere (a,d) INTER u
+                                                 ==> r x = x)
+                                            ==> IMAGE r (u DELETE a) SUBSET
+                                                sphere (a,d) INTER u
+                                            ==> r continuous_on
+                                                u DELETE a
+                                            ==> sphere (a,d) INTER u SUBSET
+                                                u DELETE a
+                                            ==> (?g.
+                                                     g continuous_on
+                                                     s UNION c DELETE a /\
+                                                     IMAGE g
+                                                     (s UNION
+                                                      c DELETE a) SUBSET
+                                                     t /\
+                                                     (!x.
+                                                          x IN s
+                                                          ==> g x = f x)) [102]
+                                        proof
+                                          let r be real^M->real^M;
+                                          assume !x.
+                                                     x IN
+                                                     sphere (a,d) INTER
+                                                     u
+                                                     ==> r x = x [103];
+                                          assume IMAGE r (u DELETE a) SUBSET
+                                                 sphere (a,d) INTER u [104];
+                                          assume r continuous_on
+                                                 u DELETE a [105];
+                                          assume sphere (a,d) INTER u SUBSET
+                                                 u DELETE a [106];
+                                          !j.
+                                              (\x.
+                                                   if x IN ball (a,d)
+                                                   then r x
+                                                   else x) =
+                                              j
+                                              ==> f o
+                                                  (k :real^M->real^M) o
+                                                  j continuous_on
+                                                  s UNION c DELETE a /\
+                                                  IMAGE
+                                                  (f o
+                                                   (k :real^M->real^M) o
+                                                   j)
+                                                  (s UNION c DELETE a) SUBSET
+                                                  t [107]
+                                          proof
+                                            let j be real^M->real^M;
+                                            assume (\x.
+                                                        if x IN
+                                                           ball (a,d)
+                                                        then r x
+                                                        else x) =
+                                                   j [108];
+                                            ball (a,d) SUBSET
+                                            cball (a,d)
+                                            ==> u DELETE a =
+                                                cball (a,d) DELETE a INTER
+                                                u UNION
+                                                u DIFF ball (a,d) [109]
+                                              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,108;
+                                            u DELETE a =
+                                            cball (a,d) DELETE a INTER
+                                            u UNION
+                                            u DIFF ball (a,d) [110]
+                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL [parse_term "a:real^M"; parse_term "d:real"] BALL_SUBSET_CBALL)),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,108,109;
+                                            (a IN ball (a,d)) =
+                                            real_lt (real_of_num 0) d
+                                            ==> ball (a,d) SUBSET
+                                                cball (a,d)
+                                            ==> cball (a,d) DELETE a INTER
+                                                u =
+                                                u DELETE a INTER
+                                                cball (a,d) [111]
+                                              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,108;
+                                            ball (a,d) SUBSET
+                                            cball (a,d)
+                                            ==> cball (a,d) DELETE a INTER
+                                                u =
+                                                u DELETE a INTER
+                                                cball (a,d) [112]
+                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC (ISPECL [parse_term "a:real^M"; parse_term "d:real"] CENTRE_IN_BALL)),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,108,111;
+                                            cball (a,d) DELETE a INTER
+                                            u =
+                                            u DELETE a INTER
+                                            cball (a,d) [113]
+                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL [parse_term "a:real^M"; parse_term "d:real"] BALL_SUBSET_CBALL)),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,108,112;
+                                            closed (cball (a,d)) /\
+                                            cball (a,d) DELETE a INTER
+                                            u =
+                                            u DELETE a INTER
+                                            cball (a,d) [114]
+                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [CLOSED_CBALL]),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,108,113;
+                                            ?t.
+                                                closed t /\
+                                                cball (a,d) DELETE a INTER
+                                                u =
+                                                u DELETE a INTER t [115]
+                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "cball(a:real^M,d)")),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,108,114;
+                                            closed_in
+                                            (subtopology euclidean
+                                            (u DELETE a))
+                                            (cball (a,d) DELETE a INTER
+                                             u) [116]
+                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [CLOSED_IN_CLOSED]),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,108,115;
+                                            (a IN ball (a,d)) =
+                                            real_lt (real_of_num 0) d
+                                            ==> ball (a,d) SUBSET
+                                                cball (a,d)
+                                            ==> u DIFF ball (a,d) =
+                                                u DELETE a INTER
+                                                ((:real^M) DIFF
+                                                 ball (a,d)) [117]
+                                              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,108;
+                                            ball (a,d) SUBSET
+                                            cball (a,d)
+                                            ==> u DIFF ball (a,d) =
+                                                u DELETE a INTER
+                                                ((:real^M) DIFF
+                                                 ball (a,d)) [118]
+                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC (ISPECL [parse_term "a:real^M"; parse_term "d:real"] CENTRE_IN_BALL)),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,108,117;
+                                            u DIFF ball (a,d) =
+                                            u DELETE a INTER
+                                            ((:real^M) DIFF ball (a,d)) [119]
+                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL [parse_term "a:real^M"; parse_term "d:real"] BALL_SUBSET_CBALL)),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,108,118;
+                                            closed
+                                            ((:real^M) DIFF ball (a,d)) /\
+                                            u DIFF ball (a,d) =
+                                            u DELETE a INTER
+                                            ((:real^M) DIFF ball (a,d)) [120]
+                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM OPEN_CLOSED; OPEN_BALL]),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,108,119;
+                                            ?t.
+                                                closed t /\
+                                                u DIFF ball (a,d) =
+                                                u DELETE a INTER t [121]
+                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "(:real^M) DIFF ball(a,d)")),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,108,120;
+                                            closed_in
+                                            (subtopology euclidean
+                                            (u DELETE a))
+                                            (u DIFF ball (a,d)) [122]
+                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [CLOSED_IN_CLOSED]),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,108,121;
+                                            cball (a,d) DELETE a INTER
+                                            u SUBSET
+                                            u DELETE a [123]
+                                              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,104,103,108;
+                                            r continuous_on
+                                            cball (a,d) DELETE a INTER
+                                            u [124]
+                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MATCH_MP_TAC (MATCH_MP (REWRITE_RULE [IMP_CONJ] CONTINUOUS_ON_SUBSET)))),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,108,123;
+                                            !x.
+                                                ((x IN
+                                                  ball (a,d) UNION
+                                                  sphere (a,d) /\
+                                                  ~(x = a)) /\
+                                                 x IN u) /\
+                                                ~(x IN ball (a,d)) \/
+                                                (x IN u /\
+                                                 ~(x IN ball (a,d))) /\
+                                                x IN ball (a,d)
+                                                ==> r x = x [125]
+                                              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,108;
+                                            !x.
+                                                ((x IN cball (a,d) /\
+                                                  ~(x = a)) /\
+                                                 x IN u) /\
+                                                ~(x IN ball (a,d)) \/
+                                                (x IN u /\
+                                                 ~(x IN ball (a,d))) /\
+                                                x IN ball (a,d)
+                                                ==> r x = x [126]
+                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM BALL_UNION_SPHERE]),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,108,125;
+                                            closed_in
+                                            (subtopology euclidean
+                                            (u DELETE a))
+                                            (cball (a,d) DELETE a INTER
+                                             u) /\
+                                            closed_in
+                                            (subtopology euclidean
+                                            (u DELETE a))
+                                            (u DIFF ball (a,d)) /\
+                                            r continuous_on
+                                            cball (a,d) DELETE a INTER
+                                            u /\
+                                            (!x.
+                                                 ((x IN cball (a,d) /\
+                                                   ~(x = a)) /\
+                                                  x IN u) /\
+                                                 ~(x IN ball (a,d)) \/
+                                                 (x IN u /\
+                                                  ~(x IN ball (a,d))) /\
+                                                 x IN ball (a,d)
+                                                 ==> r x = x) [127]
+                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 4 (REPEAT CONJ_TAC),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,108,116,122,124,126;
+                                            closed_in
+                                            (subtopology euclidean
+                                            (u DELETE a))
+                                            (cball (a,d) DELETE a INTER
+                                             u) /\
+                                            closed_in
+                                            (subtopology euclidean
+                                            (u DELETE a))
+                                            (u DIFF ball (a,d)) /\
+                                            r continuous_on
+                                            cball (a,d) DELETE a INTER
+                                            u /\
+                                            (\x. x) continuous_on
+                                            u DIFF ball (a,d) /\
+                                            (!x.
+                                                 x IN
+                                                 cball (a,d) DELETE a INTER
+                                                 u /\
+                                                 ~(x IN ball (a,d)) \/
+                                                 x IN u DIFF ball (a,d) /\
+                                                 x IN ball (a,d)
+                                                 ==> r x = x) [128]
+                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_DIFF; IN_INTER; IN_DELETE; CONTINUOUS_ON_ID]),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,108,127;
+                                            (\x.
+                                                 if x IN ball (a,d)
+                                                 then r x
+                                                 else x) continuous_on
+                                            u DELETE a [129]
+                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "u DELETE (a:real^M) =\n          (cball(a,d) DELETE a) INTER u UNION\n          ((u:real^M->bool) DIFF ball(a,d))")
+  (fun th ->
+     then_ (then_ (SUBST1_TAC th) (MATCH_MP_TAC CONTINUOUS_ON_CASES_LOCAL))
+       (SUBST1_TAC (SYM th)))),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,108,110,128;
+                                            j continuous_on u DELETE a [130]
+                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "j"),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,108,129;
+                                            j continuous_on u DELETE a
+                                            ==> f o
+                                                (k :real^M->real^M) o
+                                                j continuous_on
+                                                s UNION c DELETE a /\
+                                                IMAGE
+                                                (f o
+                                                 (k :real^M->real^M) o
+                                                 j)
+                                                (s UNION c DELETE a) SUBSET
+                                                t [131]
+                                            proof
+                                              assume j continuous_on
+                                                     u DELETE a [132];
+                                              !x.
+                                                  x IN
+                                                  s UNION c DELETE a
+                                                  ==> (if x IN
+                                                          ball (a,d)
+                                                       then r x
+                                                       else x) IN
+                                                      s UNION
+                                                      c DIFF ball (a,d) [133]
+                                              proof
+                                                let x be real^M;
+                                                x IN s UNION c DELETE a
+                                                ==> (if x IN ball (a,d)
+                                                     then r x
+                                                     else x) IN
+                                                    s UNION
+                                                    c DIFF ball (a,d) [134]
+                                                proof
+                                                  assume x IN
+                                                         s UNION
+                                                         c DELETE a [135];
+                                                  x IN ball (a,d)
+                                                  ==> r x IN
+                                                      s UNION
+                                                      c DIFF ball (a,d) [136]
+                                                  proof
+                                                    assume x IN
+                                                           ball (a,d) [137];
+                                                    (a IN ball (a,d)) =
+                                                    real_lt
+                                                    (real_of_num 0)
+                                                    d
+                                                    ==> r x IN
+                                                        sphere (a,d) [138]
+                                                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,108,132,135,137;
+                                                    r x IN sphere (a,d) [139]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC (ISPECL [parse_term "a:real^M"; parse_term "d:real"] CENTRE_IN_BALL)),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,108,132,135,137,138;
+                                                    r x IN
+                                                    cball (a,d) DIFF
+                                                    ball (a,d)
+                                                    ==> r x IN
+                                                        s UNION
+                                                        c DIFF
+                                                        ball (a,d) [140]
+                                                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,108,132,135,137;
+                                                    r x IN sphere (a,d)
+                                                    ==> r x IN
+                                                        s UNION
+                                                        c DIFF
+                                                        ball (a,d) [141]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM CBALL_DIFF_BALL]),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,108,132,135,137,140;
+                                                  qed
+                                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "(r:real^M->real^M) x IN sphere(a,d)") MP_TAC),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,108,132,135,137,139,141;
+                                                  ~(x IN ball (a,d))
+                                                  ==> x IN
+                                                      s UNION
+                                                      c DIFF ball (a,d) [142]
+                                                  proof
+                                                    assume ~(x IN
+                                                             ball (a,d)) [143];
+                                                  qed
+                                                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,108,132,135,143;
+                                                qed
+                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,108,132,135,136,142;
+                                              qed
+                                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,108,132,134;
+                                              IMAGE
+                                              (\x.
+                                                   if x IN ball (a,d)
+                                                   then r x
+                                                   else x)
+                                              (s UNION c DELETE a) SUBSET
+                                              s UNION c DIFF ball (a,d) [144]
+                                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSET; FORALL_IN_IMAGE]),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,108,132,133;
+                                              IMAGE j
+                                              (s UNION c DELETE a) SUBSET
+                                              s UNION c DIFF ball (a,d) [145]
+                                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "j"),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,108,132,144;
+                                              IMAGE j
+                                              (s UNION c DELETE a) SUBSET
+                                              s UNION c DIFF ball (a,d)
+                                              ==> f o
+                                                  (k :real^M->real^M) o
+                                                  j continuous_on
+                                                  s UNION c DELETE a /\
+                                                  IMAGE
+                                                  (f o
+                                                   (k :real^M->real^M) o
+                                                   j)
+                                                  (s UNION c DELETE a) SUBSET
+                                                  t [146]
+                                              proof
+                                                assume IMAGE j
+                                                       (s UNION
+                                                        c DELETE a) SUBSET
+                                                       s UNION
+                                                       c DIFF
+                                                       ball (a,d) [147];
+                                                s UNION c DELETE a SUBSET
+                                                u DELETE a [148]
+                                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,108,147;
+                                                j continuous_on
+                                                s UNION c DELETE a [149]
+                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MATCH_MP_TAC (MATCH_MP (REWRITE_RULE [IMP_CONJ] CONTINUOUS_ON_SUBSET)))),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,108,132,147,148;
+                                                IMAGE j
+                                                (s UNION c DELETE a) SUBSET
+                                                s UNION c [150]
+                                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,90,89,88,100,106,105,104,103,108,132,147;
+                                                (k :real^M->real^M) continuous_on
+                                                IMAGE j
+                                                (s UNION c DELETE a) [151]
+                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MATCH_MP_TAC (MATCH_MP (REWRITE_RULE [IMP_CONJ] CONTINUOUS_ON_SUBSET)))),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,108,132,147,150;
+                                                !x.
+                                                    x IN
+                                                    s UNION
+                                                    c DIFF ball (a,d)
+                                                    ==> (k :real^M->real^M)
+                                                        x IN
+                                                        u /\
+                                                        ~((k :real^M->real^M)
+                                                          x IN
+                                                          (k :real^M->bool)) [152]
+                                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),20,29,28,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,108,132;
+                                                IMAGE
+                                                (k :real^M->real^M)
+                                                (s UNION
+                                                 c DIFF ball (a,d)) SUBSET
+                                                u DIFF
+                                                (k :real^M->bool) [153]
+                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSET; IN_UNIV; IN_DIFF; FORALL_IN_IMAGE]),20,29,28,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,108,132,152;
+                                                IMAGE
+                                                (k :real^M->real^M)
+                                                (IMAGE j
+                                                (s UNION c DELETE a)) SUBSET
+                                                u DIFF
+                                                (k :real^M->bool) [154]
+                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MATCH_MP_TAC
+     (MATCH_MP
+        (SET_RULE
+           (parse_term
+              "s SUBSET u ==> IMAGE f u SUBSET t ==> IMAGE f s SUBSET t"))))),20,29,28,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,108,132,147,153;
+                                                IMAGE
+                                                ((k :real^M->real^M) o
+                                                 j)
+                                                (s UNION c DELETE a) SUBSET
+                                                u DIFF
+                                                (k :real^M->bool) [155]
+                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IMAGE_o]),20,29,28,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,108,132,147,154;
+                                                f continuous_on
+                                                IMAGE
+                                                ((k :real^M->real^M) o
+                                                 j)
+                                                (s UNION c DELETE a) [156]
+                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MATCH_MP_TAC (MATCH_MP (REWRITE_RULE [IMP_CONJ] CONTINUOUS_ON_SUBSET)))),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,108,132,147,155;
+                                                f o
+                                                (k :real^M->real^M) o
+                                                j continuous_on
+                                                s UNION c DELETE a [157]
+                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 3 (REPEAT (then_ (MATCH_MP_TAC CONTINUOUS_ON_COMPOSE) CONJ_TAC)),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,108,132,147,149,151,156;
+                                                IMAGE f
+                                                (IMAGE
+                                                 ((k :real^M->real^M) o
+                                                  j)
+                                                (s UNION c DELETE a)) SUBSET
+                                                t [158]
+                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MATCH_MP_TAC
+     (MATCH_MP
+        (SET_RULE
+           (parse_term
+              "IMAGE f u SUBSET t\n                    ==> s SUBSET u ==> IMAGE f s SUBSET t"))))),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,108,132,147,155;
+                                                IMAGE
+                                                (f o
+                                                 (k :real^M->real^M) o
+                                                 j)
+                                                (s UNION c DELETE a) SUBSET
+                                                t [159]
+                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [IMAGE_o]),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,108,132,147,158;
+                                              qed
+                                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,108,132,147,157,159;
+                                            qed
+                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "IMAGE (j:real^M->real^M) (s UNION c DELETE a) SUBSET\n        (s UNION c DIFF ball(a,d))")
+  ASSUME_TAC),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,108,132,145,146;
+                                          qed
+                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term "(j:real^M->real^M) continuous_on ((u:real^M->bool) DELETE a)")
+  ASSUME_TAC),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,108,130,131;
+                                          f o
+                                          (k :real^M->real^M) o
+                                          (\x.
+                                               if x IN ball (a,d)
+                                               then r x
+                                               else x) continuous_on
+                                          s UNION c DELETE a /\
+                                          IMAGE
+                                          (f o
+                                           (k :real^M->real^M) o
+                                           (\x.
+                                                if x IN ball (a,d)
+                                                then r x
+                                                else x))
+                                          (s UNION c DELETE a) SUBSET
+                                          t [160]
+                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ABBREV_TAC (parse_term "j = \\x:real^M. if x IN ball(a,d) then r x else x")),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,107;
+                                          !x.
+                                              x IN s
+                                              ==> (f o
+                                                   (k :real^M->real^M) o
+                                                   (\x.
+                                                        if x IN
+                                                           ball (a,d)
+                                                        then r x
+                                                        else x))
+                                                  x =
+                                                  f x [161]
+                                          proof
+                                            let x be real^M;
+                                            x IN s
+                                            ==> (f o
+                                                 (k :real^M->real^M) o
+                                                 (\x.
+                                                      if x IN
+                                                         ball (a,d)
+                                                      then r x
+                                                      else x))
+                                                x =
+                                                f x [162]
+                                            proof
+                                              assume x IN s [163];
+                                              x IN ball (a,d)
+                                              ==> f
+                                                  ((k :real^M->real^M)
+                                                  (r x)) =
+                                                  f x [164]
+                                              proof
+                                                assume x IN ball (a,d) [165];
+                                              qed
+                                                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,163,165;
+                                              ~(x IN ball (a,d))
+                                              ==> f
+                                                  ((k :real^M->real^M)
+                                                  x) =
+                                                  f x [166]
+                                              proof
+                                                assume ~(x IN
+                                                         ball (a,d)) [167];
+                                                (k :real^M->real^M) x =
+                                                x [168]
+                                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,163,167;
+                                              qed
+                                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (AP_TERM_TAC),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,163,167,168;
+                                              f
+                                              ((k :real^M->real^M)
+                                              (if x IN ball (a,d)
+                                               then r x
+                                               else x)) =
+                                              f x [169]
+                                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,163,164,166;
+                                            qed
+                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [o_THM]),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,163,169;
+                                          qed
+                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,162;
+                                          (f o
+                                           (k :real^M->real^M) o
+                                           (\x.
+                                                if x IN ball (a,d)
+                                                then r x
+                                                else x) continuous_on
+                                           s UNION c DELETE a /\
+                                           IMAGE
+                                           (f o
+                                            (k :real^M->real^M) o
+                                            (\x.
+                                                 if x IN ball (a,d)
+                                                 then r x
+                                                 else x))
+                                           (s UNION c DELETE a) SUBSET
+                                           t) /\
+                                          (!x.
+                                               x IN s
+                                               ==> (f o
+                                                    (k :real^M->real^M) o
+                                                    (\x.
+                                                         if x IN
+                                                            ball (a,d)
+                                                         then r x
+                                                         else x))
+                                                   x =
+                                                   f x) [170]
+                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,160,161;
+                                          f o
+                                          (k :real^M->real^M) o
+                                          (\x.
+                                               if x IN ball (a,d)
+                                               then r x
+                                               else x) continuous_on
+                                          s UNION c DELETE a /\
+                                          IMAGE
+                                          (f o
+                                           (k :real^M->real^M) o
+                                           (\x.
+                                                if x IN ball (a,d)
+                                                then r x
+                                                else x))
+                                          (s UNION c DELETE a) SUBSET
+                                          t /\
+                                          (!x.
+                                               x IN s
+                                               ==> (f o
+                                                    (k :real^M->real^M) o
+                                                    (\x.
+                                                         if x IN
+                                                            ball (a,d)
+                                                         then r x
+                                                         else x))
+                                                   x =
+                                                   f x) [171]
+                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [CONJ_ASSOC]),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,170;
+                                        qed
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC
+  (parse_term
+     "(f:real^M->real^N) o (k:real^M->real^M) o\n        (\\x. if x IN ball(a,d) then r x else x)")),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,106,105,104,103,171;
+                                        (?r.
+                                             sphere (a,d) INTER u SUBSET
+                                             u DELETE a /\
+                                             r continuous_on u DELETE a /\
+                                             IMAGE r (u DELETE a) SUBSET
+                                             sphere (a,d) INTER u /\
+                                             (!x.
+                                                  x IN
+                                                  sphere (a,d) INTER u
+                                                  ==> r x = x))
+                                        ==> (?g.
+                                                 g continuous_on
+                                                 s UNION c DELETE a /\
+                                                 IMAGE g
+                                                 (s UNION c DELETE a) SUBSET
+                                                 t /\
+                                                 (!x.
+                                                      x IN s
+                                                      ==> g x = f x)) [172]
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "r:real^M->real^M") STRIP_ASSUME_TAC)),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,102;
+                                        sphere (a,d) INTER u retract_of
+                                        u DELETE a
+                                        ==> (?g.
+                                                 g continuous_on
+                                                 s UNION c DELETE a /\
+                                                 IMAGE g
+                                                 (s UNION c DELETE a) SUBSET
+                                                 t /\
+                                                 (!x.
+                                                      x IN s
+                                                      ==> g x = f x)) [173]
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [retract_of; retraction]),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,172;
+                                        (bounded (cball (a,d) INTER u)
+                                         ==> sphere (a,d) INTER u retract_of
+                                             u DELETE a)
+                                        ==> (?g.
+                                                 g continuous_on
+                                                 s UNION c DELETE a /\
+                                                 IMAGE g
+                                                 (s UNION c DELETE a) SUBSET
+                                                 t /\
+                                                 (!x.
+                                                      x IN s
+                                                      ==> g x = f x)) [174]
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,101,173;
+                                        (convex (cball (a,d) INTER u) /\
+                                         bounded (cball (a,d) INTER u) /\
+                                         a IN ball (a,d) INTER u
+                                         ==> sphere (a,d) INTER u retract_of
+                                             u DELETE a)
+                                        ==> (?g.
+                                                 g continuous_on
+                                                 s UNION c DELETE a /\
+                                                 IMAGE g
+                                                 (s UNION c DELETE a) SUBSET
+                                                 t /\
+                                                 (!x.
+                                                      x IN s
+                                                      ==> g x = f x)) [175]
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [CONVEX_INTER; CONVEX_CBALL; AFFINE_IMP_CONVEX]),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,174;
+                                      qed
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPLICATE_TAC 3 (thenl_ ANTS_TAC [ASM SET_TAC []; DISCH_THEN SUBST1_TAC])),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,100,175;
+                                      (~(ball (a,d) INTER u = {})
+                                       ==> affine hull
+                                           (cball (a,d) INTER u) =
+                                           u)
+                                      ==> (~(ball (a,d) INTER u = {})
+                                           ==> relative_frontier
+                                               (cball (a,d) INTER u) =
+                                               sphere (a,d) INTER u)
+                                      ==> (~(ball (a,d) INTER u = {})
+                                           ==> relative_interior
+                                               (cball (a,d) INTER u) =
+                                               ball (a,d) INTER u)
+                                      ==> (convex (cball (a,d) INTER u) /\
+                                           bounded
+                                           (cball (a,d) INTER u) /\
+                                           a IN
+                                           relative_interior
+                                           (cball (a,d) INTER u)
+                                           ==> relative_frontier
+                                               (cball (a,d) INTER u) retract_of
+                                               (affine hull
+                                                (cball (a,d) INTER u)) DELETE
+                                               a)
+                                      ==> (?g.
+                                               g continuous_on
+                                               s UNION c DELETE a /\
+                                               IMAGE g
+                                               (s UNION c DELETE a) SUBSET
+                                               t /\
+                                               (!x.
+                                                    x IN s
+                                                    ==> g x = f x)) [176]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "a IN ball(a:real^M,d) INTER u") ASSUME_TAC),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,98,99;
+                                      (affine u /\
+                                       ~(interior (cball (a,d)) INTER u =
+                                         {})
+                                       ==> affine hull
+                                           (cball (a,d) INTER u) =
+                                           u)
+                                      ==> (convex (cball (a,d)) /\
+                                           affine u /\
+                                           ~(interior (cball (a,d)) INTER
+                                             u =
+                                             {})
+                                           ==> relative_frontier
+                                               (cball (a,d) INTER u) =
+                                               frontier (cball (a,d)) INTER
+                                               u)
+                                      ==> (convex (cball (a,d)) /\
+                                           affine u /\
+                                           ~(interior (cball (a,d)) INTER
+                                             u =
+                                             {})
+                                           ==> relative_interior
+                                               (cball (a,d) INTER u) =
+                                               interior (cball (a,d)) INTER
+                                               u)
+                                      ==> (convex (cball (a,d) INTER u) /\
+                                           bounded
+                                           (cball (a,d) INTER u) /\
+                                           a IN
+                                           relative_interior
+                                           (cball (a,d) INTER u)
+                                           ==> relative_frontier
+                                               (cball (a,d) INTER u) retract_of
+                                               (affine hull
+                                                (cball (a,d) INTER u)) DELETE
+                                               a)
+                                      ==> (?g.
+                                               g continuous_on
+                                               s UNION c DELETE a /\
+                                               IMAGE g
+                                               (s UNION c DELETE a) SUBSET
+                                               t /\
+                                               (!x.
+                                                    x IN s
+                                                    ==> g x = f x)) [177]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [CONVEX_CBALL; FRONTIER_CBALL; INTERIOR_CBALL]),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,176;
+                                      (convex (cball (a,d)) /\
+                                       affine u /\
+                                       ~(interior (cball (a,d)) INTER u =
+                                         {})
+                                       ==> relative_frontier
+                                           (cball (a,d) INTER u) =
+                                           frontier (cball (a,d)) INTER
+                                           u)
+                                      ==> (convex (cball (a,d)) /\
+                                           affine u /\
+                                           ~(interior (cball (a,d)) INTER
+                                             u =
+                                             {})
+                                           ==> relative_interior
+                                               (cball (a,d) INTER u) =
+                                               interior (cball (a,d)) INTER
+                                               u)
+                                      ==> (convex (cball (a,d) INTER u) /\
+                                           bounded
+                                           (cball (a,d) INTER u) /\
+                                           a IN
+                                           relative_interior
+                                           (cball (a,d) INTER u)
+                                           ==> relative_frontier
+                                               (cball (a,d) INTER u) retract_of
+                                               (affine hull
+                                                (cball (a,d) INTER u)) DELETE
+                                               a)
+                                      ==> (?g.
+                                               g continuous_on
+                                               s UNION c DELETE a /\
+                                               IMAGE g
+                                               (s UNION c DELETE a) SUBSET
+                                               t /\
+                                               (!x.
+                                                    x IN s
+                                                    ==> g x = f x)) [178]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL [parse_term "u:real^M->bool"; parse_term "cball(a:real^M,d)"]
+     (ONCE_REWRITE_RULE [INTER_COMM]
+        AFFINE_HULL_AFFINE_INTER_NONEMPTY_INTERIOR))),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,177;
+                                      (convex (cball (a,d)) /\
+                                       affine u /\
+                                       ~(interior (cball (a,d)) INTER u =
+                                         {})
+                                       ==> relative_interior
+                                           (cball (a,d) INTER u) =
+                                           interior (cball (a,d)) INTER
+                                           u)
+                                      ==> (convex (cball (a,d) INTER u) /\
+                                           bounded
+                                           (cball (a,d) INTER u) /\
+                                           a IN
+                                           relative_interior
+                                           (cball (a,d) INTER u)
+                                           ==> relative_frontier
+                                               (cball (a,d) INTER u) retract_of
+                                               (affine hull
+                                                (cball (a,d) INTER u)) DELETE
+                                               a)
+                                      ==> (?g.
+                                               g continuous_on
+                                               s UNION c DELETE a /\
+                                               IMAGE g
+                                               (s UNION c DELETE a) SUBSET
+                                               t /\
+                                               (!x.
+                                                    x IN s
+                                                    ==> g x = f x)) [179]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL [parse_term "cball(a:real^M,d)"; parse_term "u:real^M->bool"]
+     RELATIVE_FRONTIER_CONVEX_INTER_AFFINE)),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,178;
+                                      (convex (cball (a,d) INTER u) /\
+                                       bounded (cball (a,d) INTER u) /\
+                                       a IN
+                                       relative_interior
+                                       (cball (a,d) INTER u)
+                                       ==> relative_frontier
+                                           (cball (a,d) INTER u) retract_of
+                                           (affine hull
+                                            (cball (a,d) INTER u)) DELETE
+                                           a)
+                                      ==> (?g.
+                                               g continuous_on
+                                               s UNION c DELETE a /\
+                                               IMAGE g
+                                               (s UNION c DELETE a) SUBSET
+                                               t /\
+                                               (!x.
+                                                    x IN s
+                                                    ==> g x = f x)) [180]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL [parse_term "cball(a:real^M,d)"; parse_term "u:real^M->bool"]
+     RELATIVE_INTERIOR_CONVEX_INTER_AFFINE)),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,179;
+                                    qed
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL [parse_term "cball(a:real^M,d) INTER u"; parse_term "a:real^M"]
+     RELATIVE_FRONTIER_RETRACT_OF_PUNCTURED_AFFINE_HULL)),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,96,95,94,93,92,91,90,89,88,180;
+                                    ((!x.
+                                          x IN s UNION c
+                                          ==> (k :real^M->real^M) (h x) =
+                                              x) /\
+                                     IMAGE h (s UNION c) = s UNION c /\
+                                     h continuous_on s UNION c /\
+                                     (!y.
+                                          y IN s UNION c
+                                          ==> h ((k :real^M->real^M) y) =
+                                              y) /\
+                                     IMAGE (k :real^M->real^M)
+                                     (s UNION c) =
+                                     s UNION c /\
+                                     (k :real^M->real^M) continuous_on
+                                     s UNION c) /\
+                                    (!x.
+                                         x IN c /\
+                                         x IN (k :real^M->bool)
+                                         ==> h x IN ball (a,d) /\
+                                             h x IN u) /\
+                                    {x | ~(h x = x /\
+                                           (k :real^M->real^M) x = x)} SUBSET
+                                    c /\
+                                    bounded
+                                    {x | ~(h x = x /\
+                                           (k :real^M->real^M) x = x)}
+                                    ==> (?g.
+                                             g continuous_on
+                                             s UNION c DELETE a /\
+                                             IMAGE g
+                                             (s UNION c DELETE a) SUBSET
+                                             t /\
+                                             (!x. x IN s ==> g x = f x)) [181]
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,87;
+                                  qed
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [homeomorphism]),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,181;
+                                  !f' g.
+                                      homeomorphism
+                                      (s UNION c,s UNION c)
+                                      (f',g) /\
+                                      (!x.
+                                           x IN c /\ x IN k
+                                           ==> f' x IN ball (a,d) /\
+                                               f' x IN u) /\
+                                      {x | ~(f' x = x /\ g x = x)} SUBSET
+                                      c /\
+                                      bounded
+                                      {x | ~(f' x = x /\ g x = x)}
+                                      ==> (?g.
+                                               g continuous_on
+                                               s UNION c DELETE a /\
+                                               IMAGE g
+                                               (s UNION c DELETE a) SUBSET
+                                               t /\
+                                               (!x.
+                                                    x IN s
+                                                    ==> g x = f x)) [182]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY X_GEN_TAC
+  [parse_term "h:real^M->real^M"; parse_term "k:real^M->real^M"]),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,86;
+                                  (?f g.
+                                       homeomorphism
+                                       (s UNION c,s UNION c)
+                                       (f,g) /\
+                                       (!x.
+                                            x IN c INTER k
+                                            ==> f x IN
+                                                ball (a,d) INTER u) /\
+                                       {x | ~(f x = x /\ g x = x)} SUBSET
+                                       c /\
+                                       bounded
+                                       {x | ~(f x = x /\ g x = x)})
+                                  ==> (?g.
+                                           g continuous_on
+                                           s UNION c DELETE a /\
+                                           IMAGE g (s UNION c DELETE a) SUBSET
+                                           t /\
+                                           (!x. x IN s ==> g x = f x)) [183]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_INTER; LEFT_IMP_EXISTS_THM]),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,182;
+                                  (open_in
+                                   (subtopology euclidean
+                                   (affine hull c))
+                                   c /\
+                                   (s SUBSET affine hull c /\
+                                    c SUBSET affine hull c) /\
+                                   connected c /\
+                                   FINITE (c INTER k) /\
+                                   open_in (subtopology euclidean c)
+                                   (ball (a,d) INTER u) /\
+                                   ~(ball (a,d) INTER u = {})
+                                   ==> (?f g.
+                                            homeomorphism
+                                            (s UNION c,s UNION c)
+                                            (f,g) /\
+                                            (!x.
+                                                 x IN c INTER k
+                                                 ==> f x IN
+                                                     ball (a,d) INTER u) /\
+                                            {x | ~(f x = x /\ g x = x)} SUBSET
+                                            c /\
+                                            bounded
+                                            {x | ~(f x = x /\ g x = x)}))
+                                  ==> (?g.
+                                           g continuous_on
+                                           s UNION c DELETE a /\
+                                           IMAGE g (s UNION c DELETE a) SUBSET
+                                           t /\
+                                           (!x. x IN s ==> g x = f x)) [184]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,85,183;
+                                  (open_in
+                                   (subtopology euclidean
+                                   (affine hull c))
+                                   c /\
+                                   c SUBSET s UNION c /\
+                                   s UNION c SUBSET affine hull c /\
+                                   connected c /\
+                                   FINITE (c INTER k) /\
+                                   c INTER k SUBSET c /\
+                                   open_in (subtopology euclidean c)
+                                   (ball (a,d) INTER u) /\
+                                   ~(ball (a,d) INTER u = {})
+                                   ==> (?f g.
+                                            homeomorphism
+                                            (s UNION c,s UNION c)
+                                            (f,g) /\
+                                            (!x.
+                                                 x IN c INTER k
+                                                 ==> f x IN
+                                                     ball (a,d) INTER u) /\
+                                            {x | ~(f x = x /\ g x = x)} SUBSET
+                                            c /\
+                                            bounded
+                                            {x | ~(f x = x /\ g x = x)}))
+                                  ==> (?g.
+                                           g continuous_on
+                                           s UNION c DELETE a /\
+                                           IMAGE g (s UNION c DELETE a) SUBSET
+                                           t /\
+                                           (!x. x IN s ==> g x = f x)) [185]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [INTER_SUBSET; SUBSET_UNION; UNION_SUBSET]),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,184;
+                                qed
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "ball(a:real^M,d) INTER u";
+     parse_term "c:real^M->bool";
+     parse_term "s UNION c:real^M->bool";
+     parse_term "c INTER k:real^M->bool"]
+     HOMEOMORPHISM_GROUPING_POINTS_EXISTS_GEN)),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,67,185;
+                              qed
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "ball(a:real^M,d) INTER u SUBSET c") ASSUME_TAC),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,64,63,65,66;
+                              (?e.
+                                   real_lt (real_of_num 0) e /\
+                                   cball (a,e) INTER u SUBSET c)
+                              ==> (?g.
+                                       g continuous_on
+                                       s UNION c DELETE a /\
+                                       IMAGE g (s UNION c DELETE a) SUBSET
+                                       t /\
+                                       (!x. x IN s ==> g x = f x)) [186]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "d:real") STRIP_ASSUME_TAC)),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,62;
+                            qed
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,61,186;
+                            c SUBSET u /\
+                            (!x.
+                                 x IN c
+                                 ==> (?e.
+                                          real_lt (real_of_num 0) e /\
+                                          cball (x,e) INTER u SUBSET c))
+                            ==> (?g.
+                                     g continuous_on s UNION c DELETE a /\
+                                     IMAGE g (s UNION c DELETE a) SUBSET
+                                     t /\
+                                     (!x. x IN s ==> g x = f x)) [187]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN
+  (CONJUNCTS_THEN2 ASSUME_TAC ((o) MP_TAC (SPEC (parse_term "a:real^M"))))),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,60;
+                          qed
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [OPEN_IN_CONTAINS_CBALL]),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,59,187;
+                          open_in (subtopology euclidean u) c
+                          ==> (?g.
+                                   g continuous_on s UNION c DELETE a /\
+                                   IMAGE g (s UNION c DELETE a) SUBSET
+                                   t /\
+                                   (!x. x IN s ==> g x = f x)) [188]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (fun th -> then_ (ASSUME_TAC th) (MP_TAC th))),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,58;
+                          ?g.
+                              g continuous_on s UNION c DELETE a /\
+                              IMAGE g (s UNION c DELETE a) SUBSET t /\
+                              (!x. x IN s ==> g x = f x) [189]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term "open_in (subtopology euclidean u) (c:real^M->bool)") MP_TAC),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,57,188;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,49,48,189;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,47;
+                      (?x. x IN c /\ x IN p)
+                      ==> (?a g.
+                               a IN c /\
+                               a IN p /\
+                               g continuous_on s UNION c DELETE a /\
+                               IMAGE g (s UNION c DELETE a) SUBSET t /\
+                               (!x. x IN s ==> g x = f x)) [190]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC MONO_EXISTS),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,46;
+                      ~(c INTER p = {})
+                      ==> (?a g.
+                               a IN c /\
+                               a IN p /\
+                               g continuous_on s UNION c DELETE a /\
+                               IMAGE g (s UNION c DELETE a) SUBSET t /\
+                               (!x. x IN s ==> g x = f x)) [191]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM MEMBER_NOT_EMPTY; IN_INTER]),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,190;
+                      (c IN components (u DIFF s) /\ ~(c INTER k = {})
+                       ==> ~(c INTER p = {}))
+                      ==> (?a g.
+                               a IN c /\
+                               a IN p /\
+                               g continuous_on s UNION c DELETE a /\
+                               IMAGE g (s UNION c DELETE a) SUBSET t /\
+                               (!x. x IN s ==> g x = f x)) [192]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),20,29,28,27,26,24,23,22,31,36,35,39,43,42,45,191;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "c:real^M->bool")))),20,29,28,27,26,25,24,23,22,31,36,35,39,43,42,45,192;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP IN_COMPONENTS_SUBSET))),20,29,28,27,26,25,24,23,22,31,36,35,39,43,42,44;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),20,29,28,27,26,25,24,23,22,31,36,35,39,41;
+                !a h.
+                    (!c.
+                         c IN components (u DIFF s) /\
+                         ~(c INTER k = {})
+                         ==> a c IN c /\
+                             a c IN p /\
+                             h c continuous_on s UNION c DELETE a c /\
+                             IMAGE (h c) (s UNION c DELETE a c) SUBSET
+                             t /\
+                             (!x. x IN s ==> h c x = f x))
+                    ==> (?g.
+                             g continuous_on u DIFF p /\
+                             IMAGE g (u DIFF p) SUBSET t /\
+                             (!x. x IN s ==> g x = f x)) [193]
+                proof
+                  let a be (real^M->bool)->real^M;
+                  let h be (real^M->bool)->real^M->real^N;
+                  (!c.
+                       c IN components (u DIFF s) /\ ~(c INTER k = {})
+                       ==> a c IN c /\
+                           a c IN p /\
+                           h c continuous_on s UNION c DELETE a c /\
+                           IMAGE (h c) (s UNION c DELETE a c) SUBSET t /\
+                           (!x. x IN s ==> h c x = f x))
+                  ==> (?g.
+                           g continuous_on u DIFF p /\
+                           IMAGE g (u DIFF p) SUBSET t /\
+                           (!x. x IN s ==> g x = f x)) [194]
+                  proof
+                    assume !c.
+                               c IN components (u DIFF s) /\
+                               ~(c INTER k = {})
+                               ==> a c IN c /\
+                                   a c IN p /\
+                                   h c continuous_on
+                                   s UNION c DELETE a c /\
+                                   IMAGE (h c) (s UNION c DELETE a c) SUBSET
+                                   t /\
+                                   (!x. x IN s ==> h c x = f x) [195];
+                    !x y.
+                        (x IN components (u DIFF s) /\
+                         ~(x INTER k = {})) /\
+                        (y IN components (u DIFF s) /\
+                         ~(y INTER k = {})) /\
+                        x INTER k = y INTER k
+                        ==> x = y [196]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (MESON_TAC
+  [COMPONENTS_EQ;
+  SET_RULE
+    (parse_term
+       "s INTER k = t INTER k /\\ ~(s INTER k = {})\n                     ==> ~(s INTER t = {})")]),20,29,28,27,26,25,24,23,22,31,36,35,39,195;
+                    {a | ?c.
+                             (c IN components (u DIFF s) /\
+                              ~(c INTER k = {})) /\
+                             a IN c INTER k} SUBSET
+                    k [197]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),20,28,27,26,25,24,23,22,31,36,35,39,195;
+                    UNIONS
+                    {c INTER k | c | c IN components (u DIFF s) /\
+                                     ~(c INTER k = {})} SUBSET
+                    k [198]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [UNIONS_GSPEC]),20,28,27,26,25,24,23,22,31,36,35,39,195,197;
+                    FINITE
+                    (UNIONS
+                    {c INTER k | c | c IN components (u DIFF s) /\
+                                     ~(c INTER k = {})}) [199]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MATCH_MP_TAC (MATCH_MP (REWRITE_RULE [IMP_CONJ] FINITE_SUBSET)))),20,29,28,27,26,25,24,23,22,31,36,35,39,195,198;
+                    FINITE
+                    (UNIONS
+                    {c INTER k | c | c IN components (u DIFF s) /\
+                                     ~(c INTER k = {})}) =
+                    (FINITE
+                     {c INTER k | c | c IN components (u DIFF s) /\
+                                      ~(c INTER k = {})} /\
+                     (!t.
+                          t IN
+                          {c INTER k | c | c IN components (u DIFF s) /\
+                                           ~(c INTER k = {})}
+                          ==> FINITE t))
+                    ==> FINITE
+                        {x INTER k | x | x IN components (u DIFF s) /\
+                                         ~(x INTER k = {})} [200]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (TAUT (parse_term "p ==> (p <=> q /\\ r) ==> q"))),20,29,28,27,26,25,24,23,22,31,36,35,39,195,199;
+                    FINITE
+                    {x INTER k | x | x IN components (u DIFF s) /\
+                                     ~(x INTER k = {})} [201] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPEC
+     (parse_term
+        "{c INTER k |c| c IN components((u:real^M->bool) DIFF s) /\\\n                       ~(c INTER k = {})}")
+     FINITE_UNIONS)),20,29,28,27,26,25,24,23,22,31,36,35,39,195,200;
+                    FINITE
+                    (IMAGE (\c. c INTER k)
+                    {c | c IN components (u DIFF s) /\
+                         ~(c INTER k = {})}) [202]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM SIMPLE_IMAGE; IN_ELIM_THM]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,201;
+                    FINITE
+                    (IMAGE (\c. c INTER k)
+                    {c | c IN components (u DIFF s) /\
+                         ~(c INTER k = {})}) =
+                    FINITE
+                    {c | c IN components (u DIFF s) /\
+                         ~(c INTER k = {})}
+                    ==> FINITE
+                        {c | c IN components (u DIFF s) /\
+                             ~(c INTER k = {})} [203]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) SUBST1_TAC SYM)),20,29,28,27,26,25,24,23,22,31,36,35,39,195,202;
+                    ((!x y.
+                          (x IN components (u DIFF s) /\
+                           ~(x INTER k = {})) /\
+                          (y IN components (u DIFF s) /\
+                           ~(y INTER k = {})) /\
+                          x INTER k = y INTER k
+                          ==> x = y)
+                     ==> FINITE
+                         (IMAGE (\c. c INTER k)
+                         {c | c IN components (u DIFF s) /\
+                              ~(c INTER k = {})}) =
+                         FINITE
+                         {c | c IN components (u DIFF s) /\
+                              ~(c INTER k = {})})
+                    ==> FINITE
+                        {c | c IN components (u DIFF s) /\
+                             ~(c INTER k = {})} [204]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),20,29,28,27,26,25,24,23,22,31,36,35,39,195,196,203;
+                    ((!x y.
+                          x IN
+                          {c | c IN components (u DIFF s) /\
+                               ~(c INTER k = {})} /\
+                          y IN
+                          {c | c IN components (u DIFF s) /\
+                               ~(c INTER k = {})} /\
+                          (\c. c INTER k) x = (\c. c INTER k) y
+                          ==> x = y)
+                     ==> FINITE
+                         (IMAGE (\c. c INTER k)
+                         {c | c IN components (u DIFF s) /\
+                              ~(c INTER k = {})}) =
+                         FINITE
+                         {c | c IN components (u DIFF s) /\
+                              ~(c INTER k = {})})
+                    ==> FINITE
+                        {c | c IN components (u DIFF s) /\
+                             ~(c INTER k = {})} [205]
+                      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_ELIM_THM])),20,29,28,27,26,25,24,23,22,31,36,35,39,195,204;
+                    FINITE
+                    {c | c IN components (u DIFF s) /\
+                         ~(c INTER k = {})} [206]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "\\c:real^M->bool. c INTER k";
+     parse_term
+       "{c | c IN components ((u:real^M->bool) DIFF s) /\\ ~(c INTER k = {})}"]
+     FINITE_IMAGE_INJ_EQ)),20,29,28,27,26,25,24,23,22,31,36,35,39,195,205;
+                    FINITE
+                    {c | c IN components (u DIFF s) /\
+                         ~(c INTER k = {})}
+                    ==> (FINITE
+                         {c | c IN components (u DIFF s) /\
+                              ~(c INTER k = {})} /\
+                         s UNION
+                         UNIONS
+                         {c DELETE a c | c IN components (u DIFF s) /\
+                                         ~(c INTER k = {})} SUBSET
+                         UNIONS
+                         {s UNION i DELETE a i | i | i IN
+                                                     {c | c IN
+                                                          components
+                                                          (u DIFF s) /\
+                                                          ~(c INTER k =
+                                                            {})}} /\
+                         (!i.
+                              i IN
+                              {c | c IN components (u DIFF s) /\
+                                   ~(c INTER k = {})}
+                              ==> closed_in
+                                  (subtopology euclidean
+                                  (s UNION
+                                   UNIONS
+                                   {c DELETE a c | c IN
+                                                   components
+                                                   (u DIFF s) /\
+                                                   ~(c INTER k = {})}))
+                                  (s UNION i DELETE a i) /\
+                                  h i continuous_on
+                                  s UNION i DELETE a i) /\
+                         (!i j x.
+                              i IN
+                              {c | c IN components (u DIFF s) /\
+                                   ~(c INTER k = {})} /\
+                              j IN
+                              {c | c IN components (u DIFF s) /\
+                                   ~(c INTER k = {})} /\
+                              x IN
+                              (s UNION
+                               UNIONS
+                               {c DELETE a c | c IN
+                                               components (u DIFF s) /\
+                                               ~(c INTER k = {})}) INTER
+                              (s UNION i DELETE a i) INTER
+                              (s UNION j DELETE a j)
+                              ==> h i x = h j x)
+                         ==> (?g.
+                                  g continuous_on
+                                  s UNION
+                                  UNIONS
+                                  {c DELETE a c | c IN
+                                                  components (u DIFF s) /\
+                                                  ~(c INTER k = {})} /\
+                                  (!x i.
+                                       i IN
+                                       {c | c IN components (u DIFF s) /\
+                                            ~(c INTER k = {})} /\
+                                       x IN
+                                       (s UNION
+                                        UNIONS
+                                        {c DELETE a c | c IN
+                                                        components
+                                                        (u DIFF s) /\
+                                                        ~(c INTER k =
+                                                          {})}) INTER
+                                       (s UNION i DELETE a i)
+                                       ==> g x = h i x)))
+                    ==> (?g.
+                             g continuous_on u DIFF p /\
+                             IMAGE g (u DIFF p) SUBSET t /\
+                             (!x. x IN s ==> g x = f x)) [207]
+                    proof
+                      assume FINITE
+                             {c | c IN components (u DIFF s) /\
+                                  ~(c INTER k = {})} [208];
+                      s UNION
+                      {a' | ?c.
+                                (c IN components (u DIFF s) /\
+                                 ~(c INTER k = {})) /\
+                                a' IN c DELETE a c} SUBSET
+                      {a' | ?i.
+                                (i IN components (u DIFF s) /\
+                                 ~(i INTER k = {})) /\
+                                a' IN s UNION i DELETE a i} [209]
+                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208;
+                      s UNION
+                      UNIONS
+                      {c DELETE a c | c IN components (u DIFF s) /\
+                                      ~(c INTER k = {})} SUBSET
+                      UNIONS
+                      {s UNION i DELETE a i | i | i IN
+                                                  components (u DIFF s) /\
+                                                  ~(i INTER k = {})} [210]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [UNIONS_GSPEC]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,209;
+                      !c.
+                          c IN components (u DIFF s) /\
+                          ~(c INTER k = {})
+                          ==> closed_in
+                              (subtopology euclidean
+                              (s UNION
+                               UNIONS
+                               {c DELETE a c | c IN
+                                               components (u DIFF s) /\
+                                               ~(c INTER k = {})}))
+                              (s UNION c DELETE a c) /\
+                              h c continuous_on s UNION c DELETE a c [211]
+                      proof
+                        let c be real^M->bool;
+                        c IN components (u DIFF s) /\ ~(c INTER k = {})
+                        ==> closed_in
+                            (subtopology euclidean
+                            (s UNION
+                             UNIONS
+                             {c DELETE a c | c IN components (u DIFF s) /\
+                                             ~(c INTER k = {})}))
+                            (s UNION c DELETE a c) /\
+                            h c continuous_on s UNION c DELETE a c [212]
+                        proof
+                          assume c IN components (u DIFF s) /\
+                                 ~(c INTER k = {}) [213];
+                          locally connected u /\
+                          closed_in (subtopology euclidean u) s /\
+                          c IN components (u DIFF s) [214]
+                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,213;
+                          closed_in (subtopology euclidean u)
+                          (s UNION c) [215]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC CLOSED_IN_UNION_COMPLEMENT_COMPONENT),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,213,214;
+                          !c.
+                              c IN components (u DIFF s) /\
+                              ~(c INTER k = {})
+                              ==> c DELETE a c SUBSET u [216]
+                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (MESON_TAC
+  [IN_COMPONENTS_SUBSET;
+  SET_RULE (parse_term "c SUBSET u DIFF s ==> c DELETE a SUBSET u")]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,213;
+                          s UNION
+                          UNIONS
+                          {c DELETE a c | c IN components (u DIFF s) /\
+                                          ~(c INTER k = {})} SUBSET
+                          u [217]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [UNION_SUBSET; UNIONS_SUBSET; FORALL_IN_GSPEC]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,213,216;
+                          !c'.
+                              ~(a c = a c')
+                              ==> a c IN c'
+                              ==> ~(c' INTER k = {})
+                              ==> c' IN components (u DIFF s)
+                              ==> F [218]
+                          proof
+                            let c' be real^M->bool;
+                            assume ~(a c = a c') [219];
+                            assume a c IN c' [220];
+                            assume ~(c' INTER k = {}) [221];
+                            assume c' IN components (u DIFF s) [222];
+                            c' = c
+                            ==> (c IN components (u DIFF s) /\
+                                 c' IN components (u DIFF s)
+                                 ==> (c = c') = ~(c INTER c' = {}))
+                            ==> F [223]
+                            proof
+                              assume c' = c [224];
+                            qed
+                              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,213,222,221,220,219,224;
+                            ~(c' = c)
+                            ==> (c IN components (u DIFF s) /\
+                                 c' IN components (u DIFF s)
+                                 ==> (c = c') = ~(c INTER c' = {}))
+                            ==> F [225]
+                            proof
+                              assume ~(c' = c) [226];
+                            qed
+                              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,213,222,221,220,219,226;
+                            (c IN components (u DIFF s) /\
+                             c' IN components (u DIFF s)
+                             ==> (c = c') = ~(c INTER c' = {}))
+                            ==> F [227]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "c':real^M->bool = c")),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,213,222,221,220,219,223,225;
+                          qed
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "(u:real^M->bool) DIFF s";
+     parse_term "c:real^M->bool";
+     parse_term "c':real^M->bool"] COMPONENTS_EQ)),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,213,222,221,220,219,227;
+                          ~(?c'.
+                                (c' IN components (u DIFF s) /\
+                                 ~(c' INTER k = {})) /\
+                                a c IN c' /\
+                                ~(a c = a c')) [228]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "c':real^M->bool") STRIP_ASSUME_TAC)),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,213,218;
+                          ~(a c IN
+                            {a' | ?c.
+                                      (c IN components (u DIFF s) /\
+                                       ~(c INTER k = {})) /\
+                                      a' IN c DELETE a c}) [229]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_ELIM_THM; IN_DELETE]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,213,228;
+                          c DELETE a c SUBSET
+                          {a' | ?c.
+                                    (c IN components (u DIFF s) /\
+                                     ~(c INTER k = {})) /\
+                                    a' IN c DELETE a c} [230]
+                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,213;
+                          ~(a c IN
+                            {a' | ?c.
+                                      (c IN components (u DIFF s) /\
+                                       ~(c INTER k = {})) /\
+                                      a' IN c DELETE a c}) /\
+                          c DELETE a c SUBSET
+                          {a' | ?c.
+                                    (c IN components (u DIFF s) /\
+                                     ~(c INTER k = {})) /\
+                                    a' IN c DELETE a c} [231]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,213,229,230;
+                          s UNION c DELETE a c =
+                          (s UNION c) INTER
+                          (s UNION
+                           {a' | ?c.
+                                     (c IN components (u DIFF s) /\
+                                      ~(c INTER k = {})) /\
+                                     a' IN c DELETE a c}) [232]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (SET_RULE
+     (parse_term
+        "~(a IN t) /\\ c DELETE a SUBSET t\n            ==> s UNION c DELETE a = (s UNION c) INTER (s UNION t)"))),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,213,231;
+                          s UNION c DELETE a c =
+                          (s UNION c) INTER
+                          (s UNION
+                           UNIONS
+                           {c DELETE a c | c IN components (u DIFF s) /\
+                                           ~(c INTER k = {})}) [233]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [CLOSED_UNION_COMPLEMENT_COMPONENT; UNIONS_GSPEC]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,213,232;
+                          closed_in (subtopology euclidean u)
+                          (s UNION c) /\
+                          s UNION
+                          UNIONS
+                          {c DELETE a c | c IN components (u DIFF s) /\
+                                          ~(c INTER k = {})} SUBSET
+                          u /\
+                          s UNION c DELETE a c =
+                          (s UNION c) INTER
+                          (s UNION
+                           UNIONS
+                           {c DELETE a c | c IN components (u DIFF s) /\
+                                           ~(c INTER k = {})}) [234]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 3 (REPEAT CONJ_TAC),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,213,215,217,233;
+                          ?u' v.
+                              closed_in (subtopology euclidean u') v /\
+                              s UNION
+                              UNIONS
+                              {c DELETE a c | c IN
+                                              components (u DIFF s) /\
+                                              ~(c INTER k = {})} SUBSET
+                              u' /\
+                              s UNION c DELETE a c =
+                              v INTER
+                              (s UNION
+                               UNIONS
+                               {c DELETE a c | c IN
+                                               components (u DIFF s) /\
+                                               ~(c INTER k = {})}) [235]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY EXISTS_TAC
+  [parse_term "u:real^M->bool"; parse_term "s UNION c:real^M->bool"]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,213,234;
+                          closed_in
+                          (subtopology euclidean
+                          (s UNION
+                           UNIONS
+                           {c DELETE a c | c IN components (u DIFF s) /\
+                                           ~(c INTER k = {})}))
+                          (s UNION c DELETE a c) [236]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let lemma0 =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/moretop.ml:2844:15:__miz3_local_145122:0\" in\nMATCH_MP_TAC lemma0"),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,213,235;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC []),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,213,236;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,212;
+                      !i.
+                          i IN components (u DIFF s) /\
+                          ~(i INTER k = {})
+                          ==> closed_in
+                              (subtopology euclidean
+                              (s UNION
+                               UNIONS
+                               {c DELETE a c | c IN
+                                               components (u DIFF s) /\
+                                               ~(c INTER k = {})}))
+                              (s UNION i DELETE a i) /\
+                              h i continuous_on s UNION i DELETE a i [237]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "c:real^M->bool")),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,211;
+                      !c1 c2 x.
+                          (c1 IN components (u DIFF s) /\
+                           ~(c1 INTER k = {})) /\
+                          (c2 IN components (u DIFF s) /\
+                           ~(c2 INTER k = {})) /\
+                          x IN
+                          (s UNION
+                           UNIONS
+                           {c DELETE a c | c IN components (u DIFF s) /\
+                                           ~(c INTER k = {})}) INTER
+                          (s UNION c1 DELETE a c1) INTER
+                          (s UNION c2 DELETE a c2)
+                          ==> h c1 x = h c2 x [238]
+                      proof
+                        let c1 c2 be real^M->bool;
+                        let x be real^M;
+                        x IN
+                        (s UNION
+                         UNIONS
+                         {c DELETE a c | c IN components (u DIFF s) /\
+                                         ~(c INTER k = {})}) INTER
+                        (s UNION c1 DELETE a c1) INTER
+                        (s UNION c2 DELETE a c2)
+                        ==> ~(c2 INTER k = {})
+                        ==> c2 IN components (u DIFF s)
+                        ==> ~(c1 INTER k = {})
+                        ==> c1 IN components (u DIFF s)
+                        ==> h c1 x = h c2 x [239]
+                        proof
+                          assume x IN
+                                 (s UNION
+                                  UNIONS
+                                  {c DELETE a c | c IN
+                                                  components (u DIFF s) /\
+                                                  ~(c INTER k = {})}) INTER
+                                 (s UNION c1 DELETE a c1) INTER
+                                 (s UNION c2 DELETE a c2) [240];
+                          assume ~(c2 INTER k = {}) [241];
+                          assume c2 IN components (u DIFF s) [242];
+                          assume ~(c1 INTER k = {}) [243];
+                          assume c1 IN components (u DIFF s) [244];
+                          c2 = c1 ==> h c1 x = h c2 x [245]
+                          proof
+                            assume c2 = c1 [246];
+                          qed
+                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,244,243,242,241,240,246;
+                          ~(c2 = c1) ==> h c1 x = h c2 x [247]
+                          proof
+                            assume ~(c2 = c1) [248];
+                            c1 INTER c2 = {} [249]
+                              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [COMPONENTS_EQ]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,244,243,242,241,240,248;
+                            x IN s ==> h c1 x = h c2 x [250]
+                              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC []),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,244,243,242,241,240,248;
+                            (c1 INTER c2 = {} ==> x IN s)
+                            ==> h c1 x = h c2 x [251]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,244,243,242,241,240,248,249,250;
+                          qed
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM
+  ((o) MP_TAC
+     (MATCH_MP
+        (SET_RULE
+           (parse_term
+              "x IN u INTER (s UNION c1 DELETE a) INTER (s UNION c2 DELETE b)\n           ==> (c1 INTER c2 = {}) ==> x IN s"))))),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,244,243,242,241,240,248,251;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "c2:real^M->bool = c1")),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,244,243,242,241,240,245,247;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,239;
+                      !i j x.
+                          (i IN components (u DIFF s) /\
+                           ~(i INTER k = {})) /\
+                          (j IN components (u DIFF s) /\
+                           ~(j INTER k = {})) /\
+                          x IN
+                          (s UNION
+                           UNIONS
+                           {c DELETE a c | c IN components (u DIFF s) /\
+                                           ~(c INTER k = {})}) INTER
+                          (s UNION i DELETE a i) INTER
+                          (s UNION j DELETE a j)
+                          ==> h i x = h j x [252]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY X_GEN_TAC
+  [parse_term "c1:real^M->bool";
+  parse_term "c2:real^M->bool";
+  parse_term "x:real^M"]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,238;
+                      s UNION
+                      UNIONS
+                      {c DELETE a c | c IN components (u DIFF s) /\
+                                      ~(c INTER k = {})} SUBSET
+                      UNIONS
+                      {s UNION i DELETE a i | i | i IN
+                                                  components (u DIFF s) /\
+                                                  ~(i INTER k = {})} /\
+                      (!i.
+                           i IN components (u DIFF s) /\
+                           ~(i INTER k = {})
+                           ==> closed_in
+                               (subtopology euclidean
+                               (s UNION
+                                UNIONS
+                                {c DELETE a c | c IN
+                                                components (u DIFF s) /\
+                                                ~(c INTER k = {})}))
+                               (s UNION i DELETE a i) /\
+                               h i continuous_on s UNION i DELETE a i) /\
+                      (!i j x.
+                           (i IN components (u DIFF s) /\
+                            ~(i INTER k = {})) /\
+                           (j IN components (u DIFF s) /\
+                            ~(j INTER k = {})) /\
+                           x IN
+                           (s UNION
+                            UNIONS
+                            {c DELETE a c | c IN components (u DIFF s) /\
+                                            ~(c INTER k = {})}) INTER
+                           (s UNION i DELETE a i) INTER
+                           (s UNION j DELETE a j)
+                           ==> h i x = h j x) [253]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 3 (REPEAT CONJ_TAC),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,210,237,252;
+                      !g.
+                          (!x i.
+                               (i IN components (u DIFF s) /\
+                                ~(i INTER k = {})) /\
+                               x IN
+                               (s UNION
+                                UNIONS
+                                {c DELETE a c | c IN
+                                                components (u DIFF s) /\
+                                                ~(c INTER k = {})}) INTER
+                               (s UNION i DELETE a i)
+                               ==> g x = h i x)
+                          ==> g continuous_on
+                              s UNION
+                              UNIONS
+                              {c DELETE a c | c IN
+                                              components (u DIFF s) /\
+                                              ~(c INTER k = {})}
+                          ==> (?g.
+                                   g continuous_on u DIFF p /\
+                                   IMAGE g (u DIFF p) SUBSET t /\
+                                   (!x. x IN s ==> g x = f x)) [254]
+                      proof
+                        let g be real^M->real^N;
+                        assume !x i.
+                                   (i IN components (u DIFF s) /\
+                                    ~(i INTER k = {})) /\
+                                   x IN
+                                   (s UNION
+                                    UNIONS
+                                    {c DELETE a c | c IN
+                                                    components
+                                                    (u DIFF s) /\
+                                                    ~(c INTER k = {})}) INTER
+                                   (s UNION i DELETE a i)
+                                   ==> g x = h i x [255];
+                        assume g continuous_on
+                               s UNION
+                               UNIONS
+                               {c DELETE a c | c IN
+                                               components (u DIFF s) /\
+                                               ~(c INTER k = {})} [256];
+                        !c.
+                            c IN components (u DIFF s) /\
+                            ~(c INTER k = {})
+                            ==> open_in (subtopology euclidean u)
+                                (c DELETE a c) [257]
+                        proof
+                          let c be real^M->bool;
+                          c IN components (u DIFF s) /\
+                          ~(c INTER k = {})
+                          ==> open_in (subtopology euclidean u)
+                              (c DELETE a c) [258]
+                          proof
+                            assume c IN components (u DIFF s) /\
+                                   ~(c INTER k = {}) [259];
+                            locally connected u /\
+                            open_in (subtopology euclidean u)
+                            (u DIFF s) [260]
+                              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [OPEN_IN_DIFF; OPEN_IN_REFL]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,259;
+                            ?s'.
+                                locally connected s' /\
+                                open_in (subtopology euclidean s')
+                                (u DIFF s) [261]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "u:real^M->bool")),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,259,260;
+                            locally connected (u DIFF s) [262]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC LOCALLY_OPEN_SUBSET),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,259,261;
+                            locally connected (u DIFF s) /\
+                            c IN components (u DIFF s) [263]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,259,262;
+                            open_in (subtopology euclidean (u DIFF s))
+                            c [264]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC OPEN_IN_COMPONENTS_LOCALLY_CONNECTED),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,259,263;
+                            open_in (subtopology euclidean (u DIFF s))
+                            c /\
+                            open_in (subtopology euclidean u)
+                            (u DIFF s) [265]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [OPEN_IN_DIFF; OPEN_IN_REFL]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,259,264;
+                            ?t.
+                                open_in (subtopology euclidean t) c /\
+                                open_in (subtopology euclidean u) t [266]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "u DIFF s:real^M->bool")),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,259,265;
+                            open_in (subtopology euclidean u) c [267]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC OPEN_IN_TRANS),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,259,266;
+                          qed
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC OPEN_IN_DELETE),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,259,267;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,258;
+                        !s'.
+                            s' IN
+                            {c DELETE a c | c IN components (u DIFF s) /\
+                                            ~(c INTER k = {})}
+                            ==> open_in (subtopology euclidean u) s' [268]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FORALL_IN_GSPEC]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,257;
+                        open_in (subtopology euclidean u)
+                        (UNIONS
+                        {c DELETE a c | c IN components (u DIFF s) /\
+                                        ~(c INTER k = {})}) [269]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC OPEN_IN_UNIONS),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,268;
+                        closed_in (subtopology euclidean u) u /\
+                        open_in (subtopology euclidean u)
+                        (UNIONS
+                        {c DELETE a c | c IN components (u DIFF s) /\
+                                        ~(c INTER k = {})}) [270]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [CLOSED_IN_REFL]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,269;
+                        closed_in (subtopology euclidean u)
+                        (u DIFF
+                         UNIONS
+                         {c DELETE a c | c IN components (u DIFF s) /\
+                                         ~(c INTER k = {})}) [271]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC CLOSED_IN_DIFF),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,270;
+                        (!s'.
+                             s' IN components (u DIFF s) /\
+                             s' INTER k = {}
+                             ==> s' SUBSET u) /\
+                        (!s'.
+                             (?c.
+                                  (c IN components (u DIFF s) /\
+                                   ~(c INTER k = {})) /\
+                                  s' = c DELETE a c)
+                             ==> s' SUBSET u) [272]
+                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (MESON_TAC
+  [IN_COMPONENTS_SUBSET;
+  SET_RULE
+    (parse_term
+       "c SUBSET u DIFF s ==> c DELETE a SUBSET u /\\\n                                                     c SUBSET u")]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255;
+                        UNIONS
+                        {c | c IN components (u DIFF s) /\
+                             c INTER k = {}} SUBSET
+                        u /\
+                        UNIONS
+                        {c DELETE a c | c IN components (u DIFF s) /\
+                                        ~(c INTER k = {})} SUBSET
+                        u [273]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [UNIONS_SUBSET; IN_ELIM_THM]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,272;
+                        (s UNION
+                         UNIONS
+                         {c | c IN components (u DIFF s) /\
+                              c INTER k = {}}) UNION
+                        s UNION
+                        UNIONS
+                        {c DELETE a c | c IN components (u DIFF s) /\
+                                        ~(c INTER k = {})} SUBSET
+                        u [274]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [UNION_SUBSET]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,273;
+                        !s'.
+                            s' IN components (u DIFF s) /\
+                            s' INTER k = {}
+                            ==> s' SUBSET u [275]
+                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (MESON_TAC
+  [IN_COMPONENTS_SUBSET;
+  SET_RULE
+    (parse_term
+       "c SUBSET u DIFF s ==> c DELETE a SUBSET u /\\\n                                                       c SUBSET u")]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255;
+                        UNIONS
+                        {c | c IN components (u DIFF s) /\
+                             c INTER k = {}} SUBSET
+                        u [276]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [UNIONS_SUBSET; IN_ELIM_THM]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,275;
+                        s UNION
+                        UNIONS
+                        {c | c IN components (u DIFF s) /\
+                             c INTER k = {}} SUBSET
+                        u [277]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [UNION_SUBSET]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,276;
+                        !c.
+                            c IN components (u DIFF s) /\
+                            ~(c INTER k = {})
+                            ==> c DELETE a c SUBSET (:real^M) DIFF s [278]
+                        proof
+                          let c be real^M->bool;
+                          ~(c INTER k = {})
+                          ==> c SUBSET u DIFF s
+                          ==> c DELETE a c SUBSET (:real^M) DIFF s [279]
+                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN
+  (CONJUNCTS_THEN2 ((o) MP_TAC (MATCH_MP IN_COMPONENTS_SUBSET)) MP_TAC)),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,279;
+                        UNIONS
+                        {c DELETE a c | c IN components (u DIFF s) /\
+                                        ~(c INTER k = {})} SUBSET
+                        (:real^M) DIFF s [280]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [UNIONS_SUBSET; FORALL_IN_GSPEC]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,278;
+                        s INTER
+                        UNIONS
+                        {c DELETE a c | c IN components (u DIFF s) /\
+                                        ~(c INTER k = {})} =
+                        {} [281]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (SET_RULE (parse_term "t SUBSET UNIV DIFF s ==> s INTER t = {}"))),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,280;
+                        !c.
+                            c IN components (u DIFF s) /\
+                            ~(c INTER k = {})
+                            ==> (!c'.
+                                     c' IN components (u DIFF s) /\
+                                     c' INTER k = {}
+                                     ==> c DELETE a c INTER c' = {}) [282]
+                        proof
+                          let c be real^M->bool;
+                          ~(c INTER k = {})
+                          ==> c IN components (u DIFF s)
+                          ==> (!c'.
+                                   c' IN components (u DIFF s) /\
+                                   c' INTER k = {}
+                                   ==> c DELETE a c INTER c' = {}) [283]
+                          proof
+                            assume ~(c INTER k = {}) [284];
+                            assume c IN components (u DIFF s) [285];
+                            !c'.
+                                c' IN components (u DIFF s) /\
+                                c' INTER k = {}
+                                ==> c DELETE a c INTER c' = {} [286]
+                            proof
+                              let c' be real^M->bool;
+                              c' INTER k = {}
+                              ==> c' IN components (u DIFF s)
+                              ==> c DELETE a c INTER c' = {} [287]
+                              proof
+                                assume c' INTER k = {} [288];
+                                assume c' IN components (u DIFF s) [289];
+                                c' = c
+                                ==> (c IN components (u DIFF s) /\
+                                     c' IN components (u DIFF s)
+                                     ==> (c = c') = ~(c INTER c' = {}))
+                                ==> c DELETE a c INTER c' = {} [290]
+                                proof
+                                  assume c' = c [291];
+                                qed
+                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,285,284,289,288,291;
+                                ~(c' = c)
+                                ==> (c IN components (u DIFF s) /\
+                                     c' IN components (u DIFF s)
+                                     ==> (c = c') = ~(c INTER c' = {}))
+                                ==> c DELETE a c INTER c' = {} [292]
+                                proof
+                                  assume ~(c' = c) [293];
+                                qed
+                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,285,284,289,288,293;
+                                (c IN components (u DIFF s) /\
+                                 c' IN components (u DIFF s)
+                                 ==> (c = c') = ~(c INTER c' = {}))
+                                ==> c DELETE a c INTER c' = {} [294]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "c':real^M->bool = c")),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,285,284,289,288,290,292;
+                              qed
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "(u:real^M->bool) DIFF s";
+     parse_term "c:real^M->bool";
+     parse_term "c':real^M->bool"] COMPONENTS_EQ)),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,285,284,289,288,294;
+                            qed
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,285,284,287;
+                          qed
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "c':real^M->bool")),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,285,284,286;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,283;
+                        UNIONS
+                        {c DELETE a c | c IN components (u DIFF s) /\
+                                        ~(c INTER k = {})} INTER
+                        UNIONS
+                        {c | c IN components (u DIFF s) /\
+                             c INTER k = {}} =
+                        {} [295]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [INTER_UNIONS; EMPTY_UNIONS; FORALL_IN_GSPEC]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,282;
+                        s INTER
+                        UNIONS
+                        {c DELETE a c | c IN components (u DIFF s) /\
+                                        ~(c INTER k = {})} =
+                        {} /\
+                        UNIONS
+                        {c DELETE a c | c IN components (u DIFF s) /\
+                                        ~(c INTER k = {})} INTER
+                        UNIONS
+                        {c | c IN components (u DIFF s) /\
+                             c INTER k = {}} =
+                        {} [296]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,281,295;
+                        UNIONS
+                        {c DELETE a c | c IN components (u DIFF s) /\
+                                        ~(c INTER k = {})} INTER
+                        (s UNION
+                         UNIONS
+                         {c | c IN components (u DIFF s) /\
+                              c INTER k = {}}) =
+                        {} [297]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC
+  [EMPTY_UNION;
+  SET_RULE (parse_term "c INTER (s UNION t) = (s INTER c) UNION (c INTER t)")]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,296;
+                        s UNION
+                        UNIONS
+                        {c | c IN components (u DIFF s) /\
+                             c INTER k = {}} SUBSET
+                        u /\
+                        UNIONS
+                        {c DELETE a c | c IN components (u DIFF s) /\
+                                        ~(c INTER k = {})} INTER
+                        (s UNION
+                         UNIONS
+                         {c | c IN components (u DIFF s) /\
+                              c INTER k = {}}) =
+                        {} [298]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,277,297;
+                        s UNION
+                        UNIONS
+                        {c | c IN components (u DIFF s) /\
+                             c INTER k = {}} =
+                        (u DIFF
+                         UNIONS
+                         {c DELETE a c | c IN components (u DIFF s) /\
+                                         ~(c INTER k = {})}) INTER
+                        ((s UNION
+                          UNIONS
+                          {c | c IN components (u DIFF s) /\
+                               c INTER k = {}}) UNION
+                         UNIONS
+                         {c DELETE a c | c IN components (u DIFF s) /\
+                                         ~(c INTER k = {})}) [299]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (SET_RULE
+     (parse_term
+        "s SUBSET u /\\ t INTER s = {}\n             ==> s = (u DIFF t) INTER (s UNION t)"))),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,298;
+                        s UNION
+                        UNIONS
+                        {c | c IN components (u DIFF s) /\
+                             c INTER k = {}} =
+                        (u DIFF
+                         UNIONS
+                         {c DELETE a c | c IN components (u DIFF s) /\
+                                         ~(c INTER k = {})}) INTER
+                        ((s UNION
+                          UNIONS
+                          {c | c IN components (u DIFF s) /\
+                               c INTER k = {}}) UNION
+                         s UNION
+                         UNIONS
+                         {c DELETE a c | c IN components (u DIFF s) /\
+                                         ~(c INTER k = {})}) [300]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC
+  [SET_RULE
+     (parse_term "(s UNION t) UNION (s UNION u) = (s UNION t) UNION u")]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,299;
+                        closed_in (subtopology euclidean u)
+                        (u DIFF
+                         UNIONS
+                         {c DELETE a c | c IN components (u DIFF s) /\
+                                         ~(c INTER k = {})}) /\
+                        (s UNION
+                         UNIONS
+                         {c | c IN components (u DIFF s) /\
+                              c INTER k = {}}) UNION
+                        s UNION
+                        UNIONS
+                        {c DELETE a c | c IN components (u DIFF s) /\
+                                        ~(c INTER k = {})} SUBSET
+                        u /\
+                        s UNION
+                        UNIONS
+                        {c | c IN components (u DIFF s) /\
+                             c INTER k = {}} =
+                        (u DIFF
+                         UNIONS
+                         {c DELETE a c | c IN components (u DIFF s) /\
+                                         ~(c INTER k = {})}) INTER
+                        ((s UNION
+                          UNIONS
+                          {c | c IN components (u DIFF s) /\
+                               c INTER k = {}}) UNION
+                         s UNION
+                         UNIONS
+                         {c DELETE a c | c IN components (u DIFF s) /\
+                                         ~(c INTER k = {})}) [301]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 3 (REPEAT CONJ_TAC),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,271,274,300;
+                        ?v.
+                            closed_in (subtopology euclidean u) v /\
+                            (s UNION
+                             UNIONS
+                             {c | c IN components (u DIFF s) /\
+                                  c INTER k = {}}) UNION
+                            s UNION
+                            UNIONS
+                            {c DELETE a c | c IN components (u DIFF s) /\
+                                            ~(c INTER k = {})} SUBSET
+                            u /\
+                            s UNION
+                            UNIONS
+                            {c | c IN components (u DIFF s) /\
+                                 c INTER k = {}} =
+                            v INTER
+                            ((s UNION
+                              UNIONS
+                              {c | c IN components (u DIFF s) /\
+                                   c INTER k = {}}) UNION
+                             s UNION
+                             UNIONS
+                             {c DELETE a c | c IN components (u DIFF s) /\
+                                             ~(c INTER k = {})}) [302]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC
+  (parse_term
+     "u DIFF\n                    UNIONS {c DELETE a c |\n                            c IN components ((u:real^M->bool) DIFF s) /\\\n                            ~(c INTER k = {})}")),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,301;
+                        ?u' v.
+                            closed_in (subtopology euclidean u') v /\
+                            (s UNION
+                             UNIONS
+                             {c | c IN components (u DIFF s) /\
+                                  c INTER k = {}}) UNION
+                            s UNION
+                            UNIONS
+                            {c DELETE a c | c IN components (u DIFF s) /\
+                                            ~(c INTER k = {})} SUBSET
+                            u' /\
+                            s UNION
+                            UNIONS
+                            {c | c IN components (u DIFF s) /\
+                                 c INTER k = {}} =
+                            v INTER
+                            ((s UNION
+                              UNIONS
+                              {c | c IN components (u DIFF s) /\
+                                   c INTER k = {}}) UNION
+                             s UNION
+                             UNIONS
+                             {c DELETE a c | c IN components (u DIFF s) /\
+                                             ~(c INTER k = {})}) [303]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "u:real^M->bool")),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,302;
+                        closed_in
+                        (subtopology euclidean
+                        ((s UNION
+                          UNIONS
+                          {c | c IN components (u DIFF s) /\
+                               c INTER k = {}}) UNION
+                         s UNION
+                         UNIONS
+                         {c DELETE a c | c IN components (u DIFF s) /\
+                                         ~(c INTER k = {})}))
+                        (s UNION
+                         UNIONS
+                         {c | c IN components (u DIFF s) /\
+                              c INTER k = {}}) [304]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let lemma0 =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/moretop.ml:2844:15:__miz3_local_145122:0\" in\nMATCH_MP_TAC lemma0"),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,303;
+                        !c.
+                            ~(c INTER k = {})
+                            ==> c IN components (u DIFF s)
+                            ==> closed_in (subtopology euclidean u)
+                                (s UNION c) [305]
+                        proof
+                          let c be real^M->bool;
+                          assume ~(c INTER k = {}) [306];
+                          assume c IN components (u DIFF s) [307];
+                          locally connected u /\
+                          closed_in (subtopology euclidean u) s /\
+                          c IN components (u DIFF s) [308]
+                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,307,306;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC CLOSED_IN_UNION_COMPLEMENT_COMPONENT),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,307,306,308;
+                        !c.
+                            c IN components (u DIFF s) /\
+                            ~(c INTER k = {})
+                            ==> closed_in (subtopology euclidean u)
+                                (s UNION c) [309]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPEAT STRIP_TAC),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,305;
+                        FINITE
+                        (IMAGE (\c. s UNION c)
+                        {c | c IN components (u DIFF s) /\
+                             ~(c INTER k = {})}) /\
+                        (!c.
+                             c IN components (u DIFF s) /\
+                             ~(c INTER k = {})
+                             ==> closed_in (subtopology euclidean u)
+                                 (s UNION c)) [310]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [FINITE_IMAGE]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,309;
+                        FINITE
+                        {s UNION c | c | c IN components (u DIFF s) /\
+                                         ~(c INTER k = {})} /\
+                        (!c.
+                             c IN components (u DIFF s) /\
+                             ~(c INTER k = {})
+                             ==> closed_in (subtopology euclidean u)
+                                 (s UNION c)) [311]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [SIMPLE_IMAGE_GEN]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,310;
+                        FINITE
+                        {s UNION c | c | c IN components (u DIFF s) /\
+                                         ~(c INTER k = {})} /\
+                        (!t.
+                             t IN
+                             {s UNION c | c | c IN
+                                              components (u DIFF s) /\
+                                              ~(c INTER k = {})}
+                             ==> closed_in (subtopology euclidean u) t) [312]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FORALL_IN_GSPEC]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,311;
+                        closed_in (subtopology euclidean u)
+                        (UNIONS
+                        {s UNION c | c | c IN components (u DIFF s) /\
+                                         ~(c INTER k = {})}) [313]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC CLOSED_IN_UNIONS),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,312;
+                        s UNION
+                        {a' | ?c.
+                                  (c IN components (u DIFF s) /\
+                                   ~(c INTER k = {})) /\
+                                  a' IN c DELETE a c} SUBSET
+                        {a | ?c.
+                                 (c IN components (u DIFF s) /\
+                                  ~(c INTER k = {})) /\
+                                 a IN s UNION c} [314]
+                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255;
+                        s UNION
+                        UNIONS
+                        {c DELETE a c | c IN components (u DIFF s) /\
+                                        ~(c INTER k = {})} SUBSET
+                        UNIONS
+                        {s UNION c | c | c IN components (u DIFF s) /\
+                                         ~(c INTER k = {})} [315]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [UNIONS_GSPEC]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,314;
+                        !c.
+                            c IN components (u DIFF s) /\
+                            ~(c INTER k = {})
+                            ==> (!c'.
+                                     c' IN components (u DIFF s) /\
+                                     c' INTER k = {}
+                                     ==> (c DIFF s) INTER
+                                         ((:real^M) DIFF s) INTER
+                                         c' =
+                                         {}) [316]
+                        proof
+                          let c be real^M->bool;
+                          ~(c INTER k = {})
+                          ==> c IN components (u DIFF s)
+                          ==> (!c'.
+                                   c' IN components (u DIFF s) /\
+                                   c' INTER k = {}
+                                   ==> (c DIFF s) INTER
+                                       ((:real^M) DIFF s) INTER
+                                       c' =
+                                       {}) [317]
+                          proof
+                            assume ~(c INTER k = {}) [318];
+                            assume c IN components (u DIFF s) [319];
+                            !c'.
+                                c' IN components (u DIFF s) /\
+                                c' INTER k = {}
+                                ==> (c DIFF s) INTER
+                                    ((:real^M) DIFF s) INTER
+                                    c' =
+                                    {} [320]
+                            proof
+                              let c' be real^M->bool;
+                              c' INTER k = {}
+                              ==> c' IN components (u DIFF s)
+                              ==> (c DIFF s) INTER
+                                  ((:real^M) DIFF s) INTER
+                                  c' =
+                                  {} [321]
+                              proof
+                                assume c' INTER k = {} [322];
+                                assume c' IN components (u DIFF s) [323];
+                                c' = c
+                                ==> (c IN components (u DIFF s) /\
+                                     c' IN components (u DIFF s)
+                                     ==> (c = c') = ~(c INTER c' = {}))
+                                ==> (c DIFF s) INTER
+                                    ((:real^M) DIFF s) INTER
+                                    c' =
+                                    {} [324]
+                                proof
+                                  assume c' = c [325];
+                                qed
+                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,319,318,323,322,325;
+                                ~(c' = c)
+                                ==> (c IN components (u DIFF s) /\
+                                     c' IN components (u DIFF s)
+                                     ==> (c = c') = ~(c INTER c' = {}))
+                                ==> (c DIFF s) INTER
+                                    ((:real^M) DIFF s) INTER
+                                    c' =
+                                    {} [326]
+                                proof
+                                  assume ~(c' = c) [327];
+                                qed
+                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,319,318,323,322,327;
+                                (c IN components (u DIFF s) /\
+                                 c' IN components (u DIFF s)
+                                 ==> (c = c') = ~(c INTER c' = {}))
+                                ==> (c DIFF s) INTER
+                                    ((:real^M) DIFF s) INTER
+                                    c' =
+                                    {} [328]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "c':real^M->bool = c")),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,319,318,323,322,324,326;
+                              qed
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "(u:real^M->bool) DIFF s";
+     parse_term "c:real^M->bool";
+     parse_term "c':real^M->bool"] COMPONENTS_EQ)),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,319,318,323,322,328;
+                            qed
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,319,318,321;
+                          qed
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "c':real^M->bool")),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,319,318,320;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,317;
+                        UNIONS
+                        {x INTER
+                         ((:real^M) DIFF s) INTER
+                         UNIONS
+                         {c | c IN components (u DIFF s) /\
+                              c INTER k = {}} | x | x IN
+                                                    {c DIFF s | c | 
+                                                    c IN
+                                                    components
+                                                    (u DIFF s) /\
+                                                    ~(c INTER k = {})}} =
+                        {} [329]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [EMPTY_UNIONS; FORALL_IN_GSPEC; INTER_UNIONS]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,316;
+                        UNIONS
+                        {c DIFF s | c | c IN components (u DIFF s) /\
+                                        ~(c INTER k = {})} INTER
+                        ((:real^M) DIFF s) INTER
+                        UNIONS
+                        {c | c IN components (u DIFF s) /\
+                             c INTER k = {}} =
+                        {} [330]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [INTER_UNIONS]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,329;
+                        UNIONS
+                        {c DIFF s | c | c IN components (u DIFF s) /\
+                                        ~(c INTER k = {})} INTER
+                        UNIONS
+                        {c | c IN components (u DIFF s) /\
+                             c INTER k = {}} SUBSET
+                        s [331]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC
+  [SET_RULE
+     (parse_term
+        "t INTER u SUBSET s <=> t INTER ((UNIV DIFF s) INTER u) = {}")]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,330;
+                        UNIONS
+                        {((:real^M) DIFF s) INTER (s UNION c) | c | 
+                        c IN components (u DIFF s) /\
+                        ~(c INTER k = {})} INTER
+                        UNIONS
+                        {c | c IN components (u DIFF s) /\
+                             c INTER k = {}} SUBSET
+                        s [332]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC
+  [SET_RULE (parse_term "(UNIV DIFF s) INTER (s UNION c) = c DIFF s")]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,331;
+                        UNIONS
+                        {((:real^M) DIFF s) INTER x | x | x IN
+                                                          {s UNION c | c | 
+                                                          c IN
+                                                          components
+                                                          (u DIFF s) /\
+                                                          ~(c INTER k =
+                                                            {})}} INTER
+                        UNIONS
+                        {c | c IN components (u DIFF s) /\
+                             c INTER k = {}} SUBSET
+                        s [333]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC
+  [SET_RULE (parse_term "{g x | x IN {f y | P y}} = {g(f y) | P y}")]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,332;
+                        (((:real^M) DIFF s) INTER
+                         UNIONS
+                         {s UNION c | c | c IN components (u DIFF s) /\
+                                          ~(c INTER k = {})}) INTER
+                        UNIONS
+                        {c | c IN components (u DIFF s) /\
+                             c INTER k = {}} SUBSET
+                        s [334]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (GEN_REWRITE_TAC ((o) ((o) LAND_CONV LAND_CONV) TOP_DEPTH_CONV) [INTER_UNIONS]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,333;
+                        UNIONS
+                        {s UNION c | c | c IN components (u DIFF s) /\
+                                         ~(c INTER k = {})} INTER
+                        UNIONS
+                        {c | c IN components (u DIFF s) /\
+                             c INTER k = {}} SUBSET
+                        s [335]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (SET_RULE
+     (parse_term
+        "((UNIV DIFF s) INTER t) INTER u SUBSET s\n           ==> t INTER u SUBSET s"))),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,334;
+                        UNIONS
+                        {s UNION c | c | c IN components (u DIFF s) /\
+                                         ~(c INTER k = {})} INTER
+                        (s UNION
+                         UNIONS
+                         {c | c IN components (u DIFF s) /\
+                              c INTER k = {}}) SUBSET
+                        s UNION
+                        UNIONS
+                        {c DELETE a c | c IN components (u DIFF s) /\
+                                        ~(c INTER k = {})} [336]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (SET_RULE
+     (parse_term
+        "u INTER t SUBSET s ==> u INTER (s UNION t) SUBSET s UNION v"))),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,335;
+                        s UNION
+                        UNIONS
+                        {c DELETE a c | c IN components (u DIFF s) /\
+                                        ~(c INTER k = {})} SUBSET
+                        UNIONS
+                        {s UNION c | c | c IN components (u DIFF s) /\
+                                         ~(c INTER k = {})} /\
+                        UNIONS
+                        {s UNION c | c | c IN components (u DIFF s) /\
+                                         ~(c INTER k = {})} INTER
+                        (s UNION
+                         UNIONS
+                         {c | c IN components (u DIFF s) /\
+                              c INTER k = {}}) SUBSET
+                        s UNION
+                        UNIONS
+                        {c DELETE a c | c IN components (u DIFF s) /\
+                                        ~(c INTER k = {})} [337]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,315,336;
+                        s UNION
+                        UNIONS
+                        {c DELETE a c | c IN components (u DIFF s) /\
+                                        ~(c INTER k = {})} =
+                        UNIONS
+                        {s UNION c | c | c IN components (u DIFF s) /\
+                                         ~(c INTER k = {})} INTER
+                        ((s UNION
+                          UNIONS
+                          {c | c IN components (u DIFF s) /\
+                               c INTER k = {}}) UNION
+                         s UNION
+                         UNIONS
+                         {c DELETE a c | c IN components (u DIFF s) /\
+                                         ~(c INTER k = {})}) [338]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (SET_RULE
+     (parse_term
+        "t SUBSET u /\\ u INTER s SUBSET t ==> t = u INTER (s UNION t)"))),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,337;
+                        closed_in (subtopology euclidean u)
+                        (UNIONS
+                        {s UNION c | c | c IN components (u DIFF s) /\
+                                         ~(c INTER k = {})}) /\
+                        (s UNION
+                         UNIONS
+                         {c | c IN components (u DIFF s) /\
+                              c INTER k = {}}) UNION
+                        s UNION
+                        UNIONS
+                        {c DELETE a c | c IN components (u DIFF s) /\
+                                        ~(c INTER k = {})} SUBSET
+                        u /\
+                        s UNION
+                        UNIONS
+                        {c DELETE a c | c IN components (u DIFF s) /\
+                                        ~(c INTER k = {})} =
+                        UNIONS
+                        {s UNION c | c | c IN components (u DIFF s) /\
+                                         ~(c INTER k = {})} INTER
+                        ((s UNION
+                          UNIONS
+                          {c | c IN components (u DIFF s) /\
+                               c INTER k = {}}) UNION
+                         s UNION
+                         UNIONS
+                         {c DELETE a c | c IN components (u DIFF s) /\
+                                         ~(c INTER k = {})}) [339]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 3 (REPEAT CONJ_TAC),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,313,274,338;
+                        ?v.
+                            closed_in (subtopology euclidean u) v /\
+                            (s UNION
+                             UNIONS
+                             {c | c IN components (u DIFF s) /\
+                                  c INTER k = {}}) UNION
+                            s UNION
+                            UNIONS
+                            {c DELETE a c | c IN components (u DIFF s) /\
+                                            ~(c INTER k = {})} SUBSET
+                            u /\
+                            s UNION
+                            UNIONS
+                            {c DELETE a c | c IN components (u DIFF s) /\
+                                            ~(c INTER k = {})} =
+                            v INTER
+                            ((s UNION
+                              UNIONS
+                              {c | c IN components (u DIFF s) /\
+                                   c INTER k = {}}) UNION
+                             s UNION
+                             UNIONS
+                             {c DELETE a c | c IN components (u DIFF s) /\
+                                             ~(c INTER k = {})}) [340]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC
+  (parse_term
+     "UNIONS {s UNION c |c| c IN components ((u:real^M->bool) DIFF s) /\\\n                                ~(c INTER k = {})}")),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,339;
+                        ?u' v.
+                            closed_in (subtopology euclidean u') v /\
+                            (s UNION
+                             UNIONS
+                             {c | c IN components (u DIFF s) /\
+                                  c INTER k = {}}) UNION
+                            s UNION
+                            UNIONS
+                            {c DELETE a c | c IN components (u DIFF s) /\
+                                            ~(c INTER k = {})} SUBSET
+                            u' /\
+                            s UNION
+                            UNIONS
+                            {c DELETE a c | c IN components (u DIFF s) /\
+                                            ~(c INTER k = {})} =
+                            v INTER
+                            ((s UNION
+                              UNIONS
+                              {c | c IN components (u DIFF s) /\
+                                   c INTER k = {}}) UNION
+                             s UNION
+                             UNIONS
+                             {c DELETE a c | c IN components (u DIFF s) /\
+                                             ~(c INTER k = {})}) [341]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "u:real^M->bool")),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,340;
+                        closed_in
+                        (subtopology euclidean
+                        ((s UNION
+                          UNIONS
+                          {c | c IN components (u DIFF s) /\
+                               c INTER k = {}}) UNION
+                         s UNION
+                         UNIONS
+                         {c DELETE a c | c IN components (u DIFF s) /\
+                                         ~(c INTER k = {})}))
+                        (s UNION
+                         UNIONS
+                         {c DELETE a c | c IN components (u DIFF s) /\
+                                         ~(c INTER k = {})}) [342]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let lemma0 =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/moretop.ml:2844:15:__miz3_local_145122:0\" in\nMATCH_MP_TAC lemma0"),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,341;
+                        s SUBSET u DIFF k [343]
+                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),20,29,28,26,25,24,23,22,31,36,35,39,195,208,256,255;
+                        !s'.
+                            s' IN components (u DIFF s) /\
+                            s' INTER k = {}
+                            ==> s' SUBSET u DIFF k [344]
+                        proof
+                          let s' be real^M->bool;
+                          s' INTER k = {}
+                          ==> s' SUBSET u DIFF s
+                          ==> s' SUBSET u DIFF k [345]
+                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),20,29,28,26,25,24,23,22,31,36,35,39,195,208,256,255;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN
+  (CONJUNCTS_THEN2 ((o) MP_TAC (MATCH_MP IN_COMPONENTS_SUBSET)) MP_TAC)),20,29,28,26,25,24,23,22,31,36,35,39,195,208,256,255,345;
+                        UNIONS
+                        {c | c IN components (u DIFF s) /\
+                             c INTER k = {}} SUBSET
+                        u DIFF k [346]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [UNIONS_SUBSET; IN_ELIM_THM]),20,29,28,26,25,24,23,22,31,36,35,39,195,208,256,255,344;
+                        s SUBSET u DIFF k /\
+                        UNIONS
+                        {c | c IN components (u DIFF s) /\
+                             c INTER k = {}} SUBSET
+                        u DIFF k [347]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),20,29,28,26,25,24,23,22,31,36,35,39,195,208,256,255,343,346;
+                        s UNION
+                        UNIONS
+                        {c | c IN components (u DIFF s) /\
+                             c INTER k = {}} SUBSET
+                        u DIFF k [348]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [UNION_SUBSET]),20,29,28,26,25,24,23,22,31,36,35,39,195,208,256,255,347;
+                        f continuous_on
+                        s UNION
+                        UNIONS
+                        {c | c IN components (u DIFF s) /\
+                             c INTER k = {}} [349]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MATCH_MP_TAC (MATCH_MP (REWRITE_RULE [IMP_CONJ] CONTINUOUS_ON_SUBSET)))),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,348;
+                        !x.
+                            x IN
+                            s UNION
+                            UNIONS
+                            {c DELETE a c | c IN components (u DIFF s) /\
+                                            ~(c INTER k = {})} /\
+                            x IN
+                            s UNION
+                            UNIONS
+                            {c | c IN components (u DIFF s) /\
+                                 c INTER k = {}}
+                            ==> f x = g x [350]
+                        proof
+                          let x be real^M;
+                          x IN s
+                          ==> (x IN s \/
+                               x IN
+                               UNIONS
+                               {c DELETE a c | c IN
+                                               components (u DIFF s) /\
+                                               ~(c INTER k = {})}) /\
+                              (x IN s \/
+                               x IN
+                               UNIONS
+                               {c | c IN components (u DIFF s) /\
+                                    c INTER k = {}})
+                          ==> f x = g x [351]
+                          proof
+                            assume x IN s [352];
+                            f x = g x [353]
+                              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,352;
+                          qed
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,352,353;
+                          ~(x IN s)
+                          ==> (x IN s \/
+                               x IN
+                               UNIONS
+                               {c DELETE a c | c IN
+                                               components (u DIFF s) /\
+                                               ~(c INTER k = {})}) /\
+                              (x IN s \/
+                               x IN
+                               UNIONS
+                               {c | c IN components (u DIFF s) /\
+                                    c INTER k = {}})
+                          ==> f x = g x [354]
+                          proof
+                            assume ~(x IN s) [355];
+                            !c' c.
+                                (c' IN components (u DIFF s) /\
+                                 c' INTER k = {}) /\
+                                x IN c'
+                                ==> (c IN components (u DIFF s) /\
+                                     ~(c INTER k = {})) /\
+                                    x IN c /\
+                                    ~(x = a c)
+                                ==> f x = g x [356]
+                            proof
+                              let c' c be real^M->bool;
+                              assume (c' IN components (u DIFF s) /\
+                                      c' INTER k = {}) /\
+                                     x IN c' [357];
+                              assume (c IN components (u DIFF s) /\
+                                      ~(c INTER k = {})) /\
+                                     x IN c /\
+                                     ~(x = a c) [358];
+                              c' = c
+                              ==> (c IN components (u DIFF s) /\
+                                   c' IN components (u DIFF s)
+                                   ==> (c = c') = ~(c INTER c' = {}))
+                              ==> f x = g x [359]
+                              proof
+                                assume c' = c [360];
+                              qed
+                                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,355,358,357,360;
+                              ~(c' = c)
+                              ==> (c IN components (u DIFF s) /\
+                                   c' IN components (u DIFF s)
+                                   ==> (c = c') = ~(c INTER c' = {}))
+                              ==> f x = g x [361]
+                              proof
+                                assume ~(c' = c) [362];
+                              qed
+                                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,355,358,357,362;
+                              (c IN components (u DIFF s) /\
+                               c' IN components (u DIFF s)
+                               ==> (c = c') = ~(c INTER c' = {}))
+                              ==> f x = g x [363]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "c':real^M->bool = c")),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,355,358,357,359,361;
+                            qed
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "(u:real^M->bool) DIFF s";
+     parse_term "c:real^M->bool";
+     parse_term "c':real^M->bool"] COMPONENTS_EQ)),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,355,358,357,363;
+                            (?c.
+                                 (c IN components (u DIFF s) /\
+                                  ~(c INTER k = {})) /\
+                                 x IN c /\
+                                 ~(x = a c)) /\
+                            (?c.
+                                 (c IN components (u DIFF s) /\
+                                  c INTER k = {}) /\
+                                 x IN c)
+                            ==> f x = g x [364]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN
+  (CONJUNCTS_THEN2 (X_CHOOSE_TAC (parse_term "c:real^M->bool"))
+     (X_CHOOSE_TAC (parse_term "c':real^M->bool")))),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,355,356;
+                            x IN
+                            UNIONS
+                            {c DELETE a c | c IN components (u DIFF s) /\
+                                            ~(c INTER k = {})} /\
+                            x IN
+                            UNIONS
+                            {c | c IN components (u DIFF s) /\
+                                 c INTER k = {}}
+                            ==> f x = g x [365]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [UNIONS_GSPEC; IN_ELIM_THM; IN_DELETE]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,355,364;
+                          qed
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,355,365;
+                          (x IN s \/
+                           x IN
+                           UNIONS
+                           {c DELETE a c | c IN components (u DIFF s) /\
+                                           ~(c INTER k = {})}) /\
+                          (x IN s \/
+                           x IN
+                           UNIONS
+                           {c | c IN components (u DIFF s) /\
+                                c INTER k = {}})
+                          ==> f x = g x [366]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "(x:real^M) IN s")),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,351,354;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_UNION]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,366;
+                        !x.
+                            x IN
+                            s UNION
+                            UNIONS
+                            {c | c IN components (u DIFF s) /\
+                                 c INTER k = {}} /\
+                            ~(x IN
+                              s UNION
+                              UNIONS
+                              {c | c IN components (u DIFF s) /\
+                                   c INTER k = {}}) \/
+                            x IN
+                            s UNION
+                            UNIONS
+                            {c DELETE a c | c IN components (u DIFF s) /\
+                                            ~(c INTER k = {})} /\
+                            x IN
+                            s UNION
+                            UNIONS
+                            {c | c IN components (u DIFF s) /\
+                                 c INTER k = {}}
+                            ==> f x = g x [367]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [TAUT (parse_term "p /\\ ~p <=> F")]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,350;
+                        closed_in
+                        (subtopology euclidean
+                        ((s UNION
+                          UNIONS
+                          {c | c IN components (u DIFF s) /\
+                               c INTER k = {}}) UNION
+                         s UNION
+                         UNIONS
+                         {c DELETE a c | c IN components (u DIFF s) /\
+                                         ~(c INTER k = {})}))
+                        (s UNION
+                         UNIONS
+                         {c | c IN components (u DIFF s) /\
+                              c INTER k = {}}) /\
+                        closed_in
+                        (subtopology euclidean
+                        ((s UNION
+                          UNIONS
+                          {c | c IN components (u DIFF s) /\
+                               c INTER k = {}}) UNION
+                         s UNION
+                         UNIONS
+                         {c DELETE a c | c IN components (u DIFF s) /\
+                                         ~(c INTER k = {})}))
+                        (s UNION
+                         UNIONS
+                         {c DELETE a c | c IN components (u DIFF s) /\
+                                         ~(c INTER k = {})}) /\
+                        f continuous_on
+                        s UNION
+                        UNIONS
+                        {c | c IN components (u DIFF s) /\
+                             c INTER k = {}} /\
+                        (!x.
+                             x IN
+                             s UNION
+                             UNIONS
+                             {c | c IN components (u DIFF s) /\
+                                  c INTER k = {}} /\
+                             ~(x IN
+                               s UNION
+                               UNIONS
+                               {c | c IN components (u DIFF s) /\
+                                    c INTER k = {}}) \/
+                             x IN
+                             s UNION
+                             UNIONS
+                             {c DELETE a c | c IN components (u DIFF s) /\
+                                             ~(c INTER k = {})} /\
+                             x IN
+                             s UNION
+                             UNIONS
+                             {c | c IN components (u DIFF s) /\
+                                  c INTER k = {}}
+                             ==> f x = g x) [368]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 4 (REPEAT CONJ_TAC),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,304,342,349,367;
+                        UNIONS (components (u DIFF s)) DIFF p SUBSET
+                        {a | ?c.
+                                 (c IN components (u DIFF s) /\
+                                  c INTER k = {}) /\
+                                 a IN c} UNION
+                        {a' | ?c.
+                                  (c IN components (u DIFF s) /\
+                                   ~(c INTER k = {})) /\
+                                  a' IN c DELETE a c} [369]
+                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255;
+                        UNIONS (components (u DIFF s)) DIFF p SUBSET
+                        UNIONS
+                        {c | c IN components (u DIFF s) /\
+                             c INTER k = {}} UNION
+                        UNIONS
+                        {c DELETE a c | c IN components (u DIFF s) /\
+                                        ~(c INTER k = {})} [370]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [UNIONS_GSPEC]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,369;
+                        u DIFF s DIFF p SUBSET
+                        UNIONS
+                        {c | c IN components (u DIFF s) /\
+                             c INTER k = {}} UNION
+                        UNIONS
+                        {c DELETE a c | c IN components (u DIFF s) /\
+                                        ~(c INTER k = {})} [371]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (GEN_REWRITE_TAC ((o) LAND_CONV LAND_CONV) [UNIONS_COMPONENTS]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,370;
+                        u DIFF p SUBSET
+                        s UNION
+                        UNIONS
+                        {c | c IN components (u DIFF s) /\
+                             c INTER k = {}} UNION
+                        UNIONS
+                        {c DELETE a c | c IN components (u DIFF s) /\
+                                        ~(c INTER k = {})} [372]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (SET_RULE
+     (parse_term
+        "(u DIFF s) DIFF p SUBSET t\n          ==> u DIFF p SUBSET s UNION t"))),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,371;
+                        u DIFF p SUBSET
+                        (s UNION
+                         UNIONS
+                         {c | c IN components (u DIFF s) /\
+                              c INTER k = {}}) UNION
+                        s UNION
+                        UNIONS
+                        {c DELETE a c | c IN components (u DIFF s) /\
+                                        ~(c INTER k = {})} [373]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC
+  [SET_RULE
+     (parse_term "(s UNION t) UNION (s UNION u) = s UNION (t UNION u)")]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,372;
+                        !x.
+                            x IN u /\ ~(x IN p)
+                            ==> (if x IN s \/
+                                    x IN
+                                    UNIONS
+                                    {c | c IN components (u DIFF s) /\
+                                         c INTER k = {}}
+                                 then f x
+                                 else g x) IN
+                                t [374]
+                        proof
+                          let x be real^M;
+                          x IN u /\ ~(x IN p)
+                          ==> (if x IN s \/
+                                  x IN
+                                  UNIONS
+                                  {c | c IN components (u DIFF s) /\
+                                       c INTER k = {}}
+                               then f x
+                               else g x) IN
+                              t [375]
+                          proof
+                            assume x IN u /\ ~(x IN p) [376];
+                            x IN s
+                            ==> (if x IN s \/
+                                    x IN
+                                    UNIONS
+                                    {c | c IN components (u DIFF s) /\
+                                         c INTER k = {}}
+                                 then f x
+                                 else g x) IN
+                                t [377]
+                            proof
+                              assume x IN s [378];
+                            qed
+                              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,376,378;
+                            ~(x IN s)
+                            ==> (if x IN s \/
+                                    x IN
+                                    UNIONS
+                                    {c | c IN components (u DIFF s) /\
+                                         c INTER k = {}}
+                                 then f x
+                                 else g x) IN
+                                t [379]
+                            proof
+                              assume ~(x IN s) [380];
+                              (?t.
+                                   (t IN components (u DIFF s) /\
+                                    t INTER k = {}) /\
+                                   x IN t)
+                              ==> f x IN t [381]
+                              proof
+                                assume ?t.
+                                           (t IN components (u DIFF s) /\
+                                            t INTER k = {}) /\
+                                           x IN t [382];
+                              qed
+                                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,376,380,382;
+                              ~(?t.
+                                    (t IN components (u DIFF s) /\
+                                     t INTER k = {}) /\
+                                    x IN t)
+                              ==> g x IN t [383]
+                              proof
+                                assume ~(?t.
+                                             (t IN
+                                              components (u DIFF s) /\
+                                              t INTER k = {}) /\
+                                             x IN t) [384];
+                                x IN u DIFF s [385]
+                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,376,380,384;
+                                !c.
+                                    x IN c
+                                    ==> c IN components (u DIFF s)
+                                    ==> g x IN t [386]
+                                proof
+                                  let c be real^M->bool;
+                                  assume x IN c [387];
+                                  assume c IN components (u DIFF s) [388];
+                                  ~(c INTER k = {}) ==> g x IN t [389]
+                                  proof
+                                    assume ~(c INTER k = {}) [390];
+                                    (x IN
+                                     (s UNION
+                                      {a' | ?c.
+                                                (c IN
+                                                 components (u DIFF s) /\
+                                                 ~(c INTER k = {})) /\
+                                                a' IN c DELETE a c}) INTER
+                                     (s UNION c DELETE a c)
+                                     ==> g x = h c x)
+                                    ==> g x IN t [391]
+                                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,376,380,388,387,390;
+                                    ((c IN components (u DIFF s) /\
+                                      ~(c INTER k = {})) /\
+                                     x IN
+                                     (s UNION
+                                      UNIONS
+                                      {c DELETE a c | c IN
+                                                      components
+                                                      (u DIFF s) /\
+                                                      ~(c INTER k = {})}) INTER
+                                     (s UNION c DELETE a c)
+                                     ==> g x = h c x)
+                                    ==> g x IN t [392]
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [UNIONS_GSPEC]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,376,380,388,387,390,391;
+                                  qed
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MP_TAC (SPECL [parse_term "x:real^M"; parse_term "c:real^M->bool"]))),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,376,380,388,387,390,392;
+                                  ~((c IN components (u DIFF s) /\
+                                     c INTER k = {}) /\
+                                    x IN c)
+                                  ==> g x IN t [393]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,376,380,388,387,389;
+                                  (!t.
+                                       ~((t IN components (u DIFF s) /\
+                                          t INTER k = {}) /\
+                                         x IN t))
+                                  ==> g x IN t [394]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "c:real^M->bool")))),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,376,380,388,387,393;
+                                qed
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [NOT_EXISTS_THM]))),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,376,380,384,388,387,394;
+                                (?t.
+                                     t IN components (u DIFF s) /\
+                                     x IN t)
+                                ==> g x IN t [395]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "c:real^M->bool") STRIP_ASSUME_TAC)),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,376,380,384,386;
+                                x IN UNIONS (components (u DIFF s))
+                                ==> g x IN t [396]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_UNIONS]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,376,380,384,395;
+                                x IN u DIFF s ==> g x IN t [397]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (GEN_REWRITE_TAC ((o) LAND_CONV RAND_CONV) [UNIONS_COMPONENTS]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,376,380,384,396;
+                              qed
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "x IN ((u:real^M->bool) DIFF s)") MP_TAC),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,376,380,384,385,397;
+                              (if ?t.
+                                      (t IN components (u DIFF s) /\
+                                       t INTER k = {}) /\
+                                      x IN t
+                               then f x
+                               else g x) IN
+                              t [398]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,376,380,381,383;
+                            qed
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [IN_UNIONS; IN_ELIM_THM]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,376,380,398;
+                          qed
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "(x:real^M) IN s")),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,376,377,379;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,375;
+                        IMAGE
+                        (\x.
+                             if x IN s \/
+                                x IN
+                                UNIONS
+                                {c | c IN components (u DIFF s) /\
+                                     c INTER k = {}}
+                             then f x
+                             else g x)
+                        (u DIFF p) SUBSET
+                        t [399]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSET; FORALL_IN_IMAGE; IN_DIFF; IN_UNION; IN_UNIV]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,374;
+                        IMAGE
+                        (\x.
+                             if x IN
+                                s UNION
+                                UNIONS
+                                {c | c IN components (u DIFF s) /\
+                                     c INTER k = {}}
+                             then f x
+                             else g x)
+                        (u DIFF p) SUBSET
+                        t /\
+                        (!x.
+                             x IN s
+                             ==> (if x IN
+                                     s UNION
+                                     UNIONS
+                                     {c | c IN components (u DIFF s) /\
+                                          c INTER k = {}}
+                                  then f x
+                                  else g x) =
+                                 f x) [400]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SIMP_TAC [IN_UNION]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,399;
+                        u DIFF p SUBSET
+                        (s UNION
+                         UNIONS
+                         {c | c IN components (u DIFF s) /\
+                              c INTER k = {}}) UNION
+                        s UNION
+                        UNIONS
+                        {c DELETE a c | c IN components (u DIFF s) /\
+                                        ~(c INTER k = {})} /\
+                        IMAGE
+                        (\x.
+                             if x IN
+                                s UNION
+                                UNIONS
+                                {c | c IN components (u DIFF s) /\
+                                     c INTER k = {}}
+                             then f x
+                             else g x)
+                        (u DIFF p) SUBSET
+                        t /\
+                        (!x.
+                             x IN s
+                             ==> (if x IN
+                                     s UNION
+                                     UNIONS
+                                     {c | c IN components (u DIFF s) /\
+                                          c INTER k = {}}
+                                  then f x
+                                  else g x) =
+                                 f x) [401]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,373,400;
+                        u DIFF p SUBSET
+                        (s UNION
+                         UNIONS
+                         {c | c IN components (u DIFF s) /\
+                              c INTER k = {}}) UNION
+                        s UNION
+                        UNIONS
+                        {c DELETE a c | c IN components (u DIFF s) /\
+                                        ~(c INTER k = {})} /\
+                        IMAGE
+                        (\x.
+                             if x IN
+                                s UNION
+                                UNIONS
+                                {c | c IN components (u DIFF s) /\
+                                     c INTER k = {}}
+                             then f x
+                             else g x)
+                        (u DIFF p) SUBSET
+                        t /\
+                        (!x.
+                             x IN s
+                             ==> (\x.
+                                      if x IN
+                                         s UNION
+                                         UNIONS
+                                         {c | c IN
+                                              components (u DIFF s) /\
+                                              c INTER k = {}}
+                                      then f x
+                                      else g x)
+                                 x =
+                                 f x) [402]
+                          by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [])),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,401;
+                        (\x.
+                             if x IN
+                                s UNION
+                                UNIONS
+                                {c | c IN components (u DIFF s) /\
+                                     c INTER k = {}}
+                             then f x
+                             else g x) continuous_on
+                        (s UNION
+                         UNIONS
+                         {c | c IN components (u DIFF s) /\
+                              c INTER k = {}}) UNION
+                        s UNION
+                        UNIONS
+                        {c DELETE a c | c IN components (u DIFF s) /\
+                                        ~(c INTER k = {})}
+                        ==> (?g.
+                                 g continuous_on u DIFF p /\
+                                 IMAGE g (u DIFF p) SUBSET t /\
+                                 (!x. x IN s ==> g x = f x)) [403]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (MESON [CONTINUOUS_ON_SUBSET]
+     (parse_term
+        "t SUBSET s /\\ P f\n        ==> f continuous_on s ==> ?g. g continuous_on t /\\ P g"))),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,402;
+                        (closed_in
+                         (subtopology euclidean
+                         ((s UNION
+                           UNIONS
+                           {c | c IN components (u DIFF s) /\
+                                c INTER k = {}}) UNION
+                          s UNION
+                          UNIONS
+                          {c DELETE a c | c IN components (u DIFF s) /\
+                                          ~(c INTER k = {})}))
+                         (s UNION
+                          UNIONS
+                          {c | c IN components (u DIFF s) /\
+                               c INTER k = {}}) /\
+                         closed_in
+                         (subtopology euclidean
+                         ((s UNION
+                           UNIONS
+                           {c | c IN components (u DIFF s) /\
+                                c INTER k = {}}) UNION
+                          s UNION
+                          UNIONS
+                          {c DELETE a c | c IN components (u DIFF s) /\
+                                          ~(c INTER k = {})}))
+                         (s UNION
+                          UNIONS
+                          {c DELETE a c | c IN components (u DIFF s) /\
+                                          ~(c INTER k = {})}) /\
+                         f continuous_on
+                         s UNION
+                         UNIONS
+                         {c | c IN components (u DIFF s) /\
+                              c INTER k = {}} /\
+                         (!x.
+                              x IN
+                              s UNION
+                              UNIONS
+                              {c | c IN components (u DIFF s) /\
+                                   c INTER k = {}} /\
+                              ~(x IN
+                                s UNION
+                                UNIONS
+                                {c | c IN components (u DIFF s) /\
+                                     c INTER k = {}}) \/
+                              x IN
+                              s UNION
+                              UNIONS
+                              {c DELETE a c | c IN
+                                              components (u DIFF s) /\
+                                              ~(c INTER k = {})} /\
+                              x IN
+                              s UNION
+                              UNIONS
+                              {c | c IN components (u DIFF s) /\
+                                   c INTER k = {}}
+                              ==> f x = g x)
+                         ==> (\x.
+                                  if x IN
+                                     s UNION
+                                     UNIONS
+                                     {c | c IN components (u DIFF s) /\
+                                          c INTER k = {}}
+                                  then f x
+                                  else g x) continuous_on
+                             (s UNION
+                              UNIONS
+                              {c | c IN components (u DIFF s) /\
+                                   c INTER k = {}}) UNION
+                             s UNION
+                             UNIONS
+                             {c DELETE a c | c IN components (u DIFF s) /\
+                                             ~(c INTER k = {})})
+                        ==> (?g.
+                                 g continuous_on u DIFF p /\
+                                 IMAGE g (u DIFF p) SUBSET t /\
+                                 (!x. x IN s ==> g x = f x)) [404]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,368,403;
+                        (closed_in
+                         (subtopology euclidean
+                         ((s UNION
+                           UNIONS
+                           {c | c IN components (u DIFF s) /\
+                                c INTER k = {}}) UNION
+                          s UNION
+                          UNIONS
+                          {c DELETE a c | c IN components (u DIFF s) /\
+                                          ~(c INTER k = {})}))
+                         (s UNION
+                          UNIONS
+                          {c | c IN components (u DIFF s) /\
+                               c INTER k = {}}) /\
+                         closed_in
+                         (subtopology euclidean
+                         ((s UNION
+                           UNIONS
+                           {c | c IN components (u DIFF s) /\
+                                c INTER k = {}}) UNION
+                          s UNION
+                          UNIONS
+                          {c DELETE a c | c IN components (u DIFF s) /\
+                                          ~(c INTER k = {})}))
+                         (s UNION
+                          UNIONS
+                          {c DELETE a c | c IN components (u DIFF s) /\
+                                          ~(c INTER k = {})}) /\
+                         f continuous_on
+                         s UNION
+                         UNIONS
+                         {c | c IN components (u DIFF s) /\
+                              c INTER k = {}} /\
+                         g continuous_on
+                         s UNION
+                         UNIONS
+                         {c DELETE a c | c IN components (u DIFF s) /\
+                                         ~(c INTER k = {})} /\
+                         (!x.
+                              x IN
+                              s UNION
+                              UNIONS
+                              {c | c IN components (u DIFF s) /\
+                                   c INTER k = {}} /\
+                              ~(\x.
+                                    x IN
+                                    s UNION
+                                    UNIONS
+                                    {c | c IN components (u DIFF s) /\
+                                         c INTER k = {}})
+                               x \/
+                              x IN
+                              s UNION
+                              UNIONS
+                              {c DELETE a c | c IN
+                                              components (u DIFF s) /\
+                                              ~(c INTER k = {})} /\
+                              (\x.
+                                   x IN
+                                   s UNION
+                                   UNIONS
+                                   {c | c IN components (u DIFF s) /\
+                                        c INTER k = {}})
+                              x
+                              ==> f x = g x)
+                         ==> (\x.
+                                  if (\x.
+                                          x IN
+                                          s UNION
+                                          UNIONS
+                                          {c | c IN
+                                               components (u DIFF s) /\
+                                               c INTER k = {}})
+                                     x
+                                  then f x
+                                  else g x) continuous_on
+                             (s UNION
+                              UNIONS
+                              {c | c IN components (u DIFF s) /\
+                                   c INTER k = {}}) UNION
+                             s UNION
+                             UNIONS
+                             {c DELETE a c | c IN components (u DIFF s) /\
+                                             ~(c INTER k = {})})
+                        ==> (?g.
+                                 g continuous_on u DIFF p /\
+                                 IMAGE g (u DIFF p) SUBSET t /\
+                                 (!x. x IN s ==> g x = f x)) [405]
+                          by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [])),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,404;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term
+        "\\x. x IN s UNION\n                        UNIONS {c | c IN components((u:real^M->bool) DIFF s) /\\\n                                    c INTER k = {}}";
+     parse_term "f:real^M->real^N";
+     parse_term "g:real^M->real^N";
+     parse_term
+       "s UNION\n               UNIONS {c | c IN components((u:real^M->bool) DIFF s) /\\\n                           c INTER k = {}}";
+     parse_term
+       "s UNION\n               UNIONS { c DELETE (a c) |\n                        c IN components((u:real^M->bool) DIFF s) /\\\n                        ~(c INTER k = {})}"]
+     CONTINUOUS_ON_CASES_LOCAL)),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,256,255,405;
+                      (?g.
+                           g continuous_on
+                           s UNION
+                           UNIONS
+                           {c DELETE a c | c IN components (u DIFF s) /\
+                                           ~(c INTER k = {})} /\
+                           (!x i.
+                                (i IN components (u DIFF s) /\
+                                 ~(i INTER k = {})) /\
+                                x IN
+                                (s UNION
+                                 UNIONS
+                                 {c DELETE a c | c IN
+                                                 components (u DIFF s) /\
+                                                 ~(c INTER k = {})}) INTER
+                                (s UNION i DELETE a i)
+                                ==> g x = h i x))
+                      ==> (?g.
+                               g continuous_on u DIFF p /\
+                               IMAGE g (u DIFF p) SUBSET t /\
+                               (!x. x IN s ==> g x = f x)) [406]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "g:real^M->real^N") STRIP_ASSUME_TAC)),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,254;
+                      (s UNION
+                       UNIONS
+                       {c DELETE a c | c IN components (u DIFF s) /\
+                                       ~(c INTER k = {})} SUBSET
+                       UNIONS
+                       {s UNION i DELETE a i | i | i IN
+                                                   components
+                                                   (u DIFF s) /\
+                                                   ~(i INTER k = {})} /\
+                       (!i.
+                            i IN components (u DIFF s) /\
+                            ~(i INTER k = {})
+                            ==> closed_in
+                                (subtopology euclidean
+                                (s UNION
+                                 UNIONS
+                                 {c DELETE a c | c IN
+                                                 components (u DIFF s) /\
+                                                 ~(c INTER k = {})}))
+                                (s UNION i DELETE a i) /\
+                                h i continuous_on s UNION i DELETE a i) /\
+                       (!i j x.
+                            (i IN components (u DIFF s) /\
+                             ~(i INTER k = {})) /\
+                            (j IN components (u DIFF s) /\
+                             ~(j INTER k = {})) /\
+                            x IN
+                            (s UNION
+                             UNIONS
+                             {c DELETE a c | c IN components (u DIFF s) /\
+                                             ~(c INTER k = {})}) INTER
+                            (s UNION i DELETE a i) INTER
+                            (s UNION j DELETE a j)
+                            ==> h i x = h j x)
+                       ==> (?g.
+                                g continuous_on
+                                s UNION
+                                UNIONS
+                                {c DELETE a c | c IN
+                                                components (u DIFF s) /\
+                                                ~(c INTER k = {})} /\
+                                (!x i.
+                                     (i IN components (u DIFF s) /\
+                                      ~(i INTER k = {})) /\
+                                     x IN
+                                     (s UNION
+                                      UNIONS
+                                      {c DELETE a c | c IN
+                                                      components
+                                                      (u DIFF s) /\
+                                                      ~(c INTER k = {})}) INTER
+                                     (s UNION i DELETE a i)
+                                     ==> g x = h i x)))
+                      ==> (?g.
+                               g continuous_on u DIFF p /\
+                               IMAGE g (u DIFF p) SUBSET t /\
+                               (!x. x IN s ==> g x = f x)) [407]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,253,406;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [IN_ELIM_THM; SUBSET_UNIV]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,208,407;
+                    (FINITE
+                     {c | c IN components (u DIFF s) /\
+                          ~(c INTER k = {})} /\
+                     s UNION
+                     UNIONS
+                     {c DELETE a c | c IN components (u DIFF s) /\
+                                     ~(c INTER k = {})} SUBSET
+                     UNIONS
+                     {s UNION i DELETE a i | i | i IN
+                                                 {c | c IN
+                                                      components
+                                                      (u DIFF s) /\
+                                                      ~(c INTER k = {})}} /\
+                     (!i.
+                          i IN
+                          {c | c IN components (u DIFF s) /\
+                               ~(c INTER k = {})}
+                          ==> closed_in
+                              (subtopology euclidean
+                              (s UNION
+                               UNIONS
+                               {c DELETE a c | c IN
+                                               components (u DIFF s) /\
+                                               ~(c INTER k = {})}))
+                              (s UNION i DELETE a i) /\
+                              h i continuous_on s UNION i DELETE a i) /\
+                     (!i j x.
+                          i IN
+                          {c | c IN components (u DIFF s) /\
+                               ~(c INTER k = {})} /\
+                          j IN
+                          {c | c IN components (u DIFF s) /\
+                               ~(c INTER k = {})} /\
+                          x IN
+                          (s UNION
+                           UNIONS
+                           {c DELETE a c | c IN components (u DIFF s) /\
+                                           ~(c INTER k = {})}) INTER
+                          (s UNION i DELETE a i) INTER
+                          (s UNION j DELETE a j)
+                          ==> h i x = h j x)
+                     ==> (?g.
+                              g continuous_on
+                              s UNION
+                              UNIONS
+                              {c DELETE a c | c IN
+                                              components (u DIFF s) /\
+                                              ~(c INTER k = {})} /\
+                              (!x i.
+                                   i IN
+                                   {c | c IN components (u DIFF s) /\
+                                        ~(c INTER k = {})} /\
+                                   x IN
+                                   (s UNION
+                                    UNIONS
+                                    {c DELETE a c | c IN
+                                                    components
+                                                    (u DIFF s) /\
+                                                    ~(c INTER k = {})}) INTER
+                                   (s UNION i DELETE a i)
+                                   ==> g x = h i x)))
+                    ==> (?g.
+                             g continuous_on u DIFF p /\
+                             IMAGE g (u DIFF p) SUBSET t /\
+                             (!x. x IN s ==> g x = f x)) [408] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "FINITE {c | c IN components((u:real^M->bool) DIFF s) /\\\n                  ~(c INTER k = {})}")
+  ASSUME_TAC),20,29,28,27,26,25,24,23,22,31,36,35,39,195,206,207;
+                    (FINITE
+                     {c | c IN components (u DIFF s) /\
+                          ~(c INTER k = {})} /\
+                     s UNION
+                     UNIONS
+                     {c DELETE a c | c IN components (u DIFF s) /\
+                                     ~(c INTER k = {})} SUBSET
+                     UNIONS
+                     {s UNION i DELETE a i | i | i IN
+                                                 {c | c IN
+                                                      components
+                                                      (u DIFF s) /\
+                                                      ~(c INTER k = {})}} /\
+                     (!i.
+                          i IN
+                          {c | c IN components (u DIFF s) /\
+                               ~(c INTER k = {})}
+                          ==> ~(closed_in
+                                (subtopology euclidean
+                                (s UNION
+                                 UNIONS
+                                 {c DELETE a c | c IN
+                                                 components (u DIFF s) /\
+                                                 ~(c INTER k = {})}))
+                                (s UNION i DELETE a i)
+                                ==> ~(h i continuous_on
+                                      s UNION i DELETE a i))) /\
+                     (!i j x.
+                          i IN
+                          {c | c IN components (u DIFF s) /\
+                               ~(c INTER k = {})} /\
+                          j IN
+                          {c | c IN components (u DIFF s) /\
+                               ~(c INTER k = {})} /\
+                          x IN
+                          (s UNION
+                           UNIONS
+                           {c DELETE a c | c IN components (u DIFF s) /\
+                                           ~(c INTER k = {})}) INTER
+                          (s UNION i DELETE a i) INTER
+                          (s UNION j DELETE a j)
+                          ==> h i x = h j x)
+                     ==> (?g.
+                              g continuous_on
+                              s UNION
+                              UNIONS
+                              {c DELETE a c | c IN
+                                              components (u DIFF s) /\
+                                              ~(c INTER k = {})} /\
+                              (!x i.
+                                   i IN
+                                   {c | c IN components (u DIFF s) /\
+                                        ~(c INTER k = {})} /\
+                                   x IN
+                                   (s UNION
+                                    UNIONS
+                                    {c DELETE a c | c IN
+                                                    components
+                                                    (u DIFF s) /\
+                                                    ~(c INTER k = {})}) INTER
+                                   (s UNION i DELETE a i)
+                                   ==> g x = h i x)))
+                    ==> (?g.
+                             g continuous_on u DIFF p /\
+                             IMAGE g (u DIFF p) SUBSET t /\
+                             (!x. x IN s ==> g x = f x)) [409]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [NOT_IMP]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,408;
+                    (FINITE
+                     {c | c IN components (u DIFF s) /\
+                          ~(c INTER k = {})} /\
+                     s UNION
+                     UNIONS
+                     {c DELETE a c | c IN components (u DIFF s) /\
+                                     ~(c INTER k = {})} SUBSET
+                     UNIONS
+                     {s UNION i DELETE a i | i | i IN
+                                                 {c | c IN
+                                                      components
+                                                      (u DIFF s) /\
+                                                      ~(c INTER k = {})}} /\
+                     (!i.
+                          i IN
+                          {c | c IN components (u DIFF s) /\
+                               ~(c INTER k = {})}
+                          ==> ~(closed_in
+                                (subtopology euclidean
+                                (s UNION
+                                 UNIONS
+                                 {c DELETE a c | c IN
+                                                 components (u DIFF s) /\
+                                                 ~(c INTER k = {})}))
+                                (s UNION i DELETE a i)
+                                ==> ~(h i continuous_on
+                                      (s UNION
+                                       UNIONS
+                                       {c DELETE a c | c IN
+                                                       components
+                                                       (u DIFF s) /\
+                                                       ~(c INTER k =
+                                                         {})}) INTER
+                                      (s UNION i DELETE a i)))) /\
+                     (!i j x.
+                          i IN
+                          {c | c IN components (u DIFF s) /\
+                               ~(c INTER k = {})} /\
+                          j IN
+                          {c | c IN components (u DIFF s) /\
+                               ~(c INTER k = {})} /\
+                          x IN
+                          (s UNION
+                           UNIONS
+                           {c DELETE a c | c IN components (u DIFF s) /\
+                                           ~(c INTER k = {})}) INTER
+                          (s UNION i DELETE a i) INTER
+                          (s UNION j DELETE a j)
+                          ==> h i x = h j x)
+                     ==> (?g.
+                              g continuous_on
+                              s UNION
+                              UNIONS
+                              {c DELETE a c | c IN
+                                              components (u DIFF s) /\
+                                              ~(c INTER k = {})} /\
+                              (!x i.
+                                   i IN
+                                   {c | c IN components (u DIFF s) /\
+                                        ~(c INTER k = {})} /\
+                                   x IN
+                                   (s UNION
+                                    UNIONS
+                                    {c DELETE a c | c IN
+                                                    components
+                                                    (u DIFF s) /\
+                                                    ~(c INTER k = {})}) INTER
+                                   (s UNION i DELETE a i)
+                                   ==> g x = h i x)))
+                    ==> (?g.
+                             g continuous_on u DIFF p /\
+                             IMAGE g (u DIFF p) SUBSET t /\
+                             (!x. x IN s ==> g x = f x)) [410]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SIMP_TAC
+  [ISPEC (parse_term "euclidean") CLOSED_IN_IMP_SUBSET;
+  SET_RULE (parse_term "s SUBSET u ==> u INTER s = s")]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,409;
+                    (FINITE
+                     {c | c IN components (u DIFF s) /\
+                          ~(c INTER k = {})} /\
+                     s UNION
+                     UNIONS
+                     {c DELETE a c | c IN components (u DIFF s) /\
+                                     ~(c INTER k = {})} SUBSET
+                     UNIONS
+                     {s UNION i DELETE a i | i | i IN
+                                                 {c | c IN
+                                                      components
+                                                      (u DIFF s) /\
+                                                      ~(c INTER k = {})}} /\
+                     (!i.
+                          i IN
+                          {c | c IN components (u DIFF s) /\
+                               ~(c INTER k = {})}
+                          ==> closed_in
+                              (subtopology euclidean
+                              (s UNION
+                               UNIONS
+                               {c DELETE a c | c IN
+                                               components (u DIFF s) /\
+                                               ~(c INTER k = {})}))
+                              (s UNION i DELETE a i) /\
+                              h i continuous_on
+                              (s UNION
+                               UNIONS
+                               {c DELETE a c | c IN
+                                               components (u DIFF s) /\
+                                               ~(c INTER k = {})}) INTER
+                              (s UNION i DELETE a i)) /\
+                     (!i j x.
+                          i IN
+                          {c | c IN components (u DIFF s) /\
+                               ~(c INTER k = {})} /\
+                          j IN
+                          {c | c IN components (u DIFF s) /\
+                               ~(c INTER k = {})} /\
+                          x IN
+                          (s UNION
+                           UNIONS
+                           {c DELETE a c | c IN components (u DIFF s) /\
+                                           ~(c INTER k = {})}) INTER
+                          (s UNION i DELETE a i) INTER
+                          (s UNION j DELETE a j)
+                          ==> h i x = h j x)
+                     ==> (?g.
+                              g continuous_on
+                              s UNION
+                              UNIONS
+                              {c DELETE a c | c IN
+                                              components (u DIFF s) /\
+                                              ~(c INTER k = {})} /\
+                              (!x i.
+                                   i IN
+                                   {c | c IN components (u DIFF s) /\
+                                        ~(c INTER k = {})} /\
+                                   x IN
+                                   (s UNION
+                                    UNIONS
+                                    {c DELETE a c | c IN
+                                                    components
+                                                    (u DIFF s) /\
+                                                    ~(c INTER k = {})}) INTER
+                                   (s UNION i DELETE a i)
+                                   ==> g x = h i x)))
+                    ==> (?g.
+                             g continuous_on u DIFF p /\
+                             IMAGE g (u DIFF p) SUBSET t /\
+                             (!x. x IN s ==> g x = f x)) [411]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC
+  [TAUT (parse_term "closed_in a b /\\ c <=> ~(closed_in a b ==> ~c)")]),20,29,28,27,26,25,24,23,22,31,36,35,39,195,410;
+                    (FINITE
+                     {c | c IN components (u DIFF s) /\
+                          ~(c INTER k = {})} /\
+                     topspace
+                     (subtopology euclidean
+                     (s UNION
+                      UNIONS
+                      {c DELETE a c | c IN components (u DIFF s) /\
+                                      ~(c INTER k = {})})) SUBSET
+                     UNIONS
+                     {(\c. s UNION c DELETE a c) i | i | i IN
+                                                         {c | c IN
+                                                              components
+                                                              (u DIFF
+                                                              s) /\
+                                                              ~
+                                                              (c INTER
+                                                              k =
+                                                              {})}} /\
+                     (!i.
+                          i IN
+                          {c | c IN components (u DIFF s) /\
+                               ~(c INTER k = {})}
+                          ==> closed_in
+                              (subtopology euclidean
+                              (s UNION
+                               UNIONS
+                               {c DELETE a c | c IN
+                                               components (u DIFF s) /\
+                                               ~(c INTER k = {})}))
+                              ((\c. s UNION c DELETE a c) i) /\
+                              continuous_map
+                              (subtopology
+                               (subtopology euclidean
+                               (s UNION
+                                UNIONS
+                                {c DELETE a c | c IN
+                                                components (u DIFF s) /\
+                                                ~(c INTER k = {})}))
+                               ((\c. s UNION c DELETE a c) i),
+                               euclidean)
+                              (h i)) /\
+                     (!i j x.
+                          i IN
+                          {c | c IN components (u DIFF s) /\
+                               ~(c INTER k = {})} /\
+                          j IN
+                          {c | c IN components (u DIFF s) /\
+                               ~(c INTER k = {})} /\
+                          x IN
+                          topspace
+                          (subtopology euclidean
+                          (s UNION
+                           UNIONS
+                           {c DELETE a c | c IN components (u DIFF s) /\
+                                           ~(c INTER k = {})})) INTER
+                          (\c. s UNION c DELETE a c) i INTER
+                          (\c. s UNION c DELETE a c) j
+                          ==> h i x = h j x)
+                     ==> (?g.
+                              continuous_map
+                              (subtopology euclidean
+                               (s UNION
+                                UNIONS
+                                {c DELETE a c | c IN
+                                                components (u DIFF s) /\
+                                                ~(c INTER k = {})}),
+                               euclidean)
+                              g /\
+                              (!x i.
+                                   i IN
+                                   {c | c IN components (u DIFF s) /\
+                                        ~(c INTER k = {})} /\
+                                   x IN
+                                   topspace
+                                   (subtopology euclidean
+                                   (s UNION
+                                    UNIONS
+                                    {c DELETE a c | c IN
+                                                    components
+                                                    (u DIFF s) /\
+                                                    ~(c INTER k = {})})) INTER
+                                   (\c. s UNION c DELETE a c) i
+                                   ==> g x = h i x)))
+                    ==> (?g.
+                             g continuous_on u DIFF p /\
+                             IMAGE g (u DIFF p) SUBSET t /\
+                             (!x. x IN s ==> g x = f x)) [412]
+                      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC
+  [CONTINUOUS_MAP_EUCLIDEAN;
+  TOPSPACE_EUCLIDEAN_SUBTOPOLOGY;
+  SUBTOPOLOGY_SUBTOPOLOGY])),20,29,28,27,26,25,24,23,22,31,36,35,39,195,411;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term
+        "subtopology euclidean\n        (s UNION UNIONS\n         { c DELETE (a c) |\n           c IN components ((u:real^M->bool) DIFF s) /\\ ~(c INTER k = {})})";
+     parse_term "euclidean:(real^N)topology";
+     parse_term "h:(real^M->bool)->real^M->real^N";
+     parse_term "\\c:real^M->bool. s UNION (c DELETE (a c))";
+     parse_term
+       "{c | c IN components ((u:real^M->bool) DIFF s) /\\ ~(c INTER k = {})}"]
+     PASTING_LEMMA_EXISTS_CLOSED)),20,29,28,27,26,25,24,23,22,31,36,35,39,195,412;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),20,29,28,27,26,25,24,23,22,31,36,35,39,194;
+                !a g.
+                    (!c.
+                         c IN components (u DIFF s) /\
+                         ~(c INTER k = {})
+                         ==> a c IN c /\
+                             a c IN p /\
+                             g c continuous_on s UNION c DELETE a c /\
+                             IMAGE (g c) (s UNION c DELETE a c) SUBSET
+                             t /\
+                             (!x. x IN s ==> g c x = f x))
+                    ==> (?g.
+                             g continuous_on u DIFF p /\
+                             IMAGE g (u DIFF p) SUBSET t /\
+                             (!x. x IN s ==> g x = f x)) [413]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY X_GEN_TAC
+  [parse_term "a:(real^M->bool)->real^M";
+  parse_term "h:(real^M->bool)->real^M->real^N"]),20,29,28,27,26,25,24,23,22,31,36,35,39,193;
+                (!c.
+                     ?a g.
+                         c IN components (u DIFF s) /\
+                         ~(c INTER k = {})
+                         ==> a IN c /\
+                             a IN p /\
+                             g continuous_on s UNION c DELETE a /\
+                             IMAGE g (s UNION c DELETE a) SUBSET t /\
+                             (!x. x IN s ==> g x = f x))
+                ==> (?g.
+                         g continuous_on u DIFF p /\
+                         IMAGE g (u DIFF p) SUBSET t /\
+                         (!x. x IN s ==> g x = f x)) [414]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SKOLEM_THM; LEFT_IMP_EXISTS_THM]),20,29,28,27,26,25,24,23,22,31,36,35,39,413;
+                (!c.
+                     c IN components (u DIFF s) /\ ~(c INTER k = {})
+                     ==> (?a g.
+                              a IN c /\
+                              a IN p /\
+                              g continuous_on s UNION c DELETE a /\
+                              IMAGE g (s UNION c DELETE a) SUBSET t /\
+                              (!x. x IN s ==> g x = f x)))
+                ==> (?g.
+                         g continuous_on u DIFF p /\
+                         IMAGE g (u DIFF p) SUBSET t /\
+                         (!x. x IN s ==> g x = f x)) [415]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (GEN_REWRITE_TAC ((o) LAND_CONV TOP_DEPTH_CONV) [RIGHT_IMP_EXISTS_THM]),20,29,28,27,26,25,24,23,22,31,36,35,39,414;
+              qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "!c. c IN components ((u:real^M->bool) DIFF s) /\\ ~(c INTER k = {})\n          ==> ?a g. a IN c /\\ a IN p /\\\n                    g continuous_on (s UNION (c DELETE a)) /\\\n                    IMAGE g (s UNION (c DELETE a)) SUBSET t /\\\n                    !x. x IN s ==> g x = (f:real^M->real^N) x")
+  MP_TAC),20,29,28,27,26,25,24,23,22,31,36,35,39,40,415;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "locally connected (u:real^M->bool)") ASSUME_TAC),20,29,28,27,26,25,24,23,22,31,36,35,37,38;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),20,29,28,27,26,25,24,23,22,31,34;
+          !x.
+              x IN components (u DIFF s) /\ ~(x INTER k = {})
+              ==> (?g.
+                       g continuous_on u DIFF p /\
+                       IMAGE g (u DIFF p) SUBSET t /\
+                       (!x. x IN s ==> g x = f x)) [416]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "co:real^M->bool")),20,29,28,27,26,25,24,23,22,31,33;
+          ~(!x. x IN components (u DIFF s) ==> x INTER k = {})
+          ==> (?g.
+                   g continuous_on u DIFF p /\
+                   IMAGE g (u DIFF p) SUBSET t /\
+                   (!x. x IN s ==> g x = f x)) [417]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [NOT_FORALL_THM; NOT_IMP; LEFT_IMP_EXISTS_THM]),20,29,28,27,26,25,24,23,22,31,416;
+          ~(UNIONS (components (u DIFF s)) INTER k = {})
+          ==> (?g.
+                   g continuous_on u DIFF p /\
+                   IMAGE g (u DIFF p) SUBSET t /\
+                   (!x. x IN s ==> g x = f x)) [418]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [INTER_UNIONS; EMPTY_UNIONS; FORALL_IN_GSPEC]),20,29,28,27,26,25,24,23,22,31,417;
+          ~((u DIFF s) INTER k = {})
+          ==> (?g.
+                   g continuous_on u DIFF p /\
+                   IMAGE g (u DIFF p) SUBSET t /\
+                   (!x. x IN s ==> g x = f x)) [419] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (GEN_REWRITE_TAC ((o) ((o) ((o) LAND_CONV RAND_CONV) LAND_CONV) LAND_CONV)
+  [UNIONS_COMPONENTS]),20,29,28,27,26,25,24,23,22,31,418;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "~(((u:real^M->bool) DIFF s) INTER k = {})") MP_TAC),20,29,28,27,26,25,24,23,22,31,32,419;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP CLOSED_IN_IMP_SUBSET))),20,29,28,27,26,25,24,23,22,30;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (STRIP_TAC),20,21;
+  qed
+    by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "k:real^M->bool = {}")),3,19;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+|miz})) in
+  let lemma3 = Miz3_inline.prove
    (`!f:real^M->real^N s t u p.
           compact s /\ convex u /\ bounded u /\
           affine t /\ aff_dim t <= aff_dim u /\ s SUBSET t /\
@@ -28499,57 +32408,493 @@ let EXTEND_MAP_AFFINE_TO_SPHERE_COFINITE_GEN = prove
                     g continuous_on (t DIFF k) /\
                     IMAGE g (t DIFF k) SUBSET relative_frontier u /\
                     !x. x IN s ==> g x = f x`,
-    REPEAT STRIP_TAC THEN
-    MP_TAC(ISPECL [`f:real^M->real^N`; `s:real^M->bool`;
-                   `t:real^M->bool`; `u:real^N->bool`]
-          EXTEND_MAP_AFFINE_TO_SPHERE_COFINITE_SIMPLE) THEN
-    ASM_REWRITE_TAC[LEFT_IMP_EXISTS_THM] THEN
-    MAP_EVERY X_GEN_TAC [`k:real^M->bool`; `g:real^M->real^N`] THEN
-    STRIP_TAC THEN
-    SUBGOAL_THEN
-     `!x. ?y. x IN k
-              ==> ?c. c IN components (t DIFF s:real^M->bool) /\
-                      x IN c /\ y IN c /\ y IN p`
-    MP_TAC THENL
-     [X_GEN_TAC `x:real^M` THEN REWRITE_TAC[RIGHT_EXISTS_IMP_THM] THEN
-      DISCH_TAC THEN
-      SUBGOAL_THEN `(x:real^M) IN (t DIFF s)` MP_TAC THENL
-       [ASM SET_TAC[]; ALL_TAC] THEN
-      GEN_REWRITE_TAC (LAND_CONV o RAND_CONV) [UNIONS_COMPONENTS] THEN
-      ONCE_REWRITE_TAC[SWAP_EXISTS_THM] THEN
-      REWRITE_TAC[IN_UNIONS; RIGHT_EXISTS_AND_THM] THEN
-      MATCH_MP_TAC MONO_EXISTS THEN ASM SET_TAC[];
-      REWRITE_TAC[SKOLEM_THM] THEN
-      DISCH_THEN(X_CHOOSE_THEN `h:real^M->real^M` (LABEL_TAC "*"))] THEN
-    EXISTS_TAC `IMAGE (h:real^M->real^M) k` THEN
-    MP_TAC(ISPECL
-     [`g:real^M->real^N`; `s:real^M->bool`;
-      `relative_frontier u:real^N->bool`; `k:real^M->bool`;
-      `IMAGE (h:real^M->real^M) k`; `t:real^M->bool`] lemma2) THEN
-    ASM_SIMP_TAC[AFFINE_AFFINE_HULL; FINITE_IMAGE] THEN ANTS_TAC THENL
-     [CONJ_TAC THENL
-       [X_GEN_TAC `c:real^M->bool` THEN STRIP_TAC THEN
-        FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [GSYM MEMBER_NOT_EMPTY]) THEN
-        ONCE_REWRITE_TAC[INTER_COMM] THEN
-        REWRITE_TAC[GSYM MEMBER_NOT_EMPTY; EXISTS_IN_IMAGE; IN_INTER] THEN
-        MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `x:real^M` THEN
-        STRIP_TAC THEN REMOVE_THEN "*" (MP_TAC o SPEC `x:real^M`) THEN
-        ASM_REWRITE_TAC[LEFT_IMP_EXISTS_THM] THEN
-        X_GEN_TAC `c':real^M->bool` THEN STRIP_TAC THEN
-        MP_TAC(ISPECL [`(t:real^M->bool) DIFF s`;
-                       `c:real^M->bool`; `c':real^M->bool`]
-          COMPONENTS_EQ) THEN
-        ASM_CASES_TAC `c':real^M->bool = c` THENL [ALL_TAC; ASM SET_TAC[]] THEN
-        ASM_REWRITE_TAC[] THEN ASM SET_TAC[];
-        MATCH_MP_TAC CLOSED_IN_SUBSET_TRANS THEN
-        EXISTS_TAC `(:real^M)` THEN
-        ASM_REWRITE_TAC[SUBTOPOLOGY_UNIV; GSYM CLOSED_IN] THEN
-        ASM_SIMP_TAC[COMPACT_IMP_CLOSED; SUBSET_UNIV]];
-      MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `h:real^M->real^N` THEN
-      STRIP_TAC THEN ASM_SIMP_TAC[] THEN
-      REWRITE_TAC[SET_RULE `DISJOINT s t <=> !x. x IN s ==> ~(x IN t)`] THEN
-      ASM_REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN
-      ASM_MESON_TAC[IN_COMPONENTS_SUBSET; SUBSET; IN_DIFF]]) in
+    ("@binding:Multivariate/moretop.ml:3267:15:__miz3_local_166556:0", {miz|!f (s :real^M->bool) t (u :real^N->bool) p.
+    compact (s :real^M->bool) /\
+    convex (u :real^N->bool) /\
+    bounded (u :real^N->bool) /\
+    affine t /\
+    int_le (aff_dim t) (aff_dim (u :real^N->bool)) /\
+    (s :real^M->bool) SUBSET t /\
+    f continuous_on (s :real^M->bool) /\
+    IMAGE f (s :real^M->bool) SUBSET
+    relative_frontier (u :real^N->bool) /\
+    (!c.
+         c IN components (t DIFF (s :real^M->bool))
+         ==> ~(c INTER p = {}))
+    ==> (?k g.
+             FINITE k /\
+             k SUBSET p /\
+             k SUBSET t /\
+             DISJOINT k (s :real^M->bool) /\
+             g continuous_on t DIFF k /\
+             IMAGE g (t DIFF k) SUBSET
+             relative_frontier (u :real^N->bool) /\
+             (!x. x IN (s :real^M->bool) ==> g x = f x)) [1]
+proof
+  !p t s u (f :real^M->real^N).
+      (!c. c IN components (t DIFF s) ==> ~(c INTER p = {}))
+      ==> IMAGE (f :real^M->real^N) s SUBSET relative_frontier u
+      ==> (f :real^M->real^N) continuous_on s
+      ==> s SUBSET t
+      ==> int_le (aff_dim t) (aff_dim u)
+      ==> affine t
+      ==> bounded u
+      ==> convex u
+      ==> compact s
+      ==> (?k g.
+               FINITE k /\
+               k SUBSET p /\
+               k SUBSET t /\
+               DISJOINT k s /\
+               g continuous_on t DIFF k /\
+               IMAGE g (t DIFF k) SUBSET relative_frontier u /\
+               (!x. x IN s ==> g x = (f :real^M->real^N) x)) [2]
+  proof
+    let p t s be real^M->bool;
+    let u be real^N->bool;
+    let f be real^M->real^N;
+    assume !c. c IN components (t DIFF s) ==> ~(c INTER p = {}) [3];
+    assume IMAGE f s SUBSET relative_frontier u [4];
+    assume f continuous_on s [5];
+    assume s SUBSET t [6];
+    assume int_le (aff_dim t) (aff_dim u) [7];
+    assume affine t [8];
+    assume bounded u [9];
+    assume convex u [10];
+    assume compact s [11];
+    !k g.
+    FINITE k /\
+    k SUBSET t /\
+    DISJOINT k s /\
+    g continuous_on t DIFF k /\
+    IMAGE g (t DIFF k) SUBSET relative_frontier u /\
+    (!x. x IN s ==> g x = f x)
+    ==> (?k g.
+       FINITE k /\
+       k SUBSET p /\
+       k SUBSET t /\
+       DISJOINT k s /\
+       g continuous_on t DIFF k /\
+       IMAGE g (t DIFF k) SUBSET relative_frontier u /\
+       (!x. x IN s ==> g x = f x)) [12]
+    proof
+      let k be real^M->bool;
+      let g be real^M->real^N;
+      (!x. x IN s ==> g x = f x)
+      ==> IMAGE g (t DIFF k) SUBSET relative_frontier u
+      ==> g continuous_on t DIFF k
+      ==> DISJOINT k s
+      ==> k SUBSET t
+      ==> FINITE k
+      ==> (?k g.
+               FINITE k /\
+               k SUBSET p /\
+               k SUBSET t /\
+               DISJOINT k s /\
+               g continuous_on t DIFF k /\
+               IMAGE g (t DIFF k) SUBSET relative_frontier u /\
+               (!x. x IN s ==> g x = f x)) [13]
+      proof
+        assume !x. x IN s ==> g x = f x [14];
+        assume IMAGE g (t DIFF k) SUBSET relative_frontier u [15];
+        assume g continuous_on t DIFF k [16];
+        assume DISJOINT k s [17];
+        assume k SUBSET t [18];
+        assume FINITE k [19];
+        !x.
+            ?y.
+                x IN k
+                ==> (?c.
+                         c IN components (t DIFF s) /\
+                         x IN c /\
+                         y IN c /\
+                         y IN p) [20]
+        proof
+          let x be real^M;
+          x IN k
+          ==> (?y c.
+                   c IN components (t DIFF s) /\
+                   x IN c /\
+                   y IN c /\
+                   y IN p) [21]
+          proof
+            assume x IN k [22];
+            x IN t DIFF s [23]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),11,10,9,8,7,6,5,4,3,19,18,17,16,15,14,22;
+            !t'.
+                t' IN components (t DIFF s) /\ x IN t'
+                ==> t' IN components (t DIFF s) /\
+                    x IN t' /\
+                    (?y. y IN t' /\ y IN p) [24]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),11,10,9,8,7,6,5,4,3,19,18,17,16,15,14,22;
+            (?t'. t' IN components (t DIFF s) /\ x IN t')
+            ==> (?c.
+                     c IN components (t DIFF s) /\
+                     x IN c /\
+                     (?y. y IN c /\ y IN p)) [25]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC MONO_EXISTS),11,10,9,8,7,6,5,4,3,19,18,17,16,15,14,22,24;
+            x IN UNIONS (components (t DIFF s))
+            ==> (?c y.
+                     c IN components (t DIFF s) /\
+                     x IN c /\
+                     y IN c /\
+                     y IN p) [26]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_UNIONS; RIGHT_EXISTS_AND_THM]),11,10,9,8,7,6,5,4,3,19,18,17,16,15,14,22,25;
+            x IN UNIONS (components (t DIFF s))
+            ==> (?y c.
+                     c IN components (t DIFF s) /\
+                     x IN c /\
+                     y IN c /\
+                     y IN p) [27]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [SWAP_EXISTS_THM]),11,10,9,8,7,6,5,4,3,19,18,17,16,15,14,22,26;
+            x IN t DIFF s
+            ==> (?y c.
+                     c IN components (t DIFF s) /\
+                     x IN c /\
+                     y IN c /\
+                     y IN p) [28]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (GEN_REWRITE_TAC ((o) LAND_CONV RAND_CONV) [UNIONS_COMPONENTS]),11,10,9,8,7,6,5,4,3,19,18,17,16,15,14,22,27;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "(x:real^M) IN (t DIFF s)") MP_TAC),11,10,9,8,7,6,5,4,3,19,18,17,16,15,14,22,23,28;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [RIGHT_EXISTS_IMP_THM]),11,10,9,8,7,6,5,4,3,19,18,17,16,15,14,21;
+        !h.
+            (!x.
+                 x IN k
+                 ==> (?c.
+                          c IN components (t DIFF s) /\
+                          x IN c /\
+                          h x IN c /\
+                          h x IN p))
+            ==> (?k g.
+                     FINITE k /\
+                     k SUBSET p /\
+                     k SUBSET t /\
+                     DISJOINT k s /\
+                     g continuous_on t DIFF k /\
+                     IMAGE g (t DIFF k) SUBSET relative_frontier u /\
+                     (!x. x IN s ==> g x = f x)) [29]
+        proof
+          let h be real^M->real^M;
+          assume !x.
+                     x IN k
+                     ==> (?c.
+                              c IN components (t DIFF s) /\
+                              x IN c /\
+                              h x IN c /\
+                              h x IN p) [30];
+          !c.
+              c IN components (t DIFF s) /\ ~(c INTER k = {})
+              ==> ~(c INTER IMAGE h k = {}) [31]
+          proof
+            let c be real^M->bool;
+            ~(c INTER k = {})
+            ==> c IN components (t DIFF s)
+            ==> ~(c INTER IMAGE h k = {}) [32]
+            proof
+              assume ~(c INTER k = {}) [33];
+              assume c IN components (t DIFF s) [34];
+              !x. x IN k /\ x IN c ==> x IN k /\ h x IN c [35]
+              proof
+                let x be real^M;
+                x IN c ==> x IN k ==> x IN k /\ h x IN c [36]
+                proof
+                  assume x IN c [37];
+                  assume x IN k [38];
+                  !c'.
+                      c' IN components (t DIFF s) /\
+                      x IN c' /\
+                      h x IN c' /\
+                      h x IN p
+                      ==> h x IN c [39]
+                  proof
+                    let c' be real^M->bool;
+                    h x IN p
+                    ==> h x IN c'
+                    ==> x IN c'
+                    ==> c' IN components (t DIFF s)
+                    ==> h x IN c [40]
+                    proof
+                      assume h x IN p [41];
+                      assume h x IN c' [42];
+                      assume x IN c' [43];
+                      assume c' IN components (t DIFF s) [44];
+                      c' = c
+                      ==> (c IN components (t DIFF s) /\
+                           c' IN components (t DIFF s)
+                           ==> (c = c') = ~(c INTER c' = {}))
+                      ==> h x IN c [45]
+                      proof
+                        assume c' = c [46];
+                        ~(c INTER c = {}) ==> h x IN c [47]
+                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),11,10,9,8,7,6,5,4,3,19,18,17,16,15,14,34,38,37,44,43,42,41,46;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),11,10,9,8,7,6,5,4,3,19,18,17,16,15,14,34,38,37,44,43,42,41,46,47;
+                      ~(c' = c)
+                      ==> (c IN components (t DIFF s) /\
+                           c' IN components (t DIFF s)
+                           ==> (c = c') = ~(c INTER c' = {}))
+                      ==> h x IN c [48]
+                      proof
+                        assume ~(c' = c) [49];
+                      qed
+                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),11,10,9,8,7,6,5,4,3,19,18,17,16,15,14,34,38,37,44,43,42,41,49;
+                      (c IN components (t DIFF s) /\
+                       c' IN components (t DIFF s)
+                       ==> (c = c') = ~(c INTER c' = {}))
+                      ==> h x IN c [50]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "c':real^M->bool = c")),11,10,9,8,7,6,5,4,3,19,18,17,16,15,14,34,38,37,44,43,42,41,45,48;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "(t:real^M->bool) DIFF s";
+     parse_term "c:real^M->bool";
+     parse_term "c':real^M->bool"] COMPONENTS_EQ)),11,10,9,8,7,6,5,4,3,19,18,17,16,15,14,34,38,37,44,43,42,41,50;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),11,10,9,8,7,6,5,4,3,19,18,17,16,15,14,34,38,37,40;
+                  (x IN k
+                   ==> (?c.
+                            c IN components (t DIFF s) /\
+                            x IN c /\
+                            h x IN c /\
+                            h x IN p))
+                  ==> x IN k /\ h x IN c [51]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [LEFT_IMP_EXISTS_THM]),11,10,9,8,7,6,5,4,3,19,18,17,16,15,14,34,38,37,39;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""] 1 (REMOVE_THEN "*" ((o) MP_TAC (SPEC (parse_term "x:real^M")))),11,10,9,8,7,6,5,4,3,19,18,17,16,15,14,30,34,38,37,51;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""] 1 (STRIP_TAC),11,10,9,8,7,6,5,4,3,19,18,17,16,15,14,30,34,36;
+              (?x. x IN k /\ x IN c) ==> (?x. x IN k /\ h x IN c) [52]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""] 1 (MATCH_MP_TAC MONO_EXISTS),11,10,9,8,7,6,5,4,3,19,18,17,16,15,14,30,34,35;
+              (?x. x IN k INTER c) ==> ~(IMAGE h k INTER c = {}) [53]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""] 1 (REWRITE_TAC [GSYM MEMBER_NOT_EMPTY; EXISTS_IN_IMAGE; IN_INTER]),11,10,9,8,7,6,5,4,3,19,18,17,16,15,14,30,34,52;
+              (?x. x IN c INTER k) ==> ~(c INTER IMAGE h k = {}) [54]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""] 1 (ONCE_REWRITE_TAC [INTER_COMM]),11,10,9,8,7,6,5,4,3,19,18,17,16,15,14,30,34,53;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [GSYM MEMBER_NOT_EMPTY]))),11,10,9,8,7,6,5,4,3,19,18,17,16,15,14,30,34,33,54;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "*"] 1 (STRIP_TAC),11,10,9,8,7,6,5,4,3,19,18,17,16,15,14,30,32;
+          closed s /\ t SUBSET (:real^M) [55]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "*"] (ASM_SIMP_TAC [COMPACT_IMP_CLOSED; SUBSET_UNIV]),11,10,9,8,7,6,5,4,3,19,18,17,16,15,14,30;
+          closed_in (subtopology euclidean (:real^M)) s /\
+          s SUBSET t /\
+          t SUBSET (:real^M) [56]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "*"] 1 (ASM_REWRITE_TAC [SUBTOPOLOGY_UNIV; GSYM CLOSED_IN]),11,10,9,8,7,6,5,4,3,19,18,17,16,15,14,30,55;
+          ?u.
+              closed_in (subtopology euclidean u) s /\
+              s SUBSET t /\
+              t SUBSET u [57]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "*"] 1 (EXISTS_TAC (parse_term "(:real^M)")),11,10,9,8,7,6,5,4,3,19,18,17,16,15,14,30,56;
+          closed_in (subtopology euclidean t) s [58]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "*"] 1 (MATCH_MP_TAC CLOSED_IN_SUBSET_TRANS),11,10,9,8,7,6,5,4,3,19,18,17,16,15,14,30,57;
+          (!c.
+               c IN components (t DIFF s) /\ ~(c INTER k = {})
+               ==> ~(c INTER IMAGE h k = {})) /\
+          closed_in (subtopology euclidean t) s [59]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "*"] 2 (CONJ_TAC),11,10,9,8,7,6,5,4,3,19,18,17,16,15,14,30,31,58;
+          !h'.
+              h' continuous_on t DIFF IMAGE h k /\
+              IMAGE h' (t DIFF IMAGE h k) SUBSET relative_frontier u /\
+              (!x. x IN s ==> h' x = f x)
+              ==> IMAGE h k SUBSET p /\
+                  IMAGE h k SUBSET t /\
+                  DISJOINT (IMAGE h k) s /\
+                  h' continuous_on t DIFF IMAGE h k /\
+                  IMAGE h' (t DIFF IMAGE h k) SUBSET
+                  relative_frontier u /\
+                  (!x. x IN s ==> h' x = f x) [60]
+          proof
+            let h be real^M->real^N;
+            (!x. x IN s ==> (h :real^M->real^N) x = f x)
+            ==> IMAGE (h :real^M->real^N)
+                (t DIFF IMAGE (h :real^M->real^M) k) SUBSET
+                relative_frontier u
+            ==> (h :real^M->real^N) continuous_on
+                t DIFF IMAGE (h :real^M->real^M) k
+            ==> IMAGE (h :real^M->real^M) k SUBSET p /\
+                IMAGE (h :real^M->real^M) k SUBSET t /\
+                DISJOINT (IMAGE (h :real^M->real^M) k) s /\
+                (h :real^M->real^N) continuous_on
+                t DIFF IMAGE (h :real^M->real^M) k /\
+                IMAGE (h :real^M->real^N)
+                (t DIFF IMAGE (h :real^M->real^M) k) SUBSET
+                relative_frontier u /\
+                (!x. x IN s ==> (h :real^M->real^N) x = f x) [61]
+            proof
+              assume !x. x IN s ==> (h :real^M->real^N) x = f x [62];
+              assume IMAGE (h :real^M->real^N)
+                     (t DIFF IMAGE (h :real^M->real^M) k) SUBSET
+                     relative_frontier u [63];
+              assume (h :real^M->real^N) continuous_on
+                     t DIFF IMAGE (h :real^M->real^M) k [64];
+              (!x. x IN k ==> (h :real^M->real^M) x IN p) /\
+              (!x. x IN k ==> (h :real^M->real^M) x IN t) /\
+              (!x. x IN k ==> ~((h :real^M->real^M) x IN s)) [65]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""] (ASM_MESON_TAC [IN_COMPONENTS_SUBSET; SUBSET; IN_DIFF]),11,10,9,8,7,6,5,4,3,19,18,17,16,15,14,30,64,63,62;
+              IMAGE (h :real^M->real^M) k SUBSET p /\
+              IMAGE (h :real^M->real^M) k SUBSET t /\
+              (!x. x IN IMAGE (h :real^M->real^M) k ==> ~(x IN s)) [66]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""] 1 (ASM_REWRITE_TAC [SUBSET; FORALL_IN_IMAGE]),11,10,9,8,7,6,5,4,3,19,18,17,16,15,14,30,64,63,62,65;
+              IMAGE (h :real^M->real^M) k SUBSET p /\
+              IMAGE (h :real^M->real^M) k SUBSET t /\
+              DISJOINT (IMAGE (h :real^M->real^M) k) s [67]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""] 1 (REWRITE_TAC
+  [SET_RULE (parse_term "DISJOINT s t <=> !x. x IN s ==> ~(x IN t)")]),11,10,9,8,7,6,5,4,3,19,18,17,16,15,14,30,64,63,62,66;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "*"; ""; ""; ""] 1 (ASM_SIMP_TAC []),11,10,9,8,7,6,5,4,3,19,18,17,16,15,14,30,64,63,62,67;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "*"] 1 (STRIP_TAC),11,10,9,8,7,6,5,4,3,19,18,17,16,15,14,30,61;
+          !g'.
+              g' continuous_on t DIFF IMAGE h k /\
+              IMAGE g' (t DIFF IMAGE h k) SUBSET relative_frontier u /\
+              (!x. x IN s ==> g' x = f x)
+              ==> IMAGE h k SUBSET p /\
+                  IMAGE h k SUBSET t /\
+                  DISJOINT (IMAGE h k) s /\
+                  g' continuous_on t DIFF IMAGE h k /\
+                  IMAGE g' (t DIFF IMAGE h k) SUBSET
+                  relative_frontier u /\
+                  (!x. x IN s ==> g' x = f x) [68]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "*"] 1 (X_GEN_TAC (parse_term "h:real^M->real^N")),11,10,9,8,7,6,5,4,3,19,18,17,16,15,14,30,60;
+          (?g'.
+               g' continuous_on t DIFF IMAGE h k /\
+               IMAGE g' (t DIFF IMAGE h k) SUBSET relative_frontier u /\
+               (!x. x IN s ==> g' x = f x))
+          ==> (?g.
+                   IMAGE h k SUBSET p /\
+                   IMAGE h k SUBSET t /\
+                   DISJOINT (IMAGE h k) s /\
+                   g continuous_on t DIFF IMAGE h k /\
+                   IMAGE g (t DIFF IMAGE h k) SUBSET
+                   relative_frontier u /\
+                   (!x. x IN s ==> g x = f x)) [69]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "*"] 1 (MATCH_MP_TAC MONO_EXISTS),11,10,9,8,7,6,5,4,3,19,18,17,16,15,14,30,68;
+          ((!c.
+                c IN components (t DIFF s) /\ ~(c INTER k = {})
+                ==> ~(c INTER IMAGE h k = {})) /\
+           closed_in (subtopology euclidean t) s
+           ==> (?g'.
+                    g' continuous_on t DIFF IMAGE h k /\
+                    IMAGE g' (t DIFF IMAGE h k) SUBSET
+                    relative_frontier u /\
+                    (!x. x IN s ==> g' x = f x)))
+          ==> (?g.
+                   IMAGE h k SUBSET p /\
+                   IMAGE h k SUBSET t /\
+                   DISJOINT (IMAGE h k) s /\
+                   g continuous_on t DIFF IMAGE h k /\
+                   IMAGE g (t DIFF IMAGE h k) SUBSET
+                   relative_frontier u /\
+                   (!x. x IN s ==> g x = f x)) [70]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "*"] 2 (ANTS_TAC),11,10,9,8,7,6,5,4,3,19,18,17,16,15,14,30,59,69;
+          (FINITE k /\
+           affine t /\
+           g continuous_on t DIFF k /\
+           IMAGE g (t DIFF k) SUBSET relative_frontier u /\
+           (!c.
+                c IN components (t DIFF s) /\ ~(c INTER k = {})
+                ==> ~(c INTER IMAGE h k = {})) /\
+           closed_in (subtopology euclidean t) s /\
+           DISJOINT k s /\
+           k SUBSET t
+           ==> (?g'.
+                    g' continuous_on t DIFF IMAGE h k /\
+                    IMAGE g' (t DIFF IMAGE h k) SUBSET
+                    relative_frontier u /\
+                    (!x. x IN s ==> g' x = g x)))
+          ==> (?g.
+                   FINITE (IMAGE h k) /\
+                   IMAGE h k SUBSET p /\
+                   IMAGE h k SUBSET t /\
+                   DISJOINT (IMAGE h k) s /\
+                   g continuous_on t DIFF IMAGE h k /\
+                   IMAGE g (t DIFF IMAGE h k) SUBSET
+                   relative_frontier u /\
+                   (!x. x IN s ==> g x = f x)) [71]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "*"] 1 (ASM_SIMP_TAC [AFFINE_AFFINE_HULL; FINITE_IMAGE]),11,10,9,8,7,6,5,4,3,19,18,17,16,15,14,30,70;
+          ?g.
+              FINITE (IMAGE h k) /\
+              IMAGE h k SUBSET p /\
+              IMAGE h k SUBSET t /\
+              DISJOINT (IMAGE h k) s /\
+              g continuous_on t DIFF IMAGE h k /\
+              IMAGE g (t DIFF IMAGE h k) SUBSET relative_frontier u /\
+              (!x. x IN s ==> g x = f x) [72]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "*"] 1 (exec_tactic "let lemma2 =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/moretop.ml:2866:15:__miz3_local_146163:0\" in\nMP_TAC\n  (ISPECL\n     [parse_term \"g:real^M->real^N\";\n     parse_term \"s:real^M->bool\";\n     parse_term \"relative_frontier u:real^N->bool\";\n     parse_term \"k:real^M->bool\";\n     parse_term \"IMAGE (h:real^M->real^M) k\";\n     parse_term \"t:real^M->bool\"] lemma2)"),11,10,9,8,7,6,5,4,3,19,18,17,16,15,14,30,71;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "*"] 1 (EXISTS_TAC (parse_term "IMAGE (h:real^M->real^M) k")),11,10,9,8,7,6,5,4,3,19,18,17,16,15,14,30,72;
+        (?y.
+             !x.
+                 x IN k
+                 ==> (?c.
+                          c IN components (t DIFF s) /\
+                          x IN c /\
+                          y x IN c /\
+                          y x IN p))
+        ==> (?k g.
+                 FINITE k /\
+                 k SUBSET p /\
+                 k SUBSET t /\
+                 DISJOINT k s /\
+                 g continuous_on t DIFF k /\
+                 IMAGE g (t DIFF k) SUBSET relative_frontier u /\
+                 (!x. x IN s ==> g x = f x)) [73]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "h:real^M->real^M") (LABEL_TAC "*"))),11,10,9,8,7,6,5,4,3,19,18,17,16,15,14,29;
+        (!x.
+             ?y.
+                 x IN k
+                 ==> (?c.
+                          c IN components (t DIFF s) /\
+                          x IN c /\
+                          y IN c /\
+                          y IN p))
+        ==> (?k g.
+                 FINITE k /\
+                 k SUBSET p /\
+                 k SUBSET t /\
+                 DISJOINT k s /\
+                 g continuous_on t DIFF k /\
+                 IMAGE g (t DIFF k) SUBSET relative_frontier u /\
+                 (!x. x IN s ==> g x = f x)) [74]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SKOLEM_THM]),11,10,9,8,7,6,5,4,3,19,18,17,16,15,14,73;
+      qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "!x. ?y. x IN k\n              ==> ?c. c IN components (t DIFF s:real^M->bool) /\\\n                      x IN c /\\ y IN c /\\ y IN p")
+  MP_TAC),11,10,9,8,7,6,5,4,3,19,18,17,16,15,14,20,74;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),11,10,9,8,7,6,5,4,3,13;
+    (compact s /\
+    convex u /\
+    bounded u /\
+    int_le (aff_dim t) (aff_dim u) /\
+    s SUBSET t /\
+    f continuous_on s /\
+    IMAGE f s SUBSET relative_frontier u
+    ==> (?k g.
+    FINITE k /\
+    k SUBSET t /\
+    DISJOINT k s /\
+    g continuous_on t DIFF k /\
+    IMAGE g (t DIFF k) SUBSET relative_frontier u /\
+    (!x. x IN s ==> g x = f x)))
+    ==> (?k g.
+    FINITE k /\
+    k SUBSET p /\
+    k SUBSET t /\
+    DISJOINT k s /\
+    g continuous_on t DIFF k /\
+    IMAGE g (t DIFF k) SUBSET relative_frontier u /\
+    (!x. x IN s ==> g x = f x)) [75]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [LEFT_IMP_EXISTS_THM]),11,10,9,8,7,6,5,4,3,12;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "f:real^M->real^N";
+     parse_term "s:real^M->bool";
+     parse_term "t:real^M->bool";
+     parse_term "u:real^N->bool"] EXTEND_MAP_AFFINE_TO_SPHERE_COFINITE_SIMPLE)),11,10,9,8,7,6,5,4,3,75;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz})) in
   REPEAT STRIP_TAC THEN ASM_CASES_TAC `s:real^M->bool = {}` THENL
    [ASM_CASES_TAC `relative_frontier(u:real^N->bool) = {}` THENL
      [RULE_ASSUM_TAC(REWRITE_RULE[RELATIVE_FRONTIER_EQ_EMPTY]) THEN

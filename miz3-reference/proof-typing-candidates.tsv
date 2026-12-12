@@ -1813,6 +1813,7 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:24743:4:SETDIST_BALLS
 WZ/wz.ml	@binding:WZ/wz.ml:740:4:ZEILBERGER_GEN:0	0	121	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:18678:4:POLY_RING:0	0	120	
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:4660:4:HOMOLOGY_EXACTNESS_AXIOM_1:0	0	119	
+Multivariate/convex.ml	@binding:Multivariate/convex.ml:6162:15:__miz3_local_291404:0	0	118	
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:1335:4:BORSUK_ODD_MAPPING_GEN:0	0	118	
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:64:14:__miz3_local_3289:0	0	116	
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:31399:4:graph_rad_pt_center_piece:0	0	116	
@@ -1820,6 +1821,7 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:27929:4:CLOSED_LOCAL_
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:3623:4:EXTEND_MAP_SPHERE_TO_SPHERE_COFINITE_GEN:0	0	110	
 Multivariate/derivatives.ml	@binding:Multivariate/derivatives.ml:3958:4:JACOBIAN_SIGN_INVARIANCE:0	0	108	
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:6147:4:VOLUME_CONIC_CAP_WEDGE_WEAK:0	0	108	
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:32851:15:__miz3_local_1538800:0	0	108	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:10750:4:FINITELY_GENERATED_ABELIAN_SUBGROUP_EXPLICIT:0	0	106	
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:3161:4:AZIM_EQ_0_PI_EQ_COPLANAR:0	0	104	
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:2367:4:CHAIN_HOMOTOPIC_SIMPLICIAL_SUBDIVISION:0	0	104	
@@ -1948,6 +1950,7 @@ Multivariate/degree.ml	@binding:Multivariate/degree.ml:561:4:EULER_ROTATION_THEO
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:24491:4:ARC_LENGTH_REPARAMETRIZATION:0	0	57	
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:651:4:PARTIAL_DIVISION_EXTEND_1:0	0	57	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:435:4:ISTOPOLOGY_SUBTOPOLOGY:0	0	57	
+Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:2866:15:__miz3_local_146163:0	0	57	
 100/independence.ml	@binding:100/independence.ml:673:4:TARSKI_AXIOM_9_NONEUCLIDEAN:0	0	56	
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:5141:4:NEGLIGIBLE_CIRCULAR_CONE_0:0	0	56	
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:5988:4:SLICE_SPECIAL_WEDGE:0	0	56	
@@ -2076,6 +2079,7 @@ Library/grouptheory.ml	@binding:Library/grouptheory.ml:2624:4:PROD_GROUP:0	0	40
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:18808:4:POLY_SUBRING_GENERATED_CLAUSES:0	0	40	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:2037:4:RING_CLAUSES:0	0	40	
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:497:4:DIVISION_OF_SING:0	0	40	
+Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:3267:15:__miz3_local_166556:0	0	40	
 Multivariate/wlog_examples.ml	@binding:Multivariate/wlog_examples.ml:162:4:TRUONG_OPPOSITE_LEMMA:0	0	40	
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:2132:4:LEADSTO2_thm1:0	0	40	
 100/independence.ml	@binding:100/independence.ml:589:4:TARSKI_AXIOM_5_NONEUCLIDEAN:0	0	39	
@@ -2845,6 +2849,7 @@ Multivariate/convex.ml	@binding:Multivariate/convex.ml:4612:4:AFFINE_HULL_CONVEX
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:4865:4:HOMEOMORPHIC_AFFINE_SETS:0	0	14	
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:6998:4:SEPARATING_HYPERPLANE_AFFINE_AFFINE:0	0	14	
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:7653:4:CONVEX_ON_SETDIST:0	0	14	
+Multivariate/convex.ml	@binding:Multivariate/convex.ml:9014:15:__miz3_local_431650:0	0	14	
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:3067:4:ONORM_ORTHOGONAL_TRANSFORMATION:0	0	14	
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:352:4:ROTATION_PLANE_HORIZONTAL:0	0	14	
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:1600:4:CHAIN_BOUNDARY_SIMPLICIAL_CONE:0	0	14	

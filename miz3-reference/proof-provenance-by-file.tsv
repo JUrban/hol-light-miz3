@@ -181,7 +181,7 @@ Examples/machin.ml	36	4	18	0	0	0	14	0
 Examples/mangoldt.ml	16	16	0	0	0	0	0	0
 Examples/mccarthy.ml	5	0	0	0	0	0	5	0
 Examples/miller_rabin.ml	19	0	0	0	0	0	19	0
-Examples/misiurewicz.ml	12	0	12	0	0	0	0	0
+Examples/misiurewicz.ml	13	1	12	0	0	0	0	0
 Examples/mizar.ml	1	0	0	1	0	0	0	0
 Examples/multiwf.ml	31	0	0	0	0	0	31	0
 Examples/padics.ml	71	10	61	0	0	0	0	0
@@ -404,7 +404,7 @@ Multivariate/cauchy.ml	476	9	465	0	0	0	2	0
 Multivariate/clifford.ml	64	0	64	0	0	0	0	0
 Multivariate/complex_database.ml	0	0	0	0	0	0	0	0
 Multivariate/complexes.ml	310	3	307	0	0	0	0	0
-Multivariate/convex.ml	913	0	913	0	0	0	0	0
+Multivariate/convex.ml	921	8	913	0	0	0	0	0
 Multivariate/cross.ml	40	0	40	0	0	0	0	0
 Multivariate/cvectors.ml	273	0	273	0	0	0	0	3
 Multivariate/degree.ml	381	6	375	0	0	0	0	0
@@ -421,7 +421,7 @@ Multivariate/make_complex.ml	0	0	0	0	0	0	0	0
 Multivariate/measure.ml	767	15	752	0	0	0	0	0
 Multivariate/metric.ml	2464	10	2040	0	0	0	414	0
 Multivariate/misc.ml	180	1	175	0	0	0	4	0
-Multivariate/moretop.ml	140	0	140	0	0	0	0	0
+Multivariate/moretop.ml	144	4	140	0	0	0	0	0
 Multivariate/msum.ml	83	0	0	0	0	0	83	0
 Multivariate/multivariate_database.ml	0	0	0	0	0	0	0	0
 Multivariate/paracompact.ml	35	1	34	0	0	0	0	0
@@ -430,7 +430,7 @@ Multivariate/polytope.ml	352	0	347	4	0	0	1	0
 Multivariate/realanalysis.ml	1351	0	1351	0	0	0	0	0
 Multivariate/specialtopologies.ml	45	0	45	0	0	0	0	0
 Multivariate/tarski.ml	11	0	11	0	0	0	0	0
-Multivariate/topology.ml	2447	11	2410	2	0	0	24	0
+Multivariate/topology.ml	2448	12	2410	2	0	0	24	0
 Multivariate/transcendentals.ml	718	0	718	0	0	0	0	0
 Multivariate/vectors.ml	1166	1166	0	0	0	0	0	0
 Multivariate/wlog.ml	19	0	19	0	0	0	0	0

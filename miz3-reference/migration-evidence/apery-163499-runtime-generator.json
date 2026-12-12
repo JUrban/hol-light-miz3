@@ -1,0 +1,34 @@
+{
+  "archive": "apery-original-qflat-local-generator-type/archives/original-generator-type.zip",
+  "archive_sha256": "1191f168e799823ae05595352aafe5d75a6414b632129073fca77c4fde339ae4",
+  "corpus_transcript": "runs/apery-original-qflat-local-generator-type/original-generator-type/original.log",
+  "enclosing_binding": "QFLAT_N1_BRACKET/prove_nz_3",
+  "file": "Examples/apery.ml",
+  "literal_call": "prove(mk_imp(`3 <= n`, mk_neg(mk_eq(f,`&0`))),\n      REWRITE_TAC[GSYM REAL_OF_NUM_LE] THEN STRIP_TAC THEN ASM_REAL_ARITH_TAC)",
+  "native_replay": "runs/apery-original-qflat-local-generator-type/original-generator-type/native-checker-comparison.ml",
+  "ordinary_signature": "MIZ3_GENERATOR_TYPE\tExamples/apery.ml\tprove_nz_3\t163491\t163624\tterm -> thm",
+  "original_range": [
+    163499,
+    163624
+  ],
+  "original_sha256": "9afba57bc93e77595aae39a3fbb5416b49882d101c1966636ae2990a86740ead",
+  "original_source_slice": {
+    "original_range": [
+      0,
+      163751
+    ],
+    "profile_member": "runs/apery-original-qflat-local-generator-type/original-generator-type/profile.json",
+    "sha256": "074602b3609b68c5175b89546ffab949e41b6b2948c5078d6849b141efd2494f"
+  },
+  "reason": "The lexical function proves the nonvanishing statement constructed from the denominator supplied by its caller.",
+  "reproduction_source": "runs/apery-original-qflat-local-generator-type/original-generator-type/stock-position-observer.ml",
+  "reproduction_source_sha256": "c26f05d186ad6622802bb5fe16e4f4dd0dd16382cf4204f317ea59e64325efde",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 14986,
+  "transcript_member": "original.log",
+  "transcript_sha256": "00b9036956c22fb1db227c1abf34f2cc52eda999b9d68fc17c45f6d5def83f8e",
+  "typed_binding_range": [
+    163491,
+    163624
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "files": {
+    "Examples/misiurewicz.ml": "7a3ceb2ba9fc501bf2f286dcd7c1d3c3d2c41d3604f2f0019e0ff81fc895243a"
+  },
+  "loads": [
+    "Examples/misiurewicz.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Multivariate/cauchy.ml"
+  ],
+  "original_source_sha256": "92a514a129fa21a62725be7d5f90a913e9bead7c64068efa3e8f67c7384d0938"
+}

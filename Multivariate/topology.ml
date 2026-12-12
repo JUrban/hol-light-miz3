@@ -206805,7 +206805,7 @@ let BAIRE_EQ_FSIGMA_PREIMAGE_OPEN_GEN = prove
            !u. open u
                ==> ?t. (COUNTABLE UNION_OF baire k (:real^M) o indicator) t /\
                        {x | x IN s /\ f(x) IN u} = s INTER t)`,
-  let llemma = prove
+  let llemma = Miz3_inline.prove
    (`!s c u v k.
           1 <= k /\
           DISJOINT u v /\
@@ -206814,97 +206814,1318 @@ let BAIRE_EQ_FSIGMA_PREIMAGE_OPEN_GEN = prove
           (COUNTABLE UNION_OF (baire k (:real^N) o indicator)) v /\
           s INTER v = s DIFF c
           ==> baire k s (indicator c)`,
-    REPLICATE_TAC 4 GEN_TAC THEN MATCH_MP_TAC num_INDUCTION THEN
-    CONV_TAC NUM_REDUCE_CONV THEN X_GEN_TAC `k:num` THEN
-    DISCH_THEN(K ALL_TAC) THEN DISCH_THEN(STRIP_ASSUME_TAC o CONJUNCT2) THEN
-    SUBGOAL_THEN
-     `?y z f:num->real^N->real^1.
-          (!n. y n SUBSET y(SUC n)) /\
-          UNIONS {y n | n IN (:num)} = u /\
-          (!n. z n SUBSET z(SUC n)) /\
-          UNIONS {z n | n IN (:num)} = v /\
-          (!n. baire k (:real^N) (f n)) /\
-          (!n x. x IN y n ==> f n x = vec 1) /\
-          (!n x. x IN z n ==> f n x = vec 0)`
-    STRIP_ASSUME_TAC THENL
-     [ALL_TAC;
-      REWRITE_TAC[baire] THEN EXISTS_TAC `f:num->real^N->real^1` THEN
-      CONJ_TAC THENL [ASM_MESON_TAC[BAIRE_SUBSET; SUBSET_UNIV]; ALL_TAC] THEN
-      X_GEN_TAC `(x:real^N)` THEN DISCH_TAC THEN
-      MATCH_MP_TAC LIM_EVENTUALLY THEN
-      REWRITE_TAC[indicator] THEN
-      ASM_CASES_TAC `(x:real^N) IN c` THEN ASM_REWRITE_TAC[] THENL
-       [SUBGOAL_THEN `(x:real^N) IN UNIONS {y n | n IN (:num)}` MP_TAC THENL
-         [ASM_REWRITE_TAC[] THEN ASM SET_TAC[]; ALL_TAC];
-        SUBGOAL_THEN `(x:real^N) IN UNIONS {z n | n IN (:num)}` MP_TAC THENL
-         [ASM_REWRITE_TAC[] THEN ASM SET_TAC[]; ALL_TAC]] THEN
-      SIMP_TAC[UNIONS_GSPEC; IN_ELIM_THM; EVENTUALLY_SEQUENTIALLY;
-               IN_UNIV] THEN
-      MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `N:num` THEN STRIP_TAC THEN
-      X_GEN_TAC `m:num` THEN DISCH_TAC THENL
-       [SUBGOAL_THEN `(y:num->real^N->bool) N SUBSET y m` MP_TAC THENL
-         [ALL_TAC; ASM SET_TAC[]];
-        SUBGOAL_THEN `(z:num->real^N->bool) N SUBSET z m` MP_TAC THENL
-         [ALL_TAC; ASM SET_TAC[]]] THEN
-      UNDISCH_TAC `N:num <= m` THEN
-      MAP_EVERY (fun t -> SPEC_TAC(t,t)) [`m:num`; `N:num`] THEN
-      MATCH_MP_TAC TRANSITIVE_STEPWISE_LE THEN
-      ASM_REWRITE_TAC[] THEN SET_TAC[]] THEN
-    ASM_CASES_TAC `k = 0` THENL
-     [MAP_EVERY UNDISCH_TAC
-       [`(COUNTABLE UNION_OF baire (SUC k) (:real^N) o indicator) v`;
-        `(COUNTABLE UNION_OF baire (SUC k) (:real^N) o indicator) u`] THEN
-      ASM_REWRITE_TAC[] THEN CONV_TAC NUM_REDUCE_CONV THEN
-      REWRITE_TAC[GSYM FSIGMA_BAIRE; FSIGMA_ASCENDING] THEN
-      REWRITE_TAC[IMP_IMP; LEFT_AND_EXISTS_THM] THEN
-      MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `y:num->real^N->bool` THEN
-      REWRITE_TAC[RIGHT_AND_EXISTS_THM] THEN
-      MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `z:num->real^N->bool` THEN
-      STRIP_TAC THEN ASM_REWRITE_TAC[baire] THEN MP_TAC(GEN `n:num` (ISPECL
-       [`(y:num->real^N->bool) n`; `(z:num->real^N->bool) n`;
-        `vec 1:real^1`; `vec 0:real^1`] URYSOHN)) THEN
-      DISCH_THEN(MP_TAC o MATCH_MP MONO_FORALL) THEN
-      ASM_SIMP_TAC[COMPACT_IMP_CLOSED; SKOLEM_THM] THEN ASM SET_TAC[];
-      SUBGOAL_THEN
-       `(COUNTABLE UNION_OF COUNTABLE INTERSECTION_OF
-         baire k (:real^N) o indicator) u /\
-        (COUNTABLE UNION_OF COUNTABLE INTERSECTION_OF
-         baire k (:real^N) o indicator) v`
-      MP_TAC THENL
-       [MAP_EVERY UNDISCH_TAC
-         [`(COUNTABLE UNION_OF baire (SUC k) (:real^N) o indicator) v`;
-          `(COUNTABLE UNION_OF baire (SUC k) (:real^N) o indicator) u`] THEN
-        REWRITE_TAC[IMP_IMP] THEN
-        GEN_REWRITE_TAC (LAND_CONV o BINOP_CONV o LAND_CONV) [GSYM ETA_AX] THEN
-        ASM_SIMP_TAC[ADD1; LE_1; GSYM BAIRE_INDICATOR_SUC; o_THM] THEN
-        MATCH_MP_TAC MONO_AND THEN CONJ_TAC THEN
-        GEN_REWRITE_TAC (RAND_CONV o ONCE_DEPTH_CONV)
-         [GSYM COUNTABLE_UNION_OF_IDEMPOT] THEN
-        MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ_ALT] UNION_OF_MONO) THEN
-        SIMP_TAC[];
-        ALL_TAC] THEN
-      W(MP_TAC o PART_MATCH (lhand o rand) COUNTABLE_UNION_OF_ASCENDING o
-        lhand o lhand o snd) THEN
-      W(MP_TAC o PART_MATCH (lhand o rand) COUNTABLE_UNION_OF_ASCENDING o
-        rand o lhand o rand o snd) THEN
-      SIMP_TAC[COUNTABLE_INTERSECTION_OF_UNION; BAIRE_INDICATOR_UNION; o_THM;
-        COUNTABLE_INTERSECTION_OF_INC; indicator; BAIRE_CONST;
-        NOT_IN_EMPTY] THEN
-      DISCH_THEN SUBST1_TAC THEN DISCH_THEN SUBST1_TAC THEN
-      REWRITE_TAC[LEFT_AND_EXISTS_THM] THEN
-      REWRITE_TAC[RIGHT_AND_EXISTS_THM] THEN
-      MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `y:num->real^N->bool` THEN
-      MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `z:num->real^N->bool` THEN
-      STRIP_TAC THEN ASM_REWRITE_TAC[] THEN MP_TAC(GEN `n:num` (ISPECL
-       [`(y:num->real^N->bool) n`; `(z:num->real^N->bool) n`; `k:num`]
-       GDELTA_SEPARATION_GEN)) THEN
-      ASM_SIMP_TAC[LE_1] THEN
-      DISCH_THEN(MP_TAC o MATCH_MP MONO_FORALL) THEN ANTS_TAC THENL
-       [ASM SET_TAC[]; REWRITE_TAC[SKOLEM_THM; FORALL_AND_THM]] THEN
-      DISCH_THEN(X_CHOOSE_THEN `w:num->real^N->bool` STRIP_ASSUME_TAC) THEN
-      EXISTS_TAC `indicator o (w:num->real^N->bool)` THEN
-      ASM_REWRITE_TAC[o_THM] THEN
-      REWRITE_TAC[indicator] THEN ASM SET_TAC[]]) in
+    ("@binding:Multivariate/topology.ml:32851:15:__miz3_local_1538800:0", {miz|!s c u v k.
+    1 <= k /\
+    DISJOINT u v /\
+    (COUNTABLE UNION_OF baire k (:real^N) o indicator) u /\
+    s INTER u = s INTER c /\
+    (COUNTABLE UNION_OF baire k (:real^N) o indicator) v /\
+    s INTER v = s DIFF c
+    ==> baire k s (indicator c) [1]
+proof
+  !u v s c k.
+      1 <= k /\
+      DISJOINT u v /\
+      (COUNTABLE UNION_OF baire k (:real^N) o indicator) u /\
+      s INTER u = s INTER c /\
+      (COUNTABLE UNION_OF baire k (:real^N) o indicator) v /\
+      s INTER v = s DIFF c
+      ==> baire k s (indicator c) [2]
+  proof
+    let u v s c be real^N->bool;
+    !k.
+    (1 <= k /\
+    DISJOINT u v /\
+    (COUNTABLE UNION_OF baire k (:real^N) o indicator) u /\
+    s INTER u = s INTER c /\
+    (COUNTABLE UNION_OF baire k (:real^N) o indicator) v /\
+    s INTER v = s DIFF c
+    ==> baire k s (indicator c))
+    ==> 1 <= SUC k /\
+    DISJOINT u v /\
+    (COUNTABLE UNION_OF baire (SUC k) (:real^N) o indicator) u /\
+    s INTER u = s INTER c /\
+    (COUNTABLE UNION_OF baire (SUC k) (:real^N) o indicator) v /\
+    s INTER v = s DIFF c
+    ==> baire (SUC k) s (indicator c) [3]
+    proof
+      let k be num;
+      s INTER v = s DIFF c
+      ==> (COUNTABLE UNION_OF baire (SUC k) (:real^N) o indicator) v
+      ==> s INTER u = s INTER c
+      ==> (COUNTABLE UNION_OF baire (SUC k) (:real^N) o indicator) u
+      ==> DISJOINT u v
+      ==> baire (SUC k) s (indicator c) [4]
+      proof
+        assume s INTER v = s DIFF c [5];
+        assume (COUNTABLE UNION_OF baire (SUC k) (:real^N) o indicator)
+               v [6];
+        assume s INTER u = s INTER c [7];
+        assume (COUNTABLE UNION_OF baire (SUC k) (:real^N) o indicator)
+               u [8];
+        assume DISJOINT u v [9];
+        k = 0
+        ==> (?y z (f :num->real^N->real^1).
+                 (!n. y n SUBSET y (SUC n)) /\
+                 UNIONS {y n | n IN (:num)} = u /\
+                 (!n. z n SUBSET z (SUC n)) /\
+                 UNIONS {z n | n IN (:num)} = v /\
+                 (!n. baire k (:real^N) ((f :num->real^N->real^1) n)) /\
+                 (!n x.
+                      x IN y n ==> (f :num->real^N->real^1) n x = vec 1) /\
+                 (!n x.
+                      x IN z n ==> (f :num->real^N->real^1) n x = vec 0)) [10]
+        proof
+          assume k = 0 [11];
+          !y.
+              ((!n. compact (y n)) /\
+               (!n. y n SUBSET y (SUC n)) /\
+               UNIONS {y n | n IN (:num)} = u) /\
+              (?c.
+                   (!n. compact (c n)) /\
+                   (!n. c n SUBSET c (SUC n)) /\
+                   UNIONS {c n | n IN (:num)} = v)
+              ==> (?z (f :num->real^N->real^1).
+                       (!n. y n SUBSET y (SUC n)) /\
+                       UNIONS {y n | n IN (:num)} = u /\
+                       (!n. z n SUBSET z (SUC n)) /\
+                       UNIONS {z n | n IN (:num)} = v /\
+                       (!n.
+                            baire 0 (:real^N)
+                            ((f :num->real^N->real^1) n)) /\
+                       (!n x.
+                            x IN y n
+                            ==> (f :num->real^N->real^1) n x = vec 1) /\
+                       (!n x.
+                            x IN z n
+                            ==> (f :num->real^N->real^1) n x = vec 0)) [12]
+          proof
+            let y be num->real^N->bool;
+            !z.
+                ((!n. compact (y n)) /\
+                 (!n. y n SUBSET y (SUC n)) /\
+                 UNIONS {y n | n IN (:num)} = u) /\
+                (!n. compact (z n)) /\
+                (!n. z n SUBSET z (SUC n)) /\
+                UNIONS {z n | n IN (:num)} = v
+                ==> (?(f :num->real^N->real^1).
+                     (!n. y n SUBSET y (SUC n)) /\
+                     UNIONS {y n | n IN (:num)} = u /\
+                     (!n. z n SUBSET z (SUC n)) /\
+                     UNIONS {z n | n IN (:num)} = v /\
+                     (!n. baire 0 (:real^N) (f n)) /\
+                     (!n x. x IN y n ==> f n x = vec 1) /\
+                     (!n x. x IN z n ==> f n x = vec 0)) [13]
+            proof
+              let z be num->real^N->bool;
+              UNIONS {z n | n IN (:num)} = v
+              ==> (!n. z n SUBSET z (SUC n))
+              ==> (!n. compact (z n))
+              ==> UNIONS {y n | n IN (:num)} = u
+              ==> (!n. y n SUBSET y (SUC n))
+              ==> (!n. compact (y n))
+              ==> (?(f :num->real^N->real^1).
+                   (!n. y n SUBSET y (SUC n)) /\
+                   UNIONS {y n | n IN (:num)} = u /\
+                   (!n. z n SUBSET z (SUC n)) /\
+                   UNIONS {z n | n IN (:num)} = v /\
+                   (!n. baire 0 (:real^N) (f n)) /\
+                   (!n x. x IN y n ==> f n x = vec 1) /\
+                   (!n x. x IN z n ==> f n x = vec 0)) [14]
+              proof
+                assume UNIONS {z n | n IN (:num)} = v [15];
+                assume !n. z n SUBSET z (SUC n) [16];
+                assume !n. compact (z n) [17];
+                assume UNIONS {y n | n IN (:num)} = u [18];
+                assume !n. y n SUBSET y (SUC n) [19];
+                assume !n. compact (y n) [20];
+                ((!n. y n INTER z n = {})
+                 ==> (?(f :num->real^N->real^1).
+                      !n.
+                          f n continuous_on (:real^N) /\
+                          (!x. f n x IN closed_segment [vec 1,vec 0]) /\
+                          (!x. x IN y n ==> f n x = vec 1) /\
+                          (!x. x IN z n ==> f n x = vec 0)))
+                ==> (?(f :num->real^N->real^1).
+                     (!n. f n continuous_on (:real^N)) /\
+                     (!n x. x IN y n ==> f n x = vec 1) /\
+                     (!n x. x IN z n ==> f n x = vec 0)) [21]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),9,7,5,11,20,19,18,17,16,15;
+                ((!n.
+                      closed (y n) /\
+                      closed (z n) /\
+                      y n INTER z n = {})
+                 ==> (!n.
+                          (?(f :real^N->real^1).
+                           f continuous_on (:real^N) /\
+                           (!x. f x IN closed_segment [vec 1,vec 0]) /\
+                           (!x. x IN y n ==> f x = vec 1) /\
+                           (!x. x IN z n ==> f x = vec 0))))
+                ==> (?(f :num->real^N->real^1).
+                     (!n. f n continuous_on (:real^N)) /\
+                     (!n x. x IN y n ==> f n x = vec 1) /\
+                     (!n x. x IN z n ==> f n x = vec 0)) [22]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [COMPACT_IMP_CLOSED; SKOLEM_THM]),9,7,5,11,20,19,18,17,16,15,21;
+                (!n.
+                     closed (y n) /\ closed (z n) /\ y n INTER z n = {}
+                     ==> (?(f :real^N->real^1).
+                          f continuous_on (:real^N) /\
+                          (!x. f x IN closed_segment [vec 1,vec 0]) /\
+                          (!x. x IN y n ==> f x = vec 1) /\
+                          (!x. x IN z n ==> f x = vec 0)))
+                ==> (?(f :num->real^N->real^1).
+                     (!n. f n continuous_on (:real^N)) /\
+                     (!n x. x IN y n ==> f n x = vec 1) /\
+                     (!n x. x IN z n ==> f n x = vec 0)) [23]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (MATCH_MP MONO_FORALL))),9,7,5,11,20,19,18,17,16,15,22;
+                (?(f :num->real^N->real^1).
+                 (!n. f n continuous_on (:real^N)) /\
+                 (!n x. x IN y n ==> f n x = vec 1) /\
+                 (!n x. x IN z n ==> f n x = vec 0)) [24]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (GEN (parse_term "n:num")
+     (ISPECL
+        [parse_term "(y:num->real^N->bool) n";
+        parse_term "(z:num->real^N->bool) n";
+        parse_term "vec 1:real^1";
+        parse_term "vec 0:real^1"] URYSOHN))),9,7,5,11,20,19,18,17,16,15,23;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [baire]),9,7,5,11,20,19,18,17,16,15,24;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (STRIP_TAC),9,7,5,11,14;
+            !c.
+                ((!n. compact (y n)) /\
+                 (!n. y n SUBSET y (SUC n)) /\
+                 UNIONS {y n | n IN (:num)} = u) /\
+                (!n. compact (c n)) /\
+                (!n. c n SUBSET c (SUC n)) /\
+                UNIONS {c n | n IN (:num)} = v
+                ==> (?(f :num->real^N->real^1).
+                     (!n. y n SUBSET y (SUC n)) /\
+                     UNIONS {y n | n IN (:num)} = u /\
+                     (!n. c n SUBSET c (SUC n)) /\
+                     UNIONS {c n | n IN (:num)} = v /\
+                     (!n. baire 0 (:real^N) (f n)) /\
+                     (!n x. x IN y n ==> f n x = vec 1) /\
+                     (!n x. x IN c n ==> f n x = vec 0)) [25]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "z:num->real^N->bool")),9,7,5,11,13;
+            (?c.
+                 ((!n. compact (y n)) /\
+                  (!n. y n SUBSET y (SUC n)) /\
+                  UNIONS {y n | n IN (:num)} = u) /\
+                 (!n. compact (c n)) /\
+                 (!n. c n SUBSET c (SUC n)) /\
+                 UNIONS {c n | n IN (:num)} = v)
+            ==> (?z (f :num->real^N->real^1).
+                     (!n. y n SUBSET y (SUC n)) /\
+                     UNIONS {y n | n IN (:num)} = u /\
+                     (!n. z n SUBSET z (SUC n)) /\
+                     UNIONS {z n | n IN (:num)} = v /\
+                     (!n.
+                          baire 0 (:real^N)
+                          ((f :num->real^N->real^1) n)) /\
+                     (!n x.
+                          x IN y n
+                          ==> (f :num->real^N->real^1) n x = vec 1) /\
+                     (!n x.
+                          x IN z n
+                          ==> (f :num->real^N->real^1) n x = vec 0)) [26]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC MONO_EXISTS),9,7,5,11,25;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [RIGHT_AND_EXISTS_THM]),9,7,5,11,26;
+          !c.
+              ((!n. compact (c n)) /\
+               (!n. c n SUBSET c (SUC n)) /\
+               UNIONS {c n | n IN (:num)} = u) /\
+              (?c.
+                   (!n. compact (c n)) /\
+                   (!n. c n SUBSET c (SUC n)) /\
+                   UNIONS {c n | n IN (:num)} = v)
+              ==> (?z (f :num->real^N->real^1).
+                       (!n. c n SUBSET c (SUC n)) /\
+                       UNIONS {c n | n IN (:num)} = u /\
+                       (!n. z n SUBSET z (SUC n)) /\
+                       UNIONS {z n | n IN (:num)} = v /\
+                       (!n.
+                            baire 0 (:real^N)
+                            ((f :num->real^N->real^1) n)) /\
+                       (!n x.
+                            x IN c n
+                            ==> (f :num->real^N->real^1) n x = vec 1) /\
+                       (!n x.
+                            x IN z n
+                            ==> (f :num->real^N->real^1) n x = vec 0)) [27]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "y:num->real^N->bool")),9,7,5,11,12;
+          (?c.
+               ((!n. compact (c n)) /\
+                (!n. c n SUBSET c (SUC n)) /\
+                UNIONS {c n | n IN (:num)} = u) /\
+               (?c.
+                    (!n. compact (c n)) /\
+                    (!n. c n SUBSET c (SUC n)) /\
+                    UNIONS {c n | n IN (:num)} = v))
+          ==> (?y z (f :num->real^N->real^1).
+                   (!n. y n SUBSET y (SUC n)) /\
+                   UNIONS {y n | n IN (:num)} = u /\
+                   (!n. z n SUBSET z (SUC n)) /\
+                   UNIONS {z n | n IN (:num)} = v /\
+                   (!n. baire 0 (:real^N) ((f :num->real^N->real^1) n)) /\
+                   (!n x.
+                        x IN y n
+                        ==> (f :num->real^N->real^1) n x = vec 1) /\
+                   (!n x.
+                        x IN z n
+                        ==> (f :num->real^N->real^1) n x = vec 0)) [28]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC MONO_EXISTS),9,7,5,11,27;
+          (?c.
+               (!n. compact (c n)) /\
+               (!n. c n SUBSET c (SUC n)) /\
+               UNIONS {c n | n IN (:num)} = u)
+          ==> (?c.
+                   (!n. compact (c n)) /\
+                   (!n. c n SUBSET c (SUC n)) /\
+                   UNIONS {c n | n IN (:num)} = v)
+          ==> (?y z (f :num->real^N->real^1).
+                   (!n. y n SUBSET y (SUC n)) /\
+                   UNIONS {y n | n IN (:num)} = u /\
+                   (!n. z n SUBSET z (SUC n)) /\
+                   UNIONS {z n | n IN (:num)} = v /\
+                   (!n. baire 0 (:real^N) ((f :num->real^N->real^1) n)) /\
+                   (!n x.
+                        x IN y n
+                        ==> (f :num->real^N->real^1) n x = vec 1) /\
+                   (!n x.
+                        x IN z n
+                        ==> (f :num->real^N->real^1) n x = vec 0)) [29]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [IMP_IMP; LEFT_AND_EXISTS_THM]),9,7,5,11,28;
+          (COUNTABLE UNION_OF baire 1 (:real^N) o indicator) u
+          ==> (COUNTABLE UNION_OF baire 1 (:real^N) o indicator) v
+          ==> (?y z (f :num->real^N->real^1).
+                   (!n. y n SUBSET y (SUC n)) /\
+                   UNIONS {y n | n IN (:num)} = u /\
+                   (!n. z n SUBSET z (SUC n)) /\
+                   UNIONS {z n | n IN (:num)} = v /\
+                   (!n. baire 0 (:real^N) ((f :num->real^N->real^1) n)) /\
+                   (!n x.
+                        x IN y n
+                        ==> (f :num->real^N->real^1) n x = vec 1) /\
+                   (!n x.
+                        x IN z n
+                        ==> (f :num->real^N->real^1) n x = vec 0)) [30]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [GSYM FSIGMA_BAIRE; FSIGMA_ASCENDING]),9,7,5,11,29;
+          (COUNTABLE UNION_OF baire (SUC 0) (:real^N) o indicator) u
+          ==> (COUNTABLE UNION_OF baire (SUC 0) (:real^N) o indicator)
+              v
+          ==> (?y z (f :num->real^N->real^1).
+                   (!n. y n SUBSET y (SUC n)) /\
+                   UNIONS {y n | n IN (:num)} = u /\
+                   (!n. z n SUBSET z (SUC n)) /\
+                   UNIONS {z n | n IN (:num)} = v /\
+                   (!n. baire 0 (:real^N) ((f :num->real^N->real^1) n)) /\
+                   (!n x.
+                        x IN y n
+                        ==> (f :num->real^N->real^1) n x = vec 1) /\
+                   (!n x.
+                        x IN z n
+                        ==> (f :num->real^N->real^1) n x = vec 0)) [31]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (CONV_TAC NUM_REDUCE_CONV),9,7,5,11,30;
+          (COUNTABLE UNION_OF baire (SUC k) (:real^N) o indicator) u
+          ==> (COUNTABLE UNION_OF baire (SUC k) (:real^N) o indicator)
+              v
+          ==> (?y z (f :num->real^N->real^1).
+                   (!n. y n SUBSET y (SUC n)) /\
+                   UNIONS {y n | n IN (:num)} = u /\
+                   (!n. z n SUBSET z (SUC n)) /\
+                   UNIONS {z n | n IN (:num)} = v /\
+                   (!n. baire k (:real^N) ((f :num->real^N->real^1) n)) /\
+                   (!n x.
+                        x IN y n
+                        ==> (f :num->real^N->real^1) n x = vec 1) /\
+                   (!n x.
+                        x IN z n
+                        ==> (f :num->real^N->real^1) n x = vec 0)) [32]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),9,7,5,11,31;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MAP_EVERY UNDISCH_TAC
+  [parse_term "(COUNTABLE UNION_OF baire (SUC k) (:real^N) o indicator) v";
+  parse_term "(COUNTABLE UNION_OF baire (SUC k) (:real^N) o indicator) u"]),9,8,7,6,5,11,32;
+        ~(k = 0)
+        ==> (?y z (f :num->real^N->real^1).
+                 (!n. y n SUBSET y (SUC n)) /\
+                 UNIONS {y n | n IN (:num)} = u /\
+                 (!n. z n SUBSET z (SUC n)) /\
+                 UNIONS {z n | n IN (:num)} = v /\
+                 (!n. baire k (:real^N) ((f :num->real^N->real^1) n)) /\
+                 (!n x.
+                      x IN y n ==> (f :num->real^N->real^1) n x = vec 1) /\
+                 (!n x.
+                      x IN z n ==> (f :num->real^N->real^1) n x = vec 0)) [33]
+        proof
+          assume ~(k = 0) [34];
+          !x.
+              (\x.
+                   (COUNTABLE UNION_OF
+                    (COUNTABLE INTERSECTION_OF
+                     baire k (:real^N) o indicator))
+                   x /\
+                   (COUNTABLE INTERSECTION_OF
+                    (COUNTABLE UNION_OF baire k (:real^N) o indicator))
+                   x)
+              x
+              ==> (COUNTABLE UNION_OF
+                   (COUNTABLE INTERSECTION_OF
+                    baire k (:real^N) o indicator))
+                  x [35]
+            by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""; ""; ""; ""] (SIMP_TAC [])),9,7,5,34;
+          (COUNTABLE UNION_OF
+           (\x.
+                (COUNTABLE UNION_OF
+                 (COUNTABLE INTERSECTION_OF
+                  baire k (:real^N) o indicator))
+                x /\
+                (COUNTABLE INTERSECTION_OF
+                 (COUNTABLE UNION_OF baire k (:real^N) o indicator))
+                x))
+          u
+          ==> (COUNTABLE UNION_OF
+               COUNTABLE UNION_OF
+               (COUNTABLE INTERSECTION_OF
+                baire k (:real^N) o indicator))
+              u [36]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ_ALT] UNION_OF_MONO)),9,7,5,34,35;
+          (COUNTABLE UNION_OF
+           (\x.
+                (COUNTABLE UNION_OF
+                 (COUNTABLE INTERSECTION_OF
+                  baire k (:real^N) o indicator))
+                x /\
+                (COUNTABLE INTERSECTION_OF
+                 (COUNTABLE UNION_OF baire k (:real^N) o indicator))
+                x))
+          u
+          ==> (COUNTABLE UNION_OF
+               (COUNTABLE INTERSECTION_OF
+                baire k (:real^N) o indicator))
+              u [37] by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (GEN_REWRITE_TAC ((o) RAND_CONV ONCE_DEPTH_CONV)
+  [GSYM COUNTABLE_UNION_OF_IDEMPOT]),9,7,5,34,36;
+          (COUNTABLE UNION_OF
+           (\x.
+                (COUNTABLE UNION_OF
+                 (COUNTABLE INTERSECTION_OF
+                  baire k (:real^N) o indicator))
+                x /\
+                (COUNTABLE INTERSECTION_OF
+                 (COUNTABLE UNION_OF baire k (:real^N) o indicator))
+                x))
+          v
+          ==> (COUNTABLE UNION_OF
+               COUNTABLE UNION_OF
+               (COUNTABLE INTERSECTION_OF
+                baire k (:real^N) o indicator))
+              v [38]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ_ALT] UNION_OF_MONO)),9,7,5,34,35;
+          (COUNTABLE UNION_OF
+           (\x.
+                (COUNTABLE UNION_OF
+                 (COUNTABLE INTERSECTION_OF
+                  baire k (:real^N) o indicator))
+                x /\
+                (COUNTABLE INTERSECTION_OF
+                 (COUNTABLE UNION_OF baire k (:real^N) o indicator))
+                x))
+          v
+          ==> (COUNTABLE UNION_OF
+               (COUNTABLE INTERSECTION_OF
+                baire k (:real^N) o indicator))
+              v [39] by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (GEN_REWRITE_TAC ((o) RAND_CONV ONCE_DEPTH_CONV)
+  [GSYM COUNTABLE_UNION_OF_IDEMPOT]),9,7,5,34,38;
+          ((COUNTABLE UNION_OF
+            (\x.
+                 (COUNTABLE UNION_OF
+                  (COUNTABLE INTERSECTION_OF
+                   baire k (:real^N) o indicator))
+                 x /\
+                 (COUNTABLE INTERSECTION_OF
+                  (COUNTABLE UNION_OF baire k (:real^N) o indicator))
+                 x))
+           u
+           ==> (COUNTABLE UNION_OF
+                (COUNTABLE INTERSECTION_OF
+                 baire k (:real^N) o indicator))
+               u) /\
+          ((COUNTABLE UNION_OF
+            (\x.
+                 (COUNTABLE UNION_OF
+                  (COUNTABLE INTERSECTION_OF
+                   baire k (:real^N) o indicator))
+                 x /\
+                 (COUNTABLE INTERSECTION_OF
+                  (COUNTABLE UNION_OF baire k (:real^N) o indicator))
+                 x))
+           v
+           ==> (COUNTABLE UNION_OF
+                (COUNTABLE INTERSECTION_OF
+                 baire k (:real^N) o indicator))
+               v) [40]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (CONJ_TAC),9,7,5,34,37,39;
+          (COUNTABLE UNION_OF
+           (\x.
+                (COUNTABLE UNION_OF
+                 (COUNTABLE INTERSECTION_OF
+                  baire k (:real^N) o indicator))
+                x /\
+                (COUNTABLE INTERSECTION_OF
+                 (COUNTABLE UNION_OF baire k (:real^N) o indicator))
+                x))
+          u /\
+          (COUNTABLE UNION_OF
+           (\x.
+                (COUNTABLE UNION_OF
+                 (COUNTABLE INTERSECTION_OF
+                  baire k (:real^N) o indicator))
+                x /\
+                (COUNTABLE INTERSECTION_OF
+                 (COUNTABLE UNION_OF baire k (:real^N) o indicator))
+                x))
+          v
+          ==> (COUNTABLE UNION_OF
+               (COUNTABLE INTERSECTION_OF
+                baire k (:real^N) o indicator))
+              u /\
+              (COUNTABLE UNION_OF
+               (COUNTABLE INTERSECTION_OF
+                baire k (:real^N) o indicator))
+              v [41]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC MONO_AND),9,7,5,34,40;
+          (COUNTABLE UNION_OF
+           (\x. (baire (SUC k) (:real^N) o indicator) x))
+          u /\
+          (COUNTABLE UNION_OF
+           (\x. (baire (SUC k) (:real^N) o indicator) x))
+          v
+          ==> (COUNTABLE UNION_OF
+               (COUNTABLE INTERSECTION_OF
+                baire k (:real^N) o indicator))
+              u /\
+              (COUNTABLE UNION_OF
+               (COUNTABLE INTERSECTION_OF
+                baire k (:real^N) o indicator))
+              v [42]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_SIMP_TAC [ADD1; LE_1; GSYM BAIRE_INDICATOR_SUC; o_THM]),9,7,5,34,41;
+          (COUNTABLE UNION_OF baire (SUC k) (:real^N) o indicator) u /\
+          (COUNTABLE UNION_OF baire (SUC k) (:real^N) o indicator) v
+          ==> (COUNTABLE UNION_OF
+               (COUNTABLE INTERSECTION_OF
+                baire k (:real^N) o indicator))
+              u /\
+              (COUNTABLE UNION_OF
+               (COUNTABLE INTERSECTION_OF
+                baire k (:real^N) o indicator))
+              v [43]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (GEN_REWRITE_TAC ((o) ((o) LAND_CONV BINOP_CONV) LAND_CONV) [GSYM ETA_AX]),9,7,5,34,42;
+          (COUNTABLE UNION_OF baire (SUC k) (:real^N) o indicator) u
+          ==> (COUNTABLE UNION_OF baire (SUC k) (:real^N) o indicator)
+              v
+          ==> (COUNTABLE UNION_OF
+               (COUNTABLE INTERSECTION_OF
+                baire k (:real^N) o indicator))
+              u /\
+              (COUNTABLE UNION_OF
+               (COUNTABLE INTERSECTION_OF
+                baire k (:real^N) o indicator))
+              v [44]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [IMP_IMP]),9,7,5,34,43;
+          (COUNTABLE UNION_OF
+           (COUNTABLE INTERSECTION_OF baire k (:real^N) o indicator))
+          u /\
+          (COUNTABLE UNION_OF
+           (COUNTABLE INTERSECTION_OF baire k (:real^N) o indicator))
+          v [45]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MAP_EVERY UNDISCH_TAC
+  [parse_term "(COUNTABLE UNION_OF baire (SUC k) (:real^N) o indicator) v";
+  parse_term "(COUNTABLE UNION_OF baire (SUC k) (:real^N) o indicator) u"]),9,8,7,6,5,34,44;
+          !y.
+              (?t'.
+                   ((!n.
+                         (COUNTABLE INTERSECTION_OF
+                          baire k (:real^N) o indicator)
+                         (y n)) /\
+                    (!n. y n SUBSET y (SUC n)) /\
+                    UNIONS {y n | n IN (:num)} = u) /\
+                   (!n.
+                        (COUNTABLE INTERSECTION_OF
+                         baire k (:real^N) o indicator)
+                        (t' n)) /\
+                   (!n. t' n SUBSET t' (SUC n)) /\
+                   UNIONS {t' n | n IN (:num)} = v)
+              ==> (?z (f :num->real^N->real^1).
+                       (!n. y n SUBSET y (SUC n)) /\
+                       UNIONS {y n | n IN (:num)} = u /\
+                       (!n. z n SUBSET z (SUC n)) /\
+                       UNIONS {z n | n IN (:num)} = v /\
+                       (!n.
+                            baire k (:real^N)
+                            ((f :num->real^N->real^1) n)) /\
+                       (!n x.
+                            x IN y n
+                            ==> (f :num->real^N->real^1) n x = vec 1) /\
+                       (!n x.
+                            x IN z n
+                            ==> (f :num->real^N->real^1) n x = vec 0)) [46]
+          proof
+            let y be num->real^N->bool;
+            !z.
+                ((!n.
+                      (COUNTABLE INTERSECTION_OF
+                       baire k (:real^N) o indicator)
+                      (y n)) /\
+                 (!n. y n SUBSET y (SUC n)) /\
+                 UNIONS {y n | n IN (:num)} = u) /\
+                (!n.
+                     (COUNTABLE INTERSECTION_OF
+                      baire k (:real^N) o indicator)
+                     (z n)) /\
+                (!n. z n SUBSET z (SUC n)) /\
+                UNIONS {z n | n IN (:num)} = v
+                ==> (?(f :num->real^N->real^1).
+                     (!n. y n SUBSET y (SUC n)) /\
+                     UNIONS {y n | n IN (:num)} = u /\
+                     (!n. z n SUBSET z (SUC n)) /\
+                     UNIONS {z n | n IN (:num)} = v /\
+                     (!n. baire k (:real^N) (f n)) /\
+                     (!n x. x IN y n ==> f n x = vec 1) /\
+                     (!n x. x IN z n ==> f n x = vec 0)) [47]
+            proof
+              let z be num->real^N->bool;
+              UNIONS {z n | n IN (:num)} = v
+              ==> (!n. z n SUBSET z (SUC n))
+              ==> (!n.
+                       (COUNTABLE INTERSECTION_OF
+                        baire k (:real^N) o indicator)
+                       (z n))
+              ==> UNIONS {y n | n IN (:num)} = u
+              ==> (!n. y n SUBSET y (SUC n))
+              ==> (!n.
+                       (COUNTABLE INTERSECTION_OF
+                        baire k (:real^N) o indicator)
+                       (y n))
+              ==> (?(f :num->real^N->real^1).
+                   (!n. y n SUBSET y (SUC n)) /\
+                   UNIONS {y n | n IN (:num)} = u /\
+                   (!n. z n SUBSET z (SUC n)) /\
+                   UNIONS {z n | n IN (:num)} = v /\
+                   (!n. baire k (:real^N) (f n)) /\
+                   (!n x. x IN y n ==> f n x = vec 1) /\
+                   (!n x. x IN z n ==> f n x = vec 0)) [48]
+              proof
+                assume UNIONS {z n | n IN (:num)} = v [49];
+                assume !n. z n SUBSET z (SUC n) [50];
+                assume !n.
+                           (COUNTABLE INTERSECTION_OF
+                            baire k (:real^N) o indicator)
+                           (z n) [51];
+                assume UNIONS {y n | n IN (:num)} = u [52];
+                assume !n. y n SUBSET y (SUC n) [53];
+                assume !n.
+                           (COUNTABLE INTERSECTION_OF
+                            baire k (:real^N) o indicator)
+                           (y n) [54];
+                !n. DISJOINT (y n) (z n) [55]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),9,8,7,6,5,34,54,53,52,51,50,49;
+                !w.
+                    (!n. DISJOINT (w n) (z n))
+                    ==> (!n. y n SUBSET w n)
+                    ==> (!n. baire k (:real^N) (indicator (w n)))
+                    ==> (?(f :num->real^N->real^1).
+                         (!n. baire k (:real^N) (f n)) /\
+                         (!n x. x IN y n ==> f n x = vec 1) /\
+                         (!n x. x IN z n ==> f n x = vec 0)) [56]
+                proof
+                  let w be num->real^N->bool;
+                  assume !n. DISJOINT (w n) (z n) [57];
+                  assume !n. y n SUBSET w n [58];
+                  assume !n. baire k (:real^N) (indicator (w n)) [59];
+                  (!n x.
+                       x IN y n
+                       ==> (if x IN w n
+                            then (vec :num->real^1) 1
+                            else (vec :num->real^1) 0) =
+                           (vec :num->real^1) 1) /\
+                  (!n x.
+                       x IN z n
+                       ==> (if x IN w n
+                            then (vec :num->real^1) 1
+                            else (vec :num->real^1) 0) =
+                           (vec :num->real^1) 0) [60]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),9,8,7,6,5,34,54,53,52,51,50,49,59,58,57;
+                  (!n x. x IN y n ==> indicator (w n) x = vec 1) /\
+                  (!n x. x IN z n ==> indicator (w n) x = vec 0) [61]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [indicator]),9,8,7,6,5,34,54,53,52,51,50,49,59,58,57,60;
+                  (!n. baire k (:real^N) ((indicator o w) n)) /\
+                  (!n x. x IN y n ==> (indicator o w) n x = vec 1) /\
+                  (!n x. x IN z n ==> (indicator o w) n x = vec 0) [62]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [o_THM]),9,8,7,6,5,34,54,53,52,51,50,49,59,58,57,61;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "indicator o (w:num->real^N->bool)")),9,8,7,6,5,34,54,53,52,51,50,49,59,58,57,62;
+                (?u.
+                     (!n. baire k (:real^N) (indicator (u n))) /\
+                     (!n. y n SUBSET u n) /\
+                     (!n. DISJOINT (u n) (z n)))
+                ==> (?(f :num->real^N->real^1).
+                     (!n. baire k (:real^N) (f n)) /\
+                     (!n x. x IN y n ==> f n x = vec 1) /\
+                     (!n x. x IN z n ==> f n x = vec 0)) [63]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN
+  (X_CHOOSE_THEN (parse_term "w:num->real^N->bool") STRIP_ASSUME_TAC)),9,8,7,6,5,34,54,53,52,51,50,49,56;
+                (!n.
+                     ?u.
+                         baire k (:real^N) (indicator u) /\
+                         y n SUBSET u /\
+                         DISJOINT u (z n))
+                ==> (?(f :num->real^N->real^1).
+                     (!n. baire k (:real^N) (f n)) /\
+                     (!n x. x IN y n ==> f n x = vec 1) /\
+                     (!n x. x IN z n ==> f n x = vec 0)) [64]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SKOLEM_THM; FORALL_AND_THM]),9,8,7,6,5,34,54,53,52,51,50,49,63;
+                ((!n. DISJOINT (y n) (z n))
+                 ==> (!n.
+                          ?u.
+                              baire k (:real^N) (indicator u) /\
+                              y n SUBSET u /\
+                              DISJOINT u (z n)))
+                ==> (?(f :num->real^N->real^1).
+                     (!n. baire k (:real^N) (f n)) /\
+                     (!n x. x IN y n ==> f n x = vec 1) /\
+                     (!n x. x IN z n ==> f n x = vec 0)) [65]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),9,8,7,6,5,34,54,53,52,51,50,49,55,64;
+                (!n.
+                     DISJOINT (y n) (z n)
+                     ==> (?u.
+                              baire k (:real^N) (indicator u) /\
+                              y n SUBSET u /\
+                              DISJOINT u (z n)))
+                ==> (?(f :num->real^N->real^1).
+                     (!n. baire k (:real^N) (f n)) /\
+                     (!n x. x IN y n ==> f n x = vec 1) /\
+                     (!n x. x IN z n ==> f n x = vec 0)) [66]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (MATCH_MP MONO_FORALL))),9,8,7,6,5,34,54,53,52,51,50,49,65;
+                (!n.
+                     (COUNTABLE INTERSECTION_OF
+                      baire k (:real^N) o indicator)
+                     (y n) /\
+                     (COUNTABLE INTERSECTION_OF
+                      baire k (:real^N) o indicator)
+                     (z n) /\
+                     DISJOINT (y n) (z n)
+                     ==> (?u.
+                              baire k (:real^N) (indicator u) /\
+                              y n SUBSET u /\
+                              DISJOINT u (z n)))
+                ==> (?(f :num->real^N->real^1).
+                     (!n. baire k (:real^N) (f n)) /\
+                     (!n x. x IN y n ==> f n x = vec 1) /\
+                     (!n x. x IN z n ==> f n x = vec 0)) [67]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [LE_1]),9,8,7,6,5,34,54,53,52,51,50,49,66;
+                (?(f :num->real^N->real^1).
+                 (!n. baire k (:real^N) (f n)) /\
+                 (!n x. x IN y n ==> f n x = vec 1) /\
+                 (!n x. x IN z n ==> f n x = vec 0)) [68]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (GEN (parse_term "n:num")
+     (ISPECL
+        [parse_term "(y:num->real^N->bool) n";
+        parse_term "(z:num->real^N->bool) n";
+        parse_term "k:num"] GDELTA_SEPARATION_GEN))),9,8,7,6,5,34,54,53,52,51,50,49,67;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),9,8,7,6,5,34,54,53,52,51,50,49,68;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),9,8,7,6,5,34,48;
+            !t'.
+                ((!n.
+                      (COUNTABLE INTERSECTION_OF
+                       baire k (:real^N) o indicator)
+                      (y n)) /\
+                 (!n. y n SUBSET y (SUC n)) /\
+                 UNIONS {y n | n IN (:num)} = u) /\
+                (!n.
+                     (COUNTABLE INTERSECTION_OF
+                      baire k (:real^N) o indicator)
+                     (t' n)) /\
+                (!n. t' n SUBSET t' (SUC n)) /\
+                UNIONS {t' n | n IN (:num)} = v
+                ==> (?(f :num->real^N->real^1).
+                     (!n. y n SUBSET y (SUC n)) /\
+                     UNIONS {y n | n IN (:num)} = u /\
+                     (!n. t' n SUBSET t' (SUC n)) /\
+                     UNIONS {t' n | n IN (:num)} = v /\
+                     (!n. baire k (:real^N) (f n)) /\
+                     (!n x. x IN y n ==> f n x = vec 1) /\
+                     (!n x. x IN t' n ==> f n x = vec 0)) [69]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "z:num->real^N->bool")),9,8,7,6,5,34,47;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC MONO_EXISTS),9,8,7,6,5,34,69;
+          !t.
+              (?t'.
+                   ((!n.
+                         (COUNTABLE INTERSECTION_OF
+                          baire k (:real^N) o indicator)
+                         (t n)) /\
+                    (!n. t n SUBSET t (SUC n)) /\
+                    UNIONS {t n | n IN (:num)} = u) /\
+                   (!n.
+                        (COUNTABLE INTERSECTION_OF
+                         baire k (:real^N) o indicator)
+                        (t' n)) /\
+                   (!n. t' n SUBSET t' (SUC n)) /\
+                   UNIONS {t' n | n IN (:num)} = v)
+              ==> (?z (f :num->real^N->real^1).
+                       (!n. t n SUBSET t (SUC n)) /\
+                       UNIONS {t n | n IN (:num)} = u /\
+                       (!n. z n SUBSET z (SUC n)) /\
+                       UNIONS {z n | n IN (:num)} = v /\
+                       (!n.
+                            baire k (:real^N)
+                            ((f :num->real^N->real^1) n)) /\
+                       (!n x.
+                            x IN t n
+                            ==> (f :num->real^N->real^1) n x = vec 1) /\
+                       (!n x.
+                            x IN z n
+                            ==> (f :num->real^N->real^1) n x = vec 0)) [70]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "y:num->real^N->bool")),9,8,7,6,5,34,46;
+          (?t t'.
+               ((!n.
+                     (COUNTABLE INTERSECTION_OF
+                      baire k (:real^N) o indicator)
+                     (t n)) /\
+                (!n. t n SUBSET t (SUC n)) /\
+                UNIONS {t n | n IN (:num)} = u) /\
+               (!n.
+                    (COUNTABLE INTERSECTION_OF
+                     baire k (:real^N) o indicator)
+                    (t' n)) /\
+               (!n. t' n SUBSET t' (SUC n)) /\
+               UNIONS {t' n | n IN (:num)} = v)
+          ==> (?y z (f :num->real^N->real^1).
+                   (!n. y n SUBSET y (SUC n)) /\
+                   UNIONS {y n | n IN (:num)} = u /\
+                   (!n. z n SUBSET z (SUC n)) /\
+                   UNIONS {z n | n IN (:num)} = v /\
+                   (!n. baire k (:real^N) ((f :num->real^N->real^1) n)) /\
+                   (!n x.
+                        x IN y n
+                        ==> (f :num->real^N->real^1) n x = vec 1) /\
+                   (!n x.
+                        x IN z n
+                        ==> (f :num->real^N->real^1) n x = vec 0)) [71]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC MONO_EXISTS),9,8,7,6,5,34,70;
+          (?t.
+               ((!n.
+                     (COUNTABLE INTERSECTION_OF
+                      baire k (:real^N) o indicator)
+                     (t n)) /\
+                (!n. t n SUBSET t (SUC n)) /\
+                UNIONS {t n | n IN (:num)} = u) /\
+               (?t.
+                    (!n.
+                         (COUNTABLE INTERSECTION_OF
+                          baire k (:real^N) o indicator)
+                         (t n)) /\
+                    (!n. t n SUBSET t (SUC n)) /\
+                    UNIONS {t n | n IN (:num)} = v))
+          ==> (?y z (f :num->real^N->real^1).
+                   (!n. y n SUBSET y (SUC n)) /\
+                   UNIONS {y n | n IN (:num)} = u /\
+                   (!n. z n SUBSET z (SUC n)) /\
+                   UNIONS {z n | n IN (:num)} = v /\
+                   (!n. baire k (:real^N) ((f :num->real^N->real^1) n)) /\
+                   (!n x.
+                        x IN y n
+                        ==> (f :num->real^N->real^1) n x = vec 1) /\
+                   (!n x.
+                        x IN z n
+                        ==> (f :num->real^N->real^1) n x = vec 0)) [72]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [RIGHT_AND_EXISTS_THM]),9,8,7,6,5,34,71;
+          (?t.
+               (!n.
+                    (COUNTABLE INTERSECTION_OF
+                     baire k (:real^N) o indicator)
+                    (t n)) /\
+               (!n. t n SUBSET t (SUC n)) /\
+               UNIONS {t n | n IN (:num)} = u) /\
+          (?t.
+               (!n.
+                    (COUNTABLE INTERSECTION_OF
+                     baire k (:real^N) o indicator)
+                    (t n)) /\
+               (!n. t n SUBSET t (SUC n)) /\
+               UNIONS {t n | n IN (:num)} = v)
+          ==> (?y z (f :num->real^N->real^1).
+                   (!n. y n SUBSET y (SUC n)) /\
+                   UNIONS {y n | n IN (:num)} = u /\
+                   (!n. z n SUBSET z (SUC n)) /\
+                   UNIONS {z n | n IN (:num)} = v /\
+                   (!n. baire k (:real^N) ((f :num->real^N->real^1) n)) /\
+                   (!n x.
+                        x IN y n
+                        ==> (f :num->real^N->real^1) n x = vec 1) /\
+                   (!n x.
+                        x IN z n
+                        ==> (f :num->real^N->real^1) n x = vec 0)) [73]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [LEFT_AND_EXISTS_THM]),9,8,7,6,5,34,72;
+          (COUNTABLE UNION_OF
+           (COUNTABLE INTERSECTION_OF baire k (:real^N) o indicator))
+          u =
+          (?t.
+               (!n.
+                    (COUNTABLE INTERSECTION_OF
+                     baire k (:real^N) o indicator)
+                    (t n)) /\
+               (!n. t n SUBSET t (SUC n)) /\
+               UNIONS {t n | n IN (:num)} = u)
+          ==> (?t.
+                   (!n.
+                        (COUNTABLE INTERSECTION_OF
+                         baire k (:real^N) o indicator)
+                        (t n)) /\
+                   (!n. t n SUBSET t (SUC n)) /\
+                   UNIONS {t n | n IN (:num)} = u) /\
+              (?t.
+                   (!n.
+                        (COUNTABLE INTERSECTION_OF
+                         baire k (:real^N) o indicator)
+                        (t n)) /\
+                   (!n. t n SUBSET t (SUC n)) /\
+                   UNIONS {t n | n IN (:num)} = v)
+          ==> (?y z (f :num->real^N->real^1).
+                   (!n. y n SUBSET y (SUC n)) /\
+                   UNIONS {y n | n IN (:num)} = u /\
+                   (!n. z n SUBSET z (SUC n)) /\
+                   UNIONS {z n | n IN (:num)} = v /\
+                   (!n. baire k (:real^N) ((f :num->real^N->real^1) n)) /\
+                   (!n x.
+                        x IN y n
+                        ==> (f :num->real^N->real^1) n x = vec 1) /\
+                   (!n x.
+                        x IN z n
+                        ==> (f :num->real^N->real^1) n x = vec 0)) [74]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (DISCH_THEN SUBST1_TAC),9,8,7,6,5,34,73;
+          (COUNTABLE UNION_OF
+           (COUNTABLE INTERSECTION_OF baire k (:real^N) o indicator))
+          v =
+          (?t.
+               (!n.
+                    (COUNTABLE INTERSECTION_OF
+                     baire k (:real^N) o indicator)
+                    (t n)) /\
+               (!n. t n SUBSET t (SUC n)) /\
+               UNIONS {t n | n IN (:num)} = v)
+          ==> (COUNTABLE UNION_OF
+               (COUNTABLE INTERSECTION_OF
+                baire k (:real^N) o indicator))
+              u =
+              (?t.
+                   (!n.
+                        (COUNTABLE INTERSECTION_OF
+                         baire k (:real^N) o indicator)
+                        (t n)) /\
+                   (!n. t n SUBSET t (SUC n)) /\
+                   UNIONS {t n | n IN (:num)} = u)
+          ==> (?t.
+                   (!n.
+                        (COUNTABLE INTERSECTION_OF
+                         baire k (:real^N) o indicator)
+                        (t n)) /\
+                   (!n. t n SUBSET t (SUC n)) /\
+                   UNIONS {t n | n IN (:num)} = u) /\
+              (?t.
+                   (!n.
+                        (COUNTABLE INTERSECTION_OF
+                         baire k (:real^N) o indicator)
+                        (t n)) /\
+                   (!n. t n SUBSET t (SUC n)) /\
+                   UNIONS {t n | n IN (:num)} = v)
+          ==> (?y z (f :num->real^N->real^1).
+                   (!n. y n SUBSET y (SUC n)) /\
+                   UNIONS {y n | n IN (:num)} = u /\
+                   (!n. z n SUBSET z (SUC n)) /\
+                   UNIONS {z n | n IN (:num)} = v /\
+                   (!n. baire k (:real^N) ((f :num->real^N->real^1) n)) /\
+                   (!n x.
+                        x IN y n
+                        ==> (f :num->real^N->real^1) n x = vec 1) /\
+                   (!n x.
+                        x IN z n
+                        ==> (f :num->real^N->real^1) n x = vec 0)) [75]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (DISCH_THEN SUBST1_TAC),9,8,7,6,5,34,74;
+          ((COUNTABLE INTERSECTION_OF baire k (:real^N) o indicator) {} /\
+           (!t u.
+                (COUNTABLE INTERSECTION_OF
+                 baire k (:real^N) o indicator)
+                t /\
+                (COUNTABLE INTERSECTION_OF
+                 baire k (:real^N) o indicator)
+                u
+                ==> (COUNTABLE INTERSECTION_OF
+                     baire k (:real^N) o indicator)
+                    (t UNION u))
+           ==> (COUNTABLE UNION_OF
+                (COUNTABLE INTERSECTION_OF
+                 baire k (:real^N) o indicator))
+               v =
+               (?t.
+                    (!n.
+                         (COUNTABLE INTERSECTION_OF
+                          baire k (:real^N) o indicator)
+                         (t n)) /\
+                    (!n. t n SUBSET t (SUC n)) /\
+                    UNIONS {t n | n IN (:num)} = v))
+          ==> ((COUNTABLE INTERSECTION_OF
+                baire k (:real^N) o indicator)
+               {} /\
+               (!t u.
+                    (COUNTABLE INTERSECTION_OF
+                     baire k (:real^N) o indicator)
+                    t /\
+                    (COUNTABLE INTERSECTION_OF
+                     baire k (:real^N) o indicator)
+                    u
+                    ==> (COUNTABLE INTERSECTION_OF
+                         baire k (:real^N) o indicator)
+                        (t UNION u))
+               ==> (COUNTABLE UNION_OF
+                    (COUNTABLE INTERSECTION_OF
+                     baire k (:real^N) o indicator))
+                   u =
+                   (?t.
+                        (!n.
+                             (COUNTABLE INTERSECTION_OF
+                              baire k (:real^N) o indicator)
+                             (t n)) /\
+                        (!n. t n SUBSET t (SUC n)) /\
+                        UNIONS {t n | n IN (:num)} = u))
+          ==> (COUNTABLE UNION_OF
+               (COUNTABLE INTERSECTION_OF
+                baire k (:real^N) o indicator))
+              u /\
+              (COUNTABLE UNION_OF
+               (COUNTABLE INTERSECTION_OF
+                baire k (:real^N) o indicator))
+              v
+          ==> (?y z (f :num->real^N->real^1).
+                   (!n. y n SUBSET y (SUC n)) /\
+                   UNIONS {y n | n IN (:num)} = u /\
+                   (!n. z n SUBSET z (SUC n)) /\
+                   UNIONS {z n | n IN (:num)} = v /\
+                   (!n. baire k (:real^N) ((f :num->real^N->real^1) n)) /\
+                   (!n x.
+                        x IN y n
+                        ==> (f :num->real^N->real^1) n x = vec 1) /\
+                   (!n x.
+                        x IN z n
+                        ==> (f :num->real^N->real^1) n x = vec 0)) [76] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (SIMP_TAC
+  [COUNTABLE_INTERSECTION_OF_UNION;
+  BAIRE_INDICATOR_UNION;
+  o_THM;
+  COUNTABLE_INTERSECTION_OF_INC;
+  indicator;
+  BAIRE_CONST;
+  NOT_IN_EMPTY]),9,8,7,6,5,34,75;
+          ((COUNTABLE INTERSECTION_OF baire k (:real^N) o indicator) {} /\
+           (!t u.
+                (COUNTABLE INTERSECTION_OF
+                 baire k (:real^N) o indicator)
+                t /\
+                (COUNTABLE INTERSECTION_OF
+                 baire k (:real^N) o indicator)
+                u
+                ==> (COUNTABLE INTERSECTION_OF
+                     baire k (:real^N) o indicator)
+                    (t UNION u))
+           ==> (COUNTABLE UNION_OF
+                (COUNTABLE INTERSECTION_OF
+                 baire k (:real^N) o indicator))
+               u =
+               (?t.
+                    (!n.
+                         (COUNTABLE INTERSECTION_OF
+                          baire k (:real^N) o indicator)
+                         (t n)) /\
+                    (!n. t n SUBSET t (SUC n)) /\
+                    UNIONS {t n | n IN (:num)} = u))
+          ==> (COUNTABLE UNION_OF
+               (COUNTABLE INTERSECTION_OF
+                baire k (:real^N) o indicator))
+              u /\
+              (COUNTABLE UNION_OF
+               (COUNTABLE INTERSECTION_OF
+                baire k (:real^N) o indicator))
+              v
+          ==> (?y z (f :num->real^N->real^1).
+                   (!n. y n SUBSET y (SUC n)) /\
+                   UNIONS {y n | n IN (:num)} = u /\
+                   (!n. z n SUBSET z (SUC n)) /\
+                   UNIONS {z n | n IN (:num)} = v /\
+                   (!n. baire k (:real^N) ((f :num->real^N->real^1) n)) /\
+                   (!n x.
+                        x IN y n
+                        ==> (f :num->real^N->real^1) n x = vec 1) /\
+                   (!n x.
+                        x IN z n
+                        ==> (f :num->real^N->real^1) n x = vec 0)) [77] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (W
+  ((o)
+     ((o)
+        ((o)
+           ((o)
+              ((o) MP_TAC
+                 (PART_MATCH ((o) lhand rand) COUNTABLE_UNION_OF_ASCENDING))
+              rand) lhand) rand) snd)),9,8,7,6,5,34,76;
+          (COUNTABLE UNION_OF
+           (COUNTABLE INTERSECTION_OF baire k (:real^N) o indicator))
+          u /\
+          (COUNTABLE UNION_OF
+           (COUNTABLE INTERSECTION_OF baire k (:real^N) o indicator))
+          v
+          ==> (?y z (f :num->real^N->real^1).
+                   (!n. y n SUBSET y (SUC n)) /\
+                   UNIONS {y n | n IN (:num)} = u /\
+                   (!n. z n SUBSET z (SUC n)) /\
+                   UNIONS {z n | n IN (:num)} = v /\
+                   (!n. baire k (:real^N) ((f :num->real^N->real^1) n)) /\
+                   (!n x.
+                        x IN y n
+                        ==> (f :num->real^N->real^1) n x = vec 1) /\
+                   (!n x.
+                        x IN z n
+                        ==> (f :num->real^N->real^1) n x = vec 0)) [78] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (W
+  ((o)
+     ((o)
+        ((o)
+           ((o) MP_TAC
+              (PART_MATCH ((o) lhand rand) COUNTABLE_UNION_OF_ASCENDING))
+           lhand) lhand) snd)),9,8,7,6,5,34,77;
+        qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "(COUNTABLE UNION_OF COUNTABLE INTERSECTION_OF\n         baire k (:real^N) o indicator) u /\\\n        (COUNTABLE UNION_OF COUNTABLE INTERSECTION_OF\n         baire k (:real^N) o indicator) v")
+  MP_TAC),9,8,7,6,5,34,45,78;
+        ?y z (f :num->real^N->real^1).
+            (!n. y n SUBSET y (SUC n)) /\
+            UNIONS {y n | n IN (:num)} = u /\
+            (!n. z n SUBSET z (SUC n)) /\
+            UNIONS {z n | n IN (:num)} = v /\
+            (!n. baire k (:real^N) ((f :num->real^N->real^1) n)) /\
+            (!n x. x IN y n ==> (f :num->real^N->real^1) n x = vec 1) /\
+            (!n x. x IN z n ==> (f :num->real^N->real^1) n x = vec 0) [79]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "k = 0")),9,8,7,6,5,10,33;
+        (!(f :num->real^N->real^1).
+         !z y.
+             (!n x. x IN z n ==> f n x = vec 0)
+             ==> (!n x. x IN y n ==> f n x = vec 1)
+             ==> (!n. baire k (:real^N) (f n))
+             ==> UNIONS {z n | n IN (:num)} = v
+             ==> (!n. z n SUBSET z (SUC n))
+             ==> UNIONS {y n | n IN (:num)} = u
+             ==> (!n. y n SUBSET y (SUC n))
+             ==> baire (SUC k) s (indicator c)) [80]
+        proof
+          let f be num->real^N->real^1;
+          let z y be num->real^N->bool;
+          assume !n x. x IN z n ==> f n x = vec 0 [81];
+          assume !n x. x IN y n ==> f n x = vec 1 [82];
+          assume !n. baire k (:real^N) (f n) [83];
+          assume UNIONS {z n | n IN (:num)} = v [84];
+          assume !n. z n SUBSET z (SUC n) [85];
+          assume UNIONS {y n | n IN (:num)} = u [86];
+          assume !n. y n SUBSET y (SUC n) [87];
+          !k'. baire k s (f k') [88]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [BAIRE_SUBSET; SUBSET_UNIV]),9,8,7,6,5,87,86,85,84,83,82,81;
+          !x. x IN s ==> ((\k. f k x) --> indicator c x) sequentially [89]
+          proof
+            let x be real^N;
+            x IN s ==> ((\k. f k x) --> indicator c x) sequentially [90]
+            proof
+              assume x IN s [91];
+              x IN c
+              ==> eventually
+                  (\x'. f x' x = (if x IN c then vec 1 else vec 0))
+                  sequentially [92]
+              proof
+                assume x IN c [93];
+                x IN u [94]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),9,8,7,6,5,87,86,85,84,83,82,81,91,93;
+                x IN UNIONS {y n | n IN (:num)} [95]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),9,8,7,6,5,87,86,85,84,83,82,81,91,93,94;
+                !N. x IN y N ==> (!n'. N <= n' ==> f n' x = vec 1) [96]
+                proof
+                  let N be num;
+                  x IN y N ==> (!n'. N <= n' ==> f n' x = vec 1) [97]
+                  proof
+                    assume x IN y N [98];
+                    !m. N <= m ==> f m x = vec 1 [99]
+                    proof
+                      let m be num;
+                      N <= m ==> f m x = vec 1 [100]
+                      proof
+                        assume N <= m [101];
+                        (!x. y x SUBSET y x) /\
+                        (!x y' z.
+                             y x SUBSET y y' /\ y y' SUBSET y z
+                             ==> y x SUBSET y z) [102]
+                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (SET_TAC []),9,8,7,6,5,87,86,85,84,83,82,81,91,93,98;
+                        (!x. y x SUBSET y x) /\
+                        (!x y' z.
+                             y x SUBSET y y' /\ y y' SUBSET y z
+                             ==> y x SUBSET y z) /\
+                        (!m. y m SUBSET y (SUC m)) [103]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),9,8,7,6,5,87,86,85,84,83,82,81,91,93,98,102;
+                        !N m. N <= m ==> y N SUBSET y m [104]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC TRANSITIVE_STEPWISE_LE),9,8,7,6,5,87,86,85,84,83,82,81,91,93,98,103;
+                        N <= m ==> y N SUBSET y m [105]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY (fun t -> SPEC_TAC (t, t)) [parse_term "m:num"; parse_term "N:num"]),9,8,7,6,5,87,86,85,84,83,82,81,91,93,98,104;
+                        y N SUBSET y m [106]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "N:num <= m")),9,8,7,6,5,87,86,85,84,83,82,81,91,93,98,101,105;
+                        y N SUBSET y m ==> f m x = vec 1 [107]
+                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),9,8,7,6,5,87,86,85,84,83,82,81,91,93,98,101;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "(y:num->real^N->bool) N SUBSET y m") MP_TAC),9,8,7,6,5,87,86,85,84,83,82,81,91,93,98,101,106,107;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),9,8,7,6,5,87,86,85,84,83,82,81,91,93,98,100;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "m:num")),9,8,7,6,5,87,86,85,84,83,82,81,91,93,98,99;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),9,8,7,6,5,87,86,85,84,83,82,81,91,93,97;
+                !n. x IN y n ==> (!n'. n <= n' ==> f n' x = vec 1) [108]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "N:num")),9,8,7,6,5,87,86,85,84,83,82,81,91,93,96;
+                (?n. x IN y n) ==> (?N. !n. N <= n ==> f n x = vec 1) [109]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC MONO_EXISTS),9,8,7,6,5,87,86,85,84,83,82,81,91,93,108;
+                x IN UNIONS {y n | n IN (:num)}
+                ==> eventually (\x'. f x' x = vec 1) sequentially [110]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SIMP_TAC [UNIONS_GSPEC; IN_ELIM_THM; EVENTUALLY_SEQUENTIALLY; IN_UNIV]),9,8,7,6,5,87,86,85,84,83,82,81,91,93,109;
+                eventually (\x'. f x' x = vec 1) sequentially [111]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "(x:real^N) IN UNIONS {y n | n IN (:num)}") MP_TAC),9,8,7,6,5,87,86,85,84,83,82,81,91,93,95,110;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),9,8,7,6,5,87,86,85,84,83,82,81,91,93,111;
+              ~(x IN c)
+              ==> eventually
+                  (\x'. f x' x = (if x IN c then vec 1 else vec 0))
+                  sequentially [112]
+              proof
+                assume ~(x IN c) [113];
+                x IN v [114]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),9,8,7,6,5,87,86,85,84,83,82,81,91,113;
+                x IN UNIONS {z n | n IN (:num)} [115]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),9,8,7,6,5,87,86,85,84,83,82,81,91,113,114;
+                !N. x IN z N ==> (!n'. N <= n' ==> f n' x = vec 0) [116]
+                proof
+                  let N be num;
+                  x IN z N ==> (!n'. N <= n' ==> f n' x = vec 0) [117]
+                  proof
+                    assume x IN z N [118];
+                    !m. N <= m ==> f m x = vec 0 [119]
+                    proof
+                      let m be num;
+                      N <= m ==> f m x = vec 0 [120]
+                      proof
+                        assume N <= m [121];
+                        (!x. z x SUBSET z x) /\
+                        (!x y z'.
+                             z x SUBSET z y /\ z y SUBSET z z'
+                             ==> z x SUBSET z z') [122]
+                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (SET_TAC []),9,8,7,6,5,87,86,85,84,83,82,81,91,113,118;
+                        (!x. z x SUBSET z x) /\
+                        (!x y z'.
+                             z x SUBSET z y /\ z y SUBSET z z'
+                             ==> z x SUBSET z z') /\
+                        (!m. z m SUBSET z (SUC m)) [123]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),9,8,7,6,5,87,86,85,84,83,82,81,91,113,118,122;
+                        !N m. N <= m ==> z N SUBSET z m [124]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC TRANSITIVE_STEPWISE_LE),9,8,7,6,5,87,86,85,84,83,82,81,91,113,118,123;
+                        N <= m ==> z N SUBSET z m [125]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY (fun t -> SPEC_TAC (t, t)) [parse_term "m:num"; parse_term "N:num"]),9,8,7,6,5,87,86,85,84,83,82,81,91,113,118,124;
+                        z N SUBSET z m [126]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "N:num <= m")),9,8,7,6,5,87,86,85,84,83,82,81,91,113,118,121,125;
+                        z N SUBSET z m ==> f m x = vec 0 [127]
+                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),9,8,7,6,5,87,86,85,84,83,82,81,91,113,118,121;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "(z:num->real^N->bool) N SUBSET z m") MP_TAC),9,8,7,6,5,87,86,85,84,83,82,81,91,113,118,121,126,127;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),9,8,7,6,5,87,86,85,84,83,82,81,91,113,118,120;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "m:num")),9,8,7,6,5,87,86,85,84,83,82,81,91,113,118,119;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),9,8,7,6,5,87,86,85,84,83,82,81,91,113,117;
+                !n. x IN z n ==> (!n'. n <= n' ==> f n' x = vec 0) [128]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "N:num")),9,8,7,6,5,87,86,85,84,83,82,81,91,113,116;
+                (?n. x IN z n) ==> (?N. !n. N <= n ==> f n x = vec 0) [129]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC MONO_EXISTS),9,8,7,6,5,87,86,85,84,83,82,81,91,113,128;
+                x IN UNIONS {z n | n IN (:num)}
+                ==> eventually (\x'. f x' x = vec 0) sequentially [130]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SIMP_TAC [UNIONS_GSPEC; IN_ELIM_THM; EVENTUALLY_SEQUENTIALLY; IN_UNIV]),9,8,7,6,5,87,86,85,84,83,82,81,91,113,129;
+                eventually (\x'. f x' x = vec 0) sequentially [131]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "(x:real^N) IN UNIONS {z n | n IN (:num)}") MP_TAC),9,8,7,6,5,87,86,85,84,83,82,81,91,113,115,130;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),9,8,7,6,5,87,86,85,84,83,82,81,91,113,131;
+              eventually
+              (\x'. f x' x = (if x IN c then vec 1 else vec 0))
+              sequentially [132]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "(x:real^N) IN c")),9,8,7,6,5,87,86,85,84,83,82,81,91,92,112;
+              eventually (\x'. (\k. f k x) x' = indicator c x)
+              sequentially [133]
+                by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [indicator])),9,8,7,6,5,87,86,85,84,83,82,81,91,132;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC LIM_EVENTUALLY),9,8,7,6,5,87,86,85,84,83,82,81,91,133;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),9,8,7,6,5,87,86,85,84,83,82,81,90;
+          (!k'. baire k s (f k')) /\
+          (!x. x IN s ==> ((\k. f k x) --> indicator c x) sequentially) [134]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),9,8,7,6,5,87,86,85,84,83,82,81,88,89;
+          ?g.
+              (!k'. baire k s (g k')) /\
+              (!x.
+                   x IN s
+                   ==> ((\k. g k x) --> indicator c x) sequentially) [135]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "f:num->real^N->real^1")),9,8,7,6,5,87,86,85,84,83,82,81,134;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [baire]),9,8,7,6,5,87,86,85,84,83,82,81,135;
+      qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "?y z f:num->real^N->real^1.\n          (!n. y n SUBSET y(SUC n)) /\\\n          UNIONS {y n | n IN (:num)} = u /\\\n          (!n. z n SUBSET z(SUC n)) /\\\n          UNIONS {z n | n IN (:num)} = v /\\\n          (!n. baire k (:real^N) (f n)) /\\\n          (!n x. x IN y n ==> f n x = vec 1) /\\\n          (!n x. x IN z n ==> f n x = vec 0)")
+  STRIP_ASSUME_TAC),9,8,7,6,5,79,80;
+      1 <= SUC k /\
+      DISJOINT u v /\
+      (COUNTABLE UNION_OF baire (SUC k) (:real^N) o indicator) u /\
+      s INTER u = s INTER c /\
+      (COUNTABLE UNION_OF baire (SUC k) (:real^N) o indicator) v /\
+      s INTER v = s DIFF c
+      ==> baire (SUC k) s (indicator c) [136]
+        by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN ((o) STRIP_ASSUME_TAC CONJUNCT2)),4;
+    qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (K ALL_TAC)),136;
+    (1 <= 0 /\
+    DISJOINT u v /\
+    (COUNTABLE UNION_OF baire 0 (:real^N) o indicator) u /\
+    s INTER u = s INTER c /\
+    (COUNTABLE UNION_OF baire 0 (:real^N) o indicator) v /\
+    s INTER v = s DIFF c
+    ==> baire 0 s (indicator c)) /\
+    (!k.
+    (1 <= k /\
+    DISJOINT u v /\
+    (COUNTABLE UNION_OF baire k (:real^N) o indicator) u /\
+    s INTER u = s INTER c /\
+    (COUNTABLE UNION_OF baire k (:real^N) o indicator) v /\
+    s INTER v = s DIFF c
+    ==> baire k s (indicator c))
+    ==> 1 <= SUC k /\
+    DISJOINT u v /\
+    (COUNTABLE UNION_OF baire (SUC k) (:real^N) o indicator) u /\
+    s INTER u = s INTER c /\
+    (COUNTABLE UNION_OF baire (SUC k) (:real^N) o indicator) v /\
+    s INTER v = s DIFF c
+    ==> baire (SUC k) s (indicator c)) [137]
+      by MIZ3_HOL_BRANCHES [] 1 (CONV_TAC NUM_REDUCE_CONV),3;
+  qed by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC num_INDUCTION),137;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPLICATE_TAC 4 GEN_TAC),2;
+|miz})) in
   REPEAT STRIP_TAC THEN EQ_TAC THEN
   ASM_SIMP_TAC[FSIGMA_BAIRE_PREIMAGE_OPEN_GEN] THEN DISCH_TAC THEN
   MP_TAC(ISPECL [`vec 0:real^N`; `&1:real`] HOMEOMORPHIC_BALL_UNIV) THEN

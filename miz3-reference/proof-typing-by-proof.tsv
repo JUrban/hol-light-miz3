@@ -4371,6 +4371,7 @@ Library/grouptheory.ml	@binding:Library/grouptheory.ml:4296:4:ISOMORPHIC_PROD_TR
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:7480:4:ISOMORPHIC_PROD_TRIVIAL_RING:0	128	4
 Model/semantics.ml	@binding:Model/semantics.ml:56:4:TYPESET_INHABITED:0	128	15
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:4460:4:INTEGER_WINDING_NUMBER_EQ:0	128	20
+Multivariate/convex.ml	@binding:Multivariate/convex.ml:6162:15:__miz3_local_291404:0	128	9
 Multivariate/geom.ml	@binding:Multivariate/geom.ml:1152:15:__miz3_local_52520:0	128	3
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:3134:4:EVENTUALLY_WITHIN_ZERO:0	128	11
 Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:202:4:IMPLY_WEAK_lemma7:0	128	9
@@ -4575,6 +4576,7 @@ Examples/reduct.ml	@binding:Examples/reduct.ml:112:4:SN_WN:0	111	11
 Logic/skolem.ml	@binding:Logic/skolem.ml:701:4:NUMLIST_INJ:0	111	10
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:12209:4:DENSE_ACCESSIBLE_FRONTIER_POINTS:0	111	23
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:7726:4:CONVEX_ON_REAL_POW:0	111	26
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:32851:15:__miz3_local_1538800:0	111	2
 Multivariate/wlog_examples.ml	@binding:Multivariate/wlog_examples.ml:513:4:LEMMA:0	111	9
 Ntrie/ntrie.ml	@binding:Ntrie/ntrie.ml:196:4:NTRIE_DIFF:0	111	14
 Probability/distributions.ml	@binding:Probability/distributions.ml:5670:4:CHAR_FN_RE_GEOMETRIC_DIST:0	111	21
@@ -5542,6 +5544,7 @@ Library/transc.ml	@binding:Library/transc.ml:1531:4:LN_INV:0	61	8
 Logic/fole.ml	@binding:Logic/fole.ml:189:4:FORALL_DOWNFROM:0	61	6
 Logic/lpo.ml	@binding:Logic/lpo.ml:385:4:SUBTERM_INSTANTIATION:0	61	10
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:561:4:EULER_ROTATION_THEOREM_GEN:0	61	3
+Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:2866:15:__miz3_local_146163:0	61	3
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:26511:4:CLOSED_LOCAL_HOMEOMORPHISM_GLOBAL:0	61	17
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:18938:4:IMAGE_AFFINITY_INTERVAL:0	61	2
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:13147:4:IMAGE_AFFINITY_INTERVAL:0	61	2
@@ -6025,6 +6028,7 @@ Library/ringtheory.ml	@binding:Library/ringtheory.ml:2533:4:RING_ASSOCIATES_PROD
 Logic/fol.ml	@binding:Logic/fol.ml:102:4:form_DISTINCT:0	45	7
 Logic/fol.ml	@binding:Logic/fol.ml:219:4:FVT_FINITE:0	45	11
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:17616:17:MONTEL_OMITTING:0	45	1
+Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:3267:15:__miz3_local_166556:0	45	4
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:20329:4:POSITIVE_SEMIDEFINITE_EIGENVALUES:0	45	15
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:20362:4:POSITIVE_DEFINITE_EIGENVALUES:0	45	15
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:30998:4:BOREL_IN_EUCLIDEAN:0	45	4
@@ -8522,6 +8526,7 @@ Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:13713:4:HADAMARD_THREE_LI
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:21133:4:FINITE_FUNDAMENTAL_GROUP_IMP_BORSUKIAN:0	15	2
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:14484:4:SEGMENT_EQ_SING:0	15	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:4455:4:AFF_DIM_SUBSET:0	15	3
+Multivariate/convex.ml	@binding:Multivariate/convex.ml:9014:15:__miz3_local_431650:0	15	1
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:612:4:RETRACT_OF_SPACE_EUCLIDEAN:0	15	2
 Multivariate/derivatives.ml	@binding:Multivariate/derivatives.ml:2373:4:HAS_DERIVATIVE_BILINEAR_AT:0	15	3
 Multivariate/derivatives.ml	@binding:Multivariate/derivatives.ml:724:4:DIFFERENTIABLE_COMPONENTWISE_WITHIN:0	15	3
@@ -8981,6 +8986,7 @@ Multivariate/complexes.ml	@binding:Multivariate/complexes.ml:1444:4:LINEAR_COMPL
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:10160:4:CONVEX_EPIGRAPH:0	13	2
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:11668:4:CONVEX_RELATIVE_INTERIOR:0	13	2
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:12924:4:CONVEX_NEARBY_IN_SCALING_RELATIVE_INTERIOR:0	13	3
+Multivariate/convex.ml	@binding:Multivariate/convex.ml:15657:21:__miz3_local_756759:0	13	2
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:2694:4:CONVEX_SUMS:0	13	2
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:2701:4:CONVEX_DIFFERENCES:0	13	2
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:3122:4:CONVEX_HULL_EXPLICIT:0	13	5
@@ -10484,6 +10490,7 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:7560:4:SEPARATED_IN_COMPL
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:7920:4:SUBTOPOLOGY_EQ_DISCRETE_TOPOLOGY_FINITE:0	9	2
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:8439:4:HAUSDORFF_SPACE_PRODUCT_TOPOLOGY:0	9	5
 Multivariate/misc.ml	@binding:Multivariate/misc.ml:858:4:FROM_MONO:0	9	6
+Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:2850:15:__miz3_local_145429:0	9	3
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:10747:4:PATH_CONNECTED_EQ_CONNECTED_LPC:0	9	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:1089:4:PATH_SHIFTPATH:0	9	2
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:12907:4:HAS_SIZE_SPHERE_2:0	9	4
@@ -10906,6 +10913,7 @@ Multivariate/convex.ml	@binding:Multivariate/convex.ml:2841:4:EQ_SUMS_LCANCEL:0	
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:2850:4:EQ_SUMS_RCANCEL:0	8	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:4597:4:AFFINE_INDEPENDENT_IFF_CARD:0	8	5
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:605:4:AFFINE_HULL_2:0	8	3
+Multivariate/convex.ml	@binding:Multivariate/convex.ml:6122:15:__miz3_local_289144:0	8	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:9999:4:CONVEX_CONE_PCROSS_EQ:0	8	3
 Multivariate/cvectors.ml	@binding:Multivariate/cvectors.ml:1324:4:CDOT_RMUL:0	8	2
 Multivariate/cvectors.ml	@binding:Multivariate/cvectors.ml:68:17:NORM_RE_SUB:0	8	6
@@ -12737,6 +12745,7 @@ Multivariate/convex.ml	@binding:Multivariate/convex.ml:4267:4:AFF_DIM_EMPTY:0	5	
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:4358:4:AFF_DIM_DIM_AFFINE_DIFFS_STRONG:0	5	2
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:4947:4:AFF_DIM_NONEMPTY_INTERIOR_OF:0	5	2
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:543:4:AFFINE_HULL_FINITE_STEP_GEN:0	5	1
+Multivariate/convex.ml	@binding:Multivariate/convex.ml:9367:15:__miz3_local_450375:0	5	1
 Multivariate/cvectors.ml	@binding:Multivariate/cvectors.ml:1462:4:CNORM2_EQ_0:0	5	2
 Multivariate/cvectors.ml	@binding:Multivariate/cvectors.ml:1470:4:CDOT_EQ_0:0	5	1
 Multivariate/cvectors.ml	@binding:Multivariate/cvectors.ml:573:21:CVECTOR_ADD_LID:0	5	3
@@ -23770,6 +23779,9 @@ Multivariate/convex.ml	@binding:Multivariate/convex.ml:14958:4:DENSE_COMPLEMENT_
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:14974:4:DENSE_COMPLEMENT_CONVEX:0	1	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:14986:4:DENSE_COMPLEMENT_CONVEX_CLOSED:0	1	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:15575:4:LIPSCHITZ_CONVEX_SPHERICAL_PROJECTION:0	1	1
+Multivariate/convex.ml	@binding:Multivariate/convex.ml:15599:15:__miz3_local_753756:0	1	1
+Multivariate/convex.ml	@binding:Multivariate/convex.ml:15606:15:__miz3_local_754068:0	1	1
+Multivariate/convex.ml	@binding:Multivariate/convex.ml:15622:15:__miz3_local_754917:0	1	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:15931:4:INVERSE_LIPSCHITZ_CONVEX_SPHERICAL_PROJECTION:0	1	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:15954:4:BILIPSCHITZ_HOMEOMORPHISM_SPHERICAL_PROJECTION:0	1	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:159:4:AFFINE_INTER:0	1	1
@@ -26956,6 +26968,7 @@ Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:1640:4:BORSUK_ULAM_SURJ
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:1709:4:BORSUK_ULAM_ZERO:0	1	1
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:1785:4:BORSUK_ULAM_ANTIPODAL:0	1	1
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:1825:4:BORSUK_ULAM_FRONTIER_MAP:0	1	1
+Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:2844:15:__miz3_local_145122:0	1	1
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:3491:4:EXTEND_MAP_UNIV_TO_SPHERE_COFINITE:0	1	1
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:3507:4:EXTEND_MAP_UNIV_TO_SPHERE_NO_BOUNDED_COMPONENT:0	1	1
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:4007:4:CONTINUOUS_ON_BORSUK_MAP:0	1	1
@@ -36631,6 +36644,7 @@ Examples/misiurewicz.ml	@binding:Examples/misiurewicz.ml:41:4:CONTINUOUS_ITER_CE
 Examples/misiurewicz.ml	@binding:Examples/misiurewicz.ml:46:4:HOLOMORPHIC_ON_ITER_CEXP:0	0	0
 Examples/misiurewicz.ml	@binding:Examples/misiurewicz.ml:51:4:CONTINUOUS_ON_ITER_CEXP:0	0	0
 Examples/misiurewicz.ml	@binding:Examples/misiurewicz.ml:59:4:LEMMA_1:0	0	0
+Examples/misiurewicz.ml	@binding:Examples/misiurewicz.ml:726:14:__miz3_local_36354:0	0	0
 Examples/misiurewicz.ml	@binding:Examples/misiurewicz.ml:83:4:LEMMA_2a:0	0	0
 Examples/mizar.ml	@binding:Examples/mizar.ml:18:12:__miz3_local_912:0	0	0
 Examples/padics.ml	@binding:Examples/padics.ml:1002:4:PNORM_RATIONAL:0	0	0

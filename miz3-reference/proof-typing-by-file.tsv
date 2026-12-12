@@ -5,9 +5,9 @@ Multivariate/paths.ml	1058	251072	275
 Library/ringtheory.ml	2062	237278	323
 Multivariate/integration.ml	885	225370	271
 Autoformalization/carleson.ml	1800	185795	481
-Multivariate/convex.ml	913	123515	224
+Multivariate/convex.ml	921	123687	224
 RichterHilbertAxiomGeometry/from_topology.ml	1281	105421	228
-Multivariate/topology.ml	2447	104802	293
+Multivariate/topology.ml	2448	104913	293
 IEEE/float_thms.hl	78	89892	120
 Multivariate/realanalysis.ml	1351	89504	247
 Library/transc.ml	312	86615	122
@@ -195,8 +195,8 @@ Examples/ste.ml	11	2064	36
 Multivariate/lpspaces.ml	59	2017	65
 100/pnt.ml	77	1944	78
 Quaternions/qanal.hl	58	1880	32
+Multivariate/moretop.ml	144	1848	45
 Permutation/permuted.ml	24	1846	45
-Multivariate/moretop.ml	140	1732	43
 Library/symmetric_group.ml	25	1702	35
 Examples/bondy.ml	1	1605	39
 100/green.ml	109	1587	72
@@ -377,7 +377,7 @@ trivia.ml	13	27	5
 Formal_ineqs/trig/exp_log.hl	10	24	15
 Examples/sylvester_gallai.ml	3	20	3
 Quaternions/misc.hl	7	20	3
-Examples/misiurewicz.ml	12	14	2
+Examples/misiurewicz.ml	13	14	2
 Formal_ineqs/lib/ssreflect/ssreflect.hl	10	14	4
 Tutorial/Vectors.ml	16	13	4
 Unity/aux_definitions.ml	1	13	5

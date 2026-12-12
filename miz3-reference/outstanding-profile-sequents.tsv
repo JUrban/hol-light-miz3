@@ -1826,6 +1826,7 @@ source/Multivariate/topology.ml	@binding:Multivariate/topology.ml:32318:4:FSIGMA
 source/Multivariate/topology.ml	@binding:Multivariate/topology.ml:32844:4:BAIRE_EQ_FSIGMA_PREIMAGE_OPEN_GEN:0	4d877acfff4e4097af50cf6175b5bbd9
 source/Multivariate/convex.ml	@binding:Multivariate/convex.ml:12154:4:RAY_TO_RELATIVE_FRONTIER:0	07d0989b79792af47ad50d2a6cd2583a
 source/Multivariate/convex.ml	@binding:Multivariate/convex.ml:15592:4:INVERSE_LIPSCHITZ_CONVEX_SPHERICAL_PROJECTION_EXPLICIT:0	ef9c81e4ef04f0e3e048558f49937117
+source/Multivariate/convex.ml	@binding:Multivariate/convex.ml:15673:18:__miz3_local_757568:0	ab775068ca8e76900a475af2944fdbf9
 source/Multivariate/convex.ml	@binding:Multivariate/convex.ml:16232:4:AFF_DIM_BALL:0	15e2331ff9a859d3a1382beebf65a18f
 source/Multivariate/convex.ml	@binding:Multivariate/convex.ml:16311:4:GRAPH_EMBEDS_IN_R3:0	6429d17c6089b8bcc0ddbee5f88ac13a
 source/Multivariate/convex.ml	@binding:Multivariate/convex.ml:6113:4:ROTATION_TO_GENERAL_POSITION_EXISTS_GEN:0	fa6c296b5f71fad5a007e1843f471e33

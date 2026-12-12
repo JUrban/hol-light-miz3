@@ -1482,29 +1482,136 @@ let LEMMA_5 = prove
 let LEMMA_6 = prove
  (`!v. ~(v = {}) /\ open v /\ connected v
        ==> ?n. ~(IMAGE (ITER n cexp) v INTER real = {})`,
-  let lemma = prove
+  let lemma = Miz3_inline.prove
    (`!v. ~(v = {}) /\ open v /\ connected v /\
          (!n. IMAGE (ITER n cexp) v INTER real = {})
          ==> FINITE {n | IMAGE (ITER n cexp) v INTER
                          cball(Cx(&0),exp(&4)) = {}}`,
-    REPEAT STRIP_TAC THEN MP_TAC(SPEC `v:complex->bool` LEMMA_5) THEN
-    ASM_REWRITE_TAC[INFINITE] THEN DISCH_TAC THEN
-    MATCH_MP_TAC FINITE_SUBSET THEN EXISTS_TAC
-     `0 INSERT (IMAGE (\n. n + 1)
-                      {n | IMAGE (ITER n cexp) v SUBSET {z | Re z > &4}})` THEN
-    ASM_SIMP_TAC[FINITE_INSERT; FINITE_IMAGE] THEN
-    GEN_REWRITE_TAC I [SUBSET] THEN REWRITE_TAC[IN_INSERT; IN_ELIM_THM] THEN
-    MATCH_MP_TAC num_INDUCTION THEN REWRITE_TAC[] THEN
-    X_GEN_TAC `n:num` THEN DISCH_THEN(K ALL_TAC) THEN DISCH_TAC THEN
-    DISJ2_TAC THEN REWRITE_TAC[IN_IMAGE] THEN EXISTS_TAC `n:num` THEN
-    ASM_REWRITE_TAC[ADD1; IN_ELIM_THM] THEN
-    RULE_ASSUM_TAC(REWRITE_RULE[ITER_POINTLESS; IMAGE_o]) THEN
-    FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (SET_RULE
-     `IMAGE f s INTER t = {}
-      ==> (!x. ~(x IN u) ==> f x IN t)
-      ==> s SUBSET u`)) THEN
-    REWRITE_TAC[IN_ELIM_THM; COMPLEX_IN_CBALL_0; real_gt; REAL_NOT_LT] THEN
-    REWRITE_TAC[NORM_CEXP; REAL_EXP_MONO_LE]) in
+    ("@binding:Examples/misiurewicz.ml:726:14:__miz3_local_36354:0", {miz|!v. (~(v = {}) /\
+open v /\
+connected v /\
+(forall n. IMAGE (ITER n cexp) v INTER real = {})
+==> FINITE
+    {n | IMAGE (ITER n cexp) v INTER cball (Cx (&0),exp (&4)) = {}})
+proof
+  let v be real^2->bool;
+  assume ~(v = {}) /\
+  open v /\
+  connected v /\
+  (forall n. IMAGE (ITER n cexp) v INTER real = {}) [hyp];
+  FINITE {n | IMAGE (ITER n cexp) v SUBSET {z | Re z > &4}}
+  ==> FINITE
+      {n | IMAGE (ITER n cexp) v INTER cball (Cx (&0),exp (&4)) = {}} [sufficient2]
+  proof
+    assume FINITE {n | IMAGE (ITER n cexp) v SUBSET {z | Re z > &4}} [hyp2];
+    exists t.
+        FINITE t /\
+        {n | IMAGE (ITER n cexp) v INTER cball (Cx (&0),exp (&4)) = {}} SUBSET
+        t [sufficient3]
+    proof
+      take 0 INSERT
+      IMAGE (\n. n + 1) {n | IMAGE (ITER n cexp) v SUBSET {z | Re z > &4}};
+      now [sufficient9]
+        let n be num;
+        thus (IMAGE (ITER n cexp) v INTER cball (Cx (&0),exp (&4)) = {}
+         ==> n = 0 \/
+             n IN
+             IMAGE (\n. n + 1)
+             {n | IMAGE (ITER n cexp) v SUBSET {z | Re z > &4}})
+        ==> IMAGE (ITER (SUC n) cexp) v INTER cball (Cx (&0),exp (&4)) = {}
+        ==> SUC n = 0 \/
+            SUC n IN
+            IMAGE (\n. n + 1)
+            {n | IMAGE (ITER n cexp) v SUBSET {z | Re z > &4}}
+        proof
+          IMAGE (ITER (SUC n) cexp) v INTER cball (Cx (&0),exp (&4)) = {}
+          ==> SUC n = 0 \/
+              SUC n IN
+              IMAGE (\n. n + 1)
+              {n | IMAGE (ITER n cexp) v SUBSET {z | Re z > &4}} [sufficient10]
+          proof
+            assume IMAGE (ITER (SUC n) cexp) v INTER cball (Cx (&0),exp (&4)) = {} [hyp3];
+            exists x.
+                SUC n = x + 1 /\
+                x IN {n | IMAGE (ITER n cexp) v SUBSET {z | Re z > &4}} [sufficient12]
+            proof
+              take n;
+              now [sufficient14]
+                assume IMAGE cexp (IMAGE (ITER n cexp) v) INTER cball (Cx (&0),exp (&4)) = {} [hyp4];
+                thus IMAGE (ITER n cexp) v SUBSET {z | Re z > &4}
+                proof
+                  forall x.
+                      ~(x IN {z | Re z > &4}) ==> cexp x IN cball (Cx (&0),exp (&4)) [sufficient15] by REWRITE_TAC [IN_ELIM_THM; COMPLEX_IN_CBALL_0; real_gt; REAL_NOT_LT; NORM_CEXP; REAL_EXP_MONO_LE];
+                qed by FIRST_X_ASSUM
+                  ((o) MATCH_MP_TAC
+                     (MATCH_MP
+                        (SET_RULE
+                           `IMAGE f s INTER t = {}
+                      ==> (!x. ~(x IN u) ==> f x IN t)
+                      ==> s SUBSET u`))), hyp, hyp2, hyp4, sufficient15;
+              end;
+              IMAGE (ITER n cexp) v SUBSET {z | Re z > &4} [sufficient13] by RULE_ASSUM_TAC (REWRITE_RULE [ITER_POINTLESS; IMAGE_o]), hyp, hyp2, hyp3, sufficient14;
+            qed by ASM_REWRITE_TAC [ADD1; IN_ELIM_THM], hyp, hyp2, hyp3, sufficient13;
+            SUC n IN
+            IMAGE (\n. n + 1) {n | IMAGE (ITER n cexp) v SUBSET {z | Re z > &4}} [sufficient11] by REWRITE_TAC [IN_IMAGE], sufficient12;
+          qed by DISJ2_TAC, hyp, hyp2, hyp3, sufficient11;
+        qed by DISCH_THEN (K ALL_TAC), hyp, hyp2, sufficient10;
+      end;
+      forall x.
+          (IMAGE (ITER x cexp) v INTER cball (Cx (&0),exp (&4)) = {}
+           ==> x = 0 \/
+               x IN
+               IMAGE (\n. n + 1)
+               {n | IMAGE (ITER n cexp) v SUBSET {z | Re z > &4}})
+          ==> IMAGE (ITER (SUC x) cexp) v INTER cball (Cx (&0),exp (&4)) = {}
+          ==> SUC x = 0 \/
+              SUC x IN
+              IMAGE (\n. n + 1)
+              {n | IMAGE (ITER n cexp) v SUBSET {z | Re z > &4}} [sufficient8] by X_GEN_TAC `n:num`, hyp, hyp2, sufficient9;
+      (IMAGE (ITER 0 cexp) v INTER cball (Cx (&0),exp (&4)) = {}
+       ==> 0 = 0 \/
+           0 IN
+           IMAGE (\n. n + 1)
+           {n | IMAGE (ITER n cexp) v SUBSET {z | Re z > &4}}) /\
+      (forall x.
+           (IMAGE (ITER x cexp) v INTER cball (Cx (&0),exp (&4)) = {}
+            ==> x = 0 \/
+                x IN
+                IMAGE (\n. n + 1)
+                {n | IMAGE (ITER n cexp) v SUBSET {z | Re z > &4}})
+           ==> IMAGE (ITER (SUC x) cexp) v INTER cball (Cx (&0),exp (&4)) =
+               {}
+           ==> SUC x = 0 \/
+               SUC x IN
+               IMAGE (\n. n + 1)
+               {n | IMAGE (ITER n cexp) v SUBSET {z | Re z > &4}}) [sufficient7] by REWRITE_TAC [], sufficient8;
+      forall x.
+          IMAGE (ITER x cexp) v INTER cball (Cx (&0),exp (&4)) = {}
+          ==> x = 0 \/
+              x IN
+              IMAGE (\n. n + 1)
+              {n | IMAGE (ITER n cexp) v SUBSET {z | Re z > &4}} [sufficient6] by MATCH_MP_TAC num_INDUCTION, sufficient7;
+      forall x.
+          x IN
+          {n | IMAGE (ITER n cexp) v INTER cball (Cx (&0),exp (&4)) = {}}
+          ==> x IN
+              0 INSERT
+              IMAGE (\n. n + 1)
+              {n | IMAGE (ITER n cexp) v SUBSET {z | Re z > &4}} [sufficient5] by REWRITE_TAC [IN_INSERT; IN_ELIM_THM], sufficient6;
+      {n | IMAGE (ITER n cexp) v INTER cball (Cx (&0),exp (&4)) = {}} SUBSET
+      0 INSERT
+      IMAGE (\n. n + 1) {n | IMAGE (ITER n cexp) v SUBSET {z | Re z > &4}} [sufficient4] by GEN_REWRITE_TAC I [SUBSET], hyp, hyp2, sufficient5;
+    qed by ASM_SIMP_TAC [FINITE_INSERT; FINITE_IMAGE], hyp, hyp2, sufficient4;
+  qed by MATCH_MP_TAC FINITE_SUBSET, sufficient3;
+  (~(v = {}) /\
+   open v /\
+   connected v /\
+   INFINITE {n | IMAGE (ITER n cexp) v SUBSET {z | Re z > &4}}
+   ==> (exists n. ~(IMAGE (ITER n cexp) v INTER real = {})))
+  ==> FINITE
+      {n | IMAGE (ITER n cexp) v INTER cball (Cx (&0),exp (&4)) = {}} [sufficient] by ASM_REWRITE_TAC [INFINITE], hyp, sufficient2;
+qed by MP_TAC (SPEC `v:complex->bool` LEMMA_5), hyp, sufficient;
+|miz})) in
   REWRITE_TAC[GSYM NOT_FORALL_THM] THEN REPEAT STRIP_TAC THEN
   ABBREV_TAC `d = cball(Cx(&0),exp(&4))` THEN
   MAP_EVERY ABBREV_TAC
