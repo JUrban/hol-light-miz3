@@ -12,10 +12,10 @@ module Miz3_source_spans = struct
             | None -> "?")
   let span e = e.pexp_loc.Location.loc_start.Lexing.pos_cnum,e.pexp_loc.Location.loc_end.Lexing.pos_cnum
 
-  (* A flat returned tuple can forward theorem values from separate eager
-     lets. Record their initializers without changing the enclosing span
-     used by source-prefix replay. *)
-  let forwarded b =
+  (* Record the proof returned by a binding without changing the enclosing
+     span used by source-prefix replay. A tuple can return separate eager
+     initializers. A single theorem can return the proof following local lets. *)
+  let returned_proof b =
     let variable e = match e.pexp_desc with
       | Pexp_ident {Location.txt=Longident.Lident n;_} -> Some n
       | _ -> None in
@@ -31,8 +31,15 @@ module Miz3_source_spans = struct
               Some (if List.for_all (fun n -> List.mem n b.names) names then Some v else None)
             else None) earlier |> Option.join
       | _ -> None in
+    let rec terminal e = match e.pexp_desc with
+      | Pexp_let(Asttypes.Nonrecursive,_,body) -> terminal body
+      | _ -> e in
     match b.layout with
-    | Tuple -> follow [] b.rhs
+    | Tuple -> Option.map (fun inner -> inner.pvb_pat,inner.pvb_expr) (follow [] b.rhs)
+    | Single ->
+        let body=terminal b.rhs in
+        if body==b.rhs || not(Miz3_source_expression.direct_proof body) then None
+        else Some(b.pattern,body)
     | _ -> None
 
   let write root files output =
@@ -65,10 +72,10 @@ module Miz3_source_spans = struct
                   file start stop first last (String.concat "," sites)
             | None -> () in
           write_span "" b.pattern source;
-          Option.iter (fun inner ->
+          Option.iter (fun (pattern,inner) ->
             let start,stop=span source in
             let prefix=Printf.sprintf "!\tforwarded\t%d\t%d\t" start stop in
-            write_span prefix inner.pvb_pat inner.pvb_expr) (forwarded b))
+            if span inner<>(start,stop) then write_span prefix pattern inner) (returned_proof b))
           (bindings (Filename.concat root file))
         with ex -> Printf.fprintf oc "!\t%s\t%s\n" file (Printexc.to_string ex)) files)
 end;;

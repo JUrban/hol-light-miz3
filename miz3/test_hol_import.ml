@@ -6,6 +6,7 @@ let () =
     needs "miz3/miz3.ml";
     if not !type_invention_error then failwith "Miz3 changed the source's type-inference policy");;
 needs "miz3/miz3_of_hol_input.ml";;
+needs "miz3/miz3_source_spans.ml";;
 needs "miz3/miz3_hol_recheck.ml";;
 needs "miz3/miz3_binding_log.ml";;
 
@@ -485,6 +486,20 @@ let test_miz3_hol_import () =
         if name<>"Inner.__miz3_local_" ^ string_of_int a || String.sub source a (b-a)<>proof
         then failwith "type witness lost its module or source range"
     | _ -> failwith "type definition must expose exactly its nonemptiness proof");
+  let fixture = Filename.temp_file "miz3-returned-proof-" ".ml" in
+  Fun.protect ~finally:(fun () -> Sys.remove fixture) (fun () ->
+    let returned="prove (mk_eq (target,target), REFL_TAC)" in
+    let source="let selected = let target = `0:num` in " ^ returned ^ ";;\n" ^
+      "let discarded = let proof = prove (`T`, REWRITE_TAC[]) in TRUTH;;\n" in
+    Miz3_hol_jobs.write fixture source;
+    let bindings=Miz3_hol_input.bindings fixture in
+    let occurrence name=Hashtbl.fold (fun (_,_,symbol) binding found ->
+      if name=symbol then Miz3_source_spans.returned_proof binding else found) bindings None in
+    match occurrence "selected",occurrence "discarded" with
+    | Some(_,body),None ->
+        let start,stop=Miz3_source_spans.span body in
+        if String.sub source start (stop-start)<>returned then failwith "incorrect returned proof range"
+    | _ -> failwith "confused the returned theorem with a discarded proof");
   List.iter (fun first_proof ->
     let locals = Filename.temp_file "miz3-local-lemmas-" ".ml" in
     Fun.protect ~finally:(fun () -> Sys.remove locals) (fun () ->

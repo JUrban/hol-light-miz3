@@ -10,7 +10,7 @@ When a full original-context replay allocates different numeric names for invent
 
 ## Migration checkpoint
 
-Pass the supplemental parser spans to `--evidence-spans` when producing the file ledger. They link three Divstep calls, a Paths call, and the local initializer forwarded as `FSIGMA_REDUCTION_GEN` in Topology to existing original-sequent receipts and archived attempts. Regenerate them with the pinned HOL parser using `Miz3_source_spans.write` on the three original files. [Supplemental parser spans](handoff/evidence/retained-call-exact-spans.tsv)
+Pass the supplemental parser spans to `--evidence-spans` when producing the file ledger. They link three Divstep calls, a Paths call, the local initializer forwarded as `FSIGMA_REDUCTION_GEN` in Topology, and the proof returned as `bdry_cert_eq` in Apéry to existing original-sequent receipts and archived attempts. Regenerate them with the pinned HOL parser using `Miz3_source_spans.write` on the four original files. [Supplemental parser spans](handoff/evidence/retained-call-exact-spans.tsv)
 
 Checkpoint part `native-142.zip` preserves the Integration timeout retry, including 22 exact automatic recoveries. [Replay evidence](handoff/evidence/integration-original-timeout-recoveries.json)
 
