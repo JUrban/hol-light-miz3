@@ -1451,7 +1451,6 @@ Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:1578:4:LEADSTO_thm30_lemma06:0	
 Arithmetic/fol.ml	@binding:Arithmetic/fol.ml:398:4:TERMSUBST_ASSIGN:0	9	20	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:423:4:DOT_MVBASIS_MVBASIS:0	9	20	1
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:666:4:LEADSTO_thm14:0	9	20	1
-100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:2586:4:Pm_eqn4_lhs.INT_DIVIDES_IMP_ABS_NUM_DIVIDES:0	9	19	7
 Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:687:4:spec_var:0	9	19	1
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:10292:4:ABSOLUTELY_REAL_INTEGRABLE_ABSOLUTELY_REAL_INTEGRABLE_LBOUND:0	9	19	18
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:23601:4:SERIES_BILINEAR_UNIQUE:0	9	19	1
@@ -1703,7 +1702,6 @@ Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:750:4:REAL_SE
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:22188:4:SERIES_EVEN:0	5	12	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:22381:4:SUMMABLE_EVEN:0	5	12	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:22538:4:INFSUM_EVEN:0	5	12	1
-100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:617:4:Pm_lemma2.PLANETMATH_LEMMA_2_B:0	5	11	7
 Rqe/asym.ml	@binding:Rqe/asym.ml:2610:4:nmax_le:0	5	11	3
 Unity/mk_ensures.ml	@binding:Unity/mk_ensures.ml:95:4:ENSURES_lemma3:0	5	11	1
 Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:179:4:IMPLY_WEAK_lemma5:0	5	11	1

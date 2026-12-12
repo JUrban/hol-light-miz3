@@ -1097,7 +1097,6 @@ IEEE/float_thms.hl	@binding:IEEE/float_thms.hl:317:4:FLOAT_GREATEST_M_EXISTS:0	1
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:4771:4:ALGEBRAICALLY_SPANNING_TRANS:0	1183	21
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:17126:4:CW_CROSS_ABSTRACT:0	1182	18
 Rqe/work_thms.ml	@binding:Rqe/work_thms.ml:391:4:SUBLIST_TRANS:0	1182	11
-100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:829:4:Pm_eqn4.PLANETMATH_EQN_4:0	1180	26
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:2466:4:CONNECTED_UNION_CLOPEN_IN_COMPLEMENT:0	1180	19
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:18742:4:LIMIT_PAIRWISE:0	1180	22
 Rqe/inferisign_thms.ml	@binding:Rqe/inferisign_thms.ml:683:4:neg_zero_neg_thm:0	1178	18
@@ -5254,7 +5253,6 @@ Library/matroids.ml	@binding:Library/matroids.ml:1249:4:MATROID_DIM_ALT:0	99	8
 Unity/mk_ensures.ml	@binding:Unity/mk_ensures.ml:411:4:ENSURES_thm1:0	99	14
 Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:676:4:HeJiFeng_lemma:0	99	10
 Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:891:4:UNLESS_cor15_lem3:0	99	6
-100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:710:4:Pm_eqn4.POLY_NUKE_ROOT:0	98	8
 100/polyhedron.ml	@binding:100/polyhedron.ml:555:4:EULER_CHARACTERISTIC_CELLCOMPLEX_UNIONS:0	98	19
 Arithmetic/definability.ml	@binding:Arithmetic/definability.ml:64:4:prime_DELTA:0	98	4
 Complex/grobner_examples.ml	@binding:Complex/grobner_examples.ml:374:4:SDET3_PERMUTE_2:0	98	12
@@ -5392,7 +5390,6 @@ Multivariate/measure.ml	@binding:Multivariate/measure.ml:3801:4:MEASURABLE_INNER
 Permutation/morelist.ml	@binding:Permutation/morelist.ml:152:4:COUNT_ZERO:0	91	11
 real.ml	@binding:real.ml:856:4:REAL_LT_LCANCEL_IMP:0	91	7
 100/buffon.ml	@binding:100/buffon.ml:124:4:HAS_REAL_INTEGRAL_SIN_0_PI:0	90	20
-100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:743:4:Pm_eqn4.POLY_NUKE_HD_NONZERO:0	90	8
 100/four_squares.ml	@binding:100/four_squares.ml:779:4:LAGRANGE_IDENTITY:0	90	12
 100/reciprocity.ml	@binding:100/reciprocity.ml:228:4:COPRIME_NPRODUCT:0	90	8
 Arithmetic/definability.ml	@binding:Arithmetic/definability.ml:590:4:FV_PRIMREC:0	90	12
@@ -5471,7 +5468,6 @@ Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:1490:4:LEADSTO_thm29:0	88	14
 normalizer.ml	@binding:normalizer.ml:542:12:__miz3_local_24135:0	88	5
 real.ml	@binding:real.ml:1338:4:REAL_POW_LE2_ODD:0	88	7
 100/bertrand.ml	@binding:100/bertrand.ml:2502:4:LANDAU_TRICK:0	87	1
-100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:2289:4:Pm_eqn4_lhs.INV_POLY_CMUL:0	87	9
 100/fta.ml	@binding:100/fta.ml:24:4:NPRODUCT_EQ_1_EQ:0	87	6
 100/pnt.ml	@binding:100/pnt.ml:499:4:SUMS_COMPLEX_DERIVATIVE_NEARZETA:0	87	23
 Arithmetic/fol.ml	@binding:Arithmetic/fol.ml:325:4:SETMAX_THM:0	87	5
@@ -6480,7 +6476,6 @@ Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:396:4:CONJ_COMM_CONJ_le
 arith.ml	@binding:arith.ml:1017:4:LE_EXP:0	50	5
 nums.ml	@binding:nums.ml:35:4:IND_SUC_0_EXISTS:0	50	10
 100/dirichlet.ml	@binding:100/dirichlet.ml:851:4:LFUNCTION:0	49	21
-100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:1158:4:Pm_eqn4_rhs.RHS_4_BOUND_PRE:0	49	16
 100/konigsberg.ml	@binding:100/konigsberg.ml:24:4:TERMINI_IN_VERTICES:0	49	11
 EC/montwe.ml	@binding:EC/montwe.ml:113:4:WEIERSTRASS_OF_MONTGOMERY_NEG:0	49	1
 EC/x25519.ml	@binding:EC/x25519.ml:587:4:PUREX25519_UNIQUE_IMP:0	49	20
@@ -6517,7 +6512,6 @@ arith.ml	@binding:arith.ml:1228:4:DIV_MUL_LE:0	49	2
 lists.ml	@binding:lists.ml:684:4:MAP_LIST_OF_SEQ:0	49	6
 sets.ml	@binding:sets.ml:4849:4:REAL_MAX_SUP:0	49	12
 sets.ml	@binding:sets.ml:5020:4:REAL_MIN_INF:0	49	12
-100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:1214:4:Pm_eqn4_rhs.RHS_4_BOUND:0	48	16
 100/transcendence.ml	@binding:100/transcendence.ml:2931:4:ring_sum_delta_delta:0	48	6
 100/transcendence.ml	@binding:100/transcendence.ml:2980:4:ring_product_delta_delta:0	48	6
 Arithmetic/tarski.ml	@binding:Arithmetic/tarski.ml:196:4:FV_GNUMERAL:0	48	18
@@ -7062,7 +7056,6 @@ Tutorial/Defining_new_types.ml	@binding:Tutorial/Defining_new_types.ml:76:4:PERP
 sets.ml	@binding:sets.ml:1090:4:IN_ELIM_QUAD_THM:0	36	4
 sets.ml	@binding:sets.ml:286:4:UNIONS_GSPEC:0	36	4
 sets.ml	@binding:sets.ml:297:4:INTERS_GSPEC:0	36	4
-100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:2586:4:Pm_eqn4_lhs.INT_DIVIDES_IMP_ABS_NUM_DIVIDES:0	35	11
 100/four_squares.ml	@binding:100/four_squares.ml:117:4:PRIME_4X:0	35	4
 100/stirling.ml	@binding:100/stirling.ml:310:21:PI2_NZ:0	35	5
 100/transcendence.ml	@binding:100/transcendence.ml:18850:4:support_le_cancel:0	35	5
@@ -7150,7 +7143,6 @@ Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:466:4:DISJ_COMM_lemma:0
 Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:571:4:CONJ_COMM_lemma:0	34	6
 int.ml	@binding:int.ml:1960:4:INT_GCD_EXISTS_POS:0	34	7
 100/descartes.ml	@binding:100/descartes.ml:385:4:ODD_VARIATION_POSITIVE_ROOT:0	33	16
-100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:2603:4:Pm_eqn4_lhs.INT_PRIME_NUM_PRIME:0	33	9
 Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:577:4:COMPLEX_NORM_ABS_NORM:0	33	7
 Complex/cpoly.ml	@binding:Complex/cpoly.ml:249:4:POLY_ROOTS_FINITE_LEMMA:0	33	18
 Complex/cpoly.ml	@binding:Complex/cpoly.ml:407:4:POLY_DIVIDES_REFL:0	33	10
@@ -7256,7 +7248,6 @@ sets.ml	@binding:sets.ml:2875:4:CROSS_DIFF:0	32	4
 theorems.ml	@binding:theorems.ml:193:4:EXISTS_UNIQUE_REFL:0	32	3
 theorems.ml	@binding:theorems.ml:361:4:MONO_FORALL:0	32	4
 100/cantor.ml	@binding:100/cantor.ml:15:4:CANTOR_THM_SURJ:0	31	5
-100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:617:4:Pm_lemma2.PLANETMATH_LEMMA_2_B:0	31	17
 100/transcendence.ml	@binding:100/transcendence.ml:1409:4:image_numseg_antidiagonal:0	31	12
 100/transcendence.ml	@binding:100/transcendence.ml:20971:4:ring_ord_associates_eq:0	31	2
 100/transcendence.ml	@binding:100/transcendence.ml:5495:4:x_monomial_shift_eq_x_monomial:0	31	12
@@ -7551,7 +7542,6 @@ Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:811:4:DISJ_CONJ_lemma:0
 Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:839:4:CONJ_DISJ_lemma:0	28	8
 calc_rat.ml	@binding:calc_rat.ml:634:4:REAL_SHRINK_RANGE:0	28	7
 realax.ml	@binding:realax.ml:1289:4:HREAL_COMPLETE:0	28	5
-100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:364:4:Pm_lemma1.PLANETMATH_EQN_1_2:0	27	11
 100/pick.ml	@binding:100/pick.ml:1321:4:PATH_IMAGE_POLYGONAL_PATH_ROTATE:0	27	2
 100/pick.ml	@binding:100/pick.ml:1347:4:SIMPLE_PATH_POLYGONAL_PATH_ROTATE:0	27	2
 100/pnt.ml	@binding:100/pnt.ml:292:4:ZETA_CONVERGES:0	27	15
@@ -8679,7 +8669,6 @@ Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:933:4:IMPLY_WEAK_lemma_
 int.ml	@binding:int.ml:493:4:INT_MUL_POS_LT:0	19	5
 iterate.ml	@binding:iterate.ml:1776:4:NSUM_RELATED_NONEMPTY:0	19	2
 iterate.ml	@binding:iterate.ml:2579:4:SUM_RELATED_NONEMPTY:0	19	2
-100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:818:4:Pm_eqn4.E_TRANSCENDENTAL_EQUIV:0	18	10
 100/perfect.ml	@binding:100/perfect.ml:27:4:ODD_POW2_MINUS1:0	18	3
 100/transcendence.ml	@binding:100/transcendence.ml:3489:4:poly_mul_o_permutes:0	18	5
 100/transcendence.ml	@binding:100/transcendence.ml:8180:4:x_truncreverse_product:0	18	5
@@ -8848,7 +8837,6 @@ int.ml	@binding:int.ml:577:4:INT_SGN_EQ_INEQ:0	18	7
 sets.ml	@binding:sets.ml:1085:4:IN_ELIM_TRIPLE_THM:0	18	3
 sets.ml	@binding:sets.ml:3479:4:POWERSET_CLAUSES:0	18	1
 100/ballot.ml	@binding:100/ballot.ml:104:4:FINITE_COUNTINGS:0	17	6
-100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:1034:4:Pm_eqn4_rhs.NOVEMBER_LEMMA_2:0	17	6
 100/four_squares.ml	@binding:100/four_squares.ml:33:4:INVOLUTION_SUBSET:0	17	5
 100/platonic.ml	@binding:100/platonic.ml:1102:4:CARD_EQ_LEMMA:0	17	2
 100/polyhedron.ml	@binding:100/polyhedron.ml:157:4:FINITE_HYPERPLANE_CELLS:0	17	2
@@ -9297,7 +9285,6 @@ theorems.ml	@binding:theorems.ml:154:4:IMP_CLAUSES:0	16	3
 theorems.ml	@binding:theorems.ml:212:4:UNWIND_THM2:0	16	3
 theorems.ml	@binding:theorems.ml:224:4:FORALL_UNWIND_THM1:0	16	3
 100/cubedissection.ml	@binding:100/cubedissection.ml:55:4:INTERVAL_LENGTH_CUBE_COMPONENT:0	15	1
-100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:2556:4:Pm_eqn4_lhs.JUNE_LEMMA:0	15	9
 100/four_squares.ml	@binding:100/four_squares.ml:63:4:INVOLUTION_ODD:0	15	7
 100/reciprocity.ml	@binding:100/reciprocity.ml:15:4:IN_NUMSEG_1:0	15	2
 100/reciprocity.ml	@binding:100/reciprocity.ml:19:4:EVEN_DIV:0	15	2
@@ -11801,7 +11788,6 @@ theorems.ml	@binding:theorems.ml:59:4:CONJ_ASSOC:0	9	3
 theorems.ml	@binding:theorems.ml:75:4:DISJ_ASSOC:0	9	3
 wf.ml	@binding:wf.ml:116:4:WF_REC:0	9	4
 100/cayley_hamilton.ml	@binding:100/cayley_hamilton.ml:244:4:MATRIC_POWER_DIFFERENCE:0	8	2
-100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:722:4:Pm_eqn4.POLY_CONST_NO_ROOTS:0	8	4
 100/green.ml	@binding:100/green.ml:1877:4:HAS_VECTOR_DERIVATIVE_F_RADIAL:0	8	2
 100/green.ml	@binding:100/green.ml:2389:4:FRECHET_CONTINUOUS_ON_JOINT:0	8	3
 100/green.ml	@binding:100/green.ml:4508:4:COMPLEX_GREEN_INSIDE:0	8	2
@@ -12976,6 +12962,7 @@ realax.ml	@binding:realax.ml:1301:5:HREAL_LE_ADD:0	7	4
 100/cubedissection.ml	@binding:100/cubedissection.ml:393:4:VALLEY_INITIAL:0	6	1
 100/cubedissection.ml	@binding:100/cubedissection.ml:98:4:POINT_IN_MULTIPLE_DIVISION_OF_GEN:0	6	3
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:2466:4:Pm_eqn4_lhs.PLANET_MATH_beta:0	6	2
+100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:2586:4:Pm_eqn4_lhs.INT_DIVIDES_IMP_ABS_NUM_DIVIDES:0	6	1
 100/euler.ml	@binding:100/euler.ml:49:4:INDEX_ODDPART_DECOMPOSITION:0	6	3
 100/fourier.ml	@binding:100/fourier.ml:1590:4:RIEMANN_LEBESGUE:0	6	2
 100/fourier.ml	@binding:100/fourier.ml:1733:4:FOURIER_SUM_LIMIT_PAIR:0	6	2
@@ -13711,7 +13698,6 @@ theorems.ml	@binding:theorems.ml:97:4:IMP_CONJ_ALT:0	6	3
 wf.ml	@binding:wf.ml:155:4:WF_EREC:0	6	1
 100/ballot.ml	@binding:100/ballot.ml:101:4:vote_CASES:0	5	3
 100/buffon.ml	@binding:100/buffon.ml:80:4:UNIFORM_RV_CDF_LOW:0	5	1
-100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:354:4:Pm_lemma1.PHI_CONTL:0	5	3
 100/euler.ml	@binding:100/euler.ml:53:4:ODD_ODDPART:0	5	3
 100/fourier.ml	@binding:100/fourier.ml:2078:4:FOURIER_OFFSET_TERM:0	5	1
 100/fourier.ml	@binding:100/fourier.ml:885:4:SQUARE_INTEGRABLE_TRIGONOMETRIC_SET:0	5	1
@@ -16870,6 +16856,7 @@ trivia.ml	@binding:trivia.ml:76:4:one_RECURSION:0	3	2
 100/descartes.ml	@binding:100/descartes.ml:88:4:VARIATION_2:0	2	2
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:1860:4:Pm_eqn4_lhs.KEY_LEMMA2:0	2	1
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:2349:4:Pm_eqn4_lhs.MESSY_JESSE2:0	2	2
+100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:617:4:Pm_lemma2.PLANETMATH_LEMMA_2_B:0	2	1
 100/four_squares.ml	@binding:100/four_squares.ml:384:4:LAGRANGE_LEMMA:0	2	2
 100/fourier.ml	@binding:100/fourier.ml:2487:4:SIMPLE_FOURIER_CONVERGENCE_PERIODIC:0	2	1
 100/fourier.ml	@binding:100/fourier.ml:4649:4:FOURIER_FEJER_CESARO_SUMMABLE_SIMPLE:0	2	2
@@ -33265,6 +33252,7 @@ wf.ml	@binding:wf.ml:60:4:WF_DHAIN_TRANSITIVE:0	1	1
 100/dirichlet.ml	@binding:100/dirichlet.ml:921:4:LFUNCTION_PARTIAL_SUM_STRONG:0	0	0
 100/dirichlet.ml	@binding:100/dirichlet.ml:943:4:BOUNDED_LFUNCTION_DIRICHLET_MANGOLDT_LEMMA:0	0	0
 100/divharmonic.ml	@binding:100/divharmonic.ml:36:4:HARMONIC_DIVERGES':0	0	0
+100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:1034:4:Pm_eqn4_rhs.NOVEMBER_LEMMA_2:0	0	0
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:1049:4:Pm_eqn4_rhs.REAL_LE_MUL3:0	0	0
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:104:4:Pm_lemma1.PLANETMATH_EQN_1_1_1:0	0	0
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:1064:4:Pm_eqn4_rhs.MAX_ABS_LE:0	0	0
@@ -33272,6 +33260,8 @@ wf.ml	@binding:wf.ml:60:4:WF_DHAIN_TRANSITIVE:0	1	1
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:1090:4:Pm_eqn4_rhs.KEATS_PART_2:0	0	0
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:1115:4:Pm_eqn4_rhs.KEATS_PART_3:0	0	0
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:1136:4:Pm_eqn4_rhs.RHS_4_F5_LE_SUM:0	0	0
+100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:1158:4:Pm_eqn4_rhs.RHS_4_BOUND_PRE:0	0	0
+100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:1214:4:Pm_eqn4_rhs.RHS_4_BOUND:0	0	0
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:1221:4:Pm_eqn4_rhs.JESSE_POW_LEMMA:0	0	0
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:1228:4:Pm_eqn4_rhs.JESSE_REAL_ABS_LE:0	0	0
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:1233:4:Pm_eqn4_rhs.OLDGERMAN_LEMMA:0	0	0
@@ -33351,13 +33341,16 @@ wf.ml	@binding:wf.ml:60:4:WF_DHAIN_TRANSITIVE:0	1	1
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:2244:4:Pm_eqn4_lhs.POLY_DIVIDES_PDI:0	0	0
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:2260:4:Pm_eqn4_lhs.POLY_DIVIDES_PDI2:0	0	0
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:2281:4:Pm_eqn4_lhs.IS_INT_POLY:0	0	0
+100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:2289:4:Pm_eqn4_lhs.INV_POLY_CMUL:0	0	0
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:228:4:Pm_lemma1.SODN_POLY_DIFF_COMM:0	0	0
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:2298:4:Pm_eqn4_lhs.INV_POLY_CMUL2:0	0	0
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:2303:4:Pm_eqn4_lhs.POLY_CMUL_EQUALS:0	0	0
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:2327:4:Pm_eqn4_lhs.CAPTAINS_CLOTHES:0	0	0
+100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:2556:4:Pm_eqn4_lhs.JUNE_LEMMA:0	0	0
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:2567:4:Pm_eqn4_lhs.DIVIDES_SUM_NOT_ZERO:0	0	0
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:2576:4:Pm_eqn4_lhs.NUM_OF_INT_ABS:0	0	0
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:258:4:Pm_lemma1.SUC_ITERATE_POLYADD_LEMMA:0	0	0
+100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:2603:4:Pm_eqn4_lhs.INT_PRIME_NUM_PRIME:0	0	0
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:2613:4:Pm_eqn4_lhs.DIVIDES_INT_OF_REAL_ADD:0	0	0
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:2621:4:Pm_eqn4_lhs.ITCHY_LEMMA:0	0	0
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:2651:4:Pm_eqn4_lhs.GOTTA_DO_DISHES_LEMMA:0	0	0
@@ -33375,7 +33368,9 @@ wf.ml	@binding:wf.ml:60:4:WF_DHAIN_TRANSITIVE:0	1	1
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:302:4:Pm_lemma1.SOD_POLYDIFF_THEOREM:0	0	0
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:340:4:Pm_lemma1.PLANETMATH_EQN_1_1_2:0	0	0
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:350:4:Pm_lemma1.PLANETMATH_EQN_1_1_3:0	0	0
+100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:354:4:Pm_lemma1.PHI_CONTL:0	0	0
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:358:4:Pm_lemma1.PHI_DIFFERENTIABLE:0	0	0
+100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:364:4:Pm_lemma1.PLANETMATH_EQN_1_2:0	0	0
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:410:4:Pm_lemma1.PLANETMATH_LEMMA_1:0	0	0
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:444:4:Pm_lemma2.POLY_MCLAURIN:0	0	0
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:459:4:Pm_lemma2.DIFF_ADD_CONST_COMMUTE:0	0	0
@@ -33393,13 +33388,18 @@ wf.ml	@binding:wf.ml:60:4:WF_DHAIN_TRANSITIVE:0	1	1
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:673:4:Pm_eqn4.E_POW_N:0	0	0
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:688:4:Pm_eqn4.NO_CONST_TERM_POLY_ROOT:0	0	0
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:696:4:Pm_eqn4.NEGATED_POLY_ROOT:0	0	0
+100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:710:4:Pm_eqn4.POLY_NUKE_ROOT:0	0	0
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:718:4:Pm_eqn4.POLY_NUKE_ZERO:0	0	0
+100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:722:4:Pm_eqn4.POLY_CONST_NO_ROOTS:0	0	0
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:733:4:Pm_eqn4.SOUP_LEMMA:0	0	0
+100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:743:4:Pm_eqn4.POLY_NUKE_HD_NONZERO:0	0	0
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:749:4:Pm_eqn4.IS_INT_POLY_NUKE:0	0	0
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:754:4:Pm_eqn4.POLY_X_NOT_POLY_NIL:0	0	0
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:760:4:Pm_eqn4.NOT_TRANSCENDENTAL_ZERO:0	0	0
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:767:4:Pm_eqn4.ALL_IS_INT_POLY_CMUL:0	0	0
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:776:4:Pm_eqn4.TRANSCENDENTAL_MY_TRANSCENDENTAL:0	0	0
+100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:818:4:Pm_eqn4.E_TRANSCENDENTAL_EQUIV:0	0	0
+100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:829:4:Pm_eqn4.PLANETMATH_EQN_4:0	0	0
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:923:4:Pm_eqn4_rhs.ABS_LE_MUL2:0	0	0
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:929:4:Pm_eqn4_rhs.SEPTEMBER_2009_LEMMA:0	0	0
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:92:4:Pm_lemma1.PDI_POLY_DIFF_COMM:0	0	0

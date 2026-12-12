@@ -204,7 +204,6 @@ Multivariate/lpspaces.ml	59	2017	65
 100/pnt.ml	74	1944	78
 Quaternions/qanal.hl	58	1880	32
 Permutation/permuted.ml	24	1846	45
-100/e_is_transcendental.ml	175	1773	69
 Multivariate/moretop.ml	140	1732	43
 Library/symmetric_group.ml	25	1702	35
 Examples/bondy.ml	1	1605	39
@@ -359,6 +358,7 @@ EC/ccsm2.ml	14	42	17
 EC/nistp192.ml	15	42	17
 EC/nistp224.ml	15	42	17
 EC/nistp256.ml	15	42	17
+100/e_is_transcendental.ml	175	40	12
 EC/secp192k1.ml	15	37	14
 EC/secp224k1.ml	15	37	14
 RichterHilbertAxiomGeometry/error-checking.ml	4	34	7
