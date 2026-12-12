@@ -1,0 +1,133 @@
+{
+  "checkpoint": "native-167.zip",
+  "files": [
+    {
+      "file": "Multivariate/integration.ml",
+      "independent_archive": "multivariate-integration-original-prerequisites-original-exact-retained-call-offsets/archives/991c8ab7dfd500a12104.zip",
+      "new": [
+        {
+          "bytes": 1862,
+          "explicit_symbol_type_ascriptions": 2,
+          "original_sequent_sha256": "efcc92f1db847a3aab103c17a5bf24656aa9f16ab6b945c69ecfe26b4bce9a5a",
+          "proof_sha256": "6405a7a7c45f761ac0bf0ee1338966b69245553d2c399d5ccaa2a937b2ce618b",
+          "selector": "@binding:Multivariate/integration.ml:14363:15:__miz3_local_695039:0"
+        },
+        {
+          "bytes": 9995,
+          "explicit_symbol_type_ascriptions": 16,
+          "original_sequent_sha256": "f90cd911e68528c71e87992d03e8a90f1adbc2bf78c858f791876430e653bcef",
+          "proof_sha256": "6e613036c0068b8272561feedf267a9b2da6133cc8f586c0f951f07e7c9b0186",
+          "selector": "@binding:Multivariate/integration.ml:15901:15:__miz3_local_773082:0"
+        },
+        {
+          "bytes": 20223,
+          "explicit_symbol_type_ascriptions": 5,
+          "original_sequent_sha256": "ec8dbe696b09de0a00b595899f661b3982f6b13445f6890740f74992f97a9e89",
+          "proof_sha256": "54c0127c47a21d73bab136ce2ee8112c1aa46b4f4d582b0f848b4de3ca7efc6a",
+          "selector": "@binding:Multivariate/integration.ml:15934:15:__miz3_local_774880:0"
+        },
+        {
+          "bytes": 2613,
+          "explicit_symbol_type_ascriptions": 1,
+          "original_sequent_sha256": "04f706562f0e9a5427f39baee0e60538243ce1d2d3c6ea31d10a4ac0822614f9",
+          "proof_sha256": "439060f7a20856c58a73dc124cc1207edb4711b28fa96b10cb96ade77a6c52ed",
+          "selector": "@binding:Multivariate/integration.ml:15981:15:__miz3_local_777373:0"
+        },
+        {
+          "bytes": 150232,
+          "explicit_symbol_type_ascriptions": 9,
+          "original_sequent_sha256": "f83a52ddbe1ae7db0d39761c59f491386f1e1bf5d00207f676c9d6bd10d01ac8",
+          "proof_sha256": "6c7ed1758f78780de32c50588f4fd97742f7c28a04f523d5c5a218cfd115a936",
+          "selector": "@binding:Multivariate/integration.ml:16003:15:__miz3_local_778494:0"
+        },
+        {
+          "bytes": 223331,
+          "explicit_symbol_type_ascriptions": 8,
+          "original_sequent_sha256": "c96edac451b6653705274d82556e1d954541bfd331dc9f4d47f9272da48acb82",
+          "proof_sha256": "ad7d8283498f591f6a10f1bc468ffc449cc8983c42e0f217e80408246e28e21c",
+          "selector": "@binding:Multivariate/integration.ml:19970:14:__miz3_local_974058:0"
+        },
+        {
+          "bytes": 223468,
+          "explicit_symbol_type_ascriptions": 8,
+          "original_sequent_sha256": "5e9027da837ffb10276a03d696229e23d8f4e56281b9560ef203ab34d53fbf84",
+          "proof_sha256": "719dbdf6551db18147d94f49dac433861fb66becc599b3ca89ae3820f5d1bf47",
+          "selector": "@binding:Multivariate/integration.ml:20254:14:__miz3_local_988600:0"
+        }
+      ],
+      "original_replay": {
+        "files": {
+          "Multivariate/integration.ml": "8c0784329814ab4d86574b0fada40d7690940f870de959393150b2663fe7db39"
+        },
+        "loads": [
+          "Multivariate/integration.ml"
+        ],
+        "original_source_sha256": "03528229d7172f50edaf61bdaec89e51ea372f8c0368b02364473bb93504bf76",
+        "shared_needs_in_order": [
+          "Library/products.ml",
+          "Library/floor.ml",
+          "Multivariate/derivatives.ml"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "other_attempts": [
+        [
+          "@binding:Multivariate/integration.ml:14388:15:__miz3_local_696231:0",
+          "timeout",
+          "360s"
+        ]
+      ],
+      "whole_source_sequents": 892
+    },
+    {
+      "file": "Arithmetic/arithprov.ml",
+      "independent_archive": "arithmetic-original-lexical-definition-conversion/archives/eefe76ed7a353a93e098.zip",
+      "new": [
+        {
+          "bytes": 5250,
+          "explicit_symbol_type_ascriptions": 0,
+          "original_sequent_sha256": "7a0d9978bbbfff024a0a6b9f03ed53abd1fb3489dc137de119ac819fad09cccd",
+          "proof_sha256": "4d6e194694de9f3cab080d84e18e2c6a99d0374b7cb45c1fc5c234018546588c",
+          "selector": "@binding:Arithmetic/arithprov.ml:331:11:__miz3_local_14270:0"
+        },
+        {
+          "bytes": 256,
+          "explicit_symbol_type_ascriptions": 0,
+          "original_sequent_sha256": "f18a66257ced6a77c39043e28c30dec6339bf0d5f404c448f9b4777d7ebca3ab",
+          "proof_sha256": "5ba1b1e972e8102260a86c563bc58e440e39f78b01a1457d89e485586f9455b3",
+          "selector": "@binding:Arithmetic/arithprov.ml:340:18:__miz3_local_14699:0"
+        }
+      ],
+      "original_replay": {
+        "checkpoint_driver_prefix_sha256": "5609be832e2c04742c80f212c5089156354ed46f7214b8c66966fbcb05c3caa6",
+        "checkpoint_original_loads": [
+          "Library/rstc.ml",
+          "Library/prime.ml",
+          "Arithmetic/fol.ml",
+          "Arithmetic/definability.ml",
+          "Arithmetic/tarski.ml"
+        ],
+        "files": {
+          "Arithmetic/arithprov.ml": "ad994572aa5771e92e2072a4d1d97fd25222588c5712602f4846fb1f182d410c"
+        },
+        "loads": [
+          "Arithmetic/make.ml"
+        ],
+        "original_driver": "Arithmetic/make.ml",
+        "original_driver_sha256": "810e98779e15d5cb4f11ae4269008348e9404f35531f06a2d24580e41e7f97f3",
+        "original_driver_window": [
+          894,
+          1270
+        ],
+        "original_source_sha256": {
+          "Arithmetic/arithprov.ml": "4c89fd9bd05ca9af052a62d45acd63f220e458d1dc0cacb094669d0cb3a2b141"
+        },
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "other_attempts": [],
+      "whole_source_sequents": 54
+    }
+  ],
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47605",
+  "importer_commit": "150de5b7483de81f9762ca78337fc0544d8e4429"
+}
