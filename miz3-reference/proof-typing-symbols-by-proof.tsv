@@ -98964,6 +98964,8 @@ Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:4389:4:ORTHOG
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:4389:4:ORTHOGONAL_TRANSFORMATION_REFLECT_INDUCT:0	!	2
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:4389:4:ORTHOGONAL_TRANSFORMATION_REFLECT_INDUCT:0	ALL	2
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:4389:4:ORTHOGONAL_TRANSFORMATION_REFLECT_INDUCT:0	l	1
+Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:4462:12:__miz3_local_208013:0	a	1
+Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:4473:12:__miz3_local_208588:0	g	8
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:4559:12:__miz3_local_212694:0	!	54
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:4559:12:__miz3_local_212694:0	s	44
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:4559:12:__miz3_local_212694:0	f	43

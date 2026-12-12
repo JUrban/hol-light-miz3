@@ -26,7 +26,7 @@ Logic/given.ml	73	47024	169
 Examples/pell.ml	69	44349	119
 100/transcendence.ml	958	44147	184
 Library/analysis.ml	483	43918	113
-Multivariate/determinants.ml	319	42543	165
+Multivariate/determinants.ml	321	42552	165
 Library/primitive.ml	57	40733	114
 Autoformalization/fifteen_theorem.ml	961	36869	65
 Logic/skolem.ml	31	34434	131

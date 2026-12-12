@@ -37129,18 +37129,29 @@ let LINEAR_INVARIANTS =
 (* ------------------------------------------------------------------------- *)
 
 let GEOM_ORIGIN_CONV,GEOM_TRANSLATE_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`!a:real^N. a = a + vec 0 /\
                 {} = IMAGE (\x. a + x) {} /\
                 {} = IMAGE (IMAGE (\x. a + x)) {} /\
                 (:real^N) = IMAGE (\x. a + x) (:real^N) /\
                 (:real^N->bool) = IMAGE (IMAGE (\x. a + x)) (:real^N->bool) /\
                 [] = MAP (\x. a + x) []`,
-    REWRITE_TAC[IMAGE_CLAUSES; VECTOR_ADD_RID; MAP] THEN
-    REWRITE_TAC[SET_RULE `UNIV = IMAGE f UNIV <=> !y. ?x. f x = y`] THEN
-    REWRITE_TAC[SURJECTIVE_IMAGE] THEN
-    REWRITE_TAC[VECTOR_ARITH `a + y:real^N = x <=> y = x - a`; EXISTS_REFL])
-  and qth = prove
+    ("@binding:Multivariate/determinants.ml:4462:12:__miz3_local_208013:0", {miz|!a. (a = a + vec 0 /\
+{} = IMAGE (\x. a + x) {} /\
+{} = IMAGE (IMAGE (\x. a + x)) {} /\
+(:real^N) = IMAGE (\x. a + x) (:real^N) /\
+(:real^N->bool) = IMAGE (IMAGE (\x. a + x)) (:real^N->bool) /\
+[] = MAP (\x. a + x) [])
+proof
+  (!(a :real^N).
+   (forall y. exists x. a + x = y) /\
+   (forall y. exists x. IMAGE (\x. a + x) x = y)) [sufficient2] by REWRITE_TAC [SURJECTIVE_IMAGE; VECTOR_ARITH `a + y:real^N = x <=> y = x - a`; EXISTS_REFL];
+  forall a.
+      (:real^N) = IMAGE (\x. a + x) (:real^N) /\
+      (:real^N->bool) = IMAGE (IMAGE (\x. a + x)) (:real^N->bool) [sufficient] by REWRITE_TAC [SET_RULE `UNIV = IMAGE f UNIV <=> !y. ?x. f x = y`], sufficient2;
+qed by REWRITE_TAC [IMAGE_CLAUSES; VECTOR_ADD_RID; MAP], sufficient;
+|miz}))
+  and qth = Miz3_inline.prove
    (`!a:real^N.
         ((!P. (!x. P x) <=> (!x. P (a + x))) /\
          (!P. (?x. P x) <=> (?x. P (a + x))) /\
@@ -37158,9 +37169,43 @@ let GEOM_ORIGIN_CONV,GEOM_TRANSLATE_CONV =
          (!Q. {s | Q s} =
               IMAGE (IMAGE (\x. a + x)) {s | Q(IMAGE (\x. a + x) s)}) /\
          (!R. {l | R l} = IMAGE (MAP (\x. a + x)) {l | R(MAP (\x. a + x) l)}))`,
-    GEN_TAC THEN MATCH_MP_TAC QUANTIFY_SURJECTION_HIGHER_THM THEN
-    X_GEN_TAC `y:real^N` THEN EXISTS_TAC `y - a:real^N` THEN
-    VECTOR_ARITH_TAC) in
+    ("@binding:Multivariate/determinants.ml:4473:12:__miz3_local_208588:0", {miz|!a. (((forall P. (forall x. P x) <=> (forall x. P (a + x))) /\
+ (forall P. (exists x. P x) <=> (exists x. P (a + x))) /\
+ (forall Q. (forall s. Q s) <=> (forall s. Q (IMAGE (\x. a + x) s))) /\
+ (forall Q. (exists s. Q s) <=> (exists s. Q (IMAGE (\x. a + x) s))) /\
+ (forall Q.
+      (forall s. Q s) <=> (forall s. Q (IMAGE (IMAGE (\x. a + x)) s))) /\
+ (forall Q.
+      (exists s. Q s) <=> (exists s. Q (IMAGE (IMAGE (\x. a + x)) s))) /\
+ (forall P.
+      (!(g :real^1->real^N). P g) <=>
+      (!(g :real^1->real^N). P ((\x. a + x) o g))) /\
+ (forall P.
+      (?(g :real^1->real^N). P g) <=>
+      (?(g :real^1->real^N). P ((\x. a + x) o g))) /\
+ (forall P.
+      (!(g :num->real^N). P g) <=>
+      (!(g :num->real^N). P ((\x. a + x) o g))) /\
+ (forall P.
+      (?(g :num->real^N). P g) <=>
+      (?(g :num->real^N). P ((\x. a + x) o g))) /\
+ (forall Q. (forall l. Q l) <=> (forall l. Q (MAP (\x. a + x) l))) /\
+ (forall Q. (exists l. Q l) <=> (exists l. Q (MAP (\x. a + x) l)))) /\
+(forall P. {x | P x} = IMAGE (\x. a + x) {x | P (a + x)}) /\
+(forall Q.
+     {s | Q s} =
+     IMAGE (IMAGE (\x. a + x)) {s | Q (IMAGE (\x. a + x) s)}) /\
+(forall R.
+     {l | R l} = IMAGE (MAP (\x. a + x)) {l | R (MAP (\x. a + x) l)}))
+proof
+  let a be real^N;
+  forall y. exists x. a + x = y [sufficient]
+  proof
+    let y be real^N;
+    take y - a;
+  qed by VECTOR_ARITH_TAC;
+qed by MATCH_MP_TAC QUANTIFY_SURJECTION_HIGHER_THM, sufficient;
+|miz})) in
   let GEOM_ORIGIN_CONV avoid tm =
     let x,tm0 = dest_forall tm in
     let th0 = ISPEC x pth in

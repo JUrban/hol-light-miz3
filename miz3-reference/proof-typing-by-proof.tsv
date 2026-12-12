@@ -11866,6 +11866,7 @@ Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:2043:4:TRACE_
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:224:4:DET_PERMUTE_COLUMNS:0	8	1
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:2837:4:ORTHOGONAL_MATRIX_ORTHONORMAL_ROWS_PAIRWISE:0	8	1
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:3052:4:ORTHOGONAL_TRANSFORMATION_ADJOINT:0	8	1
+Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:4473:12:__miz3_local_208588:0	8	1
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:1160:4:AFFSIGN_EQ_AFFINE_HULL:0	8	3
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:1366:4:AFF_GE_SCALE_LEMMA:0	8	1
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:4597:4:CONVEX_RCONE_GT:0	8	2
@@ -25451,6 +25452,7 @@ Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:4266:4:REFLEC
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:4270:4:REFLECT_ALONG_SWITCH:0	1	1
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:4287:4:ROTOINVERSION_EXISTS_GEN:0	1	1
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:42:4:TRACE_NEG:0	1	1
+Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:4462:12:__miz3_local_208013:0	1	1
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:4592:12:__miz3_local_214456:0	1	1
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:4660:13:__miz3_local_217897:0	1	1
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:46:4:TRACE_MUL_SYM:0	1	1

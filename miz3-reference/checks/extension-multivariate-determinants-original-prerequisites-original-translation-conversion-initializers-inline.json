@@ -1,0 +1,16 @@
+{
+  "files": {
+    "Multivariate/determinants.ml": "e14db63f91831ba43d6457d447f92d4316bd804c3521e517641ae2b312646751"
+  },
+  "loads": [
+    "Multivariate/determinants.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Multivariate/vectors.ml",
+    "Library/permutations.ml",
+    "Library/floor.ml",
+    "Library/products.ml"
+  ],
+  "original_source_sha256": "2b13f73c9102a5bc78a12f23ce152f9574d26e9212646a50b858cddafcc493b6"
+}
