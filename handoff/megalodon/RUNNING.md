@@ -2,7 +2,7 @@
 
 This worker reads the checked Miz3 edition `miz3-migration-47317`. It verifies each selected proof and sequent hash before replay. A successful replay records the typed goal before and after each native step, local assumptions, lexical scope, theorem citations and unresolved tactic text. The renderer uses hol2mg's mapping registry, generated definitions, statement elaborator and Megalodon printer. The output preserves admitted intermediate claims and the outer theorem admission.
 
-The consolidated index covers all 47,317 checked positions. It records 34,668 checker-accepted positions, including 19,291 proof bodies and 15,377 admitted headers. It includes a mapping diagnostic for each remaining position. [Coverage index v8](https://github.com/JUrban/hol-light-miz3/releases/tag/megalodon-sketch-index-47317-v8).
+The consolidated index covers all 47,317 checked positions. It records 35,435 checker-accepted positions, including 20,483 proof bodies and 14,952 admitted headers. It includes a mapping diagnostic for each of the 11,882 remaining positions. [Coverage index v9](https://github.com/JUrban/hol-light-miz3/releases/tag/megalodon-sketch-index-47317-v9).
 
 The [automated example sketches](generated-examples/) passed the pinned Megalodon checker. The four examples retain all 16 observed argument steps, with 14 local admissions and four outer admissions. The arithmetic proof keeps two existential eliminations and the witness `a + b`. The list proof keeps the predicate definition, empty case and induction step. The singleton proof keeps all five local claims. The `DIV_MONO` output keeps both branches and the sufficient claim in the nonzero branch. Each of the original three examples has a diff against its hand-written reference. Replacing the list induction conclusion with `P seq_nil` fails at `prove`.
 
@@ -76,6 +76,12 @@ Carleson's final snapshot checks all 279 newly captured bodies. All 497 captured
 
 The final Fieldtheory snapshot adds 78 checked bodies, with all 1,063 observed steps retained. The companion Ringtheory archive restores six steps involving partially applied conditionals. [Fieldtheory and Ringtheory proof-body supplement](https://github.com/JUrban/hol-light-miz3/releases/tag/megalodon-sketch-fieldtheory-captured-47317-v1).
 
+The Rqe and Polynomial archives cover 430 accepted positions, including 359 proof bodies. The source receipt identifies the ordinary pinned `Rqe/make.ml` load that produced the typed profile. [Rqe and Polynomial](https://github.com/JUrban/hol-light-miz3/releases/tag/megalodon-sketch-rqe-polynomial-47317-v1) · [Finite datatype supplement](https://github.com/JUrban/hol-light-miz3/releases/tag/megalodon-sketch-rqe-finite-datatypes-47317-v1).
+
+Unity covers all 336 selected statements and 335 proof bodies, with all 1,642 observed proof steps retained. The source receipt records the ordinary pinned `Unity/make.ml` load and the ledger identifies the alternate HOL88 source context for the last header. [Unity sketch release](https://github.com/JUrban/hol-light-miz3/releases/tag/megalodon-sketch-unity-47317-v1).
+
+Geometric Algebra, Clifford and Binary cover 282 accepted selections, including 156 bodies and 1,224 retained source steps. The edition uses the exact original profile loaded through `Geometric_Algebra/geometricalgebra.ml`, including the five pseudodimension subtype definitions. [Geometric Algebra sketch release](https://github.com/JUrban/hol-light-miz3/releases/tag/megalodon-sketch-geometric-algebra-47317-v1).
+
 ## Reproduce the examples and Core run
 
 Prepare the pinned hol2mg and Megalodon checkouts using [the handoff](README.md#reproduce-the-three-examples). Set `HOL_HOST` to a built stock HOL Light checkout at `433477862bb90b328a593e012e09390e99b2439b`. Use the OCaml library paths needed by that build. Set `CORPUS` to the checked edition ZIP, and choose a durable working directory in `MEGALODON_WORK`. `HOL2MG` is a private checkout because the build applies the small patch in this directory.
@@ -130,6 +136,10 @@ HOL set comprehensions without bound variables become conditional singletons. Th
 A partially applied HOL conditional receives its missing arguments as typed lambdas, then follows the ordinary conditional translation. The three Ringtheory controls retained all 65 observed steps, including six that previously lacked a mapping.
 
 A registered constant mapping takes precedence only when its type scheme matches the original declaration. This lets the sketch translator elaborate the exported real polynomial `order` even when the registry contains the natural-number multiplicative `order`. The exact exported inequality definition from Rqe also receives a readable target name. All 26 focused sketches passed with 290 of 290 observed steps retained.
+
+Symbolic constants and subtype names receive valid target identifiers from the original declarations. The generated definitions preserve their original dependency ordering and avoid clashes with names already in the checker context.
+
+The renderer uses the original definitions of `GSPEC` and `SETSPEC` for general predicate arguments, including partial application. Conventional comprehensions retain their compact notation. All 16 steps of `IN_ELIM_THM` passed. [General set specification](https://github.com/JUrban/hol-light-miz3/releases/tag/megalodon-sketch-set-specification-47317-v1).
 
 For a parameter-free datatype with nullary constructors, the renderer checks the exact exported induction and recursion theorems before assigning distinct finite representatives. The Rqe `sign` carrier preserves all five original constructors. A control that dropped `Unknown` from the declaration kept the missing carrier diagnostic.
 
