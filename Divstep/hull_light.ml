@@ -72710,7 +72710,7 @@ proof
 end;
 |miz})
 ) in
-prove(`
+Miz3_inline.prove(`
   (!x:real y:real.
    divsteps_H1 x y ==>
    divsteps_Houter x y
@@ -72724,106 +72724,1802 @@ prove(`
   divsteps_W i (x/t) (y/t) ==>
   &3047 / &2048 < t * divsteps_s zpow i
   `,
-  REWRITE_TAC[divsteps_W] THEN
-  REPEAT STRIP_TAC THEN
-  ASM_CASES_TAC `i = &0:int` THENL [
-  note `divsteps_H1 (x / t * divsteps_s zpow i) (y / t * (&2 * divsteps_s) zpow i)` [
-    INT_ARITH `~(&0 = -- &1:int)`;
-    INT_ARITH `~(&0 = -- &2:int)`;
-    INT_ARITH `~(&0 < -- &2:int)`;
-    INT_ARITH `~(&0 > &2:int)`;
-  ] THEN
-  note `divsteps_s zpow i = divsteps_s pow 0` [REAL_ZPOW_POW] THEN
-  note `(&2 * divsteps_s) zpow i = (&2 * divsteps_s) pow 0` [REAL_ZPOW_POW] THEN
-  note `divsteps_H1 (x / t * divsteps_s pow 0) (y / t * (&2 * divsteps_s) pow 0)` [] THEN
-  real_linear `x / t * divsteps_s pow 0 = x * &1 * divsteps_s pow 2 pow 0 / t` THEN
-  real_linear `y / t * (&2 * divsteps_s) pow 0 = y * &1 * (&2 * divsteps_s pow 2) pow 0 / t` THEN
-  note `divsteps_H1 (x * &1 * divsteps_s pow 2 pow 0 / t) (y * &1 * (&2 * divsteps_s pow 2) pow 0 / t)` [] THEN
-  note `&3047 / &2048 < t:real` [lattice_0] THEN
-  real_linear `&3047 / &2048 < t:real ==> &3047 / &2048 < t * divsteps_s pow 0` THEN
-  ASM_MESON_TAC[]
-; ALL_TAC ] THEN
-  ASM_CASES_TAC `i = &1:int` THENL [
-  note `divsteps_H1 (x / t * divsteps_s zpow i) (y / t * (&2 * divsteps_s) zpow i)` [
-    INT_ARITH `~(&1 = -- &1:int)`;
-    INT_ARITH `~(&1 = -- &2:int)`;
-    INT_ARITH `~(&1 < -- &2:int)`;
-    INT_ARITH `~(&1 > &2:int)`;
-  ] THEN
-  note `divsteps_s zpow i = divsteps_s pow 1` [REAL_ZPOW_POW] THEN
-  note `(&2 * divsteps_s) zpow i = (&2 * divsteps_s) pow 1` [REAL_ZPOW_POW] THEN
-  note `divsteps_H1 (x / t * divsteps_s pow 1) (y / t * (&2 * divsteps_s) pow 1)` [] THEN
-  real_cancel `x / t * divsteps_s pow 1 = x * &1 * divsteps_s pow 2 pow 1 / (t * divsteps_s)` THEN
-  real_cancel `y / t * (&2 * divsteps_s) pow 1 = y * &1 * (&2 * divsteps_s pow 2) pow 1 / (t * divsteps_s)` THEN
-  note `divsteps_H1 (x * &1 * divsteps_s pow 2 pow 1 / (t * divsteps_s)) (y * &1 * (&2 * divsteps_s pow 2) pow 1 / (t * divsteps_s))` [] THEN
-  note `&0 < divsteps_s` [divsteps_s] THEN
-  note `&0 < t * divsteps_s` [REAL_LT_MUL] THEN
-  note `&3047 / &2048 < t * divsteps_s` [lattice_1] THEN
-  real_linear `&3047 / &2048 < t * divsteps_s ==> &3047 / &2048 < t * divsteps_s pow 1` THEN
-  ASM_MESON_TAC[]
-; ALL_TAC ] THEN
-  ASM_CASES_TAC `&3 <= i:int` THENL [
-  note `divsteps_H1 ((&32 / &33) * x / t * divsteps_s zpow i) ((&32 / &33) * y / t * (&2 * divsteps_s) zpow i)` [
-    INT_ARITH `&3 <= i:int ==> ~(i = -- &1)`;
-    INT_ARITH `&3 <= i:int ==> ~(i = -- &2)`;
-    INT_ARITH `&3 <= i:int ==> ~(i < -- &2)`;
-    INT_ARITH `&3 <= i:int ==> i > &2`;
-  ] THEN
-  int_linear `&3 <= i:int ==> &2 <= i:int` THEN
-  choosevar `m:num` `i:int = &m` [INT_OF_NUM_EXISTS] THEN
-  note `divsteps_H1 ((&32 / &33) * x / t * divsteps_s zpow (&m)) ((&32 / &33) * y / t * (&2 * divsteps_s) zpow (&m))` [] THEN
-  note `divsteps_H1 ((&32 / &33) * x / t * divsteps_s pow m) ((&32 / &33) * y / t * (&2 * divsteps_s) pow m)` [REAL_ZPOW_POW] THEN
-  real_cancel `(&32 / &33) * x / t * divsteps_s pow m = x * &32 / &33 * divsteps_s pow m pow 2 / (t * divsteps_s pow m)` THEN
-  note `(&32 / &33) * x / t * divsteps_s pow m = x * &32 / &33 * divsteps_s pow (m * 2) / (t * divsteps_s pow m)` [REAL_POW_POW] THEN
-  note `(&32 / &33) * x / t * divsteps_s pow m = x * &32 / &33 * divsteps_s pow (2 * m) / (t * divsteps_s pow m)` [MULT_SYM] THEN
-  note `(&32 / &33) * x / t * divsteps_s pow m = x * &32 / &33 * divsteps_s pow 2 pow m / (t * divsteps_s pow m)` [REAL_POW_POW] THEN
-  note `&0 < divsteps_s` [divsteps_s] THEN
-  note `&0 < divsteps_s pow m` [REAL_POW_LT] THEN
-  real_cancel `&0 < divsteps_s pow m ==> (&32 / &33) * y / t * (&2 * divsteps_s) pow m = y * &32 / &33 * ((&2 * divsteps_s) pow m * divsteps_s pow m) / (t * divsteps_s pow m)` THEN
-  specialize[`&2 * divsteps_s`;`divsteps_s`;`m:num`]REAL_POW_MUL THEN
-  real_linear `(&2 * divsteps_s) * divsteps_s = &2 * divsteps_s pow 2` THEN
-  note `(&32 / &33) * y / t * (&2 * divsteps_s) pow m = y * &32 / &33 * (&2 * divsteps_s pow 2) pow m / (t * divsteps_s pow m)` [] THEN
-  note `divsteps_H1 (x * &32 / &33 * divsteps_s pow 2 pow m / (t * divsteps_s pow m)) (y * &32 / &33 * (&2 * divsteps_s pow 2) pow m / (t * divsteps_s pow m))` [] THEN
-  note `2 <= m` [INT_OF_NUM_LE] THEN
-  note `&0 < divsteps_s` [divsteps_s] THEN
-  note `&0 < divsteps_s pow m` [REAL_POW_LT] THEN
-  note `&0 < t * divsteps_s pow m` [REAL_LT_MUL] THEN
-  note `&3047 / &2048 < t * divsteps_s pow m` [lattice_bigdelta] THEN
-  ASM_MESON_TAC[REAL_ZPOW_POW]
-; ALL_TAC ] THEN
-  int_linear `&0 <= i:int /\ ~(i = &0:int) /\ ~(i = &1:int) /\ ~(&3 <= i:int) ==> &2 <= i:int` THEN
-  note `divsteps_H1 (x / t * divsteps_s zpow i) (y / t * (&2 * divsteps_s) zpow i)` [
-    INT_ARITH `&0 <= i:int /\ ~(i = &0:int) /\ ~(i = &1:int) /\ ~(&3 <= i:int) ==> ~(i = -- &1)`;
-    INT_ARITH `&0 <= i:int /\ ~(i = &0:int) /\ ~(i = &1:int) /\ ~(&3 <= i:int) ==> ~(i = -- &2)`;
-    INT_ARITH `&0 <= i:int /\ ~(i = &0:int) /\ ~(i = &1:int) /\ ~(&3 <= i:int) ==> ~(i < -- &2)`;
-    INT_ARITH `&0 <= i:int /\ ~(i = &0:int) /\ ~(i = &1:int) /\ ~(&3 <= i:int) ==> ~(i > &2)`;
-  ] THEN
-  real_linear `&0:real <= &32 / &33` THEN
-  real_linear `&32 / &33 <= &1:real` THEN
-  note `divsteps_H1 ((&32 / &33) * (x / t * divsteps_s zpow i)) ((&32 / &33) * (y / t * (&2 * divsteps_s) zpow i))` [h1_shrink] THEN
-  real_linear `((&32 / &33) * (x / t * divsteps_s zpow i)) = ((&32 / &33) * x / t * divsteps_s zpow i)` THEN
-  real_linear `((&32 / &33) * (y / t * (&2 * divsteps_s) zpow i)) = ((&32 / &33) * y / t * (&2 * divsteps_s) zpow i)` THEN
-  note `divsteps_H1 ((&32 / &33) * x / t * divsteps_s zpow i) ((&32 / &33) * y / t * (&2 * divsteps_s) zpow i)` [] THEN
-  choosevar `m:num` `i:int = &m` [INT_OF_NUM_EXISTS] THEN
-  note `divsteps_H1 ((&32 / &33) * x / t * divsteps_s zpow (&m)) ((&32 / &33) * y / t * (&2 * divsteps_s) zpow (&m))` [] THEN
-  note `divsteps_H1 ((&32 / &33) * x / t * divsteps_s pow m) ((&32 / &33) * y / t * (&2 * divsteps_s) pow m)` [REAL_ZPOW_POW] THEN
-  real_cancel `(&32 / &33) * x / t * divsteps_s pow m = x * &32 / &33 * divsteps_s pow m pow 2 / (t * divsteps_s pow m)` THEN
-  note `(&32 / &33) * x / t * divsteps_s pow m = x * &32 / &33 * divsteps_s pow (m * 2) / (t * divsteps_s pow m)` [REAL_POW_POW] THEN
-  note `(&32 / &33) * x / t * divsteps_s pow m = x * &32 / &33 * divsteps_s pow (2 * m) / (t * divsteps_s pow m)` [MULT_SYM] THEN
-  note `(&32 / &33) * x / t * divsteps_s pow m = x * &32 / &33 * divsteps_s pow 2 pow m / (t * divsteps_s pow m)` [REAL_POW_POW] THEN
-  note `&0 < divsteps_s` [divsteps_s] THEN
-  note `&0 < divsteps_s pow m` [REAL_POW_LT] THEN
-  real_cancel `&0 < divsteps_s pow m ==> (&32 / &33) * y / t * (&2 * divsteps_s) pow m = y * &32 / &33 * ((&2 * divsteps_s) pow m * divsteps_s pow m) / (t * divsteps_s pow m)` THEN
-  specialize[`&2 * divsteps_s`;`divsteps_s`;`m:num`]REAL_POW_MUL THEN
-  real_linear `(&2 * divsteps_s) * divsteps_s = &2 * divsteps_s pow 2` THEN
-  note `(&32 / &33) * y / t * (&2 * divsteps_s) pow m = y * &32 / &33 * (&2 * divsteps_s pow 2) pow m / (t * divsteps_s pow m)` [] THEN
-  note `divsteps_H1 (x * &32 / &33 * divsteps_s pow 2 pow m / (t * divsteps_s pow m)) (y * &32 / &33 * (&2 * divsteps_s pow 2) pow m / (t * divsteps_s pow m))` [] THEN
-  note `2 <= m` [INT_OF_NUM_LE] THEN
-  note `&0 < divsteps_s` [divsteps_s] THEN
-  note `&0 < divsteps_s pow m` [REAL_POW_LT] THEN
-  note `&0 < t * divsteps_s pow m` [REAL_LT_MUL] THEN
-  note `&3047 / &2048 < t * divsteps_s pow m` [lattice_bigdelta] THEN
-  ASM_MESON_TAC[REAL_ZPOW_POW]
+  ("@binding:Divstep/hull_light.ml:21949:0:__miz3_local_1520741:0", {miz|(!x y. divsteps_H1 x y ==> divsteps_Houter x y)
+==> (!i x y t.
+         int_le (int_of_num 0) i
+         ==> integer x
+         ==> integer y
+         ==> ~(y = (real_of_num 0))
+         ==> real_lt (real_of_num 0) t
+         ==> divsteps_W i (real_div x t) (real_div y t)
+         ==> real_lt (real_div (real_of_num 3047) (real_of_num 2048))
+             (real_mul t (real_zpow divsteps_s i))) [1]
+proof
+  !y x t i.
+      (if i = int_neg (int_of_num 1)
+       then divsteps_H0 (real_div x t) (real_div y t)
+       else if i = int_neg (int_of_num 2)
+            then divsteps_H1
+                 (real_mul
+                  (real_sub (real_div x t)
+                  (real_mul (real_of_num 2) (real_div y t)))
+                 (real_zpow divsteps_s (int_sub (int_of_num 1) i)))
+                 (real_mul (real_div x t)
+                 (real_div
+                  (real_zpow divsteps_s (int_sub (int_of_num 1) i))
+                 (real_zpow (real_of_num 2) i)))
+            else if int_lt i (int_neg (int_of_num 2))
+                 then divsteps_H1
+                      (real_mul
+                       (real_div (real_of_num 32) (real_of_num 33))
+                      (real_mul
+                       (real_sub (real_div x t)
+                       (real_mul (real_of_num 2) (real_div y t)))
+                      (real_zpow divsteps_s (int_sub (int_of_num 1) i))))
+                      (real_mul
+                       (real_div (real_of_num 32) (real_of_num 33))
+                      (real_mul (real_div x t)
+                      (real_div
+                       (real_zpow divsteps_s
+                       (int_sub (int_of_num 1) i))
+                      (real_zpow (real_of_num 2) i))))
+                 else if int_gt i (int_of_num 2)
+                      then divsteps_H1
+                           (real_mul
+                            (real_div (real_of_num 32)
+                            (real_of_num 33))
+                           (real_mul (real_div x t)
+                           (real_zpow divsteps_s i)))
+                           (real_mul
+                            (real_div (real_of_num 32)
+                            (real_of_num 33))
+                           (real_mul (real_div y t)
+                           (real_zpow
+                            (real_mul (real_of_num 2) divsteps_s)
+                           i)))
+                      else divsteps_H1
+                           (real_mul (real_div x t)
+                           (real_zpow divsteps_s i))
+                           (real_mul (real_div y t)
+                           (real_zpow
+                            (real_mul (real_of_num 2) divsteps_s)
+                           i)))
+      ==> real_lt (real_of_num 0) t
+      ==> ~(y = (real_of_num 0))
+      ==> integer y
+      ==> integer x
+      ==> int_le (int_of_num 0) i
+      ==> (!x y. divsteps_H1 x y ==> divsteps_Houter x y)
+      ==> real_lt (real_div (real_of_num 3047) (real_of_num 2048))
+          (real_mul t (real_zpow divsteps_s i)) [2]
+  proof
+    let y x t be real;
+    let i be int;
+    assume if i = int_neg (int_of_num 1)
+            then divsteps_H0 (real_div x t) (real_div y t)
+            else if i = int_neg (int_of_num 2)
+                then divsteps_H1
+                     (real_mul
+                      (real_sub (real_div x t)
+                      (real_mul (real_of_num 2) (real_div y t)))
+                     (real_zpow divsteps_s (int_sub (int_of_num 1) i)))
+                     (real_mul (real_div x t)
+                     (real_div
+                      (real_zpow divsteps_s (int_sub (int_of_num 1) i))
+                     (real_zpow (real_of_num 2) i)))
+                else if int_lt i (int_neg (int_of_num 2))
+                     then divsteps_H1
+                          (real_mul
+                           (real_div (real_of_num 32) (real_of_num 33))
+                          (real_mul
+                           (real_sub (real_div x t)
+                           (real_mul (real_of_num 2) (real_div y t)))
+                          (real_zpow divsteps_s
+                          (int_sub (int_of_num 1) i))))
+                          (real_mul
+                           (real_div (real_of_num 32) (real_of_num 33))
+                          (real_mul (real_div x t)
+                          (real_div
+                           (real_zpow divsteps_s
+                           (int_sub (int_of_num 1) i))
+                          (real_zpow (real_of_num 2) i))))
+                     else if int_gt i (int_of_num 2)
+                          then divsteps_H1
+                               (real_mul
+                                (real_div (real_of_num 32)
+                                (real_of_num 33))
+                               (real_mul (real_div x t)
+                               (real_zpow divsteps_s i)))
+                               (real_mul
+                                (real_div (real_of_num 32)
+                                (real_of_num 33))
+                               (real_mul (real_div y t)
+                               (real_zpow
+                                (real_mul (real_of_num 2) divsteps_s)
+                               i)))
+                          else divsteps_H1
+                               (real_mul (real_div x t)
+                               (real_zpow divsteps_s i))
+                               (real_mul (real_div y t)
+                               (real_zpow
+                                (real_mul (real_of_num 2) divsteps_s)
+                               i)) [3];
+    assume real_lt (real_of_num 0) t [4];
+    assume ~(y = (real_of_num 0)) [5];
+    assume integer y [6];
+    assume integer x [7];
+    assume int_le (int_of_num 0) i [8];
+    assume !x y. divsteps_H1 x y ==> divsteps_Houter x y [9];
+    i = (int_of_num 0)
+    ==> real_lt (real_div (real_of_num 3047) (real_of_num 2048))
+    (real_mul t (real_zpow divsteps_s i)) [10]
+    proof
+      assume i = (int_of_num 0) [11];
+      divsteps_H1 (real_mul (real_div x t) (real_zpow divsteps_s i))
+      (real_mul (real_div y t)
+      (real_zpow (real_mul (real_of_num 2) divsteps_s) i))
+      ==> real_lt (real_div (real_of_num 3047) (real_of_num 2048))
+          (real_mul t (real_zpow divsteps_s i)) [12]
+      proof
+        assume divsteps_H1
+               (real_mul (real_div x t) (real_zpow divsteps_s i))
+               (real_mul (real_div y t)
+               (real_zpow (real_mul (real_of_num 2) divsteps_s) i)) [13];
+        real_zpow divsteps_s i = real_pow divsteps_s 0
+        ==> real_lt (real_div (real_of_num 3047) (real_of_num 2048))
+            (real_mul t (real_zpow divsteps_s i)) [14]
+        proof
+          assume real_zpow divsteps_s i = real_pow divsteps_s 0 [15];
+          real_zpow (real_mul (real_of_num 2) divsteps_s) i =
+          real_pow (real_mul (real_of_num 2) divsteps_s) 0
+          ==> real_lt (real_div (real_of_num 3047) (real_of_num 2048))
+              (real_mul t (real_zpow divsteps_s i)) [16]
+          proof
+            assume real_zpow (real_mul (real_of_num 2) divsteps_s) i =
+                   real_pow (real_mul (real_of_num 2) divsteps_s) 0 [17];
+            divsteps_H1
+            (real_mul (real_div x t) (real_pow divsteps_s 0))
+            (real_mul (real_div y t)
+            (real_pow (real_mul (real_of_num 2) divsteps_s) 0))
+            ==> real_lt
+                (real_div (real_of_num 3047) (real_of_num 2048))
+                (real_mul t (real_zpow divsteps_s i)) [18]
+            proof
+              assume divsteps_H1
+                     (real_mul (real_div x t) (real_pow divsteps_s 0))
+                     (real_mul (real_div y t)
+                     (real_pow (real_mul (real_of_num 2) divsteps_s) 0)) [19];
+              real_mul (real_div x t) (real_pow divsteps_s 0) =
+              real_mul x
+              (real_mul (real_of_num 1)
+              (real_div (real_pow (real_pow divsteps_s 2) 0) t))
+              ==> real_lt
+                  (real_div (real_of_num 3047) (real_of_num 2048))
+                  (real_mul t (real_zpow divsteps_s i)) [20]
+              proof
+                assume real_mul (real_div x t) (real_pow divsteps_s 0) =
+                       real_mul x
+                       (real_mul (real_of_num 1)
+                       (real_div (real_pow (real_pow divsteps_s 2) 0)
+                       t)) [21];
+                real_mul (real_div y t)
+                (real_pow (real_mul (real_of_num 2) divsteps_s) 0) =
+                real_mul y
+                (real_mul (real_of_num 1)
+                (real_div
+                 (real_pow
+                  (real_mul (real_of_num 2) (real_pow divsteps_s 2))
+                 0)
+                t))
+                ==> real_lt
+                    (real_div (real_of_num 3047) (real_of_num 2048))
+                    (real_mul t (real_zpow divsteps_s i)) [22]
+                proof
+                  assume real_mul (real_div y t)
+                         (real_pow
+                          (real_mul (real_of_num 2) divsteps_s)
+                         0) =
+                         real_mul y
+                         (real_mul (real_of_num 1)
+                         (real_div
+                          (real_pow
+                           (real_mul (real_of_num 2)
+                           (real_pow divsteps_s 2))
+                          0)
+                         t)) [23];
+                  divsteps_H1
+                  (real_mul x
+                  (real_mul (real_of_num 1)
+                  (real_div (real_pow (real_pow divsteps_s 2) 0) t)))
+                  (real_mul y
+                  (real_mul (real_of_num 1)
+                  (real_div
+                   (real_pow
+                    (real_mul (real_of_num 2) (real_pow divsteps_s 2))
+                   0)
+                  t)))
+                  ==> real_lt
+                      (real_div (real_of_num 3047) (real_of_num 2048))
+                      (real_mul t (real_zpow divsteps_s i)) [24]
+                  proof
+                    assume divsteps_H1
+                           (real_mul x
+                           (real_mul (real_of_num 1)
+                           (real_div
+                            (real_pow (real_pow divsteps_s 2) 0)
+                           t)))
+                           (real_mul y
+                           (real_mul (real_of_num 1)
+                           (real_div
+                            (real_pow
+                             (real_mul (real_of_num 2)
+                             (real_pow divsteps_s 2))
+                            0)
+                           t))) [25];
+                    real_lt
+                    (real_div (real_of_num 3047) (real_of_num 2048))
+                    t
+                    ==> real_lt
+                        (real_div (real_of_num 3047)
+                        (real_of_num 2048))
+                        (real_mul t (real_zpow divsteps_s i)) [26]
+                    proof
+                      assume real_lt
+                             (real_div (real_of_num 3047)
+                             (real_of_num 2048))
+                             t [27];
+                      real_lt
+                      (real_div (real_of_num 3047) (real_of_num 2048))
+                      (real_mul t (real_pow divsteps_s 0))
+                      ==> real_lt
+                          (real_div (real_of_num 3047)
+                          (real_of_num 2048))
+                          (real_mul t (real_zpow divsteps_s i)) [28]
+                      proof
+                        assume real_lt
+                               (real_div (real_of_num 3047)
+                               (real_of_num 2048))
+                               (real_mul t (real_pow divsteps_s 0)) [29];
+                      qed
+                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),9,8,7,6,5,4,3,11,13,15,17,19,21,23,25,27,29;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (real_linear
+  (parse_term
+     "&3047 / &2048 < t:real ==> &3047 / &2048 < t * divsteps_s pow 0")),9,8,7,6,5,4,3,11,13,15,17,19,21,23,25,27,28;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let lattice_0 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:21655:0:__miz3_local_1502906:0\" in\nnote (parse_term \"&3047 / &2048 < t:real\") [lattice_0]"),9,8,7,6,5,4,3,11,13,15,17,19,21,23,25,26;
+                qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (note
+  (parse_term
+     "divsteps_H1 (x * &1 * divsteps_s pow 2 pow 0 / t) (y * &1 * (&2 * divsteps_s pow 2) pow 0 / t)")
+  []),9,8,7,6,5,4,3,11,13,15,17,19,21,23,24;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (real_linear
+  (parse_term
+     "y / t * (&2 * divsteps_s) pow 0 = y * &1 * (&2 * divsteps_s pow 2) pow 0 / t")),9,8,7,6,5,4,3,11,13,15,17,19,21,22;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (real_linear
+  (parse_term
+     "x / t * divsteps_s pow 0 = x * &1 * divsteps_s pow 2 pow 0 / t")),9,8,7,6,5,4,3,11,13,15,17,19,20;
+          qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (note
+  (parse_term
+     "divsteps_H1 (x / t * divsteps_s pow 0) (y / t * (&2 * divsteps_s) pow 0)")
+  []),9,8,7,6,5,4,3,11,13,15,17,18;
+        qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (note (parse_term "(&2 * divsteps_s) zpow i = (&2 * divsteps_s) pow 0")
+  [REAL_ZPOW_POW]),9,8,7,6,5,4,3,11,13,15,16;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (note (parse_term "divsteps_s zpow i = divsteps_s pow 0") [REAL_ZPOW_POW]),9,8,7,6,5,4,3,11,13,14;
+    qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (note
+  (parse_term
+     "divsteps_H1 (x / t * divsteps_s zpow i) (y / t * (&2 * divsteps_s) zpow i)")
+  [INT_ARITH (parse_term "~(&0 = -- &1:int)");
+  INT_ARITH (parse_term "~(&0 = -- &2:int)");
+  INT_ARITH (parse_term "~(&0 < -- &2:int)");
+  INT_ARITH (parse_term "~(&0 > &2:int)")]),9,8,7,6,5,4,3,11,12;
+    ~(i = (int_of_num 0))
+    ==> real_lt (real_div (real_of_num 3047) (real_of_num 2048))
+    (real_mul t (real_zpow divsteps_s i)) [30]
+    proof
+      assume ~(i = (int_of_num 0)) [31];
+      i = (int_of_num 1)
+      ==> real_lt (real_div (real_of_num 3047) (real_of_num 2048))
+          (real_mul t (real_zpow divsteps_s i)) [32]
+      proof
+        assume i = (int_of_num 1) [33];
+        divsteps_H1 (real_mul (real_div x t) (real_zpow divsteps_s i))
+        (real_mul (real_div y t)
+        (real_zpow (real_mul (real_of_num 2) divsteps_s) i))
+        ==> real_lt (real_div (real_of_num 3047) (real_of_num 2048))
+            (real_mul t (real_zpow divsteps_s i)) [34]
+        proof
+          assume divsteps_H1
+                 (real_mul (real_div x t) (real_zpow divsteps_s i))
+                 (real_mul (real_div y t)
+                 (real_zpow (real_mul (real_of_num 2) divsteps_s) i)) [35];
+          real_zpow divsteps_s i = real_pow divsteps_s 1
+          ==> real_lt (real_div (real_of_num 3047) (real_of_num 2048))
+              (real_mul t (real_zpow divsteps_s i)) [36]
+          proof
+            assume real_zpow divsteps_s i = real_pow divsteps_s 1 [37];
+            real_zpow (real_mul (real_of_num 2) divsteps_s) i =
+            real_pow (real_mul (real_of_num 2) divsteps_s) 1
+            ==> real_lt
+                (real_div (real_of_num 3047) (real_of_num 2048))
+                (real_mul t (real_zpow divsteps_s i)) [38]
+            proof
+              assume real_zpow (real_mul (real_of_num 2) divsteps_s) i =
+                     real_pow (real_mul (real_of_num 2) divsteps_s) 1 [39];
+              divsteps_H1
+              (real_mul (real_div x t) (real_pow divsteps_s 1))
+              (real_mul (real_div y t)
+              (real_pow (real_mul (real_of_num 2) divsteps_s) 1))
+              ==> real_lt
+                  (real_div (real_of_num 3047) (real_of_num 2048))
+                  (real_mul t (real_zpow divsteps_s i)) [40]
+              proof
+                assume divsteps_H1
+                       (real_mul (real_div x t)
+                       (real_pow divsteps_s 1))
+                       (real_mul (real_div y t)
+                       (real_pow (real_mul (real_of_num 2) divsteps_s)
+                       1)) [41];
+                real_mul (real_div x t) (real_pow divsteps_s 1) =
+                real_mul x
+                (real_mul (real_of_num 1)
+                (real_div (real_pow (real_pow divsteps_s 2) 1)
+                (real_mul t divsteps_s)))
+                ==> real_lt
+                    (real_div (real_of_num 3047) (real_of_num 2048))
+                    (real_mul t (real_zpow divsteps_s i)) [42]
+                proof
+                  assume real_mul (real_div x t)
+                         (real_pow divsteps_s 1) =
+                         real_mul x
+                         (real_mul (real_of_num 1)
+                         (real_div (real_pow (real_pow divsteps_s 2) 1)
+                         (real_mul t divsteps_s))) [43];
+                  real_mul (real_div y t)
+                  (real_pow (real_mul (real_of_num 2) divsteps_s) 1) =
+                  real_mul y
+                  (real_mul (real_of_num 1)
+                  (real_div
+                   (real_pow
+                    (real_mul (real_of_num 2) (real_pow divsteps_s 2))
+                   1)
+                  (real_mul t divsteps_s)))
+                  ==> real_lt
+                      (real_div (real_of_num 3047) (real_of_num 2048))
+                      (real_mul t (real_zpow divsteps_s i)) [44]
+                  proof
+                    assume real_mul (real_div y t)
+                           (real_pow
+                            (real_mul (real_of_num 2) divsteps_s)
+                           1) =
+                           real_mul y
+                           (real_mul (real_of_num 1)
+                           (real_div
+                            (real_pow
+                             (real_mul (real_of_num 2)
+                             (real_pow divsteps_s 2))
+                            1)
+                           (real_mul t divsteps_s))) [45];
+                    divsteps_H1
+                    (real_mul x
+                    (real_mul (real_of_num 1)
+                    (real_div (real_pow (real_pow divsteps_s 2) 1)
+                    (real_mul t divsteps_s))))
+                    (real_mul y
+                    (real_mul (real_of_num 1)
+                    (real_div
+                     (real_pow
+                      (real_mul (real_of_num 2)
+                      (real_pow divsteps_s 2))
+                     1)
+                    (real_mul t divsteps_s))))
+                    ==> real_lt
+                        (real_div (real_of_num 3047)
+                        (real_of_num 2048))
+                        (real_mul t (real_zpow divsteps_s i)) [46]
+                    proof
+                      assume divsteps_H1
+                             (real_mul x
+                             (real_mul (real_of_num 1)
+                             (real_div
+                              (real_pow (real_pow divsteps_s 2) 1)
+                             (real_mul t divsteps_s))))
+                             (real_mul y
+                             (real_mul (real_of_num 1)
+                             (real_div
+                              (real_pow
+                               (real_mul (real_of_num 2)
+                               (real_pow divsteps_s 2))
+                              1)
+                             (real_mul t divsteps_s)))) [47];
+                      real_lt (real_of_num 0) divsteps_s
+                      ==> real_lt
+                          (real_div (real_of_num 3047)
+                          (real_of_num 2048))
+                          (real_mul t (real_zpow divsteps_s i)) [48]
+                      proof
+                        assume real_lt (real_of_num 0) divsteps_s [49];
+                        real_lt (real_of_num 0) (real_mul t divsteps_s)
+                        ==> real_lt
+                            (real_div (real_of_num 3047)
+                            (real_of_num 2048))
+                            (real_mul t (real_zpow divsteps_s i)) [50]
+                        proof
+                          assume real_lt (real_of_num 0)
+                                 (real_mul t divsteps_s) [51];
+                          real_lt
+                          (real_div (real_of_num 3047)
+                          (real_of_num 2048))
+                          (real_mul t divsteps_s)
+                          ==> real_lt
+                              (real_div (real_of_num 3047)
+                              (real_of_num 2048))
+                              (real_mul t (real_zpow divsteps_s i)) [52]
+                          proof
+                            assume real_lt
+                                   (real_div (real_of_num 3047)
+                                   (real_of_num 2048))
+                                   (real_mul t divsteps_s) [53];
+                            real_lt
+                            (real_div (real_of_num 3047)
+                            (real_of_num 2048))
+                            (real_mul t (real_pow divsteps_s 1))
+                            ==> real_lt
+                                (real_div (real_of_num 3047)
+                                (real_of_num 2048))
+                                (real_mul t (real_zpow divsteps_s i)) [54]
+                            proof
+                              assume real_lt
+                                     (real_div (real_of_num 3047)
+                                     (real_of_num 2048))
+                                     (real_mul t
+                                     (real_pow divsteps_s 1)) [55];
+                            qed
+                              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),9,8,7,6,5,4,3,31,33,35,37,39,41,43,45,47,49,51,53,55;
+                          qed
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (real_linear
+  (parse_term
+     "&3047 / &2048 < t * divsteps_s ==> &3047 / &2048 < t * divsteps_s pow 1")),9,8,7,6,5,4,3,31,33,35,37,39,41,43,45,47,49,51,53,54;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let lattice_1 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:21857:0:__miz3_local_1513747:0\" in\nnote (parse_term \"&3047 / &2048 < t * divsteps_s\") [lattice_1]"),9,8,7,6,5,4,3,31,33,35,37,39,41,43,45,47,49,51,52;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (note (parse_term "&0 < t * divsteps_s") [REAL_LT_MUL]),9,8,7,6,5,4,3,31,33,35,37,39,41,43,45,47,49,50;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (note (parse_term "&0 < divsteps_s") [divsteps_s]),9,8,7,6,5,4,3,31,33,35,37,39,41,43,45,47,48;
+                  qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (note
+  (parse_term
+     "divsteps_H1 (x * &1 * divsteps_s pow 2 pow 1 / (t * divsteps_s)) (y * &1 * (&2 * divsteps_s pow 2) pow 1 / (t * divsteps_s))")
+  []),9,8,7,6,5,4,3,31,33,35,37,39,41,43,45,46;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (real_cancel
+  (parse_term
+     "y / t * (&2 * divsteps_s) pow 1 = y * &1 * (&2 * divsteps_s pow 2) pow 1 / (t * divsteps_s)")),9,8,7,6,5,4,3,31,33,35,37,39,41,43,44;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (real_cancel
+  (parse_term
+     "x / t * divsteps_s pow 1 = x * &1 * divsteps_s pow 2 pow 1 / (t * divsteps_s)")),9,8,7,6,5,4,3,31,33,35,37,39,41,42;
+            qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (note
+  (parse_term
+     "divsteps_H1 (x / t * divsteps_s pow 1) (y / t * (&2 * divsteps_s) pow 1)")
+  []),9,8,7,6,5,4,3,31,33,35,37,39,40;
+          qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (note (parse_term "(&2 * divsteps_s) zpow i = (&2 * divsteps_s) pow 1")
+  [REAL_ZPOW_POW]),9,8,7,6,5,4,3,31,33,35,37,38;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (note (parse_term "divsteps_s zpow i = divsteps_s pow 1") [REAL_ZPOW_POW]),9,8,7,6,5,4,3,31,33,35,36;
+      qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (note
+  (parse_term
+     "divsteps_H1 (x / t * divsteps_s zpow i) (y / t * (&2 * divsteps_s) zpow i)")
+  [INT_ARITH (parse_term "~(&1 = -- &1:int)");
+  INT_ARITH (parse_term "~(&1 = -- &2:int)");
+  INT_ARITH (parse_term "~(&1 < -- &2:int)");
+  INT_ARITH (parse_term "~(&1 > &2:int)")]),9,8,7,6,5,4,3,31,33,34;
+      ~(i = (int_of_num 1))
+      ==> real_lt (real_div (real_of_num 3047) (real_of_num 2048))
+          (real_mul t (real_zpow divsteps_s i)) [56]
+      proof
+        assume ~(i = (int_of_num 1)) [57];
+        int_le (int_of_num 3) i
+        ==> real_lt (real_div (real_of_num 3047) (real_of_num 2048))
+            (real_mul t (real_zpow divsteps_s i)) [58]
+        proof
+          assume int_le (int_of_num 3) i [59];
+          divsteps_H1
+          (real_mul (real_div (real_of_num 32) (real_of_num 33))
+          (real_mul (real_div x t) (real_zpow divsteps_s i)))
+          (real_mul (real_div (real_of_num 32) (real_of_num 33))
+          (real_mul (real_div y t)
+          (real_zpow (real_mul (real_of_num 2) divsteps_s) i)))
+          ==> real_lt (real_div (real_of_num 3047) (real_of_num 2048))
+              (real_mul t (real_zpow divsteps_s i)) [60]
+          proof
+            assume divsteps_H1
+                   (real_mul
+                    (real_div (real_of_num 32) (real_of_num 33))
+                   (real_mul (real_div x t) (real_zpow divsteps_s i)))
+                   (real_mul
+                    (real_div (real_of_num 32) (real_of_num 33))
+                   (real_mul (real_div y t)
+                   (real_zpow (real_mul (real_of_num 2) divsteps_s) i))) [61];
+            int_le (int_of_num 2) i
+            ==> real_lt
+                (real_div (real_of_num 3047) (real_of_num 2048))
+                (real_mul t (real_zpow divsteps_s i)) [62]
+            proof
+              assume int_le (int_of_num 2) i [63];
+              !m.
+                  i = (int_of_num m)
+                  ==> (?m. i = (int_of_num m))
+                  ==> real_lt
+                      (real_div (real_of_num 3047) (real_of_num 2048))
+                      (real_mul t (real_zpow divsteps_s i)) [64]
+              proof
+                let m be num;
+                assume i = (int_of_num m) [65];
+                assume ?m. i = (int_of_num m) [66];
+                divsteps_H1
+                (real_mul (real_div (real_of_num 32) (real_of_num 33))
+                (real_mul (real_div x t)
+                (real_zpow divsteps_s (int_of_num m))))
+                (real_mul (real_div (real_of_num 32) (real_of_num 33))
+                (real_mul (real_div y t)
+                (real_zpow (real_mul (real_of_num 2) divsteps_s)
+                (int_of_num m))))
+                ==> real_lt
+                    (real_div (real_of_num 3047) (real_of_num 2048))
+                    (real_mul t (real_zpow divsteps_s i)) [67]
+                proof
+                  assume divsteps_H1
+                         (real_mul
+                          (real_div (real_of_num 32) (real_of_num 33))
+                         (real_mul (real_div x t)
+                         (real_zpow divsteps_s (int_of_num m))))
+                         (real_mul
+                          (real_div (real_of_num 32) (real_of_num 33))
+                         (real_mul (real_div y t)
+                         (real_zpow
+                          (real_mul (real_of_num 2) divsteps_s)
+                         (int_of_num m)))) [68];
+                  divsteps_H1
+                  (real_mul
+                   (real_div (real_of_num 32) (real_of_num 33))
+                  (real_mul (real_div x t) (real_pow divsteps_s m)))
+                  (real_mul
+                   (real_div (real_of_num 32) (real_of_num 33))
+                  (real_mul (real_div y t)
+                  (real_pow (real_mul (real_of_num 2) divsteps_s) m)))
+                  ==> real_lt
+                      (real_div (real_of_num 3047) (real_of_num 2048))
+                      (real_mul t (real_zpow divsteps_s i)) [69]
+                  proof
+                    assume divsteps_H1
+                           (real_mul
+                            (real_div (real_of_num 32)
+                            (real_of_num 33))
+                           (real_mul (real_div x t)
+                           (real_pow divsteps_s m)))
+                           (real_mul
+                            (real_div (real_of_num 32)
+                            (real_of_num 33))
+                           (real_mul (real_div y t)
+                           (real_pow
+                            (real_mul (real_of_num 2) divsteps_s)
+                           m))) [70];
+                    real_mul
+                    (real_div (real_of_num 32) (real_of_num 33))
+                    (real_mul (real_div x t) (real_pow divsteps_s m)) =
+                    real_mul x
+                    (real_mul
+                     (real_div (real_of_num 32) (real_of_num 33))
+                    (real_div (real_pow (real_pow divsteps_s m) 2)
+                    (real_mul t (real_pow divsteps_s m))))
+                    ==> real_lt
+                        (real_div (real_of_num 3047)
+                        (real_of_num 2048))
+                        (real_mul t (real_zpow divsteps_s i)) [71]
+                    proof
+                      assume real_mul
+                             (real_div (real_of_num 32)
+                             (real_of_num 33))
+                             (real_mul (real_div x t)
+                             (real_pow divsteps_s m)) =
+                             real_mul x
+                             (real_mul
+                              (real_div (real_of_num 32)
+                              (real_of_num 33))
+                             (real_div
+                              (real_pow (real_pow divsteps_s m) 2)
+                             (real_mul t (real_pow divsteps_s m)))) [72];
+                      real_mul
+                      (real_div (real_of_num 32) (real_of_num 33))
+                      (real_mul (real_div x t) (real_pow divsteps_s m)) =
+                      real_mul x
+                      (real_mul
+                       (real_div (real_of_num 32) (real_of_num 33))
+                      (real_div (real_pow divsteps_s (m * 2))
+                      (real_mul t (real_pow divsteps_s m))))
+                      ==> real_lt
+                          (real_div (real_of_num 3047)
+                          (real_of_num 2048))
+                          (real_mul t (real_zpow divsteps_s i)) [73]
+                      proof
+                        assume real_mul
+                               (real_div (real_of_num 32)
+                               (real_of_num 33))
+                               (real_mul (real_div x t)
+                               (real_pow divsteps_s m)) =
+                               real_mul x
+                               (real_mul
+                                (real_div (real_of_num 32)
+                                (real_of_num 33))
+                               (real_div (real_pow divsteps_s (m * 2))
+                               (real_mul t (real_pow divsteps_s m)))) [74];
+                        real_mul
+                        (real_div (real_of_num 32) (real_of_num 33))
+                        (real_mul (real_div x t)
+                        (real_pow divsteps_s m)) =
+                        real_mul x
+                        (real_mul
+                         (real_div (real_of_num 32) (real_of_num 33))
+                        (real_div (real_pow divsteps_s (2 * m))
+                        (real_mul t (real_pow divsteps_s m))))
+                        ==> real_lt
+                            (real_div (real_of_num 3047)
+                            (real_of_num 2048))
+                            (real_mul t (real_zpow divsteps_s i)) [75]
+                        proof
+                          assume real_mul
+                                 (real_div (real_of_num 32)
+                                 (real_of_num 33))
+                                 (real_mul (real_div x t)
+                                 (real_pow divsteps_s m)) =
+                                 real_mul x
+                                 (real_mul
+                                  (real_div (real_of_num 32)
+                                  (real_of_num 33))
+                                 (real_div
+                                  (real_pow divsteps_s (2 * m))
+                                 (real_mul t (real_pow divsteps_s m)))) [76];
+                          real_mul
+                          (real_div (real_of_num 32) (real_of_num 33))
+                          (real_mul (real_div x t)
+                          (real_pow divsteps_s m)) =
+                          real_mul x
+                          (real_mul
+                           (real_div (real_of_num 32) (real_of_num 33))
+                          (real_div
+                           (real_pow (real_pow divsteps_s 2) m)
+                          (real_mul t (real_pow divsteps_s m))))
+                          ==> real_lt
+                              (real_div (real_of_num 3047)
+                              (real_of_num 2048))
+                              (real_mul t (real_zpow divsteps_s i)) [77]
+                          proof
+                            assume real_mul
+                                   (real_div (real_of_num 32)
+                                   (real_of_num 33))
+                                   (real_mul (real_div x t)
+                                   (real_pow divsteps_s m)) =
+                                   real_mul x
+                                   (real_mul
+                                    (real_div (real_of_num 32)
+                                    (real_of_num 33))
+                                   (real_div
+                                    (real_pow (real_pow divsteps_s 2)
+                                    m)
+                                   (real_mul t (real_pow divsteps_s m)))) [78];
+                            real_lt (real_of_num 0) divsteps_s
+                            ==> real_lt
+                                (real_div (real_of_num 3047)
+                                (real_of_num 2048))
+                                (real_mul t (real_zpow divsteps_s i)) [79]
+                            proof
+                              assume real_lt (real_of_num 0) divsteps_s [80];
+                              real_lt (real_of_num 0)
+                              (real_pow divsteps_s m)
+                              ==> real_lt
+                                  (real_div (real_of_num 3047)
+                                  (real_of_num 2048))
+                                  (real_mul t (real_zpow divsteps_s i)) [81]
+                              proof
+                                assume real_lt (real_of_num 0)
+                                       (real_pow divsteps_s m) [82];
+                                real_mul
+                                (real_div (real_of_num 32)
+                                (real_of_num 33))
+                                (real_mul (real_div y t)
+                                (real_pow
+                                 (real_mul (real_of_num 2) divsteps_s)
+                                m)) =
+                                real_mul y
+                                (real_mul
+                                 (real_div (real_of_num 32)
+                                 (real_of_num 33))
+                                (real_div
+                                 (real_mul
+                                  (real_pow
+                                   (real_mul (real_of_num 2)
+                                   divsteps_s)
+                                  m)
+                                 (real_pow divsteps_s m))
+                                (real_mul t (real_pow divsteps_s m))))
+                                ==> real_lt
+                                    (real_div (real_of_num 3047)
+                                    (real_of_num 2048))
+                                    (real_mul t
+                                    (real_zpow divsteps_s i)) [83]
+                                proof
+                                  assume real_mul
+                                         (real_div (real_of_num 32)
+                                         (real_of_num 33))
+                                         (real_mul (real_div y t)
+                                         (real_pow
+                                          (real_mul (real_of_num 2)
+                                          divsteps_s)
+                                         m)) =
+                                         real_mul y
+                                         (real_mul
+                                          (real_div (real_of_num 32)
+                                          (real_of_num 33))
+                                         (real_div
+                                          (real_mul
+                                           (real_pow
+                                            (real_mul (real_of_num 2)
+                                            divsteps_s)
+                                           m)
+                                          (real_pow divsteps_s m))
+                                         (real_mul t
+                                         (real_pow divsteps_s m)))) [84];
+                                  real_pow
+                                  (real_mul
+                                   (real_mul (real_of_num 2)
+                                   divsteps_s)
+                                  divsteps_s)
+                                  m =
+                                  real_mul
+                                  (real_pow
+                                   (real_mul (real_of_num 2)
+                                   divsteps_s)
+                                  m)
+                                  (real_pow divsteps_s m)
+                                  ==> real_lt
+                                      (real_div (real_of_num 3047)
+                                      (real_of_num 2048))
+                                      (real_mul t
+                                      (real_zpow divsteps_s i)) [85]
+                                  proof
+                                    assume real_pow
+                                           (real_mul
+                                            (real_mul (real_of_num 2)
+                                            divsteps_s)
+                                           divsteps_s)
+                                           m =
+                                           real_mul
+                                           (real_pow
+                                            (real_mul (real_of_num 2)
+                                            divsteps_s)
+                                           m)
+                                           (real_pow divsteps_s m) [86];
+                                    real_mul
+                                    (real_mul (real_of_num 2)
+                                    divsteps_s)
+                                    divsteps_s =
+                                    real_mul (real_of_num 2)
+                                    (real_pow divsteps_s 2)
+                                    ==> real_lt
+                                        (real_div (real_of_num 3047)
+                                        (real_of_num 2048))
+                                        (real_mul t
+                                        (real_zpow divsteps_s i)) [87]
+                                    proof
+                                      assume real_mul
+                                             (real_mul (real_of_num 2)
+                                             divsteps_s)
+                                             divsteps_s =
+                                             real_mul (real_of_num 2)
+                                             (real_pow divsteps_s 2) [88];
+                                      real_mul
+                                      (real_div (real_of_num 32)
+                                      (real_of_num 33))
+                                      (real_mul (real_div y t)
+                                      (real_pow
+                                       (real_mul (real_of_num 2)
+                                       divsteps_s)
+                                      m)) =
+                                      real_mul y
+                                      (real_mul
+                                       (real_div (real_of_num 32)
+                                       (real_of_num 33))
+                                      (real_div
+                                       (real_pow
+                                        (real_mul (real_of_num 2)
+                                        (real_pow divsteps_s 2))
+                                       m)
+                                      (real_mul t
+                                      (real_pow divsteps_s m))))
+                                      ==> real_lt
+                                          (real_div (real_of_num 3047)
+                                          (real_of_num 2048))
+                                          (real_mul t
+                                          (real_zpow divsteps_s i)) [89]
+                                      proof
+                                        assume real_mul
+                                               (real_div
+                                                (real_of_num 32)
+                                               (real_of_num 33))
+                                               (real_mul (real_div y t)
+                                               (real_pow
+                                                (real_mul
+                                                 (real_of_num 2)
+                                                divsteps_s)
+                                               m)) =
+                                               real_mul y
+                                               (real_mul
+                                                (real_div
+                                                 (real_of_num 32)
+                                                (real_of_num 33))
+                                               (real_div
+                                                (real_pow
+                                                 (real_mul
+                                                  (real_of_num 2)
+                                                 (real_pow divsteps_s
+                                                 2))
+                                                m)
+                                               (real_mul t
+                                               (real_pow divsteps_s m)))) [90];
+                                        divsteps_H1
+                                        (real_mul x
+                                        (real_mul
+                                         (real_div (real_of_num 32)
+                                         (real_of_num 33))
+                                        (real_div
+                                         (real_pow
+                                          (real_pow divsteps_s 2)
+                                         m)
+                                        (real_mul t
+                                        (real_pow divsteps_s m)))))
+                                        (real_mul y
+                                        (real_mul
+                                         (real_div (real_of_num 32)
+                                         (real_of_num 33))
+                                        (real_div
+                                         (real_pow
+                                          (real_mul (real_of_num 2)
+                                          (real_pow divsteps_s 2))
+                                         m)
+                                        (real_mul t
+                                        (real_pow divsteps_s m)))))
+                                        ==> real_lt
+                                            (real_div
+                                             (real_of_num 3047)
+                                            (real_of_num 2048))
+                                            (real_mul t
+                                            (real_zpow divsteps_s i)) [91]
+                                        proof
+                                          assume divsteps_H1
+                                                 (real_mul x
+                                                 (real_mul
+                                                  (real_div
+                                                   (real_of_num 32)
+                                                  (real_of_num 33))
+                                                 (real_div
+                                                  (real_pow
+                                                   (real_pow divsteps_s
+                                                   2)
+                                                  m)
+                                                 (real_mul t
+                                                 (real_pow divsteps_s
+                                                 m)))))
+                                                 (real_mul y
+                                                 (real_mul
+                                                  (real_div
+                                                   (real_of_num 32)
+                                                  (real_of_num 33))
+                                                 (real_div
+                                                  (real_pow
+                                                   (real_mul
+                                                    (real_of_num 2)
+                                                   (real_pow divsteps_s
+                                                   2))
+                                                  m)
+                                                 (real_mul t
+                                                 (real_pow divsteps_s
+                                                 m))))) [92];
+                                          2 <= m
+                                          ==> real_lt
+                                              (real_div
+                                               (real_of_num 3047)
+                                              (real_of_num 2048))
+                                              (real_mul t
+                                              (real_zpow divsteps_s i)) [93]
+                                          proof
+                                            assume 2 <= m [94];
+                                            real_lt (real_of_num 0)
+                                            (real_mul t
+                                            (real_pow divsteps_s m))
+                                            ==> real_lt
+                                                (real_div
+                                                 (real_of_num 3047)
+                                                (real_of_num 2048))
+                                                (real_mul t
+                                                (real_zpow divsteps_s
+                                                i)) [95]
+                                            proof
+                                              assume real_lt
+                                                     (real_of_num 0)
+                                                     (real_mul t
+                                                     (real_pow
+                                                      divsteps_s
+                                                     m)) [96];
+                                              real_lt
+                                              (real_div
+                                               (real_of_num 3047)
+                                              (real_of_num 2048))
+                                              (real_mul t
+                                              (real_pow divsteps_s m))
+                                              ==> real_lt
+                                                  (real_div
+                                                   (real_of_num 3047)
+                                                  (real_of_num 2048))
+                                                  (real_mul t
+                                                  (real_zpow divsteps_s
+                                                  i)) [97]
+                                              proof
+                                                assume real_lt
+                                                       (real_div
+                                                        (real_of_num 3047)
+                                                       (real_of_num 2048))
+                                                       (real_mul t
+                                                       (real_pow
+                                                        divsteps_s
+                                                       m)) [98];
+                                              qed
+                                                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [REAL_ZPOW_POW]),9,8,7,6,5,4,3,31,57,59,61,63,66,65,68,70,72,74,76,78,80,82,84,86,88,90,92,94,80,82,96,98;
+                                            qed
+                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let lattice_bigdelta =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:21885:23:__miz3_local_1515151:0\" in\nnote (parse_term \"&3047 / &2048 < t * divsteps_s pow m\") [lattice_bigdelta]"),9,8,7,6,5,4,3,31,57,59,61,63,66,65,68,70,72,74,76,78,80,82,84,86,88,90,92,94,80,82,96,97;
+                                            real_lt
+                                            (real_div
+                                             (real_of_num 3047)
+                                            (real_of_num 2048))
+                                            (real_mul t
+                                            (real_zpow divsteps_s i)) [99]
+                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (note (parse_term "&0 < t * divsteps_s pow m") [REAL_LT_MUL]),9,8,7,6,5,4,3,31,57,59,61,63,66,65,68,70,72,74,76,78,80,82,84,86,88,90,92,94,80,82,95;
+                                          qed
+                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (note (parse_term "&0 < divsteps_s") [divsteps_s]),9,8,7,6,5,4,3,31,57,59,61,63,66,65,68,70,72,74,76,78,80,82,84,86,88,90,92,94,99;
+                                        qed
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (note (parse_term "2 <= m") [INT_OF_NUM_LE]),9,8,7,6,5,4,3,31,57,59,61,63,66,65,68,70,72,74,76,78,80,82,84,86,88,90,92,93;
+                                      qed
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (note
+  (parse_term
+     "divsteps_H1 (x * &32 / &33 * divsteps_s pow 2 pow m / (t * divsteps_s pow m)) (y * &32 / &33 * (&2 * divsteps_s pow 2) pow m / (t * divsteps_s pow m))")
+  []),9,8,7,6,5,4,3,31,57,59,61,63,66,65,68,70,72,74,76,78,80,82,84,86,88,90,91;
+                                    qed
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (note
+  (parse_term
+     "(&32 / &33) * y / t * (&2 * divsteps_s) pow m = y * &32 / &33 * (&2 * divsteps_s pow 2) pow m / (t * divsteps_s pow m)")
+  []),9,8,7,6,5,4,3,31,57,59,61,63,66,65,68,70,72,74,76,78,80,82,84,86,88,89;
+                                  qed
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (real_linear
+  (parse_term "(&2 * divsteps_s) * divsteps_s = &2 * divsteps_s pow 2")),9,8,7,6,5,4,3,31,57,59,61,63,66,65,68,70,72,74,76,78,80,82,84,86,87;
+                                qed
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (specialize
+  [parse_term "&2 * divsteps_s"; parse_term "divsteps_s"; parse_term "m:num"]
+  REAL_POW_MUL),9,8,7,6,5,4,3,31,57,59,61,63,66,65,68,70,72,74,76,78,80,82,84,85;
+                              qed
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (real_cancel
+  (parse_term
+     "&0 < divsteps_s pow m ==> (&32 / &33) * y / t * (&2 * divsteps_s) pow m = y * &32 / &33 * ((&2 * divsteps_s) pow m * divsteps_s pow m) / (t * divsteps_s pow m)")),9,8,7,6,5,4,3,31,57,59,61,63,66,65,68,70,72,74,76,78,80,82,83;
+                            qed
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (note (parse_term "&0 < divsteps_s pow m") [REAL_POW_LT]),9,8,7,6,5,4,3,31,57,59,61,63,66,65,68,70,72,74,76,78,80,81;
+                          qed
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (note (parse_term "&0 < divsteps_s") [divsteps_s]),9,8,7,6,5,4,3,31,57,59,61,63,66,65,68,70,72,74,76,78,79;
+                        qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (note
+  (parse_term
+     "(&32 / &33) * x / t * divsteps_s pow m = x * &32 / &33 * divsteps_s pow 2 pow m / (t * divsteps_s pow m)")
+  [REAL_POW_POW]),9,8,7,6,5,4,3,31,57,59,61,63,66,65,68,70,72,74,76,77;
+                      qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (note
+  (parse_term
+     "(&32 / &33) * x / t * divsteps_s pow m = x * &32 / &33 * divsteps_s pow (2 * m) / (t * divsteps_s pow m)")
+  [MULT_SYM]),9,8,7,6,5,4,3,31,57,59,61,63,66,65,68,70,72,74,75;
+                    qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (note
+  (parse_term
+     "(&32 / &33) * x / t * divsteps_s pow m = x * &32 / &33 * divsteps_s pow (m * 2) / (t * divsteps_s pow m)")
+  [REAL_POW_POW]),9,8,7,6,5,4,3,31,57,59,61,63,66,65,68,70,72,73;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (real_cancel
+  (parse_term
+     "(&32 / &33) * x / t * divsteps_s pow m = x * &32 / &33 * divsteps_s pow m pow 2 / (t * divsteps_s pow m)")),9,8,7,6,5,4,3,31,57,59,61,63,66,65,68,70,71;
+                qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (note
+  (parse_term
+     "divsteps_H1 ((&32 / &33) * x / t * divsteps_s pow m) ((&32 / &33) * y / t * (&2 * divsteps_s) pow m)")
+  [REAL_ZPOW_POW]),9,8,7,6,5,4,3,31,57,59,61,63,66,65,68,69;
+              qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (note
+  (parse_term
+     "divsteps_H1 ((&32 / &33) * x / t * divsteps_s zpow (&m)) ((&32 / &33) * y / t * (&2 * divsteps_s) zpow (&m))")
+  []),9,8,7,6,5,4,3,31,57,59,61,63,66,65,67;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (choosevar (parse_term "m:num") (parse_term "i:int = &m") [INT_OF_NUM_EXISTS]),9,8,7,6,5,4,3,31,57,59,61,63,64;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (int_linear (parse_term "&3 <= i:int ==> &2 <= i:int")),9,8,7,6,5,4,3,31,57,59,61,62;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (note
+  (parse_term
+     "divsteps_H1 ((&32 / &33) * x / t * divsteps_s zpow i) ((&32 / &33) * y / t * (&2 * divsteps_s) zpow i)")
+  [INT_ARITH (parse_term "&3 <= i:int ==> ~(i = -- &1)");
+  INT_ARITH (parse_term "&3 <= i:int ==> ~(i = -- &2)");
+  INT_ARITH (parse_term "&3 <= i:int ==> ~(i < -- &2)");
+  INT_ARITH (parse_term "&3 <= i:int ==> i > &2")]),9,8,7,6,5,4,3,31,57,59,60;
+        ~int_le (int_of_num 3) i
+        ==> real_lt (real_div (real_of_num 3047) (real_of_num 2048))
+            (real_mul t (real_zpow divsteps_s i)) [100]
+        proof
+          assume ~int_le (int_of_num 3) i [101];
+          int_le (int_of_num 2) i
+          ==> real_lt (real_div (real_of_num 3047) (real_of_num 2048))
+              (real_mul t (real_zpow divsteps_s i)) [102]
+          proof
+            assume int_le (int_of_num 2) i [103];
+            divsteps_H1
+            (real_mul (real_div x t) (real_zpow divsteps_s i))
+            (real_mul (real_div y t)
+            (real_zpow (real_mul (real_of_num 2) divsteps_s) i))
+            ==> real_lt
+                (real_div (real_of_num 3047) (real_of_num 2048))
+                (real_mul t (real_zpow divsteps_s i)) [104]
+            proof
+              assume divsteps_H1
+                     (real_mul (real_div x t) (real_zpow divsteps_s i))
+                     (real_mul (real_div y t)
+                     (real_zpow (real_mul (real_of_num 2) divsteps_s)
+                     i)) [105];
+              real_le (real_of_num 0)
+              (real_div (real_of_num 32) (real_of_num 33))
+              ==> real_lt
+                  (real_div (real_of_num 3047) (real_of_num 2048))
+                  (real_mul t (real_zpow divsteps_s i)) [106]
+              proof
+                assume real_le (real_of_num 0)
+                       (real_div (real_of_num 32) (real_of_num 33)) [107];
+                real_le (real_div (real_of_num 32) (real_of_num 33))
+                (real_of_num 1)
+                ==> real_lt
+                    (real_div (real_of_num 3047) (real_of_num 2048))
+                    (real_mul t (real_zpow divsteps_s i)) [108]
+                proof
+                  assume real_le
+                         (real_div (real_of_num 32) (real_of_num 33))
+                         (real_of_num 1) [109];
+                  divsteps_H1
+                  (real_mul
+                   (real_div (real_of_num 32) (real_of_num 33))
+                  (real_mul (real_div x t) (real_zpow divsteps_s i)))
+                  (real_mul
+                   (real_div (real_of_num 32) (real_of_num 33))
+                  (real_mul (real_div y t)
+                  (real_zpow (real_mul (real_of_num 2) divsteps_s) i)))
+                  ==> real_lt
+                      (real_div (real_of_num 3047) (real_of_num 2048))
+                      (real_mul t (real_zpow divsteps_s i)) [110]
+                  proof
+                    assume divsteps_H1
+                           (real_mul
+                            (real_div (real_of_num 32)
+                            (real_of_num 33))
+                           (real_mul (real_div x t)
+                           (real_zpow divsteps_s i)))
+                           (real_mul
+                            (real_div (real_of_num 32)
+                            (real_of_num 33))
+                           (real_mul (real_div y t)
+                           (real_zpow
+                            (real_mul (real_of_num 2) divsteps_s)
+                           i))) [111];
+                    T
+                    ==> real_lt
+                        (real_div (real_of_num 3047)
+                        (real_of_num 2048))
+                        (real_mul t (real_zpow divsteps_s i)) [112]
+                    proof
+                      assume T [113];
+                      !m.
+                          i = (int_of_num m)
+                          ==> (?m. i = (int_of_num m))
+                          ==> real_lt
+                              (real_div (real_of_num 3047)
+                              (real_of_num 2048))
+                              (real_mul t (real_zpow divsteps_s i)) [114]
+                      proof
+                        let m be num;
+                        assume i = (int_of_num m) [115];
+                        assume ?m. i = (int_of_num m) [116];
+                        divsteps_H1
+                        (real_mul
+                         (real_div (real_of_num 32) (real_of_num 33))
+                        (real_mul (real_div x t)
+                        (real_zpow divsteps_s (int_of_num m))))
+                        (real_mul
+                         (real_div (real_of_num 32) (real_of_num 33))
+                        (real_mul (real_div y t)
+                        (real_zpow
+                         (real_mul (real_of_num 2) divsteps_s)
+                        (int_of_num m))))
+                        ==> real_lt
+                            (real_div (real_of_num 3047)
+                            (real_of_num 2048))
+                            (real_mul t (real_zpow divsteps_s i)) [117]
+                        proof
+                          assume divsteps_H1
+                                 (real_mul
+                                  (real_div (real_of_num 32)
+                                  (real_of_num 33))
+                                 (real_mul (real_div x t)
+                                 (real_zpow divsteps_s (int_of_num m))))
+                                 (real_mul
+                                  (real_div (real_of_num 32)
+                                  (real_of_num 33))
+                                 (real_mul (real_div y t)
+                                 (real_zpow
+                                  (real_mul (real_of_num 2) divsteps_s)
+                                 (int_of_num m)))) [118];
+                          divsteps_H1
+                          (real_mul
+                           (real_div (real_of_num 32) (real_of_num 33))
+                          (real_mul (real_div x t)
+                          (real_pow divsteps_s m)))
+                          (real_mul
+                           (real_div (real_of_num 32) (real_of_num 33))
+                          (real_mul (real_div y t)
+                          (real_pow
+                           (real_mul (real_of_num 2) divsteps_s)
+                          m)))
+                          ==> real_lt
+                              (real_div (real_of_num 3047)
+                              (real_of_num 2048))
+                              (real_mul t (real_zpow divsteps_s i)) [119]
+                          proof
+                            assume divsteps_H1
+                                   (real_mul
+                                    (real_div (real_of_num 32)
+                                    (real_of_num 33))
+                                   (real_mul (real_div x t)
+                                   (real_pow divsteps_s m)))
+                                   (real_mul
+                                    (real_div (real_of_num 32)
+                                    (real_of_num 33))
+                                   (real_mul (real_div y t)
+                                   (real_pow
+                                    (real_mul (real_of_num 2)
+                                    divsteps_s)
+                                   m))) [120];
+                            real_mul
+                            (real_div (real_of_num 32)
+                            (real_of_num 33))
+                            (real_mul (real_div x t)
+                            (real_pow divsteps_s m)) =
+                            real_mul x
+                            (real_mul
+                             (real_div (real_of_num 32)
+                             (real_of_num 33))
+                            (real_div
+                             (real_pow (real_pow divsteps_s m) 2)
+                            (real_mul t (real_pow divsteps_s m))))
+                            ==> real_lt
+                                (real_div (real_of_num 3047)
+                                (real_of_num 2048))
+                                (real_mul t (real_zpow divsteps_s i)) [121]
+                            proof
+                              assume real_mul
+                                     (real_div (real_of_num 32)
+                                     (real_of_num 33))
+                                     (real_mul (real_div x t)
+                                     (real_pow divsteps_s m)) =
+                                     real_mul x
+                                     (real_mul
+                                      (real_div (real_of_num 32)
+                                      (real_of_num 33))
+                                     (real_div
+                                      (real_pow (real_pow divsteps_s m)
+                                      2)
+                                     (real_mul t
+                                     (real_pow divsteps_s m)))) [122];
+                              real_mul
+                              (real_div (real_of_num 32)
+                              (real_of_num 33))
+                              (real_mul (real_div x t)
+                              (real_pow divsteps_s m)) =
+                              real_mul x
+                              (real_mul
+                               (real_div (real_of_num 32)
+                               (real_of_num 33))
+                              (real_div (real_pow divsteps_s (m * 2))
+                              (real_mul t (real_pow divsteps_s m))))
+                              ==> real_lt
+                                  (real_div (real_of_num 3047)
+                                  (real_of_num 2048))
+                                  (real_mul t (real_zpow divsteps_s i)) [123]
+                              proof
+                                assume real_mul
+                                       (real_div (real_of_num 32)
+                                       (real_of_num 33))
+                                       (real_mul (real_div x t)
+                                       (real_pow divsteps_s m)) =
+                                       real_mul x
+                                       (real_mul
+                                        (real_div (real_of_num 32)
+                                        (real_of_num 33))
+                                       (real_div
+                                        (real_pow divsteps_s (m * 2))
+                                       (real_mul t
+                                       (real_pow divsteps_s m)))) [124];
+                                real_mul
+                                (real_div (real_of_num 32)
+                                (real_of_num 33))
+                                (real_mul (real_div x t)
+                                (real_pow divsteps_s m)) =
+                                real_mul x
+                                (real_mul
+                                 (real_div (real_of_num 32)
+                                 (real_of_num 33))
+                                (real_div (real_pow divsteps_s (2 * m))
+                                (real_mul t (real_pow divsteps_s m))))
+                                ==> real_lt
+                                    (real_div (real_of_num 3047)
+                                    (real_of_num 2048))
+                                    (real_mul t
+                                    (real_zpow divsteps_s i)) [125]
+                                proof
+                                  assume real_mul
+                                         (real_div (real_of_num 32)
+                                         (real_of_num 33))
+                                         (real_mul (real_div x t)
+                                         (real_pow divsteps_s m)) =
+                                         real_mul x
+                                         (real_mul
+                                          (real_div (real_of_num 32)
+                                          (real_of_num 33))
+                                         (real_div
+                                          (real_pow divsteps_s (2 * m))
+                                         (real_mul t
+                                         (real_pow divsteps_s m)))) [126];
+                                  real_mul
+                                  (real_div (real_of_num 32)
+                                  (real_of_num 33))
+                                  (real_mul (real_div x t)
+                                  (real_pow divsteps_s m)) =
+                                  real_mul x
+                                  (real_mul
+                                   (real_div (real_of_num 32)
+                                   (real_of_num 33))
+                                  (real_div
+                                   (real_pow (real_pow divsteps_s 2) m)
+                                  (real_mul t (real_pow divsteps_s m))))
+                                  ==> real_lt
+                                      (real_div (real_of_num 3047)
+                                      (real_of_num 2048))
+                                      (real_mul t
+                                      (real_zpow divsteps_s i)) [127]
+                                  proof
+                                    assume real_mul
+                                           (real_div (real_of_num 32)
+                                           (real_of_num 33))
+                                           (real_mul (real_div x t)
+                                           (real_pow divsteps_s m)) =
+                                           real_mul x
+                                           (real_mul
+                                            (real_div (real_of_num 32)
+                                            (real_of_num 33))
+                                           (real_div
+                                            (real_pow
+                                             (real_pow divsteps_s 2)
+                                            m)
+                                           (real_mul t
+                                           (real_pow divsteps_s m)))) [128];
+                                    real_lt (real_of_num 0) divsteps_s
+                                    ==> real_lt
+                                        (real_div (real_of_num 3047)
+                                        (real_of_num 2048))
+                                        (real_mul t
+                                        (real_zpow divsteps_s i)) [129]
+                                    proof
+                                      assume real_lt (real_of_num 0)
+                                             divsteps_s [130];
+                                      real_lt (real_of_num 0)
+                                      (real_pow divsteps_s m)
+                                      ==> real_lt
+                                          (real_div (real_of_num 3047)
+                                          (real_of_num 2048))
+                                          (real_mul t
+                                          (real_zpow divsteps_s i)) [131]
+                                      proof
+                                        assume real_lt (real_of_num 0)
+                                               (real_pow divsteps_s m) [132];
+                                        real_mul
+                                        (real_div (real_of_num 32)
+                                        (real_of_num 33))
+                                        (real_mul (real_div y t)
+                                        (real_pow
+                                         (real_mul (real_of_num 2)
+                                         divsteps_s)
+                                        m)) =
+                                        real_mul y
+                                        (real_mul
+                                         (real_div (real_of_num 32)
+                                         (real_of_num 33))
+                                        (real_div
+                                         (real_mul
+                                          (real_pow
+                                           (real_mul (real_of_num 2)
+                                           divsteps_s)
+                                          m)
+                                         (real_pow divsteps_s m))
+                                        (real_mul t
+                                        (real_pow divsteps_s m))))
+                                        ==> real_lt
+                                            (real_div
+                                             (real_of_num 3047)
+                                            (real_of_num 2048))
+                                            (real_mul t
+                                            (real_zpow divsteps_s i)) [133]
+                                        proof
+                                          assume real_mul
+                                                 (real_div
+                                                  (real_of_num 32)
+                                                 (real_of_num 33))
+                                                 (real_mul
+                                                  (real_div y t)
+                                                 (real_pow
+                                                  (real_mul
+                                                   (real_of_num 2)
+                                                  divsteps_s)
+                                                 m)) =
+                                                 real_mul y
+                                                 (real_mul
+                                                  (real_div
+                                                   (real_of_num 32)
+                                                  (real_of_num 33))
+                                                 (real_div
+                                                  (real_mul
+                                                   (real_pow
+                                                    (real_mul
+                                                     (real_of_num 2)
+                                                    divsteps_s)
+                                                   m)
+                                                  (real_pow divsteps_s
+                                                  m))
+                                                 (real_mul t
+                                                 (real_pow divsteps_s
+                                                 m)))) [134];
+                                          real_pow
+                                          (real_mul
+                                           (real_mul (real_of_num 2)
+                                           divsteps_s)
+                                          divsteps_s)
+                                          m =
+                                          real_mul
+                                          (real_pow
+                                           (real_mul (real_of_num 2)
+                                           divsteps_s)
+                                          m)
+                                          (real_pow divsteps_s m)
+                                          ==> real_lt
+                                              (real_div
+                                               (real_of_num 3047)
+                                              (real_of_num 2048))
+                                              (real_mul t
+                                              (real_zpow divsteps_s i)) [135]
+                                          proof
+                                            assume real_pow
+                                                   (real_mul
+                                                    (real_mul
+                                                     (real_of_num 2)
+                                                    divsteps_s)
+                                                   divsteps_s)
+                                                   m =
+                                                   real_mul
+                                                   (real_pow
+                                                    (real_mul
+                                                     (real_of_num 2)
+                                                    divsteps_s)
+                                                   m)
+                                                   (real_pow divsteps_s
+                                                   m) [136];
+                                            real_mul
+                                            (real_mul (real_of_num 2)
+                                            divsteps_s)
+                                            divsteps_s =
+                                            real_mul (real_of_num 2)
+                                            (real_pow divsteps_s 2)
+                                            ==> real_lt
+                                                (real_div
+                                                 (real_of_num 3047)
+                                                (real_of_num 2048))
+                                                (real_mul t
+                                                (real_zpow divsteps_s
+                                                i)) [137]
+                                            proof
+                                              assume real_mul
+                                                     (real_mul
+                                                      (real_of_num 2)
+                                                     divsteps_s)
+                                                     divsteps_s =
+                                                     real_mul
+                                                     (real_of_num 2)
+                                                     (real_pow
+                                                      divsteps_s
+                                                     2) [138];
+                                              real_mul
+                                              (real_div
+                                               (real_of_num 32)
+                                              (real_of_num 33))
+                                              (real_mul (real_div y t)
+                                              (real_pow
+                                               (real_mul
+                                                (real_of_num 2)
+                                               divsteps_s)
+                                              m)) =
+                                              real_mul y
+                                              (real_mul
+                                               (real_div
+                                                (real_of_num 32)
+                                               (real_of_num 33))
+                                              (real_div
+                                               (real_pow
+                                                (real_mul
+                                                 (real_of_num 2)
+                                                (real_pow divsteps_s 2))
+                                               m)
+                                              (real_mul t
+                                              (real_pow divsteps_s m))))
+                                              ==> real_lt
+                                                  (real_div
+                                                   (real_of_num 3047)
+                                                  (real_of_num 2048))
+                                                  (real_mul t
+                                                  (real_zpow divsteps_s
+                                                  i)) [139]
+                                              proof
+                                                assume real_mul
+                                                       (real_div
+                                                        (real_of_num 32)
+                                                       (real_of_num 33))
+                                                       (real_mul
+                                                        (real_div y t)
+                                                       (real_pow
+                                                        (real_mul
+                                                         (real_of_num 2)
+                                                        divsteps_s)
+                                                       m)) =
+                                                       real_mul y
+                                                       (real_mul
+                                                        (real_div
+                                                         (real_of_num 32)
+                                                        (real_of_num 33))
+                                                       (real_div
+                                                        (real_pow
+                                                         (real_mul
+                                                          (real_of_num 2)
+                                                         (real_pow
+                                                          divsteps_s
+                                                         2))
+                                                        m)
+                                                       (real_mul t
+                                                       (real_pow
+                                                        divsteps_s
+                                                       m)))) [140];
+                                                divsteps_H1
+                                                (real_mul x
+                                                (real_mul
+                                                 (real_div
+                                                  (real_of_num 32)
+                                                 (real_of_num 33))
+                                                (real_div
+                                                 (real_pow
+                                                  (real_pow divsteps_s
+                                                  2)
+                                                 m)
+                                                (real_mul t
+                                                (real_pow divsteps_s m)))))
+                                                (real_mul y
+                                                (real_mul
+                                                 (real_div
+                                                  (real_of_num 32)
+                                                 (real_of_num 33))
+                                                (real_div
+                                                 (real_pow
+                                                  (real_mul
+                                                   (real_of_num 2)
+                                                  (real_pow divsteps_s
+                                                  2))
+                                                 m)
+                                                (real_mul t
+                                                (real_pow divsteps_s m)))))
+                                                ==> real_lt
+                                                    (real_div
+                                                     (real_of_num 3047)
+                                                    (real_of_num 2048))
+                                                    (real_mul t
+                                                    (real_zpow
+                                                     divsteps_s
+                                                    i)) [141]
+                                                proof
+                                                  assume divsteps_H1
+                                                         (real_mul x
+                                                         (real_mul
+                                                          (real_div
+                                                           (real_of_num 32)
+                                                          (real_of_num 33))
+                                                         (real_div
+                                                          (real_pow
+                                                           (real_pow
+                                                            divsteps_s
+                                                           2)
+                                                          m)
+                                                         (real_mul t
+                                                         (real_pow
+                                                          divsteps_s
+                                                         m)))))
+                                                         (real_mul y
+                                                         (real_mul
+                                                          (real_div
+                                                           (real_of_num 32)
+                                                          (real_of_num 33))
+                                                         (real_div
+                                                          (real_pow
+                                                           (real_mul
+                                                            (real_of_num 2)
+                                                           (real_pow
+                                                            divsteps_s
+                                                           2))
+                                                          m)
+                                                         (real_mul t
+                                                         (real_pow
+                                                          divsteps_s
+                                                         m))))) [142];
+                                                  2 <= m
+                                                  ==> real_lt
+                                                      (real_div
+                                                       (real_of_num 3047)
+                                                      (real_of_num 2048))
+                                                      (real_mul t
+                                                      (real_zpow
+                                                       divsteps_s
+                                                      i)) [143]
+                                                  proof
+                                                    assume 2 <= m [144];
+                                                    real_lt
+                                                    (real_of_num 0)
+                                                    (real_mul t
+                                                    (real_pow
+                                                     divsteps_s
+                                                    m))
+                                                    ==> real_lt
+                                                        (real_div
+                                                         (real_of_num 3047)
+                                                        (real_of_num 2048))
+                                                        (real_mul t
+                                                        (real_zpow
+                                                         divsteps_s
+                                                        i)) [145]
+                                                    proof
+                                                      assume real_lt
+                                                             (real_of_num 0)
+                                                             (real_mul
+                                                              t
+                                                             (real_pow
+                                                              divsteps_s
+                                                             m)) [146];
+                                                      real_lt
+                                                      (real_div
+                                                       (real_of_num 3047)
+                                                      (real_of_num 2048))
+                                                      (real_mul t
+                                                      (real_pow
+                                                       divsteps_s
+                                                      m))
+                                                      ==> real_lt
+                                                          (real_div
+                                                           (real_of_num 3047)
+                                                          (real_of_num 2048))
+                                                          (real_mul t
+                                                          (real_zpow
+                                                           divsteps_s
+                                                          i)) [147]
+                                                      proof
+                                                        assume real_lt
+                                                               (real_div
+                                                                (real_of_num 3047)
+                                                               (real_of_num 2048))
+                                                               (real_mul
+                                                                t
+                                                               (real_pow
+                                                                divsteps_s
+                                                               m)) [148];
+                                                      qed
+                                                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [REAL_ZPOW_POW]),9,8,7,6,5,4,3,31,57,101,103,105,107,109,111,113,113,111,116,115,118,120,122,124,126,128,130,132,134,136,138,140,142,144,130,132,146,148;
+                                                    qed
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let lattice_bigdelta =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:21885:23:__miz3_local_1515151:0\" in\nnote (parse_term \"&3047 / &2048 < t * divsteps_s pow m\") [lattice_bigdelta]"),9,8,7,6,5,4,3,31,57,101,103,105,107,109,111,113,113,111,116,115,118,120,122,124,126,128,130,132,134,136,138,140,142,144,130,132,146,147;
+                                                    real_lt
+                                                    (real_div
+                                                     (real_of_num 3047)
+                                                    (real_of_num 2048))
+                                                    (real_mul t
+                                                    (real_zpow
+                                                     divsteps_s
+                                                    i)) [149]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (note (parse_term "&0 < t * divsteps_s pow m") [REAL_LT_MUL]),9,8,7,6,5,4,3,31,57,101,103,105,107,109,111,113,113,111,116,115,118,120,122,124,126,128,130,132,134,136,138,140,142,144,130,132,145;
+                                                  qed
+                                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (note (parse_term "&0 < divsteps_s") [divsteps_s]),9,8,7,6,5,4,3,31,57,101,103,105,107,109,111,113,113,111,116,115,118,120,122,124,126,128,130,132,134,136,138,140,142,144,149;
+                                                qed
+                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (note (parse_term "2 <= m") [INT_OF_NUM_LE]),9,8,7,6,5,4,3,31,57,101,103,105,107,109,111,113,113,111,116,115,118,120,122,124,126,128,130,132,134,136,138,140,142,143;
+                                              qed
+                                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (note
+  (parse_term
+     "divsteps_H1 (x * &32 / &33 * divsteps_s pow 2 pow m / (t * divsteps_s pow m)) (y * &32 / &33 * (&2 * divsteps_s pow 2) pow m / (t * divsteps_s pow m))")
+  []),9,8,7,6,5,4,3,31,57,101,103,105,107,109,111,113,113,111,116,115,118,120,122,124,126,128,130,132,134,136,138,140,141;
+                                            qed
+                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (note
+  (parse_term
+     "(&32 / &33) * y / t * (&2 * divsteps_s) pow m = y * &32 / &33 * (&2 * divsteps_s pow 2) pow m / (t * divsteps_s pow m)")
+  []),9,8,7,6,5,4,3,31,57,101,103,105,107,109,111,113,113,111,116,115,118,120,122,124,126,128,130,132,134,136,138,139;
+                                          qed
+                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (real_linear
+  (parse_term "(&2 * divsteps_s) * divsteps_s = &2 * divsteps_s pow 2")),9,8,7,6,5,4,3,31,57,101,103,105,107,109,111,113,113,111,116,115,118,120,122,124,126,128,130,132,134,136,137;
+                                        qed
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (specialize
+  [parse_term "&2 * divsteps_s"; parse_term "divsteps_s"; parse_term "m:num"]
+  REAL_POW_MUL),9,8,7,6,5,4,3,31,57,101,103,105,107,109,111,113,113,111,116,115,118,120,122,124,126,128,130,132,134,135;
+                                      qed
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (real_cancel
+  (parse_term
+     "&0 < divsteps_s pow m ==> (&32 / &33) * y / t * (&2 * divsteps_s) pow m = y * &32 / &33 * ((&2 * divsteps_s) pow m * divsteps_s pow m) / (t * divsteps_s pow m)")),9,8,7,6,5,4,3,31,57,101,103,105,107,109,111,113,113,111,116,115,118,120,122,124,126,128,130,132,133;
+                                    qed
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (note (parse_term "&0 < divsteps_s pow m") [REAL_POW_LT]),9,8,7,6,5,4,3,31,57,101,103,105,107,109,111,113,113,111,116,115,118,120,122,124,126,128,130,131;
+                                  qed
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (note (parse_term "&0 < divsteps_s") [divsteps_s]),9,8,7,6,5,4,3,31,57,101,103,105,107,109,111,113,113,111,116,115,118,120,122,124,126,128,129;
+                                qed
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (note
+  (parse_term
+     "(&32 / &33) * x / t * divsteps_s pow m = x * &32 / &33 * divsteps_s pow 2 pow m / (t * divsteps_s pow m)")
+  [REAL_POW_POW]),9,8,7,6,5,4,3,31,57,101,103,105,107,109,111,113,113,111,116,115,118,120,122,124,126,127;
+                              qed
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (note
+  (parse_term
+     "(&32 / &33) * x / t * divsteps_s pow m = x * &32 / &33 * divsteps_s pow (2 * m) / (t * divsteps_s pow m)")
+  [MULT_SYM]),9,8,7,6,5,4,3,31,57,101,103,105,107,109,111,113,113,111,116,115,118,120,122,124,125;
+                            qed
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (note
+  (parse_term
+     "(&32 / &33) * x / t * divsteps_s pow m = x * &32 / &33 * divsteps_s pow (m * 2) / (t * divsteps_s pow m)")
+  [REAL_POW_POW]),9,8,7,6,5,4,3,31,57,101,103,105,107,109,111,113,113,111,116,115,118,120,122,123;
+                          qed
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (real_cancel
+  (parse_term
+     "(&32 / &33) * x / t * divsteps_s pow m = x * &32 / &33 * divsteps_s pow m pow 2 / (t * divsteps_s pow m)")),9,8,7,6,5,4,3,31,57,101,103,105,107,109,111,113,113,111,116,115,118,120,121;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (note
+  (parse_term
+     "divsteps_H1 ((&32 / &33) * x / t * divsteps_s pow m) ((&32 / &33) * y / t * (&2 * divsteps_s) pow m)")
+  [REAL_ZPOW_POW]),9,8,7,6,5,4,3,31,57,101,103,105,107,109,111,113,113,111,116,115,118,119;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (note
+  (parse_term
+     "divsteps_H1 ((&32 / &33) * x / t * divsteps_s zpow (&m)) ((&32 / &33) * y / t * (&2 * divsteps_s) zpow (&m))")
+  []),9,8,7,6,5,4,3,31,57,101,103,105,107,109,111,113,113,111,116,115,117;
+                      real_lt
+                      (real_div (real_of_num 3047) (real_of_num 2048))
+                      (real_mul t (real_zpow divsteps_s i)) [150]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (choosevar (parse_term "m:num") (parse_term "i:int = &m") [INT_OF_NUM_EXISTS]),9,8,7,6,5,4,3,31,57,101,103,105,107,109,111,113,113,111,114;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (real_linear
+  (parse_term
+     "((&32 / &33) * (y / t * (&2 * divsteps_s) zpow i)) = ((&32 / &33) * y / t * (&2 * divsteps_s) zpow i)")),9,8,7,6,5,4,3,31,57,101,103,105,107,109,111,113,150;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (real_linear
+  (parse_term
+     "((&32 / &33) * (x / t * divsteps_s zpow i)) = ((&32 / &33) * x / t * divsteps_s zpow i)")),9,8,7,6,5,4,3,31,57,101,103,105,107,109,111,112;
+                qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (note
+  (parse_term
+     "divsteps_H1 ((&32 / &33) * (x / t * divsteps_s zpow i)) ((&32 / &33) * (y / t * (&2 * divsteps_s) zpow i))")
+  [h1_shrink]),9,8,7,6,5,4,3,31,57,101,103,105,107,109,110;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (real_linear (parse_term "&32 / &33 <= &1:real")),9,8,7,6,5,4,3,31,57,101,103,105,107,108;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (real_linear (parse_term "&0:real <= &32 / &33")),9,8,7,6,5,4,3,31,57,101,103,105,106;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (note
+  (parse_term
+     "divsteps_H1 (x / t * divsteps_s zpow i) (y / t * (&2 * divsteps_s) zpow i)")
+  [INT_ARITH
+     (parse_term
+        "&0 <= i:int /\\ ~(i = &0:int) /\\ ~(i = &1:int) /\\ ~(&3 <= i:int) ==> ~(i = -- &1)");
+  INT_ARITH
+    (parse_term
+       "&0 <= i:int /\\ ~(i = &0:int) /\\ ~(i = &1:int) /\\ ~(&3 <= i:int) ==> ~(i = -- &2)");
+  INT_ARITH
+    (parse_term
+       "&0 <= i:int /\\ ~(i = &0:int) /\\ ~(i = &1:int) /\\ ~(&3 <= i:int) ==> ~(i < -- &2)");
+  INT_ARITH
+    (parse_term
+       "&0 <= i:int /\\ ~(i = &0:int) /\\ ~(i = &1:int) /\\ ~(&3 <= i:int) ==> ~(i > &2)")]),9,8,7,6,5,4,3,31,57,101,103,104;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (int_linear
+  (parse_term
+     "&0 <= i:int /\\ ~(i = &0:int) /\\ ~(i = &1:int) /\\ ~(&3 <= i:int) ==> &2 <= i:int")),9,8,7,6,5,4,3,31,57,101,102;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "&3 <= i:int")),9,8,7,6,5,4,3,31,57,58,100;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "i = &1:int")),9,8,7,6,5,4,3,31,32,56;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "i = &0:int")),9,8,7,6,5,4,3,10,30;
+  (!x y. divsteps_H1 x y ==> divsteps_Houter x y)
+  ==> (!i x y t.
+           int_le (int_of_num 0) i
+           ==> integer x
+           ==> integer y
+           ==> ~(y = (real_of_num 0))
+           ==> real_lt (real_of_num 0) t
+           ==> (if i = int_neg (int_of_num 1)
+                then divsteps_H0 (real_div x t) (real_div y t)
+                else if i = int_neg (int_of_num 2)
+                     then divsteps_H1
+                          (real_mul
+                           (real_sub (real_div x t)
+                           (real_mul (real_of_num 2) (real_div y t)))
+                          (real_zpow divsteps_s
+                          (int_sub (int_of_num 1) i)))
+                          (real_mul (real_div x t)
+                          (real_div
+                           (real_zpow divsteps_s
+                           (int_sub (int_of_num 1) i))
+                          (real_zpow (real_of_num 2) i)))
+                     else if int_lt i (int_neg (int_of_num 2))
+                          then divsteps_H1
+                               (real_mul
+                                (real_div (real_of_num 32)
+                                (real_of_num 33))
+                               (real_mul
+                                (real_sub (real_div x t)
+                                (real_mul (real_of_num 2)
+                                (real_div y t)))
+                               (real_zpow divsteps_s
+                               (int_sub (int_of_num 1) i))))
+                               (real_mul
+                                (real_div (real_of_num 32)
+                                (real_of_num 33))
+                               (real_mul (real_div x t)
+                               (real_div
+                                (real_zpow divsteps_s
+                                (int_sub (int_of_num 1) i))
+                               (real_zpow (real_of_num 2) i))))
+                          else if int_gt i (int_of_num 2)
+                               then divsteps_H1
+                                    (real_mul
+                                     (real_div (real_of_num 32)
+                                     (real_of_num 33))
+                                    (real_mul (real_div x t)
+                                    (real_zpow divsteps_s i)))
+                                    (real_mul
+                                     (real_div (real_of_num 32)
+                                     (real_of_num 33))
+                                    (real_mul (real_div y t)
+                                    (real_zpow
+                                     (real_mul (real_of_num 2)
+                                     divsteps_s)
+                                    i)))
+                               else divsteps_H1
+                                    (real_mul (real_div x t)
+                                    (real_zpow divsteps_s i))
+                                    (real_mul (real_div y t)
+                                    (real_zpow
+                                     (real_mul (real_of_num 2)
+                                     divsteps_s)
+                                    i)))
+           ==> real_lt (real_div (real_of_num 3047) (real_of_num 2048))
+               (real_mul t (real_zpow divsteps_s i))) [151]
+    by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [divsteps_W]),151;
+|miz})
 );;
 
 (* skipping Gc for approx *)

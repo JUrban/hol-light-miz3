@@ -7358,7 +7358,7 @@ Divstep/hull_light.ml	1515151	1520737	latticetheorem/lattice_bigdelta	checked ca
 Divstep/hull_light.ml	1515748	1515895	latticetheorem/lattice_bigdelta	within a checked replacement	@binding:Divstep/hull_light.ml:21885:23:__miz3_local_1515151:0	8cc153d8474d8568f34788e0f0e371226f458b01603ca977e7239acda7989b47
 Divstep/hull_light.ml	1515929	1516093	latticetheorem/lattice_bigdelta	within a checked replacement	@binding:Divstep/hull_light.ml:21885:23:__miz3_local_1515151:0	7b956a0ad83f0f17879df45001249c40f91a783180a79fc55fe617c6ce7cef3b
 Divstep/hull_light.ml	1516269	1516409	latticetheorem/lattice_bigdelta	within a checked replacement	@binding:Divstep/hull_light.ml:21885:23:__miz3_local_1515151:0	7ea9749a0afe7edb40cc015550324e9a188151ec919b4393dc5d2bfcab7832f2
-Divstep/hull_light.ml	1520741	1528403	latticetheorem	original call retained		c3bb0f3b9cfffda124eb3937ba2bed6e1fed41b59b3b302ff2e4f87a14f013ec
+Divstep/hull_light.ml	1520741	1528403	latticetheorem	checked call	@binding:Divstep/hull_light.ml:21949:0:__miz3_local_1520741:0	c3bb0f3b9cfffda124eb3937ba2bed6e1fed41b59b3b302ff2e4f87a14f013ec
 Divstep/hull_light.ml	1528529	1534499	iteration_stability	checked call	@binding:Divstep/hull_light.ml:22071:4:iteration_stability:0	b5ef8add3d5280a59901760adec1a59c05f20c58aee8531d0afc0f161a9ab34b
 Divstep/hull_light.ml	1534529	1539812	iteration_sizebound	checked call	@binding:Divstep/hull_light.ml:22150:4:iteration_sizebound:0	b3b19551998eba4decf0fdb79293a689721e41ee7a1ea753e87edf0a53a78820
 Divstep/hull_light.ml	1539849	1543227	iteration_sizebound_simple	checked call	@binding:Divstep/hull_light.ml:22239:4:iteration_sizebound_simple:0	7fb925b74847e4a0f342de7dad1953ea2cf5c93b3de54b8001c0d94f5e01e571
