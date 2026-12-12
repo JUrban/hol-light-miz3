@@ -35,6 +35,11 @@ def setup(args, record, runtime):
     source = record["entry"]
     inputs = args.input / "inputs"
     rows = [r for r in read_lines(args.input / "inputs.jsonl") if r["file"] == source]
+    if args.selectors:
+        selected = set(args.selectors.read_text().splitlines())
+        rows = [r for r in rows if r["selector"] in selected]
+        if selected != {r["selector"] for r in rows}:
+            raise ValueError(f"requested selector is outside the checkpoint's original entry {source}")
     if not rows:
         raise ValueError(f"no checked source positions at {source}")
     args.out.mkdir(parents=True, exist_ok=True)
@@ -223,6 +228,7 @@ def main():
     p.add_argument("--startup", type=Path, required=True)
     p.add_argument("--edition", type=Path, required=True)
     p.add_argument("--input", type=Path)
+    p.add_argument("--selectors", type=Path, help="restrict reader replay to the given original selectors")
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--hol2mg", type=Path)
     p.add_argument("--needs", action="append", required=True)
@@ -239,7 +245,7 @@ def main():
         p.error("--export-loaded requires --hol2mg")
     if not args.export_loaded and not args.input:
         p.error("native replay requires --input")
-    for field in ("checkpoint", "startup", "edition", "input", "out", "hol2mg"):
+    for field in ("checkpoint", "startup", "edition", "input", "out", "hol2mg", "selectors"):
         value = getattr(args, field)
         if value is not None:
             setattr(args, field, value.resolve())

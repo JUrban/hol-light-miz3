@@ -2,7 +2,7 @@
 """Join several sketch edition ledgers by verified source position."""
 
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 import json
 from pathlib import Path
 
@@ -29,6 +29,25 @@ def quality(row):
             -len(translation.get("omissions", [])), row["source_replay"]["status"] == "checked")
 
 
+def coverage(rows):
+    intervals = defaultdict(set)
+    metrics = Counter()
+    for row in rows:
+        if row["status"] in {"accepted_structured", "accepted_direct"}:
+            intervals[row["file"]].add(tuple(row["original"]))
+        if row["status"] == "accepted_structured":
+            translation = row["translation"]
+            metrics["steps_retained"] += translation.get("retained", 0)
+            metrics["steps_observed"] += translation.get("observed", 0)
+            metrics["local_admissions"] += translation.get("local_admissions", 0)
+    for file in intervals.values():
+        end = 0
+        for lo, hi in sorted(file):
+            metrics["original_bytes_with_proof_sketch"] += max(hi - max(lo, end), 0)
+            end = max(hi, end)
+    return dict(metrics)
+
+
 def run(inputs, output):
     rows = {}
     attempts = {}
@@ -37,7 +56,11 @@ def run(inputs, output):
         summary = json.loads((folder / "summary.json").read_text())
         ledger = folder / "ledger.jsonl"
         meta = {"profile": summary["profile"], "ledger_sha256": digest(ledger),
-                "edition": str(folder.resolve()), "source_commit": summary["source_commit"]}
+                "edition": str(folder.resolve()), "source_commit": summary["source_commit"],
+                "summary_sha256": digest(folder / "summary.json"),
+                "exporter_commit": summary.get("exporter_commit"),
+                "translator_input_sha256": summary.get("translator_input_sha256"),
+                "checker_commit": summary.get("checker_commit")}
         if inputs_meta and inputs_meta[0]["source_commit"] != meta["source_commit"]:
             raise ValueError(f"different HOL Light revision in {folder}")
         entry = len(inputs_meta)
@@ -61,7 +84,7 @@ def run(inputs, output):
     selected = [dict(row, attempts=attempts[selector]) for selector, row in sorted(rows.items())]
     jsonl(output / "ledger.jsonl", selected)
     summary = {"source_commit": inputs_meta[0]["source_commit"], "source_positions": len(rows),
-               "status": dict(status), "editions": inputs_meta}
+               "status": dict(status), "coverage": coverage(selected), "editions": inputs_meta}
     write(output / "summary.json", (json.dumps(summary, indent=2) + "\n").encode())
     print(json.dumps({"source_positions": len(rows), "status": dict(status)}))
 

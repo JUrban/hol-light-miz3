@@ -32,14 +32,14 @@ def run(args):
         if "Everything looks good." in log or message not in log:
             raise ValueError(f"{name} did not fail as expected")
 
-    build(args.hol2mg)
+    translator, _ = build(args.hol2mg)
     records = read_lines(args.examples / "render-index.jsonl")
     list_row = next(row for row in records if row["name"] == "REVERSE_REVERSE")
     list_row["statement"] = "False"
     index = args.out / "wrong-statement.jsonl"
     write(index, (json.dumps(list_row) + "\n").encode())
     rendering = args.out / "wrong-statement"
-    subprocess.run([str(args.hol2mg / "bin/hol2mg"), "translate", "--export", "generated/internal/core.jsonl",
+    subprocess.run([str(translator), "translate", "--export", "generated/internal/core.jsonl",
                     "--sig", "mglib/God1.mgs", "--mappings", "mappings/core.json,mappings/lists.json",
                     "--profile", "core", "--only", "REVERSE_REVERSE", "--sketch-index", str(index),
                     "--out", str(rendering)], cwd=args.hol2mg, check=True)

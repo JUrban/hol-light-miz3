@@ -236,21 +236,34 @@ and render_step st depth goal scope last node =
   let next_term () = proposition st scope (term "term" node) in
   let defined_claim default prop just =
     let name = tag st node default in
-    claim st depth name prop (fun depth -> render_just st depth prop scope just) in
+    claim st depth name prop (fun depth -> render_just st depth prop scope just);
+    name in
   match kind node with
   | "let" ->
       List.fold_left (fun (goal,scope) json -> introduce st depth goal scope (binder (tm_of_json json)))
         (goal,scope) (list "variables" node)
-  | "have" | "now" -> defined_claim "Hclaim" (next_term ()) (only_child node); unchanged ()
+  | "have" | "now" -> ignore (defined_claim "Hclaim" (next_term ()) (only_child node)); unchanged ()
   | "thus" ->
       let prop = next_term () and just = only_child node in
       if last && same_target prop goal && kind just = "by" then begin
         st.claims <- st.claims + 1;
         st.structure <- st.structure + 1;
         emit st depth ("prove " ^ pp prop ^ ".");
-        hint st depth just
-      end else defined_claim "Hthus" prop just;
-      unchanged ()
+        hint st depth just;
+        unchanged ()
+      end else begin
+        let name = defined_claim "Hthus" prop just in
+        match goal, list "after" node with
+        | Mg.App (Mg.App (Mg.Cst "and", left), right), [after] when same_target left prop ->
+            let aligned = try same_target right (proposition st scope (term "goal" after))
+              with error when Option.is_some (classified error) -> false in
+            if aligned then begin
+              let apply = Mg.apps (Mg.Cst "andI") [left;right;Mg.Var name] in
+              emit st depth ("apply (" ^ pp apply ^ ").");
+              right,scope
+            end else unchanged ()
+        | _ -> unchanged ()
+      end
   | "set" ->
       let ty,variable,value = match Hol.dest_eq (term "term" node) with
         | Some data -> data | None -> missing "set step is not a definition" in
@@ -289,7 +302,7 @@ and render_step st depth goal scope last node =
       (match children node with
        | split::branches ->
            let split_prop = proposition st scope (before split) in
-           defined_claim "Hcases" split_prop split;
+           ignore (defined_claim "Hcases" split_prop split);
            List.iter (fun branch -> ignore (attempt st branch () (fun () ->
              let condition = proposition st scope (before branch) in
              claim st depth (fresh st "Hcase") condition (fun depth -> render_just st depth condition scope branch)))) branches

@@ -6,6 +6,7 @@ from bisect import bisect_right
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 import csv
+import fcntl
 import gzip
 from hashlib import md5, sha256
 import json
@@ -62,17 +63,28 @@ def build(hol2mg):
     if revision(hol2mg) != PIN:
         raise ValueError(f"hol2mg must be at {PIN}")
     patch = HERE / "hol2mg.patch"
-    check = subprocess.run(["git", "apply", "--unidiff-zero", "--reverse", "--check", patch], cwd=hol2mg,
-                           capture_output=True)
-    if check.returncode:
-        subprocess.run(["git", "apply", "--unidiff-zero", patch], cwd=hol2mg, check=True)
-    target = hol2mg / "lib/sketch.ml"
-    source = HERE / "sketch.ml"
-    if not target.exists() or target.read_bytes() != source.read_bytes():
-        shutil.copyfile(source, target)
-    subprocess.run(["make", "--no-print-directory"], cwd=hol2mg, check=True)
-    return {"exporter_commit": revision(TREE), "renderer_sha256": digest(target),
-            "translator_patch_sha256": digest(patch), "translator_binary_sha256": digest(hol2mg / "bin/hol2mg")}
+    source = (HERE / "sketch.ml").read_bytes()
+    renderer_hash, patch_hash = sha256(source).hexdigest(), digest(patch)
+    git_dir = subprocess.check_output(["git", "rev-parse", "--absolute-git-dir"], cwd=hol2mg, text=True).strip()
+    builds = Path(git_dir) / "miz3-sketch-builds"
+    builds.mkdir(exist_ok=True)
+    binary = builds / (renderer_hash + "-" + patch_hash)
+    with (builds / "build.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if not binary.is_file():
+            check = subprocess.run(["git", "apply", "--unidiff-zero", "--reverse", "--check", patch], cwd=hol2mg,
+                                   capture_output=True)
+            if check.returncode:
+                subprocess.run(["git", "apply", "--unidiff-zero", patch], cwd=hol2mg, check=True)
+            target = hol2mg / "lib/sketch.ml"
+            if not target.exists() or target.read_bytes() != source:
+                write(target, source)
+            subprocess.run(["make", "--no-print-directory"], cwd=hol2mg, check=True)
+            temp = binary.with_suffix(".tmp")
+            shutil.copy2(hol2mg / "bin/hol2mg", temp)
+            temp.replace(binary)
+    return binary, {"exporter_commit": revision(TREE), "renderer_sha256": renderer_hash,
+                    "translator_patch_sha256": patch_hash, "translator_binary_sha256": digest(binary)}
 
 
 def exact_candidates(profile, manifest):
@@ -252,7 +264,7 @@ class Checker:
 
 def run(args):
     start = time.monotonic()
-    exporter = build(args.hol2mg)
+    translator, exporter = build(args.hol2mg)
     checker_rev = revision(args.megalodon)
     if checker_rev != CHECKER_PIN:
         raise ValueError(f"Megalodon must be at {CHECKER_PIN}")
@@ -275,7 +287,7 @@ def run(args):
     render_dir = args.out / "rendered"
     render_index = args.out / "render-index.jsonl"
     jsonl(render_index, planned.values())
-    cmd = [str(args.hol2mg / "bin/hol2mg"), "translate", "--export", str(export), "--sig", str(signature),
+    cmd = [str(translator), "translate", "--export", str(export), "--sig", str(signature),
            "--mappings", ",".join(map(str, mappings)), "--profile", args.profile,
            "--only", "", "--sketch-index", str(render_index), "--out", str(render_dir)]
     with (args.out / "render.log").open("wb") as log:
