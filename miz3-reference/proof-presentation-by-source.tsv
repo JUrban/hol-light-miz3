@@ -108,6 +108,7 @@ EC/nistp384.ml	13	0	0	0	360	17683
 EC/projective.ml	23	1	1	66	1184	198414
 EC/weierstrass.ml	13	5	5	118	6776	68331
 EC/xzprojective.ml	8	1	1	10	3914	22229
+Examples/apery.ml	44	5	4	163	1827	45954
 Examples/bdd_examples.ml	3	0	0	0	743	749
 Examples/bitblast.ml	58	0	0	0	699	1935
 Examples/bitblast_generic.ml	43	0	0	0	485	1043

@@ -452,6 +452,7 @@ Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:4027:4:LEADSTO_thm42_lemma00:0	
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:2326:4:LEADSTO2_thm8:0	71	194	1
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:1104:4:LEADSTO_thm23_lemma00:0	71	192	3
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:39257:4:WINDOW_ABSLICE_CONT:0	70	421	131
+Examples/apery.ml	@binding:Examples/apery.ml:400:4:ZETA3_POS:0	70	284	7
 Unity/mk_ensures.ml	@binding:Unity/mk_ensures.ml:289:4:EXIST_TRANSITION_thm9:0	70	247	1
 Probability/independence.ml	@binding:Probability/independence.ml:453:4:PROB_TAIL_SUBADDITIVE:0	69	469	1
 Probability/independence.ml	@binding:Probability/independence.ml:324:4:PROB_COUNTABLE_SUBADDITIVE_INDEXED:0	69	341	1
@@ -621,6 +622,7 @@ Library/isum.ml	@binding:Library/isum.ml:286:9:__miz3_local_13144:0	48	83	1
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:1787:9:__miz3_local_73509:0	48	83	1
 sets.ml	@binding:sets.ml:1695:4:FINITE_TRANSITIVITY_CHAIN:0	48	82	36
 100/platonic.ml	@binding:100/platonic.ml:1986:4:MATRIX_BY_CRAMER_LEMMA:0	47	263	17
+Examples/apery.ml	@binding:Examples/apery.ml:383:4:ZZ_SUMS:0	47	225	5
 Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:643:4:FORMSUBST_TWICE:0	47	191	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:17000:4:HOMOTOPIC_WITH_ORTHOGONAL_TRANSFORMATIONS:0	47	189	93
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:29845:4:LOCALLY_COMPACT_HOMEOMORPHISM_PROJECTION_CLOSED:0	47	171	12
@@ -1438,6 +1440,7 @@ Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:2718:4:CFUN_INF
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:37630:4:MNF_KERNEL_BOX_MEAS:0	10	54	64
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:40:4:Series.real_infsum_offset_alt:0	10	54	1
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:39129:4:WINDOW_BSLICE_CONT:0	10	47	174
+Examples/apery.ml	@binding:Examples/apery.ml:393:4:ZZ_LIM:0	10	39	3
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:37825:4:MNF_KERNEL_BOX_ABSINT:0	10	38	90
 Multivariate/cvectors.ml	@binding:Multivariate/cvectors.ml:1370:4:CDOT3:0	10	38	3
 Unity/mk_ensures.ml	@binding:Unity/mk_ensures.ml:694:4:ENSURES_cor7:0	10	37	1

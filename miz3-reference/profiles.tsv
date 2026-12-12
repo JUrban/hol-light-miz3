@@ -183,7 +183,7 @@ WZ/make	pending	WZ/make.ml
 100/green	selected bindings partial	100/green.ml	runs/cauchy-descendants-original-context/f83ac13c5ea455ac3707/
 100/pnt	selected bindings partial	100/pnt.ml	runs/cauchy-descendants-original-context/f198d505ae1ee9998a3b/
 100/isoperimetric	selected bindings partial	100/isoperimetric.ml	runs/cauchy-descendants-original-context/435ff0e5d1ef6c048a85/
-Library/apery	corrected upstream target pending	Examples/apery.ml	runs/corpus-long/4b0c25a89af09a541af7/|runs/corpus/4b0c25a89af09a541af7/
+Library/apery	selected bindings partial	Examples/apery.ml	runs/corpus-long/4b0c25a89af09a541af7/|runs/corpus/4b0c25a89af09a541af7/|runs/apery-original-cauchy-descendant-context/6b81be3882bbadfabed7/|runs/apery-original-boundary-certificate-prefix/a7ff27ee294efb52b520/|runs/apery-original-through-sigma/9bd467b7987e441117c9/|runs/apery-original-through-sigma/ec64d6c423b77bb8a997/
 Formal_ineqs/make-ineqs	selected bindings partial	Formal_ineqs/make.ml|Formal_ineqs/examples.hl|Formal_ineqs/examples_poly.hl|Formal_ineqs/examples_flyspeck.hl	runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/|runs/taylor-original-driver/4b1475033ed031e5fa85/
 Multivariate/make_complex	pending	Multivariate/make_complex.ml	
 Autoformalization/carleson	selected bindings checked	Autoformalization/carleson.ml	runs/carleson-three-original-retries/3072a8f61661c2fca551/|runs/fourier-carleson/d661f31e1fb03b0a441d/
@@ -502,7 +502,7 @@ source/Geometric_Algebra/geometricalgebra.ml	selected bindings partial	Geometric
 source/Tutorial/HOLs_number_systems.ml	selected bindings partial	Tutorial/HOLs_number_systems.ml	runs/repair-wave-311-tutorial-number-systems/e3a2e6926c81dc1d9cf5/|runs/repair-wave-334-anonymous-source-prefix/numerical-recurrence/
 source/Multivariate/determinants.ml	selected bindings checked	Multivariate/determinants.ml	runs/determinants-progressive/0cc7021dc7f6e24809f1/|runs/determinants-progressive/1e6163f15bd7e98c45b7/|runs/determinants-progressive/3521114f6b5cc3a4cb41/|runs/determinants-progressive/7a1b8e415ed2e71a93b0/|runs/determinants-progressive/a8d29538c79e307b0bc2/|runs/determinants-progressive/d8204c37b47a81c15375/|runs/determinants-progressive/e62fcda66bd4d5545cc3/
 source/Divstep/hull_light.ml	source load observed; binding coverage pending	Divstep/hull_light.ml	
-source/Jordan/jordan_curve_theorem.ml	selected bindings partial	Jordan/jordan_curve_theorem.ml	runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/|runs/jordan-refinement-state-replay/27477434078ce5a7b715/|runs/jordan-refinement-state-bulk/a7b34653222874ce007a/
+source/Jordan/jordan_curve_theorem.ml	selected bindings partial	Jordan/jordan_curve_theorem.ml	runs/jordan-original-driver-completion/9f9d83e26bdf766e9dc8/|runs/jordan-refinement-state-bulk/a7b34653222874ce007a/|runs/jordan-refinement-state-replay/27477434078ce5a7b715/
 source/Divstep/divstep_bounds.ml	source load observed; binding coverage pending	Divstep/divstep_bounds.ml	
 source/Tutorial/Vectors.ml	loaded as dependency	Tutorial/Vectors.ml	
 source/Tutorial/Defining_new_types.ml	checked	Tutorial/Defining_new_types.ml	runs/repair-wave-157-remaining-tutorial/3595c3db9699862ed3ac/|runs/repair-wave-238-typed-theorem-transformations/31b24cad300d98029cfd/

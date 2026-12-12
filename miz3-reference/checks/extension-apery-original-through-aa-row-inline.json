@@ -1,0 +1,29 @@
+{
+  "files": {
+    "Examples/apery.ml": "29f466b14b3d7371113c9084b7ed06b8f142ee5fbbfa4afc95a7e67495b916df"
+  },
+  "loads": [
+    "Examples/apery.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "source_window": {
+    "file": "Examples/apery.ml",
+    "original_range": [
+      0,
+      48679
+    ],
+    "original_window_sha256": "22ba35ffb6fc2ee780bdcb14fef90739f192b9cd9b6e3307b581a65e94fbf8c1",
+    "rewritten_window_sha256": "29f466b14b3d7371113c9084b7ed06b8f142ee5fbbfa4afc95a7e67495b916df"
+  },
+  "shared_needs_in_order": [
+    "Multivariate/cauchy.ml",
+    "100/pnt.ml"
+  ],
+  "original_source_sha256": "9afba57bc93e77595aae39a3fbb5416b49882d101c1966636ae2990a86740ead",
+  "original_through_binding": "@binding:Examples/apery.ml:985:4:AA_REC_ROW:0",
+  "later_original_prefix_failure": {
+    "through_binding": "@binding:Examples/apery.ml:1082:4:SIGMA_DEF:0",
+    "exit_code": -11,
+    "transcript_sha256": "96964ed6c94353321e64b8782e707a4e1aa4da97dcf382430e7fd2af6c52172b"
+  }
+}

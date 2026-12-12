@@ -254,6 +254,7 @@ Library/modmul_group.ml	13	709	18
 RichterHilbertAxiomGeometry/inverse_bug_puzzle_read.ml	29	681	40
 Rqe/rqe_list.ml	18	673	17
 RichterHilbertAxiomGeometry/TarskiAxiomGeometry_read.ml	36	664	21
+Examples/apery.ml	44	660	42
 Jordan/real_ext.ml	77	652	24
 Examples/mccarthy.ml	5	640	28
 EC/projective.ml	23	630	2
@@ -435,7 +436,6 @@ EC/secp224k1.ml	0	0	0
 EC/secp256k1.ml	0	0	0
 EC/wei25519.ml	0	0	0
 EC/x25519.ml	0	0	0
-Examples/apery.ml	0	0	0
 Examples/inverse_bug_puzzle_miz3.ml	0	0	0
 Examples/kb.ml	0	0	0
 Examples/mangoldt.ml	0	0	0

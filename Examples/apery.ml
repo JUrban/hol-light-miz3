@@ -39,72 +39,179 @@ needs "100/pnt.ml";;
 let LCM_DEF = define
  `LCM (s:num->bool) = iterate(\m n. lcm(m,n)) s I`;;
 
-let LCM_CLAUSES = prove
+let LCM_CLAUSES = Miz3_inline.prove
  (`(LCM {} = 1) /\
    (!x s. FINITE s
           ==> LCM (x INSERT s) = if x IN s then LCM s else lcm(x,LCM s))`,
-  ASM_SIMP_TAC[LCM_DEF; MONOIDAL_LCM; ITERATE_CLAUSES; I_THM; NEUTRAL_LCM]);;
+  ("@binding:Examples/apery.ml:42:4:LCM_CLAUSES:0", {miz|LCM {} = 1 /\
+(forall x s.
+     FINITE s
+     ==> LCM (x INSERT s) = (if x IN s then LCM s else lcm (x,LCM s))) by ASM_SIMP_TAC [LCM_DEF; MONOIDAL_LCM; ITERATE_CLAUSES; I_THM; NEUTRAL_LCM];
+|miz}));;
 
-let LCM_CLAUSES_NUMSEG = prove
+let LCM_CLAUSES_NUMSEG = Miz3_inline.prove
  (`(!m. LCM(m..0) = if m = 0 then 0 else 1) /\
    (!m n. LCM(m..SUC n) =
           if m <= SUC n then lcm(LCM(m..n),SUC n) else 1)`,
-  REWRITE_TAC[NUMSEG_CLAUSES] THEN REPEAT STRIP_TAC THEN
-  COND_CASES_TAC THEN
-  ASM_SIMP_TAC[LCM_CLAUSES; FINITE_NUMSEG; IN_NUMSEG; FINITE_EMPTY] THEN
-  REWRITE_TAC[ARITH_RULE `~(SUC n <= n)`; LCM_1; NOT_IN_EMPTY] THEN
-  REWRITE_TAC[LCM_SYM] THEN
-  MATCH_MP_TAC(MESON[LCM_CLAUSES] `s = {} ==> LCM s = 1`) THEN
-  REWRITE_TAC[NUMSEG_EMPTY] THEN ASM_ARITH_TAC);;
+  ("@binding:Examples/apery.ml:48:4:LCM_CLAUSES_NUMSEG:0", {miz|(forall m. LCM (m..0) = (if m = 0 then 0 else 1)) /\
+(forall m n.
+     LCM (m..SUC n) =
+     (if m <= SUC n then lcm (LCM (m..n),SUC n) else 1))
+proof
+  now [first]
+    let m be num;
+    thus LCM (if m = 0 then {0} else {}) = (if m = 0 then 0 else 1)
+    proof
+      cases;
+      suppose m = 0 [case_hyp];
+        (if 0 IN {} then 1 else lcm (0,1)) = 0 [sufficient2] by REWRITE_TAC [ARITH_RULE `~(SUC n <= n)`; LCM_1; NOT_IN_EMPTY];
+        LCM {0} = (if true then 0 else 1) [reduced] by ASM_SIMP_TAC [LCM_CLAUSES; FINITE_NUMSEG; IN_NUMSEG; FINITE_EMPTY], case_hyp, sufficient2;
+      qed by REWRITE_TAC, case_hyp, reduced;
+      suppose ~(m = 0) [case_hyp2];
+      qed by ASM_SIMP_TAC [LCM_CLAUSES; FINITE_NUMSEG; IN_NUMSEG; FINITE_EMPTY], case_hyp2;
+    end;
+  end;
+  now [second]
+    let m n be num;
+    thus LCM (if m <= SUC n then SUC n INSERT (m..n) else m..n) =
+    (if m <= SUC n then lcm (LCM (m..n),SUC n) else 1)
+    proof
+      cases;
+      suppose m <= SUC n [case_hyp3];
+        (if SUC n <= n then LCM (m..n) else lcm (SUC n,LCM (m..n))) =
+        lcm (LCM (m..n),SUC n) [sufficient3] by REWRITE_TAC [ARITH_RULE `~(SUC n <= n)`; LCM_1; NOT_IN_EMPTY; LCM_SYM];
+        LCM (SUC n INSERT (m..n)) =
+        (if true then lcm (LCM (m..n),SUC n) else 1) [reduced2] by ASM_SIMP_TAC [LCM_CLAUSES; FINITE_NUMSEG; IN_NUMSEG; FINITE_EMPTY], case_hyp3, sufficient3;
+      qed by REWRITE_TAC, case_hyp3, reduced2;
+      suppose ~(m <= SUC n) [case_hyp4];
+        m..n = {} [sufficient5] by (REWRITE_TAC [NUMSEG_EMPTY] THEN ASM_ARITH_TAC), case_hyp4;
+        LCM (m..n) = 1 [sufficient4] by MATCH_MP_TAC (MESON [LCM_CLAUSES] `s = {} ==> LCM s = 1`), sufficient5;
+        LCM (m..n) = (if false then lcm (LCM (m..n),SUC n) else 1) [reduced3] by ASM_SIMP_TAC [LCM_CLAUSES; FINITE_NUMSEG; IN_NUMSEG; FINITE_EMPTY], case_hyp4, sufficient4;
+      qed by REWRITE_TAC, case_hyp4, reduced3;
+    end;
+  end;
+  (forall m. LCM (if m = 0 then {0} else {}) = (if m = 0 then 0 else 1)) /\
+  (forall m n.
+       LCM (if m <= SUC n then SUC n INSERT (m..n) else m..n) =
+       (if m <= SUC n then lcm (LCM (m..n),SUC n) else 1)) [sufficient] by REPEAT STRIP_TAC, first, second;
+qed by REWRITE_TAC [NUMSEG_CLAUSES], sufficient;
+|miz}));;
 
-let LCM_EQ_0 = prove
+let LCM_EQ_0 = Miz3_inline.prove
  (`!s. FINITE s ==> (LCM s = 0 <=> 0 IN s)`,
-  SIMP_TAC[LCM_DEF; ITERATE_LCM_EQ_0; I_THM] THEN SET_TAC[]);;
+  ("@binding:Examples/apery.ml:60:4:LCM_EQ_0:0", {miz|forall s. FINITE s ==> (LCM s = 0 <=> 0 IN s) by (SIMP_TAC [LCM_DEF; ITERATE_LCM_EQ_0; I_THM] THEN SET_TAC []);
+|miz}));;
 
-let LCM_NONZERO = prove
+let LCM_NONZERO = Miz3_inline.prove
  (`!n. ~(LCM(1..n) = 0)`,
-  SIMP_TAC[LCM_EQ_0; FINITE_NUMSEG; IN_NUMSEG; ARITH]);;
+  ("@binding:Examples/apery.ml:64:4:LCM_NONZERO:0", {miz|forall n. ~(LCM (1..n) = 0) by SIMP_TAC [LCM_EQ_0; FINITE_NUMSEG; IN_NUMSEG; ARITH];
+|miz}));;
 
-let DIVIDES_LCM_SET = prove
+let DIVIDES_LCM_SET = Miz3_inline.prove
  (`!s n. FINITE s /\ n IN s ==> n divides LCM s`,
-  REPEAT STRIP_TAC THEN REWRITE_TAC[LCM_DEF] THEN
-  MP_TAC(ISPECL [`I:num->num`; `s:num->bool`; `n:num`]
-    DIVIDES_ITERATE_LCM) THEN
-  ASM_REWRITE_TAC[I_THM]);;
+  ("@binding:Examples/apery.ml:68:4:DIVIDES_LCM_SET:0", {miz|forall s n. FINITE s /\ n IN s ==> n divides LCM s
+proof
+  let s be num->bool;
+  let n be num;
+  assume FINITE s /\ n IN s [hyp];
+  (FINITE s /\ n IN s ==> I n divides iterate (\m n. lcm (m,n)) s I)
+  ==> n divides iterate (\m n. lcm (m,n)) s I [sufficient2] by ASM_REWRITE_TAC [I_THM], hyp;
+  n divides iterate (\m n. lcm (m,n)) s I [sufficient] by MP_TAC
+    (ISPECL
+       [`I:num->num`; `s:num->bool`; `n:num`]
+       DIVIDES_ITERATE_LCM), hyp, sufficient2;
+qed by REWRITE_TAC [LCM_DEF], sufficient;
+|miz}));;
 
-let DIVIDES_LCM_NUMSEG = prove
+let DIVIDES_LCM_NUMSEG = Miz3_inline.prove
  (`!m n. 1 <= m /\ m <= n ==> m divides LCM(1..n)`,
-  REPEAT STRIP_TAC THEN MATCH_MP_TAC DIVIDES_LCM_SET THEN
-  ASM_SIMP_TAC[IN_NUMSEG; FINITE_NUMSEG; LE_1]);;
+  ("@binding:Examples/apery.ml:75:4:DIVIDES_LCM_NUMSEG:0", {miz|forall m n. 1 <= m /\ m <= n ==> m divides LCM (1..n)
+proof
+  let m n be num;
+  assume 1 <= m /\ m <= n [hyp];
+  FINITE (1..n) /\ m IN 1..n [sufficient] by ASM_SIMP_TAC [IN_NUMSEG; FINITE_NUMSEG; LE_1], hyp;
+qed by MATCH_MP_TAC DIVIDES_LCM_SET, sufficient;
+|miz}));;
 
-let PRIMEPOW_DIVIDES_SET_LCM = prove
+let PRIMEPOW_DIVIDES_SET_LCM = Miz3_inline.prove
  (`!s p k. FINITE s /\ prime p
            ==> (p EXP k divides LCM(s) <=>
                 s = {} /\ k = 0 \/ ?n. n IN s /\ p EXP k divides n)`,
-  REPEAT STRIP_TAC THEN
-  ASM_SIMP_TAC[LCM_DEF; PRIMEPOW_DIVIDES_ITERATE_LCM; I_THM] THEN
-  ASM_CASES_TAC `s:num->bool = {}` THEN ASM_REWRITE_TAC[NOT_IN_EMPTY] THEN
-  ASM_MESON_TAC[MEMBER_NOT_EMPTY; EXP; DIVIDES_1]);;
+  ("@binding:Examples/apery.ml:80:4:PRIMEPOW_DIVIDES_SET_LCM:0", {miz|forall s p k.
+    FINITE s /\ prime p
+    ==> (p EXP k divides LCM s <=>
+         s = {} /\ k = 0 \/ (exists n. n IN s /\ p EXP k divides n))
+proof
+  let s be num->bool;
+  let p k be num;
+  assume FINITE s /\ prime p [hyp];
+  k = 0 \/ (exists i. i IN s /\ p EXP k divides i) <=>
+  s = {} /\ k = 0 \/ (exists n. n IN s /\ p EXP k divides n) [sufficient]
+  proof
+    cases;
+    suppose s = {} [case_hyp];
+    qed by ASM_REWRITE_TAC [NOT_IN_EMPTY], case_hyp;
+    suppose ~(s = {}) [case_hyp2];
+    qed by (ASM_REWRITE_TAC [NOT_IN_EMPTY] THEN ASM_MESON_TAC [MEMBER_NOT_EMPTY; EXP; DIVIDES_1]), hyp, case_hyp2;
+  end;
+qed by ASM_SIMP_TAC [LCM_DEF; PRIMEPOW_DIVIDES_ITERATE_LCM; I_THM], hyp, sufficient;
+|miz}));;
 
-let PRIMEPOW_DIVIDES_NUMSEG_LCM = prove
+let PRIMEPOW_DIVIDES_NUMSEG_LCM = Miz3_inline.prove
  (`!n p k. prime p
            ==> (p EXP k divides LCM(1..n) <=> n = 0 /\ k = 0 \/
                 ?m. 1 <= m /\ m <= n /\ p EXP k divides m)`,
-  SIMP_TAC[PRIMEPOW_DIVIDES_SET_LCM; FINITE_NUMSEG] THEN
-  REWRITE_TAC[NUMSEG_EMPTY; ARITH_RULE `n < 1 <=> n = 0`] THEN
-  REWRITE_TAC[IN_NUMSEG; GSYM CONJ_ASSOC]);;
+  ("@binding:Examples/apery.ml:89:4:PRIMEPOW_DIVIDES_NUMSEG_LCM:0", {miz|!n p k. (prime p
+==> (p EXP k divides LCM (1..n) <=>
+     n = 0 /\ k = 0 \/
+     (exists m. 1 <= m /\ m <= n /\ p EXP k divides m)))
+proof
+  forall n p k.
+      prime p
+      ==> (1..n = {} /\ k = 0 \/
+           (exists n'. n' IN 1..n /\ p EXP k divides n') <=>
+           n = 0 /\ k = 0 \/
+           (exists m. 1 <= m /\ m <= n /\ p EXP k divides m)) [sufficient] by REWRITE_TAC [NUMSEG_EMPTY; ARITH_RULE `n < 1 <=> n = 0`; IN_NUMSEG; GSYM CONJ_ASSOC];
+qed by SIMP_TAC [PRIMEPOW_DIVIDES_SET_LCM; FINITE_NUMSEG], sufficient;
+|miz}));;
 
 
-let PRIMEPOW_DIVIDES_NUMSEG_LCM_SIMPLE = prove
+let PRIMEPOW_DIVIDES_NUMSEG_LCM_SIMPLE = Miz3_inline.prove
  (`!n p k. prime p
            ==> (p EXP k divides LCM(1..n) <=> n = 0 /\ k = 0 \/ p EXP k <= n)`,
-  REPEAT STRIP_TAC THEN ASM_SIMP_TAC[PRIMEPOW_DIVIDES_NUMSEG_LCM] THEN
-  AP_TERM_TAC THEN EQ_TAC THENL
-   [DISCH_THEN(X_CHOOSE_THEN `m:num` STRIP_ASSUME_TAC) THEN
-    FIRST_ASSUM(MP_TAC o MATCH_MP DIVIDES_LE) THEN
-    ASM_MESON_TAC[LE_TRANS; LE_1];
-    DISCH_TAC THEN EXISTS_TAC `p EXP k` THEN ASM_REWRITE_TAC[DIVIDES_REFL] THEN
-    ASM_SIMP_TAC[ARITH_RULE `1 <= p <=> ~(p = 0)`; PRIME_IMP_NZ; EXP_EQ_0]]);;
+  ("@binding:Examples/apery.ml:98:4:PRIMEPOW_DIVIDES_NUMSEG_LCM_SIMPLE:0", {miz|forall n p k.
+    prime p
+    ==> (p EXP k divides LCM (1..n) <=> n = 0 /\ k = 0 \/ p EXP k <= n)
+proof
+  let n p k be num;
+  assume prime p [hyp];
+  (exists m. 1 <= m /\ m <= n /\ p EXP k divides m) ==> p EXP k <= n [forward]
+  proof
+    now [sufficient3]
+      let m be num;
+      assume 1 <= m [hyp2];
+      assume m <= n [hyp3];
+      assume p EXP k divides m [hyp4];
+      thus p EXP k <= n
+      proof
+        p EXP k <= m \/ m = 0 [fact] by MATCH_MP DIVIDES_LE, hyp4;
+        p EXP k <= m \/ m = 0 ==> p EXP k <= n [sufficient4] by ASM_MESON_TAC [LE_TRANS; LE_1], hyp, hyp2, hyp3, hyp4;
+      qed by MATCH_MP_TAC, sufficient4, fact;
+    end;
+  qed by DISCH_THEN (X_CHOOSE_THEN `m:num` STRIP_ASSUME_TAC), hyp, sufficient3;
+  now [backward]
+    assume p EXP k <= n [hyp5];
+    thus exists m. 1 <= m /\ m <= n /\ p EXP k divides m
+    proof
+      take p EXP k;
+    qed by (ASM_REWRITE_TAC [DIVIDES_REFL] THEN ASM_SIMP_TAC
+      [ARITH_RULE `1 <= p <=> ~(p = 0)`; PRIME_IMP_NZ; EXP_EQ_0]), hyp, hyp5;
+  end;
+  (exists m. 1 <= m /\ m <= n /\ p EXP k divides m) <=> p EXP k <= n [sufficient2] by EQ_TAC, forward, backward;
+  n = 0 /\ k = 0 \/ (exists m. 1 <= m /\ m <= n /\ p EXP k divides m) <=>
+  n = 0 /\ k = 0 \/ p EXP k <= n [sufficient] by AP_TERM_TAC, sufficient2;
+qed by ASM_SIMP_TAC [PRIMEPOW_DIVIDES_NUMSEG_LCM], hyp, sufficient;
+|miz}));;
 
 let BINOM_MULTIPLE_DIVIDES_LCM = prove
  (`!m. 1 <= m /\ m <= n ==> (m * binom(n,m)) divides LCM(1..n)`,
@@ -192,7 +299,7 @@ let bb = new_definition
 (* Cosmetically different form for b from Schneider's paper.                 *)
 (* ------------------------------------------------------------------------- *)
 
-let BB_ALT = prove
+let BB_ALT = Miz3_inline.prove
  (`!n. bb n =
        sum (0..n)
            (\k. &(binom(n + k,k)) pow 2 * &(binom(n,k)) pow 2 *
@@ -201,374 +308,2862 @@ let BB_ALT = prove
                      (\m. --(&1) pow (m - 1) /
                            (&2 * &m pow 3 *
                             &(binom(n+m,m)) * &(binom(n,m))))))`,
-  GEN_TAC THEN REWRITE_TAC[REAL_ADD_LDISTRIB; SUM_ADD_NUMSEG] THEN
-  REWRITE_TAC[bb; aa; cc; GSYM SUM_RMUL; REAL_POW_MUL] THEN
-  REWRITE_TAC[GSYM REAL_MUL_ASSOC] THEN AP_TERM_TAC THEN
-  SIMP_TAC[ISPECL [`f:num->real`; `0`; `n:num`] SUM_CLAUSES_LEFT; LE_0] THEN
-  REWRITE_TAC[SUM_CLAUSES_NUMSEG; ARITH_EQ; REAL_MUL_RZERO; REAL_ADD_LID] THEN
-  REWRITE_TAC[ADD_CLAUSES] THEN MATCH_MP_TAC SUM_EQ_NUMSEG THEN
-  X_GEN_TAC `k:num` THEN STRIP_TAC THEN REWRITE_TAC[GSYM SUM_LMUL] THEN
-  MATCH_MP_TAC SUM_EQ_NUMSEG THEN X_GEN_TAC `m:num` THEN STRIP_TAC THEN
-  REWRITE_TAC[] THEN
-  ASM_SIMP_TAC[ARITH_RULE `1 <= m ==> m + 1 = SUC(SUC(m - 1))`] THEN
-  REWRITE_TAC[real_pow; REAL_MUL_LNEG; REAL_MUL_LID; REAL_MUL_RNEG] THEN
-  REWRITE_TAC[REAL_NEG_NEG; REAL_MUL_AC]);;
+  ("@binding:Examples/apery.ml:195:4:BB_ALT:0", {miz|!n. (bb n =
+sum (0..n)
+(\k.
+     &(binom (n + k,k)) pow 2 *
+     &(binom (n,k)) pow 2 *
+     (zz n +
+      sum (1..k)
+      (\m.
+           -- &1 pow (m - 1) /
+           (&2 * &m pow 3 * &(binom (n + m,m)) * &(binom (n,m)))))))
+proof
+  let n be num;
+  now [sufficient9]
+    let k be num;
+    thus 1 <= k /\ k <= n
+    ==> (\k.
+             sum (1..k)
+             (\m.
+                  -- &1 pow (m + 1) /
+                  (&2 * &m pow 3 * &(binom (n,m)) * &(binom (n + m,m))) *
+                  &(binom (n + k,k)) pow 2 *
+                  &(binom (n,k)) pow 2))
+        k =
+        (\k.
+             &(binom (n + k,k)) pow 2 *
+             &(binom (n,k)) pow 2 *
+             sum (1..k)
+             (\m.
+                  -- &1 pow (m - 1) /
+                  (&2 * &m pow 3 * &(binom (n + m,m)) * &(binom (n,m)))))
+        k
+    proof
+      assume 1 <= k /\ k <= n [hyp];
+      now [sufficient12]
+        let m be num;
+        thus 1 <= m /\ m <= k
+        ==> (\m.
+                 -- &1 pow (m + 1) /
+                 (&2 * &m pow 3 * &(binom (n,m)) * &(binom (n + m,m))) *
+                 &(binom (n + k,k)) pow 2 *
+                 &(binom (n,k)) pow 2)
+            m =
+            (\x.
+                 &(binom (n + k,k)) pow 2 *
+                 &(binom (n,k)) pow 2 *
+                 -- &1 pow (x - 1) /
+                 (&2 * &x pow 3 * &(binom (n + x,x)) * &(binom (n,x))))
+            m
+        proof
+          assume 1 <= m /\ m <= k [hyp2];
+          -- &1 pow SUC (SUC (m - 1)) /
+          (&2 * &m pow 3 * &(binom (n,m)) * &(binom (n + m,m))) *
+          &(binom (n + k,k)) pow 2 *
+          &(binom (n,k)) pow 2 =
+          &(binom (n + k,k)) pow 2 *
+          &(binom (n,k)) pow 2 *
+          -- &1 pow (m - 1) /
+          (&2 * &m pow 3 * &(binom (n + m,m)) * &(binom (n,m))) [sufficient14] by REWRITE_TAC [real_pow; REAL_MUL_LNEG; REAL_MUL_LID; REAL_MUL_RNEG; REAL_NEG_NEG; REAL_MUL_AC];
+          -- &1 pow (m + 1) /
+          (&2 * &m pow 3 * &(binom (n,m)) * &(binom (n + m,m))) *
+          &(binom (n + k,k)) pow 2 *
+          &(binom (n,k)) pow 2 =
+          &(binom (n + k,k)) pow 2 *
+          &(binom (n,k)) pow 2 *
+          -- &1 pow (m - 1) /
+          (&2 * &m pow 3 * &(binom (n + m,m)) * &(binom (n,m))) [sufficient13] by ASM_SIMP_TAC [ARITH_RULE `1 <= m ==> m + 1 = SUC(SUC(m - 1))`], hyp, hyp2, sufficient14;
+        qed by REWRITE_TAC [], sufficient13;
+      end;
+      forall i.
+          1 <= i /\ i <= k
+          ==> (\m.
+                   -- &1 pow (m + 1) /
+                   (&2 * &m pow 3 * &(binom (n,m)) * &(binom (n + m,m))) *
+                   &(binom (n + k,k)) pow 2 *
+                   &(binom (n,k)) pow 2)
+              i =
+              (\x.
+                   &(binom (n + k,k)) pow 2 *
+                   &(binom (n,k)) pow 2 *
+                   -- &1 pow (x - 1) /
+                   (&2 * &x pow 3 * &(binom (n + x,x)) * &(binom (n,x))))
+              i [sufficient11] by X_GEN_TAC `m:num`, hyp, sufficient12;
+      sum (1..k)
+      (\m.
+           -- &1 pow (m + 1) /
+           (&2 * &m pow 3 * &(binom (n,m)) * &(binom (n + m,m))) *
+           &(binom (n + k,k)) pow 2 *
+           &(binom (n,k)) pow 2) =
+      sum (1..k)
+      (\x.
+           &(binom (n + k,k)) pow 2 *
+           &(binom (n,k)) pow 2 *
+           -- &1 pow (x - 1) /
+           (&2 * &x pow 3 * &(binom (n + x,x)) * &(binom (n,x)))) [sufficient10] by MATCH_MP_TAC SUM_EQ_NUMSEG, sufficient11;
+    qed by REWRITE_TAC [GSYM SUM_LMUL], sufficient10;
+  end;
+  forall i.
+      1 <= i /\ i <= n
+      ==> (\k.
+               sum (1..k)
+               (\m.
+                    -- &1 pow (m + 1) /
+                    (&2 * &m pow 3 * &(binom (n,m)) * &(binom (n + m,m))) *
+                    &(binom (n + k,k)) pow 2 *
+                    &(binom (n,k)) pow 2))
+          i =
+          (\k.
+               &(binom (n + k,k)) pow 2 *
+               &(binom (n,k)) pow 2 *
+               sum (1..k)
+               (\m.
+                    -- &1 pow (m - 1) /
+                    (&2 * &m pow 3 * &(binom (n + m,m)) * &(binom (n,m)))))
+          i [sufficient8] by X_GEN_TAC `k:num`, sufficient9;
+  sum (1..n)
+  (\k.
+       sum (1..k)
+       (\m.
+            -- &1 pow (m + 1) /
+            (&2 * &m pow 3 * &(binom (n,m)) * &(binom (n + m,m))) *
+            &(binom (n + k,k)) pow 2 *
+            &(binom (n,k)) pow 2)) =
+  sum (1..n)
+  (\k.
+       &(binom (n + k,k)) pow 2 *
+       &(binom (n,k)) pow 2 *
+       sum (1..k)
+       (\m.
+            -- &1 pow (m - 1) /
+            (&2 * &m pow 3 * &(binom (n + m,m)) * &(binom (n,m))))) [sufficient7] by MATCH_MP_TAC SUM_EQ_NUMSEG, sufficient8;
+  sum (1..n)
+  (\k.
+       sum (1..k)
+       (\m.
+            -- &1 pow (m + 1) /
+            (&2 * &m pow 3 * &(binom (n,m)) * &(binom (n + m,m))) *
+            &(binom (n + k,k)) pow 2 *
+            &(binom (n,k)) pow 2)) =
+  sum (0 + 1..n)
+  (\k.
+       &(binom (n + k,k)) pow 2 *
+       &(binom (n,k)) pow 2 *
+       sum (1..k)
+       (\m.
+            -- &1 pow (m - 1) /
+            (&2 * &m pow 3 * &(binom (n + m,m)) * &(binom (n,m))))) [sufficient6] by REWRITE_TAC [ADD_CLAUSES], sufficient7;
+  sum (1..n)
+  (\k.
+       sum (1..k)
+       (\m.
+            -- &1 pow (m + 1) /
+            (&2 * &m pow 3 * &(binom (n,m)) * &(binom (n + m,m))) *
+            &(binom (n + k,k)) pow 2 *
+            &(binom (n,k)) pow 2)) =
+  &(binom (n + 0,0)) pow 2 *
+  &(binom (n,0)) pow 2 *
+  sum (1..0)
+  (\m.
+       -- &1 pow (m - 1) /
+       (&2 * &m pow 3 * &(binom (n + m,m)) * &(binom (n,m)))) +
+  sum (0 + 1..n)
+  (\k.
+       &(binom (n + k,k)) pow 2 *
+       &(binom (n,k)) pow 2 *
+       sum (1..k)
+       (\m.
+            -- &1 pow (m - 1) /
+            (&2 * &m pow 3 * &(binom (n + m,m)) * &(binom (n,m))))) [sufficient5] by REWRITE_TAC [SUM_CLAUSES_NUMSEG; ARITH_EQ; REAL_MUL_RZERO; REAL_ADD_LID], sufficient6;
+  sum (1..n)
+  (\k.
+       sum (1..k)
+       (\m.
+            -- &1 pow (m + 1) /
+            (&2 * &m pow 3 * &(binom (n,m)) * &(binom (n + m,m))) *
+            &(binom (n + k,k)) pow 2 *
+            &(binom (n,k)) pow 2)) =
+  sum (0..n)
+  (\k.
+       &(binom (n + k,k)) pow 2 *
+       &(binom (n,k)) pow 2 *
+       sum (1..k)
+       (\m.
+            -- &1 pow (m - 1) /
+            (&2 * &m pow 3 * &(binom (n + m,m)) * &(binom (n,m))))) [sufficient4] by SIMP_TAC
+    [ISPECL [`f:num->real`; `0`; `n:num`]
+       SUM_CLAUSES_LEFT;
+    LE_0], sufficient5;
+  sum (0..n) (\x. &(binom (n + x,x)) pow 2 * &(binom (n,x)) pow 2 * zz n) +
+  sum (1..n)
+  (\k.
+       sum (1..k)
+       (\m.
+            -- &1 pow (m + 1) /
+            (&2 * &m pow 3 * &(binom (n,m)) * &(binom (n + m,m))) *
+            &(binom (n + k,k)) pow 2 *
+            &(binom (n,k)) pow 2)) =
+  sum (0..n) (\k. &(binom (n + k,k)) pow 2 * &(binom (n,k)) pow 2 * zz n) +
+  sum (0..n)
+  (\k.
+       &(binom (n + k,k)) pow 2 *
+       &(binom (n,k)) pow 2 *
+       sum (1..k)
+       (\m.
+            -- &1 pow (m - 1) /
+            (&2 * &m pow 3 * &(binom (n + m,m)) * &(binom (n,m))))) [sufficient3] by AP_TERM_TAC, sufficient4;
+  sum (0..n)
+  (\x. (&(binom (n + x,x)) pow 2 * &(binom (n,x)) pow 2) * zz n) +
+  sum (1..n)
+  (\k.
+       sum (1..k)
+       (\m.
+            -- &1 pow (m + 1) /
+            (&2 * &m pow 3 * &(binom (n,m)) * &(binom (n + m,m))) *
+            &(binom (n + k,k)) pow 2 *
+            &(binom (n,k)) pow 2)) =
+  sum (0..n) (\k. &(binom (n + k,k)) pow 2 * &(binom (n,k)) pow 2 * zz n) +
+  sum (0..n)
+  (\k.
+       &(binom (n + k,k)) pow 2 *
+       &(binom (n,k)) pow 2 *
+       sum (1..k)
+       (\m.
+            -- &1 pow (m - 1) /
+            (&2 * &m pow 3 * &(binom (n + m,m)) * &(binom (n,m))))) [sufficient2] by REWRITE_TAC [GSYM REAL_MUL_ASSOC], sufficient3;
+  bb n =
+  sum (0..n) (\k. &(binom (n + k,k)) pow 2 * &(binom (n,k)) pow 2 * zz n) +
+  sum (0..n)
+  (\k.
+       &(binom (n + k,k)) pow 2 *
+       &(binom (n,k)) pow 2 *
+       sum (1..k)
+       (\m.
+            -- &1 pow (m - 1) /
+            (&2 * &m pow 3 * &(binom (n + m,m)) * &(binom (n,m))))) [sufficient] by REWRITE_TAC [bb; aa; cc; GSYM SUM_RMUL; REAL_POW_MUL], sufficient2;
+qed by REWRITE_TAC [REAL_ADD_LDISTRIB; SUM_ADD_NUMSEG], sufficient;
+|miz}));;
 
 (* ========================================================================= *)
 (* *** Part 0: estimation of LCM(1..n)                                       *)
 (* ========================================================================= *)
 
-let DIVIDES_NPRODUCT_FROM_MEMBER = prove
+let DIVIDES_NPRODUCT_FROM_MEMBER = Miz3_inline.prove
  (`!s n x:A. FINITE s /\ n divides (f x) /\ x IN s
              ==> n divides nproduct s f`,
-  REWRITE_TAC[IMP_CONJ; RIGHT_FORALL_IMP_THM] THEN
-  MATCH_MP_TAC FINITE_INDUCT_STRONG THEN REWRITE_TAC[NOT_IN_EMPTY] THEN
-  SIMP_TAC[IN_INSERT; NPRODUCT_CLAUSES] THEN
-  MESON_TAC[DIVIDES_LMUL; DIVIDES_RMUL]);;
+  ("@binding:Examples/apery.ml:221:4:DIVIDES_NPRODUCT_FROM_MEMBER:0", {miz|parameter f be A->num;
+forall s n x.
+    FINITE s /\ n divides f x /\ x IN s ==> n divides nproduct s f
+proof
+  forall x s.
+      (forall n x. n divides f x ==> x IN s ==> n divides nproduct s f) /\
+      ~(x IN s) /\
+      FINITE s
+      ==> (forall n x'.
+               n divides f x'
+               ==> x' IN x INSERT s
+               ==> n divides nproduct (x INSERT s) f) [sufficient3] by (SIMP_TAC [IN_INSERT; NPRODUCT_CLAUSES] THEN MESON_TAC [DIVIDES_LMUL; DIVIDES_RMUL]);
+  (forall n x. n divides f x ==> x IN {} ==> n divides nproduct {} f) /\
+  (forall x s.
+       (forall n x. n divides f x ==> x IN s ==> n divides nproduct s f) /\
+       ~(x IN s) /\
+       FINITE s
+       ==> (forall n x'.
+                n divides f x'
+                ==> x' IN x INSERT s
+                ==> n divides nproduct (x INSERT s) f)) [sufficient2] by REWRITE_TAC [NOT_IN_EMPTY], sufficient3;
+  forall s.
+      FINITE s
+      ==> (forall n x.
+               n divides f x ==> x IN s ==> n divides nproduct s f) [sufficient] by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient2;
+qed by REWRITE_TAC [IMP_CONJ; RIGHT_FORALL_IMP_THM], sufficient;
+|miz}));;
 
-let LOG_LCM_BOUND = prove
+let LOG_LCM_BOUND = Miz3_inline.prove
  (`!n. ~(n = 0)
        ==> log(&(LCM(1..n))) <= log(&n) * &(CARD {p | prime p /\ p <= n})`,
-  REPEAT STRIP_TAC THEN
-  ASM_SIMP_TAC[LCM_CLAUSES_NUMSEG; ARITH; LOG_1; REAL_ADD_LID; REAL_POS] THEN
-  ABBREV_TAC `a = \p. @k. floor(log(&n) / log(&p)) = &k` THEN
-  SUBGOAL_THEN `!p. prime p ==> floor(log(&n) / log(&p)) = &(a p)`
-  ASSUME_TAC THENL
-   [REPEAT STRIP_TAC THEN EXPAND_TAC "a" THEN CONV_TAC SELECT_CONV THEN
-    MATCH_MP_TAC FLOOR_POS THEN MATCH_MP_TAC REAL_LE_DIV THEN
-    ASM_SIMP_TAC[LOG_POS; LE_1; PRIME_IMP_NZ; REAL_OF_NUM_LE];
-    ALL_TAC] THEN
-  TRANS_TAC REAL_LE_TRANS
-   `log(&(nproduct {p | p IN 1..n /\ prime p} (\p. p EXP (a p))))` THEN
-  CONJ_TAC THENL
-   [MATCH_MP_TAC LOG_MONO_LE_IMP THEN
-    ASM_SIMP_TAC[REAL_OF_NUM_LT; LCM_NONZERO; LE_1; REAL_OF_NUM_LE] THEN
-    MATCH_MP_TAC(MESON[DIVIDES_LE] `~(n = 0) /\ m divides n ==> m <= n`) THEN
-    CONJ_TAC THENL
-     [SIMP_TAC[NPRODUCT_EQ_0; FINITE_NUMSEG; FINITE_RESTRICT] THEN
-      REWRITE_TAC[IN_ELIM_THM; EXP_EQ_0] THEN MESON_TAC[PRIME_IMP_NZ];
-      ALL_TAC] THEN
-    ONCE_REWRITE_TAC[PRIMEPOW_DIVISORS_DIVIDES] THEN
-    ASM_SIMP_TAC[IMP_CONJ; PRIMEPOW_DIVIDES_NUMSEG_LCM] THEN
-    REWRITE_TAC[LEFT_IMP_EXISTS_THM] THEN REPEAT STRIP_TAC THEN
-    ASM_CASES_TAC `k = 0` THEN ASM_REWRITE_TAC[EXP; DIVIDES_1] THEN
-    MATCH_MP_TAC DIVIDES_NPRODUCT_FROM_MEMBER THEN EXISTS_TAC `p:num` THEN
-    ASM_SIMP_TAC[IN_ELIM_THM; FINITE_RESTRICT; FINITE_NUMSEG; IN_NUMSEG] THEN
-    ASM_SIMP_TAC[PRIME_GE_2; DIVIDES_EXP_LE; ARITH_RULE
-     `2 <= p ==> 1 <= p`] THEN
-    MATCH_MP_TAC(TAUT `b /\ (b ==> a) ==> a /\ b`) THEN CONJ_TAC THENL
-     [SUBGOAL_THEN `p divides m` MP_TAC THENL
-       [TRANS_TAC DIVIDES_TRANS `p EXP k` THEN ASM_REWRITE_TAC[] THEN
-        GEN_REWRITE_TAC LAND_CONV [GSYM EXP_1] THEN
-        ASM_SIMP_TAC[DIVIDES_EXP_LE; PRIME_GE_2; LE_1];
-        DISCH_THEN(MP_TAC o MATCH_MP DIVIDES_LE) THEN ASM_ARITH_TAC];
-      DISCH_TAC THEN REWRITE_TAC[ARITH_RULE `m <= n <=> m < n + 1`] THEN
-      FIRST_X_ASSUM(MP_TAC o MATCH_MP DIVIDES_LE) THEN
-      ASM_SIMP_TAC[LE_1] THEN DISCH_TAC THEN
-      FIRST_X_ASSUM(MP_TAC o SPEC `p:num`) THEN ASM_REWRITE_TAC[] THEN
-      REWRITE_TAC[GSYM REAL_OF_NUM_LT; GSYM REAL_OF_NUM_ADD] THEN
-      MATCH_MP_TAC(REAL_ARITH
-       `x < floor x + &1 /\ k <= x ==> floor x = a ==> k < a + &1`) THEN
-      REWRITE_TAC[FLOOR] THEN
-      ASM_SIMP_TAC[REAL_LE_RDIV_EQ; LOG_POS_LT; REAL_OF_NUM_LT; PRIME_GE_2;
-                   ARITH_RULE `1 < p <=> 2 <= p`; GSYM LOG_POW;
-                   PRIME_IMP_NZ; LE_1] THEN
-      MATCH_MP_TAC LOG_MONO_LE_IMP THEN
-      ASM_REWRITE_TAC[REAL_OF_NUM_LE; REAL_OF_NUM_LE; REAL_OF_NUM_POW] THEN
-      CONJ_TAC THENL [REWRITE_TAC[REAL_OF_NUM_LT]; ASM_ARITH_TAC] THEN
-      REWRITE_TAC[EXP_LT_0] THEN ASM_MESON_TAC[PRIME_IMP_NZ]];
-    SIMP_TAC[LOG_PRODUCT; LE_1; EXP_EQ_0; PRIME_IMP_NZ; FINITE_RESTRICT;
-     REAL_OF_NUM_NPRODUCT; FINITE_NUMSEG; REAL_OF_NUM_LT; FORALL_IN_GSPEC] THEN
-    REWRITE_TAC[GSYM REAL_OF_NUM_POW] THEN
-    TRANS_TAC REAL_LE_TRANS `sum {p | p IN 1..n /\ prime p} (\p. log(&n))` THEN
-    CONJ_TAC THENL
-     [MATCH_MP_TAC SUM_LE THEN
-      SIMP_TAC[FINITE_RESTRICT; FINITE_NUMSEG; FORALL_IN_GSPEC] THEN
-      X_GEN_TAC `p:num` THEN REWRITE_TAC[IN_NUMSEG] THEN STRIP_TAC THEN
-      ASM_SIMP_TAC[LOG_POW; REAL_OF_NUM_LT; LE_1] THEN
-      ASM_SIMP_TAC[GSYM REAL_LE_RDIV_EQ; LOG_POS_LT; REAL_OF_NUM_LT;
-                   PRIME_GE_2; ARITH_RULE `1 < n <=> 2 <= n`] THEN
-      FIRST_X_ASSUM(MP_TAC o SPEC `p:num`) THEN ASM_REWRITE_TAC[] THEN
-      MESON_TAC[FLOOR];
-      ONCE_REWRITE_TAC[REAL_MUL_SYM] THEN
-      SIMP_TAC[SUM_CONST; FINITE_RESTRICT; FINITE_NUMSEG] THEN
-      MATCH_MP_TAC REAL_EQ_IMP_LE THEN AP_THM_TAC THEN AP_TERM_TAC THEN
-      AP_TERM_TAC THEN AP_TERM_TAC THEN
-      REWRITE_TAC[EXTENSION; IN_NUMSEG; ARITH_RULE `1 <= n <=> ~(n = 0)`] THEN
-      REWRITE_TAC[IN_ELIM_THM] THEN MESON_TAC[PRIME_0]]]);;
+  ("@binding:Examples/apery.ml:229:4:LOG_LCM_BOUND:0", {miz|!n.
+    ~(n = 0)
+    ==> real_le (log (real_of_num (LCM (1..n))))
+        (real_mul (log (real_of_num n))
+        (real_of_num (CARD {p | prime p /\ p <= n}))) [1]
+proof
+  let n be num;
+  assume ~(n = 0) [2];
+  !a.
+      (\p.
+           @k.
+               floor
+               (real_div (log (real_of_num n)) (log (real_of_num p))) =
+               (real_of_num k)) =
+      a
+      ==> real_le (log (real_of_num (LCM (1..n))))
+          (real_mul (log (real_of_num n))
+          (real_of_num (CARD {p | prime p /\ p <= n}))) [3]
+  proof
+    let a be num->num;
+    assume (\p.
+                @k.
+                    floor
+                    (real_div (log (real_of_num n))
+                    (log (real_of_num p))) =
+                    (real_of_num k)) =
+           a [4];
+    !p.
+    prime p
+    ==> floor (real_div (log (real_of_num n)) (log (real_of_num p))) =
+    (real_of_num (a p)) [5]
+    proof
+      let p be num;
+      assume prime p [6];
+      real_le (real_of_num 0) (log (real_of_num n)) /\
+      real_le (real_of_num 0) (log (real_of_num p)) [7]
+        by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_SIMP_TAC [LOG_POS; LE_1; PRIME_IMP_NZ; REAL_OF_NUM_LE]),2,4,6;
+      real_le (real_of_num 0)
+      (real_div (log (real_of_num n)) (log (real_of_num p))) [8]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_DIV),2,4,6,7;
+      ?k.
+          floor (real_div (log (real_of_num n)) (log (real_of_num p))) =
+          (real_of_num k) [9]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC FLOOR_POS),2,4,6,8;
+      floor (real_div (log (real_of_num n)) (log (real_of_num p))) =
+      (real_of_num (@k.
+                        floor
+                        (real_div (log (real_of_num n))
+                        (log (real_of_num p))) =
+                        (real_of_num k))) [10]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (CONV_TAC SELECT_CONV),2,4,6,9;
+    qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (EXPAND_TAC "a"),2,4,6,10;
+    (!p.
+    prime p
+    ==> floor (real_div (log (real_of_num n)) (log (real_of_num p))) =
+    (real_of_num (a p)))
+    ==> real_le (log (real_of_num (LCM (1..n))))
+    (real_mul (log (real_of_num n))
+    (real_of_num (CARD {p | prime p /\ p <= n}))) [11]
+    proof
+      assume !p.
+                 prime p
+                 ==> floor
+                     (real_div (log (real_of_num n))
+                     (log (real_of_num p))) =
+                     (real_of_num (a p)) [12];
+      ~(?x. (x IN 1..n /\ prime x) /\ x = 0 /\ ~(a x = 0)) [13]
+        by MIZ3_HOL_CONTEXT [""; ""; ""] (MESON_TAC [PRIME_IMP_NZ]),2,4,12;
+      ~(?x. x IN {p | p IN 1..n /\ prime p} /\ x EXP a x = 0) [14]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [IN_ELIM_THM; EXP_EQ_0]),2,4,12,13;
+      ~(nproduct {p | p IN 1..n /\ prime p} (\p. p EXP a p) = 0) [15]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (SIMP_TAC [NPRODUCT_EQ_0; FINITE_NUMSEG; FINITE_RESTRICT]),2,4,12,14;
+      !m p k.
+          num_divides (p EXP k) m
+          ==> m <= n
+          ==> 1 <= m
+          ==> prime p
+          ==> num_divides (p EXP k)
+              (nproduct {p | p IN 1..n /\ prime p} (\p. p EXP a p)) [16]
+      proof
+        let m p k be num;
+        assume num_divides (p EXP k) m [17];
+        assume m <= n [18];
+        assume 1 <= m [19];
+        assume prime p [20];
+        k = 0
+        ==> num_divides (p EXP k)
+            (nproduct {p | p IN 1..n /\ prime p} (\p. p EXP a p)) [21]
+        proof
+          assume k = 0 [22];
+        qed
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [EXP; DIVIDES_1]),2,4,12,20,19,18,17,22;
+        ~(k = 0)
+        ==> num_divides (p EXP k)
+            (nproduct {p | p IN 1..n /\ prime p} (\p. p EXP a p)) [23]
+        proof
+          assume ~(k = 0) [24];
+          num_divides (p EXP 1) (p EXP k) [25]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [DIVIDES_EXP_LE; PRIME_GE_2; LE_1]),2,4,12,20,19,18,17,24;
+          num_divides p (p EXP k) [26]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (GEN_REWRITE_TAC LAND_CONV [GSYM EXP_1]),2,4,12,20,19,18,17,24,25;
+          num_divides p (p EXP k) /\ num_divides (p EXP k) m [27]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),2,4,12,20,19,18,17,24,26;
+          num_divides p m [28]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (TRANS_TAC DIVIDES_TRANS (parse_term "p EXP k")),2,4,12,20,19,18,17,24,27;
+          p <= m \/ m = 0 ==> p <= n [29]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_ARITH_TAC),2,4,12,20,19,18,17,24;
+          num_divides p m ==> p <= n [30]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (MATCH_MP DIVIDES_LE))),2,4,12,20,19,18,17,24,29;
+          p <= n [31]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "p divides m") MP_TAC),2,4,12,20,19,18,17,24,28,30;
+          p <= n ==> k <= a p [32]
+          proof
+            assume p <= n [33];
+            p EXP k <= m ==> k < a p + 1 [34]
+            proof
+              assume p EXP k <= m [35];
+              ~(p = 0) \/ k = 0 [36]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [PRIME_IMP_NZ]),2,4,20,19,18,24,33,35;
+              0 < p EXP k [37]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [EXP_LT_0]),2,4,20,19,18,24,33,35,36;
+              real_lt (real_of_num 0) (real_of_num (p EXP k)) [38]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_OF_NUM_LT]),2,4,20,19,18,24,33,35,37;
+              p EXP k <= n [39]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_ARITH_TAC),2,4,20,19,18,24,33,35;
+              real_lt (real_of_num 0) (real_of_num (p EXP k)) /\
+              p EXP k <= n [40]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),2,4,20,19,18,24,33,35,38,39;
+              real_lt (real_of_num 0) (real_pow (real_of_num p) k) /\
+              real_le (real_pow (real_of_num p) k) (real_of_num n) [41]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_OF_NUM_LE; REAL_OF_NUM_LE; REAL_OF_NUM_POW]),2,4,20,19,18,24,33,35,40;
+              real_le (log (real_pow (real_of_num p) k))
+              (log (real_of_num n)) [42]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC LOG_MONO_LE_IMP),2,4,20,19,18,24,33,35,41;
+              real_le (real_of_num k)
+              (real_div (log (real_of_num n)) (log (real_of_num p))) [43] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC
+  [REAL_LE_RDIV_EQ;
+  LOG_POS_LT;
+  REAL_OF_NUM_LT;
+  PRIME_GE_2;
+  ARITH_RULE (parse_term "1 < p <=> 2 <= p");
+  GSYM LOG_POW;
+  PRIME_IMP_NZ;
+  LE_1]),2,4,20,19,18,24,33,35,42;
+              real_lt
+              (real_div (log (real_of_num n)) (log (real_of_num p)))
+              (real_add
+               (floor
+               (real_div (log (real_of_num n)) (log (real_of_num p))))
+              (real_of_num 1)) /\
+              real_le (real_of_num k)
+              (real_div (log (real_of_num n)) (log (real_of_num p))) [44]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FLOOR]),2,4,20,19,18,24,33,35,43;
+              floor
+              (real_div (log (real_of_num n)) (log (real_of_num p))) =
+              (real_of_num (a p))
+              ==> real_lt (real_of_num k)
+                  (real_add (real_of_num (a p)) (real_of_num 1)) [45]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (REAL_ARITH
+     (parse_term "x < floor x + &1 /\\ k <= x ==> floor x = a ==> k < a + &1"))),2,4,20,19,18,24,33,35,44;
+              floor
+              (real_div (log (real_of_num n)) (log (real_of_num p))) =
+              (real_of_num (a p))
+              ==> k < a p + 1 [46]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM REAL_OF_NUM_LT; GSYM REAL_OF_NUM_ADD]),2,4,20,19,18,24,33,35,45;
+              (prime p
+               ==> floor
+                   (real_div (log (real_of_num n))
+                   (log (real_of_num p))) =
+                   (real_of_num (a p)))
+              ==> k < a p + 1 [47]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),2,4,20,19,18,24,33,35,46;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "p:num")))),2,4,12,20,19,18,24,33,35,47;
+            p EXP k <= m \/ m = 0 ==> k < a p + 1 [48]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [LE_1]),2,4,12,20,19,18,24,33,34;
+            k < a p + 1 [49]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (MATCH_MP DIVIDES_LE))),2,4,12,20,19,18,17,24,33,48;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [ARITH_RULE (parse_term "m <= n <=> m < n + 1")]),2,4,12,20,19,18,17,24,33,49;
+          p <= n /\ (p <= n ==> k <= a p) [50]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),2,4,12,20,19,18,17,24,31,32;
+          k <= a p /\ p <= n [51]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (TAUT (parse_term "b /\\ (b ==> a) ==> a /\\ b"))),2,4,12,20,19,18,17,24,50;
+          num_divides (p EXP k) (p EXP a p) /\ 1 <= p /\ p <= n [52]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC
+  [PRIME_GE_2; DIVIDES_EXP_LE; ARITH_RULE (parse_term "2 <= p ==> 1 <= p")]),2,4,12,20,19,18,17,24,51;
+          FINITE {p | p IN 1..n /\ prime p} /\
+          num_divides (p EXP k) ((\p. p EXP a p) p) /\
+          p IN {p | p IN 1..n /\ prime p} [53]
+            by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [IN_ELIM_THM; FINITE_RESTRICT; FINITE_NUMSEG; IN_NUMSEG])),2,4,12,20,19,18,17,24,52;
+          ?x.
+              FINITE {p | p IN 1..n /\ prime p} /\
+              num_divides (p EXP k) ((\p. p EXP a p) x) /\
+              x IN {p | p IN 1..n /\ prime p} [54]
+            by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "p:num"))),2,4,12,20,19,18,17,24,53;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC DIVIDES_NPRODUCT_FROM_MEMBER),2,4,12,20,19,18,17,24,54;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "k = 0")),2,4,12,20,19,18,17,21,23;
+      !p k.
+          prime p
+          ==> (!m.
+                   1 <= m /\ m <= n /\ num_divides (p EXP k) m
+                   ==> num_divides (p EXP k)
+                       (nproduct {p | p IN 1..n /\ prime p}
+                       (\p. p EXP a p))) [55]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REPEAT STRIP_TAC),2,4,12,16;
+      !p k.
+          prime p
+          ==> (?m. 1 <= m /\ m <= n /\ num_divides (p EXP k) m)
+          ==> num_divides (p EXP k)
+              (nproduct {p | p IN 1..n /\ prime p} (\p. p EXP a p)) [56]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [LEFT_IMP_EXISTS_THM]),2,4,12,55;
+      !p k.
+          prime p /\ num_divides (p EXP k) (LCM (1..n))
+          ==> num_divides (p EXP k)
+              (nproduct {p | p IN 1..n /\ prime p} (\p. p EXP a p)) [57]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC [IMP_CONJ; PRIMEPOW_DIVIDES_NUMSEG_LCM]),2,4,12,56;
+      num_divides (LCM (1..n))
+      (nproduct {p | p IN 1..n /\ prime p} (\p. p EXP a p)) [58]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ONCE_REWRITE_TAC [PRIMEPOW_DIVISORS_DIVIDES]),2,4,12,57;
+      ~(nproduct {p | p IN 1..n /\ prime p} (\p. p EXP a p) = 0) /\
+      num_divides (LCM (1..n))
+      (nproduct {p | p IN 1..n /\ prime p} (\p. p EXP a p)) [59]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (CONJ_TAC),2,4,12,15,58;
+      LCM (1..n) <= nproduct {p | p IN 1..n /\ prime p} (\p. p EXP a p) [60]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC
+  (MESON [DIVIDES_LE] (parse_term "~(n = 0) /\\ m divides n ==> m <= n"))),2,4,12,59;
+      real_lt (real_of_num 0) (real_of_num (LCM (1..n))) /\
+      real_le (real_of_num (LCM (1..n)))
+      (real_of_num (nproduct {p | p IN 1..n /\ prime p} (\p. p EXP a p))) [61]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC [REAL_OF_NUM_LT; LCM_NONZERO; LE_1; REAL_OF_NUM_LE]),2,4,12,60;
+      real_le (log (real_of_num (LCM (1..n))))
+      (log
+      (real_of_num (nproduct {p | p IN 1..n /\ prime p} (\p. p EXP a p)))) [62]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC LOG_MONO_LE_IMP),2,4,12,61;
+      !p.
+          p IN 1..n /\ prime p
+          ==> real_le (log (real_pow (real_of_num p) (a p)))
+              (log (real_of_num n)) [63]
+      proof
+        let p be num;
+        prime p
+        ==> p <= n
+        ==> 1 <= p
+        ==> real_le (log (real_pow (real_of_num p) (a p)))
+            (log (real_of_num n)) [64]
+        proof
+          assume prime p [65];
+          assume p <= n [66];
+          assume 1 <= p [67];
+          floor (real_div (log (real_of_num n)) (log (real_of_num p))) =
+          (real_of_num (a p))
+          ==> real_le (real_of_num (a p))
+              (real_div (log (real_of_num n)) (log (real_of_num p))) [68]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (MESON_TAC [FLOOR]),2,4,67,66,65;
+          (prime p
+           ==> floor
+               (real_div (log (real_of_num n)) (log (real_of_num p))) =
+               (real_of_num (a p)))
+          ==> real_le (real_of_num (a p))
+              (real_div (log (real_of_num n)) (log (real_of_num p))) [69]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),2,4,67,66,65,68;
+          real_le (real_of_num (a p))
+          (real_div (log (real_of_num n)) (log (real_of_num p))) [70]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "p:num")))),2,4,12,67,66,65,69;
+          real_le (real_mul (real_of_num (a p)) (log (real_of_num p)))
+          (log (real_of_num n)) [71] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC
+  [GSYM REAL_LE_RDIV_EQ;
+  LOG_POS_LT;
+  REAL_OF_NUM_LT;
+  PRIME_GE_2;
+  ARITH_RULE (parse_term "1 < n <=> 2 <= n")]),2,4,12,67,66,65,70;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [LOG_POW; REAL_OF_NUM_LT; LE_1]),2,4,12,67,66,65,71;
+        (1 <= p /\ p <= n) /\ prime p
+        ==> real_le (log (real_pow (real_of_num p) (a p)))
+            (log (real_of_num n)) [72]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (STRIP_TAC),2,4,12,64;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [IN_NUMSEG]),2,4,12,72;
+      FINITE {p | p IN 1..n /\ prime p} /\
+      (!x.
+           x IN {p | p IN 1..n /\ prime p}
+           ==> real_le ((\x. log (real_pow (real_of_num x) (a x))) x)
+               ((\p. log (real_of_num n)) x)) [73]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""] 1 (SIMP_TAC [FINITE_RESTRICT; FINITE_NUMSEG; FORALL_IN_GSPEC])),2,4,12,63;
+      real_le
+      (sum {p | p IN 1..n /\ prime p}
+      (\x. log (real_pow (real_of_num x) (a x))))
+      (sum {p | p IN 1..n /\ prime p} (\p. log (real_of_num n))) [74]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC SUM_LE),2,4,12,73;
+      !x. ((~(x = 0) /\ x <= n) /\ prime x) = (prime x /\ x <= n) [75]
+        by MIZ3_HOL_CONTEXT [""; ""; ""] (MESON_TAC [PRIME_0]),2,4,12;
+      !x.
+          (x IN {p | (~(p = 0) /\ p <= n) /\ prime p}) =
+          (x IN {p | prime p /\ p <= n}) [76]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [IN_ELIM_THM]),2,4,12,75;
+      {p | p IN 1..n /\ prime p} = {p | prime p /\ p <= n} [77]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC
+  [EXTENSION; IN_NUMSEG; ARITH_RULE (parse_term "1 <= n <=> ~(n = 0)")]),2,4,12,76;
+      CARD {p | p IN 1..n /\ prime p} = CARD {p | prime p /\ p <= n} [78]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (AP_TERM_TAC),2,4,12,77;
+      (real_of_num (CARD {p | p IN 1..n /\ prime p})) =
+      (real_of_num (CARD {p | prime p /\ p <= n})) [79]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (AP_TERM_TAC),2,4,12,78;
+      real_mul (real_of_num (CARD {p | p IN 1..n /\ prime p})) =
+      real_mul (real_of_num (CARD {p | prime p /\ p <= n})) [80]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (AP_TERM_TAC),2,4,12,79;
+      real_mul (real_of_num (CARD {p | p IN 1..n /\ prime p}))
+      (log (real_of_num n)) =
+      real_mul (real_of_num (CARD {p | prime p /\ p <= n}))
+      (log (real_of_num n)) [81]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (AP_THM_TAC),2,4,12,80;
+      real_le
+      (real_mul (real_of_num (CARD {p | p IN 1..n /\ prime p}))
+      (log (real_of_num n)))
+      (real_mul (real_of_num (CARD {p | prime p /\ p <= n}))
+      (log (real_of_num n))) [82]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC REAL_EQ_IMP_LE),2,4,12,81;
+      real_le
+      (sum {p | p IN 1..n /\ prime p} (\p. log (real_of_num n)))
+      (real_mul (real_of_num (CARD {p | prime p /\ p <= n}))
+      (log (real_of_num n))) [83]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (SIMP_TAC [SUM_CONST; FINITE_RESTRICT; FINITE_NUMSEG]),2,4,12,82;
+      real_le
+      (sum {p | p IN 1..n /\ prime p} (\p. log (real_of_num n)))
+      (real_mul (log (real_of_num n))
+      (real_of_num (CARD {p | prime p /\ p <= n}))) [84]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ONCE_REWRITE_TAC [REAL_MUL_SYM]),2,4,12,83;
+      real_le
+      (sum {p | p IN 1..n /\ prime p}
+      (\x. log (real_pow (real_of_num x) (a x))))
+      (sum {p | p IN 1..n /\ prime p} (\p. log (real_of_num n))) /\
+      real_le
+      (sum {p | p IN 1..n /\ prime p} (\p. log (real_of_num n)))
+      (real_mul (log (real_of_num n))
+      (real_of_num (CARD {p | prime p /\ p <= n}))) [85]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (CONJ_TAC),2,4,12,74,84;
+      real_le
+      (sum {p | p IN 1..n /\ prime p}
+      (\x. log (real_pow (real_of_num x) (a x))))
+      (real_mul (log (real_of_num n))
+      (real_of_num (CARD {p | prime p /\ p <= n}))) [86]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (TRANS_TAC REAL_LE_TRANS
+  (parse_term "sum {p | p IN 1..n /\\ prime p} (\\p. log(&n))")),2,4,12,85;
+      real_le
+      (sum {p | p IN 1..n /\ prime p}
+      (\x. log (real_of_num (x EXP a x))))
+      (real_mul (log (real_of_num n))
+      (real_of_num (CARD {p | prime p /\ p <= n}))) [87]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [GSYM REAL_OF_NUM_POW]),2,4,12,86;
+      real_le
+      (log
+      (real_of_num (nproduct {p | p IN 1..n /\ prime p} (\p. p EXP a p))))
+      (real_mul (log (real_of_num n))
+      (real_of_num (CARD {p | prime p /\ p <= n}))) [88] by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (SIMP_TAC
+  [LOG_PRODUCT;
+  LE_1;
+  EXP_EQ_0;
+  PRIME_IMP_NZ;
+  FINITE_RESTRICT;
+  REAL_OF_NUM_NPRODUCT;
+  FINITE_NUMSEG;
+  REAL_OF_NUM_LT;
+  FORALL_IN_GSPEC]),2,4,12,87;
+      real_le (log (real_of_num (LCM (1..n))))
+      (log
+      (real_of_num (nproduct {p | p IN 1..n /\ prime p} (\p. p EXP a p)))) /\
+      real_le
+      (log
+      (real_of_num (nproduct {p | p IN 1..n /\ prime p} (\p. p EXP a p))))
+      (real_mul (log (real_of_num n))
+      (real_of_num (CARD {p | prime p /\ p <= n}))) [89]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (CONJ_TAC),2,4,12,62,88;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (TRANS_TAC REAL_LE_TRANS
+  (parse_term
+     "log(&(nproduct {p | p IN 1..n /\\ prime p} (\\p. p EXP (a p))))")),2,4,12,89;
+  qed by MIZ3_HOL_BRANCHES [""; ""] 2 (SUBGOAL_THEN (parse_term "!p. prime p ==> floor(log(&n) / log(&p)) = &(a p)")
+  ASSUME_TAC),2,4,5,11;
+qed
+  by MIZ3_HOL_BRANCHES [""] 1 (ABBREV_TAC (parse_term "a = \\p. @k. floor(log(&n) / log(&p)) = &k")),2,3;
+|miz}));;
 
-let LCM_BOUND = prove
+let LCM_BOUND = Miz3_inline.prove
  (`!e. &0 < e
        ==> eventually (\n. &(LCM(1..n)) < exp((&1 + e) * &n)) sequentially`,
-  REPEAT STRIP_TAC THEN MP_TAC PNT THEN
-  REWRITE_TAC[REALLIM_SEQUENTIALLY; EVENTUALLY_SEQUENTIALLY] THEN
-  DISCH_THEN(MP_TAC o SPEC `e:real`) THEN ASM_REWRITE_TAC[] THEN
-  DISCH_THEN(X_CHOOSE_TAC `N:num`) THEN EXISTS_TAC `N + 1` THEN
-  X_GEN_TAC `n:num` THEN DISCH_TAC THEN
-  FIRST_X_ASSUM(MP_TAC o SPEC `n:num`) THEN
-  ANTS_TAC THENL [ASM_ARITH_TAC; ALL_TAC] THEN DISCH_TAC THEN
-  W(MP_TAC o PART_MATCH (rand o rand) LOG_MONO_LT o snd) THEN
-  SIMP_TAC[REAL_EXP_POS_LT; REAL_OF_NUM_LT; LCM_NONZERO; LE_1; LOG_EXP] THEN
-  DISCH_THEN(SUBST1_TAC o SYM) THEN
-  TRANS_TAC REAL_LET_TRANS `log(&n) * &(CARD {p | prime p /\ p <= n})` THEN
-  CONJ_TAC THENL [MATCH_MP_TAC LOG_LCM_BOUND THEN ASM_ARITH_TAC; ALL_TAC] THEN
-  SUBGOAL_THEN `&0 < &n` ASSUME_TAC THENL
-   [REWRITE_TAC[REAL_OF_NUM_LT] THEN ASM_ARITH_TAC; ALL_TAC] THEN
-  ASM_SIMP_TAC[GSYM REAL_LT_LDIV_EQ] THEN FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP
-   (REAL_ARITH `abs(x - &1) < e ==> y = x ==> y < &1 + e`)) THEN
-  REWRITE_TAC[real_div; REAL_INV_MUL; REAL_INV_INV; REAL_MUL_AC]);;
+  ("@binding:Examples/apery.ml:300:4:LCM_BOUND:0", {miz|!e. (&0 < e
+==> eventually (\n. &(LCM (1..n)) < exp ((&1 + e) * &n)) sequentially)
+proof
+  let e be real;
+  assume &0 < e [hyp];
+  (exists N.
+       forall n.
+           N <= n
+           ==> abs
+               (&(CARD {p | prime p /\ p <= n}) / (&n / log (&n)) - &1) <
+               e)
+  ==> (exists N.
+           forall n. N <= n ==> &(LCM (1..n)) < exp ((&1 + e) * &n)) [sufficient4]
+  proof
+    assume exists N.
+        forall n.
+            N <= n
+            ==> abs
+                (&(CARD {p | prime p /\ p <= n}) / (&n / log (&n)) - &1) <
+                e [given];
+    consider N such that forall n.
+        N <= n
+        ==> abs (&(CARD {p | prime p /\ p <= n}) / (&n / log (&n)) - &1) <
+            e [given_fact] by MESON_TAC, given;
+    take N + 1;
+    let n be num;
+    assume N + 1 <= n [hyp2];
+    N <= n
+    ==> abs (&(CARD {p | prime p /\ p <= n}) / (&n / log (&n)) - &1) < e [fact] by SPEC `n:num`, given_fact;
+    N <= n [first] by ASM_ARITH_TAC, hyp2;
+    abs (&(CARD {p | prime p /\ p <= n}) / (&n / log (&n)) - &1) < e
+    ==> &(LCM (1..n)) < exp ((&1 + e) * &n) [second]
+    proof
+      assume abs (&(CARD {p | prime p /\ p <= n}) / (&n / log (&n)) - &1) < e [hyp3];
+      log (&(LCM (1..n))) <= log (&n) * &(CARD {p | prime p /\ p <= n}) /\
+      log (&n) * &(CARD {p | prime p /\ p <= n}) < (&1 + e) * &n [sufficient9]
+      proof
+        thus log (&(LCM (1..n))) <= log (&n) * &(CARD {p | prime p /\ p <= n})
+        proof
+          ~(n = 0) [sufficient12] by ASM_ARITH_TAC, hyp2;
+        qed by MATCH_MP_TAC LOG_LCM_BOUND, sufficient12;
+        thus log (&n) * &(CARD {p | prime p /\ p <= n}) < (&1 + e) * &n
+        proof
+          &0 < &n [fact2] by (REWRITE_TAC [REAL_OF_NUM_LT] THEN ASM_ARITH_TAC), hyp, hyp2, hyp3;
+          (log (&n) * &(CARD {p | prime p /\ p <= n})) / &n =
+          &(CARD {p | prime p /\ p <= n}) / (&n / log (&n)) [sufficient11] by REWRITE_TAC [real_div; REAL_INV_MUL; REAL_INV_INV; REAL_MUL_AC];
+          (log (&n) * &(CARD {p | prime p /\ p <= n})) / &n < &1 + e [sufficient10] by FIRST_X_ASSUM
+            ((o) MATCH_MP_TAC
+               (MATCH_MP
+                  (REAL_ARITH `abs(x - &1) < e ==> y = x ==> y < &1 + e`))), hyp, hyp2, hyp3, fact2, sufficient11;
+        qed by ASM_SIMP_TAC [GSYM REAL_LT_LDIV_EQ], hyp, hyp2, hyp3, fact2, sufficient10;
+      end;
+      log (&(LCM (1..n))) < (&1 + e) * &n [sufficient8] by TRANS_TAC REAL_LET_TRANS
+        `log(&n) * &(CARD {p | prime p /\ p <= n})`, hyp, hyp2, hyp3, sufficient9;
+      (log (&(LCM (1..n))) < (&1 + e) * &n <=>
+       &(LCM (1..n)) < exp ((&1 + e) * &n))
+      ==> &(LCM (1..n)) < exp ((&1 + e) * &n) [sufficient7] by DISCH_THEN ((o) SUBST1_TAC SYM), hyp, hyp2, hyp3, sufficient8;
+      (&0 < &(LCM (1..n)) /\ &0 < exp ((&1 + e) * &n)
+       ==> (log (&(LCM (1..n))) < log (exp ((&1 + e) * &n)) <=>
+            &(LCM (1..n)) < exp ((&1 + e) * &n)))
+      ==> &(LCM (1..n)) < exp ((&1 + e) * &n) [sufficient6] by SIMP_TAC [REAL_EXP_POS_LT; REAL_OF_NUM_LT; LCM_NONZERO; LE_1; LOG_EXP], hyp, hyp2, hyp3, sufficient7;
+    qed by W ((o) ((o) MP_TAC (PART_MATCH ((o) rand rand) LOG_MONO_LT)) snd), hyp, hyp2, hyp3, sufficient6;
+    (N <= n
+     ==> abs (&(CARD {p | prime p /\ p <= n}) / (&n / log (&n)) - &1) < e)
+    ==> &(LCM (1..n)) < exp ((&1 + e) * &n) [sufficient5] by ANTS_TAC, hyp, hyp2, first, second;
+  qed by MATCH_MP_TAC, sufficient5, fact;
+  (&0 < e
+   ==> (exists N.
+            forall n.
+                N <= n
+                ==> abs
+                    (&(CARD {p | prime p /\ p <= n}) / (&n / log (&n)) -
+                     &1) <
+                    e))
+  ==> (exists N.
+           forall n. N <= n ==> &(LCM (1..n)) < exp ((&1 + e) * &n)) [sufficient3] by ASM_REWRITE_TAC [], hyp, sufficient4;
+  (forall e.
+       &0 < e
+       ==> (exists N.
+                forall n.
+                    N <= n
+                    ==> abs
+                        (&(CARD {p | prime p /\ p <= n}) /
+                         (&n / log (&n)) -
+                         &1) <
+                        e))
+  ==> (exists N.
+           forall n. N <= n ==> &(LCM (1..n)) < exp ((&1 + e) * &n)) [sufficient2] by DISCH_THEN ((o) MP_TAC (SPEC `e:real`)), hyp, sufficient3;
+  ((\n. &(CARD {p | prime p /\ p <= n}) / (&n / log (&n))) ---> &1)
+  sequentially
+  ==> eventually (\n. &(LCM (1..n)) < exp ((&1 + e) * &n)) sequentially [sufficient] by REWRITE_TAC [REALLIM_SEQUENTIALLY; EVENTUALLY_SEQUENTIALLY], sufficient2;
+qed by MP_TAC PNT, hyp, sufficient;
+|miz}));;
 
-let LCM_BOUND_SIMPLE = prove
+let LCM_BOUND_SIMPLE = Miz3_inline.prove
  (`?N. !n. N <= n ==> LCM(1..n) < 3 EXP n`,
-  MP_TAC(SPEC `&1 / &16` LCM_BOUND) THEN CONV_TAC REAL_RAT_REDUCE_CONV THEN
-  REWRITE_TAC[EVENTUALLY_SEQUENTIALLY] THEN
-  MATCH_MP_TAC MONO_EXISTS THEN GEN_TAC THEN
-  MATCH_MP_TAC MONO_FORALL THEN GEN_TAC THEN
-  MATCH_MP_TAC MONO_IMP THEN REWRITE_TAC[GSYM REAL_OF_NUM_LT] THEN
-  MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ_ALT] REAL_LTE_TRANS) THEN
-  TRANS_TAC REAL_LE_TRANS `exp(log(&3) * &n)` THEN CONJ_TAC THENL
-   [REWRITE_TAC[REAL_EXP_MONO_LE] THEN
-    MATCH_MP_TAC REAL_LE_RMUL THEN REWRITE_TAC[REAL_POS] THEN
-    ONCE_REWRITE_TAC[GSYM REAL_EXP_MONO_LE] THEN
-    SIMP_TAC[EXP_LOG; REAL_OF_NUM_LT; ARITH] THEN
-    MP_TAC(ISPECL [`8`; `Cx(&17 / &16)`] TAYLOR_CEXP) THEN
-    SIMP_TAC[RE_CX; REAL_ABS_NUM; GSYM CX_EXP; GSYM CX_DIV; GSYM CX_SUB;
-             COMPLEX_POW_ONE; COMPLEX_NORM_CX] THEN
-    CONV_TAC(ONCE_DEPTH_CONV EXPAND_VSUM_CONV) THEN
-    REWRITE_TAC[GSYM CX_ADD; GSYM CX_SUB; GSYM CX_DIV; GSYM CX_POW;
-                COMPLEX_NORM_CX] THEN
-    CONV_TAC NUM_REDUCE_CONV THEN CONV_TAC REAL_RAT_REDUCE_CONV THEN
-    ONCE_REWRITE_TAC[REAL_MUL_SYM] THEN REAL_ARITH_TAC;
-    ONCE_REWRITE_TAC[REAL_MUL_SYM] THEN REWRITE_TAC[REAL_EXP_N] THEN
-    SIMP_TAC[EXP_LOG; REAL_OF_NUM_LT; ARITH; GSYM REAL_OF_NUM_POW] THEN
-    REWRITE_TAC[REAL_LE_REFL]]);;
+  ("@binding:Examples/apery.ml:321:4:LCM_BOUND_SIMPLE:0", {miz|exists N. forall n. N <= n ==> LCM (1..n) < 3 EXP n
+proof
+  forall N.
+      (forall n. N <= n ==> &(LCM (1..n)) < exp (&17 / &16 * &n))
+      ==> (forall n. N <= n ==> LCM (1..n) < 3 EXP n) [sufficient4]
+  proof
+    let N be num;
+    forall n.
+        (N <= n ==> &(LCM (1..n)) < exp (&17 / &16 * &n))
+        ==> N <= n
+        ==> LCM (1..n) < 3 EXP n [sufficient5]
+    proof
+      let n be num;
+      exp (&17 / &16 * &n) <= exp (log (&3) * &n) /\
+      exp (log (&3) * &n) <= &(3 EXP n) [sufficient9]
+      proof
+        thus exp (&17 / &16 * &n) <= exp (log (&3) * &n)
+        proof
+          abs (exp (&17 / &16) - &501092005612801 / &173173081374720) <=
+          exp (&17 / &16) * &118587876497 / &2770769301995520
+          ==> exp (&17 / &16) <= &3 [sufficient22] by (ONCE_REWRITE_TAC [REAL_MUL_SYM] THEN REAL_ARITH_TAC);
+          abs
+          (exp (&17 / &16) -
+           ((&17 / &16) pow 0 / &1 +
+            (&17 / &16) pow 1 / &1 +
+            (&17 / &16) pow 2 / &2 +
+            (&17 / &16) pow 3 / &6 +
+            (&17 / &16) pow 4 / &24 +
+            (&17 / &16) pow 5 / &120 +
+            (&17 / &16) pow 6 / &720 +
+            (&17 / &16) pow 7 / &5040 +
+            (&17 / &16) pow 8 / &40320)) <=
+          exp (abs (&17 / &16)) * abs (&17 / &16) pow 9 / &40320
+          ==> exp (&17 / &16) <= &3 [sufficient21] by CONV_TAC REAL_RAT_REDUCE_CONV, sufficient22;
+          abs
+          (exp (&17 / &16) -
+           ((&17 / &16) pow 0 / &(FACT 0) +
+            (&17 / &16) pow 1 / &(FACT 1) +
+            (&17 / &16) pow 2 / &(FACT 2) +
+            (&17 / &16) pow 3 / &(FACT 3) +
+            (&17 / &16) pow 4 / &(FACT 4) +
+            (&17 / &16) pow 5 / &(FACT 5) +
+            (&17 / &16) pow 6 / &(FACT 6) +
+            (&17 / &16) pow 7 / &(FACT 7) +
+            (&17 / &16) pow 8 / &(FACT 8))) <=
+          exp (abs (&17 / &16)) * abs (&17 / &16) pow (8 + 1) / &(FACT 8)
+          ==> exp (&17 / &16) <= &3 [sufficient20] by CONV_TAC NUM_REDUCE_CONV, sufficient21;
+          norm
+          (Cx (exp (&17 / &16)) -
+           (Cx (&17 / &16) pow 0 / Cx (&(FACT 0)) +
+            Cx (&17 / &16) pow 1 / Cx (&(FACT 1)) +
+            Cx (&17 / &16) pow 2 / Cx (&(FACT 2)) +
+            Cx (&17 / &16) pow 3 / Cx (&(FACT 3)) +
+            Cx (&17 / &16) pow 4 / Cx (&(FACT 4)) +
+            Cx (&17 / &16) pow 5 / Cx (&(FACT 5)) +
+            Cx (&17 / &16) pow 6 / Cx (&(FACT 6)) +
+            Cx (&17 / &16) pow 7 / Cx (&(FACT 7)) +
+            Cx (&17 / &16) pow 8 / Cx (&(FACT 8)))) <=
+          exp (abs (&17 / &16)) * abs (&17 / &16) pow (8 + 1) / &(FACT 8)
+          ==> exp (&17 / &16) <= &3 [sufficient19] by REWRITE_TAC
+            [GSYM CX_ADD; GSYM CX_SUB; GSYM CX_DIV; GSYM CX_POW; COMPLEX_NORM_CX], sufficient20;
+          norm
+          (Cx (exp (&17 / &16)) -
+           vsum (0..8) (\k. Cx (&17 / &16) pow k / Cx (&(FACT k)))) <=
+          exp (abs (&17 / &16)) * abs (&17 / &16) pow (8 + 1) / &(FACT 8)
+          ==> exp (&17 / &16) <= &3 [sufficient18] by CONV_TAC (ONCE_DEPTH_CONV EXPAND_VSUM_CONV), sufficient19;
+          norm
+          (cexp (Cx (&17 / &16)) -
+           vsum (0..8) (\k. Cx (&17 / &16) pow k / Cx (&(FACT k)))) <=
+          exp (abs (Re (Cx (&17 / &16)))) *
+          norm (Cx (&17 / &16)) pow (8 + 1) / &(FACT 8)
+          ==> exp (&17 / &16) <= &3 [sufficient17] by SIMP_TAC
+            [RE_CX;
+            REAL_ABS_NUM;
+            GSYM CX_EXP;
+            GSYM CX_DIV;
+            GSYM CX_SUB;
+            COMPLEX_POW_ONE;
+            COMPLEX_NORM_CX], sufficient18;
+          exp (&17 / &16) <= &3 [sufficient16] by MP_TAC (ISPECL [`8`; `Cx(&17 / &16)`] TAYLOR_CEXP), sufficient17;
+          exp (&17 / &16) <= exp (log (&3)) [sufficient15] by SIMP_TAC [EXP_LOG; REAL_OF_NUM_LT; ARITH], sufficient16;
+          &17 / &16 <= log (&3) [sufficient14] by ONCE_REWRITE_TAC [GSYM REAL_EXP_MONO_LE], sufficient15;
+          &17 / &16 <= log (&3) /\ &0 <= &n [sufficient13] by REWRITE_TAC [REAL_POS], sufficient14;
+          &17 / &16 * &n <= log (&3) * &n [sufficient12] by MATCH_MP_TAC REAL_LE_RMUL, sufficient13;
+        qed by REWRITE_TAC [REAL_EXP_MONO_LE], sufficient12;
+        thus exp (log (&3) * &n) <= &(3 EXP n)
+        proof
+          exp (log (&3)) pow n <= &(3 EXP n) [sufficient11] by (SIMP_TAC [EXP_LOG; REAL_OF_NUM_LT; ARITH; GSYM REAL_OF_NUM_POW] THEN REWRITE_TAC [REAL_LE_REFL]);
+          exp (&n * log (&3)) <= &(3 EXP n) [sufficient10] by REWRITE_TAC [REAL_EXP_N], sufficient11;
+        qed by ONCE_REWRITE_TAC [REAL_MUL_SYM], sufficient10;
+      end;
+      exp (&17 / &16 * &n) <= &(3 EXP n) [sufficient8] by TRANS_TAC REAL_LE_TRANS `exp(log(&3) * &n)`, sufficient9;
+      &(LCM (1..n)) < exp (&17 / &16 * &n) ==> &(LCM (1..n)) < &(3 EXP n) [sufficient7] by MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ_ALT] REAL_LTE_TRANS), sufficient8;
+      (N <= n ==> N <= n) /\
+      (&(LCM (1..n)) < exp (&17 / &16 * &n) ==> LCM (1..n) < 3 EXP n) [sufficient6] by REWRITE_TAC [GSYM REAL_OF_NUM_LT], sufficient7;
+    qed by MATCH_MP_TAC MONO_IMP, sufficient6;
+  qed by MATCH_MP_TAC MONO_FORALL, sufficient5;
+  (exists N. forall n. N <= n ==> &(LCM (1..n)) < exp (&17 / &16 * &n))
+  ==> (exists N. forall n. N <= n ==> LCM (1..n) < 3 EXP n) [sufficient3] by MATCH_MP_TAC MONO_EXISTS, sufficient4;
+  eventually (\n. &(LCM (1..n)) < exp (&17 / &16 * &n)) sequentially
+  ==> (exists N. forall n. N <= n ==> LCM (1..n) < 3 EXP n) [sufficient2] by REWRITE_TAC [EVENTUALLY_SEQUENTIALLY], sufficient3;
+  (&0 < &1 / &16
+   ==> eventually (\n. &(LCM (1..n)) < exp ((&1 + &1 / &16) * &n))
+       sequentially)
+  ==> (exists N. forall n. N <= n ==> LCM (1..n) < 3 EXP n) [sufficient] by CONV_TAC REAL_RAT_REDUCE_CONV, sufficient2;
+qed by MP_TAC (SPEC `&1 / &16` LCM_BOUND), sufficient;
+|miz}));;
 
 (* ========================================================================= *)
 (* *** Part 1: b^n / a^n ---> zeta(3)                                        *)
 (* ========================================================================= *)
 
-let CC_EQ_0 = prove
+let CC_EQ_0 = Miz3_inline.prove
  (`!n k. cc n k = &0 <=> n + 1 <= k`,
-  REWRITE_TAC[cc; BINOM_EQ_0; REAL_ENTIRE; REAL_POW_EQ_0; REAL_OF_NUM_EQ;
-              ARITH_EQ] THEN
-  ARITH_TAC);;
+  ("@binding:Examples/apery.ml:350:4:CC_EQ_0:0", {miz|forall n k. cc n k = &0 <=> n + 1 <= k by (REWRITE_TAC
+  [cc; BINOM_EQ_0; REAL_ENTIRE; REAL_POW_EQ_0; REAL_OF_NUM_EQ; ARITH_EQ] THEN ARITH_TAC);
+|miz}));;
 
-let CC_POS_LT = prove
+let CC_POS_LT = Miz3_inline.prove
  (`!n k. k <= n ==> &0 < cc n k`,
-  REPEAT STRIP_TAC THEN REWRITE_TAC[REAL_LT_LE] THEN
-  CONV_TAC(ONCE_DEPTH_CONV SYM_CONV) THEN REWRITE_TAC[CC_EQ_0] THEN
-  CONJ_TAC THENL [REWRITE_TAC[cc]; ASM_ARITH_TAC] THEN
-  SIMP_TAC[REAL_POS; REAL_POW_LE; REAL_LE_MUL]);;
+  ("@binding:Examples/apery.ml:356:4:CC_POS_LT:0", {miz|forall n k. k <= n ==> &0 < cc n k
+proof
+  let n k be num;
+  assume k <= n [hyp];
+  &0 <= cc n k /\ ~(n + 1 <= k) [sufficient3]
+  proof
+    thus &0 <= cc n k by (REWRITE_TAC [cc] THEN SIMP_TAC [REAL_POS; REAL_POW_LE; REAL_LE_MUL]), hyp;
+    thus ~(n + 1 <= k) by ASM_ARITH_TAC, hyp;
+  end;
+  &0 <= cc n k /\ ~(cc n k = &0) [sufficient2] by REWRITE_TAC [CC_EQ_0], sufficient3;
+  &0 <= cc n k /\ ~(&0 = cc n k) [sufficient] by CONV_TAC (ONCE_DEPTH_CONV SYM_CONV), hyp, sufficient2;
+qed by REWRITE_TAC [REAL_LT_LE], sufficient;
+|miz}));;
 
-let AA_POS_LT = prove
+let AA_POS_LT = Miz3_inline.prove
  (`!n. &0 < aa n`,
-  GEN_TAC THEN REWRITE_TAC[aa] THEN MATCH_MP_TAC SUM_POS_LT THEN
-  SIMP_TAC[FINITE_NUMSEG; IN_NUMSEG; REAL_LT_IMP_LE; CC_POS_LT] THEN
-  EXISTS_TAC `0` THEN SIMP_TAC[LE_0; CC_POS_LT]);;
+  ("@binding:Examples/apery.ml:363:4:AA_POS_LT:0", {miz|forall n. &0 < aa n
+proof
+  let n be num;
+  exists x. (0 <= x /\ x <= n) /\ &0 < cc n x [sufficient3]
+  proof
+    take 0;
+  qed by SIMP_TAC [LE_0; CC_POS_LT];
+  FINITE (0..n) /\
+  (forall x. x IN 0..n ==> &0 <= (\k. cc n k) x) /\
+  (exists x. x IN 0..n /\ &0 < (\k. cc n k) x) [sufficient2] by SIMP_TAC [FINITE_NUMSEG; IN_NUMSEG; REAL_LT_IMP_LE; CC_POS_LT], sufficient3;
+  &0 < sum (0..n) (\k. cc n k) [sufficient] by MATCH_MP_TAC SUM_POS_LT, sufficient2;
+qed by REWRITE_TAC [aa], sufficient;
+|miz}));;
 
-let AA_NONZERO = prove
+let AA_NONZERO = Miz3_inline.prove
  (`!n. ~(aa n = &0)`,
-  SIMP_TAC[REAL_LT_IMP_NZ; AA_POS_LT]);;
+  ("@binding:Examples/apery.ml:369:4:AA_NONZERO:0", {miz|forall n. ~(aa n = &0) by SIMP_TAC [REAL_LT_IMP_NZ; AA_POS_LT];
+|miz}));;
 
 (* The summand's real part (k >= 1 so the cpow base is nonzero). *)
-let RE_SUMMAND = prove
+let RE_SUMMAND = Miz3_inline.prove
  (`!k. 1 <= k ==> Re(Cx(&1) / Cx(&k) cpow Cx(&3)) = &1 / &k pow 3`,
-  REPEAT STRIP_TAC THEN REWRITE_TAC[CPOW_N] THEN
-  COND_CASES_TAC THENL
-   [FIRST_X_ASSUM(MP_TAC o REWRITE_RULE[CX_INJ; REAL_OF_NUM_EQ]) THEN
-    ASM_ARITH_TAC;
-    REWRITE_TAC[GSYM CX_POW; GSYM CX_DIV; RE_CX]]);;
+  ("@binding:Examples/apery.ml:374:4:RE_SUMMAND:0", {miz|!k. (1 <= k ==> Re (Cx (&1) / Cx (&k) cpow Cx (&3)) = &1 / &k pow 3)
+proof
+  let k be num;
+  assume 1 <= k [hyp];
+  Re (Cx (&1) / (if Cx (&k) = Cx (&0) then Cx (&0) else Cx (&k) pow 3)) =
+  &1 / &k pow 3 [sufficient]
+  proof
+    cases;
+    suppose Cx (&k) = Cx (&0) [case_hyp];
+      k = 0 [fact] by REWRITE_RULE [CX_INJ; REAL_OF_NUM_EQ], case_hyp;
+      k = 0 ==> Re (Cx (&1) / Cx (&0)) = &1 / &k pow 3 [sufficient2] by ASM_ARITH_TAC, hyp;
+      Re (Cx (&1) / Cx (&0)) = &1 / &k pow 3 [reduced] by MATCH_MP_TAC, sufficient2, fact;
+    qed by REWRITE_TAC, case_hyp, reduced;
+    suppose ~(Cx (&k) = Cx (&0)) [case_hyp2];
+    qed by (ASM_REWRITE_TAC [] THEN REWRITE_TAC [GSYM CX_POW; GSYM CX_DIV; RE_CX]), hyp, case_hyp2;
+  end;
+qed by REWRITE_TAC [CPOW_N], sufficient;
+|miz}));;
 
 (* Take real parts of the complex zeta series at s = 3. *)
-let ZZ_SUMS = prove
+let ZZ_SUMS = Miz3_inline.prove
  (`((\k. &1 / &k pow 3) real_sums ZETA(&3)) (from 1)`,
-  MATCH_MP_TAC REAL_SUMS_EQ THEN
-  EXISTS_TAC `\k. Re(Cx(&1) / Cx(&k) cpow Cx(&3))` THEN CONJ_TAC THENL
-   [SIMP_TAC[IN_FROM; RE_SUMMAND];
-    MP_TAC(SPEC `Cx(&3)` ZETA_CONVERGES) THEN
-    REWRITE_TAC[REAL_ARITH `&1 < &3`; RE_CX] THEN
-    DISCH_THEN(MP_TAC o MATCH_MP REAL_SUMS_RE) THEN
-    REWRITE_TAC[ZETA; o_DEF]]);;
+  ("@binding:Examples/apery.ml:383:4:ZZ_SUMS:0", {miz|(((((real_sums) :(num->real)->real->(num->bool)->bool)
+   (\(k :num).
+    (((real_div :real->real->real)
+      ((real_of_num :num->real)
+       ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+     (((real_pow :real->num->real) ((real_of_num :num->real) (k :num)))
+      ((NUMERAL :num->num)
+       ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num))))))))
+  ((ZETA :real->real)
+   ((real_of_num :num->real)
+    ((NUMERAL :num->num)
+     ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num)))))))
+ ((from :num->num->bool)
+  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+proof
+  (((?) :((num->real)->bool)->bool)
+   (\(f :num->real).
+    ((((/\) :bool->bool->bool)
+      (((!) :(num->bool)->bool)
+       (\(x :num).
+        ((((==>) :bool->bool->bool)
+          ((((IN) :num->(num->bool)->bool) (x :num))
+           ((from :num->num->bool)
+            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
+         ((((=) :real->real->bool) ((f :num->real) (x :num)))
+          ((\(k :num).
+            (((real_div :real->real->real)
+              ((real_of_num :num->real)
+               ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+             (((real_pow :real->num->real)
+               ((real_of_num :num->real) (k :num)))
+              ((NUMERAL :num->num)
+               ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num)))))))
+           (x :num)))))))
+     (((((real_sums) :(num->real)->real->(num->bool)->bool)
+        (f :num->real))
+       ((ZETA :real->real)
+        ((real_of_num :num->real)
+         ((NUMERAL :num->num)
+          ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num)))))))
+      ((from :num->num->bool)
+       ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))) [sufficient]
+  proof
+    take \k. Re (Cx (&1) / Cx (&k) cpow Cx (&3));
+    thus (((!) :(num->bool)->bool)
+     (\(x :num).
+      ((((==>) :bool->bool->bool)
+        ((((IN) :num->(num->bool)->bool) (x :num))
+         ((from :num->num->bool)
+          ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
+       ((((=) :real->real->bool)
+         ((\(k :num).
+           ((Re :real^2->real)
+            (((complex_div :real^2->real^2->real^2)
+              ((Cx :real->real^2)
+               ((real_of_num :num->real)
+                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
+             ((((cpow) :real^2->real^2->real^2)
+               ((Cx :real->real^2) ((real_of_num :num->real) (k :num))))
+              ((Cx :real->real^2)
+               ((real_of_num :num->real)
+                ((NUMERAL :num->num)
+                 ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num))))))))))
+          (x :num)))
+        ((\(k :num).
+          (((real_div :real->real->real)
+            ((real_of_num :num->real)
+             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+           (((real_pow :real->num->real)
+             ((real_of_num :num->real) (k :num)))
+            ((NUMERAL :num->num)
+             ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num))))))) (x :num)))))) by SIMP_TAC [IN_FROM; RE_SUMMAND];
+    thus (((((real_sums) :(num->real)->real->(num->bool)->bool)
+       (\(k :num).
+        ((Re :real^2->real)
+         (((complex_div :real^2->real^2->real^2)
+           ((Cx :real->real^2)
+            ((real_of_num :num->real)
+             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
+          ((((cpow) :real^2->real^2->real^2)
+            ((Cx :real->real^2) ((real_of_num :num->real) (k :num))))
+           ((Cx :real->real^2)
+            ((real_of_num :num->real)
+             ((NUMERAL :num->num)
+              ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num)))))))))))
+      ((ZETA :real->real)
+       ((real_of_num :num->real)
+        ((NUMERAL :num->num)
+         ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num)))))))
+     ((from :num->num->bool)
+      ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+    proof
+      ((((==>) :bool->bool->bool)
+        (((((sums) :(num->real^2)->real^2->(num->bool)->bool)
+           (\(n :num).
+            (((complex_div :real^2->real^2->real^2)
+              ((Cx :real->real^2)
+               ((real_of_num :num->real)
+                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
+             ((((cpow) :real^2->real^2->real^2)
+               ((Cx :real->real^2) ((real_of_num :num->real) (n :num))))
+              ((Cx :real->real^2)
+               ((real_of_num :num->real)
+                ((NUMERAL :num->num)
+                 ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num))))))))))
+          ((zeta :real^2->real^2)
+           ((Cx :real->real^2)
+            ((real_of_num :num->real)
+             ((NUMERAL :num->num)
+              ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num))))))))
+         ((from :num->num->bool)
+          ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
+       (((((real_sums) :(num->real)->real->(num->bool)->bool)
+          (\(k :num).
+           ((Re :real^2->real)
+            (((complex_div :real^2->real^2->real^2)
+              ((Cx :real->real^2)
+               ((real_of_num :num->real)
+                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
+             ((((cpow) :real^2->real^2->real^2)
+               ((Cx :real->real^2) ((real_of_num :num->real) (k :num))))
+              ((Cx :real->real^2)
+               ((real_of_num :num->real)
+                ((NUMERAL :num->num)
+                 ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num)))))))))))
+         ((ZETA :real->real)
+          ((real_of_num :num->real)
+           ((NUMERAL :num->num)
+            ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num)))))))
+        ((from :num->num->bool)
+         ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))) [sufficient3] by (DISCH_THEN ((o) MP_TAC (MATCH_MP REAL_SUMS_RE)) THEN REWRITE_TAC [ZETA; o_DEF]);
+      ((((==>) :bool->bool->bool)
+        ((((==>) :bool->bool->bool)
+          (((real_lt :real->real->bool)
+            ((real_of_num :num->real)
+             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+           ((Re :real^2->real)
+            ((Cx :real->real^2)
+             ((real_of_num :num->real)
+              ((NUMERAL :num->num)
+               ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num)))))))))
+         (((((sums) :(num->real^2)->real^2->(num->bool)->bool)
+            (\(n :num).
+             (((complex_div :real^2->real^2->real^2)
+               ((Cx :real->real^2)
+                ((real_of_num :num->real)
+                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
+              ((((cpow) :real^2->real^2->real^2)
+                ((Cx :real->real^2) ((real_of_num :num->real) (n :num))))
+               ((Cx :real->real^2)
+                ((real_of_num :num->real)
+                 ((NUMERAL :num->num)
+                  ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num))))))))))
+           ((zeta :real^2->real^2)
+            ((Cx :real->real^2)
+             ((real_of_num :num->real)
+              ((NUMERAL :num->num)
+               ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num))))))))
+          ((from :num->num->bool)
+           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
+       (((((real_sums) :(num->real)->real->(num->bool)->bool)
+          (\(k :num).
+           ((Re :real^2->real)
+            (((complex_div :real^2->real^2->real^2)
+              ((Cx :real->real^2)
+               ((real_of_num :num->real)
+                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
+             ((((cpow) :real^2->real^2->real^2)
+               ((Cx :real->real^2) ((real_of_num :num->real) (k :num))))
+              ((Cx :real->real^2)
+               ((real_of_num :num->real)
+                ((NUMERAL :num->num)
+                 ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num)))))))))))
+         ((ZETA :real->real)
+          ((real_of_num :num->real)
+           ((NUMERAL :num->num)
+            ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num)))))))
+        ((from :num->num->bool)
+         ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))) [sufficient2] by REWRITE_TAC [REAL_ARITH `&1 < &3`; RE_CX], sufficient3;
+    qed by MP_TAC (SPEC `Cx(&3)` ZETA_CONVERGES), sufficient2;
+  end;
+qed by MATCH_MP_TAC REAL_SUMS_EQ, sufficient;
+|miz}));;
 
-let ZZ_LIM = prove
+let ZZ_LIM = Miz3_inline.prove
  (`(zz ---> ZETA(&3)) sequentially`,
-  SUBGOAL_THEN `zz = \n. sum(from 1 INTER (0..n)) (\k. &1 / &k pow 3)`
-  SUBST1_TAC THENL
-   [REWRITE_TAC[FUN_EQ_THM; zz; FROM_INTER_NUMSEG];
-    MP_TAC ZZ_SUMS THEN REWRITE_TAC[real_sums]]);;
+  ("@binding:Examples/apery.ml:393:4:ZZ_LIM:0", {miz|(zz ---> ZETA (&3)) sequentially
+proof
+  ((((=) :(num->real)->(num->real)->bool) (zz :num->real))
+   (\(n :num).
+    (((sum :(num->bool)->(num->real)->real)
+      ((((INTER) :(num->bool)->(num->bool)->num->bool)
+        ((from :num->num->bool)
+         ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+       ((((..) :num->num->num->bool) ((NUMERAL :num->num) (_0 :num)))
+        (n :num))))
+     (\(k :num).
+      (((real_div :real->real->real)
+        ((real_of_num :num->real)
+         ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+       (((real_pow :real->num->real) ((real_of_num :num->real) (k :num)))
+        ((NUMERAL :num->num)
+         ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num)))))))))) [first] by REWRITE_TAC [FUN_EQ_THM; zz; FROM_INTER_NUMSEG];
+  (((((--->) :(num->real)->real->(num)net->bool)
+     (\(n :num).
+      (((sum :(num->bool)->(num->real)->real)
+        ((((INTER) :(num->bool)->(num->bool)->num->bool)
+          ((from :num->num->bool)
+           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+         ((((..) :num->num->num->bool) ((NUMERAL :num->num) (_0 :num)))
+          (n :num))))
+       (\(k :num).
+        (((real_div :real->real->real)
+          ((real_of_num :num->real)
+           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+         (((real_pow :real->num->real)
+           ((real_of_num :num->real) (k :num)))
+          ((NUMERAL :num->num)
+           ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num))))))))))
+    ((ZETA :real->real)
+     ((real_of_num :num->real)
+      ((NUMERAL :num->num)
+       ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num)))))))
+   (sequentially :(num)net)) [second] by (MP_TAC ZZ_SUMS THEN REWRITE_TAC [real_sums]);
+qed by SUBGOAL_THEN
+  (parse_term "zz = \\n. sum(from 1 INTER (0..n)) (\\k. &1 / &k pow 3)")
+  SUBST1_TAC, first, second;
+|miz}));;
 
-let ZETA3_POS = prove
+let ZETA3_POS = Miz3_inline.prove
  (`&0 < ZETA(&3)`,
-  MP_TAC(ISPECL [`\n. inv(&n pow 3)`; `from 1`; `{1}`]
-   REAL_PARTIAL_SUMS_LE_INFSUM_GEN) THEN
-  REWRITE_TAC[FINITE_SING; SING_SUBSET; SUM_SING; IN_FROM] THEN
-  REWRITE_TAC[LE_REFL; REAL_LE_INV_EQ; REAL_POS] THEN
-  SUBGOAL_THEN `((\n. inv(&n pow 3)) real_sums ZETA(&3)) (from 1)`
-  ASSUME_TAC THENL
-   [MP_TAC ZZ_LIM THEN
-    REWRITE_TAC[real_sums; REWRITE_RULE[GSYM FUN_EQ_THM; ETA_AX] zz;
-                FROM_INTER_NUMSEG; real_div; REAL_MUL_LID];
-    FIRST_ASSUM(ASSUME_TAC o MATCH_MP REAL_SUMS_SUMMABLE) THEN
-    FIRST_ASSUM(ASSUME_TAC o MATCH_MP REAL_INFSUM_UNIQUE) THEN
-    ASM_SIMP_TAC[REAL_POW_LE; REAL_POS] THEN ASM_REAL_ARITH_TAC]);;
+  ("@binding:Examples/apery.ml:400:4:ZETA3_POS:0", {miz|&0 < ZETA (&3)
+proof
+  (((((real_sums) :(num->real)->real->(num->bool)->bool)
+     (\(n :num).
+      ((real_inv :real->real)
+       (((real_pow :real->num->real) ((real_of_num :num->real) (n :num)))
+        ((NUMERAL :num->num)
+         ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num))))))))
+    ((ZETA :real->real)
+     ((real_of_num :num->real)
+      ((NUMERAL :num->num)
+       ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num)))))))
+   ((from :num->num->bool)
+    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))) [fact]
+  proof
+    ((((==>) :bool->bool->bool)
+      (((((--->) :(num->real)->real->(num)net->bool) (zz :num->real))
+        ((ZETA :real->real)
+         ((real_of_num :num->real)
+          ((NUMERAL :num->num)
+           ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num)))))))
+       (sequentially :(num)net)))
+     (((((real_sums) :(num->real)->real->(num->bool)->bool)
+        (\(n :num).
+         ((real_inv :real->real)
+          (((real_pow :real->num->real)
+            ((real_of_num :num->real) (n :num)))
+           ((NUMERAL :num->num)
+            ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num))))))))
+       ((ZETA :real->real)
+        ((real_of_num :num->real)
+         ((NUMERAL :num->num)
+          ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num)))))))
+      ((from :num->num->bool)
+       ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))) [sufficient4] by REWRITE_TAC
+      [real_sums;
+      REWRITE_RULE [GSYM FUN_EQ_THM; ETA_AX] zz;
+      FROM_INTER_NUMSEG;
+      real_div;
+      REAL_MUL_LID];
+  qed by MP_TAC ZZ_LIM, sufficient4;
+  (((real_summable :(num->bool)->(num->real)->bool)
+    ((from :num->num->bool)
+     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+   (\(n :num).
+    ((real_inv :real->real)
+     (((real_pow :real->num->real) ((real_of_num :num->real) (n :num)))
+      ((NUMERAL :num->num)
+       ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num)))))))) [fact2] by (FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP REAL_SUMS_SUMMABLE)) THEN FIRST_ASSUM ACCEPT_TAC), fact;
+  ((((=) :real->real->bool)
+    (((real_infsum :(num->bool)->(num->real)->real)
+      ((from :num->num->bool)
+       ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+     (\(n :num).
+      ((real_inv :real->real)
+       (((real_pow :real->num->real) ((real_of_num :num->real) (n :num)))
+        ((NUMERAL :num->num)
+         ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num)))))))))
+   ((ZETA :real->real)
+    ((real_of_num :num->real)
+     ((NUMERAL :num->num)
+      ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num))))))) [fact3] by (FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP REAL_INFSUM_UNIQUE)) THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2;
+  ((((==>) :bool->bool->bool)
+    ((((==>) :bool->bool->bool)
+      ((((/\) :bool->bool->bool)
+        (((!) :(num->bool)->bool)
+         (\(i :num).
+          ((((==>) :bool->bool->bool)
+            ((((<=) :num->num->bool)
+              ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+             (i :num)))
+           (((real_le :real->real->bool)
+             ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+            (((real_pow :real->num->real)
+              ((real_of_num :num->real) (i :num)))
+             ((NUMERAL :num->num)
+              ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num))))))))))
+       (((real_summable :(num->bool)->(num->real)->bool)
+         ((from :num->num->bool)
+          ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+        (\(n :num).
+         ((real_inv :real->real)
+          (((real_pow :real->num->real)
+            ((real_of_num :num->real) (n :num)))
+           ((NUMERAL :num->num)
+            ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num))))))))))
+     (((real_le :real->real->bool)
+       ((real_inv :real->real)
+        (((real_pow :real->num->real)
+          ((real_of_num :num->real)
+           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+         ((NUMERAL :num->num)
+          ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num)))))))
+      (((real_infsum :(num->bool)->(num->real)->real)
+        ((from :num->num->bool)
+         ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+       (\(n :num).
+        ((real_inv :real->real)
+         (((real_pow :real->num->real)
+           ((real_of_num :num->real) (n :num)))
+          ((NUMERAL :num->num)
+           ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num)))))))))))
+   (((real_lt :real->real->bool)
+     ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+    ((ZETA :real->real)
+     ((real_of_num :num->real)
+      ((NUMERAL :num->num)
+       ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num)))))))) [sufficient3] by (ASM_SIMP_TAC [REAL_POW_LE; REAL_POS] THEN ASM_REAL_ARITH_TAC), fact, fact2, fact3;
+  ((((==>) :bool->bool->bool)
+    ((((==>) :bool->bool->bool)
+      ((((/\) :bool->bool->bool)
+        ((((<=) :num->num->bool)
+          ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+         ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+       ((((/\) :bool->bool->bool)
+         (((!) :(num->bool)->bool)
+          (\(i :num).
+           ((((==>) :bool->bool->bool)
+             ((((<=) :num->num->bool)
+               ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+              (i :num)))
+            (((real_le :real->real->bool)
+              ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+             ((real_inv :real->real)
+              (((real_pow :real->num->real)
+                ((real_of_num :num->real) (i :num)))
+               ((NUMERAL :num->num)
+                ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num)))))))))))
+        (((real_summable :(num->bool)->(num->real)->bool)
+          ((from :num->num->bool)
+           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+         (\(n :num).
+          ((real_inv :real->real)
+           (((real_pow :real->num->real)
+             ((real_of_num :num->real) (n :num)))
+            ((NUMERAL :num->num)
+             ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num)))))))))))
+     (((real_le :real->real->bool)
+       ((real_inv :real->real)
+        (((real_pow :real->num->real)
+          ((real_of_num :num->real)
+           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+         ((NUMERAL :num->num)
+          ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num)))))))
+      (((real_infsum :(num->bool)->(num->real)->real)
+        ((from :num->num->bool)
+         ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+       (\(n :num).
+        ((real_inv :real->real)
+         (((real_pow :real->num->real)
+           ((real_of_num :num->real) (n :num)))
+          ((NUMERAL :num->num)
+           ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num)))))))))))
+   (((real_lt :real->real->bool)
+     ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+    ((ZETA :real->real)
+     ((real_of_num :num->real)
+      ((NUMERAL :num->num)
+       ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num)))))))) [sufficient2] by REWRITE_TAC [LE_REFL; REAL_LE_INV_EQ; REAL_POS], sufficient3;
+  ((((==>) :bool->bool->bool)
+    ((((==>) :bool->bool->bool)
+      ((((/\) :bool->bool->bool)
+        ((FINITE :(num->bool)->bool)
+         ((((INSERT) :num->(num->bool)->num->bool)
+           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+          (EMPTY :num->bool))))
+       ((((/\) :bool->bool->bool)
+         ((((SUBSET) :(num->bool)->(num->bool)->bool)
+           ((((INSERT) :num->(num->bool)->num->bool)
+             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+            (EMPTY :num->bool)))
+          ((from :num->num->bool)
+           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
+        ((((/\) :bool->bool->bool)
+          (((!) :(num->bool)->bool)
+           (\(i :num).
+            ((((==>) :bool->bool->bool)
+              ((((IN) :num->(num->bool)->bool) (i :num))
+               ((from :num->num->bool)
+                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
+             (((real_le :real->real->bool)
+               ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+              ((\(n :num).
+                ((real_inv :real->real)
+                 (((real_pow :real->num->real)
+                   ((real_of_num :num->real) (n :num)))
+                  ((NUMERAL :num->num)
+                   ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num)))))))
+               (i :num)))))))
+         (((real_summable :(num->bool)->(num->real)->bool)
+           ((from :num->num->bool)
+            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+          (\(n :num).
+           ((real_inv :real->real)
+            (((real_pow :real->num->real)
+              ((real_of_num :num->real) (n :num)))
+             ((NUMERAL :num->num)
+              ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num))))))))))))
+     (((real_le :real->real->bool)
+       (((sum :(num->bool)->(num->real)->real)
+         ((((INSERT) :num->(num->bool)->num->bool)
+           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
+          (EMPTY :num->bool)))
+        (\(n :num).
+         ((real_inv :real->real)
+          (((real_pow :real->num->real)
+            ((real_of_num :num->real) (n :num)))
+           ((NUMERAL :num->num)
+            ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num)))))))))
+      (((real_infsum :(num->bool)->(num->real)->real)
+        ((from :num->num->bool)
+         ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+       (\(n :num).
+        ((real_inv :real->real)
+         (((real_pow :real->num->real)
+           ((real_of_num :num->real) (n :num)))
+          ((NUMERAL :num->num)
+           ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num)))))))))))
+   (((real_lt :real->real->bool)
+     ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+    ((ZETA :real->real)
+     ((real_of_num :num->real)
+      ((NUMERAL :num->num)
+       ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num)))))))) [sufficient] by REWRITE_TAC [FINITE_SING; SING_SUBSET; SUM_SING; IN_FROM], sufficient2;
+qed by MP_TAC
+  (ISPECL
+     [parse_term "\\n. inv(&n pow 3)"; parse_term "from 1"; parse_term "{1}"]
+     REAL_PARTIAL_SUMS_LE_INFSUM_GEN), sufficient;
+|miz}));;
 
-let BB_OVER_AA_LIM = prove
+let BB_OVER_AA_LIM = Miz3_inline.prove
  (`((\n. bb n / aa n) ---> ZETA(&3)) sequentially`,
-  REWRITE_TAC[bb; REAL_ARITH `(a * z + s) / a:real = (a / a) * z + s / a`] THEN
-  SIMP_TAC[REAL_DIV_REFL; AA_NONZERO; REAL_MUL_LID] THEN
-  GEN_REWRITE_TAC LAND_CONV [GSYM REAL_ADD_RID] THEN
-  MATCH_MP_TAC REALLIM_ADD THEN REWRITE_TAC[ZZ_LIM] THEN
-  MATCH_MP_TAC REALLIM_NULL_COMPARISON THEN EXISTS_TAC
-   `\n. sum(1..n) (\k. sum(1..k) (\m. cc n k / (&2 * &n pow 2))) / aa n` THEN
-  CONJ_TAC THENL
-   [REWRITE_TAC[EVENTUALLY_SEQUENTIALLY] THEN EXISTS_TAC `1` THEN
-    X_GEN_TAC `n:num` THEN DISCH_TAC THEN
-    SIMP_TAC[REAL_ABS_DIV; AA_POS_LT; REAL_ARITH `&0 < x ==> abs x = x`;
-             REAL_LE_DIV2_EQ] THEN
-    MATCH_MP_TAC SUM_ABS_LE THEN REWRITE_TAC[FINITE_NUMSEG; IN_NUMSEG] THEN
-    X_GEN_TAC `k:num` THEN STRIP_TAC THEN MATCH_MP_TAC SUM_ABS_LE THEN
-    REWRITE_TAC[FINITE_NUMSEG; IN_NUMSEG] THEN X_GEN_TAC `m:num` THEN
-    STRIP_TAC THEN
-    REWRITE_TAC[real_div; REAL_ABS_MUL; REAL_ABS_POW; REAL_ABS_NEG;
-                REAL_ABS_NUM; REAL_POW_ONE; REAL_MUL_LID] THEN
-    ASM_SIMP_TAC[CC_POS_LT; REAL_ARITH `&0 < x ==> abs x = x`] THEN
-    GEN_REWRITE_TAC RAND_CONV [REAL_MUL_SYM] THEN
-    ASM_SIMP_TAC[REAL_LE_RMUL_EQ; CC_POS_LT; REAL_ABS_INV] THEN
-    MATCH_MP_TAC REAL_LE_INV2 THEN
-    ASM_SIMP_TAC[REAL_LT_MUL; REAL_POW_LT; REAL_OF_NUM_LT; LE_1; ARITH] THEN
-    REWRITE_TAC[REAL_ABS_MUL; REAL_ABS_POW; REAL_ABS_NUM] THEN
-    MATCH_MP_TAC REAL_LE_LMUL THEN REWRITE_TAC[REAL_POS] THEN
-    REWRITE_TAC[REAL_OF_NUM_POW; REAL_OF_NUM_MUL; REAL_OF_NUM_LE] THEN
-    ASM_CASES_TAC `m:num = n` THENL
-     [REWRITE_TAC[ARITH_RULE
-       `n <= m EXP 3 * x <=> n * 1 <= m EXP 2 * m * x`] THEN
-      ASM_REWRITE_TAC[LE_MULT_LCANCEL] THEN DISJ2_TAC THEN
-      REWRITE_TAC[ARITH_RULE `1 <= n <=> ~(n = 0)`; MULT_EQ_0] THEN
-      REWRITE_TAC[BINOM_EQ_0] THEN ASM_ARITH_TAC;
-      MATCH_MP_TAC(ARITH_RULE
-       `n * n <= b * c /\ 1 * b * c <= m * b * c
-        ==> n EXP 2 <= m * b * c`) THEN
-      REWRITE_TAC[LE_MULT_RCANCEL; ARITH_RULE `1 <= n <=> ~(n = 0)`] THEN
-      ASM_SIMP_TAC[EXP_EQ_0; LE_1] THEN MATCH_MP_TAC LE_MULT2 THEN
-      MATCH_MP_TAC(ARITH_RULE
-       `n <= binom(n,m) /\ n + m <= binom(n + m,m)
-        ==> n <= binom(n,m) /\ n <= binom(n + m,m)`) THEN
-      CONJ_TAC THEN MATCH_MP_TAC BINOM_GE_TOP THEN ASM_ARITH_TAC];
-    ALL_TAC] THEN
-  MATCH_MP_TAC REALLIM_NULL_COMPARISON THEN EXISTS_TAC
-   `\n. sum(1..n) (\k. &k * cc n k / (&2 * &n pow 2)) / aa n` THEN
-  CONJ_TAC THENL
-   [REWRITE_TAC[EVENTUALLY_SEQUENTIALLY] THEN EXISTS_TAC `1` THEN
-    X_GEN_TAC `n:num` THEN DISCH_TAC THEN
-    REWRITE_TAC[real_div; SUM_RMUL; REAL_ABS_MUL; REAL_ABS_INV;
-                REAL_ABS_POW; REAL_ABS_NUM; REAL_MUL_ASSOC] THEN
-    SIMP_TAC[AA_POS_LT; REAL_ARITH `&0 < x ==> abs x = x`] THEN
-    ASM_SIMP_TAC[GSYM real_div;  REAL_LE_DIV2_EQ;  REAL_POW_LT;
-                 REAL_ARITH `&0 < &2 * x <=> &0 < x`;
-                 REAL_OF_NUM_LT; AA_POS_LT; LE_1; ARITH] THEN
-    SIMP_TAC[SUM_CONST; CARD_NUMSEG_1; FINITE_NUMSEG] THEN
-    MATCH_MP_TAC(REAL_ARITH `&0 <= x ==> abs x <= x`) THEN
-    MATCH_MP_TAC SUM_POS_LE_NUMSEG THEN REPEAT STRIP_TAC THEN
-    REWRITE_TAC[] THEN MATCH_MP_TAC REAL_LE_MUL THEN
-    ASM_SIMP_TAC[CC_POS_LT; REAL_LT_IMP_LE; REAL_POS];
-    ALL_TAC] THEN
-  MATCH_MP_TAC REALLIM_NULL_COMPARISON THEN
-  EXISTS_TAC `\n. inv(&2) * inv(&n)` THEN
-  SIMP_TAC[REALLIM_1_OVER_N; REALLIM_NULL_LMUL] THEN
-  REWRITE_TAC[EVENTUALLY_SEQUENTIALLY] THEN EXISTS_TAC `1` THEN
-  X_GEN_TAC `n:num` THEN DISCH_TAC THEN REWRITE_TAC[REAL_ABS_DIV] THEN
-  SIMP_TAC[AA_POS_LT; REAL_ARITH `&0 < x ==> abs x = x`; REAL_LE_LDIV_EQ] THEN
-  REWRITE_TAC[real_div; REAL_MUL_ASSOC; SUM_RMUL; REAL_ABS_MUL] THEN
-  REWRITE_TAC[REAL_ABS_INV; REAL_ABS_MUL; REAL_ABS_POW; REAL_ABS_NUM] THEN
-  ASM_SIMP_TAC[GSYM real_div;  REAL_LE_LDIV_EQ; REAL_POW_LT;
-               REAL_ARITH `&0 < &2 * x <=> &0 < x`; REAL_OF_NUM_LT; LE_1] THEN
-  ASM_SIMP_TAC[LE_1; REAL_OF_NUM_LT; REAL_FIELD
-   `&0 < x ==> (inv(&2) / x * a) * &2 * x pow 2 = x * a`] THEN
-  TRANS_TAC REAL_LE_TRANS `sum(1..n) (\k. &n * cc n k)` THEN CONJ_TAC THENL
-   [MATCH_MP_TAC SUM_ABS_LE THEN
-    SIMP_TAC[FINITE_NUMSEG; REAL_LE_RMUL_EQ; CC_POS_LT; REAL_ABS_MUL;
-             REAL_ARITH `&0 < x ==> abs x = x`; IN_NUMSEG; REAL_ABS_NUM;
-             REAL_OF_NUM_LE];
-    REWRITE_TAC[SUM_LMUL] THEN MATCH_MP_TAC REAL_LE_LMUL THEN
-    REWRITE_TAC[REAL_POS; aa] THEN MATCH_MP_TAC SUM_SUBSET_SIMPLE THEN
-    SIMP_TAC[IN_NUMSEG; IN_DIFF; FINITE_NUMSEG; REAL_LT_IMP_LE; CC_POS_LT] THEN
-    REWRITE_TAC[SUBSET; IN_NUMSEG] THEN ARITH_TAC]);;
+  ("@binding:Examples/apery.ml:415:4:BB_OVER_AA_LIM:0", {miz|((\n. bb n / aa n) ---> ZETA (&3)) sequentially
+proof
+  exists g.
+      eventually
+      (\x.
+           abs
+           ((\n.
+                 sum (1..n)
+                 (\k.
+                      sum (1..k)
+                      (\m.
+                           -- &1 pow (m + 1) /
+                           (&2 *
+                            &m pow 3 *
+                            &(binom (n,m)) *
+                            &(binom (n + m,m))) *
+                           cc n k)) /
+                 aa n)
+           x) <=
+           g x)
+      sequentially /\
+      (g ---> &0) sequentially [sufficient6]
+  proof
+    take \n. sum (1..n) (\k. sum (1..k) (\m. cc n k / (&2 * &n pow 2))) / aa n;
+    thus eventually
+    (\x.
+         abs
+         ((\n.
+               sum (1..n)
+               (\k.
+                    sum (1..k)
+                    (\m.
+                         -- &1 pow (m + 1) /
+                         (&2 *
+                          &m pow 3 *
+                          &(binom (n,m)) *
+                          &(binom (n + m,m))) *
+                         cc n k)) /
+               aa n)
+         x) <=
+         (\n.
+              sum (1..n) (\k. sum (1..k) (\m. cc n k / (&2 * &n pow 2))) /
+              aa n)
+         x)
+    sequentially
+    proof
+      exists N.
+          forall n.
+              N <= n
+              ==> abs
+                  (sum (1..n)
+                   (\k.
+                        sum (1..k)
+                        (\m.
+                             -- &1 pow (m + 1) /
+                             (&2 *
+                              &m pow 3 *
+                              &(binom (n,m)) *
+                              &(binom (n + m,m))) *
+                             cc n k)) /
+                   aa n) <=
+                  sum (1..n) (\k. sum (1..k) (\m. cc n k / (&2 * &n pow 2))) /
+                  aa n [sufficient33]
+      proof
+        take 1;
+        let n be num;
+        assume 1 <= n [hyp4];
+        now [sufficient37]
+          let k be num;
+          thus 1 <= k /\ k <= n
+          ==> abs
+              (sum (1..k)
+              (\m.
+                   -- &1 pow (m + 1) /
+                   (&2 * &m pow 3 * &(binom (n,m)) * &(binom (n + m,m))) *
+                   cc n k)) <=
+              sum (1..k) (\m. cc n k / (&2 * &n pow 2))
+          proof
+            assume 1 <= k /\ k <= n [hyp5];
+            now [sufficient40]
+              let m be num;
+              thus 1 <= m /\ m <= k
+              ==> abs
+                  (-- &1 pow (m + 1) /
+                   (&2 * &m pow 3 * &(binom (n,m)) * &(binom (n + m,m))) *
+                   cc n k) <=
+                  cc n k / (&2 * &n pow 2)
+              proof
+                assume 1 <= m /\ m <= k [hyp6];
+                n EXP 2 <= m EXP 3 * binom (n,m) * binom (n + m,m) [sufficient50]
+                proof
+                  cases;
+                  suppose m = n [case_hyp];
+                    ~(n = 0 \/ binom (n,n) = 0 \/ binom (n + n,n) = 0) [sufficient54] by (REWRITE_TAC [BINOM_EQ_0] THEN ASM_ARITH_TAC), hyp4, hyp5, hyp6, case_hyp;
+                    1 <= n * binom (n,n) * binom (n + n,n) [sufficient53] by REWRITE_TAC [ARITH_RULE `1 <= n <=> ~(n = 0)`; MULT_EQ_0], sufficient54;
+                    n EXP 2 = 0 \/ 1 <= n * binom (n,n) * binom (n + n,n) [sufficient52] by DISJ2_TAC, hyp4, hyp5, hyp6, case_hyp, sufficient53;
+                    n EXP 2 * 1 <= m EXP 2 * m * binom (n,m) * binom (n + m,m) [sufficient51] by ASM_REWRITE_TAC [LE_MULT_LCANCEL], hyp4, hyp5, hyp6, case_hyp, sufficient52;
+                  qed by REWRITE_TAC
+                    [ARITH_RULE `n <= m EXP 3 * x <=> n * 1 <= m EXP 2 * m * x`], sufficient51;
+                  suppose ~(m = n) [case_hyp2];
+                    n <= binom (n,m) /\ n + m <= binom (n + m,m) [sufficient59]
+                    proof
+                      thus n <= binom (n,m)
+                      proof
+                        1 <= m /\ m < n [sufficient61] by ASM_ARITH_TAC, hyp4, hyp5, hyp6, case_hyp2;
+                      qed by MATCH_MP_TAC BINOM_GE_TOP, sufficient61;
+                      thus n + m <= binom (n + m,m)
+                      proof
+                        1 <= m /\ m < n + m [sufficient60] by ASM_ARITH_TAC, hyp4, hyp5, hyp6, case_hyp2;
+                      qed by MATCH_MP_TAC BINOM_GE_TOP, sufficient60;
+                    end;
+                    n <= binom (n,m) /\ n <= binom (n + m,m) [sufficient58] by MATCH_MP_TAC
+                      (ARITH_RULE
+                         `n <= binom(n,m) /\ n + m <= binom(n + m,m)
+                            ==> n <= binom(n,m) /\ n <= binom(n + m,m)`), sufficient59;
+                    n * n <= binom (n,m) * binom (n + m,m) [sufficient57] by MATCH_MP_TAC LE_MULT2, sufficient58;
+                    n * n <= binom (n,m) * binom (n + m,m) /\
+                    (~(m EXP 3 = 0) \/ binom (n,m) * binom (n + m,m) = 0) [sufficient56] by ASM_SIMP_TAC [EXP_EQ_0; LE_1], hyp4, hyp5, hyp6, case_hyp2, sufficient57;
+                    n * n <= binom (n,m) * binom (n + m,m) /\
+                    1 * binom (n,m) * binom (n + m,m) <=
+                    m EXP 3 * binom (n,m) * binom (n + m,m) [sufficient55] by REWRITE_TAC [LE_MULT_RCANCEL; ARITH_RULE `1 <= n <=> ~(n = 0)`], sufficient56;
+                  qed by MATCH_MP_TAC
+                    (ARITH_RULE
+                       `n * n <= b * c /\ 1 * b * c <= m * b * c
+                          ==> n EXP 2 <= m * b * c`), sufficient55;
+                end;
+                &n pow 2 <= &m pow 3 * &(binom (n,m)) * &(binom (n + m,m)) [sufficient49] by REWRITE_TAC [REAL_OF_NUM_POW; REAL_OF_NUM_MUL; REAL_OF_NUM_LE], sufficient50;
+                &0 <= &2 /\ &n pow 2 <= &m pow 3 * &(binom (n,m)) * &(binom (n + m,m)) [sufficient48] by REWRITE_TAC [REAL_POS], sufficient49;
+                &2 * &n pow 2 <= &2 * &m pow 3 * &(binom (n,m)) * &(binom (n + m,m)) [sufficient47] by MATCH_MP_TAC REAL_LE_LMUL, sufficient48;
+                &2 * &n pow 2 <=
+                abs (&2 * &m pow 3 * &(binom (n,m)) * &(binom (n + m,m))) [sufficient46] by REWRITE_TAC [REAL_ABS_MUL; REAL_ABS_POW; REAL_ABS_NUM], sufficient47;
+                &0 < &2 * &n pow 2 /\
+                &2 * &n pow 2 <=
+                abs (&2 * &m pow 3 * &(binom (n,m)) * &(binom (n + m,m))) [sufficient45] by ASM_SIMP_TAC [REAL_LT_MUL; REAL_POW_LT; REAL_OF_NUM_LT; LE_1; ARITH], hyp4, hyp5, hyp6, sufficient46;
+                inv (abs (&2 * &m pow 3 * &(binom (n,m)) * &(binom (n + m,m)))) <=
+                inv (&2 * &n pow 2) [sufficient44] by MATCH_MP_TAC REAL_LE_INV2, sufficient45;
+                abs (inv (&2 * &m pow 3 * &(binom (n,m)) * &(binom (n + m,m)))) *
+                cc n k <=
+                inv (&2 * &n pow 2) * cc n k [sufficient43] by ASM_SIMP_TAC [REAL_LE_RMUL_EQ; CC_POS_LT; REAL_ABS_INV], hyp4, hyp5, hyp6, sufficient44;
+                abs (inv (&2 * &m pow 3 * &(binom (n,m)) * &(binom (n + m,m)))) *
+                cc n k <=
+                cc n k * inv (&2 * &n pow 2) [sufficient42] by GEN_REWRITE_TAC RAND_CONV [REAL_MUL_SYM], hyp4, hyp5, hyp6, sufficient43;
+                abs (inv (&2 * &m pow 3 * &(binom (n,m)) * &(binom (n + m,m)))) *
+                abs (cc n k) <=
+                cc n k * inv (&2 * &n pow 2) [sufficient41] by ASM_SIMP_TAC [CC_POS_LT; REAL_ARITH `&0 < x ==> abs x = x`], hyp4, hyp5, hyp6, sufficient42;
+              qed by REWRITE_TAC
+                [real_div;
+                REAL_ABS_MUL;
+                REAL_ABS_POW;
+                REAL_ABS_NEG;
+                REAL_ABS_NUM;
+                REAL_POW_ONE;
+                REAL_MUL_LID], sufficient41;
+            end;
+            forall x.
+                1 <= x /\ x <= k
+                ==> abs
+                    (-- &1 pow (x + 1) /
+                     (&2 * &x pow 3 * &(binom (n,x)) * &(binom (n + x,x))) *
+                     cc n k) <=
+                    cc n k / (&2 * &n pow 2) [sufficient39] by X_GEN_TAC `m:num`, hyp4, hyp5, sufficient40;
+            FINITE (1..k) /\
+            (forall x.
+                 x IN 1..k
+                 ==> abs
+                     ((\m.
+                           -- &1 pow (m + 1) /
+                           (&2 * &m pow 3 * &(binom (n,m)) * &(binom (n + m,m))) *
+                           cc n k)
+                     x) <=
+                     (\m. cc n k / (&2 * &n pow 2)) x) [sufficient38] by REWRITE_TAC [FINITE_NUMSEG; IN_NUMSEG], sufficient39;
+          qed by MATCH_MP_TAC SUM_ABS_LE, sufficient38;
+        end;
+        forall x.
+            1 <= x /\ x <= n
+            ==> abs
+                (sum (1..x)
+                (\m.
+                     -- &1 pow (m + 1) /
+                     (&2 * &m pow 3 * &(binom (n,m)) * &(binom (n + m,m))) *
+                     cc n x)) <=
+                sum (1..x) (\m. cc n x / (&2 * &n pow 2)) [sufficient36] by X_GEN_TAC `k:num`, hyp4, sufficient37;
+        FINITE (1..n) /\
+        (forall x.
+             x IN 1..n
+             ==> abs
+                 ((\k.
+                       sum (1..k)
+                       (\m.
+                            -- &1 pow (m + 1) /
+                            (&2 *
+                             &m pow 3 *
+                             &(binom (n,m)) *
+                             &(binom (n + m,m))) *
+                            cc n k))
+                 x) <=
+                 (\k. sum (1..k) (\m. cc n k / (&2 * &n pow 2))) x) [sufficient35] by REWRITE_TAC [FINITE_NUMSEG; IN_NUMSEG], sufficient36;
+        abs
+        (sum (1..n)
+        (\k.
+             sum (1..k)
+             (\m.
+                  -- &1 pow (m + 1) /
+                  (&2 * &m pow 3 * &(binom (n,m)) * &(binom (n + m,m))) *
+                  cc n k))) <=
+        sum (1..n) (\k. sum (1..k) (\m. cc n k / (&2 * &n pow 2))) [sufficient34] by MATCH_MP_TAC SUM_ABS_LE, sufficient35;
+      qed by SIMP_TAC
+        [REAL_ABS_DIV;
+        AA_POS_LT;
+        REAL_ARITH `&0 < x ==> abs x = x`;
+        REAL_LE_DIV2_EQ], hyp4, sufficient34;
+    qed by REWRITE_TAC [EVENTUALLY_SEQUENTIALLY], sufficient33;
+    thus ((\n.
+          sum (1..n) (\k. sum (1..k) (\m. cc n k / (&2 * &n pow 2))) / aa n) --->
+     &0)
+    sequentially
+    proof
+      exists g.
+          eventually
+          (\x.
+               abs
+               ((\n.
+                     sum (1..n)
+                     (\k. sum (1..k) (\m. cc n k / (&2 * &n pow 2))) /
+                     aa n)
+               x) <=
+               g x)
+          sequentially /\
+          (g ---> &0) sequentially [sufficient7]
+      proof
+        take \n. sum (1..n) (\k. &k * cc n k / (&2 * &n pow 2)) / aa n;
+        thus eventually
+        (\x.
+             abs
+             ((\n.
+                   sum (1..n) (\k. sum (1..k) (\m. cc n k / (&2 * &n pow 2))) /
+                   aa n)
+             x) <=
+             (\n. sum (1..n) (\k. &k * cc n k / (&2 * &n pow 2)) / aa n) x)
+        sequentially
+        proof
+          exists N.
+              forall n.
+                  N <= n
+                  ==> abs
+                      (sum (1..n) (\k. sum (1..k) (\m. cc n k / (&2 * &n pow 2))) /
+                       aa n) <=
+                      sum (1..n) (\k. &k * cc n k / (&2 * &n pow 2)) / aa n [sufficient24]
+          proof
+            take 1;
+            let n be num;
+            assume 1 <= n [hyp2];
+            forall p. 1 <= p /\ p <= n ==> &0 <= (\k. &k * cc n k) p [sufficient30]
+            proof
+              let p be num;
+              assume 1 <= p /\ p <= n [hyp3];
+              &0 <= &p /\ &0 <= cc n p [sufficient32] by ASM_SIMP_TAC [CC_POS_LT; REAL_LT_IMP_LE; REAL_POS], hyp3;
+              &0 <= &p * cc n p [sufficient31] by MATCH_MP_TAC REAL_LE_MUL, sufficient32;
+            qed by REWRITE_TAC [], sufficient31;
+            &0 <= sum (1..n) (\k. &k * cc n k) [sufficient29] by MATCH_MP_TAC SUM_POS_LE_NUMSEG, sufficient30;
+            abs (sum (1..n) (\k. &k * cc n k)) <= sum (1..n) (\k. &k * cc n k) [sufficient28] by MATCH_MP_TAC (REAL_ARITH `&0 <= x ==> abs x <= x`), sufficient29;
+            abs (sum (1..n) (\k. sum (1..k) (\m. cc n k))) <=
+            sum (1..n) (\k. &k * cc n k) [sufficient27] by SIMP_TAC [SUM_CONST; CARD_NUMSEG_1; FINITE_NUMSEG], hyp2, sufficient28;
+            (abs (sum (1..n) (\k. sum (1..k) (\m. cc n k))) * inv (&2 * &n pow 2)) *
+            inv (aa n) <=
+            (sum (1..n) (\k. &k * cc n k) * inv (&2 * &n pow 2)) * inv (aa n) [sufficient26] by ASM_SIMP_TAC
+              [GSYM real_div;
+              REAL_LE_DIV2_EQ;
+              REAL_POW_LT;
+              REAL_ARITH `&0 < &2 * x <=> &0 < x`;
+              REAL_OF_NUM_LT;
+              AA_POS_LT;
+              LE_1;
+              ARITH], hyp2, sufficient27;
+            (abs (sum (1..n) (\k. sum (1..k) (\m. cc n k))) * inv (&2 * &n pow 2)) *
+            inv (abs (aa n)) <=
+            (sum (1..n) (\k. &k * cc n k) * inv (&2 * &n pow 2)) * inv (aa n) [sufficient25] by SIMP_TAC [AA_POS_LT; REAL_ARITH `&0 < x ==> abs x = x`], hyp2, sufficient26;
+          qed by REWRITE_TAC
+            [real_div;
+            SUM_RMUL;
+            REAL_ABS_MUL;
+            REAL_ABS_INV;
+            REAL_ABS_POW;
+            REAL_ABS_NUM;
+            REAL_MUL_ASSOC], sufficient25;
+        qed by REWRITE_TAC [EVENTUALLY_SEQUENTIALLY], sufficient24;
+        thus ((\n. sum (1..n) (\k. &k * cc n k / (&2 * &n pow 2)) / aa n) ---> &0)
+        sequentially
+        proof
+          exists g.
+              eventually
+              (\x.
+                   abs
+                   ((\n. sum (1..n) (\k. &k * cc n k / (&2 * &n pow 2)) / aa n)
+                   x) <=
+                   g x)
+              sequentially /\
+              (g ---> &0) sequentially [sufficient8]
+          proof
+            take \n. inv (&2) * inv (&n);
+            exists N.
+                forall n.
+                    N <= n
+                    ==> abs (sum (1..n) (\k. &k * cc n k / (&2 * &n pow 2)) / aa n) <=
+                        inv (&2) * inv (&n) [sufficient10]
+            proof
+              take 1;
+              let n be num;
+              assume 1 <= n [hyp];
+              abs (sum (1..n) (\k. &k * cc n k)) <= sum (1..n) (\k. &n * cc n k) /\
+              sum (1..n) (\k. &n * cc n k) <= &n * aa n [sufficient17]
+              proof
+                thus abs (sum (1..n) (\k. &k * cc n k)) <= sum (1..n) (\k. &n * cc n k)
+                proof
+                  FINITE (1..n) /\
+                  (forall x.
+                       x IN 1..n ==> abs ((\k. &k * cc n k) x) <= (\k. &n * cc n k) x) [sufficient23] by SIMP_TAC
+                    [FINITE_NUMSEG;
+                    REAL_LE_RMUL_EQ;
+                    CC_POS_LT;
+                    REAL_ABS_MUL;
+                    REAL_ARITH `&0 < x ==> abs x = x`;
+                    IN_NUMSEG;
+                    REAL_ABS_NUM;
+                    REAL_OF_NUM_LE];
+                qed by MATCH_MP_TAC SUM_ABS_LE, sufficient23;
+                thus sum (1..n) (\k. &n * cc n k) <= &n * aa n
+                proof
+                  1..n SUBSET 0..n [sufficient22] by (REWRITE_TAC [SUBSET; IN_NUMSEG] THEN ARITH_TAC), hyp;
+                  FINITE (0..n) /\
+                  1..n SUBSET 0..n /\
+                  (forall x. x IN (0..n) DIFF (1..n) ==> &0 <= (\k. cc n k) x) [sufficient21] by SIMP_TAC [IN_NUMSEG; IN_DIFF; FINITE_NUMSEG; REAL_LT_IMP_LE; CC_POS_LT], hyp, sufficient22;
+                  sum (1..n) (\k. cc n k) <= sum (0..n) (\k. cc n k) [sufficient20] by MATCH_MP_TAC SUM_SUBSET_SIMPLE, sufficient21;
+                  &0 <= &n /\ sum (1..n) (\k. cc n k) <= aa n [sufficient19] by REWRITE_TAC [REAL_POS; aa], sufficient20;
+                  &n * sum (1..n) (\k. cc n k) <= &n * aa n [sufficient18] by MATCH_MP_TAC REAL_LE_LMUL, sufficient19;
+                qed by REWRITE_TAC [SUM_LMUL], sufficient18;
+              end;
+              abs (sum (1..n) (\k. &k * cc n k)) <= &n * aa n [sufficient16] by TRANS_TAC REAL_LE_TRANS `sum(1..n) (\k. &n * cc n k)`, hyp, sufficient17;
+              abs (sum (1..n) (\k. &k * cc n k)) <=
+              (inv (&2) / &n * aa n) * &2 * &n pow 2 [sufficient15] by ASM_SIMP_TAC
+                [LE_1;
+                REAL_OF_NUM_LT;
+                REAL_FIELD
+                  `&0 < x ==> (inv(&2) / x * a) * &2 * x pow 2 = x * a`], hyp, sufficient16;
+              abs (sum (1..n) (\k. &k * cc n k)) * inv (&2 * &n pow 2) <=
+              (inv (&2) * inv (&n)) * aa n [sufficient14] by ASM_SIMP_TAC
+                [GSYM real_div;
+                REAL_LE_LDIV_EQ;
+                REAL_POW_LT;
+                REAL_ARITH `&0 < &2 * x <=> &0 < x`;
+                REAL_OF_NUM_LT;
+                LE_1], hyp, sufficient15;
+              abs (sum (1..n) (\k. &k * cc n k)) * abs (inv (&2 * &n pow 2)) <=
+              (inv (&2) * inv (&n)) * aa n [sufficient13] by REWRITE_TAC [REAL_ABS_INV; REAL_ABS_MUL; REAL_ABS_POW; REAL_ABS_NUM], sufficient14;
+              abs (sum (1..n) (\k. &k * cc n k / (&2 * &n pow 2))) <=
+              (inv (&2) * inv (&n)) * aa n [sufficient12] by REWRITE_TAC [real_div; REAL_MUL_ASSOC; SUM_RMUL; REAL_ABS_MUL], sufficient13;
+              abs (sum (1..n) (\k. &k * cc n k / (&2 * &n pow 2))) / abs (aa n) <=
+              inv (&2) * inv (&n) [sufficient11] by SIMP_TAC
+                [AA_POS_LT;
+                REAL_ARITH `&0 < x ==> abs x = x`;
+                REAL_LE_LDIV_EQ], hyp, sufficient12;
+            qed by REWRITE_TAC [REAL_ABS_DIV], sufficient11;
+            eventually
+            (\x.
+                 abs (sum (1..x) (\k. &k * cc x k / (&2 * &x pow 2)) / aa x) <=
+                 inv (&2) * inv (&x))
+            sequentially [sufficient9] by REWRITE_TAC [EVENTUALLY_SEQUENTIALLY], sufficient10;
+          qed by SIMP_TAC [REALLIM_1_OVER_N; REALLIM_NULL_LMUL], sufficient9;
+        qed by MATCH_MP_TAC REALLIM_NULL_COMPARISON, sufficient8;
+      end;
+    qed by MATCH_MP_TAC REALLIM_NULL_COMPARISON, sufficient7;
+  end;
+  ((\n.
+        sum (1..n)
+        (\k.
+             sum (1..k)
+             (\m.
+                  -- &1 pow (m + 1) /
+                  (&2 * &m pow 3 * &(binom (n,m)) * &(binom (n + m,m))) *
+                  cc n k)) /
+        aa n) --->
+   &0)
+  sequentially [sufficient5] by MATCH_MP_TAC REALLIM_NULL_COMPARISON, sufficient6;
+  (zz ---> ZETA (&3)) sequentially /\
+  ((\n.
+        sum (1..n)
+        (\k.
+             sum (1..k)
+             (\m.
+                  -- &1 pow (m + 1) /
+                  (&2 * &m pow 3 * &(binom (n,m)) * &(binom (n + m,m))) *
+                  cc n k)) /
+        aa n) --->
+   &0)
+  sequentially [sufficient4] by REWRITE_TAC [ZZ_LIM], sufficient5;
+  ((\n.
+        zz n +
+        sum (1..n)
+        (\k.
+             sum (1..k)
+             (\m.
+                  -- &1 pow (m + 1) /
+                  (&2 * &m pow 3 * &(binom (n,m)) * &(binom (n + m,m))) *
+                  cc n k)) /
+        aa n) --->
+   ZETA (&3) + &0)
+  sequentially [sufficient3] by MATCH_MP_TAC REALLIM_ADD, sufficient4;
+  ((\n.
+        zz n +
+        sum (1..n)
+        (\k.
+             sum (1..k)
+             (\m.
+                  -- &1 pow (m + 1) /
+                  (&2 * &m pow 3 * &(binom (n,m)) * &(binom (n + m,m))) *
+                  cc n k)) /
+        aa n) --->
+   ZETA (&3))
+  sequentially [sufficient2] by GEN_REWRITE_TAC LAND_CONV [GSYM REAL_ADD_RID], sufficient3;
+  ((\n.
+        aa n / aa n * zz n +
+        sum (1..n)
+        (\k.
+             sum (1..k)
+             (\m.
+                  -- &1 pow (m + 1) /
+                  (&2 * &m pow 3 * &(binom (n,m)) * &(binom (n + m,m))) *
+                  cc n k)) /
+        aa n) --->
+   ZETA (&3))
+  sequentially [sufficient] by SIMP_TAC [REAL_DIV_REFL; AA_NONZERO; REAL_MUL_LID], sufficient2;
+qed by REWRITE_TAC
+  [bb; REAL_ARITH `(a * z + s) / a:real = (a / a) * z + s / a`], sufficient;
+|miz}));;
 
 (* ========================================================================= *)
 (* *** Part 2: integer nature of a_n and scaled b_n.                         *)
 (* ========================================================================= *)
 
-let AA_INTEGER = prove
+let AA_INTEGER = Miz3_inline.prove
  (`!n. integer(aa n)`,
-  GEN_TAC THEN REWRITE_TAC[aa; cc] THEN
-  MATCH_MP_TAC INTEGER_SUM THEN SIMP_TAC[INTEGER_CLOSED]);;
+  ("@binding:Examples/apery.ml:501:4:AA_INTEGER:0", {miz|forall n. integer (aa n)
+proof
+  let n be num;
+  forall x.
+      x IN 0..n
+      ==> integer
+          ((\k. &(binom (n + k,k)) pow 2 * &(binom (n,k)) pow 2) x) [sufficient2] by SIMP_TAC [INTEGER_CLOSED];
+  integer
+  (sum (0..n) (\k. &(binom (n + k,k)) pow 2 * &(binom (n,k)) pow 2)) [sufficient] by MATCH_MP_TAC INTEGER_SUM, sufficient2;
+qed by REWRITE_TAC [aa; cc], sufficient;
+|miz}));;
 
-let BB_INTEGER = prove
+let BB_INTEGER = Miz3_inline.prove
  (`!n. integer(&2 * &(LCM(1..n)) pow 3 * bb n)`,
-  GEN_TAC THEN REWRITE_TAC[bb; REAL_ADD_LDISTRIB; GSYM SUM_LMUL] THEN
-  MATCH_MP_TAC INTEGER_ADD THEN CONJ_TAC THENL
-   [MATCH_MP_TAC INTEGER_MUL THEN REWRITE_TAC[INTEGER_CLOSED] THEN
-    ONCE_REWRITE_TAC[REAL_ARITH `a * b * c:real = b * a * c`] THEN
-    MATCH_MP_TAC INTEGER_MUL THEN REWRITE_TAC[AA_INTEGER] THEN
-    REWRITE_TAC[zz; GSYM SUM_LMUL] THEN MATCH_MP_TAC INTEGER_SUM THEN
-    X_GEN_TAC `k:num` THEN REWRITE_TAC[IN_NUMSEG] THEN STRIP_TAC THEN
-    REWRITE_TAC[real_div; REAL_MUL_LID; REAL_OF_NUM_POW] THEN
-    REWRITE_TAC[GSYM real_div; INTEGER_DIV] THEN DISJ2_TAC THEN
-    MATCH_MP_TAC DIVIDES_EXP THEN ASM_SIMP_TAC[DIVIDES_LCM_NUMSEG];
-    ALL_TAC] THEN
-  MATCH_MP_TAC INTEGER_SUM THEN X_GEN_TAC `k:num` THEN
-  REWRITE_TAC[IN_NUMSEG] THEN STRIP_TAC THEN
-  MATCH_MP_TAC INTEGER_SUM THEN X_GEN_TAC `m:num` THEN
-  REWRITE_TAC[IN_NUMSEG] THEN STRIP_TAC THEN
-  REWRITE_TAC[real_div] THEN ONCE_REWRITE_TAC[REAL_INV_MUL] THEN
-  REWRITE_TAC[REAL_ARITH
-   `&2 * l * (s * inv(&2) * inv y) * c = s * l * c / y`] THEN
-  MATCH_MP_TAC INTEGER_MUL THEN SIMP_TAC[INTEGER_CLOSED] THEN
-  MATCH_MP_TAC(MESON[] `!y. integer y /\ x = y ==> integer x`) THEN
-  EXISTS_TAC
-   `&(LCM (1..n)) pow 3 *
-    (&(binom(n,k)) * &(binom(n+k,k)) * &(binom(n-m,n-k)) * &(binom(n+k,k-m))) /
-    (&m pow 3 * &(binom(k,m)) pow 2)` THEN
-  CONJ_TAC THENL
-   [ONCE_REWRITE_TAC[REAL_ARITH `a * b / c:real = b * a / c`] THEN
-    MATCH_MP_TAC INTEGER_MUL THEN SIMP_TAC[INTEGER_CLOSED] THEN
-    REWRITE_TAC[real_div; REAL_INV_MUL; REAL_INV_POW] THEN
-    REWRITE_TAC[REAL_ARITH
-      `x pow 3 * y pow 3 * (z:real) pow 2 =
-       (x * y) * (x * y * z) * (x * y * z)`] THEN
-    REWRITE_TAC[GSYM REAL_INV_MUL] THEN REWRITE_TAC[GSYM real_div] THEN
-    MATCH_MP_TAC INTEGER_MUL THEN REWRITE_TAC[INTEGER_DIV] THEN
-    CONJ_TAC THENL
-     [DISJ2_TAC THEN MATCH_MP_TAC(NUMBER_RULE
-       `m * binom(k,m) divides LCM(1..n) ==> m divides LCM(1..n)`);
-      MATCH_MP_TAC INTEGER_MUL THEN
-      REWRITE_TAC[INTEGER_DIV; REAL_OF_NUM_MUL] THEN DISJ2_TAC] THEN
-    TRANS_TAC DIVIDES_TRANS `LCM(1..k)` THEN
-    ASM_SIMP_TAC[BINOM_MULTIPLE_DIVIDES_LCM] THEN
-    ONCE_REWRITE_TAC[PRIMEPOW_DIVISORS_DIVIDES] THEN
-    ASM_SIMP_TAC[IMP_CONJ; PRIMEPOW_DIVIDES_NUMSEG_LCM; LE_1] THEN
-    ASM_MESON_TAC[LE_TRANS];
-    ALL_TAC] THEN
-  AP_TERM_TAC THEN REWRITE_TAC[cc] THEN REWRITE_TAC[real_div] THEN
-  ONCE_REWRITE_TAC[REAL_INV_MUL] THEN
-  ONCE_REWRITE_TAC[REAL_ARITH `a * b * c:real = b * a * c`] THEN
-  AP_TERM_TAC THEN REWRITE_TAC[GSYM real_div] THEN
-  SUBGOAL_THEN `m:num <= n` ASSUME_TAC THENL
-   [ASM_ARITH_TAC; ALL_TAC] THEN
-  ASM_REWRITE_TAC[REAL_OF_NUM_BINOM; LE_ADD;
-                  ONCE_REWRITE_RULE[ADD_SYM] LE_ADD] THEN
-  REPEAT(COND_CASES_TAC THENL [ALL_TAC; ASM_ARITH_TAC]) THEN
-  REWRITE_TAC[ADD_SUB] THEN
-  SUBGOAL_THEN
-   `n - m - (n - k):num = k - m /\ (n + k) - (k - m) = n + m`
-   (fun th -> REWRITE_TAC[th])
-  THENL [ASM_ARITH_TAC; ALL_TAC] THEN
-  REWRITE_TAC[real_div; REAL_INV_MUL; REAL_POW_2; REAL_INV_INV] THEN
-  REWRITE_TAC[ADD_SYM] THEN
-  MAP_EVERY (MP_TAC o C SPEC FACT_NZ)
-   [`k:num`; `m:num`; `n:num`; `k + n:num`; `m + n:num`;
-    `k - m:num`; `n - k:num`; `n - m:num`] THEN
-  REWRITE_TAC[GSYM REAL_OF_NUM_EQ] THEN CONV_TAC REAL_FIELD);;
+  ("@binding:Examples/apery.ml:506:4:BB_INTEGER:0", {miz|!n.
+    integer
+    (real_mul (real_of_num 2)
+    (real_mul (real_pow (real_of_num (LCM (1..n))) 3) (bb n))) [1]
+proof
+  let n be num;
+  !k.
+      k IN 1..n
+      ==> integer
+          ((\x.
+                real_mul (real_pow (real_of_num (LCM (1..n))) 3)
+                (real_div (real_of_num 1) (real_pow (real_of_num x) 3)))
+          k) [2]
+  proof
+    let k be num;
+    k <= n
+    ==> 1 <= k
+    ==> integer
+    (real_mul (real_pow (real_of_num (LCM (1..n))) 3)
+    (real_div (real_of_num 1) (real_pow (real_of_num k) 3))) [3]
+    proof
+      assume k <= n [4];
+      assume 1 <= k [5];
+      num_divides k (LCM (1..n)) [6]
+        by MIZ3_HOL_CONTEXT [""; ""] (ASM_SIMP_TAC [DIVIDES_LCM_NUMSEG]),5,4;
+      num_divides (k EXP 3) (LCM (1..n) EXP 3) [7]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC DIVIDES_EXP),5,4,6;
+      k EXP 3 = 0 \/ num_divides (k EXP 3) (LCM (1..n) EXP 3) [8]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (DISJ2_TAC),5,4,7;
+      integer
+      (real_mul (real_of_num (LCM (1..n) EXP 3))
+      (real_inv (real_of_num (k EXP 3)))) [9]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [GSYM real_div; INTEGER_DIV]),5,4,8;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [real_div; REAL_MUL_LID; REAL_OF_NUM_POW]),5,4,9;
+    1 <= k /\ k <= n
+    ==> integer
+    (real_mul (real_pow (real_of_num (LCM (1..n))) 3)
+    (real_div (real_of_num 1) (real_pow (real_of_num k) 3))) [10]
+      by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),3;
+  qed
+    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [IN_NUMSEG])),10;
+  !x.
+      x IN 1..n
+      ==> integer
+          ((\x.
+                real_mul (real_pow (real_of_num (LCM (1..n))) 3)
+                (real_div (real_of_num 1) (real_pow (real_of_num x) 3)))
+          x) [11]
+    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [] 1 (X_GEN_TAC (parse_term "k:num"))),2;
+  integer
+  (sum (1..n)
+  (\x.
+       real_mul (real_pow (real_of_num (LCM (1..n))) 3)
+       (real_div (real_of_num 1) (real_pow (real_of_num x) 3)))) [12]
+    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC INTEGER_SUM),11;
+  integer (real_mul (real_pow (real_of_num (LCM (1..n))) 3) (zz n)) [13]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [zz; GSYM SUM_LMUL]),12;
+  integer (aa n) /\
+  integer (real_mul (real_pow (real_of_num (LCM (1..n))) 3) (zz n)) [14]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [AA_INTEGER]),13;
+  integer
+  (real_mul (aa n)
+  (real_mul (real_pow (real_of_num (LCM (1..n))) 3) (zz n))) [15]
+    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC INTEGER_MUL),14;
+  integer
+  (real_mul (real_pow (real_of_num (LCM (1..n))) 3)
+  (real_mul (aa n) (zz n))) [16]
+    by MIZ3_HOL_BRANCHES [] 1 (ONCE_REWRITE_TAC [REAL_ARITH (parse_term "a * b * c:real = b * a * c")]),15;
+  integer (real_of_num 2) /\
+  integer
+  (real_mul (real_pow (real_of_num (LCM (1..n))) 3)
+  (real_mul (aa n) (zz n))) [17]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [INTEGER_CLOSED]),16;
+  integer
+  (real_mul (real_of_num 2)
+  (real_mul (real_pow (real_of_num (LCM (1..n))) 3)
+  (real_mul (aa n) (zz n)))) [18]
+    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC INTEGER_MUL),17;
+  !k.
+      k IN 1..n
+      ==> integer
+          ((\x.
+                sum (1..x)
+                (\x'.
+                     real_mul (real_of_num 2)
+                     (real_mul (real_pow (real_of_num (LCM (1..n))) 3)
+                     (real_mul
+                      (real_div
+                       (real_pow (real_neg (real_of_num 1)) (x' + 1))
+                      (real_mul (real_of_num 2)
+                      (real_mul (real_pow (real_of_num x') 3)
+                      (real_mul (real_of_num (binom (n,x')))
+                      (real_of_num (binom (n + x',x')))))))
+                     (cc n x)))))
+          k) [19]
+  proof
+    let k be num;
+    k <= n
+    ==> 1 <= k
+    ==> integer
+    (sum (1..k)
+    (\x'.
+    real_mul (real_of_num 2)
+    (real_mul (real_pow (real_of_num (LCM (1..n))) 3)
+    (real_mul
+    (real_div (real_pow (real_neg (real_of_num 1)) (x' + 1))
+    (real_mul (real_of_num 2)
+    (real_mul (real_pow (real_of_num x') 3)
+    (real_mul (real_of_num (binom (n,x')))
+    (real_of_num (binom (n + x',x')))))))
+    (cc n k))))) [20]
+    proof
+      assume k <= n [21];
+      assume 1 <= k [22];
+      !m.
+          m IN 1..k
+          ==> integer
+              ((\x'.
+                    real_mul (real_of_num 2)
+                    (real_mul (real_pow (real_of_num (LCM (1..n))) 3)
+                    (real_mul
+                     (real_div
+                      (real_pow (real_neg (real_of_num 1)) (x' + 1))
+                     (real_mul (real_of_num 2)
+                     (real_mul (real_pow (real_of_num x') 3)
+                     (real_mul (real_of_num (binom (n,x')))
+                     (real_of_num (binom (n + x',x')))))))
+                    (cc n k))))
+              m) [23]
+      proof
+        let m be num;
+        m <= k
+        ==> 1 <= m
+        ==> integer
+            (real_mul (real_of_num 2)
+            (real_mul (real_pow (real_of_num (LCM (1..n))) 3)
+            (real_mul
+             (real_div (real_pow (real_neg (real_of_num 1)) (m + 1))
+             (real_mul (real_of_num 2)
+             (real_mul (real_pow (real_of_num m) 3)
+             (real_mul (real_of_num (binom (n,m)))
+             (real_of_num (binom (n + m,m)))))))
+            (cc n k)))) [24]
+        proof
+          assume m <= k [25];
+          assume 1 <= m [26];
+          !p k'.
+              prime p
+              ==> (?m. 1 <= m /\ m <= k /\ num_divides (p EXP k') m)
+              ==> n = 0 /\ k' = 0 \/
+                  (?m. 1 <= m /\ m <= n /\ num_divides (p EXP k') m) [27]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_MESON_TAC [LE_TRANS]),22,21,26,25;
+          !p k'.
+              prime p /\ num_divides (p EXP k') (LCM (1..k))
+              ==> num_divides (p EXP k') (LCM (1..n)) [28]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_SIMP_TAC [IMP_CONJ; PRIMEPOW_DIVIDES_NUMSEG_LCM; LE_1]),22,21,26,25,27;
+          num_divides (LCM (1..k)) (LCM (1..n)) [29]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [PRIMEPOW_DIVISORS_DIVIDES]),22,21,26,25,28;
+          num_divides (m * binom (k,m)) (LCM (1..k)) /\
+          num_divides (LCM (1..k)) (LCM (1..n)) [30]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_SIMP_TAC [BINOM_MULTIPLE_DIVIDES_LCM]),22,21,26,25,29;
+          num_divides (m * binom (k,m)) (LCM (1..n)) [31]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (TRANS_TAC DIVIDES_TRANS (parse_term "LCM(1..k)")),22,21,26,25,30;
+          num_divides m (LCM (1..n)) [32]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (NUMBER_RULE
+     (parse_term "m * binom(k,m) divides LCM(1..n) ==> m divides LCM(1..n)"))),22,21,26,25,31;
+          m = 0 \/ num_divides m (LCM (1..n)) [33]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISJ2_TAC),22,21,26,25,32;
+          m * binom (k,m) = 0 \/
+          num_divides (m * binom (k,m)) (LCM (1..n)) [34]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISJ2_TAC),22,21,26,25,31;
+          integer
+          (real_div (real_of_num (LCM (1..n)))
+          (real_mul (real_of_num m) (real_of_num (binom (k,m))))) /\
+          integer
+          (real_div (real_of_num (LCM (1..n)))
+          (real_mul (real_of_num m) (real_of_num (binom (k,m))))) [35]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [INTEGER_DIV; REAL_OF_NUM_MUL]),22,21,26,25,34;
+          integer
+          (real_mul
+           (real_div (real_of_num (LCM (1..n)))
+           (real_mul (real_of_num m) (real_of_num (binom (k,m)))))
+          (real_div (real_of_num (LCM (1..n)))
+          (real_mul (real_of_num m) (real_of_num (binom (k,m)))))) [36]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC INTEGER_MUL),22,21,26,25,35;
+          (m = 0 \/ num_divides m (LCM (1..n))) /\
+          integer
+          (real_mul
+           (real_div (real_of_num (LCM (1..n)))
+           (real_mul (real_of_num m) (real_of_num (binom (k,m)))))
+          (real_div (real_of_num (LCM (1..n)))
+          (real_mul (real_of_num m) (real_of_num (binom (k,m)))))) [37]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (CONJ_TAC),22,21,26,25,33,36;
+          integer (real_div (real_of_num (LCM (1..n))) (real_of_num m)) /\
+          integer
+          (real_mul
+           (real_div (real_of_num (LCM (1..n)))
+           (real_mul (real_of_num m) (real_of_num (binom (k,m)))))
+          (real_div (real_of_num (LCM (1..n)))
+          (real_mul (real_of_num m) (real_of_num (binom (k,m)))))) [38]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [INTEGER_DIV]),22,21,26,25,37;
+          integer
+          (real_mul
+           (real_div (real_of_num (LCM (1..n))) (real_of_num m))
+          (real_mul
+           (real_div (real_of_num (LCM (1..n)))
+           (real_mul (real_of_num m) (real_of_num (binom (k,m)))))
+          (real_div (real_of_num (LCM (1..n)))
+          (real_mul (real_of_num m) (real_of_num (binom (k,m))))))) [39]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC INTEGER_MUL),22,21,26,25,38;
+          integer
+          (real_mul
+           (real_mul (real_of_num (LCM (1..n)))
+           (real_inv (real_of_num m)))
+          (real_mul
+           (real_mul (real_of_num (LCM (1..n)))
+           (real_inv
+           (real_mul (real_of_num m) (real_of_num (binom (k,m))))))
+          (real_mul (real_of_num (LCM (1..n)))
+          (real_inv
+          (real_mul (real_of_num m) (real_of_num (binom (k,m)))))))) [40]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [GSYM real_div]),22,21,26,25,39;
+          integer
+          (real_mul
+           (real_mul (real_of_num (LCM (1..n)))
+           (real_inv (real_of_num m)))
+          (real_mul
+           (real_mul (real_of_num (LCM (1..n)))
+           (real_mul (real_inv (real_of_num m))
+           (real_inv (real_of_num (binom (k,m))))))
+          (real_mul (real_of_num (LCM (1..n)))
+          (real_mul (real_inv (real_of_num m))
+          (real_inv (real_of_num (binom (k,m)))))))) [41]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [GSYM REAL_INV_MUL]),22,21,26,25,40;
+          integer
+          (real_mul (real_pow (real_of_num (LCM (1..n))) 3)
+          (real_mul (real_pow (real_inv (real_of_num m)) 3)
+          (real_pow (real_inv (real_of_num (binom (k,m)))) 2))) [42]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC
+  [REAL_ARITH
+     (parse_term
+        "x pow 3 * y pow 3 * (z:real) pow 2 =\n       (x * y) * (x * y * z) * (x * y * z)")]),22,21,26,25,41;
+          integer
+          (real_div (real_pow (real_of_num (LCM (1..n))) 3)
+          (real_mul (real_pow (real_of_num m) 3)
+          (real_pow (real_of_num (binom (k,m))) 2))) [43]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [real_div; REAL_INV_MUL; REAL_INV_POW]),22,21,26,25,42;
+          integer
+          (real_mul (real_of_num (binom (n,k)))
+          (real_mul (real_of_num (binom (n + k,k)))
+          (real_mul (real_of_num (binom (n - m,n - k)))
+          (real_of_num (binom (n + k,k - m)))))) /\
+          integer
+          (real_div (real_pow (real_of_num (LCM (1..n))) 3)
+          (real_mul (real_pow (real_of_num m) 3)
+          (real_pow (real_of_num (binom (k,m))) 2))) [44]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (SIMP_TAC [INTEGER_CLOSED]),22,21,26,25,43;
+          integer
+          (real_mul
+           (real_mul (real_of_num (binom (n,k)))
+           (real_mul (real_of_num (binom (n + k,k)))
+           (real_mul (real_of_num (binom (n - m,n - k)))
+           (real_of_num (binom (n + k,k - m))))))
+          (real_div (real_pow (real_of_num (LCM (1..n))) 3)
+          (real_mul (real_pow (real_of_num m) 3)
+          (real_pow (real_of_num (binom (k,m))) 2)))) [45]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC INTEGER_MUL),22,21,26,25,44;
+          integer
+          (real_mul (real_pow (real_of_num (LCM (1..n))) 3)
+          (real_div
+           (real_mul (real_of_num (binom (n,k)))
+           (real_mul (real_of_num (binom (n + k,k)))
+           (real_mul (real_of_num (binom (n - m,n - k)))
+           (real_of_num (binom (n + k,k - m))))))
+          (real_mul (real_pow (real_of_num m) 3)
+          (real_pow (real_of_num (binom (k,m))) 2)))) [46]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [REAL_ARITH (parse_term "a * b / c:real = b * a / c")]),22,21,26,25,45;
+          m <= n [47]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_ARITH_TAC),22,21,26,25;
+          m <= n
+          ==> real_div
+              (real_mul (real_pow (real_of_num (binom (n + k,k))) 2)
+              (real_pow (real_of_num (binom (n,k))) 2))
+              (real_mul (real_of_num (binom (n,m)))
+              (real_of_num (binom (n + m,m)))) =
+              real_div
+              (real_mul (real_of_num (binom (n,k)))
+              (real_mul (real_of_num (binom (n + k,k)))
+              (real_mul (real_of_num (binom (n - m,n - k)))
+              (real_of_num (binom (n + k,k - m))))))
+              (real_pow (real_of_num (binom (k,m))) 2) [48]
+          proof
+            assume m <= n [49];
+            k - m <= n + k
+            ==> n - k <= n - m
+            ==> real_div
+                (real_mul
+                 (real_pow
+                  (real_div (real_of_num (FACT (n + k)))
+                  (real_mul (real_of_num (FACT ((n + k) - k)))
+                  (real_of_num (FACT k))))
+                 2)
+                (real_pow
+                 (real_div (real_of_num (FACT n))
+                 (real_mul (real_of_num (FACT (n - k)))
+                 (real_of_num (FACT k))))
+                2))
+                (real_mul
+                 (real_div (real_of_num (FACT n))
+                 (real_mul (real_of_num (FACT (n - m)))
+                 (real_of_num (FACT m))))
+                (real_div (real_of_num (FACT (n + m)))
+                (real_mul (real_of_num (FACT ((n + m) - m)))
+                (real_of_num (FACT m))))) =
+                real_div
+                (real_mul
+                 (real_div (real_of_num (FACT n))
+                 (real_mul (real_of_num (FACT (n - k)))
+                 (real_of_num (FACT k))))
+                (real_mul
+                 (real_div (real_of_num (FACT (n + k)))
+                 (real_mul (real_of_num (FACT ((n + k) - k)))
+                 (real_of_num (FACT k))))
+                (real_mul
+                 (real_div (real_of_num (FACT (n - m)))
+                 (real_mul (real_of_num (FACT (n - m - (n - k))))
+                 (real_of_num (FACT (n - k)))))
+                (real_div (real_of_num (FACT (n + k)))
+                (real_mul (real_of_num (FACT ((n + k) - (k - m))))
+                (real_of_num (FACT (k - m))))))))
+                (real_pow
+                 (real_div (real_of_num (FACT k))
+                 (real_mul (real_of_num (FACT (k - m)))
+                 (real_of_num (FACT m))))
+                2) [50]
+            proof
+              assume k - m <= n + k [51];
+              assume n - k <= n - m [52];
+              n - m - (n - k) = k - m /\ (n + k) - (k - m) = n + m [53]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_ARITH_TAC),22,21,26,25,49,52,51;
+              ~((real_of_num (FACT (n - m))) = (real_of_num 0))
+              ==> ~((real_of_num (FACT (n - k))) = (real_of_num 0))
+              ==> ~((real_of_num (FACT (k - m))) = (real_of_num 0))
+              ==> ~((real_of_num (FACT (m + n))) = (real_of_num 0))
+              ==> ~((real_of_num (FACT (k + n))) = (real_of_num 0))
+              ==> ~((real_of_num (FACT n)) = (real_of_num 0))
+              ==> ~((real_of_num (FACT m)) = (real_of_num 0))
+              ==> ~((real_of_num (FACT k)) = (real_of_num 0))
+              ==> real_mul
+                  (real_mul
+                   (real_mul
+                    (real_mul (real_of_num (FACT (k + n)))
+                    (real_mul (real_inv (real_of_num (FACT n)))
+                    (real_inv (real_of_num (FACT k)))))
+                   (real_mul (real_of_num (FACT (k + n)))
+                   (real_mul (real_inv (real_of_num (FACT n)))
+                   (real_inv (real_of_num (FACT k))))))
+                  (real_mul
+                   (real_mul (real_of_num (FACT n))
+                   (real_mul (real_inv (real_of_num (FACT (n - k))))
+                   (real_inv (real_of_num (FACT k)))))
+                  (real_mul (real_of_num (FACT n))
+                  (real_mul (real_inv (real_of_num (FACT (n - k))))
+                  (real_inv (real_of_num (FACT k)))))))
+                  (real_mul
+                   (real_mul (real_inv (real_of_num (FACT n)))
+                   (real_mul (real_of_num (FACT (n - m)))
+                   (real_of_num (FACT m))))
+                  (real_mul (real_inv (real_of_num (FACT (m + n))))
+                  (real_mul (real_of_num (FACT n))
+                  (real_of_num (FACT m))))) =
+                  real_mul
+                  (real_mul
+                   (real_mul (real_of_num (FACT n))
+                   (real_mul (real_inv (real_of_num (FACT (n - k))))
+                   (real_inv (real_of_num (FACT k)))))
+                  (real_mul
+                   (real_mul (real_of_num (FACT (k + n)))
+                   (real_mul (real_inv (real_of_num (FACT n)))
+                   (real_inv (real_of_num (FACT k)))))
+                  (real_mul
+                   (real_mul (real_of_num (FACT (n - m)))
+                   (real_mul (real_inv (real_of_num (FACT (k - m))))
+                   (real_inv (real_of_num (FACT (n - k))))))
+                  (real_mul (real_of_num (FACT (k + n)))
+                  (real_mul (real_inv (real_of_num (FACT (m + n))))
+                  (real_inv (real_of_num (FACT (k - m)))))))))
+                  (real_mul
+                   (real_mul (real_inv (real_of_num (FACT k)))
+                   (real_mul (real_of_num (FACT (k - m)))
+                   (real_of_num (FACT m))))
+                  (real_mul (real_inv (real_of_num (FACT k)))
+                  (real_mul (real_of_num (FACT (k - m)))
+                  (real_of_num (FACT m))))) [54]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (CONV_TAC REAL_FIELD),22,21,26,25,49,52,51;
+              ~(FACT (n - m) = 0)
+              ==> ~(FACT (n - k) = 0)
+              ==> ~(FACT (k - m) = 0)
+              ==> ~(FACT (m + n) = 0)
+              ==> ~(FACT (k + n) = 0)
+              ==> ~(FACT n = 0)
+              ==> ~(FACT m = 0)
+              ==> ~(FACT k = 0)
+              ==> real_mul
+                  (real_mul
+                   (real_mul
+                    (real_mul (real_of_num (FACT (k + n)))
+                    (real_mul (real_inv (real_of_num (FACT n)))
+                    (real_inv (real_of_num (FACT k)))))
+                   (real_mul (real_of_num (FACT (k + n)))
+                   (real_mul (real_inv (real_of_num (FACT n)))
+                   (real_inv (real_of_num (FACT k))))))
+                  (real_mul
+                   (real_mul (real_of_num (FACT n))
+                   (real_mul (real_inv (real_of_num (FACT (n - k))))
+                   (real_inv (real_of_num (FACT k)))))
+                  (real_mul (real_of_num (FACT n))
+                  (real_mul (real_inv (real_of_num (FACT (n - k))))
+                  (real_inv (real_of_num (FACT k)))))))
+                  (real_mul
+                   (real_mul (real_inv (real_of_num (FACT n)))
+                   (real_mul (real_of_num (FACT (n - m)))
+                   (real_of_num (FACT m))))
+                  (real_mul (real_inv (real_of_num (FACT (m + n))))
+                  (real_mul (real_of_num (FACT n))
+                  (real_of_num (FACT m))))) =
+                  real_mul
+                  (real_mul
+                   (real_mul (real_of_num (FACT n))
+                   (real_mul (real_inv (real_of_num (FACT (n - k))))
+                   (real_inv (real_of_num (FACT k)))))
+                  (real_mul
+                   (real_mul (real_of_num (FACT (k + n)))
+                   (real_mul (real_inv (real_of_num (FACT n)))
+                   (real_inv (real_of_num (FACT k)))))
+                  (real_mul
+                   (real_mul (real_of_num (FACT (n - m)))
+                   (real_mul (real_inv (real_of_num (FACT (k - m))))
+                   (real_inv (real_of_num (FACT (n - k))))))
+                  (real_mul (real_of_num (FACT (k + n)))
+                  (real_mul (real_inv (real_of_num (FACT (m + n))))
+                  (real_inv (real_of_num (FACT (k - m)))))))))
+                  (real_mul
+                   (real_mul (real_inv (real_of_num (FACT k)))
+                   (real_mul (real_of_num (FACT (k - m)))
+                   (real_of_num (FACT m))))
+                  (real_mul (real_inv (real_of_num (FACT k)))
+                  (real_mul (real_of_num (FACT (k - m)))
+                  (real_of_num (FACT m))))) [55]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM REAL_OF_NUM_EQ]),22,21,26,25,49,52,51,54;
+              real_mul
+              (real_mul
+               (real_mul
+                (real_mul (real_of_num (FACT (k + n)))
+                (real_mul (real_inv (real_of_num (FACT n)))
+                (real_inv (real_of_num (FACT k)))))
+               (real_mul (real_of_num (FACT (k + n)))
+               (real_mul (real_inv (real_of_num (FACT n)))
+               (real_inv (real_of_num (FACT k))))))
+              (real_mul
+               (real_mul (real_of_num (FACT n))
+               (real_mul (real_inv (real_of_num (FACT (n - k))))
+               (real_inv (real_of_num (FACT k)))))
+              (real_mul (real_of_num (FACT n))
+              (real_mul (real_inv (real_of_num (FACT (n - k))))
+              (real_inv (real_of_num (FACT k)))))))
+              (real_mul
+               (real_mul (real_inv (real_of_num (FACT n)))
+               (real_mul (real_of_num (FACT (n - m)))
+               (real_of_num (FACT m))))
+              (real_mul (real_inv (real_of_num (FACT (m + n))))
+              (real_mul (real_of_num (FACT n)) (real_of_num (FACT m))))) =
+              real_mul
+              (real_mul
+               (real_mul (real_of_num (FACT n))
+               (real_mul (real_inv (real_of_num (FACT (n - k))))
+               (real_inv (real_of_num (FACT k)))))
+              (real_mul
+               (real_mul (real_of_num (FACT (k + n)))
+               (real_mul (real_inv (real_of_num (FACT n)))
+               (real_inv (real_of_num (FACT k)))))
+              (real_mul
+               (real_mul (real_of_num (FACT (n - m)))
+               (real_mul (real_inv (real_of_num (FACT (k - m))))
+               (real_inv (real_of_num (FACT (n - k))))))
+              (real_mul (real_of_num (FACT (k + n)))
+              (real_mul (real_inv (real_of_num (FACT (m + n))))
+              (real_inv (real_of_num (FACT (k - m)))))))))
+              (real_mul
+               (real_mul (real_inv (real_of_num (FACT k)))
+               (real_mul (real_of_num (FACT (k - m)))
+               (real_of_num (FACT m))))
+              (real_mul (real_inv (real_of_num (FACT k)))
+              (real_mul (real_of_num (FACT (k - m)))
+              (real_of_num (FACT m))))) [56] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY ((o) MP_TAC (C SPEC FACT_NZ))
+  [parse_term "k:num";
+  parse_term "m:num";
+  parse_term "n:num";
+  parse_term "k + n:num";
+  parse_term "m + n:num";
+  parse_term "k - m:num";
+  parse_term "n - k:num";
+  parse_term "n - m:num"]),22,21,26,25,49,52,51,55;
+              real_mul
+              (real_mul
+               (real_mul
+                (real_mul (real_of_num (FACT (n + k)))
+                (real_mul (real_inv (real_of_num (FACT n)))
+                (real_inv (real_of_num (FACT k)))))
+               (real_mul (real_of_num (FACT (n + k)))
+               (real_mul (real_inv (real_of_num (FACT n)))
+               (real_inv (real_of_num (FACT k))))))
+              (real_mul
+               (real_mul (real_of_num (FACT n))
+               (real_mul (real_inv (real_of_num (FACT (n - k))))
+               (real_inv (real_of_num (FACT k)))))
+              (real_mul (real_of_num (FACT n))
+              (real_mul (real_inv (real_of_num (FACT (n - k))))
+              (real_inv (real_of_num (FACT k)))))))
+              (real_mul
+               (real_mul (real_inv (real_of_num (FACT n)))
+               (real_mul (real_of_num (FACT (n - m)))
+               (real_of_num (FACT m))))
+              (real_mul (real_inv (real_of_num (FACT (n + m))))
+              (real_mul (real_of_num (FACT n)) (real_of_num (FACT m))))) =
+              real_mul
+              (real_mul
+               (real_mul (real_of_num (FACT n))
+               (real_mul (real_inv (real_of_num (FACT (n - k))))
+               (real_inv (real_of_num (FACT k)))))
+              (real_mul
+               (real_mul (real_of_num (FACT (n + k)))
+               (real_mul (real_inv (real_of_num (FACT n)))
+               (real_inv (real_of_num (FACT k)))))
+              (real_mul
+               (real_mul (real_of_num (FACT (n - m)))
+               (real_mul (real_inv (real_of_num (FACT (k - m))))
+               (real_inv (real_of_num (FACT (n - k))))))
+              (real_mul (real_of_num (FACT (n + k)))
+              (real_mul (real_inv (real_of_num (FACT (n + m))))
+              (real_inv (real_of_num (FACT (k - m)))))))))
+              (real_mul
+               (real_mul (real_inv (real_of_num (FACT k)))
+               (real_mul (real_of_num (FACT (k - m)))
+               (real_of_num (FACT m))))
+              (real_mul (real_inv (real_of_num (FACT k)))
+              (real_mul (real_of_num (FACT (k - m)))
+              (real_of_num (FACT m))))) [57]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [ADD_SYM]),22,21,26,25,49,52,51,56;
+              real_div
+              (real_mul
+               (real_pow
+                (real_div (real_of_num (FACT (n + k)))
+                (real_mul (real_of_num (FACT n))
+                (real_of_num (FACT k))))
+               2)
+              (real_pow
+               (real_div (real_of_num (FACT n))
+               (real_mul (real_of_num (FACT (n - k)))
+               (real_of_num (FACT k))))
+              2))
+              (real_mul
+               (real_div (real_of_num (FACT n))
+               (real_mul (real_of_num (FACT (n - m)))
+               (real_of_num (FACT m))))
+              (real_div (real_of_num (FACT (n + m)))
+              (real_mul (real_of_num (FACT n)) (real_of_num (FACT m))))) =
+              real_div
+              (real_mul
+               (real_div (real_of_num (FACT n))
+               (real_mul (real_of_num (FACT (n - k)))
+               (real_of_num (FACT k))))
+              (real_mul
+               (real_div (real_of_num (FACT (n + k)))
+               (real_mul (real_of_num (FACT n)) (real_of_num (FACT k))))
+              (real_mul
+               (real_div (real_of_num (FACT (n - m)))
+               (real_mul (real_of_num (FACT (k - m)))
+               (real_of_num (FACT (n - k)))))
+              (real_div (real_of_num (FACT (n + k)))
+              (real_mul (real_of_num (FACT (n + m)))
+              (real_of_num (FACT (k - m))))))))
+              (real_pow
+               (real_div (real_of_num (FACT k))
+               (real_mul (real_of_num (FACT (k - m)))
+               (real_of_num (FACT m))))
+              2) [58]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [real_div; REAL_INV_MUL; REAL_POW_2; REAL_INV_INV]),22,21,26,25,49,52,51,57;
+              real_div
+              (real_mul
+               (real_pow
+                (real_div (real_of_num (FACT (n + k)))
+                (real_mul (real_of_num (FACT n))
+                (real_of_num (FACT k))))
+               2)
+              (real_pow
+               (real_div (real_of_num (FACT n))
+               (real_mul (real_of_num (FACT (n - k)))
+               (real_of_num (FACT k))))
+              2))
+              (real_mul
+               (real_div (real_of_num (FACT n))
+               (real_mul (real_of_num (FACT (n - m)))
+               (real_of_num (FACT m))))
+              (real_div (real_of_num (FACT (n + m)))
+              (real_mul (real_of_num (FACT n)) (real_of_num (FACT m))))) =
+              real_div
+              (real_mul
+               (real_div (real_of_num (FACT n))
+               (real_mul (real_of_num (FACT (n - k)))
+               (real_of_num (FACT k))))
+              (real_mul
+               (real_div (real_of_num (FACT (n + k)))
+               (real_mul (real_of_num (FACT n)) (real_of_num (FACT k))))
+              (real_mul
+               (real_div (real_of_num (FACT (n - m)))
+               (real_mul (real_of_num (FACT (n - m - (n - k))))
+               (real_of_num (FACT (n - k)))))
+              (real_div (real_of_num (FACT (n + k)))
+              (real_mul (real_of_num (FACT ((n + k) - (k - m))))
+              (real_of_num (FACT (k - m))))))))
+              (real_pow
+               (real_div (real_of_num (FACT k))
+               (real_mul (real_of_num (FACT (k - m)))
+               (real_of_num (FACT m))))
+              2) [59] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term "n - m - (n - k):num = k - m /\\ (n + k) - (k - m) = n + m")
+  (fun th -> REWRITE_TAC [th])),22,21,26,25,49,52,51,53,58;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [ADD_SUB]),22,21,26,25,49,52,51,59;
+            real_div
+            (real_mul
+             (real_pow
+              (real_div (real_of_num (FACT (n + k)))
+              (real_mul (real_of_num (FACT ((n + k) - k)))
+              (real_of_num (FACT k))))
+             2)
+            (real_pow
+             (real_div (real_of_num (FACT n))
+             (real_mul (real_of_num (FACT (n - k)))
+             (real_of_num (FACT k))))
+            2))
+            (real_mul
+             (real_div (real_of_num (FACT n))
+             (real_mul (real_of_num (FACT (n - m)))
+             (real_of_num (FACT m))))
+            (real_div (real_of_num (FACT (n + m)))
+            (real_mul (real_of_num (FACT ((n + m) - m)))
+            (real_of_num (FACT m))))) =
+            real_div
+            (real_mul
+             (real_div (real_of_num (FACT n))
+             (real_mul (real_of_num (FACT (n - k)))
+             (real_of_num (FACT k))))
+            (real_mul
+             (real_div (real_of_num (FACT (n + k)))
+             (real_mul (real_of_num (FACT ((n + k) - k)))
+             (real_of_num (FACT k))))
+            (real_mul
+             (if n - k <= n - m
+              then real_div (real_of_num (FACT (n - m)))
+                   (real_mul (real_of_num (FACT (n - m - (n - k))))
+                   (real_of_num (FACT (n - k))))
+              else (real_of_num 0))
+            (if k - m <= n + k
+             then real_div (real_of_num (FACT (n + k)))
+                  (real_mul (real_of_num (FACT ((n + k) - (k - m))))
+                  (real_of_num (FACT (k - m))))
+             else (real_of_num 0)))))
+            (real_pow
+             (real_div (real_of_num (FACT k))
+             (real_mul (real_of_num (FACT (k - m)))
+             (real_of_num (FACT m))))
+            2) [60]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REPEAT (thenl_ COND_CASES_TAC [ALL_TAC; ASM_ARITH_TAC])),22,21,26,25,49,50;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC
+  [REAL_OF_NUM_BINOM; LE_ADD; ONCE_REWRITE_RULE [ADD_SYM] LE_ADD]),22,21,26,25,49,60;
+          real_div
+          (real_mul (real_pow (real_of_num (binom (n + k,k))) 2)
+          (real_pow (real_of_num (binom (n,k))) 2))
+          (real_mul (real_of_num (binom (n,m)))
+          (real_of_num (binom (n + m,m)))) =
+          real_div
+          (real_mul (real_of_num (binom (n,k)))
+          (real_mul (real_of_num (binom (n + k,k)))
+          (real_mul (real_of_num (binom (n - m,n - k)))
+          (real_of_num (binom (n + k,k - m))))))
+          (real_pow (real_of_num (binom (k,m))) 2) [61]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "m:num <= n") ASSUME_TAC),22,21,26,25,47,48;
+          real_mul
+          (real_mul (real_pow (real_of_num (binom (n + k,k))) 2)
+          (real_pow (real_of_num (binom (n,k))) 2))
+          (real_inv
+          (real_mul (real_of_num (binom (n,m)))
+          (real_of_num (binom (n + m,m))))) =
+          real_mul
+          (real_mul (real_of_num (binom (n,k)))
+          (real_mul (real_of_num (binom (n + k,k)))
+          (real_mul (real_of_num (binom (n - m,n - k)))
+          (real_of_num (binom (n + k,k - m))))))
+          (real_inv (real_pow (real_of_num (binom (k,m))) 2)) [62]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [GSYM real_div]),22,21,26,25,61;
+          real_mul (real_inv (real_pow (real_of_num m) 3))
+          (real_mul
+           (real_mul (real_pow (real_of_num (binom (n + k,k))) 2)
+           (real_pow (real_of_num (binom (n,k))) 2))
+          (real_inv
+          (real_mul (real_of_num (binom (n,m)))
+          (real_of_num (binom (n + m,m)))))) =
+          real_mul (real_inv (real_pow (real_of_num m) 3))
+          (real_mul
+           (real_mul (real_of_num (binom (n,k)))
+           (real_mul (real_of_num (binom (n + k,k)))
+           (real_mul (real_of_num (binom (n - m,n - k)))
+           (real_of_num (binom (n + k,k - m))))))
+          (real_inv (real_pow (real_of_num (binom (k,m))) 2))) [63]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (AP_TERM_TAC),22,21,26,25,62;
+          real_mul
+          (real_mul (real_pow (real_of_num (binom (n + k,k))) 2)
+          (real_pow (real_of_num (binom (n,k))) 2))
+          (real_mul (real_inv (real_pow (real_of_num m) 3))
+          (real_inv
+          (real_mul (real_of_num (binom (n,m)))
+          (real_of_num (binom (n + m,m)))))) =
+          real_mul
+          (real_mul (real_of_num (binom (n,k)))
+          (real_mul (real_of_num (binom (n + k,k)))
+          (real_mul (real_of_num (binom (n - m,n - k)))
+          (real_of_num (binom (n + k,k - m))))))
+          (real_mul (real_inv (real_pow (real_of_num m) 3))
+          (real_inv (real_pow (real_of_num (binom (k,m))) 2))) [64]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [REAL_ARITH (parse_term "a * b * c:real = b * a * c")]),22,21,26,25,63;
+          real_mul
+          (real_mul (real_pow (real_of_num (binom (n + k,k))) 2)
+          (real_pow (real_of_num (binom (n,k))) 2))
+          (real_inv
+          (real_mul (real_pow (real_of_num m) 3)
+          (real_mul (real_of_num (binom (n,m)))
+          (real_of_num (binom (n + m,m)))))) =
+          real_mul
+          (real_mul (real_of_num (binom (n,k)))
+          (real_mul (real_of_num (binom (n + k,k)))
+          (real_mul (real_of_num (binom (n - m,n - k)))
+          (real_of_num (binom (n + k,k - m))))))
+          (real_inv
+          (real_mul (real_pow (real_of_num m) 3)
+          (real_pow (real_of_num (binom (k,m))) 2))) [65]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [REAL_INV_MUL]),22,21,26,25,64;
+          real_div
+          (real_mul (real_pow (real_of_num (binom (n + k,k))) 2)
+          (real_pow (real_of_num (binom (n,k))) 2))
+          (real_mul (real_pow (real_of_num m) 3)
+          (real_mul (real_of_num (binom (n,m)))
+          (real_of_num (binom (n + m,m))))) =
+          real_div
+          (real_mul (real_of_num (binom (n,k)))
+          (real_mul (real_of_num (binom (n + k,k)))
+          (real_mul (real_of_num (binom (n - m,n - k)))
+          (real_of_num (binom (n + k,k - m))))))
+          (real_mul (real_pow (real_of_num m) 3)
+          (real_pow (real_of_num (binom (k,m))) 2)) [66]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [real_div]),22,21,26,25,65;
+          real_div (cc n k)
+          (real_mul (real_pow (real_of_num m) 3)
+          (real_mul (real_of_num (binom (n,m)))
+          (real_of_num (binom (n + m,m))))) =
+          real_div
+          (real_mul (real_of_num (binom (n,k)))
+          (real_mul (real_of_num (binom (n + k,k)))
+          (real_mul (real_of_num (binom (n - m,n - k)))
+          (real_of_num (binom (n + k,k - m))))))
+          (real_mul (real_pow (real_of_num m) 3)
+          (real_pow (real_of_num (binom (k,m))) 2)) [67]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [cc]),22,21,26,25,66;
+          real_mul (real_pow (real_of_num (LCM (1..n))) 3)
+          (real_div (cc n k)
+          (real_mul (real_pow (real_of_num m) 3)
+          (real_mul (real_of_num (binom (n,m)))
+          (real_of_num (binom (n + m,m)))))) =
+          real_mul (real_pow (real_of_num (LCM (1..n))) 3)
+          (real_div
+           (real_mul (real_of_num (binom (n,k)))
+           (real_mul (real_of_num (binom (n + k,k)))
+           (real_mul (real_of_num (binom (n - m,n - k)))
+           (real_of_num (binom (n + k,k - m))))))
+          (real_mul (real_pow (real_of_num m) 3)
+          (real_pow (real_of_num (binom (k,m))) 2))) [68]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (AP_TERM_TAC),22,21,26,25,67;
+          integer
+          (real_mul (real_pow (real_of_num (LCM (1..n))) 3)
+          (real_div
+           (real_mul (real_of_num (binom (n,k)))
+           (real_mul (real_of_num (binom (n + k,k)))
+           (real_mul (real_of_num (binom (n - m,n - k)))
+           (real_of_num (binom (n + k,k - m))))))
+          (real_mul (real_pow (real_of_num m) 3)
+          (real_pow (real_of_num (binom (k,m))) 2)))) /\
+          real_mul (real_pow (real_of_num (LCM (1..n))) 3)
+          (real_div (cc n k)
+          (real_mul (real_pow (real_of_num m) 3)
+          (real_mul (real_of_num (binom (n,m)))
+          (real_of_num (binom (n + m,m)))))) =
+          real_mul (real_pow (real_of_num (LCM (1..n))) 3)
+          (real_div
+           (real_mul (real_of_num (binom (n,k)))
+           (real_mul (real_of_num (binom (n + k,k)))
+           (real_mul (real_of_num (binom (n - m,n - k)))
+           (real_of_num (binom (n + k,k - m))))))
+          (real_mul (real_pow (real_of_num m) 3)
+          (real_pow (real_of_num (binom (k,m))) 2))) [69]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (CONJ_TAC),22,21,26,25,46,68;
+          ?y.
+              integer y /\
+              real_mul (real_pow (real_of_num (LCM (1..n))) 3)
+              (real_div (cc n k)
+              (real_mul (real_pow (real_of_num m) 3)
+              (real_mul (real_of_num (binom (n,m)))
+              (real_of_num (binom (n + m,m)))))) =
+              y [70]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (EXISTS_TAC
+  (parse_term
+     "&(LCM (1..n)) pow 3 *\n    (&(binom(n,k)) * &(binom(n+k,k)) * &(binom(n-m,n-k)) * &(binom(n+k,k-m))) /\n    (&m pow 3 * &(binom(k,m)) pow 2)")),22,21,26,25,69;
+          integer
+          (real_mul (real_pow (real_of_num (LCM (1..n))) 3)
+          (real_div (cc n k)
+          (real_mul (real_pow (real_of_num m) 3)
+          (real_mul (real_of_num (binom (n,m)))
+          (real_of_num (binom (n + m,m))))))) [71]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC (MESON [] (parse_term "!y. integer y /\\ x = y ==> integer x"))),22,21,26,25,70;
+          integer (real_pow (real_neg (real_of_num 1)) (m + 1)) /\
+          integer
+          (real_mul (real_pow (real_of_num (LCM (1..n))) 3)
+          (real_div (cc n k)
+          (real_mul (real_pow (real_of_num m) 3)
+          (real_mul (real_of_num (binom (n,m)))
+          (real_of_num (binom (n + m,m))))))) [72]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (SIMP_TAC [INTEGER_CLOSED]),22,21,26,25,71;
+          integer
+          (real_mul (real_pow (real_neg (real_of_num 1)) (m + 1))
+          (real_mul (real_pow (real_of_num (LCM (1..n))) 3)
+          (real_div (cc n k)
+          (real_mul (real_pow (real_of_num m) 3)
+          (real_mul (real_of_num (binom (n,m)))
+          (real_of_num (binom (n + m,m)))))))) [73]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC INTEGER_MUL),22,21,26,25,72;
+          integer
+          (real_mul (real_of_num 2)
+          (real_mul (real_pow (real_of_num (LCM (1..n))) 3)
+          (real_mul
+           (real_mul (real_pow (real_neg (real_of_num 1)) (m + 1))
+           (real_mul (real_inv (real_of_num 2))
+           (real_inv
+           (real_mul (real_pow (real_of_num m) 3)
+           (real_mul (real_of_num (binom (n,m)))
+           (real_of_num (binom (n + m,m))))))))
+          (cc n k)))) [74]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC
+  [REAL_ARITH
+     (parse_term "&2 * l * (s * inv(&2) * inv y) * c = s * l * c / y")]),22,21,26,25,73;
+          integer
+          (real_mul (real_of_num 2)
+          (real_mul (real_pow (real_of_num (LCM (1..n))) 3)
+          (real_mul
+           (real_mul (real_pow (real_neg (real_of_num 1)) (m + 1))
+           (real_inv
+           (real_mul (real_of_num 2)
+           (real_mul (real_pow (real_of_num m) 3)
+           (real_mul (real_of_num (binom (n,m)))
+           (real_of_num (binom (n + m,m))))))))
+          (cc n k)))) [75]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [REAL_INV_MUL]),22,21,26,25,74;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [real_div]),22,21,26,25,75;
+        1 <= m /\ m <= k
+        ==> integer
+            (real_mul (real_of_num 2)
+            (real_mul (real_pow (real_of_num (LCM (1..n))) 3)
+            (real_mul
+             (real_div (real_pow (real_neg (real_of_num 1)) (m + 1))
+             (real_mul (real_of_num 2)
+             (real_mul (real_pow (real_of_num m) 3)
+             (real_mul (real_of_num (binom (n,m)))
+             (real_of_num (binom (n + m,m)))))))
+            (cc n k)))) [76]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (STRIP_TAC),22,21,24;
+      qed
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [IN_NUMSEG])),22,21,76;
+      !x.
+          x IN 1..k
+          ==> integer
+              ((\x'.
+                    real_mul (real_of_num 2)
+                    (real_mul (real_pow (real_of_num (LCM (1..n))) 3)
+                    (real_mul
+                     (real_div
+                      (real_pow (real_neg (real_of_num 1)) (x' + 1))
+                     (real_mul (real_of_num 2)
+                     (real_mul (real_pow (real_of_num x') 3)
+                     (real_mul (real_of_num (binom (n,x')))
+                     (real_of_num (binom (n + x',x')))))))
+                    (cc n k))))
+              x) [77]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""] 1 (X_GEN_TAC (parse_term "m:num"))),22,21,23;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC INTEGER_SUM),22,21,77;
+    1 <= k /\ k <= n
+    ==> integer
+    (sum (1..k)
+    (\x'.
+    real_mul (real_of_num 2)
+    (real_mul (real_pow (real_of_num (LCM (1..n))) 3)
+    (real_mul
+    (real_div (real_pow (real_neg (real_of_num 1)) (x' + 1))
+    (real_mul (real_of_num 2)
+    (real_mul (real_pow (real_of_num x') 3)
+    (real_mul (real_of_num (binom (n,x')))
+    (real_of_num (binom (n + x',x')))))))
+    (cc n k))))) [78] by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),20;
+  qed
+    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [IN_NUMSEG])),78;
+  !x.
+      x IN 1..n
+      ==> integer
+          ((\x.
+                sum (1..x)
+                (\x'.
+                     real_mul (real_of_num 2)
+                     (real_mul (real_pow (real_of_num (LCM (1..n))) 3)
+                     (real_mul
+                      (real_div
+                       (real_pow (real_neg (real_of_num 1)) (x' + 1))
+                      (real_mul (real_of_num 2)
+                      (real_mul (real_pow (real_of_num x') 3)
+                      (real_mul (real_of_num (binom (n,x')))
+                      (real_of_num (binom (n + x',x')))))))
+                     (cc n x)))))
+          x) [79]
+    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [] 1 (X_GEN_TAC (parse_term "k:num"))),19;
+  integer
+  (sum (1..n)
+  (\x.
+       sum (1..x)
+       (\x'.
+            real_mul (real_of_num 2)
+            (real_mul (real_pow (real_of_num (LCM (1..n))) 3)
+            (real_mul
+             (real_div (real_pow (real_neg (real_of_num 1)) (x' + 1))
+             (real_mul (real_of_num 2)
+             (real_mul (real_pow (real_of_num x') 3)
+             (real_mul (real_of_num (binom (n,x')))
+             (real_of_num (binom (n + x',x')))))))
+            (cc n x)))))) [80]
+    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC INTEGER_SUM),79;
+  integer
+  (real_mul (real_of_num 2)
+  (real_mul (real_pow (real_of_num (LCM (1..n))) 3)
+  (real_mul (aa n) (zz n)))) /\
+  integer
+  (sum (1..n)
+  (\x.
+       sum (1..x)
+       (\x'.
+            real_mul (real_of_num 2)
+            (real_mul (real_pow (real_of_num (LCM (1..n))) 3)
+            (real_mul
+             (real_div (real_pow (real_neg (real_of_num 1)) (x' + 1))
+             (real_mul (real_of_num 2)
+             (real_mul (real_pow (real_of_num x') 3)
+             (real_mul (real_of_num (binom (n,x')))
+             (real_of_num (binom (n + x',x')))))))
+            (cc n x)))))) [81]
+    by MIZ3_HOL_BRANCHES [] 2 (CONJ_TAC),18,80;
+  integer
+  (real_add
+   (real_mul (real_of_num 2)
+   (real_mul (real_pow (real_of_num (LCM (1..n))) 3)
+   (real_mul (aa n) (zz n))))
+  (sum (1..n)
+  (\x.
+       sum (1..x)
+       (\x'.
+            real_mul (real_of_num 2)
+            (real_mul (real_pow (real_of_num (LCM (1..n))) 3)
+            (real_mul
+             (real_div (real_pow (real_neg (real_of_num 1)) (x' + 1))
+             (real_mul (real_of_num 2)
+             (real_mul (real_pow (real_of_num x') 3)
+             (real_mul (real_of_num (binom (n,x')))
+             (real_of_num (binom (n + x',x')))))))
+            (cc n x))))))) [82]
+    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC INTEGER_ADD),81;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [bb; REAL_ADD_LDISTRIB; GSYM SUM_LMUL]),82;
+|miz}));;
 
 (* ========================================================================= *)
 (* *** Part 3: a_n and b_n both satisfy the same recurrence of order 2.      *)
@@ -586,45 +3181,435 @@ let qq = new_definition
 (* Pointwise telescoping identity for the aa recurrence.                     *)
 (* ------------------------------------------------------------------------- *)
 
-let CC_STEP_K = prove
+let CC_STEP_K = Miz3_inline.prove
  (`!n k. cc n (k + 1) =
          (&n pow 2 - &k pow 2 + &n - &k) pow 2 / (&k + &1) pow 4 *
          cc n k`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[cc; ADD_ASSOC; BINOM_BOTH_STEP_REAL] THEN
-  REWRITE_TAC[BINOM_BOTTOM_STEP_REAL] THEN
-  ONCE_REWRITE_TAC[REAL_ARITH
-   `(a * b) pow 2 * (c * d:real) pow 2 =
-    (a * c) pow 2 * b pow 2 * d pow 2`] THEN
-  REWRITE_TAC[REAL_ARITH
-   `(a / c) * (b / c):real = (a * b) * inv(c) * inv(c)`] THEN
-  REWRITE_TAC[GSYM REAL_OF_NUM_ADD; GSYM REAL_POW_2] THEN
-  REWRITE_TAC[REAL_POW_MUL; REAL_POW_POW] THEN
-  CONV_TAC NUM_REDUCE_CONV THEN REWRITE_TAC[GSYM REAL_ADD_ASSOC] THEN
-  REWRITE_TAC[REAL_POW_INV; REAL_MUL_ASSOC; real_div] THEN
-  REAL_ARITH_TAC);;
+  ("@binding:Examples/apery.ml:589:4:CC_STEP_K:0", {miz|!n k. (cc n (k + 1) =
+(&n pow 2 - &k pow 2 + &n - &k) pow 2 / (&k + &1) pow 4 * cc n k)
+proof
+  let n k be num;
+  (((&n + &k + &1) pow 2 * (&n - &k) pow 2) * inv (&k + &1) pow 4) *
+  &(binom (n + k,k)) pow 2 *
+  &(binom (n,k)) pow 2 =
+  (&n pow 2 - &k pow 2 + &n - &k) pow 2 / (&k + &1) pow 4 *
+  &(binom (n + k,k)) pow 2 *
+  &(binom (n,k)) pow 2 [sufficient8] by (REWRITE_TAC [REAL_POW_INV; REAL_MUL_ASSOC; real_div] THEN REAL_ARITH_TAC);
+  ((((&n + &k) + &1) pow 2 * (&n - &k) pow 2) * inv (&k + &1) pow 4) *
+  &(binom (n + k,k)) pow 2 *
+  &(binom (n,k)) pow 2 =
+  (&n pow 2 - &k pow 2 + &n - &k) pow 2 / (&k + &1) pow 4 *
+  &(binom (n + k,k)) pow 2 *
+  &(binom (n,k)) pow 2 [sufficient7] by REWRITE_TAC [GSYM REAL_ADD_ASSOC], sufficient8;
+  ((((&n + &k) + &1) pow 2 * (&n - &k) pow 2) *
+   inv (&k + &1) pow (2 * 2)) *
+  &(binom (n + k,k)) pow 2 *
+  &(binom (n,k)) pow 2 =
+  (&n pow 2 - &k pow 2 + &n - &k) pow 2 / (&k + &1) pow 4 *
+  &(binom (n + k,k)) pow 2 *
+  &(binom (n,k)) pow 2 [sufficient6] by CONV_TAC NUM_REDUCE_CONV, sufficient7;
+  ((((&n + &k) + &1) * (&n - &k)) * inv (&k + &1) pow 2) pow 2 *
+  &(binom (n + k,k)) pow 2 *
+  &(binom (n,k)) pow 2 =
+  (&n pow 2 - &k pow 2 + &n - &k) pow 2 / (&k + &1) pow 4 *
+  &(binom (n + k,k)) pow 2 *
+  &(binom (n,k)) pow 2 [sufficient5] by REWRITE_TAC [REAL_POW_MUL; REAL_POW_POW], sufficient6;
+  (((&(n + k) + &1) * (&n - &k)) * inv (&k + &1) * inv (&k + &1)) pow 2 *
+  &(binom (n + k,k)) pow 2 *
+  &(binom (n,k)) pow 2 =
+  (&n pow 2 - &k pow 2 + &n - &k) pow 2 / (&k + &1) pow 4 *
+  &(binom (n + k,k)) pow 2 *
+  &(binom (n,k)) pow 2 [sufficient4] by REWRITE_TAC [GSYM REAL_OF_NUM_ADD; GSYM REAL_POW_2], sufficient5;
+  ((&(n + k) + &1) / (&k + &1) * (&n - &k) / (&k + &1)) pow 2 *
+  &(binom (n + k,k)) pow 2 *
+  &(binom (n,k)) pow 2 =
+  (&n pow 2 - &k pow 2 + &n - &k) pow 2 / (&k + &1) pow 4 *
+  &(binom (n + k,k)) pow 2 *
+  &(binom (n,k)) pow 2 [sufficient3] by REWRITE_TAC
+    [REAL_ARITH
+       `(a / c) * (b / c):real = (a * b) * inv(c) * inv(c)`], sufficient4;
+  ((&(n + k) + &1) / (&k + &1) * &(binom (n + k,k))) pow 2 *
+  ((&n - &k) / (&k + &1) * &(binom (n,k))) pow 2 =
+  (&n pow 2 - &k pow 2 + &n - &k) pow 2 / (&k + &1) pow 4 *
+  &(binom (n + k,k)) pow 2 *
+  &(binom (n,k)) pow 2 [sufficient2] by ONCE_REWRITE_TAC
+    [REAL_ARITH
+       `(a * b) pow 2 * (c * d:real) pow 2 =
+      (a * c) pow 2 * b pow 2 * d pow 2`], sufficient3;
+  ((&(n + k) + &1) / (&k + &1) * &(binom (n + k,k))) pow 2 *
+  &(binom (n,k + 1)) pow 2 =
+  (&n pow 2 - &k pow 2 + &n - &k) pow 2 / (&k + &1) pow 4 *
+  &(binom (n + k,k)) pow 2 *
+  &(binom (n,k)) pow 2 [sufficient] by REWRITE_TAC [BINOM_BOTTOM_STEP_REAL], sufficient2;
+qed by REWRITE_TAC [cc; ADD_ASSOC; BINOM_BOTH_STEP_REAL], sufficient;
+|miz}));;
 
-let CC_STEP_N = prove
+let CC_STEP_N = Miz3_inline.prove
  (`!n k. cc (n + 1) k =
             if k = n + 1 then &4 * &(binom(2 * n + 1,n + 1)) pow 2
             else (&n + &1 + &k) pow 2/ (&n + &1 - &k) pow 2 * cc n k`,
-  REWRITE_TAC[ARITH_RULE `2 * n + 1 = 1 + 2 * n`] THEN
-  REWRITE_TAC[cc; BINOM_TOP_STEP_REAL;
-              ARITH_RULE `(n + 1) + k = (n + k) + 1`] THEN
-  REPEAT GEN_TAC THEN REWRITE_TAC[ARITH_RULE `~(k = (n + k) + 1)`] THEN
-  COND_CASES_TAC THEN ASM_REWRITE_TAC[GSYM REAL_OF_NUM_ADD] THENL
-   [REWRITE_TAC[REAL_POW_ONE; REAL_MUL_RID; REAL_FIELD
-     `((&n + &n + &1) + &1) / ((&n + &n + &1) + &1 - (&n + &1)) = &2`] THEN
-    REWRITE_TAC[ARITH_RULE `n + n + 1 = 1 + 2 * n`] THEN REAL_ARITH_TAC;
-    REWRITE_TAC[REAL_ARITH
-     `(x * b:real) pow 2 * (y * c) pow 2 =
-      (x * y) pow 2 * b pow 2 * c pow 2`] THEN
-    REWRITE_TAC[REAL_MUL_ASSOC] THEN
-    REPLICATE_TAC 2 (AP_THM_TAC THEN AP_TERM_TAC) THEN
-    POP_ASSUM MP_TAC THEN
-    REWRITE_TAC[GSYM REAL_OF_NUM_EQ; GSYM REAL_OF_NUM_ADD] THEN
-    CONV_TAC REAL_FIELD]);;
+  ("@binding:Examples/apery.ml:606:4:CC_STEP_N:0", {miz|!n k.
+    cc (n + 1) k =
+    (if k = n + 1
+     then real_mul (real_of_num 4)
+          (real_pow (real_of_num (binom (2 * n + 1,n + 1))) 2)
+     else real_mul
+          (real_div
+           (real_pow
+            (real_add (real_of_num n)
+            (real_add (real_of_num 1) (real_of_num k)))
+           2)
+          (real_pow
+           (real_add (real_of_num n)
+           (real_sub (real_of_num 1) (real_of_num k)))
+          2))
+          (cc n k)) [1]
+proof
+  !n k.
+      real_mul
+      (real_pow
+       (if k = (n + k) + 1
+        then (real_of_num 1)
+        else real_mul
+             (real_div (real_add (real_of_num (n + k)) (real_of_num 1))
+             (real_add (real_of_num (n + k))
+             (real_sub (real_of_num 1) (real_of_num k))))
+             (real_of_num (binom (n + k,k))))
+      2)
+      (real_pow
+       (if k = n + 1
+        then (real_of_num 1)
+        else real_mul
+             (real_div (real_add (real_of_num n) (real_of_num 1))
+             (real_add (real_of_num n)
+             (real_sub (real_of_num 1) (real_of_num k))))
+             (real_of_num (binom (n,k))))
+      2) =
+      (if k = n + 1
+       then real_mul (real_of_num 4)
+            (real_pow (real_of_num (binom (1 + 2 * n,n + 1))) 2)
+       else real_mul
+            (real_div
+             (real_pow
+              (real_add (real_of_num n)
+              (real_add (real_of_num 1) (real_of_num k)))
+             2)
+            (real_pow
+             (real_add (real_of_num n)
+             (real_sub (real_of_num 1) (real_of_num k)))
+            2))
+            (real_mul (real_pow (real_of_num (binom (n + k,k))) 2)
+            (real_pow (real_of_num (binom (n,k))) 2))) [2]
+  proof
+    let n k be num;
+    k = n + 1
+    ==> real_mul
+    (real_pow
+    (real_mul
+    (real_div (real_add (real_of_num (n + k)) (real_of_num 1))
+    (real_add (real_of_num (n + k))
+    (real_sub (real_of_num 1) (real_of_num k))))
+    (real_of_num (binom (n + k,k))))
+    2)
+    (real_pow (real_of_num 1) 2) =
+    (if T
+     then real_mul (real_of_num 4)
+    (real_pow (real_of_num (binom (1 + 2 * n,n + 1))) 2)
+     else real_mul
+    (real_div
+     (real_pow
+      (real_add (real_of_num n)
+      (real_add (real_of_num 1) (real_of_num k)))
+     2)
+    (real_pow
+     (real_add (real_of_num n)
+     (real_sub (real_of_num 1) (real_of_num k)))
+    2))
+    (real_mul (real_pow (real_of_num (binom (n + k,k))) 2)
+    (real_pow (real_of_num (binom (n,k))) 2))) [3]
+    proof
+      assume k = n + 1 [4];
+      real_pow
+      (real_mul (real_of_num 2)
+      (real_of_num (binom (1 + 2 * n,n + 1))))
+      2 =
+      real_mul (real_of_num 4)
+      (real_pow (real_of_num (binom (1 + 2 * n,n + 1))) 2) [5]
+        by MIZ3_HOL_CONTEXT [""] (REAL_ARITH_TAC),4;
+      real_pow
+      (real_mul (real_of_num 2)
+      (real_of_num (binom (n + n + 1,n + 1))))
+      2 =
+      real_mul (real_of_num 4)
+      (real_pow (real_of_num (binom (1 + 2 * n,n + 1))) 2) [6]
+        by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [ARITH_RULE (parse_term "n + n + 1 = 1 + 2 * n")]),4,5;
+      real_mul
+      (real_pow
+       (real_mul
+        (real_div
+         (real_add
+          (real_add (real_of_num n)
+          (real_add (real_of_num n) (real_of_num 1)))
+         (real_of_num 1))
+        (real_add
+         (real_add (real_of_num n)
+         (real_add (real_of_num n) (real_of_num 1)))
+        (real_sub (real_of_num 1)
+        (real_add (real_of_num n) (real_of_num 1)))))
+       (real_of_num (binom (n + n + 1,n + 1))))
+      2)
+      (real_pow (real_of_num 1) 2) =
+      real_mul (real_of_num 4)
+      (real_pow (real_of_num (binom (1 + 2 * n,n + 1))) 2) [7]
+        by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC
+  [REAL_POW_ONE;
+  REAL_MUL_RID;
+  REAL_FIELD
+    (parse_term
+       "((&n + &n + &1) + &1) / ((&n + &n + &1) + &1 - (&n + &1)) = &2")]),4,6;
+    qed
+      by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [GSYM REAL_OF_NUM_ADD]),4,7;
+    ~(k = n + 1)
+    ==> real_mul
+    (real_pow
+    (real_mul
+    (real_div (real_add (real_of_num (n + k)) (real_of_num 1))
+    (real_add (real_of_num (n + k))
+    (real_sub (real_of_num 1) (real_of_num k))))
+    (real_of_num (binom (n + k,k))))
+    2)
+    (real_pow
+    (real_mul
+    (real_div (real_add (real_of_num n) (real_of_num 1))
+    (real_add (real_of_num n) (real_sub (real_of_num 1) (real_of_num k))))
+    (real_of_num (binom (n,k))))
+    2) =
+    (if F
+     then real_mul (real_of_num 4)
+    (real_pow (real_of_num (binom (1 + 2 * n,n + 1))) 2)
+     else real_mul
+    (real_div
+     (real_pow
+      (real_add (real_of_num n)
+      (real_add (real_of_num 1) (real_of_num k)))
+     2)
+    (real_pow
+     (real_add (real_of_num n)
+     (real_sub (real_of_num 1) (real_of_num k)))
+    2))
+    (real_mul (real_pow (real_of_num (binom (n + k,k))) 2)
+    (real_pow (real_of_num (binom (n,k))) 2))) [8]
+    proof
+      assume ~(k = n + 1) [9];
+      ~((real_of_num k) = real_add (real_of_num n) (real_of_num 1))
+      ==> real_pow
+          (real_mul
+           (real_div
+            (real_add (real_add (real_of_num n) (real_of_num k))
+            (real_of_num 1))
+           (real_add (real_add (real_of_num n) (real_of_num k))
+           (real_sub (real_of_num 1) (real_of_num k))))
+          (real_div (real_add (real_of_num n) (real_of_num 1))
+          (real_add (real_of_num n)
+          (real_sub (real_of_num 1) (real_of_num k)))))
+          2 =
+          real_div
+          (real_pow
+           (real_add (real_of_num n)
+           (real_add (real_of_num 1) (real_of_num k)))
+          2)
+          (real_pow
+           (real_add (real_of_num n)
+           (real_sub (real_of_num 1) (real_of_num k)))
+          2) [10] from CONV_TAC REAL_FIELD;
+      ~(k = n + 1)
+      ==> real_pow
+          (real_mul
+           (real_div
+            (real_add (real_add (real_of_num n) (real_of_num k))
+            (real_of_num 1))
+           (real_add (real_add (real_of_num n) (real_of_num k))
+           (real_sub (real_of_num 1) (real_of_num k))))
+          (real_div (real_add (real_of_num n) (real_of_num 1))
+          (real_add (real_of_num n)
+          (real_sub (real_of_num 1) (real_of_num k)))))
+          2 =
+          real_div
+          (real_pow
+           (real_add (real_of_num n)
+           (real_add (real_of_num 1) (real_of_num k)))
+          2)
+          (real_pow
+           (real_add (real_of_num n)
+           (real_sub (real_of_num 1) (real_of_num k)))
+          2) [11]
+        by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [GSYM REAL_OF_NUM_EQ; GSYM REAL_OF_NUM_ADD]),10;
+      real_pow
+      (real_mul
+       (real_div
+        (real_add (real_add (real_of_num n) (real_of_num k))
+        (real_of_num 1))
+       (real_add (real_add (real_of_num n) (real_of_num k))
+       (real_sub (real_of_num 1) (real_of_num k))))
+      (real_div (real_add (real_of_num n) (real_of_num 1))
+      (real_add (real_of_num n)
+      (real_sub (real_of_num 1) (real_of_num k)))))
+      2 =
+      real_div
+      (real_pow
+       (real_add (real_of_num n)
+       (real_add (real_of_num 1) (real_of_num k)))
+      2)
+      (real_pow
+       (real_add (real_of_num n)
+       (real_sub (real_of_num 1) (real_of_num k)))
+      2) [12] by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM MP_TAC),9,11;
+      real_mul
+      (real_mul
+       (real_pow
+        (real_mul
+         (real_div
+          (real_add (real_add (real_of_num n) (real_of_num k))
+          (real_of_num 1))
+         (real_add (real_add (real_of_num n) (real_of_num k))
+         (real_sub (real_of_num 1) (real_of_num k))))
+        (real_div (real_add (real_of_num n) (real_of_num 1))
+        (real_add (real_of_num n)
+        (real_sub (real_of_num 1) (real_of_num k)))))
+       2)
+      (real_pow (real_of_num (binom (n + k,k))) 2))
+      (real_pow (real_of_num (binom (n,k))) 2) =
+      real_mul
+      (real_mul
+       (real_div
+        (real_pow
+         (real_add (real_of_num n)
+         (real_add (real_of_num 1) (real_of_num k)))
+        2)
+       (real_pow
+        (real_add (real_of_num n)
+        (real_sub (real_of_num 1) (real_of_num k)))
+       2))
+      (real_pow (real_of_num (binom (n + k,k))) 2))
+      (real_pow (real_of_num (binom (n,k))) 2) [13]
+        by MIZ3_HOL_BRANCHES [""] 1 (REPLICATE_TAC 2 (then_ AP_THM_TAC AP_TERM_TAC)),9,12;
+      real_mul
+      (real_pow
+       (real_mul
+        (real_div
+         (real_add (real_add (real_of_num n) (real_of_num k))
+         (real_of_num 1))
+        (real_add (real_add (real_of_num n) (real_of_num k))
+        (real_sub (real_of_num 1) (real_of_num k))))
+       (real_div (real_add (real_of_num n) (real_of_num 1))
+       (real_add (real_of_num n)
+       (real_sub (real_of_num 1) (real_of_num k)))))
+      2)
+      (real_mul (real_pow (real_of_num (binom (n + k,k))) 2)
+      (real_pow (real_of_num (binom (n,k))) 2)) =
+      real_mul
+      (real_div
+       (real_pow
+        (real_add (real_of_num n)
+        (real_add (real_of_num 1) (real_of_num k)))
+       2)
+      (real_pow
+       (real_add (real_of_num n)
+       (real_sub (real_of_num 1) (real_of_num k)))
+      2))
+      (real_mul (real_pow (real_of_num (binom (n + k,k))) 2)
+      (real_pow (real_of_num (binom (n,k))) 2)) [14]
+        by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [REAL_MUL_ASSOC]),9,13;
+      real_mul
+      (real_pow
+       (real_mul
+        (real_div
+         (real_add (real_add (real_of_num n) (real_of_num k))
+         (real_of_num 1))
+        (real_add (real_add (real_of_num n) (real_of_num k))
+        (real_sub (real_of_num 1) (real_of_num k))))
+       (real_of_num (binom (n + k,k))))
+      2)
+      (real_pow
+       (real_mul
+        (real_div (real_add (real_of_num n) (real_of_num 1))
+        (real_add (real_of_num n)
+        (real_sub (real_of_num 1) (real_of_num k))))
+       (real_of_num (binom (n,k))))
+      2) =
+      real_mul
+      (real_div
+       (real_pow
+        (real_add (real_of_num n)
+        (real_add (real_of_num 1) (real_of_num k)))
+       2)
+      (real_pow
+       (real_add (real_of_num n)
+       (real_sub (real_of_num 1) (real_of_num k)))
+      2))
+      (real_mul (real_pow (real_of_num (binom (n + k,k))) 2)
+      (real_pow (real_of_num (binom (n,k))) 2)) [15]
+        by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC
+  [REAL_ARITH
+     (parse_term
+        "(x * b:real) pow 2 * (y * c) pow 2 =\n      (x * y) pow 2 * b pow 2 * c pow 2")]),9,14;
+    qed
+      by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [GSYM REAL_OF_NUM_ADD]),9,15;
+    real_mul
+    (real_pow
+    (real_mul
+    (real_div (real_add (real_of_num (n + k)) (real_of_num 1))
+    (real_add (real_of_num (n + k)) (real_sub (real_of_num 1) (real_of_num k))))
+    (real_of_num (binom (n + k,k))))
+    2)
+    (real_pow
+    (if k = n + 1
+     then (real_of_num 1)
+     else real_mul
+    (real_div (real_add (real_of_num n) (real_of_num 1))
+    (real_add (real_of_num n) (real_sub (real_of_num 1) (real_of_num k))))
+    (real_of_num (binom (n,k))))
+    2) =
+    (if k = n + 1
+     then real_mul (real_of_num 4)
+    (real_pow (real_of_num (binom (1 + 2 * n,n + 1))) 2)
+     else real_mul
+    (real_div
+    (real_pow
+    (real_add (real_of_num n) (real_add (real_of_num 1) (real_of_num k)))
+    2)
+    (real_pow
+    (real_add (real_of_num n) (real_sub (real_of_num 1) (real_of_num k)))
+    2))
+    (real_mul (real_pow (real_of_num (binom (n + k,k))) 2)
+    (real_pow (real_of_num (binom (n,k))) 2))) [16]
+      by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),3,8;
+  qed
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [ARITH_RULE (parse_term "~(k = (n + k) + 1)")]),16;
+  !n k.
+      cc (n + 1) k =
+      (if k = n + 1
+       then real_mul (real_of_num 4)
+            (real_pow (real_of_num (binom (1 + 2 * n,n + 1))) 2)
+       else real_mul
+            (real_div
+             (real_pow
+              (real_add (real_of_num n)
+              (real_add (real_of_num 1) (real_of_num k)))
+             2)
+            (real_pow
+             (real_add (real_of_num n)
+             (real_sub (real_of_num 1) (real_of_num k)))
+            2))
+            (cc n k)) [17] by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC
+  [cc;
+  BINOM_TOP_STEP_REAL;
+  ARITH_RULE (parse_term "(n + 1) + k = (n + k) + 1")]),2;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [ARITH_RULE (parse_term "2 * n + 1 = 1 + 2 * n")]),17;
+|miz}));;
 
-let AA_LEMMA = prove
+let AA_LEMMA = Miz3_inline.prove
  (`!n k.
    k <= n
    ==> ((-- &3 * &n pow 2 - &3 * &n - &n pow 3 - &1) * cc n k +
@@ -632,39 +3617,802 @@ let AA_LEMMA = prove
         (-- &n pow 3 - &6 * &n pow 2 - &12 * &n - &8) * cc (n + 2) k) *
        qq n k * qq n (k + 1) =
        pp n k * qq n (k + 1) - pp n (k + 1) * qq n k`,
-  REPEAT STRIP_TAC THEN
-  REWRITE_TAC[CC_STEP_N; ARITH_RULE `n + 2 = (n + 1) + 1`] THEN
-  REPEAT(COND_CASES_TAC THENL [ASM_ARITH_TAC; ASM_REWRITE_TAC[]]) THEN
-  REWRITE_TAC[pp; qq; CC_STEP_K] THEN
-  REPEAT(FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE RAND_CONV [GSYM
-   REAL_OF_NUM_EQ])) THEN
-  REWRITE_TAC[GSYM REAL_OF_NUM_ADD] THEN CONV_TAC REAL_FIELD);;
+  ("@binding:Examples/apery.ml:627:4:AA_LEMMA:0", {miz|!n k.
+    k <= n
+    ==> real_mul
+        (real_add
+         (real_mul
+          (real_sub
+           (real_sub
+            (real_sub
+             (real_mul (real_neg (real_of_num 3))
+             (real_pow (real_of_num n) 2))
+            (real_mul (real_of_num 3) (real_of_num n)))
+           (real_pow (real_of_num n) 3))
+          (real_of_num 1))
+         (cc n k))
+        (real_add
+         (real_mul
+          (real_add
+           (real_mul (real_of_num 34) (real_pow (real_of_num n) 3))
+          (real_add
+           (real_mul (real_of_num 153) (real_pow (real_of_num n) 2))
+          (real_add (real_mul (real_of_num 231) (real_of_num n))
+          (real_of_num 117))))
+         (cc (n + 1) k))
+        (real_mul
+         (real_sub
+          (real_sub
+           (real_sub (real_pow (real_neg (real_of_num n)) 3)
+           (real_mul (real_of_num 6) (real_pow (real_of_num n) 2)))
+          (real_mul (real_of_num 12) (real_of_num n)))
+         (real_of_num 8))
+        (cc (n + 2) k))))
+        (real_mul (qq n k) (qq n (k + 1))) =
+        real_sub (real_mul (pp n k) (qq n (k + 1)))
+        (real_mul (pp n (k + 1)) (qq n k)) [1]
+proof
+  let n k be num;
+  assume k <= n [2];
+  ~(k = (n + 1) + 1)
+  ==> ~(k = n + 1)
+  ==> real_mul
+      (real_add
+       (real_mul
+        (real_sub
+         (real_sub
+          (real_sub
+           (real_mul (real_neg (real_of_num 3))
+           (real_pow (real_of_num n) 2))
+          (real_mul (real_of_num 3) (real_of_num n)))
+         (real_pow (real_of_num n) 3))
+        (real_of_num 1))
+       (cc n k))
+      (real_add
+       (real_mul
+        (real_add
+         (real_mul (real_of_num 34) (real_pow (real_of_num n) 3))
+        (real_add
+         (real_mul (real_of_num 153) (real_pow (real_of_num n) 2))
+        (real_add (real_mul (real_of_num 231) (real_of_num n))
+        (real_of_num 117))))
+       (real_mul
+        (real_div
+         (real_pow
+          (real_add (real_of_num n)
+          (real_add (real_of_num 1) (real_of_num k)))
+         2)
+        (real_pow
+         (real_add (real_of_num n)
+         (real_sub (real_of_num 1) (real_of_num k)))
+        2))
+       (cc n k)))
+      (real_mul
+       (real_sub
+        (real_sub
+         (real_sub (real_pow (real_neg (real_of_num n)) 3)
+         (real_mul (real_of_num 6) (real_pow (real_of_num n) 2)))
+        (real_mul (real_of_num 12) (real_of_num n)))
+       (real_of_num 8))
+      (real_mul
+       (real_div
+        (real_pow
+         (real_add (real_of_num (n + 1))
+         (real_add (real_of_num 1) (real_of_num k)))
+        2)
+       (real_pow
+        (real_add (real_of_num (n + 1))
+        (real_sub (real_of_num 1) (real_of_num k)))
+       2))
+      (real_mul
+       (real_div
+        (real_pow
+         (real_add (real_of_num n)
+         (real_add (real_of_num 1) (real_of_num k)))
+        2)
+       (real_pow
+        (real_add (real_of_num n)
+        (real_sub (real_of_num 1) (real_of_num k)))
+       2))
+      (cc n k))))))
+      (real_mul (qq n k) (qq n (k + 1))) =
+      real_sub (real_mul (pp n k) (qq n (k + 1)))
+      (real_mul (pp n (k + 1)) (qq n k)) [3]
+  proof
+    assume ~(k = (n + 1) + 1) [4];
+    assume ~(k = n + 1) [5];
+    ~((real_of_num k) = real_add (real_of_num n) (real_of_num 1))
+    ==> ~((real_of_num k) =
+    real_add (real_add (real_of_num n) (real_of_num 1)) (real_of_num 1))
+    ==> real_mul
+    (real_add
+    (real_mul
+    (real_sub
+    (real_sub
+    (real_sub
+    (real_mul (real_neg (real_of_num 3)) (real_pow (real_of_num n) 2))
+    (real_mul (real_of_num 3) (real_of_num n)))
+    (real_pow (real_of_num n) 3))
+    (real_of_num 1))
+    (cc n k))
+    (real_add
+    (real_mul
+    (real_add (real_mul (real_of_num 34) (real_pow (real_of_num n) 3))
+    (real_add (real_mul (real_of_num 153) (real_pow (real_of_num n) 2))
+    (real_add (real_mul (real_of_num 231) (real_of_num n))
+    (real_of_num 117))))
+    (real_mul
+    (real_div
+    (real_pow
+    (real_add (real_of_num n) (real_add (real_of_num 1) (real_of_num k)))
+    2)
+    (real_pow
+    (real_add (real_of_num n) (real_sub (real_of_num 1) (real_of_num k)))
+    2))
+    (cc n k)))
+    (real_mul
+    (real_sub
+    (real_sub
+    (real_sub (real_pow (real_neg (real_of_num n)) 3)
+    (real_mul (real_of_num 6) (real_pow (real_of_num n) 2)))
+    (real_mul (real_of_num 12) (real_of_num n)))
+    (real_of_num 8))
+    (real_mul
+    (real_div
+    (real_pow
+    (real_add (real_add (real_of_num n) (real_of_num 1))
+    (real_add (real_of_num 1) (real_of_num k)))
+    2)
+    (real_pow
+    (real_add (real_add (real_of_num n) (real_of_num 1))
+    (real_sub (real_of_num 1) (real_of_num k)))
+    2))
+    (real_mul
+    (real_div
+    (real_pow
+    (real_add (real_of_num n) (real_add (real_of_num 1) (real_of_num k)))
+    2)
+    (real_pow
+    (real_add (real_of_num n) (real_sub (real_of_num 1) (real_of_num k)))
+    2))
+    (cc n k))))))
+    (real_mul
+    (real_mul
+    (real_pow
+    (real_add (real_of_num n) (real_sub (real_of_num 1) (real_of_num k)))
+    2)
+    (real_pow
+    (real_add (real_of_num n) (real_sub (real_of_num 2) (real_of_num k)))
+    2))
+    (real_mul
+    (real_pow
+    (real_add (real_of_num n)
+    (real_sub (real_of_num 1) (real_add (real_of_num k) (real_of_num 1))))
+    2)
+    (real_pow
+    (real_add (real_of_num n)
+    (real_sub (real_of_num 2) (real_add (real_of_num k) (real_of_num 1))))
+    2))) =
+    real_sub
+    (real_mul
+    (real_mul (real_neg (real_of_num 4))
+    (real_mul (real_pow (real_of_num k) 4)
+    (real_mul
+    (real_add (real_mul (real_of_num 12) (real_of_num n))
+    (real_add (real_mul (real_of_num 4) (real_pow (real_of_num n) 2))
+    (real_add (real_of_num 8)
+    (real_sub (real_mul (real_of_num 3) (real_of_num k))
+    (real_mul (real_of_num 2) (real_pow (real_of_num k) 2))))))
+    (real_mul
+    (real_add (real_mul (real_of_num 2) (real_of_num n)) (real_of_num 3))
+    (cc n k)))))
+    (real_mul
+    (real_pow
+    (real_add (real_of_num n)
+    (real_sub (real_of_num 1) (real_add (real_of_num k) (real_of_num 1))))
+    2)
+    (real_pow
+    (real_add (real_of_num n)
+    (real_sub (real_of_num 2) (real_add (real_of_num k) (real_of_num 1))))
+    2)))
+    (real_mul
+    (real_mul (real_neg (real_of_num 4))
+    (real_mul (real_pow (real_add (real_of_num k) (real_of_num 1)) 4)
+    (real_mul
+    (real_add (real_mul (real_of_num 12) (real_of_num n))
+    (real_add (real_mul (real_of_num 4) (real_pow (real_of_num n) 2))
+    (real_add (real_of_num 8)
+    (real_sub
+    (real_mul (real_of_num 3) (real_add (real_of_num k) (real_of_num 1)))
+    (real_mul (real_of_num 2)
+    (real_pow (real_add (real_of_num k) (real_of_num 1)) 2))))))
+    (real_mul
+    (real_add (real_mul (real_of_num 2) (real_of_num n)) (real_of_num 3))
+    (real_mul
+    (real_div
+    (real_pow
+    (real_add
+    (real_sub (real_pow (real_of_num n) 2) (real_pow (real_of_num k) 2))
+    (real_sub (real_of_num n) (real_of_num k)))
+    2)
+    (real_pow (real_add (real_of_num k) (real_of_num 1)) 4))
+    (cc n k))))))
+    (real_mul
+    (real_pow
+    (real_add (real_of_num n) (real_sub (real_of_num 1) (real_of_num k)))
+    2)
+    (real_pow
+    (real_add (real_of_num n) (real_sub (real_of_num 2) (real_of_num k)))
+    2))) [6] by MIZ3_HOL_CONTEXT [""] (CONV_TAC REAL_FIELD),2;
+    ~((real_of_num k) = (real_of_num (n + 1)))
+    ==> ~((real_of_num k) = (real_of_num ((n + 1) + 1)))
+    ==> real_mul
+    (real_add
+    (real_mul
+    (real_sub
+    (real_sub
+    (real_sub
+    (real_mul (real_neg (real_of_num 3)) (real_pow (real_of_num n) 2))
+    (real_mul (real_of_num 3) (real_of_num n)))
+    (real_pow (real_of_num n) 3))
+    (real_of_num 1))
+    (cc n k))
+    (real_add
+    (real_mul
+    (real_add (real_mul (real_of_num 34) (real_pow (real_of_num n) 3))
+    (real_add (real_mul (real_of_num 153) (real_pow (real_of_num n) 2))
+    (real_add (real_mul (real_of_num 231) (real_of_num n))
+    (real_of_num 117))))
+    (real_mul
+    (real_div
+    (real_pow
+    (real_add (real_of_num n) (real_add (real_of_num 1) (real_of_num k)))
+    2)
+    (real_pow
+    (real_add (real_of_num n) (real_sub (real_of_num 1) (real_of_num k)))
+    2))
+    (cc n k)))
+    (real_mul
+    (real_sub
+    (real_sub
+    (real_sub (real_pow (real_neg (real_of_num n)) 3)
+    (real_mul (real_of_num 6) (real_pow (real_of_num n) 2)))
+    (real_mul (real_of_num 12) (real_of_num n)))
+    (real_of_num 8))
+    (real_mul
+    (real_div
+    (real_pow
+    (real_add (real_of_num (n + 1))
+    (real_add (real_of_num 1) (real_of_num k)))
+    2)
+    (real_pow
+    (real_add (real_of_num (n + 1))
+    (real_sub (real_of_num 1) (real_of_num k)))
+    2))
+    (real_mul
+    (real_div
+    (real_pow
+    (real_add (real_of_num n) (real_add (real_of_num 1) (real_of_num k)))
+    2)
+    (real_pow
+    (real_add (real_of_num n) (real_sub (real_of_num 1) (real_of_num k)))
+    2))
+    (cc n k))))))
+    (real_mul
+    (real_mul
+    (real_pow
+    (real_add (real_of_num n) (real_sub (real_of_num 1) (real_of_num k)))
+    2)
+    (real_pow
+    (real_add (real_of_num n) (real_sub (real_of_num 2) (real_of_num k)))
+    2))
+    (real_mul
+    (real_pow
+    (real_add (real_of_num n)
+    (real_sub (real_of_num 1) (real_of_num (k + 1))))
+    2)
+    (real_pow
+    (real_add (real_of_num n)
+    (real_sub (real_of_num 2) (real_of_num (k + 1))))
+    2))) =
+    real_sub
+    (real_mul
+    (real_mul (real_neg (real_of_num 4))
+    (real_mul (real_pow (real_of_num k) 4)
+    (real_mul
+    (real_add (real_mul (real_of_num 12) (real_of_num n))
+    (real_add (real_mul (real_of_num 4) (real_pow (real_of_num n) 2))
+    (real_add (real_of_num 8)
+    (real_sub (real_mul (real_of_num 3) (real_of_num k))
+    (real_mul (real_of_num 2) (real_pow (real_of_num k) 2))))))
+    (real_mul
+    (real_add (real_mul (real_of_num 2) (real_of_num n)) (real_of_num 3))
+    (cc n k)))))
+    (real_mul
+    (real_pow
+    (real_add (real_of_num n)
+    (real_sub (real_of_num 1) (real_of_num (k + 1))))
+    2)
+    (real_pow
+    (real_add (real_of_num n)
+    (real_sub (real_of_num 2) (real_of_num (k + 1))))
+    2)))
+    (real_mul
+    (real_mul (real_neg (real_of_num 4))
+    (real_mul (real_pow (real_of_num (k + 1)) 4)
+    (real_mul
+    (real_add (real_mul (real_of_num 12) (real_of_num n))
+    (real_add (real_mul (real_of_num 4) (real_pow (real_of_num n) 2))
+    (real_add (real_of_num 8)
+    (real_sub (real_mul (real_of_num 3) (real_of_num (k + 1)))
+    (real_mul (real_of_num 2) (real_pow (real_of_num (k + 1)) 2))))))
+    (real_mul
+    (real_add (real_mul (real_of_num 2) (real_of_num n)) (real_of_num 3))
+    (real_mul
+    (real_div
+    (real_pow
+    (real_add
+    (real_sub (real_pow (real_of_num n) 2) (real_pow (real_of_num k) 2))
+    (real_sub (real_of_num n) (real_of_num k)))
+    2)
+    (real_pow (real_add (real_of_num k) (real_of_num 1)) 4))
+    (cc n k))))))
+    (real_mul
+    (real_pow
+    (real_add (real_of_num n) (real_sub (real_of_num 1) (real_of_num k)))
+    2)
+    (real_pow
+    (real_add (real_of_num n) (real_sub (real_of_num 2) (real_of_num k)))
+    2))) [7]
+      by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [GSYM REAL_OF_NUM_ADD]),2,6;
+    real_mul
+    (real_add
+    (real_mul
+    (real_sub
+    (real_sub
+    (real_sub
+    (real_mul (real_neg (real_of_num 3)) (real_pow (real_of_num n) 2))
+    (real_mul (real_of_num 3) (real_of_num n)))
+    (real_pow (real_of_num n) 3))
+    (real_of_num 1))
+    (cc n k))
+    (real_add
+    (real_mul
+    (real_add (real_mul (real_of_num 34) (real_pow (real_of_num n) 3))
+    (real_add (real_mul (real_of_num 153) (real_pow (real_of_num n) 2))
+    (real_add (real_mul (real_of_num 231) (real_of_num n)) (real_of_num 117))))
+    (real_mul
+    (real_div
+    (real_pow
+    (real_add (real_of_num n) (real_add (real_of_num 1) (real_of_num k)))
+    2)
+    (real_pow
+    (real_add (real_of_num n) (real_sub (real_of_num 1) (real_of_num k)))
+    2))
+    (cc n k)))
+    (real_mul
+    (real_sub
+    (real_sub
+    (real_sub (real_pow (real_neg (real_of_num n)) 3)
+    (real_mul (real_of_num 6) (real_pow (real_of_num n) 2)))
+    (real_mul (real_of_num 12) (real_of_num n)))
+    (real_of_num 8))
+    (real_mul
+    (real_div
+    (real_pow
+    (real_add (real_of_num (n + 1))
+    (real_add (real_of_num 1) (real_of_num k)))
+    2)
+    (real_pow
+    (real_add (real_of_num (n + 1)) (real_sub (real_of_num 1) (real_of_num k)))
+    2))
+    (real_mul
+    (real_div
+    (real_pow
+    (real_add (real_of_num n) (real_add (real_of_num 1) (real_of_num k)))
+    2)
+    (real_pow
+    (real_add (real_of_num n) (real_sub (real_of_num 1) (real_of_num k)))
+    2))
+    (cc n k))))))
+    (real_mul
+    (real_mul
+    (real_pow
+    (real_add (real_of_num n) (real_sub (real_of_num 1) (real_of_num k)))
+    2)
+    (real_pow
+    (real_add (real_of_num n) (real_sub (real_of_num 2) (real_of_num k)))
+    2))
+    (real_mul
+    (real_pow
+    (real_add (real_of_num n) (real_sub (real_of_num 1) (real_of_num (k + 1))))
+    2)
+    (real_pow
+    (real_add (real_of_num n) (real_sub (real_of_num 2) (real_of_num (k + 1))))
+    2))) =
+    real_sub
+    (real_mul
+    (real_mul (real_neg (real_of_num 4))
+    (real_mul (real_pow (real_of_num k) 4)
+    (real_mul
+    (real_add (real_mul (real_of_num 12) (real_of_num n))
+    (real_add (real_mul (real_of_num 4) (real_pow (real_of_num n) 2))
+    (real_add (real_of_num 8)
+    (real_sub (real_mul (real_of_num 3) (real_of_num k))
+    (real_mul (real_of_num 2) (real_pow (real_of_num k) 2))))))
+    (real_mul
+    (real_add (real_mul (real_of_num 2) (real_of_num n)) (real_of_num 3))
+    (cc n k)))))
+    (real_mul
+    (real_pow
+    (real_add (real_of_num n) (real_sub (real_of_num 1) (real_of_num (k + 1))))
+    2)
+    (real_pow
+    (real_add (real_of_num n) (real_sub (real_of_num 2) (real_of_num (k + 1))))
+    2)))
+    (real_mul
+    (real_mul (real_neg (real_of_num 4))
+    (real_mul (real_pow (real_of_num (k + 1)) 4)
+    (real_mul
+    (real_add (real_mul (real_of_num 12) (real_of_num n))
+    (real_add (real_mul (real_of_num 4) (real_pow (real_of_num n) 2))
+    (real_add (real_of_num 8)
+    (real_sub (real_mul (real_of_num 3) (real_of_num (k + 1)))
+    (real_mul (real_of_num 2) (real_pow (real_of_num (k + 1)) 2))))))
+    (real_mul
+    (real_add (real_mul (real_of_num 2) (real_of_num n)) (real_of_num 3))
+    (real_mul
+    (real_div
+    (real_pow
+    (real_add
+    (real_sub (real_pow (real_of_num n) 2) (real_pow (real_of_num k) 2))
+    (real_sub (real_of_num n) (real_of_num k)))
+    2)
+    (real_pow (real_add (real_of_num k) (real_of_num 1)) 4))
+    (cc n k))))))
+    (real_mul
+    (real_pow
+    (real_add (real_of_num n) (real_sub (real_of_num 1) (real_of_num k)))
+    2)
+    (real_pow
+    (real_add (real_of_num n) (real_sub (real_of_num 2) (real_of_num k)))
+    2))) [8]
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REPEAT
+  (FIRST_X_ASSUM
+     ((o) MP_TAC (GEN_REWRITE_RULE RAND_CONV [GSYM REAL_OF_NUM_EQ])))),2,5,4,7;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [pp; qq; CC_STEP_K]),2,5,4,8;
+  real_mul
+  (real_add
+   (real_mul
+    (real_sub
+     (real_sub
+      (real_sub
+       (real_mul (real_neg (real_of_num 3))
+       (real_pow (real_of_num n) 2))
+      (real_mul (real_of_num 3) (real_of_num n)))
+     (real_pow (real_of_num n) 3))
+    (real_of_num 1))
+   (cc n k))
+  (real_add
+   (real_mul
+    (real_add (real_mul (real_of_num 34) (real_pow (real_of_num n) 3))
+    (real_add (real_mul (real_of_num 153) (real_pow (real_of_num n) 2))
+    (real_add (real_mul (real_of_num 231) (real_of_num n))
+    (real_of_num 117))))
+   (if k = n + 1
+    then real_mul (real_of_num 4)
+         (real_pow (real_of_num (binom (2 * n + 1,n + 1))) 2)
+    else real_mul
+         (real_div
+          (real_pow
+           (real_add (real_of_num n)
+           (real_add (real_of_num 1) (real_of_num k)))
+          2)
+         (real_pow
+          (real_add (real_of_num n)
+          (real_sub (real_of_num 1) (real_of_num k)))
+         2))
+         (cc n k)))
+  (real_mul
+   (real_sub
+    (real_sub
+     (real_sub (real_pow (real_neg (real_of_num n)) 3)
+     (real_mul (real_of_num 6) (real_pow (real_of_num n) 2)))
+    (real_mul (real_of_num 12) (real_of_num n)))
+   (real_of_num 8))
+  (if k = (n + 1) + 1
+   then real_mul (real_of_num 4)
+        (real_pow (real_of_num (binom (2 * (n + 1) + 1,(n + 1) + 1)))
+        2)
+   else real_mul
+        (real_div
+         (real_pow
+          (real_add (real_of_num (n + 1))
+          (real_add (real_of_num 1) (real_of_num k)))
+         2)
+        (real_pow
+         (real_add (real_of_num (n + 1))
+         (real_sub (real_of_num 1) (real_of_num k)))
+        2))
+        (if k = n + 1
+         then real_mul (real_of_num 4)
+              (real_pow (real_of_num (binom (2 * n + 1,n + 1))) 2)
+         else real_mul
+              (real_div
+               (real_pow
+                (real_add (real_of_num n)
+                (real_add (real_of_num 1) (real_of_num k)))
+               2)
+              (real_pow
+               (real_add (real_of_num n)
+               (real_sub (real_of_num 1) (real_of_num k)))
+              2))
+              (cc n k))))))
+  (real_mul (qq n k) (qq n (k + 1))) =
+  real_sub (real_mul (pp n k) (qq n (k + 1)))
+  (real_mul (pp n (k + 1)) (qq n k)) [9]
+    by MIZ3_HOL_BRANCHES [""] 1 (REPEAT (thenl_ COND_CASES_TAC [ASM_ARITH_TAC; ASM_REWRITE_TAC []])),2,3;
+qed
+  by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [CC_STEP_N; ARITH_RULE (parse_term "n + 2 = (n + 1) + 1")]),2,9;
+|miz}));;
 
-let TELESCOPING_RATIONAL_SUM = prove
+let TELESCOPING_RATIONAL_SUM = Miz3_inline.prove
  (`!a p q n.
     (!k. k <= n
          ==> a k * q k * q (k + 1) = p k * q(k + 1) - p(k + 1) * q k) /\
     (!k. k <= n ==> ~(p k = &0 /\ q k = &0))
     ==> sum(0..n) (\k. a k) * q 0 * q (n + 1) =
         p 0 * q (n + 1) - p(n + 1) * q 0`,
-  REWRITE_TAC[AND_FORALL_THM; TAUT
-   `(p ==> r) /\ (q ==> r) <=> p \/ q ==> r`] THEN
-  REPLICATE_TAC 3 GEN_TAC THEN INDUCT_TAC THENL
-   [DISCH_THEN(MP_TAC o SPEC `0`) THEN SIMP_TAC[LE_REFL; SUM_CLAUSES_NUMSEG];
-    REWRITE_TAC[LE; TAUT `p \/ q ==> r <=> (p ==> r) /\ (q ==> r)`] THEN
-    REWRITE_TAC[FORALL_AND_THM; FORALL_UNWIND_THM2; SUM_CLAUSES_NUMSEG] THEN
-    REWRITE_TAC[ADD1; ARITH_RULE `(n + 1) + 1 = n + 2`] THEN
-    STRIP_TAC THEN FIRST_X_ASSUM(MP_TAC o check (is_imp o concl)) THEN
-    ASM_REWRITE_TAC[LE_0] THEN
-    REPEAT(FIRST_X_ASSUM(MP_TAC o SPEC `n:num`)) THEN
-    REWRITE_TAC[LE_REFL] THEN REPEAT(POP_ASSUM MP_TAC) THEN
-    CONV_TAC REAL_RING]);;
+  ("@binding:Examples/apery.ml:643:4:TELESCOPING_RATIONAL_SUM:0", {miz|!a p q n.
+    (!k.
+         k <= n
+         ==> real_mul (a k) (real_mul (q k) (q (k + 1))) =
+             real_sub (real_mul (p k) (q (k + 1)))
+             (real_mul (p (k + 1)) (q k))) /\
+    (!k. k <= n ==> ~(p k = (real_of_num 0) /\ q k = (real_of_num 0)))
+    ==> real_mul (sum (0..n) (\k. a k)) (real_mul (q 0) (q (n + 1))) =
+        real_sub (real_mul (p 0) (q (n + 1)))
+        (real_mul (p (n + 1)) (q 0)) [1]
+proof
+  !a p q n.
+      (!k.
+           (k <= n
+            ==> real_mul (a k) (real_mul (q k) (q (k + 1))) =
+                real_sub (real_mul (p k) (q (k + 1)))
+                (real_mul (p (k + 1)) (q k))) /\
+           (k <= n
+            ==> ~(p k = (real_of_num 0) /\ q k = (real_of_num 0))))
+      ==> real_mul (sum (0..n) (\k. a k)) (real_mul (q 0) (q (n + 1))) =
+          real_sub (real_mul (p 0) (q (n + 1)))
+          (real_mul (p (n + 1)) (q 0)) [2]
+  proof
+    let a p q be num->real;
+    (0 <= 0
+    ==> real_mul (a 0) (real_mul (q 0) (q (0 + 1))) =
+    real_sub (real_mul (p 0) (q (0 + 1))) (real_mul (p (0 + 1)) (q 0))) /\
+    (0 <= 0 ==> ~(p 0 = (real_of_num 0) /\ q 0 = (real_of_num 0)))
+    ==> real_mul (sum (0..0) (\k. a k)) (real_mul (q 0) (q (0 + 1))) =
+    real_sub (real_mul (p 0) (q (0 + 1))) (real_mul (p (0 + 1)) (q 0)) [3]
+      by SIMP_TAC [LE_REFL; SUM_CLAUSES_NUMSEG];
+    (!k.
+    (k <= 0
+    ==> real_mul (a k) (real_mul (q k) (q (k + 1))) =
+    real_sub (real_mul (p k) (q (k + 1))) (real_mul (p (k + 1)) (q k))) /\
+    (k <= 0 ==> ~(p k = (real_of_num 0) /\ q k = (real_of_num 0))))
+    ==> real_mul (sum (0..0) (\k. a k)) (real_mul (q 0) (q (0 + 1))) =
+    real_sub (real_mul (p 0) (q (0 + 1))) (real_mul (p (0 + 1)) (q 0)) [4]
+      by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "0")))),3;
+    !n.
+    ((!k.
+    (k <= n
+     ==> real_mul (a k) (real_mul (q k) (q (k + 1))) =
+         real_sub (real_mul (p k) (q (k + 1)))
+         (real_mul (p (k + 1)) (q k))) /\
+    (k <= n ==> ~(p k = (real_of_num 0) /\ q k = (real_of_num 0))))
+    ==> real_mul (sum (0..n) (\k. a k)) (real_mul (q 0) (q (n + 1))) =
+    real_sub (real_mul (p 0) (q (n + 1))) (real_mul (p (n + 1)) (q 0)))
+    ==> (!k.
+       (k <= SUC n
+        ==> real_mul (a k) (real_mul (q k) (q (k + 1))) =
+            real_sub (real_mul (p k) (q (k + 1)))
+            (real_mul (p (k + 1)) (q k))) /\
+       (k <= SUC n
+        ==> ~(p k = (real_of_num 0) /\ q k = (real_of_num 0))))
+    ==> real_mul (sum (0..SUC n) (\k. a k)) (real_mul (q 0) (q (SUC n + 1))) =
+    real_sub (real_mul (p 0) (q (SUC n + 1)))
+    (real_mul (p (SUC n + 1)) (q 0)) [5]
+    proof
+      let n be num;
+      assume (!k.
+                  (k <= n
+                   ==> real_mul (a k) (real_mul (q k) (q (k + 1))) =
+                       real_sub (real_mul (p k) (q (k + 1)))
+                       (real_mul (p (k + 1)) (q k))) /\
+                  (k <= n
+                   ==> ~(p k = (real_of_num 0) /\
+                         q k = (real_of_num 0))))
+             ==> real_mul (sum (0..n) (\k. a k))
+                 (real_mul (q 0) (q (n + 1))) =
+                 real_sub (real_mul (p 0) (q (n + 1)))
+                 (real_mul (p (n + 1)) (q 0)) [6];
+      (!k.
+           k <= n ==> ~(p k = (real_of_num 0) /\ q k = (real_of_num 0)))
+      ==> ~(p (n + 1) = (real_of_num 0) /\ q (n + 1) = (real_of_num 0))
+      ==> (!k.
+               k <= n
+               ==> real_mul (a k) (real_mul (q k) (q (k + 1))) =
+                   real_sub (real_mul (p k) (q (k + 1)))
+                   (real_mul (p (k + 1)) (q k)))
+      ==> real_mul (a (n + 1)) (real_mul (q (n + 1)) (q (n + 2))) =
+          real_sub (real_mul (p (n + 1)) (q (n + 2)))
+          (real_mul (p (n + 2)) (q (n + 1)))
+      ==> real_mul
+          (if 0 <= n + 1
+           then real_add (sum (0..n) (\k. a k)) (a (n + 1))
+           else sum (0..n) (\k. a k))
+          (real_mul (q 0) (q (n + 2))) =
+          real_sub (real_mul (p 0) (q (n + 2)))
+          (real_mul (p (n + 2)) (q 0)) [7]
+      proof
+        assume !k.
+                   k <= n
+                   ==> ~(p k = (real_of_num 0) /\
+                         q k = (real_of_num 0)) [8];
+        assume ~(p (n + 1) = (real_of_num 0) /\
+                 q (n + 1) = (real_of_num 0)) [9];
+        assume !k.
+                   k <= n
+                   ==> real_mul (a k) (real_mul (q k) (q (k + 1))) =
+                       real_sub (real_mul (p k) (q (k + 1)))
+                       (real_mul (p (k + 1)) (q k)) [10];
+        assume real_mul (a (n + 1)) (real_mul (q (n + 1)) (q (n + 2))) =
+               real_sub (real_mul (p (n + 1)) (q (n + 2)))
+               (real_mul (p (n + 2)) (q (n + 1))) [11];
+        real_mul (a (n + 1)) (real_mul (q (n + 1)) (q (n + 2))) =
+        real_sub (real_mul (p (n + 1)) (q (n + 2)))
+        (real_mul (p (n + 2)) (q (n + 1)))
+        ==> ~(p (n + 1) = (real_of_num 0) /\
+              q (n + 1) = (real_of_num 0))
+        ==> real_mul (a n) (real_mul (q n) (q (n + 1))) =
+            real_sub (real_mul (p n) (q (n + 1)))
+            (real_mul (p (n + 1)) (q n))
+        ==> ~(p n = (real_of_num 0) /\ q n = (real_of_num 0))
+        ==> real_mul (sum (0..n) (\k. a k))
+            (real_mul (q 0) (q (n + 1))) =
+            real_sub (real_mul (p 0) (q (n + 1)))
+            (real_mul (p (n + 1)) (q 0))
+        ==> real_mul (real_add (sum (0..n) (\k. a k)) (a (n + 1)))
+            (real_mul (q 0) (q (n + 2))) =
+            real_sub (real_mul (p 0) (q (n + 2)))
+            (real_mul (p (n + 2)) (q 0)) [12] from CONV_TAC REAL_RING;
+        real_mul (a n) (real_mul (q n) (q (n + 1))) =
+        real_sub (real_mul (p n) (q (n + 1)))
+        (real_mul (p (n + 1)) (q n))
+        ==> ~(p n = (real_of_num 0) /\ q n = (real_of_num 0))
+        ==> real_mul (sum (0..n) (\k. a k))
+            (real_mul (q 0) (q (n + 1))) =
+            real_sub (real_mul (p 0) (q (n + 1)))
+            (real_mul (p (n + 1)) (q 0))
+        ==> real_mul (real_add (sum (0..n) (\k. a k)) (a (n + 1)))
+            (real_mul (q 0) (q (n + 2))) =
+            real_sub (real_mul (p 0) (q (n + 2)))
+            (real_mul (p (n + 2)) (q 0)) [13]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REPEAT (POP_ASSUM MP_TAC)),11,9,12;
+        (n <= n
+         ==> real_mul (a n) (real_mul (q n) (q (n + 1))) =
+             real_sub (real_mul (p n) (q (n + 1)))
+             (real_mul (p (n + 1)) (q n)))
+        ==> (n <= n
+             ==> ~(p n = (real_of_num 0) /\ q n = (real_of_num 0)))
+        ==> real_mul (sum (0..n) (\k. a k))
+            (real_mul (q 0) (q (n + 1))) =
+            real_sub (real_mul (p 0) (q (n + 1)))
+            (real_mul (p (n + 1)) (q 0))
+        ==> real_mul (real_add (sum (0..n) (\k. a k)) (a (n + 1)))
+            (real_mul (q 0) (q (n + 2))) =
+            real_sub (real_mul (p 0) (q (n + 2)))
+            (real_mul (p (n + 2)) (q 0)) [14]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [LE_REFL]),11,9,13;
+        real_mul (sum (0..n) (\k. a k)) (real_mul (q 0) (q (n + 1))) =
+        real_sub (real_mul (p 0) (q (n + 1)))
+        (real_mul (p (n + 1)) (q 0))
+        ==> real_mul (real_add (sum (0..n) (\k. a k)) (a (n + 1)))
+            (real_mul (q 0) (q (n + 2))) =
+            real_sub (real_mul (p 0) (q (n + 2)))
+            (real_mul (p (n + 2)) (q 0)) [15]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "n:num"))))),11,10,9,8,14;
+        ((!k.
+              (k <= n
+               ==> real_mul (a k) (real_mul (q k) (q (k + 1))) =
+                   real_sub (real_mul (p k) (q (k + 1)))
+                   (real_mul (p (k + 1)) (q k))) /\
+              (k <= n
+               ==> ~(p k = (real_of_num 0) /\ q k = (real_of_num 0))))
+         ==> real_mul (sum (0..n) (\k. a k))
+             (real_mul (q 0) (q (n + 1))) =
+             real_sub (real_mul (p 0) (q (n + 1)))
+             (real_mul (p (n + 1)) (q 0)))
+        ==> real_mul
+            (if 0 <= n + 1
+             then real_add (sum (0..n) (\k. a k)) (a (n + 1))
+             else sum (0..n) (\k. a k))
+            (real_mul (q 0) (q (n + 2))) =
+            real_sub (real_mul (p 0) (q (n + 2)))
+            (real_mul (p (n + 2)) (q 0)) [16]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [LE_0]),11,10,9,8,15;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (check ((o) is_imp concl)))),6,11,10,9,8,16;
+      (real_mul (a (n + 1)) (real_mul (q (n + 1)) (q (n + 2))) =
+       real_sub (real_mul (p (n + 1)) (q (n + 2)))
+       (real_mul (p (n + 2)) (q (n + 1))) /\
+       (!k.
+            k <= n
+            ==> real_mul (a k) (real_mul (q k) (q (k + 1))) =
+                real_sub (real_mul (p k) (q (k + 1)))
+                (real_mul (p (k + 1)) (q k)))) /\
+      ~(p (n + 1) = (real_of_num 0) /\ q (n + 1) = (real_of_num 0)) /\
+      (!k.
+           k <= n ==> ~(p k = (real_of_num 0) /\ q k = (real_of_num 0)))
+      ==> real_mul
+          (if 0 <= n + 1
+           then real_add (sum (0..n) (\k. a k)) (a (n + 1))
+           else sum (0..n) (\k. a k))
+          (real_mul (q 0) (q (n + 2))) =
+          real_sub (real_mul (p 0) (q (n + 2)))
+          (real_mul (p (n + 2)) (q 0)) [17]
+        by MIZ3_HOL_BRANCHES [""] 1 (STRIP_TAC),6,7;
+      (real_mul (a (SUC n)) (real_mul (q (SUC n)) (q (SUC n + 1))) =
+       real_sub (real_mul (p (SUC n)) (q (SUC n + 1)))
+       (real_mul (p (SUC n + 1)) (q (SUC n))) /\
+       (!k.
+            k <= n
+            ==> real_mul (a k) (real_mul (q k) (q (k + 1))) =
+                real_sub (real_mul (p k) (q (k + 1)))
+                (real_mul (p (k + 1)) (q k)))) /\
+      ~(p (SUC n) = (real_of_num 0) /\ q (SUC n) = (real_of_num 0)) /\
+      (!k.
+           k <= n ==> ~(p k = (real_of_num 0) /\ q k = (real_of_num 0)))
+      ==> real_mul
+          (if 0 <= SUC n
+           then real_add (sum (0..n) (\k. a k)) (a (SUC n))
+           else sum (0..n) (\k. a k))
+          (real_mul (q 0) (q (SUC n + 1))) =
+          real_sub (real_mul (p 0) (q (SUC n + 1)))
+          (real_mul (p (SUC n + 1)) (q 0)) [18]
+        by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [ADD1; ARITH_RULE (parse_term "(n + 1) + 1 = n + 2")]),6,17;
+      (!k.
+           ((k = SUC n
+             ==> real_mul (a k) (real_mul (q k) (q (k + 1))) =
+                 real_sub (real_mul (p k) (q (k + 1)))
+                 (real_mul (p (k + 1)) (q k))) /\
+            (k <= n
+             ==> real_mul (a k) (real_mul (q k) (q (k + 1))) =
+                 real_sub (real_mul (p k) (q (k + 1)))
+                 (real_mul (p (k + 1)) (q k)))) /\
+           (k = SUC n
+            ==> ~(p k = (real_of_num 0) /\ q k = (real_of_num 0))) /\
+           (k <= n
+            ==> ~(p k = (real_of_num 0) /\ q k = (real_of_num 0))))
+      ==> real_mul (sum (0..SUC n) (\k. a k))
+          (real_mul (q 0) (q (SUC n + 1))) =
+          real_sub (real_mul (p 0) (q (SUC n + 1)))
+          (real_mul (p (SUC n + 1)) (q 0)) [19]
+        by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [FORALL_AND_THM; FORALL_UNWIND_THM2; SUM_CLAUSES_NUMSEG]),6,18;
+    qed
+      by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC
+  [LE; TAUT (parse_term "p \\/ q ==> r <=> (p ==> r) /\\ (q ==> r)")]),6,19;
+  qed by MIZ3_HOL_BRANCHES [] 2 (INDUCT_TAC),4,5;
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC
+  [AND_FORALL_THM;
+  TAUT (parse_term "(p ==> r) /\\ (q ==> r) <=> p \\/ q ==> r")]),2;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Truncated form omitting the last summand.                                 *)
 (* ------------------------------------------------------------------------- *)
 
-let AA_LEMMA' = prove
+let AA_LEMMA' = Miz3_inline.prove
  (`!n k.
    k < n
    ==> ((-- &3 * &n pow 2 - &3 * &n - &n pow 3 - &1) * cc n k +
@@ -672,94 +4420,89 @@ let AA_LEMMA' = prove
         (-- &n pow 3 - &6 * &n pow 2 - &12 * &n - &8) * cc (n + 2) k) *
        qq n k * qq n (k + 1) =
        pp n k * qq n (k + 1) - pp n (k + 1) * qq n k`,
-  MESON_TAC[AA_LEMMA; LT_IMP_LE]);;
+  ("@binding:Examples/apery.ml:667:4:AA_LEMMA':0", {miz|!n k. (k < n
+==> ((-- &3 * &n pow 2 - &3 * &n - &n pow 3 - &1) * cc n k +
+     (&34 * &n pow 3 + &153 * &n pow 2 + &231 * &n + &117) *
+     cc (n + 1) k +
+     (-- &n pow 3 - &6 * &n pow 2 - &12 * &n - &8) * cc (n + 2) k) *
+    qq n k *
+    qq n (k + 1) =
+    pp n k * qq n (k + 1) - pp n (k + 1) * qq n k) by MESON_TAC [AA_LEMMA; LT_IMP_LE];
+|miz}));;
 
-let TELESCOPING_RATIONAL_SUM' = prove
+let TELESCOPING_RATIONAL_SUM' = Miz3_inline.prove
  (`!a p q n.
     (!k. k < n
          ==> a k * q k * q (k + 1) = p k * q(k + 1) - p(k + 1) * q k) /\
     (!k. k < n ==> ~(p k = &0 /\ q k = &0))
     ==> (sum(0..n) (\k. a k) - a n) * q 0 * q n =
         p 0 * q n - p n * q 0`,
-  REPEAT GEN_TAC THEN ASM_CASES_TAC `n = 0` THENL
-   [ASM_REWRITE_TAC[SUM_CLAUSES_NUMSEG] THEN REAL_ARITH_TAC;
-    ASM_SIMP_TAC[ARITH_RULE `~(n = 0) ==> (k < n <=> k <= n - 1)`] THEN
-    ASM_SIMP_TAC[SUM_CLAUSES_RIGHT; LE_1; LE_0] THEN
-    DISCH_THEN(MP_TAC o MATCH_MP TELESCOPING_RATIONAL_SUM) THEN
-    ASM_SIMP_TAC[ARITH_RULE `~(n = 0) ==> n - 1 + 1 = n`] THEN
-    REAL_ARITH_TAC]);;
+  ("@binding:Examples/apery.ml:677:4:TELESCOPING_RATIONAL_SUM':0", {miz|forall a p q n.
+    (forall k.
+         k < n
+         ==> a k * q k * q (k + 1) = p k * q (k + 1) - p (k + 1) * q k) /\
+    (forall k. k < n ==> ~(p k = &0 /\ q k = &0))
+    ==> (sum (0..n) (\k. a k) - a n) * q 0 * q n =
+        p 0 * q n - p n * q 0
+proof
+  let a p q be num->real;
+  let n be num;
+  cases;
+  suppose n = 0 [case_hyp];
+  qed by (ASM_REWRITE_TAC [SUM_CLAUSES_NUMSEG] THEN REAL_ARITH_TAC), case_hyp;
+  suppose ~(n = 0) [case_hyp2];
+    sum (0..n - 1) (\k. a k) * q 0 * q (n - 1 + 1) =
+    p 0 * q (n - 1 + 1) - p (n - 1 + 1) * q 0
+    ==> ((sum (0..n - 1) (\k. a k) + a n) - a n) * q 0 * q n =
+        p 0 * q n - p n * q 0 [sufficient3] by (ASM_SIMP_TAC [ARITH_RULE `~(n = 0) ==> n - 1 + 1 = n`] THEN REAL_ARITH_TAC), case_hyp2;
+    (forall k.
+         k <= n - 1
+         ==> a k * q k * q (k + 1) = p k * q (k + 1) - p (k + 1) * q k) /\
+    (forall k. k <= n - 1 ==> ~(p k = &0 /\ q k = &0))
+    ==> ((sum (0..n - 1) (\k. a k) + a n) - a n) * q 0 * q n =
+        p 0 * q n - p n * q 0 [sufficient2] by DISCH_THEN ((o) MP_TAC (MATCH_MP TELESCOPING_RATIONAL_SUM)), case_hyp2, sufficient3;
+    (forall k.
+         k <= n - 1
+         ==> a k * q k * q (k + 1) = p k * q (k + 1) - p (k + 1) * q k) /\
+    (forall k. k <= n - 1 ==> ~(p k = &0 /\ q k = &0))
+    ==> (sum (0..n) (\k. a k) - a n) * q 0 * q n = p 0 * q n - p n * q 0 [sufficient] by ASM_SIMP_TAC [SUM_CLAUSES_RIGHT; LE_1; LE_0], case_hyp2, sufficient2;
+  qed by ASM_SIMP_TAC [ARITH_RULE `~(n = 0) ==> (k < n <=> k <= n - 1)`], case_hyp2, sufficient;
+end;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* The recurrence for aa.                                                    *)
 (* ------------------------------------------------------------------------- *)
 
 let AA_RECURRENCE =
-  let raw = prove
-   (`!n. (-- &3 * &n pow 2 - &3 * &n - &n pow 3 - &1) * aa n +
+  (Miz3_inline.theorem "@binding:Examples/apery.ml:696:4:AA_RECURRENCE:0" {miz|!n. ((&n + &2) pow 3 * aa (n + 2) -
+(&2 * &n + &3) * (&17 * &n pow 2 + &51 * &n + &39) * aa (n + 1) +
+(&n + &1) pow 3 * aa n =
+&0)
+proof
+  forall n.
+      (-- &3 * &n pow 2 - &3 * &n - &n pow 3 - &1) * aa n +
+      (&34 * &n pow 3 + &153 * &n pow 2 + &231 * &n + &117) * aa (n + 1) +
+      (-- &n pow 3 - &6 * &n pow 2 - &12 * &n - &8) * aa (n + 2) =
+      &0
+      ==> (&n + &2) pow 3 * aa (n + 2) -
+          (&2 * &n + &3) * (&17 * &n pow 2 + &51 * &n + &39) * aa (n + 1) +
+          (&n + &1) pow 3 * aa n =
+          &0 [sufficient2] by CONV_TAC REAL_RING;
+  (forall n.
+       (-- &3 * &n pow 2 - &3 * &n - &n pow 3 - &1) * aa n +
        (&34 * &n pow 3 + &153 * &n pow 2 + &231 * &n + &117) * aa (n + 1) +
-       (-- &n pow 3 - &6 * &n pow 2 - &12 * &n - &8) * aa (n + 2) = &0`,
-  REPEAT STRIP_TAC THEN REWRITE_TAC[aa] THEN
-  REWRITE_TAC[GSYM ADD1; ARITH_RULE `n + 2 = SUC(SUC n)`] THEN
-  REWRITE_TAC[SUM_CLAUSES_NUMSEG; LE_0; GSYM REAL_ADD_ASSOC] THEN
-  REWRITE_TAC[REAL_ARITH
-   `a * s1 + b * (s2 + x) + c * (s3 + y + z):real =
-    (a * s1 + b * s2 + c * s3) + (b * x + c * y + c * z)`] THEN
-  REWRITE_TAC[GSYM SUM_LMUL; GSYM SUM_ADD_NUMSEG] THEN
-  REWRITE_TAC[ADD1; ARITH_RULE `(n + 1) + 1 = n + 2`] THEN
-  MP_TAC(MATCH_MP (ONCE_REWRITE_RULE[IMP_CONJ] TELESCOPING_RATIONAL_SUM')
-                  (SPEC `n:num` AA_LEMMA')) THEN
-  ANTS_TAC THENL
-   [REWRITE_TAC[pp; qq; REAL_ENTIRE; REAL_POW_EQ_0; ARITH; REAL_OF_NUM_EQ] THEN
-    REWRITE_TAC[GSYM REAL_OF_NUM_EQ; GSYM REAL_OF_NUM_LT] THEN REAL_ARITH_TAC;
-    ALL_TAC] THEN
-  REWRITE_TAC[pp; qq] THEN CONV_TAC REAL_RAT_REDUCE_CONV THEN
-  REWRITE_TAC[REAL_MUL_LZERO; REAL_MUL_RZERO;
-              REAL_ARITH `x + y - x:real = y`] THEN
-  CONV_TAC REAL_RAT_REDUCE_CONV THEN
-  REWRITE_TAC[REAL_RING
-   `x * ((&n + &1) pow 2 * (&n + &2) pow 2) * &4 =
-    &0 - y * (&n + &1) pow 2 * (&n + &2) pow 2 <=>
-   (x + y / &4) * (&n + &1) pow 2 * (&n + &2) pow 2 = &0`] THEN
-  REWRITE_TAC[REAL_ENTIRE; REAL_POW_EQ_0;
-              REAL_ARITH `~(&n + &1 = &0) /\ ~(&n + &2 = &0)`] THEN
-  REWRITE_TAC[REAL_ARITH
-   `(s - a) + (-- &4 * x) / &4 = &0 <=> s = a + x`] THEN
-  DISCH_THEN SUBST1_TAC THEN REWRITE_TAC[REAL_ARITH
-   `(a * cn + b * cn1 + c * cn2) + x * y * z * cn:real =
-    (a + x * y * z) * cn + b * cn1 + c * cn2`] THEN
-  REWRITE_TAC[cc; BINOM_REFL] THEN
-  REWRITE_TAC[num_CONV `2`; num_CONV `1`; ADD_CLAUSES] THEN
-  REWRITE_TAC[ARITH_RULE `n + n = 2 * n`] THEN
-  CONV_TAC NUM_REDUCE_CONV THEN
-  REWRITE_TAC[ADD1; BINOM_TOP_STEP_REAL; BINOM_BOTTOM_STEP_REAL] THEN
-  ASM_CASES_TAC `n = 0` THENL
-   [ASM_REWRITE_TAC[] THEN CONV_TAC NUM_REDUCE_CONV THEN
-    REWRITE_TAC[BINOM_REFL] THEN
-    CONV_TAC REAL_RAT_REDUCE_CONV;
-    ALL_TAC] THEN
-  ASM_CASES_TAC `n = 1` THENL
-   [ASM_REWRITE_TAC[] THEN CONV_TAC NUM_REDUCE_CONV THEN
-    REWRITE_TAC[num_CONV `2`; num_CONV `1`; BINOM] THEN
-    CONV_TAC NUM_REDUCE_CONV THEN
-    CONV_TAC REAL_RAT_REDUCE_CONV;
-    ALL_TAC] THEN
-  REPEAT(COND_CASES_TAC THENL
-   [TRY(FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (TAUT `p ==> ~p ==> q`)) THEN
-        ASM_ARITH_TAC);
-    ASM_REWRITE_TAC[] THEN POP_ASSUM(K ALL_TAC)]) THEN
-  REWRITE_TAC[GSYM REAL_OF_NUM_ADD; GSYM REAL_OF_NUM_MUL] THEN
-  UNDISCH_TAC `~(n = 0)` THEN UNDISCH_TAC `~(n = 1)` THEN
-  REWRITE_TAC[GSYM REAL_OF_NUM_EQ] THEN
-  REWRITE_TAC[BINOM_REFL] THEN
-  W(fun (asl,w) ->
-    REWRITE_TAC(map (REAL_POLY_CONV o rand)
-                    (find_terms (is_binop `(/):real->real->real`) w))) THEN
-  CONV_TAC REAL_FIELD) in
-  prove
-   (`!n. (&n + &2) pow 3 * aa(n + 2) -
-         (&2 * &n + &3) * (&17 * &n pow 2 + &51 * &n + &39) * aa(n + 1) +
-         (&n + &1) pow 3 * aa(n) = &0`,
-    MP_TAC raw THEN MATCH_MP_TAC MONO_FORALL THEN CONV_TAC REAL_RING);;
+       (-- &n pow 3 - &6 * &n pow 2 - &12 * &n - &8) * aa (n + 2) =
+       &0)
+  ==> (forall n.
+           (&n + &2) pow 3 * aa (n + 2) -
+           (&2 * &n + &3) *
+           (&17 * &n pow 2 + &51 * &n + &39) *
+           aa (n + 1) +
+           (&n + &1) pow 3 * aa n =
+           &0) [sufficient] by MATCH_MP_TAC MONO_FORALL, sufficient2;
+qed by exec_tactic "let raw =\n  prove\n    ((parse_term\n        \"!n. (-- &3 * &n pow 2 - &3 * &n - &n pow 3 - &1) * aa n +\\n       (&34 * &n pow 3 + &153 * &n pow 2 + &231 * &n + &117) * aa (n + 1) +\\n       (-- &n pow 3 - &6 * &n pow 2 - &12 * &n - &8) * aa (n + 2) = &0\"),\n      (then_\n         (then_\n            (then_\n               (then_\n                  (then_\n                     (then_\n                        (then_\n                           (then_\n                              (thenl_\n                                 (then_\n                                    (thenl_\n                                       (then_\n                                          (then_\n                                             (then_\n                                                (then_\n                                                   (then_\n                                                      (then_\n                                                         (then_\n                                                            (then_\n                                                               (then_\n                                                                  (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (thenl_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (then_\n                                                                    (REPEAT\n                                                                    STRIP_TAC)\n                                                                    (REWRITE_TAC\n                                                                    [aa]))\n                                                                    (REWRITE_TAC\n                                                                    [\n                                                                    GSYM ADD1;\n                                                                    ARITH_RULE\n                                                                    (parse_term\n                                                                    \"n + 2 = SUC(SUC n)\")]))\n                                                                    (REWRITE_TAC\n                                                                    [SUM_CLAUSES_NUMSEG;\n                                                                    LE_0;\n                                                                    GSYM\n                                                                    REAL_ADD_ASSOC]))\n                                                                    (REWRITE_TAC\n                                                                    [\n                                                                    REAL_ARITH\n                                                                    (parse_term\n                                                                    \"a * s1 + b * (s2 + x) + c * (s3 + y + z):real =\\n    (a * s1 + b * s2 + c * s3) + (b * x + c * y + c * z)\")]))\n                                                                    (REWRITE_TAC\n                                                                    [\n                                                                    GSYM\n                                                                    SUM_LMUL;\n                                                                    GSYM\n                                                                    SUM_ADD_NUMSEG]))\n                                                                    (REWRITE_TAC\n                                                                    [ADD1;\n                                                                    ARITH_RULE\n                                                                    (parse_term\n                                                                    \"(n + 1) + 1 = n + 2\")]))\n                                                                    (MP_TAC\n                                                                    (MATCH_MP\n                                                                    (ONCE_REWRITE_RULE\n                                                                    [IMP_CONJ]\n                                                                    TELESCOPING_RATIONAL_SUM')\n                                                                    (SPEC\n                                                                    (parse_term\n                                                                    \"n:num\")\n                                                                    AA_LEMMA'))))\n                                                                    ANTS_TAC)\n                                                                    [\n                                                                    then_\n                                                                    (then_\n                                                                    (REWRITE_TAC\n                                                                    [pp;\n                                                                    qq;\n                                                                    REAL_ENTIRE;\n                                                                    REAL_POW_EQ_0;\n                                                                    ARITH;\n                                                                    REAL_OF_NUM_EQ])\n                                                                    (REWRITE_TAC\n                                                                    [\n                                                                    GSYM\n                                                                    REAL_OF_NUM_EQ;\n                                                                    GSYM\n                                                                    REAL_OF_NUM_LT]))\n                                                                    REAL_ARITH_TAC;\n                                                                    ALL_TAC])\n                                                                    (REWRITE_TAC\n                                                                    [pp; qq]))\n                                                                    (CONV_TAC\n                                                                    REAL_RAT_REDUCE_CONV))\n                                                                    (REWRITE_TAC\n                                                                    [REAL_MUL_LZERO;\n                                                                    REAL_MUL_RZERO;\n                                                                    REAL_ARITH\n                                                                    (parse_term\n                                                                    \"x + y - x:real = y\")]))\n                                                                    (CONV_TAC\n                                                                    REAL_RAT_REDUCE_CONV))\n                                                                    (REWRITE_TAC\n                                                                    [\n                                                                    REAL_RING\n                                                                    (parse_term\n                                                                    \"x * ((&n + &1) pow 2 * (&n + &2) pow 2) * &4 =\\n    &0 - y * (&n + &1) pow 2 * (&n + &2) pow 2 <=>\\n   (x + y / &4) * (&n + &1) pow 2 * (&n + &2) pow 2 = &0\")]))\n                                                                    (REWRITE_TAC\n                                                                    [REAL_ENTIRE;\n                                                                    REAL_POW_EQ_0;\n                                                                    REAL_ARITH\n                                                                    (parse_term\n                                                                    \"~(&n + &1 = &0) /\\\\ ~(&n + &2 = &0)\")]))\n                                                                  (REWRITE_TAC\n                                                                    [\n                                                                    REAL_ARITH\n                                                                    (parse_term\n                                                                    \"(s - a) + (-- &4 * x) / &4 = &0 <=> s = a + x\")]))\n                                                               (DISCH_THEN\n                                                                  SUBST1_TAC))\n                                                            (REWRITE_TAC\n                                                               [REAL_ARITH\n                                                                  (parse_term\n                                                                    \"(a * cn + b * cn1 + c * cn2) + x * y * z * cn:real =\\n    (a + x * y * z) * cn + b * cn1 + c * cn2\")]))\n                                                         (REWRITE_TAC\n                                                            [cc; BINOM_REFL]))\n                                                      (REWRITE_TAC\n                                                         [num_CONV\n                                                            (parse_term \"2\");\n                                                         num_CONV\n                                                           (parse_term \"1\");\n                                                         ADD_CLAUSES]))\n                                                   (REWRITE_TAC\n                                                      [ARITH_RULE\n                                                         (parse_term\n                                                            \"n + n = 2 * n\")]))\n                                                (CONV_TAC NUM_REDUCE_CONV))\n                                             (REWRITE_TAC\n                                                [ADD1;\n                                                BINOM_TOP_STEP_REAL;\n                                                BINOM_BOTTOM_STEP_REAL]))\n                                          (ASM_CASES_TAC (parse_term \"n = 0\")))\n                                       [then_\n                                          (then_\n                                             (then_ (ASM_REWRITE_TAC [])\n                                                (CONV_TAC NUM_REDUCE_CONV))\n                                             (REWRITE_TAC [BINOM_REFL]))\n                                          (CONV_TAC REAL_RAT_REDUCE_CONV);\n                                       ALL_TAC])\n                                    (ASM_CASES_TAC (parse_term \"n = 1\")))\n                                 [then_\n                                    (then_\n                                       (then_\n                                          (then_ (ASM_REWRITE_TAC [])\n                                             (CONV_TAC NUM_REDUCE_CONV))\n                                          (REWRITE_TAC\n                                             [num_CONV (parse_term \"2\");\n                                             num_CONV (parse_term \"1\");\n                                             BINOM]))\n                                       (CONV_TAC NUM_REDUCE_CONV))\n                                    (CONV_TAC REAL_RAT_REDUCE_CONV);\n                                 ALL_TAC])\n                              (REPEAT\n                                 (thenl_ COND_CASES_TAC\n                                    [TRY\n                                       (then_\n                                          (FIRST_X_ASSUM\n                                             ((o) MATCH_MP_TAC\n                                                (MATCH_MP\n                                                   (TAUT\n                                                      (parse_term\n                                                         \"p ==> ~p ==> q\")))))\n                                          ASM_ARITH_TAC);\n                                    then_ (ASM_REWRITE_TAC [])\n                                      (POP_ASSUM (K ALL_TAC))])))\n                           (REWRITE_TAC\n                              [GSYM REAL_OF_NUM_ADD; GSYM REAL_OF_NUM_MUL]))\n                        (UNDISCH_TAC (parse_term \"~(n = 0)\")))\n                     (UNDISCH_TAC (parse_term \"~(n = 1)\")))\n                  (REWRITE_TAC [GSYM REAL_OF_NUM_EQ]))\n               (REWRITE_TAC [BINOM_REFL]))\n            (W\n               (fun (asl, w) ->\n                  REWRITE_TAC\n                    (map ((o) REAL_POLY_CONV rand)\n                       (find_terms\n                          (is_binop (parse_term \"(/):real->real->real\")) w)))))\n         (CONV_TAC REAL_FIELD))) in\nMP_TAC raw", sufficient;
+|miz});;
 
 (* ------------------------------------------------------------------------- *)
 (* Split bb n = aa n * zz n + ww n. Here ss is the inner harmonic sum in    *)
@@ -785,67 +4528,343 @@ let d_term = new_definition
  `d_term n m = --(&1) pow (m - 1) /
                (&2 * &m pow 3 * &(binom(n+m,m)) * &(binom(n,m)))`;;
 
-let D_STEP_N = prove
+let D_STEP_N = Miz3_inline.prove
  (`!n m. 1 <= m /\ m <= n
          ==> d_term (n+1) m = (&n + &1 - &m) / (&n + &1 + &m) * d_term n m`,
-  REPEAT STRIP_TAC THEN
-  SUBGOAL_THEN `&m <= &n /\ &1 <= &m` STRIP_ASSUME_TAC THENL
-   [ASM_REWRITE_TAC[REAL_OF_NUM_LE]; ALL_TAC] THEN
-  REWRITE_TAC[d_term] THEN
-  SUBGOAL_THEN `(n + 1) + m = (n + m) + 1` SUBST1_TAC THENL [ARITH_TAC; ALL_TAC] THEN
-  MP_TAC(ISPECL [`n+m:num`; `m:num`] BINOM_TOP_STEP_REAL) THEN
-  MP_TAC(ISPECL [`n:num`; `m:num`] BINOM_TOP_STEP_REAL) THEN
-  REWRITE_TAC[ARITH_RULE `~(m = (n + m) + 1)`] THEN
-  ASM_SIMP_TAC[ARITH_RULE `m <= n ==> ~(m = n + 1)`] THEN
-  REWRITE_TAC[GSYM REAL_OF_NUM_ADD] THEN
-  SUBGOAL_THEN `~(&n + &1 - &m = &0) /\ ~(&n + &1 + &m = &0) /\
-                ~((&n + &m) + &1 - &m = &0) /\
-                ~(&(binom(n+m,m)) = &0) /\ ~(&(binom(n,m)) = &0) /\ ~(&m = &0)`
-  STRIP_ASSUME_TAC THENL
-   [REPEAT CONJ_TAC THEN
-    TRY(REWRITE_TAC[REAL_OF_NUM_EQ; BINOM_EQ_0; NOT_LT] THEN ASM_ARITH_TAC) THEN
-    ASM_REAL_ARITH_TAC;
-    ALL_TAC] THEN
-  REPEAT(DISCH_THEN(fun th -> REWRITE_TAC[th])) THEN CONV_TAC REAL_FIELD);;
+  ("@binding:Examples/apery.ml:788:4:D_STEP_N:0", {miz|!n m. (1 <= m /\ m <= n
+==> d_term (n + 1) m = (&n + &1 - &m) / (&n + &1 + &m) * d_term n m)
+proof
+  let n m be num;
+  assume 1 <= m /\ m <= n [hyp];
+  &m <= &n /\ &1 <= &m [first] by ASM_REWRITE_TAC [REAL_OF_NUM_LE], hyp;
+  now [second]
+    assume &m <= &n [hyp2];
+    assume &1 <= &m [hyp3];
+    thus d_term (n + 1) m = (&n + &1 - &m) / (&n + &1 + &m) * d_term n m
+    proof
+      (n + 1) + m = (n + m) + 1 [first2] by ARITH_TAC, hyp, hyp2, hyp3;
+      -- &1 pow (m - 1) /
+      (&2 * &m pow 3 * &(binom ((n + m) + 1,m)) * &(binom (n + 1,m))) =
+      (&n + &1 - &m) / (&n + &1 + &m) *
+      -- &1 pow (m - 1) /
+      (&2 * &m pow 3 * &(binom (n + m,m)) * &(binom (n,m))) [second2]
+      proof
+        ~(&n + &1 - &m = &0) /\
+        ~(&n + &1 + &m = &0) /\
+        ~((&n + &m) + &1 - &m = &0) /\
+        ~(&(binom (n + m,m)) = &0) /\
+        ~(&(binom (n,m)) = &0) /\
+        ~(&m = &0) [first3]
+        proof
+          ~(&n + &1 - &m = &0) [branch] by TRY (then_ (REWRITE_TAC [REAL_OF_NUM_EQ; BINOM_EQ_0; NOT_LT]) ASM_ARITH_TAC), hyp, hyp2, hyp3;
+          ~(&n + &1 + &m = &0) [branch2] by TRY (then_ (REWRITE_TAC [REAL_OF_NUM_EQ; BINOM_EQ_0; NOT_LT]) ASM_ARITH_TAC), hyp, hyp2, hyp3;
+          ~((&n + &m) + &1 - &m = &0) [branch3] by TRY (then_ (REWRITE_TAC [REAL_OF_NUM_EQ; BINOM_EQ_0; NOT_LT]) ASM_ARITH_TAC), hyp, hyp2, hyp3;
+          ~(&(binom (n + m,m)) = &0) [branch4] by TRY (then_ (REWRITE_TAC [REAL_OF_NUM_EQ; BINOM_EQ_0; NOT_LT]) ASM_ARITH_TAC), hyp, hyp2, hyp3;
+          ~(&(binom (n,m)) = &0) [branch5] by TRY (then_ (REWRITE_TAC [REAL_OF_NUM_EQ; BINOM_EQ_0; NOT_LT]) ASM_ARITH_TAC), hyp, hyp2, hyp3;
+          ~(&m = &0) [branch6] by TRY (then_ (REWRITE_TAC [REAL_OF_NUM_EQ; BINOM_EQ_0; NOT_LT]) ASM_ARITH_TAC), hyp, hyp2, hyp3;
+        qed by REPEAT CONJ_TAC, hyp, hyp2, hyp3, branch, branch2, branch3, branch4, branch5, branch6;
+        now [second3]
+          assume ~(&n + &1 - &m = &0) [hyp4];
+          assume ~(&n + &1 + &m = &0) [hyp5];
+          assume ~((&n + &m) + &1 - &m = &0) [hyp6];
+          assume ~(&(binom (n + m,m)) = &0) [hyp7];
+          assume ~(&(binom (n,m)) = &0) [hyp8];
+          assume ~(&m = &0) [hyp9];
+          thus &(binom (n + 1,m)) = (&n + &1) / (&n + &1 - &m) * &(binom (n,m))
+          ==> &(binom ((n + m) + 1,m)) =
+              ((&n + &m) + &1) / ((&n + &m) + &1 - &m) * &(binom (n + m,m))
+          ==> -- &1 pow (m - 1) /
+              (&2 *
+               &m pow 3 *
+               (((&n + &m) + &1) / ((&n + &m) + &1 - &m) * &(binom (n + m,m))) *
+               (&n + &1) / (&n + &1 - &m) *
+               &(binom (n,m))) =
+              (&n + &1 - &m) / (&n + &1 + &m) *
+              -- &1 pow (m - 1) /
+              (&2 * &m pow 3 * &(binom (n + m,m)) * &(binom (n,m))) by (REPEAT (DISCH_THEN (fun th -> REWRITE_TAC [th])) THEN CONV_TAC REAL_FIELD), hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9;
+        end;
+        &(binom (n + 1,m)) = (&n + &1) / (&n + &1 - &m) * &(binom (n,m))
+        ==> &(binom ((n + m) + 1,m)) =
+            ((&n + &m) + &1) / ((&n + &m) + &1 - &m) * &(binom (n + m,m))
+        ==> -- &1 pow (m - 1) /
+            (&2 *
+             &m pow 3 *
+             (((&n + &m) + &1) / ((&n + &m) + &1 - &m) * &(binom (n + m,m))) *
+             (&n + &1) / (&n + &1 - &m) *
+             &(binom (n,m))) =
+            (&n + &1 - &m) / (&n + &1 + &m) *
+            -- &1 pow (m - 1) /
+            (&2 * &m pow 3 * &(binom (n + m,m)) * &(binom (n,m))) [sufficient6] by SUBGOAL_THEN
+          `~(&n + &1 - &m = &0) /\ ~(&n + &1 + &m = &0) /\
+                        ~((&n + &m) + &1 - &m = &0) /\
+                        ~(&(binom(n+m,m)) = &0) /\ ~(&(binom(n,m)) = &0) /\ ~(&m = &0)`
+          STRIP_ASSUME_TAC, hyp, hyp2, hyp3, first3, second3;
+        &(binom (n + 1,m)) = (&n + &1) / (&n + &1 - &m) * &(binom (n,m))
+        ==> &(binom ((n + m) + 1,m)) =
+            (&(n + m) + &1) / (&(n + m) + &1 - &m) * &(binom (n + m,m))
+        ==> -- &1 pow (m - 1) /
+            (&2 *
+             &m pow 3 *
+             ((&(n + m) + &1) / (&(n + m) + &1 - &m) * &(binom (n + m,m))) *
+             (&n + &1) / (&n + &1 - &m) *
+             &(binom (n,m))) =
+            (&n + &1 - &m) / (&n + &1 + &m) *
+            -- &1 pow (m - 1) /
+            (&2 * &m pow 3 * &(binom (n + m,m)) * &(binom (n,m))) [sufficient5] by REWRITE_TAC [GSYM REAL_OF_NUM_ADD], sufficient6;
+        &(binom (n + 1,m)) =
+        (if m = n + 1 then &1 else (&n + &1) / (&n + &1 - &m) * &(binom (n,m)))
+        ==> &(binom ((n + m) + 1,m)) =
+            (&(n + m) + &1) / (&(n + m) + &1 - &m) * &(binom (n + m,m))
+        ==> -- &1 pow (m - 1) /
+            (&2 * &m pow 3 * &(binom ((n + m) + 1,m)) * &(binom (n + 1,m))) =
+            (&n + &1 - &m) / (&n + &1 + &m) *
+            -- &1 pow (m - 1) /
+            (&2 * &m pow 3 * &(binom (n + m,m)) * &(binom (n,m))) [sufficient4] by ASM_SIMP_TAC [ARITH_RULE `m <= n ==> ~(m = n + 1)`], hyp, hyp2, hyp3, sufficient5;
+        &(binom (n + 1,m)) =
+        (if m = n + 1 then &1 else (&n + &1) / (&n + &1 - &m) * &(binom (n,m)))
+        ==> &(binom ((n + m) + 1,m)) =
+            (if m = (n + m) + 1
+             then &1
+             else (&(n + m) + &1) / (&(n + m) + &1 - &m) * &(binom (n + m,m)))
+        ==> -- &1 pow (m - 1) /
+            (&2 * &m pow 3 * &(binom ((n + m) + 1,m)) * &(binom (n + 1,m))) =
+            (&n + &1 - &m) / (&n + &1 + &m) *
+            -- &1 pow (m - 1) /
+            (&2 * &m pow 3 * &(binom (n + m,m)) * &(binom (n,m))) [sufficient3] by REWRITE_TAC [ARITH_RULE `~(m = (n + m) + 1)`], sufficient4;
+        &(binom ((n + m) + 1,m)) =
+        (if m = (n + m) + 1
+         then &1
+         else (&(n + m) + &1) / (&(n + m) + &1 - &m) * &(binom (n + m,m)))
+        ==> -- &1 pow (m - 1) /
+            (&2 * &m pow 3 * &(binom ((n + m) + 1,m)) * &(binom (n + 1,m))) =
+            (&n + &1 - &m) / (&n + &1 + &m) *
+            -- &1 pow (m - 1) /
+            (&2 * &m pow 3 * &(binom (n + m,m)) * &(binom (n,m))) [sufficient2] by MP_TAC (ISPECL [`n:num`; `m:num`] BINOM_TOP_STEP_REAL), hyp, hyp2, hyp3, sufficient3;
+      qed by MP_TAC
+        (ISPECL [`n+m:num`; `m:num`] BINOM_TOP_STEP_REAL), hyp, hyp2, hyp3, sufficient2;
+      -- &1 pow (m - 1) /
+      (&2 * &m pow 3 * &(binom ((n + 1) + m,m)) * &(binom (n + 1,m))) =
+      (&n + &1 - &m) / (&n + &1 + &m) *
+      -- &1 pow (m - 1) /
+      (&2 * &m pow 3 * &(binom (n + m,m)) * &(binom (n,m))) [sufficient] by SUBGOAL_THEN `(n + 1) + m = (n + m) + 1` SUBST1_TAC, hyp, hyp2, hyp3, first2, second2;
+    qed by REWRITE_TAC [d_term], sufficient;
+  end;
+qed by SUBGOAL_THEN `&m <= &n /\ &1 <= &m` STRIP_ASSUME_TAC, hyp, first, second;
+|miz}));;
 
-let SS_AS_DTERM = prove
+let SS_AS_DTERM = Miz3_inline.prove
  (`!n k. ss n k = sum(1..k) (\m. d_term n m)`,
-  REWRITE_TAC[ss; d_term]);;
+  ("@binding:Examples/apery.ml:811:4:SS_AS_DTERM:0", {miz|forall n k. ss n k = sum (1..k) (\m. d_term n m) by REWRITE_TAC [ss; d_term];
+|miz}));;
 
-let SS_DIFF_K = prove
+let SS_DIFF_K = Miz3_inline.prove
  (`!n k. ss n (k+1) = ss n k + d_term n (k+1)`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[SS_AS_DTERM] THEN
-  SUBGOAL_THEN `k + 1 = SUC k` SUBST1_TAC THENL [ARITH_TAC; ALL_TAC] THEN
-  SIMP_TAC[SUM_CLAUSES_NUMSEG; ARITH_RULE `1 <= SUC k`] THEN REWRITE_TAC[ADD1]);;
+  ("@binding:Examples/apery.ml:815:4:SS_DIFF_K:0", {miz|forall n k. ss n (k + 1) = ss n k + d_term n (k + 1)
+proof
+  let n k be num;
+  k + 1 = SUC k [first] by ARITH_TAC;
+  sum (1..SUC k) (\m. d_term n m) =
+  sum (1..k) (\m. d_term n m) + d_term n (SUC k) [second] by SIMP_TAC [SUM_CLAUSES_NUMSEG; ARITH_RULE `1 <= SUC k`];
+  sum (1..k + 1) (\m. d_term n m) =
+  sum (1..k) (\m. d_term n m) + d_term n (k + 1) [sufficient] by SUBGOAL_THEN `k + 1 = SUC k` SUBST1_TAC, first, second;
+qed by REWRITE_TAC [SS_AS_DTERM], sufficient;
+|miz}));;
 
-let SS_SNSK = prove
+let SS_SNSK = Miz3_inline.prove
  (`!n k. k < n
          ==> ss (n+1) (k+1) =
              (-- &n + &k) / (&n + &2 + &k) * ss n k + ss (n+1) k +
              (&n - &k) / (&n + &2 + &k) * ss n (k+1)`,
-  REPEAT STRIP_TAC THEN REWRITE_TAC[SS_DIFF_K] THEN
-  MP_TAC(SPECL [`n:num`; `k+1`] D_STEP_N) THEN
-  ANTS_TAC THENL [ASM_ARITH_TAC; DISCH_THEN SUBST1_TAC] THEN
-  REWRITE_TAC[GSYM REAL_OF_NUM_ADD] THEN
-  SUBGOAL_THEN `~(&n + &2 + &k = &0)` MP_TAC THENL
-   [REAL_ARITH_TAC; CONV_TAC REAL_FIELD]);;
+  ("@binding:Examples/apery.ml:821:4:SS_SNSK:0", {miz|!n k. (k < n
+==> ss (n + 1) (k + 1) =
+    (-- &n + &k) / (&n + &2 + &k) * ss n k +
+    ss (n + 1) k +
+    (&n - &k) / (&n + &2 + &k) * ss n (k + 1))
+proof
+  let n k be num;
+  assume k < n [hyp];
+  1 <= k + 1 /\ k + 1 <= n [first] by ASM_ARITH_TAC, hyp;
+  d_term (n + 1) (k + 1) =
+  (&n + &1 - &(k + 1)) / (&n + &1 + &(k + 1)) * d_term n (k + 1)
+  ==> ss (n + 1) k + d_term (n + 1) (k + 1) =
+      (-- &n + &k) / (&n + &2 + &k) * ss n k +
+      ss (n + 1) k +
+      (&n - &k) / (&n + &2 + &k) * (ss n k + d_term n (k + 1)) [second]
+  proof
+    ~(&n + &2 + &k = &0) [first2] by REAL_ARITH_TAC, hyp;
+    ~(&n + &2 + &k = &0)
+    ==> ss (n + 1) k +
+        (&n + &1 - (&k + &1)) / (&n + &1 + &k + &1) * d_term n (k + 1) =
+        (-- &n + &k) / (&n + &2 + &k) * ss n k +
+        ss (n + 1) k +
+        (&n - &k) / (&n + &2 + &k) * (ss n k + d_term n (k + 1)) [second2] by CONV_TAC REAL_FIELD, hyp;
+    ss (n + 1) k +
+    (&n + &1 - (&k + &1)) / (&n + &1 + &k + &1) * d_term n (k + 1) =
+    (-- &n + &k) / (&n + &2 + &k) * ss n k +
+    ss (n + 1) k +
+    (&n - &k) / (&n + &2 + &k) * (ss n k + d_term n (k + 1)) [sufficient4] by SUBGOAL_THEN `~(&n + &2 + &k = &0)` MP_TAC, hyp, first2, second2;
+    ss (n + 1) k +
+    (&n + &1 - &(k + 1)) / (&n + &1 + &(k + 1)) * d_term n (k + 1) =
+    (-- &n + &k) / (&n + &2 + &k) * ss n k +
+    ss (n + 1) k +
+    (&n - &k) / (&n + &2 + &k) * (ss n k + d_term n (k + 1)) [sufficient3] by REWRITE_TAC [GSYM REAL_OF_NUM_ADD], sufficient4;
+  qed by DISCH_THEN SUBST1_TAC, hyp, sufficient3;
+  (1 <= k + 1 /\ k + 1 <= n
+   ==> d_term (n + 1) (k + 1) =
+       (&n + &1 - &(k + 1)) / (&n + &1 + &(k + 1)) * d_term n (k + 1))
+  ==> ss (n + 1) k + d_term (n + 1) (k + 1) =
+      (-- &n + &k) / (&n + &2 + &k) * ss n k +
+      ss (n + 1) k +
+      (&n - &k) / (&n + &2 + &k) * (ss n k + d_term n (k + 1)) [sufficient2] by ANTS_TAC, hyp, first, second;
+  ss (n + 1) k + d_term (n + 1) (k + 1) =
+  (-- &n + &k) / (&n + &2 + &k) * ss n k +
+  ss (n + 1) k +
+  (&n - &k) / (&n + &2 + &k) * (ss n k + d_term n (k + 1)) [sufficient] by MP_TAC (SPECL [`n:num`; `k+1`] D_STEP_N), hyp, sufficient2;
+qed by REWRITE_TAC [SS_DIFF_K], sufficient;
+|miz}));;
 
-let BB_AS_AAZZ_WW = prove
+let BB_AS_AAZZ_WW = Miz3_inline.prove
  (`!n. bb n = aa n * zz n + ww n`,
-  GEN_TAC THEN REWRITE_TAC[BB_ALT; ww; aa] THEN
-  REWRITE_TAC[GSYM SUM_RMUL; GSYM SUM_ADD_NUMSEG] THEN
-  MATCH_MP_TAC SUM_EQ_NUMSEG THEN X_GEN_TAC `k:num` THEN STRIP_TAC THEN
-  REWRITE_TAC[cc; ss; REAL_ADD_LDISTRIB] THEN
-  BINOP_TAC THENL [REAL_ARITH_TAC; ALL_TAC] THEN
-  REWRITE_TAC[GSYM SUM_LMUL] THEN
-  MATCH_MP_TAC SUM_EQ_NUMSEG THEN X_GEN_TAC `m:num` THEN STRIP_TAC THEN
-  REWRITE_TAC[] THEN REAL_ARITH_TAC);;
+  ("@binding:Examples/apery.ml:833:4:BB_AS_AAZZ_WW:0", {miz|forall n. bb n = aa n * zz n + ww n
+proof
+  let n be num;
+  now [sufficient4]
+    let k be num;
+    thus 0 <= k /\ k <= n
+    ==> (\k.
+             &(binom (n + k,k)) pow 2 *
+             &(binom (n,k)) pow 2 *
+             (zz n +
+              sum (1..k)
+              (\m.
+                   -- &1 pow (m - 1) /
+                   (&2 * &m pow 3 * &(binom (n + m,m)) * &(binom (n,m))))))
+        k =
+        (\i. cc n i * zz n + cc n i * ss n i) k
+    proof
+      assume 0 <= k /\ k <= n [hyp];
+      &(binom (n + k,k)) pow 2 * &(binom (n,k)) pow 2 * zz n =
+      (&(binom (n + k,k)) pow 2 * &(binom (n,k)) pow 2) * zz n [first] by REAL_ARITH_TAC, hyp;
+      &(binom (n + k,k)) pow 2 *
+      &(binom (n,k)) pow 2 *
+      sum (1..k)
+      (\m.
+           -- &1 pow (m - 1) /
+           (&2 * &m pow 3 * &(binom (n + m,m)) * &(binom (n,m)))) =
+      (&(binom (n + k,k)) pow 2 * &(binom (n,k)) pow 2) *
+      sum (1..k)
+      (\m.
+           -- &1 pow (m - 1) /
+           (&2 * &m pow 3 * &(binom (n + m,m)) * &(binom (n,m)))) [second]
+      proof
+        now [sufficient8]
+          let m be num;
+          thus 1 <= m /\ m <= k
+          ==> (\x.
+                   &(binom (n + k,k)) pow 2 *
+                   &(binom (n,k)) pow 2 *
+                   -- &1 pow (x - 1) /
+                   (&2 * &x pow 3 * &(binom (n + x,x)) * &(binom (n,x))))
+              m =
+              (\x.
+                   (&(binom (n + k,k)) pow 2 * &(binom (n,k)) pow 2) *
+                   -- &1 pow (x - 1) /
+                   (&2 * &x pow 3 * &(binom (n + x,x)) * &(binom (n,x))))
+              m
+          proof
+            assume 1 <= m /\ m <= k [hyp2];
+          qed by (REWRITE_TAC [] THEN REAL_ARITH_TAC), hyp, hyp2;
+        end;
+        forall i.
+            1 <= i /\ i <= k
+            ==> (\x.
+                     &(binom (n + k,k)) pow 2 *
+                     &(binom (n,k)) pow 2 *
+                     -- &1 pow (x - 1) /
+                     (&2 * &x pow 3 * &(binom (n + x,x)) * &(binom (n,x))))
+                i =
+                (\x.
+                     (&(binom (n + k,k)) pow 2 * &(binom (n,k)) pow 2) *
+                     -- &1 pow (x - 1) /
+                     (&2 * &x pow 3 * &(binom (n + x,x)) * &(binom (n,x))))
+                i [sufficient7] by X_GEN_TAC `m:num`, hyp, sufficient8;
+        sum (1..k)
+        (\x.
+             &(binom (n + k,k)) pow 2 *
+             &(binom (n,k)) pow 2 *
+             -- &1 pow (x - 1) /
+             (&2 * &x pow 3 * &(binom (n + x,x)) * &(binom (n,x)))) =
+        sum (1..k)
+        (\x.
+             (&(binom (n + k,k)) pow 2 * &(binom (n,k)) pow 2) *
+             -- &1 pow (x - 1) /
+             (&2 * &x pow 3 * &(binom (n + x,x)) * &(binom (n,x)))) [sufficient6] by MATCH_MP_TAC SUM_EQ_NUMSEG, sufficient7;
+      qed by REWRITE_TAC [GSYM SUM_LMUL], sufficient6;
+      &(binom (n + k,k)) pow 2 * &(binom (n,k)) pow 2 * zz n +
+      &(binom (n + k,k)) pow 2 *
+      &(binom (n,k)) pow 2 *
+      sum (1..k)
+      (\m.
+           -- &1 pow (m - 1) /
+           (&2 * &m pow 3 * &(binom (n + m,m)) * &(binom (n,m)))) =
+      (&(binom (n + k,k)) pow 2 * &(binom (n,k)) pow 2) * zz n +
+      (&(binom (n + k,k)) pow 2 * &(binom (n,k)) pow 2) *
+      sum (1..k)
+      (\m.
+           -- &1 pow (m - 1) /
+           (&2 * &m pow 3 * &(binom (n + m,m)) * &(binom (n,m)))) [sufficient5] by BINOP_TAC, hyp, first, second;
+    qed by REWRITE_TAC [cc; ss; REAL_ADD_LDISTRIB], sufficient5;
+  end;
+  forall i.
+      0 <= i /\ i <= n
+      ==> (\k.
+               &(binom (n + k,k)) pow 2 *
+               &(binom (n,k)) pow 2 *
+               (zz n +
+                sum (1..k)
+                (\m.
+                     -- &1 pow (m - 1) /
+                     (&2 *
+                      &m pow 3 *
+                      &(binom (n + m,m)) *
+                      &(binom (n,m))))))
+          i =
+          (\i. cc n i * zz n + cc n i * ss n i) i [sufficient3] by X_GEN_TAC `k:num`, sufficient4;
+  sum (0..n)
+  (\k.
+       &(binom (n + k,k)) pow 2 *
+       &(binom (n,k)) pow 2 *
+       (zz n +
+        sum (1..k)
+        (\m.
+             -- &1 pow (m - 1) /
+             (&2 * &m pow 3 * &(binom (n + m,m)) * &(binom (n,m)))))) =
+  sum (0..n) (\i. cc n i * zz n + cc n i * ss n i) [sufficient2] by MATCH_MP_TAC SUM_EQ_NUMSEG, sufficient3;
+  sum (0..n)
+  (\k.
+       &(binom (n + k,k)) pow 2 *
+       &(binom (n,k)) pow 2 *
+       (zz n +
+        sum (1..k)
+        (\m.
+             -- &1 pow (m - 1) /
+             (&2 * &m pow 3 * &(binom (n + m,m)) * &(binom (n,m)))))) =
+  sum (0..n) (\k. cc n k) * zz n + sum (0..n) (\k. cc n k * ss n k) [sufficient] by REWRITE_TAC [GSYM SUM_RMUL; GSYM SUM_ADD_NUMSEG], sufficient2;
+qed by REWRITE_TAC [BB_ALT; ww; aa], sufficient;
+|miz}));;
 
-let ZZ_STEP = prove
+let ZZ_STEP = Miz3_inline.prove
  (`!n. zz(n + 1) = zz n + &1 / &(n + 1) pow 3`,
-  GEN_TAC THEN REWRITE_TAC[zz] THEN
-  SUBGOAL_THEN `n + 1 = SUC n` SUBST1_TAC THENL [ARITH_TAC; ALL_TAC] THEN
-  SIMP_TAC[SUM_CLAUSES_NUMSEG; ARITH_RULE `1 <= SUC n`] THEN REWRITE_TAC[ADD1]);;
+  ("@binding:Examples/apery.ml:844:4:ZZ_STEP:0", {miz|forall n. zz (n + 1) = zz n + &1 / &(n + 1) pow 3
+proof
+  let n be num;
+  n + 1 = SUC n [first] by ARITH_TAC;
+  sum (1..SUC n) (\k. &1 / &k pow 3) =
+  sum (1..n) (\k. &1 / &k pow 3) + &1 / &(SUC n) pow 3 [second] by SIMP_TAC [SUM_CLAUSES_NUMSEG; ARITH_RULE `1 <= SUC n`];
+  sum (1..n + 1) (\k. &1 / &k pow 3) =
+  sum (1..n) (\k. &1 / &k pow 3) + &1 / &(n + 1) pow 3 [sufficient] by SUBGOAL_THEN `n + 1 = SUC n` SUBST1_TAC, first, second;
+qed by REWRITE_TAC [zz], sufficient;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* The b-recurrence via the Apery operator factorisation P_flat = M o L.     *)
@@ -903,56 +4922,819 @@ let m2c = new_definition
           (&12 * &n pow 4 + &96 * &n pow 3 + &283 * &n pow 2 + &364 * &n + &173)`;;
 
 (* P_flat = M o L : a pure polynomial operator identity. *)
-let MOL_FACTOR = prove
+let MOL_FACTOR = Miz3_inline.prove
  (`!f n. pflat f n = m0c n * lop f n + m1c n * lop f (n+1) + m2c n * lop f (n+2)`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[pflat; lop; m0c; m1c; m2c] THEN
-  REWRITE_TAC[ARITH_RULE `(n+1)+2 = n+3`; ARITH_RULE `(n+1)+1 = n+2`;
-              ARITH_RULE `(n+2)+2 = n+4`; ARITH_RULE `(n+2)+1 = n+3`;
-              GSYM REAL_OF_NUM_ADD] THEN
-  CONV_TAC REAL_RING);;
+  ("@binding:Examples/apery.ml:906:4:MOL_FACTOR:0", {miz|forall f n.
+    pflat f n =
+    m0c n * lop f n + m1c n * lop f (n + 1) + m2c n * lop f (n + 2)
+proof
+  let f be num->real;
+  let n be num;
+  (&2 * &n + &7) *
+  (&928 +
+   &1266 * &n +
+   &643 * &n pow 2 +
+   &144 * &n pow 3 +
+   &12 * &n pow 4) *
+  (&n + &1) pow 6 *
+  f n +
+  (-- &1 *
+   (&2 * &n + &3) *
+   (&2 * &n + &7) *
+   (&408 * &n pow 9 +
+    &7956 * &n pow 8 +
+    &68086 * &n pow 7 +
+    &336284 * &n pow 6 +
+    &1058890 * &n pow 5 +
+    &2209767 * &n pow 4 +
+    &3063206 * &n pow 3 +
+    &2724789 * &n pow 2 +
+    &1413006 * &n +
+    &325664)) *
+  f (n + 1) +
+  (&2 * &n + &5) *
+  (&13896 * &n pow 10 +
+   &347400 * &n pow 9 +
+   &3868998 * &n pow 8 +
+   &25269960 * &n pow 7 +
+   &107159724 * &n pow 6 +
+   &308199360 * &n pow 5 +
+   &608681313 * &n pow 4 +
+   &814935630 * &n pow 3 +
+   &707785777 * &n pow 2 +
+   &360083510 * &n +
+   &81495208) *
+  f (n + 2) +
+  (-- &1 *
+   (&2 * &n + &3) *
+   (&2 * &n + &7) *
+   (&408 * &n pow 9 +
+    &10404 * &n pow 8 +
+    &117046 * &n pow 7 +
+    &761526 * &n pow 6 +
+    &3153520 * &n pow 5 +
+    &8607233 * &n pow 4 +
+    &15461616 * &n pow 3 +
+    &17602001 * &n pow 2 +
+    &11509566 * &n +
+    &3291016)) *
+  f (n + 3) +
+  (&2 * &n + &3) *
+  (&12 * &n pow 4 + &96 * &n pow 3 + &283 * &n pow 2 + &364 * &n + &173) *
+  (&n + &4) pow 6 *
+  f (n + 4) =
+  ((&n + &1) pow 3 *
+   (&2 * &n + &7) *
+   (&12 * &n pow 4 +
+    &144 * &n pow 3 +
+    &643 * &n pow 2 +
+    &1266 * &n +
+    &928)) *
+  ((&n + &2) pow 3 * f (n + 2) -
+   (&2 * &n + &3) * (&17 * &n pow 2 + &51 * &n + &39) * f (n + 1) +
+   (&n + &1) pow 3 * f n) +
+  (-- &1 *
+   (&2 * &n + &3) *
+   (&2 * &n + &7) *
+   (&204 * &n pow 6 +
+    &3060 * &n pow 5 +
+    &18743 * &n pow 4 +
+    &59930 * &n pow 3 +
+    &105413 * &n pow 2 +
+    &96690 * &n +
+    &36184)) *
+  (((&n + &1) + &2) pow 3 * f (n + 3) -
+   (&2 * (&n + &1) + &3) *
+   (&17 * (&n + &1) pow 2 + &51 * (&n + &1) + &39) *
+   f (n + 2) +
+   ((&n + &1) + &1) pow 3 * f (n + 1)) +
+  ((&n + &4) pow 3 *
+   (&2 * &n + &3) *
+   (&12 * &n pow 4 + &96 * &n pow 3 + &283 * &n pow 2 + &364 * &n + &173)) *
+  (((&n + &2) + &2) pow 3 * f (n + 4) -
+   (&2 * (&n + &2) + &3) *
+   (&17 * (&n + &2) pow 2 + &51 * (&n + &2) + &39) *
+   f (n + 3) +
+   ((&n + &2) + &1) pow 3 * f (n + 2)) [sufficient2] by CONV_TAC REAL_RING;
+  (&2 * &n + &7) *
+  (&928 +
+   &1266 * &n +
+   &643 * &n pow 2 +
+   &144 * &n pow 3 +
+   &12 * &n pow 4) *
+  (&n + &1) pow 6 *
+  f n +
+  (-- &1 *
+   (&2 * &n + &3) *
+   (&2 * &n + &7) *
+   (&408 * &n pow 9 +
+    &7956 * &n pow 8 +
+    &68086 * &n pow 7 +
+    &336284 * &n pow 6 +
+    &1058890 * &n pow 5 +
+    &2209767 * &n pow 4 +
+    &3063206 * &n pow 3 +
+    &2724789 * &n pow 2 +
+    &1413006 * &n +
+    &325664)) *
+  f (n + 1) +
+  (&2 * &n + &5) *
+  (&13896 * &n pow 10 +
+   &347400 * &n pow 9 +
+   &3868998 * &n pow 8 +
+   &25269960 * &n pow 7 +
+   &107159724 * &n pow 6 +
+   &308199360 * &n pow 5 +
+   &608681313 * &n pow 4 +
+   &814935630 * &n pow 3 +
+   &707785777 * &n pow 2 +
+   &360083510 * &n +
+   &81495208) *
+  f (n + 2) +
+  (-- &1 *
+   (&2 * &n + &3) *
+   (&2 * &n + &7) *
+   (&408 * &n pow 9 +
+    &10404 * &n pow 8 +
+    &117046 * &n pow 7 +
+    &761526 * &n pow 6 +
+    &3153520 * &n pow 5 +
+    &8607233 * &n pow 4 +
+    &15461616 * &n pow 3 +
+    &17602001 * &n pow 2 +
+    &11509566 * &n +
+    &3291016)) *
+  f (n + 3) +
+  (&2 * &n + &3) *
+  (&12 * &n pow 4 + &96 * &n pow 3 + &283 * &n pow 2 + &364 * &n + &173) *
+  (&n + &4) pow 6 *
+  f (n + 4) =
+  ((&n + &1) pow 3 *
+   (&2 * &n + &7) *
+   (&12 * &n pow 4 +
+    &144 * &n pow 3 +
+    &643 * &n pow 2 +
+    &1266 * &n +
+    &928)) *
+  ((&n + &2) pow 3 * f (n + 2) -
+   (&2 * &n + &3) * (&17 * &n pow 2 + &51 * &n + &39) * f (n + 1) +
+   (&n + &1) pow 3 * f n) +
+  (-- &1 *
+   (&2 * &n + &3) *
+   (&2 * &n + &7) *
+   (&204 * &n pow 6 +
+    &3060 * &n pow 5 +
+    &18743 * &n pow 4 +
+    &59930 * &n pow 3 +
+    &105413 * &n pow 2 +
+    &96690 * &n +
+    &36184)) *
+  ((&(n + 1) + &2) pow 3 * f ((n + 1) + 2) -
+   (&2 * &(n + 1) + &3) *
+   (&17 * &(n + 1) pow 2 + &51 * &(n + 1) + &39) *
+   f ((n + 1) + 1) +
+   (&(n + 1) + &1) pow 3 * f (n + 1)) +
+  ((&n + &4) pow 3 *
+   (&2 * &n + &3) *
+   (&12 * &n pow 4 + &96 * &n pow 3 + &283 * &n pow 2 + &364 * &n + &173)) *
+  ((&(n + 2) + &2) pow 3 * f ((n + 2) + 2) -
+   (&2 * &(n + 2) + &3) *
+   (&17 * &(n + 2) pow 2 + &51 * &(n + 2) + &39) *
+   f ((n + 2) + 1) +
+   (&(n + 2) + &1) pow 3 * f (n + 2)) [sufficient] by REWRITE_TAC
+    [ARITH_RULE `(n+1)+2 = n+3`;
+    ARITH_RULE `(n+1)+1 = n+2`;
+    ARITH_RULE `(n+2)+2 = n+4`;
+    ARITH_RULE `(n+2)+1 = n+3`;
+    GSYM REAL_OF_NUM_ADD], sufficient2;
+qed by REWRITE_TAC [pflat; lop; m0c; m1c; m2c], sufficient;
+|miz}));;
 
-let M2C_NONZERO = prove
+let M2C_NONZERO = Miz3_inline.prove
  (`!n. ~(m2c n = &0)`,
-  GEN_TAC THEN REWRITE_TAC[m2c; REAL_ENTIRE; DE_MORGAN_THM] THEN
-  REPEAT CONJ_TAC THEN MATCH_MP_TAC(REAL_ARITH `&0 < x ==> ~(x = &0)`) THENL
-   [MATCH_MP_TAC REAL_POW_LT THEN REAL_ARITH_TAC;
-    REAL_ARITH_TAC;
-    MATCH_MP_TAC(REAL_ARITH
-     `&0 <= &12 * x pow 4 /\ &0 <= &96 * x pow 3 /\ &0 <= &283 * x pow 2 /\ &0 <= &364 * x
-      ==> &0 < &12 * x pow 4 + &96 * x pow 3 + &283 * x pow 2 + &364 * x + &173`) THEN
-    REPEAT CONJ_TAC THEN MATCH_MP_TAC REAL_LE_MUL THEN
-    REWRITE_TAC[REAL_POS] THEN SIMP_TAC[REAL_POW_LE; REAL_POS]]);;
+  ("@binding:Examples/apery.ml:914:4:M2C_NONZERO:0", {miz|forall n. ~(m2c n = &0)
+proof
+  let n be num;
+  ~((&n + &4) pow 3 = &0) [branch]
+  proof
+    &0 < &n + &4 [sufficient3] by REAL_ARITH_TAC;
+    &0 < (&n + &4) pow 3 [sufficient2] by MATCH_MP_TAC REAL_POW_LT, sufficient3;
+  qed by MATCH_MP_TAC (REAL_ARITH `&0 < x ==> ~(x = &0)`), sufficient2;
+  ~(&2 * &n + &3 = &0) [branch2]
+  proof
+    &0 < &2 * &n + &3 [sufficient4] by REAL_ARITH_TAC;
+  qed by MATCH_MP_TAC (REAL_ARITH `&0 < x ==> ~(x = &0)`), sufficient4;
+  ~(&12 * &n pow 4 + &96 * &n pow 3 + &283 * &n pow 2 + &364 * &n + &173 =
+    &0) [branch3]
+  proof
+    &0 <= &12 * &n pow 4 [branch4]
+    proof
+      &0 <= &12 /\ &0 <= &n pow 4 [sufficient7] by (REWRITE_TAC [REAL_POS] THEN SIMP_TAC [REAL_POW_LE; REAL_POS]);
+    qed by MATCH_MP_TAC REAL_LE_MUL, sufficient7;
+    &0 <= &96 * &n pow 3 [branch5]
+    proof
+      &0 <= &96 /\ &0 <= &n pow 3 [sufficient8] by (REWRITE_TAC [REAL_POS] THEN SIMP_TAC [REAL_POW_LE; REAL_POS]);
+    qed by MATCH_MP_TAC REAL_LE_MUL, sufficient8;
+    &0 <= &283 * &n pow 2 [branch6]
+    proof
+      &0 <= &283 /\ &0 <= &n pow 2 [sufficient9] by (REWRITE_TAC [REAL_POS] THEN SIMP_TAC [REAL_POW_LE; REAL_POS]);
+    qed by MATCH_MP_TAC REAL_LE_MUL, sufficient9;
+    &0 <= &364 * &n [branch7]
+    proof
+      &0 <= &364 /\ &0 <= &n [sufficient10] by REWRITE_TAC [REAL_POS];
+    qed by MATCH_MP_TAC REAL_LE_MUL, sufficient10;
+    &0 <= &12 * &n pow 4 /\
+    &0 <= &96 * &n pow 3 /\
+    &0 <= &283 * &n pow 2 /\
+    &0 <= &364 * &n [sufficient6] by REPEAT CONJ_TAC, branch4, branch5, branch6, branch7;
+    &0 <
+    &12 * &n pow 4 + &96 * &n pow 3 + &283 * &n pow 2 + &364 * &n + &173 [sufficient5] by MATCH_MP_TAC
+      (REAL_ARITH
+         `&0 <= &12 * x pow 4 /\ &0 <= &96 * x pow 3 /\ &0 <= &283 * x pow 2 /\ &0 <= &364 * x
+          ==> &0 < &12 * x pow 4 + &96 * x pow 3 + &283 * x pow 2 + &364 * x + &173`), sufficient6;
+  qed by MATCH_MP_TAC (REAL_ARITH `&0 < x ==> ~(x = &0)`), sufficient5;
+  ~((&n + &4) pow 3 = &0) /\
+  ~(&2 * &n + &3 = &0) /\
+  ~(&12 * &n pow 4 + &96 * &n pow 3 + &283 * &n pow 2 + &364 * &n + &173 =
+    &0) [sufficient] by REPEAT CONJ_TAC, branch, branch2, branch3;
+qed by REWRITE_TAC [m2c; REAL_ENTIRE; DE_MORGAN_THM], sufficient;
+|miz}));;
 
 (* A sequence killed by M and zero at 0 and 1 vanishes, since m2c is never *)
 (* zero. *)
-let M_KERNEL_TRIVIAL = prove
+let M_KERNEL_TRIVIAL = Miz3_inline.prove
  (`!g:num->real. (!n. m0c n * g n + m1c n * g(n+1) + m2c n * g(n+2) = &0) /\
        g 0 = &0 /\ g 1 = &0
        ==> !n. g n = &0`,
-  GEN_TAC THEN DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC STRIP_ASSUME_TAC) THEN
-  MATCH_MP_TAC num_WF THEN X_GEN_TAC `n:num` THEN DISCH_TAC THEN
-  ASM_CASES_TAC `n = 0` THEN ASM_REWRITE_TAC[] THEN
-  ASM_CASES_TAC `n = 1` THEN ASM_REWRITE_TAC[] THEN
-  SUBGOAL_THEN `g (n - 2):real = &0 /\ g (n - 1):real = &0` STRIP_ASSUME_TAC THENL
-   [CONJ_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_ARITH_TAC; ALL_TAC] THEN
-  FIRST_X_ASSUM(fun th ->
-    if can (fun () -> find_term (fun t ->
-       (try fst(dest_const(fst(strip_comb t)))="m0c" with _ -> false)) (concl th)) ()
-    then MP_TAC(SPEC `n - 2` th) else fail()) THEN
-  SUBGOAL_THEN `n - 2 + 1 = n - 1 /\ n - 2 + 2 = n` (fun th -> REWRITE_TAC[th]) THENL
-   [ASM_ARITH_TAC; ALL_TAC] THEN
-  ASM_REWRITE_TAC[REAL_MUL_RZERO; REAL_ADD_LID; REAL_ADD_RID] THEN
-  REWRITE_TAC[REAL_ENTIRE; M2C_NONZERO]);;
+  ("@binding:Examples/apery.ml:928:4:M_KERNEL_TRIVIAL:0", {miz|!g. ((forall n. m0c n * g n + m1c n * g (n + 1) + m2c n * g (n + 2) = &0) /\
+g 0 = &0 /\
+g 1 = &0
+==> (forall n. g n = &0))
+proof
+  let g be num->real;
+  assume (forall n. m0c n * g n + m1c n * g (n + 1) + m2c n * g (n + 2) = &0) /\
+  g 0 = &0 /\
+  g 1 = &0 [hyp];
+  forall n. m0c n * g n + m1c n * g (n + 1) + m2c n * g (n + 2) = &0 [part] by MESON_TAC, hyp;
+  g 0 = &0 [part2] by MESON_TAC, hyp;
+  g 1 = &0 [part3] by MESON_TAC, hyp;
+  forall n. (forall m. m < n ==> g m = &0) ==> g n = &0 [sufficient]
+  proof
+    let n be num;
+    assume forall m. m < n ==> g m = &0 [hyp2];
+    cases;
+    suppose n = 0 [case_hyp];
+    qed by ASM_REWRITE_TAC [], part2, case_hyp;
+    suppose ~(n = 0) [case_hyp2];
+      cases;
+      suppose n = 1 [case_hyp3];
+      qed by ASM_REWRITE_TAC [], part, part2, part3, hyp2, case_hyp2, case_hyp3;
+      suppose ~(n = 1) [case_hyp4];
+        g (n - 2) = &0 /\ g (n - 1) = &0 [first]
+        proof
+          thus g (n - 2) = &0
+          proof
+            n - 2 < n [sufficient3] by ASM_ARITH_TAC, case_hyp2;
+          qed by FIRST_X_ASSUM MATCH_MP_TAC, part, part2, part3, hyp2, case_hyp2, case_hyp4, sufficient3;
+          thus g (n - 1) = &0
+          proof
+            n - 1 < n [sufficient2] by ASM_ARITH_TAC, case_hyp2;
+          qed by FIRST_X_ASSUM MATCH_MP_TAC, part, part2, part3, hyp2, case_hyp2, case_hyp4, sufficient2;
+        end;
+        now [second]
+          assume g (n - 2) = &0 [hyp3];
+          assume g (n - 1) = &0 [hyp4];
+          thus g n = &0
+          proof
+            n - 2 + 1 = n - 1 /\ n - 2 + 2 = n [first2] by ASM_ARITH_TAC, part2, part3, hyp2, case_hyp2, case_hyp4, hyp3, hyp4;
+            m0c (n - 2) * g (n - 2) + m1c (n - 2) * g (n - 1) + m2c (n - 2) * g n =
+            &0
+            ==> g n = &0 [second2] by (ASM_REWRITE_TAC [REAL_MUL_RZERO; REAL_ADD_LID; REAL_ADD_RID] THEN REWRITE_TAC [REAL_ENTIRE; M2C_NONZERO]), part2, part3, hyp2, case_hyp2, case_hyp4, hyp3, hyp4;
+            m0c (n - 2) * g (n - 2) +
+            m1c (n - 2) * g (n - 2 + 1) +
+            m2c (n - 2) * g (n - 2 + 2) =
+            &0
+            ==> g n = &0 [sufficient4] by SUBGOAL_THEN `n - 2 + 1 = n - 1 /\ n - 2 + 2 = n`
+              (fun th -> REWRITE_TAC [th]), part2, part3, hyp2, case_hyp2, case_hyp4, hyp3, hyp4, first2, second2;
+          qed by FIRST_X_ASSUM
+            (fun th ->
+               if
+                 can
+                   (fun () ->
+                      find_term
+                        (fun t ->
+                           try (fst (dest_const (fst (strip_comb t)))) = "m0c"
+                           with | _ -> false) (concl th)) ()
+               then MP_TAC (SPEC `n - 2` th)
+               else fail ()), part, part2, part3, hyp2, case_hyp2, case_hyp4, hyp3, hyp4, sufficient4;
+        end;
+      qed by SUBGOAL_THEN `g (n - 2):real = &0 /\ g (n - 1):real = &0`
+        STRIP_ASSUME_TAC, part, part2, part3, hyp2, case_hyp2, case_hyp4, first, second;
+    end;
+  end;
+qed by MATCH_MP_TAC num_WF, sufficient;
+|miz}));;
 
 (* Base cases: L bb vanishes at 0 and 1 (finite evaluation of bb 0..3). *)
-let LOP_BB_0 = prove
+let LOP_BB_0 = Miz3_inline.prove
  (`lop bb 0 = &0`,
-  REWRITE_TAC[lop] THEN CONV_TAC NUM_REDUCE_CONV THEN
-  REWRITE_TAC[bb; aa; cc; zz; GSYM ADD1] THEN
-  REWRITE_TAC[num_CONV `2`; num_CONV `1`; SUM_CLAUSES_NUMSEG] THEN
-  CONV_TAC NUM_REDUCE_CONV THEN
-  REWRITE_TAC[num_CONV `2`; num_CONV `1`; BINOM] THEN
-  CONV_TAC NUM_REDUCE_CONV THEN CONV_TAC REAL_RAT_REDUCE_CONV);;
+  ("@binding:Examples/apery.ml:948:4:LOP_BB_0:0", {miz|lop bb 0 = &0
+proof
+  (&0 + &(SUC (SUC 0))) pow 3 *
+  (((&(if 0 <= SUC (SUC 0)
+       then FACT (SUC (SUC 0)) DIV (FACT (SUC (SUC 0) - 0) * FACT 0)
+       else 0) pow
+     SUC (SUC 0) *
+     &(if 0 <= SUC (SUC 0)
+       then FACT (SUC (SUC 0)) DIV (FACT (SUC (SUC 0) - 0) * FACT 0)
+       else 0) pow
+     SUC (SUC 0) +
+     &(if SUC 0 <= 3
+       then FACT 3 DIV (FACT (3 - SUC 0) * FACT (SUC 0))
+       else 0) pow
+     SUC (SUC 0) *
+     &(if SUC 0 <= SUC (SUC 0)
+       then FACT (SUC (SUC 0)) DIV
+            (FACT (SUC (SUC 0) - SUC 0) * FACT (SUC 0))
+       else 0) pow
+     SUC (SUC 0)) +
+    &(if SUC (SUC 0) <= 4
+      then FACT 4 DIV (FACT (4 - SUC (SUC 0)) * FACT (SUC (SUC 0)))
+      else 0) pow
+    SUC (SUC 0) *
+    &(if SUC (SUC 0) <= SUC (SUC 0)
+      then FACT (SUC (SUC 0)) DIV
+           (FACT (SUC (SUC 0) - SUC (SUC 0)) * FACT (SUC (SUC 0)))
+      else 0) pow
+    SUC (SUC 0)) *
+   ((&0 + &(SUC 0) / &(SUC 0) pow 3) + &(SUC 0) / &(SUC (SUC 0)) pow 3) +
+   (&0 +
+    &0 +
+    -- &(SUC 0) pow SUC (SUC 0) /
+    (&(SUC (SUC 0)) *
+     &(SUC 0) pow 3 *
+     &(if SUC 0 <= SUC (SUC 0)
+       then FACT (SUC (SUC 0)) DIV
+            (FACT (SUC (SUC 0) - SUC 0) * FACT (SUC 0))
+       else 0) *
+     &(if SUC 0 <= 3
+       then FACT 3 DIV (FACT (3 - SUC 0) * FACT (SUC 0))
+       else 0)) *
+    &(if SUC 0 <= 3
+      then FACT 3 DIV (FACT (3 - SUC 0) * FACT (SUC 0))
+      else 0) pow
+    SUC (SUC 0) *
+    &(if SUC 0 <= SUC (SUC 0)
+      then FACT (SUC (SUC 0)) DIV
+           (FACT (SUC (SUC 0) - SUC 0) * FACT (SUC 0))
+      else 0) pow
+    SUC (SUC 0)) +
+   (&0 +
+    -- &(SUC 0) pow SUC (SUC 0) /
+    (&(SUC (SUC 0)) *
+     &(SUC 0) pow 3 *
+     &(if SUC 0 <= SUC (SUC 0)
+       then FACT (SUC (SUC 0)) DIV
+            (FACT (SUC (SUC 0) - SUC 0) * FACT (SUC 0))
+       else 0) *
+     &(if SUC 0 <= 3
+       then FACT 3 DIV (FACT (3 - SUC 0) * FACT (SUC 0))
+       else 0)) *
+    &(if SUC (SUC 0) <= 4
+      then FACT 4 DIV (FACT (4 - SUC (SUC 0)) * FACT (SUC (SUC 0)))
+      else 0) pow
+    SUC (SUC 0) *
+    &(if SUC (SUC 0) <= SUC (SUC 0)
+      then FACT (SUC (SUC 0)) DIV
+           (FACT (SUC (SUC 0) - SUC (SUC 0)) * FACT (SUC (SUC 0)))
+      else 0) pow
+    SUC (SUC 0)) +
+   -- &(SUC 0) pow 3 /
+   (&(SUC (SUC 0)) *
+    &(SUC (SUC 0)) pow 3 *
+    &(if SUC (SUC 0) <= SUC (SUC 0)
+      then FACT (SUC (SUC 0)) DIV
+           (FACT (SUC (SUC 0) - SUC (SUC 0)) * FACT (SUC (SUC 0)))
+      else 0) *
+    &(if SUC (SUC 0) <= 4
+      then FACT 4 DIV (FACT (4 - SUC (SUC 0)) * FACT (SUC (SUC 0)))
+      else 0)) *
+   &(if SUC (SUC 0) <= 4
+     then FACT 4 DIV (FACT (4 - SUC (SUC 0)) * FACT (SUC (SUC 0)))
+     else 0) pow
+   SUC (SUC 0) *
+   &(if SUC (SUC 0) <= SUC (SUC 0)
+     then FACT (SUC (SUC 0)) DIV
+          (FACT (SUC (SUC 0) - SUC (SUC 0)) * FACT (SUC (SUC 0)))
+     else 0) pow
+   SUC (SUC 0)) -
+  (&(SUC (SUC 0)) * &0 + &3) *
+  (&17 * &0 pow SUC (SUC 0) + &51 * &0 + &39) *
+  ((&(if 0 <= SUC 0
+      then FACT (SUC 0) DIV (FACT (SUC 0 - 0) * FACT 0)
+      else 0) pow
+    SUC (SUC 0) *
+    &(if 0 <= SUC 0
+      then FACT (SUC 0) DIV (FACT (SUC 0 - 0) * FACT 0)
+      else 0) pow
+    SUC (SUC 0) +
+    &(if SUC 0 <= SUC (SUC 0)
+      then FACT (SUC (SUC 0)) DIV
+           (FACT (SUC (SUC 0) - SUC 0) * FACT (SUC 0))
+      else 0) pow
+    SUC (SUC 0) *
+    &(if SUC 0 <= SUC 0
+      then FACT (SUC 0) DIV (FACT (SUC 0 - SUC 0) * FACT (SUC 0))
+      else 0) pow
+    SUC (SUC 0)) *
+   (&0 + &(SUC 0) / &(SUC 0) pow 3) +
+   &0 +
+   &0 +
+   -- &(SUC 0) pow SUC (SUC 0) /
+   (&(SUC (SUC 0)) *
+    &(SUC 0) pow 3 *
+    &(if SUC 0 <= SUC 0
+      then FACT (SUC 0) DIV (FACT (SUC 0 - SUC 0) * FACT (SUC 0))
+      else 0) *
+    &(if SUC 0 <= SUC (SUC 0)
+      then FACT (SUC (SUC 0)) DIV
+           (FACT (SUC (SUC 0) - SUC 0) * FACT (SUC 0))
+      else 0)) *
+   &(if SUC 0 <= SUC (SUC 0)
+     then FACT (SUC (SUC 0)) DIV
+          (FACT (SUC (SUC 0) - SUC 0) * FACT (SUC 0))
+     else 0) pow
+   SUC (SUC 0) *
+   &(if SUC 0 <= SUC 0
+     then FACT (SUC 0) DIV (FACT (SUC 0 - SUC 0) * FACT (SUC 0))
+     else 0) pow
+   SUC (SUC 0)) +
+  (&0 + &(SUC 0)) pow 3 *
+  ((&(if 0 <= 0 then FACT 0 DIV (FACT (0 - 0) * FACT 0) else 0) pow
+    SUC (SUC 0) *
+    &(if 0 <= 0 then FACT 0 DIV (FACT (0 - 0) * FACT 0) else 0) pow
+    SUC (SUC 0)) *
+   &0 +
+   &0) =
+  &0 [sufficient6] by (CONV_TAC NUM_REDUCE_CONV THEN CONV_TAC REAL_RAT_REDUCE_CONV);
+  (&0 + &2) pow 3 *
+  (((&(binom (2,0)) pow 2 * &(binom (2,0)) pow 2 +
+     &(binom (3,1)) pow 2 * &(binom (2,1)) pow 2) +
+    &(binom (4,2)) pow 2 * &(binom (2,2)) pow 2) *
+   ((&0 + &1 / &1 pow 3) + &1 / &2 pow 3) +
+   (&0 +
+    &0 +
+    -- &1 pow 2 / (&2 * &1 pow 3 * &(binom (2,1)) * &(binom (3,1))) *
+    &(binom (3,1)) pow 2 *
+    &(binom (2,1)) pow 2) +
+   (&0 +
+    -- &1 pow 2 / (&2 * &1 pow 3 * &(binom (2,1)) * &(binom (3,1))) *
+    &(binom (4,2)) pow 2 *
+    &(binom (2,2)) pow 2) +
+   -- &1 pow 3 / (&2 * &2 pow 3 * &(binom (2,2)) * &(binom (4,2))) *
+   &(binom (4,2)) pow 2 *
+   &(binom (2,2)) pow 2) -
+  (&2 * &0 + &3) *
+  (&17 * &0 pow 2 + &51 * &0 + &39) *
+  ((&(binom (1,0)) pow 2 * &(binom (1,0)) pow 2 +
+    &(binom (2,1)) pow 2 * &(binom (1,1)) pow 2) *
+   (&0 + &1 / &1 pow 3) +
+   &0 +
+   &0 +
+   -- &1 pow 2 / (&2 * &1 pow 3 * &(binom (1,1)) * &(binom (2,1))) *
+   &(binom (2,1)) pow 2 *
+   &(binom (1,1)) pow 2) +
+  (&0 + &1) pow 3 *
+  ((&(binom (0,0)) pow 2 * &(binom (0,0)) pow 2) * &0 + &0) =
+  &0 [sufficient5] by REWRITE_TAC [num_CONV `2`; num_CONV `1`; BINOM], sufficient6;
+  (&0 + &(SUC (SUC 0))) pow 3 *
+  ((if 0 <= SUC (SUC 0)
+    then (if 0 <= SUC 0
+          then &(binom (SUC (SUC 0) + 0,0)) pow SUC (SUC 0) *
+               &(binom (SUC (SUC 0),0)) pow SUC (SUC 0) +
+               &(binom (SUC (SUC 0) + SUC 0,SUC 0)) pow SUC (SUC 0) *
+               &(binom (SUC (SUC 0),SUC 0)) pow SUC (SUC 0)
+          else &(binom (SUC (SUC 0) + 0,0)) pow SUC (SUC 0) *
+               &(binom (SUC (SUC 0),0)) pow SUC (SUC 0)) +
+         &(binom (SUC (SUC 0) + SUC (SUC 0),SUC (SUC 0))) pow SUC (SUC 0) *
+         &(binom (SUC (SUC 0),SUC (SUC 0))) pow SUC (SUC 0)
+    else if 0 <= SUC 0
+         then &(binom (SUC (SUC 0) + 0,0)) pow SUC (SUC 0) *
+              &(binom (SUC (SUC 0),0)) pow SUC (SUC 0) +
+              &(binom (SUC (SUC 0) + SUC 0,SUC 0)) pow SUC (SUC 0) *
+              &(binom (SUC (SUC 0),SUC 0)) pow SUC (SUC 0)
+         else &(binom (SUC (SUC 0) + 0,0)) pow SUC (SUC 0) *
+              &(binom (SUC (SUC 0),0)) pow SUC (SUC 0)) *
+   (if SUC 0 <= SUC (SUC 0)
+    then (if SUC 0 <= SUC 0
+          then (if SUC 0 = 0 then &(SUC 0) / &0 pow 3 else &0) +
+               &(SUC 0) / &(SUC 0) pow 3
+          else if SUC 0 = 0 then &(SUC 0) / &0 pow 3 else &0) +
+         &(SUC 0) / &(SUC (SUC 0)) pow 3
+    else if SUC 0 <= SUC 0
+         then (if SUC 0 = 0 then &(SUC 0) / &0 pow 3 else &0) +
+              &(SUC 0) / &(SUC 0) pow 3
+         else if SUC 0 = 0 then &(SUC 0) / &0 pow 3 else &0) +
+   (if SUC 0 <= SUC (SUC 0)
+    then (if SUC 0 <= SUC 0
+          then (if SUC 0 = 0
+                then if SUC 0 = 0
+                     then -- &(SUC 0) pow SUC 0 /
+                          (&(SUC (SUC 0)) *
+                           &0 pow 3 *
+                           &(binom (SUC (SUC 0),0)) *
+                           &(binom (SUC (SUC 0) + 0,0))) *
+                          &(binom (SUC (SUC 0) + 0,0)) pow SUC (SUC 0) *
+                          &(binom (SUC (SUC 0),0)) pow SUC (SUC 0)
+                     else &0
+                else &0) +
+               (if SUC 0 <= SUC 0
+                then (if SUC 0 = 0
+                      then -- &(SUC 0) pow SUC 0 /
+                           (&(SUC (SUC 0)) *
+                            &0 pow 3 *
+                            &(binom (SUC (SUC 0),0)) *
+                            &(binom (SUC (SUC 0) + 0,0))) *
+                           &(binom (SUC (SUC 0) + SUC 0,SUC 0)) pow
+                           SUC (SUC 0) *
+                           &(binom (SUC (SUC 0),SUC 0)) pow SUC (SUC 0)
+                      else &0) +
+                     -- &(SUC 0) pow SUC (SUC 0) /
+                     (&(SUC (SUC 0)) *
+                      &(SUC 0) pow 3 *
+                      &(binom (SUC (SUC 0),SUC 0)) *
+                      &(binom (SUC (SUC 0) + SUC 0,SUC 0))) *
+                     &(binom (SUC (SUC 0) + SUC 0,SUC 0)) pow SUC (SUC 0) *
+                     &(binom (SUC (SUC 0),SUC 0)) pow SUC (SUC 0)
+                else if SUC 0 = 0
+                     then -- &(SUC 0) pow SUC 0 /
+                          (&(SUC (SUC 0)) *
+                           &0 pow 3 *
+                           &(binom (SUC (SUC 0),0)) *
+                           &(binom (SUC (SUC 0) + 0,0))) *
+                          &(binom (SUC (SUC 0) + SUC 0,SUC 0)) pow
+                          SUC (SUC 0) *
+                          &(binom (SUC (SUC 0),SUC 0)) pow SUC (SUC 0)
+                     else &0)
+          else if SUC 0 = 0
+               then if SUC 0 = 0
+                    then -- &(SUC 0) pow SUC 0 /
+                         (&(SUC (SUC 0)) *
+                          &0 pow 3 *
+                          &(binom (SUC (SUC 0),0)) *
+                          &(binom (SUC (SUC 0) + 0,0))) *
+                         &(binom (SUC (SUC 0) + 0,0)) pow SUC (SUC 0) *
+                         &(binom (SUC (SUC 0),0)) pow SUC (SUC 0)
+                    else &0
+               else &0) +
+         (if SUC 0 <= SUC (SUC 0)
+          then (if SUC 0 <= SUC 0
+                then (if SUC 0 = 0
+                      then -- &(SUC 0) pow SUC 0 /
+                           (&(SUC (SUC 0)) *
+                            &0 pow 3 *
+                            &(binom (SUC (SUC 0),0)) *
+                            &(binom (SUC (SUC 0) + 0,0))) *
+                           &(binom
+                            (SUC (SUC 0) + SUC (SUC 0),SUC (SUC 0))) pow
+                           SUC (SUC 0) *
+                           &(binom (SUC (SUC 0),SUC (SUC 0))) pow
+                           SUC (SUC 0)
+                      else &0) +
+                     -- &(SUC 0) pow SUC (SUC 0) /
+                     (&(SUC (SUC 0)) *
+                      &(SUC 0) pow 3 *
+                      &(binom (SUC (SUC 0),SUC 0)) *
+                      &(binom (SUC (SUC 0) + SUC 0,SUC 0))) *
+                     &(binom (SUC (SUC 0) + SUC (SUC 0),SUC (SUC 0))) pow
+                     SUC (SUC 0) *
+                     &(binom (SUC (SUC 0),SUC (SUC 0))) pow SUC (SUC 0)
+                else if SUC 0 = 0
+                     then -- &(SUC 0) pow SUC 0 /
+                          (&(SUC (SUC 0)) *
+                           &0 pow 3 *
+                           &(binom (SUC (SUC 0),0)) *
+                           &(binom (SUC (SUC 0) + 0,0))) *
+                          &(binom
+                           (SUC (SUC 0) + SUC (SUC 0),SUC (SUC 0))) pow
+                          SUC (SUC 0) *
+                          &(binom (SUC (SUC 0),SUC (SUC 0))) pow
+                          SUC (SUC 0)
+                     else &0) +
+               -- &(SUC 0) pow SUC (SUC (SUC 0)) /
+               (&(SUC (SUC 0)) *
+                &(SUC (SUC 0)) pow 3 *
+                &(binom (SUC (SUC 0),SUC (SUC 0))) *
+                &(binom (SUC (SUC 0) + SUC (SUC 0),SUC (SUC 0)))) *
+               &(binom (SUC (SUC 0) + SUC (SUC 0),SUC (SUC 0))) pow
+               SUC (SUC 0) *
+               &(binom (SUC (SUC 0),SUC (SUC 0))) pow SUC (SUC 0)
+          else if SUC 0 <= SUC 0
+               then (if SUC 0 = 0
+                     then -- &(SUC 0) pow SUC 0 /
+                          (&(SUC (SUC 0)) *
+                           &0 pow 3 *
+                           &(binom (SUC (SUC 0),0)) *
+                           &(binom (SUC (SUC 0) + 0,0))) *
+                          &(binom
+                           (SUC (SUC 0) + SUC (SUC 0),SUC (SUC 0))) pow
+                          SUC (SUC 0) *
+                          &(binom (SUC (SUC 0),SUC (SUC 0))) pow
+                          SUC (SUC 0)
+                     else &0) +
+                    -- &(SUC 0) pow SUC (SUC 0) /
+                    (&(SUC (SUC 0)) *
+                     &(SUC 0) pow 3 *
+                     &(binom (SUC (SUC 0),SUC 0)) *
+                     &(binom (SUC (SUC 0) + SUC 0,SUC 0))) *
+                    &(binom (SUC (SUC 0) + SUC (SUC 0),SUC (SUC 0))) pow
+                    SUC (SUC 0) *
+                    &(binom (SUC (SUC 0),SUC (SUC 0))) pow SUC (SUC 0)
+               else if SUC 0 = 0
+                    then -- &(SUC 0) pow SUC 0 /
+                         (&(SUC (SUC 0)) *
+                          &0 pow 3 *
+                          &(binom (SUC (SUC 0),0)) *
+                          &(binom (SUC (SUC 0) + 0,0))) *
+                         &(binom (SUC (SUC 0) + SUC (SUC 0),SUC (SUC 0))) pow
+                         SUC (SUC 0) *
+                         &(binom (SUC (SUC 0),SUC (SUC 0))) pow
+                         SUC (SUC 0)
+                    else &0)
+    else if SUC 0 <= SUC 0
+         then (if SUC 0 = 0
+               then if SUC 0 = 0
+                    then -- &(SUC 0) pow SUC 0 /
+                         (&(SUC (SUC 0)) *
+                          &0 pow 3 *
+                          &(binom (SUC (SUC 0),0)) *
+                          &(binom (SUC (SUC 0) + 0,0))) *
+                         &(binom (SUC (SUC 0) + 0,0)) pow SUC (SUC 0) *
+                         &(binom (SUC (SUC 0),0)) pow SUC (SUC 0)
+                    else &0
+               else &0) +
+              (if SUC 0 <= SUC 0
+               then (if SUC 0 = 0
+                     then -- &(SUC 0) pow SUC 0 /
+                          (&(SUC (SUC 0)) *
+                           &0 pow 3 *
+                           &(binom (SUC (SUC 0),0)) *
+                           &(binom (SUC (SUC 0) + 0,0))) *
+                          &(binom (SUC (SUC 0) + SUC 0,SUC 0)) pow
+                          SUC (SUC 0) *
+                          &(binom (SUC (SUC 0),SUC 0)) pow SUC (SUC 0)
+                     else &0) +
+                    -- &(SUC 0) pow SUC (SUC 0) /
+                    (&(SUC (SUC 0)) *
+                     &(SUC 0) pow 3 *
+                     &(binom (SUC (SUC 0),SUC 0)) *
+                     &(binom (SUC (SUC 0) + SUC 0,SUC 0))) *
+                    &(binom (SUC (SUC 0) + SUC 0,SUC 0)) pow SUC (SUC 0) *
+                    &(binom (SUC (SUC 0),SUC 0)) pow SUC (SUC 0)
+               else if SUC 0 = 0
+                    then -- &(SUC 0) pow SUC 0 /
+                         (&(SUC (SUC 0)) *
+                          &0 pow 3 *
+                          &(binom (SUC (SUC 0),0)) *
+                          &(binom (SUC (SUC 0) + 0,0))) *
+                         &(binom (SUC (SUC 0) + SUC 0,SUC 0)) pow
+                         SUC (SUC 0) *
+                         &(binom (SUC (SUC 0),SUC 0)) pow SUC (SUC 0)
+                    else &0)
+         else if SUC 0 = 0
+              then if SUC 0 = 0
+                   then -- &(SUC 0) pow SUC 0 /
+                        (&(SUC (SUC 0)) *
+                         &0 pow 3 *
+                         &(binom (SUC (SUC 0),0)) *
+                         &(binom (SUC (SUC 0) + 0,0))) *
+                        &(binom (SUC (SUC 0) + 0,0)) pow SUC (SUC 0) *
+                        &(binom (SUC (SUC 0),0)) pow SUC (SUC 0)
+                   else &0
+              else &0)) -
+  (&(SUC (SUC 0)) * &0 + &3) *
+  (&17 * &0 pow SUC (SUC 0) + &51 * &0 + &39) *
+  ((if 0 <= SUC 0
+    then &(binom (SUC 0 + 0,0)) pow SUC (SUC 0) *
+         &(binom (SUC 0,0)) pow SUC (SUC 0) +
+         &(binom (SUC 0 + SUC 0,SUC 0)) pow SUC (SUC 0) *
+         &(binom (SUC 0,SUC 0)) pow SUC (SUC 0)
+    else &(binom (SUC 0 + 0,0)) pow SUC (SUC 0) *
+         &(binom (SUC 0,0)) pow SUC (SUC 0)) *
+   (if SUC 0 <= SUC 0
+    then (if SUC 0 = 0 then &(SUC 0) / &0 pow 3 else &0) +
+         &(SUC 0) / &(SUC 0) pow 3
+    else if SUC 0 = 0 then &(SUC 0) / &0 pow 3 else &0) +
+   (if SUC 0 <= SUC 0
+    then (if SUC 0 = 0
+          then if SUC 0 = 0
+               then -- &(SUC 0) pow SUC 0 /
+                    (&(SUC (SUC 0)) *
+                     &0 pow 3 *
+                     &(binom (SUC 0,0)) *
+                     &(binom (SUC 0 + 0,0))) *
+                    &(binom (SUC 0 + 0,0)) pow SUC (SUC 0) *
+                    &(binom (SUC 0,0)) pow SUC (SUC 0)
+               else &0
+          else &0) +
+         (if SUC 0 <= SUC 0
+          then (if SUC 0 = 0
+                then -- &(SUC 0) pow SUC 0 /
+                     (&(SUC (SUC 0)) *
+                      &0 pow 3 *
+                      &(binom (SUC 0,0)) *
+                      &(binom (SUC 0 + 0,0))) *
+                     &(binom (SUC 0 + SUC 0,SUC 0)) pow SUC (SUC 0) *
+                     &(binom (SUC 0,SUC 0)) pow SUC (SUC 0)
+                else &0) +
+               -- &(SUC 0) pow SUC (SUC 0) /
+               (&(SUC (SUC 0)) *
+                &(SUC 0) pow 3 *
+                &(binom (SUC 0,SUC 0)) *
+                &(binom (SUC 0 + SUC 0,SUC 0))) *
+               &(binom (SUC 0 + SUC 0,SUC 0)) pow SUC (SUC 0) *
+               &(binom (SUC 0,SUC 0)) pow SUC (SUC 0)
+          else if SUC 0 = 0
+               then -- &(SUC 0) pow SUC 0 /
+                    (&(SUC (SUC 0)) *
+                     &0 pow 3 *
+                     &(binom (SUC 0,0)) *
+                     &(binom (SUC 0 + 0,0))) *
+                    &(binom (SUC 0 + SUC 0,SUC 0)) pow SUC (SUC 0) *
+                    &(binom (SUC 0,SUC 0)) pow SUC (SUC 0)
+               else &0)
+    else if SUC 0 = 0
+         then if SUC 0 = 0
+              then -- &(SUC 0) pow SUC 0 /
+                   (&(SUC (SUC 0)) *
+                    &0 pow 3 *
+                    &(binom (SUC 0,0)) *
+                    &(binom (SUC 0 + 0,0))) *
+                   &(binom (SUC 0 + 0,0)) pow SUC (SUC 0) *
+                   &(binom (SUC 0,0)) pow SUC (SUC 0)
+              else &0
+         else &0)) +
+  (&0 + &(SUC 0)) pow 3 *
+  ((&(binom (0 + 0,0)) pow SUC (SUC 0) * &(binom (0,0)) pow SUC (SUC 0)) *
+   (if SUC 0 = 0 then &(SUC 0) / &0 pow 3 else &0) +
+   (if SUC 0 = 0
+    then if SUC 0 = 0
+         then -- &(SUC 0) pow SUC 0 /
+              (&(SUC (SUC 0)) *
+               &0 pow 3 *
+               &(binom (0,0)) *
+               &(binom (0 + 0,0))) *
+              &(binom (0 + 0,0)) pow SUC (SUC 0) *
+              &(binom (0,0)) pow SUC (SUC 0)
+         else &0
+    else &0)) =
+  &0 [sufficient4] by CONV_TAC NUM_REDUCE_CONV, sufficient5;
+  (&0 + &2) pow 3 *
+  (sum (0..2) (\k. &(binom (2 + k,k)) pow 2 * &(binom (2,k)) pow 2) *
+   sum (1..2) (\k. &1 / &k pow 3) +
+   sum (1..2)
+   (\k.
+        sum (1..k)
+        (\m.
+             -- &1 pow SUC m /
+             (&2 * &m pow 3 * &(binom (2,m)) * &(binom (2 + m,m))) *
+             &(binom (2 + k,k)) pow 2 *
+             &(binom (2,k)) pow 2))) -
+  (&2 * &0 + &3) *
+  (&17 * &0 pow 2 + &51 * &0 + &39) *
+  (sum (0..1) (\k. &(binom (1 + k,k)) pow 2 * &(binom (1,k)) pow 2) *
+   sum (1..1) (\k. &1 / &k pow 3) +
+   sum (1..1)
+   (\k.
+        sum (1..k)
+        (\m.
+             -- &1 pow SUC m /
+             (&2 * &m pow 3 * &(binom (1,m)) * &(binom (1 + m,m))) *
+             &(binom (1 + k,k)) pow 2 *
+             &(binom (1,k)) pow 2))) +
+  (&0 + &1) pow 3 *
+  (sum (0..0) (\k. &(binom (0 + k,k)) pow 2 * &(binom (0,k)) pow 2) *
+   sum (1..0) (\k. &1 / &k pow 3) +
+   sum (1..0)
+   (\k.
+        sum (1..k)
+        (\m.
+             -- &1 pow SUC m /
+             (&2 * &m pow 3 * &(binom (0,m)) * &(binom (0 + m,m))) *
+             &(binom (0 + k,k)) pow 2 *
+             &(binom (0,k)) pow 2))) =
+  &0 [sufficient3] by REWRITE_TAC
+    [num_CONV `2`; num_CONV `1`; SUM_CLAUSES_NUMSEG], sufficient4;
+  (&0 + &2) pow 3 * bb 2 -
+  (&2 * &0 + &3) * (&17 * &0 pow 2 + &51 * &0 + &39) * bb 1 +
+  (&0 + &1) pow 3 * bb 0 =
+  &0 [sufficient2] by REWRITE_TAC [bb; aa; cc; zz; GSYM ADD1], sufficient3;
+  (&0 + &2) pow 3 * bb (0 + 2) -
+  (&2 * &0 + &3) * (&17 * &0 pow 2 + &51 * &0 + &39) * bb (0 + 1) +
+  (&0 + &1) pow 3 * bb 0 =
+  &0 [sufficient] by CONV_TAC NUM_REDUCE_CONV, sufficient2;
+qed by REWRITE_TAC [lop], sufficient;
+|miz}));;
 
 let LOP_BB_1 = prove
  (`lop bb 1 = &0`,
@@ -969,25 +5751,105 @@ let LOP_BB_1 = prove
 (* P_flat[ww] is handled by creative telescoping below.                      *)
 (* ------------------------------------------------------------------------- *)
 
-let LOP_AAZZ = prove
+let LOP_AAZZ = Miz3_inline.prove
  (`!n. lop (\m. aa m * zz m) n =
        (&n + &2) pow 3 * aa(n+2) / (&n + &1) pow 3 + aa(n+2) -
        (&2 * &n + &3) * (&17 * &n pow 2 + &51 * &n + &39) * aa(n+1) / (&n + &1) pow 3`,
-  GEN_TAC THEN REWRITE_TAC[lop] THEN BETA_TAC THEN
-  MP_TAC(SPEC `n:num` AA_RECURRENCE) THEN
-  REWRITE_TAC[ARITH_RULE `n + 2 = (n + 1) + 1`; ZZ_STEP;
-              GSYM REAL_OF_NUM_ADD] THEN
-  SUBGOAL_THEN `~(&n + &1 = &0) /\ ~(&n + &2 = &0)` MP_TAC THENL
-   [REWRITE_TAC[GSYM REAL_OF_NUM_ADD] THEN REAL_ARITH_TAC; ALL_TAC] THEN
-  CONV_TAC REAL_FIELD);;
+  ("@binding:Examples/apery.ml:972:4:LOP_AAZZ:0", {miz|!n. (lop (\m. aa m * zz m) n =
+(&n + &2) pow 3 * aa (n + 2) / (&n + &1) pow 3 +
+aa (n + 2) -
+(&2 * &n + &3) *
+(&17 * &n pow 2 + &51 * &n + &39) *
+aa (n + 1) / (&n + &1) pow 3)
+proof
+  let n be num;
+  ~(&n + &1 = &0) /\ ~(&n + &2 = &0) [first] by REAL_ARITH_TAC;
+  ~(&n + &1 = &0) /\ ~(&n + &2 = &0)
+  ==> (&n + &2) pow 3 * aa ((n + 1) + 1) -
+      (&2 * &n + &3) * (&17 * &n pow 2 + &51 * &n + &39) * aa (n + 1) +
+      (&n + &1) pow 3 * aa n =
+      &0
+  ==> (&n + &2) pow 3 *
+      aa ((n + 1) + 1) *
+      ((zz n + &1 / (&n + &1) pow 3) + &1 / ((&n + &1) + &1) pow 3) -
+      (&2 * &n + &3) *
+      (&17 * &n pow 2 + &51 * &n + &39) *
+      aa (n + 1) *
+      (zz n + &1 / (&n + &1) pow 3) +
+      (&n + &1) pow 3 * aa n * zz n =
+      (&n + &2) pow 3 * aa ((n + 1) + 1) / (&n + &1) pow 3 +
+      aa ((n + 1) + 1) -
+      (&2 * &n + &3) *
+      (&17 * &n pow 2 + &51 * &n + &39) *
+      aa (n + 1) / (&n + &1) pow 3 [second] by CONV_TAC REAL_FIELD;
+  (&n + &2) pow 3 * aa ((n + 1) + 1) -
+  (&2 * &n + &3) * (&17 * &n pow 2 + &51 * &n + &39) * aa (n + 1) +
+  (&n + &1) pow 3 * aa n =
+  &0
+  ==> (&n + &2) pow 3 *
+      aa ((n + 1) + 1) *
+      ((zz n + &1 / (&n + &1) pow 3) + &1 / ((&n + &1) + &1) pow 3) -
+      (&2 * &n + &3) *
+      (&17 * &n pow 2 + &51 * &n + &39) *
+      aa (n + 1) *
+      (zz n + &1 / (&n + &1) pow 3) +
+      (&n + &1) pow 3 * aa n * zz n =
+      (&n + &2) pow 3 * aa ((n + 1) + 1) / (&n + &1) pow 3 +
+      aa ((n + 1) + 1) -
+      (&2 * &n + &3) *
+      (&17 * &n pow 2 + &51 * &n + &39) *
+      aa (n + 1) / (&n + &1) pow 3 [sufficient3] by SUBGOAL_THEN `~(&n + &1 = &0) /\ ~(&n + &2 = &0)` MP_TAC, first, second;
+  (&n + &2) pow 3 * aa (n + 2) -
+  (&2 * &n + &3) * (&17 * &n pow 2 + &51 * &n + &39) * aa (n + 1) +
+  (&n + &1) pow 3 * aa n =
+  &0
+  ==> (&n + &2) pow 3 * aa (n + 2) * zz (n + 2) -
+      (&2 * &n + &3) *
+      (&17 * &n pow 2 + &51 * &n + &39) *
+      aa (n + 1) *
+      zz (n + 1) +
+      (&n + &1) pow 3 * aa n * zz n =
+      (&n + &2) pow 3 * aa (n + 2) / (&n + &1) pow 3 +
+      aa (n + 2) -
+      (&2 * &n + &3) *
+      (&17 * &n pow 2 + &51 * &n + &39) *
+      aa (n + 1) / (&n + &1) pow 3 [sufficient2] by REWRITE_TAC
+    [ARITH_RULE `n + 2 = (n + 1) + 1`;
+    ZZ_STEP;
+    GSYM REAL_OF_NUM_ADD], sufficient3;
+  (&n + &2) pow 3 * aa (n + 2) * zz (n + 2) -
+  (&2 * &n + &3) *
+  (&17 * &n pow 2 + &51 * &n + &39) *
+  aa (n + 1) *
+  zz (n + 1) +
+  (&n + &1) pow 3 * aa n * zz n =
+  (&n + &2) pow 3 * aa (n + 2) / (&n + &1) pow 3 +
+  aa (n + 2) -
+  (&2 * &n + &3) *
+  (&17 * &n pow 2 + &51 * &n + &39) *
+  aa (n + 1) / (&n + &1) pow 3 [sufficient] by MP_TAC (SPEC `n:num` AA_RECURRENCE), sufficient2;
+qed by REWRITE_TAC [lop], sufficient;
+|miz}));;
 
 (* The aa 3-term recurrence in the explicit (m+2)^3-leading form, at row m. *)
-let AA_REC_ROW = prove
+let AA_REC_ROW = Miz3_inline.prove
  (`!m. (&m + &2) pow 3 * aa(m+2) =
        (&2 * &m + &3) * (&17 * &m pow 2 + &51 * &m + &39) * aa(m+1) -
        (&m + &1) pow 3 * aa(m)`,
-  GEN_TAC THEN MP_TAC(SPEC `m:num` AA_RECURRENCE) THEN
-  REWRITE_TAC[ARITH_RULE `(m+1)+1 = m+2`] THEN REAL_ARITH_TAC);;
+  ("@binding:Examples/apery.ml:985:4:AA_REC_ROW:0", {miz|!m. ((&m + &2) pow 3 * aa (m + 2) =
+(&2 * &m + &3) * (&17 * &m pow 2 + &51 * &m + &39) * aa (m + 1) -
+(&m + &1) pow 3 * aa m)
+proof
+  let m be num;
+  (&m + &2) pow 3 * aa (m + 2) -
+  (&2 * &m + &3) * (&17 * &m pow 2 + &51 * &m + &39) * aa (m + 1) +
+  (&m + &1) pow 3 * aa m =
+  &0
+  ==> (&m + &2) pow 3 * aa (m + 2) =
+      (&2 * &m + &3) * (&17 * &m pow 2 + &51 * &m + &39) * aa (m + 1) -
+      (&m + &1) pow 3 * aa m [sufficient] by REAL_ARITH_TAC;
+qed by MP_TAC (SPEC `m:num` AA_RECURRENCE), sufficient;
+|miz}));;
 
 (* P_flat[aa*zz] = 0 follows from MOL_FACTOR and LOP_AAZZ at three rows, *)
 (* together with the aa recurrence at the same rows. *)

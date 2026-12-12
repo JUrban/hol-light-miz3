@@ -91,6 +91,8 @@ selector	producer	independent_checker	run	detail
 @binding:EC/nistp521.ml:122:4:GROUP_ELEMENT_ORDER_G521:0	timeout		runs/elliptic-curve-driver/031e4564f7ab73086eb0/	500s
 @binding:EC/xzprojective.ml:65:4:MONTGOMERY_XZDIFFADD:0	timeout		runs/ec-structural-driver-prefix/3418b702d3329fbfa483/	240s
 @binding:EC/xzprojective.ml:65:4:MONTGOMERY_XZDIFFADD:0	timeout		runs/elliptic-curve-driver/031e4564f7ab73086eb0/	500s
+@binding:Examples/apery.ml:109:4:BINOM_MULTIPLE_DIVIDES_LCM:0	source_failed		runs/apery-original-through-sigma/9bd467b7987e441117c9/	Failure("Miz3 HOL input compilation: Failure(\"typechecking error (cannot infer type of variables): =, GEN%PVAR%9493, UNION, GEN%PVAR%9494, Q, GSPEC, ?, SETSPEC, GEN%PVAR%9495, P, R, x\")")
+@binding:Examples/apery.ml:957:4:LOP_BB_1:0	worker_failed		runs/apery-original-through-sigma/9bd467b7987e441117c9/	worker received OCaml signal -10
 @binding:Examples/bitblast.ml:485:0:__miz3_expression_485_0:0	timeout		runs/corpus-main/acdc383bd059fe4f1164/	1800s
 @binding:Examples/bitblast.ml:502:0:__miz3_expression_502_0:0	timeout		runs/corpus-main/acdc383bd059fe4f1164/	1800s
 @binding:Examples/borsuk.ml:12:4:THEOREM_1:0	timeout		runs/geometry-moretop/214ba6fc6e5fba0b1e48/	240s

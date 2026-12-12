@@ -681,3 +681,6 @@
 @binding:EC/x25519.ml:613:4:RFCX25519_PUREX25519:0	independently checked proof outside this source update
 @binding:EC/x25519.ml:628:4:RFCX25519_BASE_NONZERO:0	independently checked proof outside this source update
 @binding:EC/x25519.ml:63:4:SPECIALLY_NONSINGULAR_CURVE25519X:0	independently checked proof outside this source update
+@binding:Examples/apery.ml:1021:4:D_STEP_K:0	independently checked proof outside this source update
+@binding:Examples/apery.ml:1046:4:SS_SK2:0	independently checked proof outside this source update
+@binding:Examples/apery.ml:994:4:PFLAT_AAZZ:0	independently checked proof outside this source update
