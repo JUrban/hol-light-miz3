@@ -29,6 +29,7 @@ NATIVES = ("prelude", "finseq", "order", "logic")
 PIN = "4866a2b15988c1b278cb56b396b83997fe839b7b"
 CHECKER_PIN = "e0fba57e1b7bcfb651536348ce962c3f47d33ec6"
 TYPED_SOURCE = {"checked", "archive_checked"}
+SOURCE_AUTHORITY = {"checked": 3, "archive_checked": 2, "pending": 0}
 
 
 def read_lines(path):
@@ -131,10 +132,23 @@ def choose_name(selector, key, occupied):
     return proposed
 
 
+def read_source_receipt(folder, row):
+    source = folder / "traces" / (row["key"] + ".json")
+    receipt = source.with_suffix(".tsv")
+    if not receipt.is_file():
+        return {"status": "pending", "diagnostic": ""}
+    data = receipt.read_bytes()
+    selector, status, message = data.decode().rstrip("\r\n").split("\t", 2)
+    if selector != row["selector"]:
+        raise ValueError(f"receipt has different selector from {row['selector']}")
+    if status in TYPED_SOURCE and not source.is_file():
+        raise ValueError(f"checked source receipt is missing its typed trace at {selector}")
+    return {"status": status, "diagnostic": message, "receipt_sha256": sha256(data).hexdigest()}
+
+
 def index_inputs(inputs, candidates, allow_fallback, raw_sequents, selectors, allow_variants, loaded_source):
     occupied = {r["name"] for r in candidates.values()}
     selected, all_inputs, planned = {}, {}, {}
-    authority = {"checked": 3, "archive_checked": 2, "pending": 0}
     for folder in inputs:
         for row in read_lines(folder / "inputs.jsonl"):
             if selectors is not None and row["selector"] not in selectors:
@@ -142,21 +156,14 @@ def index_inputs(inputs, candidates, allow_fallback, raw_sequents, selectors, al
             if not loaded_source(row["file"]):
                 continue
             key = row["key"]
-            source = folder / "traces" / (key + ".json")
-            receipt = source.with_suffix(".tsv")
-            row["source_replay"] = {"status": "pending", "diagnostic": ""}
-            if receipt.exists():
-                selector, status, message = receipt.read_text().rstrip("\r\n").split("\t", 2)
-                if selector != row["selector"]:
-                    raise ValueError(f"receipt has different selector from {row['selector']}")
-                if status in TYPED_SOURCE and not source.is_file():
-                    raise ValueError(f"checked source receipt is missing its typed trace at {selector}")
-                row["source_replay"] = {"status": status, "diagnostic": message}
+            row["source_replay"] = read_source_receipt(folder, row)
             if key in selected:
                 old, _ = selected[key]
                 if any(old[k] != row[k] for k in ("selector", "proof_sha256", "sequent_sha256")):
                     raise ValueError(f"conflicting input editions for {row['selector']}")
-                if authority.get(row["source_replay"]["status"], 1) < authority.get(old["source_replay"]["status"], 1):
+                strength = SOURCE_AUTHORITY.get(row["source_replay"]["status"], 1)
+                previous = SOURCE_AUTHORITY.get(old["source_replay"]["status"], 1)
+                if strength < previous:
                     continue
             selected[key] = row, folder
 

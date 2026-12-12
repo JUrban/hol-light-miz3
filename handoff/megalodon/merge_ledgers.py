@@ -6,7 +6,7 @@ from collections import Counter, defaultdict
 import json
 from pathlib import Path
 
-from render_edition import digest, jsonl, read_lines, write
+from render_edition import SOURCE_AUTHORITY, digest, jsonl, read_lines, read_source_receipt, write
 
 
 PRIORITY = {
@@ -48,7 +48,7 @@ def coverage(rows):
     return dict(metrics)
 
 
-def run(inputs, output):
+def run(inputs, output, source_runs):
     rows = {}
     attempts = {}
     inputs_meta = []
@@ -82,9 +82,33 @@ def run(inputs, output):
                 rows[selector] = dict(row, selected_edition=entry)
     status = Counter(row["status"] for row in rows.values())
     selected = [dict(row, attempts=attempts[selector]) for selector, row in sorted(rows.items())]
+    source_meta = []
+    source_status = Counter()
+    if source_runs:
+        source_attempts = defaultdict(list)
+        for folder in source_runs:
+            index = folder / "inputs.jsonl"
+            provenance = {name: digest(folder / name) for name in ("context-membership.jsonl", "borrowed-checkpoint.json")
+                          if (folder / name).is_file()}
+            source_meta.append({"run": str(folder.resolve()), "input_index_sha256": digest(index), "provenance": provenance})
+            for candidate in read_lines(index):
+                selector = candidate["selector"]
+                row = rows.get(selector)
+                if row is None:
+                    continue
+                if any(row[key] != candidate[key] for key in ("proof_sha256", "sequent_sha256", "original")):
+                    raise ValueError(f"different source identity for {selector} in {folder}")
+                receipt = read_source_receipt(folder, candidate)
+                if receipt["status"] != "pending":
+                    source_attempts[selector].append(dict(receipt, run=len(source_meta) - 1))
+        for row in selected:
+            row["source_attempts"] = source_attempts.get(row["selector"], [])
+            best = max([row["source_replay"], *row["source_attempts"]], key=lambda r: SOURCE_AUTHORITY.get(r["status"], 1))
+            source_status[best["status"]] += 1
     jsonl(output / "ledger.jsonl", selected)
     summary = {"source_commit": inputs_meta[0]["source_commit"], "source_positions": len(rows),
-               "status": dict(status), "coverage": coverage(selected), "editions": inputs_meta}
+               "status": dict(status), "coverage": coverage(selected), "editions": inputs_meta,
+               "source_runs": source_meta, "source_status": dict(source_status)}
     write(output / "summary.json", (json.dumps(summary, indent=2) + "\n").encode())
     print(json.dumps({"source_positions": len(rows), "status": dict(status)}))
 
@@ -92,9 +116,10 @@ def run(inputs, output):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--input", type=Path, required=True, action="append")
+    p.add_argument("--source", type=Path, action="append", default=[], help="include native reader receipts from this run")
     p.add_argument("--out", type=Path, required=True)
     args = p.parse_args()
-    run(args.input, args.out)
+    run(args.input, args.out, args.source)
 
 
 if __name__ == "__main__":
