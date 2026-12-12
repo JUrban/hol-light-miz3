@@ -6333,6 +6333,7 @@ theorems.ml	@binding:theorems.ml:33:4:EQ_TRANS:0	24	3
 theorems.ml	@binding:theorems.ml:67:4:CONJ_ACI:0	24	3
 theorems.ml	@binding:theorems.ml:83:4:DISJ_ACI:0	24	3
 100/green.ml	@binding:100/green.ml:2013:4:INNER_INTEGRAL_SIMPLIFY:0	23	3
+100/green.ml	@binding:100/green.ml:3289:4:SMOOTH_EXTENSION_FROM_OPEN:0	23	5
 100/transcendence.ml	@binding:100/transcendence.ml:12646:4:binom_sum:0	23	14
 100/transcendence.ml	@binding:100/transcendence.ml:631:4:image_pair:0	23	4
 100/transcendence.ml	@binding:100/transcendence.ml:8642:4:newton_identities_natural:0	23	3
@@ -10075,6 +10076,7 @@ theorems.ml	@binding:theorems.ml:357:4:MONO_IMP:0	8	4
 100/cayley_hamilton.ml	@binding:100/cayley_hamilton.ml:37:4:MATRIC_POLYFUN_EQ_0:0	7	1
 100/fourier.ml	@binding:100/fourier.ml:1888:4:FOURIER_COEFFICIENT_CONST:0	7	1
 100/fourier.ml	@binding:100/fourier.ml:853:4:ODD_EVEN_INDUCT_LEMMA:0	7	1
+100/green.ml	@binding:100/green.ml:2828:4:PIECEWISE_HAS_DERIVATIVE_LOCAL:0	7	3
 100/pick.ml	@binding:100/pick.ml:1129:4:PATH_POLYGONAL_PATH:0	7	2
 100/transcendence.ml	@binding:100/transcendence.ml:10655:4:ring_hasQ_subring_series_complex:0	7	2
 100/transcendence.ml	@binding:100/transcendence.ml:10872:4:algebraic_number_root_QinC_poly:0	7	4

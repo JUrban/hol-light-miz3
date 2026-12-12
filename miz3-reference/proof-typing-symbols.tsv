@@ -1,11 +1,11 @@
 symbol	count
 x	344185
 real_of_num	151658
-f	135179
+f	135194
 s	129724
 n	129610
 i	121149
-a	117408
+a	117410
 y	114264
 p	91176
 k	81640
@@ -18,9 +18,9 @@ real_mul	53834
 real_le	50437
 v	44896
 c	44307
-g	42372
+g	42374
 real_lt	42286
-z	37714
+z	37718
 d	36771
 j	32862
 e	32458
@@ -53,7 +53,7 @@ SUC	14154
 real_inv	13931
 P	13369
 !	12683
-w	12574
+w	12576
 =	12361
 B	12218
 dimindex	11425
@@ -237,7 +237,7 @@ e'	1501
 ring_product	1496
 net	1492
 num_gcd	1489
-W	1479
+W	1481
 interval_lowerbound	1478
 subring_generated	1475
 UNLESS	1453
@@ -2703,6 +2703,7 @@ dirichlet_character	3
 dm	3
 edwards25519_group	3
 edwards25519_of_curve25519	3
+ef	3
 equv	3
 euclid'complete	3
 euclid'loc_path_conn	3

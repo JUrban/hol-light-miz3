@@ -1,0 +1,14 @@
+{
+  "files": {
+    "100/green.ml": "86fccd05d700c3022a7ce2948cc15cc4c5ef9a7f32df1e4dca7ed33357e4cea7"
+  },
+  "loads": [
+    "100/green.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Multivariate/cauchy.ml",
+    "Multivariate/lpspaces.ml"
+  ],
+  "original_source_sha256": "21defc70d80876d52ba62a6685343851a4281e4be504c3b71f98aac1635a6eeb"
+}

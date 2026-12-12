@@ -10312,7 +10312,7 @@ qed by ONCE_REWRITE_TAC [CAUCHY_TRANSFORM_DBAR_TRANSLATION], sufficient;
 (* Hermite cutoff infrastructure for smooth extension.                       *)
 (* ========================================================================= *)
 
-let PIECEWISE_HAS_DERIVATIVE_LOCAL = prove
+let PIECEWISE_HAS_DERIVATIVE_LOCAL = Miz3_inline.prove
  (`!(f:real^M->real^N) g ef f' z d0.
     &0 < d0 /\
     (f has_derivative f') (at z) /\
@@ -10321,53 +10321,116 @@ let PIECEWISE_HAS_DERIVATIVE_LOCAL = prove
     (!y:real^M. norm(y - z) < d0 ==> ef y = f y \/ ef y = g y) /\
     ef z = f z
     ==> (ef has_derivative f') (at z)`,
-  REPEAT GEN_TAC THEN
-  REWRITE_TAC[HAS_DERIVATIVE_AT_ALT] THEN
-  STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
-  X_GEN_TAC `e:real` THEN DISCH_TAC THEN
-  UNDISCH_TAC
-    `!e. &0 < e
+  ("@binding:100/green.ml:2828:4:PIECEWISE_HAS_DERIVATIVE_LOCAL:0", {miz|!(f:real^M->real^N) g ef f' z d0. (&0 < d0 /\
+(f has_derivative f') (at z) /\
+(g has_derivative f') (at z) /\
+f z = g z /\
+(forall y. norm (y - z) < d0 ==> ef y = f y \/ ef y = g y) /\
+ef z = f z
+==> (ef has_derivative f') (at z)) by thenl_
+  (then_
+     (thenl_
+        (then_
+           (then_
+              (then_
+                 (then_
+                    (then_
+                       (thenl_
+                          (then_
+                             (then_
+                                (then_
+                                   (thenl_
+                                      (then_
+                                         (then_
+                                            (then_
+                                               (then_
+                                                  (thenl_
+                                                     (then_
+                                                        (then_
+                                                           (then_
+                                                              (then_
+                                                                 (then_
+                                                                    (
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (REPEAT
+                                                                    GEN_TAC)
+                                                                    (REWRITE_TAC
+                                                                    [HAS_DERIVATIVE_AT_ALT]))
+                                                                    STRIP_TAC)
+                                                                    (ASM_REWRITE_TAC
+                                                                    []))
+                                                                    (
+                                                                    X_GEN_TAC
+                                                                    `e:real`))
+                                                                 DISCH_TAC)
+                                                              (UNDISCH_TAC
+                                                                 `!e. &0 < e
          ==> (?d. &0 < d /\
                   (!y. norm (y - z) < d
                        ==> norm ((f:real^M->real^N) y - f z - f' (y - z))
-                           <= e * norm (y - z)))` THEN
-  DISCH_THEN(MP_TAC o SPEC `e:real`) THEN
-  ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
-  DISCH_THEN(X_CHOOSE_THEN `d1:real` STRIP_ASSUME_TAC) THEN
-  UNDISCH_TAC
-    `!e. &0 < e
+                           <= e * norm (y - z)))`))
+                                                           (DISCH_THEN
+                                                              ((o) MP_TAC
+                                                                 (SPEC
+                                                                    `e:real`))))
+                                                        ANTS_TAC)
+                                                     [ASM_REWRITE_TAC [];
+                                                     ALL_TAC])
+                                                  (DISCH_THEN
+                                                     (X_CHOOSE_THEN
+                                                        `d1:real`
+                                                        STRIP_ASSUME_TAC)))
+                                               (UNDISCH_TAC
+                                                  `!e. &0 < e
          ==> (?d. &0 < d /\
                   (!y. norm (y - z) < d
                        ==> norm ((g:real^M->real^N) y - g z - f' (y - z))
-                           <= e * norm (y - z)))` THEN
-  DISCH_THEN(MP_TAC o SPEC `e:real`) THEN
-  ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
-  DISCH_THEN(X_CHOOSE_THEN `d2:real` STRIP_ASSUME_TAC) THEN
-  EXISTS_TAC `min d0 (min d1 d2)` THEN
-  CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-  X_GEN_TAC `y:real^M` THEN DISCH_TAC THEN
-  UNDISCH_TAC
-    `!y:real^M. norm(y - z) < d0
-                ==> (ef:real^M->real^N) y = f y \/ ef y = g y` THEN
-  DISCH_THEN(MP_TAC o SPEC `y:real^M`) THEN
-  ANTS_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-  DISCH_THEN DISJ_CASES_TAC THENL
-   [SUBGOAL_THEN
-      `(ef:real^M->real^N) y - g z - f'(y - z:real^M) =
-       f y - f z - f'(y - z)` SUBST1_TAC THENL
-     [SUBGOAL_THEN `(g:real^M->real^N) z = f z`
-       (fun th -> REWRITE_TAC[th]) THENL
-       [ASM_MESON_TAC[]; ASM_REWRITE_TAC[]];
-      FIRST_X_ASSUM(MATCH_MP_TAC o
-        check (fun th -> free_in `d1:real` (concl th))) THEN
-      ASM_REAL_ARITH_TAC];
-    SUBGOAL_THEN
-      `(ef:real^M->real^N) y - g z - f'(y - z:real^M) =
-       g y - g z - f'(y - z)` SUBST1_TAC THENL
-     [ASM_REWRITE_TAC[];
-      FIRST_X_ASSUM(MATCH_MP_TAC o
-        check (fun th -> free_in `d2:real` (concl th))) THEN
-      ASM_REAL_ARITH_TAC]]);;
+                           <= e * norm (y - z)))`))
+                                            (DISCH_THEN
+                                               ((o) MP_TAC
+                                                  (SPEC `e:real`))))
+                                         ANTS_TAC)
+                                      [ASM_REWRITE_TAC []; ALL_TAC])
+                                   (DISCH_THEN
+                                      (X_CHOOSE_THEN `d2:real`
+                                         STRIP_ASSUME_TAC)))
+                                (EXISTS_TAC `min d0 (min d1 d2)`))
+                             CONJ_TAC) [ASM_REAL_ARITH_TAC; ALL_TAC])
+                       (X_GEN_TAC `y:real^M`)) DISCH_TAC)
+                 (UNDISCH_TAC
+                    `!y:real^M. norm(y - z) < d0
+                ==> (ef:real^M->real^N) y = f y \/ ef y = g y`))
+              (DISCH_THEN ((o) MP_TAC (SPEC `y:real^M`))))
+           ANTS_TAC) [ASM_REAL_ARITH_TAC; ALL_TAC])
+     (DISCH_THEN DISJ_CASES_TAC))
+  [thenl_
+     (SUBGOAL_THEN
+        `(ef:real^M->real^N) y - g z - f'(y - z:real^M) =
+       f y - f z - f'(y - z)`
+        SUBST1_TAC)
+     [thenl_
+        (SUBGOAL_THEN `(g:real^M->real^N) z = f z`
+           (fun th -> REWRITE_TAC [th]))
+        [ASM_MESON_TAC []; ASM_REWRITE_TAC []];
+     then_
+       (FIRST_X_ASSUM
+          ((o) MATCH_MP_TAC
+             (check (fun th -> free_in `d1:real` (concl th)))))
+       ASM_REAL_ARITH_TAC];
+  thenl_
+    (SUBGOAL_THEN
+       `(ef:real^M->real^N) y - g z - f'(y - z:real^M) =
+       g y - g z - f'(y - z)`
+       SUBST1_TAC)
+    [ASM_REWRITE_TAC [];
+    then_
+      (FIRST_X_ASSUM
+         ((o) MATCH_MP_TAC
+            (check (fun th -> free_in `d2:real` (concl th)))))
+      ASM_REAL_ARITH_TAC]];
+|miz}));;
 
 let PIECEWISE_HAS_REAL_DERIVATIVE_LOCAL = Miz3_inline.prove
  (`!f g ef f' x d0.
@@ -11703,7 +11766,7 @@ qed by SUBGOAL_THEN
 (* with compact support inside u. Uses finite ball cover + hermite cutoff.   *)
 (* ========================================================================= *)
 
-let SMOOTH_EXTENSION_FROM_OPEN = prove
+let SMOOTH_EXTENSION_FROM_OPEN = Miz3_inline.prove
  (`!f:complex->complex u (K:complex->bool).
     compact K /\ open u /\ K SUBSET u /\
     f differentiable_on u /\
@@ -11714,225 +11777,542 @@ let SMOOTH_EXTENSION_FROM_OPEN = prove
           continuous_on (:complex)) /\
         bounded(support (+) ef (:complex)) /\
         (!z. z IN K ==> ef z = f z)`,
-  REPEAT STRIP_TAC THEN
-  (* Step 1: Lebesgue number *)
-  MP_TAC(ISPEC `K:complex->bool` HEINE_BOREL_LEMMA) THEN
-  ASM_REWRITE_TAC[] THEN
-  DISCH_THEN(MP_TAC o SPEC `{u:complex->bool}`) THEN
-  REWRITE_TAC[IN_SING; UNIONS_1; UNWIND_THM2] THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
-  DISCH_THEN(X_CHOOSE_THEN `e:real` STRIP_ASSUME_TAC) THEN
-  (* Step 2: Finite e/3-net A covering K *)
-  MP_TAC(ISPEC `K:complex->bool` COMPACT_IMP_TOTALLY_BOUNDED) THEN
-  ASM_REWRITE_TAC[] THEN
-  DISCH_THEN(MP_TAC o SPEC `e / &3`) THEN
-  ASM_SIMP_TAC[REAL_LT_DIV; REAL_OF_NUM_LT; ARITH] THEN
-  DISCH_THEN(X_CHOOSE_THEN `A:complex->bool` STRIP_ASSUME_TAC) THEN
-  (* Step 3: Parameters r = e/3, cc = 3r^2 *)
-  ABBREV_TAC `r = e / &3` THEN
-  ABBREV_TAC `cc = &3 * r pow 2` THEN
-  SUBGOAL_THEN `&0 < r` ASSUME_TAC THENL
-   [EXPAND_TAC "r" THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-  SUBGOAL_THEN `&0 < cc` ASSUME_TAC THENL
-   [EXPAND_TAC "cc" THEN MATCH_MP_TAC REAL_LT_MUL THEN
-    ASM_SIMP_TAC[REAL_POW_LT] THEN REAL_ARITH_TAC; ALL_TAC] THEN
-  SUBGOAL_THEN `r pow 2 + cc = (&2 * r) pow 2` ASSUME_TAC THENL
-   [EXPAND_TAC "cc" THEN REWRITE_TAC[REAL_POW_MUL; REAL_POW_2] THEN
-    REAL_ARITH_TAC; ALL_TAC] THEN
-  (* Step 4: cball(a, 2r) SUBSET u for each a IN A *)
-  SUBGOAL_THEN `!a:complex. a IN A ==> cball(a, &2 * r) SUBSET u`
-    ASSUME_TAC THENL
-   [X_GEN_TAC `a:complex` THEN DISCH_TAC THEN
-    MATCH_MP_TAC SUBSET_TRANS THEN EXISTS_TAC `ball(a:complex, e)` THEN
-    CONJ_TAC THENL
-     [REWRITE_TAC[SUBSET; IN_CBALL; IN_BALL] THEN GEN_TAC THEN
-      MATCH_MP_TAC(REAL_ARITH `t < e ==> x <= t ==> x < e`) THEN
-      EXPAND_TAC "r" THEN ASM_REAL_ARITH_TAC;
-      FIRST_X_ASSUM MATCH_MP_TAC THEN ASM SET_TAC[]];
-    ALL_TAC] THEN
-  (* Step 5: W = union of cballs, compact, W SUBSET u *)
-  ABBREV_TAC `W = UNIONS(IMAGE (\a:complex. cball(a, &2 * r)) A)` THEN
-  SUBGOAL_THEN `(W:complex->bool) SUBSET u` ASSUME_TAC THENL
-   [EXPAND_TAC "W" THEN REWRITE_TAC[UNIONS_SUBSET; FORALL_IN_IMAGE] THEN
-    ASM_REWRITE_TAC[]; ALL_TAC] THEN
-  SUBGOAL_THEN `compact(W:complex->bool)` ASSUME_TAC THENL
-   [EXPAND_TAC "W" THEN MATCH_MP_TAC COMPACT_UNIONS THEN
-    ASM_SIMP_TAC[FINITE_IMAGE; FORALL_IN_IMAGE; COMPACT_CBALL];
-    ALL_TAC] THEN
-  SUBGOAL_THEN `open((:complex) DIFF W)` ASSUME_TAC THENL
-   [MATCH_MP_TAC OPEN_DIFF THEN REWRITE_TAC[OPEN_UNIV] THEN
-    ASM_MESON_TAC[COMPACT_IMP_CLOSED]; ALL_TAC] THEN
-  (* Step 6: Bump = 0 when dist >= 2r *)
-  SUBGOAL_THEN
-    `!z:complex a:complex.
+  ("@binding:100/green.ml:3289:4:SMOOTH_EXTENSION_FROM_OPEN:0", {miz|!f u K. (compact K /\
+open u /\
+K SUBSET u /\
+f differentiable_on u /\
+(forall h. (\z. frechet_derivative f (at z) h) continuous_on u)
+==> (exists ef.
+         ef differentiable_on (:real^2) /\
+         (forall h.
+              (\z. frechet_derivative ef (at z) h) continuous_on
+              (:real^2)) /\
+         bounded (support (+) ef (:real^2)) /\
+         (forall z. z IN K ==> ef z = f z))) by thenl_
+  (then_
+     (then_
+        (then_
+           (thenl_
+              (then_
+                 (thenl_
+                    (then_
+                       (thenl_
+                          (then_
+                             (thenl_
+                                (then_
+                                   (thenl_
+                                      (then_
+                                         (thenl_
+                                            (then_
+                                               (thenl_
+                                                  (then_
+                                                     (thenl_
+                                                        (then_
+                                                           (then_
+                                                              (thenl_
+                                                                 (then_
+                                                                    (
+                                                                    thenl_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (REPEAT
+                                                                    STRIP_TAC)
+                                                                    (MP_TAC
+                                                                    (ISPEC
+                                                                    `K:complex->bool`
+                                                                    HEINE_BOREL_LEMMA)))
+                                                                    (ASM_REWRITE_TAC
+                                                                    []))
+                                                                    (DISCH_THEN
+                                                                    ((o)
+                                                                    MP_TAC
+                                                                    (SPEC
+                                                                    `{u:complex->bool}`))))
+                                                                    (REWRITE_TAC
+                                                                    [IN_SING;
+                                                                    UNIONS_1;
+                                                                    UNWIND_THM2]))
+                                                                    ANTS_TAC)
+                                                                    [
+                                                                    ASM_MESON_TAC
+                                                                    [];
+                                                                    ALL_TAC])
+                                                                    (DISCH_THEN
+                                                                    (X_CHOOSE_THEN
+                                                                    `e:real`
+                                                                    STRIP_ASSUME_TAC)))
+                                                                    (MP_TAC
+                                                                    (ISPEC
+                                                                    `K:complex->bool`
+                                                                    COMPACT_IMP_TOTALLY_BOUNDED)))
+                                                                    (ASM_REWRITE_TAC
+                                                                    []))
+                                                                    (DISCH_THEN
+                                                                    ((o)
+                                                                    MP_TAC
+                                                                    (SPEC
+                                                                    `e / &3`))))
+                                                                    (ASM_SIMP_TAC
+                                                                    [REAL_LT_DIV;
+                                                                    REAL_OF_NUM_LT;
+                                                                    ARITH]))
+                                                                    (DISCH_THEN
+                                                                    (X_CHOOSE_THEN
+                                                                    `A:complex->bool`
+                                                                    STRIP_ASSUME_TAC)))
+                                                                    (ABBREV_TAC
+                                                                    `r = e / &3`))
+                                                                    (ABBREV_TAC
+                                                                    `cc = &3 * r pow 2`))
+                                                                    (SUBGOAL_THEN
+                                                                    `&0 < r`
+                                                                    ASSUME_TAC))
+                                                                    [
+                                                                    then_
+                                                                    (EXPAND_TAC
+                                                                    "r")
+                                                                    ASM_REAL_ARITH_TAC;
+                                                                    ALL_TAC])
+                                                                    (SUBGOAL_THEN
+                                                                    `&0 < cc`
+                                                                    ASSUME_TAC))
+                                                                    [
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (EXPAND_TAC
+                                                                    "cc")
+                                                                    (MATCH_MP_TAC
+                                                                    REAL_LT_MUL))
+                                                                    (ASM_SIMP_TAC
+                                                                    [REAL_POW_LT]))
+                                                                    REAL_ARITH_TAC;
+                                                                    ALL_TAC])
+                                                                    (SUBGOAL_THEN
+                                                                    `r pow 2 + cc = (&2 * r) pow 2`
+                                                                    ASSUME_TAC))
+                                                                    [
+                                                                    then_
+                                                                    (then_
+                                                                    (EXPAND_TAC
+                                                                    "cc")
+                                                                    (REWRITE_TAC
+                                                                    [REAL_POW_MUL;
+                                                                    REAL_POW_2]))
+                                                                    REAL_ARITH_TAC;
+                                                                    ALL_TAC])
+                                                                    (
+                                                                    SUBGOAL_THEN
+                                                                    `!a:complex. a IN A ==> cball(a, &2 * r) SUBSET u`
+                                                                    ASSUME_TAC))
+                                                                 [thenl_
+                                                                    (
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (X_GEN_TAC
+                                                                    `a:complex`)
+                                                                    DISCH_TAC)
+                                                                    (MATCH_MP_TAC
+                                                                    SUBSET_TRANS))
+                                                                    (EXISTS_TAC
+                                                                    `ball(a:complex, e)`))
+                                                                    CONJ_TAC)
+                                                                    [
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (REWRITE_TAC
+                                                                    [SUBSET;
+                                                                    IN_CBALL;
+                                                                    IN_BALL])
+                                                                    GEN_TAC)
+                                                                    (MATCH_MP_TAC
+                                                                    (REAL_ARITH
+                                                                    `t < e ==> x <= t ==> x < e`)))
+                                                                    (EXPAND_TAC
+                                                                    "r"))
+                                                                    ASM_REAL_ARITH_TAC;
+                                                                    then_
+                                                                    (FIRST_X_ASSUM
+                                                                    MATCH_MP_TAC)
+                                                                    (ASM
+                                                                    SET_TAC
+                                                                    [])];
+                                                                 ALL_TAC])
+                                                              (ABBREV_TAC
+                                                                 `W = UNIONS(IMAGE (\a:complex. cball(a, &2 * r)) A)`))
+                                                           (SUBGOAL_THEN
+                                                              `(W:complex->bool) SUBSET u`
+                                                              ASSUME_TAC))
+                                                        [then_
+                                                           (then_
+                                                              (EXPAND_TAC "W")
+                                                              (REWRITE_TAC
+                                                                 [UNIONS_SUBSET;
+                                                                 FORALL_IN_IMAGE]))
+                                                           (ASM_REWRITE_TAC
+                                                              []);
+                                                        ALL_TAC])
+                                                     (SUBGOAL_THEN
+                                                        `compact(W:complex->bool)`
+                                                        ASSUME_TAC))
+                                                  [then_
+                                                     (then_ (EXPAND_TAC "W")
+                                                        (MATCH_MP_TAC
+                                                           COMPACT_UNIONS))
+                                                     (ASM_SIMP_TAC
+                                                        [FINITE_IMAGE;
+                                                        FORALL_IN_IMAGE;
+                                                        COMPACT_CBALL]);
+                                                  ALL_TAC])
+                                               (SUBGOAL_THEN
+                                                  `open((:complex) DIFF W)`
+                                                  ASSUME_TAC))
+                                            [then_
+                                               (then_
+                                                  (MATCH_MP_TAC OPEN_DIFF)
+                                                  (REWRITE_TAC [OPEN_UNIV]))
+                                               (ASM_MESON_TAC
+                                                  [COMPACT_IMP_CLOSED]);
+                                            ALL_TAC])
+                                         (SUBGOAL_THEN
+                                            `!z:complex a:complex.
       &2 * r <= norm(z - a)
       ==> hermite_cutoff((norm(z - a) pow 2 - r pow 2) / cc) = &0`
-    ASSUME_TAC THENL
-   [REPEAT STRIP_TAC THEN MATCH_MP_TAC HERMITE_CUTOFF_GE_1 THEN
-    ASM_SIMP_TAC[REAL_LE_RDIV_EQ; REAL_MUL_LID] THEN
-    SUBGOAL_THEN `(&2 * r) pow 2 <= norm(z - a:complex) pow 2`
-      MP_TAC THENL
-     [MATCH_MP_TAC REAL_POW_LE2 THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-    ASM_REAL_ARITH_TAC;
-    ALL_TAC] THEN
-  (* Step 7: Bump = 1 when dist <= r *)
-  SUBGOAL_THEN
-    `!z:complex a:complex.
+                                            ASSUME_TAC))
+                                      [then_
+                                         (thenl_
+                                            (then_
+                                               (then_
+                                                  (then_ (REPEAT STRIP_TAC)
+                                                     (MATCH_MP_TAC
+                                                        HERMITE_CUTOFF_GE_1))
+                                                  (ASM_SIMP_TAC
+                                                     [REAL_LE_RDIV_EQ;
+                                                     REAL_MUL_LID]))
+                                               (SUBGOAL_THEN
+                                                  `(&2 * r) pow 2 <= norm(z - a:complex) pow 2`
+                                                  MP_TAC))
+                                            [then_
+                                               (MATCH_MP_TAC REAL_POW_LE2)
+                                               ASM_REAL_ARITH_TAC;
+                                            ALL_TAC]) ASM_REAL_ARITH_TAC;
+                                      ALL_TAC])
+                                   (SUBGOAL_THEN
+                                      `!z:complex a:complex.
       norm(z - a) <= r
       ==> hermite_cutoff((norm(z - a) pow 2 - r pow 2) / cc) = &1`
-    ASSUME_TAC THENL
-   [REPEAT STRIP_TAC THEN MATCH_MP_TAC HERMITE_CUTOFF_LE_0 THEN
-    SUBGOAL_THEN `norm(z - a:complex) pow 2 <= r pow 2` MP_TAC THENL
-     [MATCH_MP_TAC REAL_POW_LE2 THEN ASM_SIMP_TAC[NORM_POS_LE];
-      ALL_TAC] THEN
-    REWRITE_TAC[real_div; REAL_ARITH `x * y <= &0 <=> &0 <= --(x * y)`;
-                GSYM REAL_MUL_LNEG] THEN
-    DISCH_TAC THEN MATCH_MP_TAC REAL_LE_MUL THEN
-    ASM_REWRITE_TAC[REAL_LE_INV_EQ] THEN ASM_REAL_ARITH_TAC;
-    ALL_TAC] THEN
-  (* Step 8: All bumps are nonneg *)
-  SUBGOAL_THEN
-    `!z:complex a:complex.
+                                      ASSUME_TAC))
+                                [then_
+                                   (then_
+                                      (then_
+                                         (then_
+                                            (then_
+                                               (thenl_
+                                                  (then_
+                                                     (then_
+                                                        (REPEAT STRIP_TAC)
+                                                        (MATCH_MP_TAC
+                                                           HERMITE_CUTOFF_LE_0))
+                                                     (SUBGOAL_THEN
+                                                        `norm(z - a:complex) pow 2 <= r pow 2`
+                                                        MP_TAC))
+                                                  [then_
+                                                     (MATCH_MP_TAC
+                                                        REAL_POW_LE2)
+                                                     (ASM_SIMP_TAC
+                                                        [NORM_POS_LE]);
+                                                  ALL_TAC])
+                                               (REWRITE_TAC
+                                                  [real_div;
+                                                  REAL_ARITH
+                                                    `x * y <= &0 <=> &0 <= --(x * y)`;
+                                                  GSYM REAL_MUL_LNEG]))
+                                            DISCH_TAC)
+                                         (MATCH_MP_TAC REAL_LE_MUL))
+                                      (ASM_REWRITE_TAC [REAL_LE_INV_EQ]))
+                                   ASM_REAL_ARITH_TAC;
+                                ALL_TAC])
+                             (SUBGOAL_THEN
+                                `!z:complex a:complex.
       &0 <= hermite_cutoff((norm(z - a) pow 2 - r pow 2) / cc)`
-    ASSUME_TAC THENL
-   [REWRITE_TAC[HERMITE_CUTOFF_NONNEG]; ALL_TAC] THEN
-  (* Step 9: ef = vec 0 outside W *)
-  SUBGOAL_THEN
-    `!z:complex. ~(z IN W)
+                                ASSUME_TAC))
+                          [REWRITE_TAC [HERMITE_CUTOFF_NONNEG]; ALL_TAC])
+                       (SUBGOAL_THEN
+                          `!z:complex. ~(z IN W)
      ==> hermite_cutoff(&1 - sum A (\a:complex.
            hermite_cutoff((norm(z - a) pow 2 - r pow 2) / cc))) %
          (f:complex->complex) z = vec 0`
-    ASSUME_TAC THENL
-   [X_GEN_TAC `z:complex` THEN DISCH_TAC THEN
-    (* Each cball(a, 2r) is a subset of W *)
-    SUBGOAL_THEN `!b:complex. b IN A ==> cball(b, &2 * r) SUBSET W`
-      ASSUME_TAC THENL
-     [X_GEN_TAC `b:complex` THEN DISCH_TAC THEN EXPAND_TAC "W" THEN
-      REWRITE_TAC[UNIONS_IMAGE; SUBSET; IN_ELIM_THM] THEN
-      X_GEN_TAC `y:complex` THEN DISCH_TAC THEN
-      EXISTS_TAC `b:complex` THEN ASM_REWRITE_TAC[];
-      ALL_TAC] THEN
-    (* All bumps are 0 *)
-    SUBGOAL_THEN
-      `sum A (\a:complex. hermite_cutoff(
+                          ASSUME_TAC))
+                    [then_
+                       (thenl_
+                          (then_
+                             (thenl_
+                                (then_
+                                   (thenl_
+                                      (then_
+                                         (then_
+                                            (X_GEN_TAC
+                                               `z:complex`)
+                                            DISCH_TAC)
+                                         (SUBGOAL_THEN
+                                            `!b:complex. b IN A ==> cball(b, &2 * r) SUBSET W`
+                                            ASSUME_TAC))
+                                      [then_
+                                         (then_
+                                            (then_
+                                               (then_
+                                                  (then_
+                                                     (then_
+                                                        (then_
+                                                           (X_GEN_TAC
+                                                              `b:complex`)
+                                                           DISCH_TAC)
+                                                        (EXPAND_TAC "W"))
+                                                     (REWRITE_TAC
+                                                        [UNIONS_IMAGE;
+                                                        SUBSET;
+                                                        IN_ELIM_THM]))
+                                                  (X_GEN_TAC
+                                                     `y:complex`))
+                                               DISCH_TAC)
+                                            (EXISTS_TAC
+                                               `b:complex`))
+                                         (ASM_REWRITE_TAC []);
+                                      ALL_TAC])
+                                   (SUBGOAL_THEN
+                                      `sum A (\a:complex. hermite_cutoff(
           (norm(z - a) pow 2 - r pow 2) / cc)) = &0`
-      (fun th -> REWRITE_TAC[th; REAL_SUB_RZERO]) THENL
-     [MATCH_MP_TAC SUM_EQ_0 THEN
-      X_GEN_TAC `a:complex` THEN DISCH_TAC THEN BETA_TAC THEN
-      FIRST_X_ASSUM(fun bz -> MATCH_MP_TAC bz) THEN
-      SUBGOAL_THEN `~(z:complex IN cball(a, &2 * r))` MP_TAC THENL
-       [SUBGOAL_THEN `cball(a:complex, &2 * r) SUBSET W` MP_TAC THENL
-         [FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
-          ASM_MESON_TAC[SUBSET]];
-        REWRITE_TAC[IN_CBALL; dist; NORM_SUB; REAL_NOT_LE] THEN
-        REAL_ARITH_TAC];
-      ALL_TAC] THEN
-    SUBGOAL_THEN `hermite_cutoff(&1) = &0` SUBST1_TAC THENL
-     [MATCH_MP_TAC HERMITE_CUTOFF_GE_1 THEN REAL_ARITH_TAC; ALL_TAC] THEN
-    REWRITE_TAC[VECTOR_MUL_LZERO];
-    ALL_TAC] THEN
-  (* Step 10: sigma >= 1 on K *)
-  SUBGOAL_THEN
-    `!z:complex. z IN K
+                                      (fun th ->
+                                         REWRITE_TAC [th; REAL_SUB_RZERO])))
+                                [thenl_
+                                   (then_
+                                      (then_
+                                         (then_
+                                            (then_
+                                               (then_ (MATCH_MP_TAC SUM_EQ_0)
+                                                  (X_GEN_TAC
+                                                     `a:complex`))
+                                               DISCH_TAC) BETA_TAC)
+                                         (FIRST_X_ASSUM
+                                            (fun bz -> MATCH_MP_TAC bz)))
+                                      (SUBGOAL_THEN
+                                         `~(z:complex IN cball(a, &2 * r))`
+                                         MP_TAC))
+                                   [thenl_
+                                      (SUBGOAL_THEN
+                                         `cball(a:complex, &2 * r) SUBSET W`
+                                         MP_TAC)
+                                      [then_ (FIRST_X_ASSUM MATCH_MP_TAC)
+                                         (ASM_REWRITE_TAC []);
+                                      ASM_MESON_TAC [SUBSET]];
+                                   then_
+                                     (REWRITE_TAC
+                                        [IN_CBALL;
+                                        dist;
+                                        NORM_SUB;
+                                        REAL_NOT_LE]) REAL_ARITH_TAC];
+                                ALL_TAC])
+                             (SUBGOAL_THEN
+                                `hermite_cutoff(&1) = &0`
+                                SUBST1_TAC))
+                          [then_ (MATCH_MP_TAC HERMITE_CUTOFF_GE_1)
+                             REAL_ARITH_TAC;
+                          ALL_TAC]) (REWRITE_TAC [VECTOR_MUL_LZERO]);
+                    ALL_TAC])
+                 (SUBGOAL_THEN
+                    `!z:complex. z IN K
      ==> &1 <= sum A (\a. hermite_cutoff(
            (norm(z - a) pow 2 - r pow 2) / cc))`
-    ASSUME_TAC THENL
-   [X_GEN_TAC `z:complex` THEN DISCH_TAC THEN
-    SUBGOAL_THEN `?a:complex. a IN A /\ norm(z - a) < r` MP_TAC THENL
-     [EXPAND_TAC "r" THEN
-      SUBGOAL_THEN
-        `(z:complex) IN UNIONS(IMAGE (\x:complex. ball(x, e / &3)) A)`
-        MP_TAC THENL
-       [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
-      REWRITE_TAC[UNIONS_IMAGE; IN_ELIM_THM] THEN
-      REWRITE_TAC[IN_BALL; dist] THEN
-      MESON_TAC[NORM_SUB];
-      ALL_TAC] THEN
-    DISCH_THEN(X_CHOOSE_THEN `a0:complex` STRIP_ASSUME_TAC) THEN
-    MATCH_MP_TAC REAL_LE_TRANS THEN
-    EXISTS_TAC `sum {a0:complex} (\a. hermite_cutoff(
-                  (norm(z - a) pow 2 - r pow 2) / cc))` THEN
-    CONJ_TAC THENL
-     [REWRITE_TAC[SUM_SING] THEN BETA_TAC THEN
-      SUBGOAL_THEN
-        `hermite_cutoff((norm(z - a0:complex) pow 2 - r pow 2) / cc) = &1`
-        (fun th -> REWRITE_TAC[th; REAL_LE_REFL]) THEN
-      FIRST_X_ASSUM(fun bz -> MATCH_MP_TAC bz) THEN ASM_REAL_ARITH_TAC;
-      ALL_TAC] THEN
-    MATCH_MP_TAC SUM_SUBSET_SIMPLE THEN
-    CONV_TAC(DEPTH_CONV BETA_CONV) THEN
-    ASM_REWRITE_TAC[IN_DIFF] THEN ASM SET_TAC[];
-    ALL_TAC] THEN
-  (* EXISTS_TAC with the extension function *)
-  EXISTS_TAC
-    `\w:complex.
+                    ASSUME_TAC))
+              [then_
+                 (then_
+                    (then_
+                       (then_
+                          (thenl_
+                             (then_
+                                (then_
+                                   (then_
+                                      (then_
+                                         (thenl_
+                                            (then_
+                                               (then_
+                                                  (X_GEN_TAC
+                                                     `z:complex`)
+                                                  DISCH_TAC)
+                                               (SUBGOAL_THEN
+                                                  `?a:complex. a IN A /\ norm(z - a) < r`
+                                                  MP_TAC))
+                                            [then_
+                                               (then_
+                                                  (then_
+                                                     (thenl_
+                                                        (then_
+                                                           (EXPAND_TAC "r")
+                                                           (SUBGOAL_THEN
+                                                              `(z:complex) IN UNIONS(IMAGE (\x:complex. ball(x, e / &3)) A)`
+                                                              MP_TAC))
+                                                        [ASM_MESON_TAC
+                                                           [SUBSET];
+                                                        ALL_TAC])
+                                                     (REWRITE_TAC
+                                                        [UNIONS_IMAGE;
+                                                        IN_ELIM_THM]))
+                                                  (REWRITE_TAC
+                                                     [IN_BALL; dist]))
+                                               (MESON_TAC [NORM_SUB]);
+                                            ALL_TAC])
+                                         (DISCH_THEN
+                                            (X_CHOOSE_THEN
+                                               `a0:complex`
+                                               STRIP_ASSUME_TAC)))
+                                      (MATCH_MP_TAC REAL_LE_TRANS))
+                                   (EXISTS_TAC
+                                      `sum {a0:complex} (\a. hermite_cutoff(
+                  (norm(z - a) pow 2 - r pow 2) / cc))`))
+                                CONJ_TAC)
+                             [then_
+                                (then_
+                                   (then_
+                                      (then_ (REWRITE_TAC [SUM_SING])
+                                         BETA_TAC)
+                                      (SUBGOAL_THEN
+                                         `hermite_cutoff((norm(z - a0:complex) pow 2 - r pow 2) / cc) = &1`
+                                         (fun th ->
+                                            REWRITE_TAC [th; REAL_LE_REFL])))
+                                   (FIRST_X_ASSUM (fun bz -> MATCH_MP_TAC bz)))
+                                ASM_REAL_ARITH_TAC;
+                             ALL_TAC]) (MATCH_MP_TAC SUM_SUBSET_SIMPLE))
+                       (CONV_TAC (DEPTH_CONV BETA_CONV)))
+                    (ASM_REWRITE_TAC [IN_DIFF])) (ASM SET_TAC []);
+              ALL_TAC])
+           (EXISTS_TAC
+              `\w:complex.
        hermite_cutoff(&1 - sum A (\a:complex.
          hermite_cutoff((norm(w - a) pow 2 - r pow 2) / cc))) %
-       (f:complex->complex) w` THEN
-  CONV_TAC(DEPTH_CONV BETA_CONV) THEN
-  REPEAT CONJ_TAC THENL
-   [(* Property 1: ef differentiable_on (:complex) *)
-    SIMP_TAC[DIFFERENTIABLE_ON_EQ_DIFFERENTIABLE_AT;
-             OPEN_UNIV; IN_UNIV] THEN
-    X_GEN_TAC `z:complex` THEN
-    ASM_CASES_TAC `(z:complex) IN u` THENL
-     [(* z IN u: product rule *)
-      MATCH_MP_TAC DIFFERENTIABLE_MUL_AT THEN CONJ_TAC THENL
-       [(* Scalar part: (lift o chi) differentiable at z *)
-        SUBGOAL_THEN
-          `(lift o (\w:complex. hermite_cutoff(&1 -
+       (f:complex->complex) w`))
+        (CONV_TAC (DEPTH_CONV BETA_CONV))) (REPEAT CONJ_TAC))
+  [thenl_
+     (then_
+        (then_
+           (SIMP_TAC
+              [DIFFERENTIABLE_ON_EQ_DIFFERENTIABLE_AT; OPEN_UNIV; IN_UNIV])
+           (X_GEN_TAC `z:complex`))
+        (ASM_CASES_TAC `(z:complex) IN u`))
+     [thenl_ (then_ (MATCH_MP_TAC DIFFERENTIABLE_MUL_AT) CONJ_TAC)
+        [thenl_
+           (then_
+              (then_
+                 (thenl_
+                    (SUBGOAL_THEN
+                       `(lift o (\w:complex. hermite_cutoff(&1 -
               sum A (\a:complex. hermite_cutoff(
                 (norm(w - a) pow 2 - r pow 2) / cc))))) =
            (lift o hermite_cutoff o drop) o
            (\w:complex. lift(&1 - sum A (\a:complex. hermite_cutoff(
                 (norm(w - a) pow 2 - r pow 2) / cc))))`
-          SUBST1_TAC THENL
-         [REWRITE_TAC[FUN_EQ_THM; o_THM; LIFT_DROP]; ALL_TAC] THEN
-        MATCH_MP_TAC DIFFERENTIABLE_CHAIN_AT THEN CONJ_TAC THENL
-         [(* Inner: lift(1 - sigma) differentiable at z *)
-          SUBGOAL_THEN
-            `(\w:complex. lift(&1 - sum A (\a:complex. hermite_cutoff(
+                       SUBST1_TAC)
+                    [REWRITE_TAC [FUN_EQ_THM; o_THM; LIFT_DROP]; ALL_TAC])
+                 (MATCH_MP_TAC DIFFERENTIABLE_CHAIN_AT)) CONJ_TAC)
+           [thenl_
+              (then_
+                 (then_
+                    (thenl_
+                       (SUBGOAL_THEN
+                          `(\w:complex. lift(&1 - sum A (\a:complex. hermite_cutoff(
                   (norm(w - a) pow 2 - r pow 2) / cc)))) =
              (\w. lift(&1) - vsum A (\a:complex. lift(hermite_cutoff(
                   (norm(w - a) pow 2 - r pow 2) / cc))))`
-            SUBST1_TAC THENL
-           [REWRITE_TAC[FUN_EQ_THM; LIFT_SUB; LIFT_SUM; o_DEF];
-            ALL_TAC] THEN
-          MATCH_MP_TAC DIFFERENTIABLE_SUB THEN CONJ_TAC THENL
-           [REWRITE_TAC[DIFFERENTIABLE_CONST];
-            MATCH_MP_TAC DIFFERENTIABLE_VSUM THEN ASM_REWRITE_TAC[] THEN
-            X_GEN_TAC `a:complex` THEN DISCH_TAC THEN
-            REWRITE_TAC[differentiable] THEN
-            EXISTS_TAC `\h:complex. lift(
+                          SUBST1_TAC)
+                       [REWRITE_TAC [FUN_EQ_THM; LIFT_SUB; LIFT_SUM; o_DEF];
+                       ALL_TAC]) (MATCH_MP_TAC DIFFERENTIABLE_SUB)) CONJ_TAC)
+              [REWRITE_TAC [DIFFERENTIABLE_CONST];
+              then_
+                (then_
+                   (then_
+                      (then_
+                         (then_
+                            (then_
+                               (then_ (MATCH_MP_TAC DIFFERENTIABLE_VSUM)
+                                  (ASM_REWRITE_TAC []))
+                               (X_GEN_TAC `a:complex`))
+                            DISCH_TAC) (REWRITE_TAC [differentiable]))
+                      (EXISTS_TAC
+                         `\h:complex. lift(
               hermite_cutoff_deriv(
                 (norm(z - a) pow 2 - r pow 2) / cc) *
-              (&2 * ((z - a) dot h)) / cc)` THEN
-            MATCH_MP_TAC HERMITE_CUTOFF_SHIFTED_HAS_DERIVATIVE THEN
-            ASM_REWRITE_TAC[]];
-          (* Outer: (lift o hc o drop) differentiable *)
-          REWRITE_TAC[HERMITE_CUTOFF_DIFFERENTIABLE]];
-        (* f differentiable at z *)
-        UNDISCH_TAC `(f:complex->complex) differentiable_on u` THEN
-        ASM_SIMP_TAC[DIFFERENTIABLE_ON_EQ_DIFFERENTIABLE_AT] THEN
-        DISCH_THEN(MP_TAC o SPEC `z:complex`) THEN
-        ASM_REWRITE_TAC[]];
-      (* z NOT IN u: ef locally zero *)
-      SUBGOAL_THEN `~((z:complex) IN W)` ASSUME_TAC THENL
-       [ASM SET_TAC[]; ALL_TAC] THEN
-      REWRITE_TAC[differentiable] THEN
-      EXISTS_TAC `(\h:complex. (vec 0):complex)` THEN
-      MATCH_MP_TAC HAS_DERIVATIVE_TRANSFORM_WITHIN_OPEN THEN
-      EXISTS_TAC `(\w:complex. (vec 0):complex)` THEN
-      EXISTS_TAC `(:complex) DIFF W` THEN
-      ASM_REWRITE_TAC[IN_DIFF; IN_UNIV] THEN CONJ_TAC THENL
-       [X_GEN_TAC `y:complex` THEN REWRITE_TAC[IN_DIFF; IN_UNIV] THEN
-        DISCH_TAC THEN CONV_TAC SYM_CONV THEN ASM_MESON_TAC[];
-        REWRITE_TAC[HAS_DERIVATIVE_CONST]]];
-    (* Property 2: continuous frechet_derivative *)
-    GEN_TAC THEN
-    (* SUBGOAL A: chi has_derivative [chain rule] at every z *)
-    SUBGOAL_THEN
-      `!z':complex.
+              (&2 * ((z - a) dot h)) / cc)`))
+                   (MATCH_MP_TAC HERMITE_CUTOFF_SHIFTED_HAS_DERIVATIVE))
+                (ASM_REWRITE_TAC [])];
+           REWRITE_TAC [HERMITE_CUTOFF_DIFFERENTIABLE]];
+        then_
+          (then_
+             (then_
+                (UNDISCH_TAC
+                   `(f:complex->complex) differentiable_on u`)
+                (ASM_SIMP_TAC [DIFFERENTIABLE_ON_EQ_DIFFERENTIABLE_AT]))
+             (DISCH_THEN ((o) MP_TAC (SPEC `z:complex`))))
+          (ASM_REWRITE_TAC [])];
+     thenl_
+       (then_
+          (then_
+             (then_
+                (then_
+                   (then_
+                      (then_
+                         (then_
+                            (thenl_
+                               (SUBGOAL_THEN
+                                  `~((z:complex) IN W)`
+                                  ASSUME_TAC) [ASM SET_TAC []; ALL_TAC])
+                            (REWRITE_TAC [differentiable]))
+                         (EXISTS_TAC
+                            `(\h:complex. (vec 0):complex)`))
+                      (MATCH_MP_TAC HAS_DERIVATIVE_TRANSFORM_WITHIN_OPEN))
+                   (EXISTS_TAC `(\w:complex. (vec 0):complex)`))
+                (EXISTS_TAC `(:complex) DIFF W`))
+             (ASM_REWRITE_TAC [IN_DIFF; IN_UNIV])) CONJ_TAC)
+       [then_
+          (then_
+             (then_
+                (then_ (X_GEN_TAC `y:complex`)
+                   (REWRITE_TAC [IN_DIFF; IN_UNIV])) DISCH_TAC)
+             (CONV_TAC SYM_CONV)) (ASM_MESON_TAC []);
+       REWRITE_TAC [HAS_DERIVATIVE_CONST]]];
+  thenl_
+    (then_
+       (then_
+          (then_
+             (thenl_
+                (then_
+                   (thenl_
+                      (then_
+                         (thenl_
+                            (then_
+                               (thenl_
+                                  (then_ GEN_TAC
+                                     (SUBGOAL_THEN
+                                        `!z':complex.
         ((\w:complex. lift(hermite_cutoff(&1 -
             sum A (\a:complex. hermite_cutoff(
               (norm(w - a) pow 2 - r pow 2) / cc)))))
@@ -11945,19 +12325,31 @@ let SMOOTH_EXTENSION_FROM_OPEN = prove
                 (norm(z' - a) pow 2 - r pow 2) / cc) *
               (&2 * ((z' - a) dot h')) / cc)))))
          (at z')`
-      ASSUME_TAC THENL
-     [X_GEN_TAC `z':complex` THEN
-      SUBGOAL_THEN
-        `(\w:complex. lift(hermite_cutoff(&1 -
+                                        ASSUME_TAC))
+                                  [thenl_
+                                     (then_
+                                        (then_
+                                           (thenl_
+                                              (then_
+                                                 (thenl_
+                                                    (then_
+                                                       (X_GEN_TAC
+                                                          `z':complex`)
+                                                       (SUBGOAL_THEN
+                                                          `(\w:complex. lift(hermite_cutoff(&1 -
             sum A (\a:complex. hermite_cutoff(
               (norm(w - a) pow 2 - r pow 2) / cc))))) =
          (lift o hermite_cutoff o drop) o
          (\w. lift(&1 - sum A (\a:complex. hermite_cutoff(
               (norm(w - a) pow 2 - r pow 2) / cc))))`
-        SUBST1_TAC THENL
-       [REWRITE_TAC[FUN_EQ_THM; o_THM; LIFT_DROP]; ALL_TAC] THEN
-      SUBGOAL_THEN
-        `(\h':complex. hermite_cutoff_deriv(&1 -
+                                                          SUBST1_TAC))
+                                                    [REWRITE_TAC
+                                                       [FUN_EQ_THM;
+                                                       o_THM;
+                                                       LIFT_DROP];
+                                                    ALL_TAC])
+                                                 (SUBGOAL_THEN
+                                                    `(\h':complex. hermite_cutoff_deriv(&1 -
             sum A (\a:complex. hermite_cutoff(
               (norm(z' - a) pow 2 - r pow 2) / cc))) %
            ((vec 0):real^1 - vsum A (\a:complex. lift(
@@ -11971,33 +12363,61 @@ let SMOOTH_EXTENSION_FROM_OPEN = prove
               hermite_cutoff_deriv(
                 (norm(z' - a) pow 2 - r pow 2) / cc) *
               (&2 * ((z' - a) dot h')) / cc)))`
-        SUBST1_TAC THENL
-       [REWRITE_TAC[FUN_EQ_THM; o_THM; LIFT_DROP]; ALL_TAC] THEN
-      MATCH_MP_TAC DIFF_CHAIN_AT THEN CONJ_TAC THENL
-       [(* Inner: (\w. lift(1 - sigma(w))) has_derivative *)
-        SUBGOAL_THEN
-          `(\w:complex. lift(&1 - sum A (\a:complex. hermite_cutoff(
+                                                    SUBST1_TAC))
+                                              [REWRITE_TAC
+                                                 [FUN_EQ_THM;
+                                                 o_THM;
+                                                 LIFT_DROP];
+                                              ALL_TAC])
+                                           (MATCH_MP_TAC DIFF_CHAIN_AT))
+                                        CONJ_TAC)
+                                     [thenl_
+                                        (then_
+                                           (then_
+                                              (thenl_
+                                                 (SUBGOAL_THEN
+                                                    `(\w:complex. lift(&1 - sum A (\a:complex. hermite_cutoff(
                 (norm(w - a) pow 2 - r pow 2) / cc)))) =
            (\w. lift(&1) - vsum A (\a:complex. lift(hermite_cutoff(
                 (norm(w - a) pow 2 - r pow 2) / cc))))`
-          SUBST1_TAC THENL
-         [REWRITE_TAC[FUN_EQ_THM; LIFT_SUB; LIFT_SUM; o_DEF];
-          ALL_TAC] THEN
-        MATCH_MP_TAC HAS_DERIVATIVE_SUB THEN CONJ_TAC THENL
-         [REWRITE_TAC[HAS_DERIVATIVE_CONST];
-          MATCH_MP_TAC HAS_DERIVATIVE_VSUM THEN ASM_REWRITE_TAC[] THEN
-          X_GEN_TAC `a:complex` THEN DISCH_TAC THEN
-          MATCH_MP_TAC HERMITE_CUTOFF_SHIFTED_HAS_DERIVATIVE THEN
-          ASM_REWRITE_TAC[]];
-        (* Outer: (lift o hc o drop) has_derivative at inner point *)
-        MP_TAC(SPEC `&1 - sum A (\a:complex. hermite_cutoff(
+                                                    SUBST1_TAC)
+                                                 [REWRITE_TAC
+                                                    [FUN_EQ_THM;
+                                                    LIFT_SUB;
+                                                    LIFT_SUM;
+                                                    o_DEF];
+                                                 ALL_TAC])
+                                              (MATCH_MP_TAC
+                                                 HAS_DERIVATIVE_SUB))
+                                           CONJ_TAC)
+                                        [REWRITE_TAC [HAS_DERIVATIVE_CONST];
+                                        then_
+                                          (then_
+                                             (then_
+                                                (then_
+                                                   (then_
+                                                      (MATCH_MP_TAC
+                                                         HAS_DERIVATIVE_VSUM)
+                                                      (ASM_REWRITE_TAC []))
+                                                   (X_GEN_TAC
+                                                      `a:complex`))
+                                                DISCH_TAC)
+                                             (MATCH_MP_TAC
+                                                HERMITE_CUTOFF_SHIFTED_HAS_DERIVATIVE))
+                                          (ASM_REWRITE_TAC [])];
+                                     then_
+                                       (MP_TAC
+                                          (SPEC
+                                             `&1 - sum A (\a:complex. hermite_cutoff(
             (norm(z' - a:complex) pow 2 - r pow 2) / cc))`
-          HAS_REAL_DERIVATIVE_HERMITE_EXPLICIT) THEN
-        REWRITE_TAC[HAS_REAL_FRECHET_DERIVATIVE_AT; o_DEF; LIFT_DROP]];
-      ALL_TAC] THEN
-    (* SUBGOAL B: chi derivative continuous on (:complex) *)
-    SUBGOAL_THEN
-      `(\z':complex.
+                                             HAS_REAL_DERIVATIVE_HERMITE_EXPLICIT))
+                                       (REWRITE_TAC
+                                          [HAS_REAL_FRECHET_DERIVATIVE_AT;
+                                          o_DEF;
+                                          LIFT_DROP])];
+                                  ALL_TAC])
+                               (SUBGOAL_THEN
+                                  `(\z':complex.
          hermite_cutoff_deriv(&1 -
            sum A (\a:complex. hermite_cutoff(
              (norm(z' - a) pow 2 - r pow 2) / cc))) %
@@ -12006,88 +12426,163 @@ let SMOOTH_EXTENSION_FROM_OPEN = prove
              (norm(z' - a) pow 2 - r pow 2) / cc) *
            (&2 * ((z' - a) dot h)) / cc))))
        continuous_on (:complex)`
-      ASSUME_TAC THENL
-     [(* hcd(1-sigma(z)) % (vec 0 - vsum A (...)) continuous *)
-      MATCH_MP_TAC CONTINUOUS_ON_MUL THEN CONJ_TAC THENL
-       [(* (lift o hcd(1-sigma)) continuous *)
-        REWRITE_TAC[o_DEF] THEN
-        SUBGOAL_THEN
-          `(\z':complex. lift(hermite_cutoff_deriv(&1 -
+                                  ASSUME_TAC))
+                            [thenl_
+                               (then_ (MATCH_MP_TAC CONTINUOUS_ON_MUL)
+                                  CONJ_TAC)
+                               [thenl_
+                                  (then_
+                                     (then_
+                                        (thenl_
+                                           (then_ (REWRITE_TAC [o_DEF])
+                                              (SUBGOAL_THEN
+                                                 `(\z':complex. lift(hermite_cutoff_deriv(&1 -
              sum A (\a:complex. hermite_cutoff(
                (norm(z' - a) pow 2 - r pow 2) / cc))))) =
            (lift o hermite_cutoff_deriv o drop) o
            (\z'. lift(&1 - sum A (\a:complex. hermite_cutoff(
                (norm(z' - a) pow 2 - r pow 2) / cc))))`
-          SUBST1_TAC THENL
-         [REWRITE_TAC[FUN_EQ_THM; o_THM; LIFT_DROP]; ALL_TAC] THEN
-        MATCH_MP_TAC CONTINUOUS_ON_COMPOSE THEN CONJ_TAC THENL
-         [(* (\z'. lift(1 - sigma(z'))) continuous *)
-          SUBGOAL_THEN
-            `(\z':complex. lift(&1 - sum A (\a:complex. hermite_cutoff(
+                                                 SUBST1_TAC))
+                                           [REWRITE_TAC
+                                              [FUN_EQ_THM; o_THM; LIFT_DROP];
+                                           ALL_TAC])
+                                        (MATCH_MP_TAC CONTINUOUS_ON_COMPOSE))
+                                     CONJ_TAC)
+                                  [thenl_
+                                     (then_
+                                        (then_
+                                           (thenl_
+                                              (SUBGOAL_THEN
+                                                 `(\z':complex. lift(&1 - sum A (\a:complex. hermite_cutoff(
                   (norm(z' - a) pow 2 - r pow 2) / cc)))) =
              (\z'. lift(&1) - vsum A (\a:complex. lift(hermite_cutoff(
                   (norm(z' - a) pow 2 - r pow 2) / cc))))`
-            SUBST1_TAC THENL
-           [REWRITE_TAC[FUN_EQ_THM; LIFT_SUB; LIFT_SUM; o_DEF];
-            ALL_TAC] THEN
-          MATCH_MP_TAC CONTINUOUS_ON_SUB THEN CONJ_TAC THENL
-           [REWRITE_TAC[CONTINUOUS_ON_CONST];
-            MATCH_MP_TAC CONTINUOUS_ON_VSUM THEN ASM_REWRITE_TAC[] THEN
-            X_GEN_TAC `a:complex` THEN DISCH_TAC THEN
-            ASM_SIMP_TAC[HC_SHIFTED_CONTINUOUS_ON]];
-          MATCH_MP_TAC CONTINUOUS_ON_SUBSET THEN
-          EXISTS_TAC `(:real^1)` THEN
-          REWRITE_TAC[SUBSET_UNIV; HERMITE_CUTOFF_DERIV_CONTINUOUS]];
-        (* vec 0 - vsum A (\a. lift(hcd * stuff)) continuous *)
-        MATCH_MP_TAC CONTINUOUS_ON_SUB THEN CONJ_TAC THENL
-         [REWRITE_TAC[CONTINUOUS_ON_CONST];
-          MATCH_MP_TAC CONTINUOUS_ON_VSUM THEN ASM_REWRITE_TAC[] THEN
-          X_GEN_TAC `a:complex` THEN DISCH_TAC THEN
-          (* lift(hcd(phi_a(z)) * (2*(z-a) dot h)/cc) *)
-          SUBGOAL_THEN
-            `(\z':complex. lift(
+                                                 SUBST1_TAC)
+                                              [REWRITE_TAC
+                                                 [FUN_EQ_THM;
+                                                 LIFT_SUB;
+                                                 LIFT_SUM;
+                                                 o_DEF];
+                                              ALL_TAC])
+                                           (MATCH_MP_TAC CONTINUOUS_ON_SUB))
+                                        CONJ_TAC)
+                                     [REWRITE_TAC [CONTINUOUS_ON_CONST];
+                                     then_
+                                       (then_
+                                          (then_
+                                             (then_
+                                                (MATCH_MP_TAC
+                                                   CONTINUOUS_ON_VSUM)
+                                                (ASM_REWRITE_TAC []))
+                                             (X_GEN_TAC
+                                                `a:complex`))
+                                          DISCH_TAC)
+                                       (ASM_SIMP_TAC
+                                          [HC_SHIFTED_CONTINUOUS_ON])];
+                                  then_
+                                    (then_
+                                       (MATCH_MP_TAC CONTINUOUS_ON_SUBSET)
+                                       (EXISTS_TAC `(:real^1)`))
+                                    (REWRITE_TAC
+                                       [SUBSET_UNIV;
+                                       HERMITE_CUTOFF_DERIV_CONTINUOUS])];
+                               thenl_
+                                 (then_ (MATCH_MP_TAC CONTINUOUS_ON_SUB)
+                                    CONJ_TAC)
+                                 [REWRITE_TAC [CONTINUOUS_ON_CONST];
+                                 thenl_
+                                   (then_
+                                      (then_
+                                         (thenl_
+                                            (then_
+                                               (then_
+                                                  (then_
+                                                     (then_
+                                                        (MATCH_MP_TAC
+                                                           CONTINUOUS_ON_VSUM)
+                                                        (ASM_REWRITE_TAC []))
+                                                     (X_GEN_TAC
+                                                        `a:complex`))
+                                                  DISCH_TAC)
+                                               (SUBGOAL_THEN
+                                                  `(\z':complex. lift(
               hermite_cutoff_deriv(
                 (norm(z' - a) pow 2 - r pow 2) / cc) *
               (&2 * ((z' - a) dot h)) / cc)) =
              (\z'. hermite_cutoff_deriv(
                 (norm(z' - a) pow 2 - r pow 2) / cc) %
                lift((&2 * ((z' - a) dot h)) / cc))`
-            SUBST1_TAC THENL
-           [REWRITE_TAC[FUN_EQ_THM] THEN GEN_TAC THEN
-            SIMP_TAC[CART_EQ; DIMINDEX_1; FORALL_1;
-              VECTOR_MUL_COMPONENT; lift; LAMBDA_BETA; LE_REFL] THEN
-            REAL_ARITH_TAC;
-            ALL_TAC] THEN
-          MATCH_MP_TAC CONTINUOUS_ON_MUL THEN CONJ_TAC THENL
-           [REWRITE_TAC[o_DEF] THEN
-            ASM_SIMP_TAC[HCD_SHIFTED_CONTINUOUS_ON];
-            SUBGOAL_THEN
-              `(\z':complex. lift((&2 * ((z' - a) dot h)) / cc)) =
+                                                  SUBST1_TAC))
+                                            [then_
+                                               (then_
+                                                  (then_
+                                                     (REWRITE_TAC
+                                                        [FUN_EQ_THM]) GEN_TAC)
+                                                  (SIMP_TAC
+                                                     [CART_EQ;
+                                                     DIMINDEX_1;
+                                                     FORALL_1;
+                                                     VECTOR_MUL_COMPONENT;
+                                                     lift;
+                                                     LAMBDA_BETA;
+                                                     LE_REFL]))
+                                               REAL_ARITH_TAC;
+                                            ALL_TAC])
+                                         (MATCH_MP_TAC CONTINUOUS_ON_MUL))
+                                      CONJ_TAC)
+                                   [then_ (REWRITE_TAC [o_DEF])
+                                      (ASM_SIMP_TAC
+                                         [HCD_SHIFTED_CONTINUOUS_ON]);
+                                   thenl_
+                                     (SUBGOAL_THEN
+                                        `(\z':complex. lift((&2 * ((z' - a) dot h)) / cc)) =
                (\z'. (inv cc * &2) % lift((z' - a) dot h))`
-              SUBST1_TAC THENL
-             [REWRITE_TAC[FUN_EQ_THM] THEN GEN_TAC THEN
-              SIMP_TAC[CART_EQ; DIMINDEX_1; FORALL_1;
-                VECTOR_MUL_COMPONENT; lift; LAMBDA_BETA; LE_REFL] THEN
-              UNDISCH_TAC `&0 < cc` THEN CONV_TAC REAL_FIELD;
-              MATCH_MP_TAC CONTINUOUS_ON_CMUL THEN
-              MATCH_MP_TAC CONTINUOUS_ON_LIFT_DOT2 THEN CONJ_TAC THENL
-               [MATCH_MP_TAC CONTINUOUS_ON_SUB THEN
-                REWRITE_TAC[CONTINUOUS_ON_ID; CONTINUOUS_ON_CONST];
-                REWRITE_TAC[CONTINUOUS_ON_CONST]]]]]];
-      ALL_TAC] THEN
-    (* SUBGOAL C: continuous_on u *)
-    SUBGOAL_THEN
-      `(\z':complex.
+                                        SUBST1_TAC)
+                                     [then_
+                                        (then_
+                                           (then_
+                                              (then_
+                                                 (REWRITE_TAC [FUN_EQ_THM])
+                                                 GEN_TAC)
+                                              (SIMP_TAC
+                                                 [CART_EQ;
+                                                 DIMINDEX_1;
+                                                 FORALL_1;
+                                                 VECTOR_MUL_COMPONENT;
+                                                 lift;
+                                                 LAMBDA_BETA;
+                                                 LE_REFL]))
+                                           (UNDISCH_TAC
+                                              `&0 < cc`))
+                                        (CONV_TAC REAL_FIELD);
+                                     thenl_
+                                       (then_
+                                          (then_
+                                             (MATCH_MP_TAC CONTINUOUS_ON_CMUL)
+                                             (MATCH_MP_TAC
+                                                CONTINUOUS_ON_LIFT_DOT2))
+                                          CONJ_TAC)
+                                       [then_
+                                          (MATCH_MP_TAC CONTINUOUS_ON_SUB)
+                                          (REWRITE_TAC
+                                             [CONTINUOUS_ON_ID;
+                                             CONTINUOUS_ON_CONST]);
+                                       REWRITE_TAC [CONTINUOUS_ON_CONST]]]]]];
+                            ALL_TAC])
+                         (SUBGOAL_THEN
+                            `(\z':complex.
         frechet_derivative
           (\w. hermite_cutoff(&1 -
             sum A (\a:complex. hermite_cutoff(
               (norm(w - a) pow 2 - r pow 2) / cc))) %
            (f:complex->complex) w) (at z') h)
        continuous_on u`
-      ASSUME_TAC THENL
-     [MATCH_MP_TAC CONTINUOUS_ON_EQ THEN
-      EXISTS_TAC
-        `\z':complex.
+                            ASSUME_TAC))
+                      [thenl_
+                         (then_
+                            (then_ (MATCH_MP_TAC CONTINUOUS_ON_EQ)
+                               (EXISTS_TAC
+                                  `\z':complex.
           hermite_cutoff(&1 -
             sum A (\a:complex. hermite_cutoff(
               (norm(z' - a) pow 2 - r pow 2) / cc))) %
@@ -12099,17 +12594,24 @@ let SMOOTH_EXTENSION_FROM_OPEN = prove
               hermite_cutoff_deriv(
                 (norm(z' - a) pow 2 - r pow 2) / cc) *
               (&2 * ((z' - a) dot h)) / cc)))) %
-          (f:complex->complex) z'` THEN
-      CONJ_TAC THENL
-       [(* Formula equals frechet_derivative on u *)
-        X_GEN_TAC `z':complex` THEN DISCH_TAC THEN
-        CONV_TAC SYM_CONV THEN
-        MP_TAC(ISPECL
-          [`\z'':complex. hermite_cutoff(&1 -
+          (f:complex->complex) z'`))
+                            CONJ_TAC)
+                         [thenl_
+                            (then_
+                               (then_
+                                  (then_
+                                     (then_
+                                        (then_
+                                           (X_GEN_TAC
+                                              `z':complex`)
+                                           DISCH_TAC) (CONV_TAC SYM_CONV))
+                                     (MP_TAC
+                                        (ISPECL
+                                           [`\z'':complex. hermite_cutoff(&1 -
               sum A (\a:complex. hermite_cutoff(
                 (norm(z'' - a) pow 2 - r pow 2) / cc))) %
              (f:complex->complex) z''`;
-           `\h':complex.
+                                           `\h':complex.
               hermite_cutoff(&1 -
                 sum A (\a:complex. hermite_cutoff(
                   (norm(z' - a) pow 2 - r pow 2) / cc))) %
@@ -12122,16 +12624,19 @@ let SMOOTH_EXTENSION_FROM_OPEN = prove
                     (norm(z' - a) pow 2 - r pow 2) / cc) *
                   (&2 * ((z' - a) dot h')) / cc)))) %
               (f:complex->complex) z'`;
-           `z':complex`]
-          FRECHET_DERIVATIVE_AT) THEN
-        CONV_TAC(DEPTH_CONV BETA_CONV) THEN
-        ANTS_TAC THENL
-         [(* Prove ef has_derivative [formula] at z' *)
-          MP_TAC(ISPECL
-            [`\z'':complex. hermite_cutoff(&1 -
+                                           `z':complex`]
+                                           FRECHET_DERIVATIVE_AT)))
+                                  (CONV_TAC (DEPTH_CONV BETA_CONV))) ANTS_TAC)
+                            [thenl_
+                               (then_
+                                  (then_
+                                     (then_
+                                        (MP_TAC
+                                           (ISPECL
+                                              [`\z'':complex. hermite_cutoff(&1 -
                 sum A (\a:complex. hermite_cutoff(
                   (norm(z'' - a) pow 2 - r pow 2) / cc)))`;
-             `\h':complex.
+                                              `\h':complex.
                 drop(hermite_cutoff_deriv(&1 -
                   sum A (\a:complex. hermite_cutoff(
                     (norm(z' - a) pow 2 - r pow 2) / cc))) %
@@ -12139,15 +12644,17 @@ let SMOOTH_EXTENSION_FROM_OPEN = prove
                     hermite_cutoff_deriv(
                       (norm(z' - a) pow 2 - r pow 2) / cc) *
                     (&2 * ((z' - a) dot h')) / cc))))`;
-             `f:complex->complex`;
-             `frechet_derivative (f:complex->complex) (at z')`;
-             `z':complex`]
-            HAS_DERIVATIVE_MUL_AT) THEN
-          REWRITE_TAC[o_DEF] THEN
-          DISCH_THEN MATCH_MP_TAC THEN CONJ_TAC THENL
-           [(* (lift o chi) has_derivative (lift o chi') at z' *)
-            SUBGOAL_THEN
-              `(\h':complex.
+                                              `f:complex->complex`;
+                                              `frechet_derivative (f:complex->complex) (at z')`;
+                                              `z':complex`]
+                                              HAS_DERIVATIVE_MUL_AT))
+                                        (REWRITE_TAC [o_DEF]))
+                                     (DISCH_THEN MATCH_MP_TAC)) CONJ_TAC)
+                               [then_
+                                  (then_
+                                     (thenl_
+                                        (SUBGOAL_THEN
+                                           `(\h':complex.
                 lift(drop(hermite_cutoff_deriv(&1 -
                   sum A (\a:complex. hermite_cutoff(
                     (norm(z' - a) pow 2 - r pow 2) / cc))) %
@@ -12163,139 +12670,221 @@ let SMOOTH_EXTENSION_FROM_OPEN = prove
                     hermite_cutoff_deriv(
                       (norm(z' - a) pow 2 - r pow 2) / cc) *
                     (&2 * ((z' - a) dot h')) / cc))))`
-              SUBST1_TAC THENL
-             [REWRITE_TAC[FUN_EQ_THM; LIFT_DROP]; ALL_TAC] THEN
-            FIRST_X_ASSUM(MP_TAC o SPEC `z':complex`) THEN
-            REWRITE_TAC[];
-            (* f has_derivative at z' *)
-            REWRITE_TAC[GSYM FRECHET_DERIVATIVE_WORKS] THEN
-            UNDISCH_TAC `(f:complex->complex) differentiable_on u` THEN
-            ASM_SIMP_TAC[DIFFERENTIABLE_ON_EQ_DIFFERENTIABLE_AT] THEN
-            DISCH_THEN(MP_TAC o SPEC `z':complex`) THEN
-            ASM_REWRITE_TAC[]];
-          (* Use equation to close equality goal *)
-          DISCH_THEN(fun th -> REWRITE_TAC[GSYM th]) THEN REFL_TAC];
-        (* Formula continuous on u *)
-        MATCH_MP_TAC CONTINUOUS_ON_ADD THEN CONJ_TAC THENL
-         [(* Term 1: hc(1-sigma) % Df h *)
-          MATCH_MP_TAC CONTINUOUS_ON_MUL THEN CONJ_TAC THENL
-           [(* (lift o hc(1-sigma)) continuous on u *)
-            REWRITE_TAC[o_DEF] THEN
-            MATCH_MP_TAC CONTINUOUS_ON_SUBSET THEN
-            EXISTS_TAC `(:complex)` THEN REWRITE_TAC[SUBSET_UNIV] THEN
-            SUBGOAL_THEN
-              `(\z':complex. lift(hermite_cutoff(&1 -
+                                           SUBST1_TAC)
+                                        [REWRITE_TAC [FUN_EQ_THM; LIFT_DROP];
+                                        ALL_TAC])
+                                     (FIRST_X_ASSUM
+                                        ((o) MP_TAC
+                                           (SPEC `z':complex`))))
+                                  (REWRITE_TAC []);
+                               then_
+                                 (then_
+                                    (then_
+                                       (then_
+                                          (REWRITE_TAC
+                                             [GSYM FRECHET_DERIVATIVE_WORKS])
+                                          (UNDISCH_TAC
+                                             `(f:complex->complex) differentiable_on u`))
+                                       (ASM_SIMP_TAC
+                                          [DIFFERENTIABLE_ON_EQ_DIFFERENTIABLE_AT]))
+                                    (DISCH_THEN
+                                       ((o) MP_TAC
+                                          (SPEC `z':complex`))))
+                                 (ASM_REWRITE_TAC [])];
+                            then_
+                              (DISCH_THEN (fun th -> REWRITE_TAC [GSYM th]))
+                              REFL_TAC];
+                         thenl_
+                           (then_ (MATCH_MP_TAC CONTINUOUS_ON_ADD) CONJ_TAC)
+                           [thenl_
+                              (then_ (MATCH_MP_TAC CONTINUOUS_ON_MUL)
+                                 CONJ_TAC)
+                              [thenl_
+                                 (then_
+                                    (then_
+                                       (thenl_
+                                          (then_
+                                             (then_
+                                                (then_
+                                                   (then_
+                                                      (REWRITE_TAC [o_DEF])
+                                                      (MATCH_MP_TAC
+                                                         CONTINUOUS_ON_SUBSET))
+                                                   (EXISTS_TAC
+                                                      `(:complex)`))
+                                                (REWRITE_TAC [SUBSET_UNIV]))
+                                             (SUBGOAL_THEN
+                                                `(\z':complex. lift(hermite_cutoff(&1 -
                 sum A (\a:complex. hermite_cutoff(
                   (norm(z' - a) pow 2 - r pow 2) / cc))))) =
                (lift o hermite_cutoff o drop) o
                (\z'. lift(&1 - sum A (\a:complex. hermite_cutoff(
                   (norm(z' - a) pow 2 - r pow 2) / cc))))`
-              SUBST1_TAC THENL
-             [REWRITE_TAC[FUN_EQ_THM; o_THM; LIFT_DROP]; ALL_TAC] THEN
-            MATCH_MP_TAC CONTINUOUS_ON_COMPOSE THEN CONJ_TAC THENL
-             [SUBGOAL_THEN
-                `(\z':complex. lift(&1 - sum A (\a:complex.
+                                                SUBST1_TAC))
+                                          [REWRITE_TAC
+                                             [FUN_EQ_THM; o_THM; LIFT_DROP];
+                                          ALL_TAC])
+                                       (MATCH_MP_TAC CONTINUOUS_ON_COMPOSE))
+                                    CONJ_TAC)
+                                 [thenl_
+                                    (then_
+                                       (then_
+                                          (thenl_
+                                             (SUBGOAL_THEN
+                                                `(\z':complex. lift(&1 - sum A (\a:complex.
                    hermite_cutoff(
                      (norm(z' - a) pow 2 - r pow 2) / cc)))) =
                  (\z'. lift(&1) - vsum A (\a:complex. lift(
                    hermite_cutoff(
                      (norm(z' - a) pow 2 - r pow 2) / cc))))`
-                SUBST1_TAC THENL
-               [REWRITE_TAC[FUN_EQ_THM; LIFT_SUB; LIFT_SUM; o_DEF];
-                ALL_TAC] THEN
-              MATCH_MP_TAC CONTINUOUS_ON_SUB THEN CONJ_TAC THENL
-               [REWRITE_TAC[CONTINUOUS_ON_CONST];
-                MATCH_MP_TAC CONTINUOUS_ON_VSUM THEN
-                ASM_REWRITE_TAC[] THEN
-                X_GEN_TAC `a:complex` THEN DISCH_TAC THEN
-                ASM_SIMP_TAC[HC_SHIFTED_CONTINUOUS_ON]];
-              MATCH_MP_TAC CONTINUOUS_ON_SUBSET THEN
-              EXISTS_TAC `(:real^1)` THEN
-              REWRITE_TAC[SUBSET_UNIV; HERMITE_CUTOFF_CONTINUOUS]];
-            (* frechet_derivative f h continuous on u *)
-            ASM_REWRITE_TAC[]];
-          (* Term 2: drop(D(h)) % f *)
-          MATCH_MP_TAC CONTINUOUS_ON_MUL THEN CONJ_TAC THENL
-           [(* (lift o drop(D(h))) = D(h) continuous on u *)
-            REWRITE_TAC[o_DEF] THEN
-            REWRITE_TAC[LIFT_DROP] THEN
-            MATCH_MP_TAC CONTINUOUS_ON_SUBSET THEN
-            EXISTS_TAC `(:complex)` THEN
-            ASM_REWRITE_TAC[SUBSET_UNIV];
-            (* f continuous on u *)
-            MATCH_MP_TAC CONTINUOUS_ON_SUBSET THEN
-            EXISTS_TAC `u:complex->bool` THEN
-            REWRITE_TAC[SUBSET_REFL] THEN
-            MATCH_MP_TAC DIFFERENTIABLE_IMP_CONTINUOUS_ON THEN
-            ASM_REWRITE_TAC[]]]];
-      ALL_TAC] THEN
-    (* SUBGOAL D: continuous_on ((:complex) DIFF W) *)
-    SUBGOAL_THEN
-      `(\z':complex.
+                                                SUBST1_TAC)
+                                             [REWRITE_TAC
+                                                [FUN_EQ_THM;
+                                                LIFT_SUB;
+                                                LIFT_SUM;
+                                                o_DEF];
+                                             ALL_TAC])
+                                          (MATCH_MP_TAC CONTINUOUS_ON_SUB))
+                                       CONJ_TAC)
+                                    [REWRITE_TAC [CONTINUOUS_ON_CONST];
+                                    then_
+                                      (then_
+                                         (then_
+                                            (then_
+                                               (MATCH_MP_TAC
+                                                  CONTINUOUS_ON_VSUM)
+                                               (ASM_REWRITE_TAC []))
+                                            (X_GEN_TAC
+                                               `a:complex`))
+                                         DISCH_TAC)
+                                      (ASM_SIMP_TAC
+                                         [HC_SHIFTED_CONTINUOUS_ON])];
+                                 then_
+                                   (then_ (MATCH_MP_TAC CONTINUOUS_ON_SUBSET)
+                                      (EXISTS_TAC `(:real^1)`))
+                                   (REWRITE_TAC
+                                      [SUBSET_UNIV;
+                                      HERMITE_CUTOFF_CONTINUOUS])];
+                              ASM_REWRITE_TAC []];
+                           thenl_
+                             (then_ (MATCH_MP_TAC CONTINUOUS_ON_MUL) CONJ_TAC)
+                             [then_
+                                (then_
+                                   (then_
+                                      (then_ (REWRITE_TAC [o_DEF])
+                                         (REWRITE_TAC [LIFT_DROP]))
+                                      (MATCH_MP_TAC CONTINUOUS_ON_SUBSET))
+                                   (EXISTS_TAC `(:complex)`))
+                                (ASM_REWRITE_TAC [SUBSET_UNIV]);
+                             then_
+                               (then_
+                                  (then_
+                                     (then_
+                                        (MATCH_MP_TAC CONTINUOUS_ON_SUBSET)
+                                        (EXISTS_TAC
+                                           `u:complex->bool`))
+                                     (REWRITE_TAC [SUBSET_REFL]))
+                                  (MATCH_MP_TAC
+                                     DIFFERENTIABLE_IMP_CONTINUOUS_ON))
+                               (ASM_REWRITE_TAC [])]]];
+                      ALL_TAC])
+                   (SUBGOAL_THEN
+                      `(\z':complex.
         frechet_derivative
           (\w. hermite_cutoff(&1 -
             sum A (\a:complex. hermite_cutoff(
               (norm(w - a) pow 2 - r pow 2) / cc))) %
            (f:complex->complex) w) (at z') h)
        continuous_on ((:complex) DIFF W)`
-      ASSUME_TAC THENL
-     [MATCH_MP_TAC CONTINUOUS_ON_EQ THEN
-      EXISTS_TAC `(\z':complex. (vec 0):complex)` THEN
-      CONJ_TAC THENL
-       [X_GEN_TAC `z':complex` THEN REWRITE_TAC[IN_DIFF; IN_UNIV] THEN
-        DISCH_TAC THEN CONV_TAC SYM_CONV THEN
-        MP_TAC(ISPECL
-          [`\w:complex. hermite_cutoff(&1 -
+                      ASSUME_TAC))
+                [thenl_
+                   (then_
+                      (then_ (MATCH_MP_TAC CONTINUOUS_ON_EQ)
+                         (EXISTS_TAC
+                            `(\z':complex. (vec 0):complex)`))
+                      CONJ_TAC)
+                   [thenl_
+                      (then_
+                         (then_
+                            (then_
+                               (then_
+                                  (then_
+                                     (then_
+                                        (X_GEN_TAC `z':complex`)
+                                        (REWRITE_TAC [IN_DIFF; IN_UNIV]))
+                                     DISCH_TAC) (CONV_TAC SYM_CONV))
+                               (MP_TAC
+                                  (ISPECL
+                                     [`\w:complex. hermite_cutoff(&1 -
               sum A (\a:complex. hermite_cutoff(
                 (norm(w - a) pow 2 - r pow 2) / cc))) %
              (f:complex->complex) w`;
-           `\h':complex. (vec 0):complex`;
-           `z':complex`]
-          FRECHET_DERIVATIVE_AT) THEN
-        CONV_TAC(DEPTH_CONV BETA_CONV) THEN
-        ANTS_TAC THENL
-         [(* Prove ef has_derivative vec 0 at z' *)
-          MATCH_MP_TAC HAS_DERIVATIVE_TRANSFORM_WITHIN_OPEN THEN
-          EXISTS_TAC `(\w:complex. (vec 0):complex)` THEN
-          EXISTS_TAC `(:complex) DIFF W` THEN
-          ASM_REWRITE_TAC[IN_DIFF; IN_UNIV] THEN CONJ_TAC THENL
-           [X_GEN_TAC `y:complex` THEN REWRITE_TAC[IN_DIFF; IN_UNIV] THEN
-            DISCH_TAC THEN CONV_TAC SYM_CONV THEN ASM_MESON_TAC[];
-            REWRITE_TAC[HAS_DERIVATIVE_CONST]];
-          (* Use equation to close equality goal *)
-          DISCH_THEN(fun th -> REWRITE_TAC[GSYM th]) THEN REWRITE_TAC[]];
-        REWRITE_TAC[CONTINUOUS_ON_CONST]];
-      ALL_TAC] THEN
-    (* Combine: continuity on (:complex) *)
-    SIMP_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_AT; OPEN_UNIV; IN_UNIV] THEN
-    X_GEN_TAC `w:complex` THEN
-    ASM_CASES_TAC `(w:complex) IN u` THENL
-     [ASM_MESON_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_AT];
-      SUBGOAL_THEN `(w:complex) IN (:complex) DIFF W` ASSUME_TAC THENL
-       [REWRITE_TAC[IN_DIFF; IN_UNIV] THEN ASM SET_TAC[];
-        ALL_TAC] THEN
-      ASM_MESON_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_AT]];
-    (* Property 3: bounded support *)
-    MATCH_MP_TAC BOUNDED_SUBSET THEN
-    EXISTS_TAC `W:complex->bool` THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[COMPACT_IMP_BOUNDED]; ALL_TAC] THEN
-    REWRITE_TAC[SUBSET; support; IN_ELIM_THM; NEUTRAL_VECTOR_ADD;
-                IN_UNIV] THEN
-    ASM_MESON_TAC[];
-    (* Property 4: ef = f on K *)
-    X_GEN_TAC `z:complex` THEN DISCH_TAC THEN
-    SUBGOAL_THEN
-      `&1 <= sum A (\a:complex. hermite_cutoff(
+                                     `\h':complex. (vec 0):complex`;
+                                     `z':complex`]
+                                     FRECHET_DERIVATIVE_AT)))
+                            (CONV_TAC (DEPTH_CONV BETA_CONV))) ANTS_TAC)
+                      [thenl_
+                         (then_
+                            (then_
+                               (then_
+                                  (then_
+                                     (MATCH_MP_TAC
+                                        HAS_DERIVATIVE_TRANSFORM_WITHIN_OPEN)
+                                     (EXISTS_TAC
+                                        `(\w:complex. (vec 0):complex)`))
+                                  (EXISTS_TAC
+                                     `(:complex) DIFF W`))
+                               (ASM_REWRITE_TAC [IN_DIFF; IN_UNIV])) CONJ_TAC)
+                         [then_
+                            (then_
+                               (then_
+                                  (then_ (X_GEN_TAC `y:complex`)
+                                     (REWRITE_TAC [IN_DIFF; IN_UNIV]))
+                                  DISCH_TAC) (CONV_TAC SYM_CONV))
+                            (ASM_MESON_TAC []);
+                         REWRITE_TAC [HAS_DERIVATIVE_CONST]];
+                      then_ (DISCH_THEN (fun th -> REWRITE_TAC [GSYM th]))
+                        (REWRITE_TAC [])];
+                   REWRITE_TAC [CONTINUOUS_ON_CONST]];
+                ALL_TAC])
+             (SIMP_TAC [CONTINUOUS_ON_EQ_CONTINUOUS_AT; OPEN_UNIV; IN_UNIV]))
+          (X_GEN_TAC `w:complex`))
+       (ASM_CASES_TAC `(w:complex) IN u`))
+    [ASM_MESON_TAC [CONTINUOUS_ON_EQ_CONTINUOUS_AT];
+    then_
+      (thenl_
+         (SUBGOAL_THEN `(w:complex) IN (:complex) DIFF W`
+            ASSUME_TAC)
+         [then_ (REWRITE_TAC [IN_DIFF; IN_UNIV]) (ASM SET_TAC []); ALL_TAC])
+      (ASM_MESON_TAC [CONTINUOUS_ON_EQ_CONTINUOUS_AT])];
+  then_
+    (then_
+       (thenl_
+          (then_
+             (then_ (MATCH_MP_TAC BOUNDED_SUBSET)
+                (EXISTS_TAC `W:complex->bool`)) CONJ_TAC)
+          [ASM_MESON_TAC [COMPACT_IMP_BOUNDED]; ALL_TAC])
+       (REWRITE_TAC
+          [SUBSET; support; IN_ELIM_THM; NEUTRAL_VECTOR_ADD; IN_UNIV]))
+    (ASM_MESON_TAC []);
+  then_
+    (thenl_
+       (then_
+          (thenl_
+             (then_ (then_ (X_GEN_TAC `z:complex`) DISCH_TAC)
+                (SUBGOAL_THEN
+                   `&1 <= sum A (\a:complex. hermite_cutoff(
             (norm(z - a) pow 2 - r pow 2) / cc))`
-      ASSUME_TAC THENL
-     [FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
-    SUBGOAL_THEN
-      `hermite_cutoff(&1 - sum A (\a:complex.
+                   ASSUME_TAC))
+             [then_ (FIRST_X_ASSUM MATCH_MP_TAC) (ASM_REWRITE_TAC []);
+             ALL_TAC])
+          (SUBGOAL_THEN
+             `hermite_cutoff(&1 - sum A (\a:complex.
          hermite_cutoff((norm(z - a) pow 2 - r pow 2) / cc))) = &1`
-      SUBST1_TAC THENL
-     [MATCH_MP_TAC HERMITE_CUTOFF_LE_0 THEN ASM_REAL_ARITH_TAC;
-      ALL_TAC] THEN
-    REWRITE_TAC[VECTOR_MUL_LID]]);;
+             SUBST1_TAC))
+       [then_ (MATCH_MP_TAC HERMITE_CUTOFF_LE_0) ASM_REAL_ARITH_TAC; ALL_TAC])
+    (REWRITE_TAC [VECTOR_MUL_LID])];
+|miz}));;
 
 (* ========================================================================= *)
 (* Product-space absolute integrability for the Cauchy kernel integrand.     *)

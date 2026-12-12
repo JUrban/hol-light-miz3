@@ -1220,9 +1220,6 @@ Examples/misiurewicz	@binding:Examples/misiurewicz.ml:723:4:LEMMA_6:0	f76a3cacef
 Examples/misiurewicz	@binding:Examples/misiurewicz.ml:926:4:THEOREM:0	23b2ac718de5fb16e7f86147d275053d
 Multivariate/gamma	@binding:Multivariate/gamma.ml:2800:36:LGAMMA_STIRLING:0	d48d887c331018a24eded1dec4c4566c
 Multivariate/gamma	@binding:Multivariate/gamma.ml:2800:4:LGAMMA_STIRLING_INTEGRALS_EXIST:0	d6b2435617a2d8a086159bf4f09d4aac
-100/green	@binding:100/green.ml:2828:4:PIECEWISE_HAS_DERIVATIVE_LOCAL:0	358e9e9322189e81043e3d43768dae56
-100/green	@binding:100/green.ml:3289:4:SMOOTH_EXTENSION_FROM_OPEN:0	0f9ac21c7f996582b102826c7be4db44
-100/green	@binding:100/green.ml:4163:4:COMPLEX_GREEN_ALT:0	9751919ae8fa36a46e8d4957e5cea08d
 100/isoperimetric	@binding:100/isoperimetric.ml:1146:4:ISOPERIMETRIC_THEOREM_CONVEX:0	7b2e049b9b237039d7abbeddf415e4f4
 100/isoperimetric	@binding:100/isoperimetric.ml:1730:4:STEP_LEMMA:0	30769fc77cdefca829de1c40663113e3
 100/isoperimetric	@binding:100/isoperimetric.ml:2535:4:ISOPERIMETRIC_CONVEXIFICATION:0	abea61d1167360290c086f4c41baa529
