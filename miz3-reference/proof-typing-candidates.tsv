@@ -1743,6 +1743,7 @@ Library/binomial.ml	@binding:Library/binomial.ml:316:4:APPELL_SEQUENCE:0	1	14	48
 Multivariate/specialtopologies.ml	@binding:Multivariate/specialtopologies.ml:72:4:COMPLETELY_REGULAR_SPACE_INDISCRETE_TOPOLOGY:0	1	13	16
 Logic/skolem.ml	@binding:Logic/skolem.ml:336:4:HOLDS_SKOLEMS_INDUCTION:0	0	963	
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:16792:4:HOMOTOPIC_ON_CLOPEN_UNIONS:0	0	630	
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:23678:15:__miz3_local_1190932:0	0	610	
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:54600:4:no_k33_planar_graph_data:0	0	570	
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:9918:4:BOUNDED_SETVARIATION_ABSOLUTELY_INTEGRABLE_INTERVAL:0	0	422	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:479:4:SINGLETON_RING:0	0	386	
@@ -1799,6 +1800,7 @@ WZ/wz.ml	@binding:WZ/wz.ml:319:4:COUNTABLE_RATPOLY:0	0	137
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:8301:4:FASHODA_INTERLACE:0	0	135	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:17749:5:CONTINUOUS_DISCRETE_RANGE_CONSTANT_EQ:0	0	134	
 EC/xzprojective.ml	@binding:EC/xzprojective.ml:46:4:MONTGOMERY_XZDOUBLE:0	0	133	
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:14509:14:__miz3_local_716139:0	0	133	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:17748:5:CONTINUOUS_DISCONNECTED_RANGE_CONSTANT_EQ:0	0	131	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:17750:5:CONTINUOUS_FINITE_RANGE_CONSTANT_EQ:0	0	131	
 Probability/independence.ml	@binding:Probability/independence.ml:650:4:INDEP_COMPL_INTERS_NUMSEG_BOTH:0	0	131	
@@ -1833,6 +1835,7 @@ Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:23580:4:s
 Multivariate/transcendentals.ml	@binding:Multivariate/transcendentals.ml:2923:4:HOMOTOPIC_INVERTIBLE_LINEAR_MAPS_ALT:0	0	98	
 Multivariate/transcendentals.ml	@binding:Multivariate/transcendentals.ml:7155:4:SIMPLY_CONNECTED_EQ_HOMOTOPIC_CIRCLEMAPS:0	0	98	
 Multivariate/transcendentals.ml	@binding:Multivariate/transcendentals.ml:7156:4:SIMPLY_CONNECTED_EQ_CONTRACTIBLE_CIRCLEMAP:0	0	98	
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:24273:15:__miz3_local_1223479:0	0	97	
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:1898:4:HAM_SANDWICH_THEOREM:0	0	97	
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:19376:4:SIMPLY_CONNECTED_PCROSS:0	0	97	
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:1846:4:SIMPLICIAL_SUBDIVISION_SHRINKS:0	0	94	

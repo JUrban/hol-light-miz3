@@ -1834,6 +1834,7 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:3898:4:OPEN_MAP_FST:0	616
 Examples/division_algebras.ml	@binding:Examples/division_algebras.ml:35:4:DIVISION_ALGEBRA:0	615	26
 Examples/reduct.ml	@binding:Examples/reduct.ml:229:4:LF_TC_FINITE:0	615	22
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:14329:4:SEPARATED_BETWEEN_FULL:0	615	11
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:23678:15:__miz3_local_1190932:0	614	2
 100/piseries.ml	@binding:100/piseries.ml:2494:4:TANPOLY_ODD_EVEN:0	613	11
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:337:4:HAS_MEASURE_0:0	613	16
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:12581:4:COMPACT_IN_IMP_MBOUNDED:0	613	28
@@ -4147,6 +4148,7 @@ Logic/prenex.ml	@binding:Logic/prenex.ml:29:4:QFREE_FORMSUBST:0	145	9
 Logic/prenex.ml	@binding:Logic/prenex.ml:35:4:QFREE_BV_EMPTY:0	145	10
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:1803:4:INTERVAL_BISECTION_STEP:0	145	8
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:214:4:CONTENT_UNIT:0	145	26
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:14509:14:__miz3_local_716139:0	145	9
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:26479:4:PROPER_LOCAL_HOMEOMORPHISM_GLOBAL:0	145	26
 sets.ml	@binding:sets.ml:1859:4:FINREC_EXISTS_LEMMA:0	145	11
 100/desargues.ml	@binding:100/desargues.ml:87:4:ORTHOGONAL_COMBINE:0	144	7
@@ -4794,6 +4796,7 @@ Logic/givensem.ml	@binding:Logic/givensem.ml:65:4:ALLRESOLVENTS_SEM_UNION:0	98	9
 Logic/linear.ml	@binding:Logic/linear.ml:220:4:SUFFIX_LENGTH:0	98	8
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:17244:4:INTERIOR_CONVEX_HULL_3_MINIMAL:0	98	30
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:23976:4:PATH_LENGTH_SUBPATH:0	98	21
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:24273:15:__miz3_local_1223479:0	98	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:28540:4:JORDAN_BROUWER_NONSEPARATION:0	98	12
 Permutation/permutation.ml	@binding:Permutation/permutation.ml:69:4:LIST_UNIQ_PERMUTED_SET_OF_LIST:0	98	7
 Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:603:4:UNLESS_cor5:0	98	10
@@ -15029,6 +15032,7 @@ Multivariate/measure.ml	@binding:Multivariate/measure.ml:16791:4:BANACH_SPROPERT
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:19113:4:HAS_ABSOLUTE_INTEGRAL_CHANGE_OF_VARIABLES:0	3	2
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:22160:4:CONNECTED_JACOBIAN_RANGE_ALT:0	3	2
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:23178:4:DOUBLE_LEBESGUE_MEASURABLE_INVERSE_FUNCTION_GEN:0	3	2
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:24533:15:__miz3_local_1237385:0	3	2
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:24634:4:LEBESGUE_DIFFERENTIATION_THEOREM:0	3	1
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:25720:4:ABSOLUTE_INTEGRAL_NORM_DERIVATIVE_LE_VARIATION_ALT:0	3	2
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:26556:4:CONVERSE_SARD:0	3	2
@@ -17375,6 +17379,7 @@ Multivariate/measure.ml	@binding:Multivariate/measure.ml:183:4:MEASURE_INTERVAL_
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:213:4:MEASURE_INTERVAL_4:0	2	1
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:21956:4:MEASURE_DIFFERENTIABLE_IMAGE_APPROX:0	2	1
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:2215:4:HALF_MEASURES:0	2	1
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:24587:15:__miz3_local_1240321:0	2	2
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:25051:4:ABSOLUTE_INTEGRAL_ABSOLUTELY_CONTINUOUS_DERIVATIVE_EQ:0	2	1
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:25554:4:ABSOLUTELY_CONTINUOUS_INDEFINITE_INTEGRAL_EQ:0	2	1
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:25905:4:VECTOR_VARIATION_INTEGRAL_NORM_DERIVATIVE_REV:0	2	2
@@ -25688,6 +25693,8 @@ Multivariate/measure.ml	@binding:Multivariate/measure.ml:403:4:MEASURE_SING:0	1	
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:407:4:MEASURABLE_MEASURE_POS_LT:0	1	1
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:42:4:HAS_MEASURE_MEASURABLE_MEASURE:0	1	1
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:454:4:MEASURE_DIFF_SUBSET:0	1	1
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:4616:14:__miz3_local_222488:0	1	1
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:4630:15:__miz3_local_223146:0	1	1
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:46:4:HAS_MEASURE_IMP_MEASURABLE:0	1	1
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:480:4:HAS_MEASURE_UNION_NEGLIGIBLE_EQ:0	1	1
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:489:4:HAS_MEASURE_DIFF_NEGLIGIBLE_EQ:0	1	1
@@ -42168,6 +42175,10 @@ Multivariate/measure.ml	@binding:Multivariate/measure.ml:1044:4:NOT_NEGLIGIBLE_U
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:10940:4:CONTINUOUS_ON_MEASURE_IN_HALFSPACE:0	0	0
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:140:4:MEASURE_INTERVAL_1:0	0	0
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:148:4:MEASURE_INTERVAL_1_ALT:0	0	0
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:23430:15:__miz3_local_1177933:0	0	0
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:23437:15:__miz3_local_1178246:0	0	0
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:24057:15:__miz3_local_1211575:0	0	0
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:24496:15:__miz3_local_1235355:0	0	0
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:24701:4:LEBESGUE_DIFFERENTIATION_THEOREM_INCREASING:0	0	0
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:25857:4:INCREASING_FTC_AE_IMP_ABSOLUTELY_CONTINUOUS:0	0	0
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:27205:4:POSITIVE_AE_DERIVATIVE_IMP_NONDECREASING:0	0	0

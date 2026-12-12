@@ -103134,6 +103134,15 @@ Multivariate/measure.ml	@binding:Multivariate/measure.ml:1441:4:HAS_MEASURE_NEST
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:1441:4:HAS_MEASURE_NESTED_UNIONS:0	measure	2
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:1441:4:HAS_MEASURE_NESTED_UNIONS:0	IMAGE	1
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:1441:4:HAS_MEASURE_NESTED_UNIONS:0	~	1
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:14509:14:__miz3_local_716139:0	d	102
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:14509:14:__miz3_local_716139:0	l	13
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:14509:14:__miz3_local_716139:0	k	9
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:14509:14:__miz3_local_716139:0	n	8
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:14509:14:__miz3_local_716139:0	f	6
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:14509:14:__miz3_local_716139:0	f'	3
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:14509:14:__miz3_local_716139:0	vec	2
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:14509:14:__miz3_local_716139:0	B	1
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:14509:14:__miz3_local_716139:0	a	1
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:1478:4:MEASURABLE_NESTED_UNIONS:0	s	1
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:1488:4:HAS_MEASURE_COUNTABLE_NEGLIGIBLE_UNIONS:0	n	52
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:1488:4:HAS_MEASURE_COUNTABLE_NEGLIGIBLE_UNIONS:0	s	17
@@ -104723,6 +104732,9 @@ Multivariate/measure.ml	@binding:Multivariate/measure.ml:2365:4:STARLIKE_NEGLIGI
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:2365:4:STARLIKE_NEGLIGIBLE_BOUNDED_MEASURABLE:0	open_interval	1
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:2365:4:STARLIKE_NEGLIGIBLE_BOUNDED_MEASURABLE:0	real_add	1
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:2365:4:STARLIKE_NEGLIGIBLE_BOUNDED_MEASURABLE:0	real_inv	1
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:23678:15:__miz3_local_1190932:0	d	344
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:23678:15:__miz3_local_1190932:0	c	270
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:24273:15:__miz3_local_1223479:0	u	98
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:244:4:MEASURABLE_INTER:0	vec	48
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:244:4:MEASURABLE_INTER:0	NUMERAL	23
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:244:4:MEASURABLE_INTER:0	_0	23
@@ -104748,6 +104760,10 @@ Multivariate/measure.ml	@binding:Multivariate/measure.ml:244:4:MEASURABLE_INTER:
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:244:4:MEASURABLE_INTER:0	INTER	1
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:244:4:MEASURABLE_INTER:0	absolutely_integrable_on	1
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:244:4:MEASURABLE_INTER:0	lambda	1
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:24533:15:__miz3_local_1237385:0	x	2
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:24533:15:__miz3_local_1237385:0	f	1
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:24587:15:__miz3_local_1240321:0	f	1
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:24587:15:__miz3_local_1240321:0	k	1
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:24634:4:LEBESGUE_DIFFERENTIATION_THEOREM:0	f	3
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:24674:4:LEBESGUE_DIFFERENTIATION_THEOREM_ALT:0	f	1
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:24684:4:LEBESGUE_DIFFERENTIATION_THEOREM_GEN:0	f	1
@@ -106726,6 +106742,8 @@ Multivariate/measure.ml	@binding:Multivariate/measure.ml:460:4:HAS_MEASURE_UNION
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:460:4:HAS_MEASURE_UNION_NEGLIGIBLE:0	lift	1
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:460:4:HAS_MEASURE_UNION_NEGLIGIBLE:0	m	1
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:460:4:HAS_MEASURE_UNION_NEGLIGIBLE:0	negligible	1
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:4616:14:__miz3_local_222488:0	s	1
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:4630:15:__miz3_local_223146:0	s	1
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:46:4:HAS_MEASURE_IMP_MEASURABLE:0	s	1
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:470:4:HAS_MEASURE_DIFF_NEGLIGIBLE:0	vec	6
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:470:4:HAS_MEASURE_DIFF_NEGLIGIBLE:0	s	1
