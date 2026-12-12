@@ -70,7 +70,9 @@ def setup(args, record, runtime):
         'needs "miz3/miz3_inline.ml";;',
         f"loadt {ml_string(reader / 'capture.ml')};;",
         f"Miz3_inline.use_prerequisites {ml_string(args.edition / 'miz3-reference/prerequisites')};;",
-        f"needs {ml_string(source)};;",
+    ]
+    statements += [f"needs {ml_string(path)};;" for path in (args.load or [source])]
+    statements += [
         f"close_out (open_out {ml_string(args.out / 'source-returned')});;",
         f"Miz3_sketch_capture.register_references {ml_string(inputs)} (Miz3_binding_log.bindings ());;",
     ]
@@ -114,6 +116,8 @@ def run(args):
     origin, identity = checkpoint_chain(receipt)
     source = record["entry"]
     root = Path(record["root"])
+    if args.load and not args.export_loaded and source not in args.load:
+        raise ValueError(f"original loader sequence must include the restored entry {source}")
     pin = (args.edition / "miz3-reference/revision.txt").read_text().strip()
     if record["revision"] != pin or identity["revision"] != pin or revision(root) != pin or not record.get("own_dispatcher"):
         raise ValueError("checkpoint is outside the pinned edition or has no independent dispatcher")
@@ -243,7 +247,7 @@ def main():
     p.add_argument("--edition", type=Path, required=True)
     p.add_argument("--input", type=Path)
     p.add_argument("--source-file", action="append", default=[], help="select a source file loaded by the original entry driver")
-    p.add_argument("--load", action="append", default=[], help="load a pinned original file before exporting the restored context")
+    p.add_argument("--load", action="append", default=[], help="extend the restored context with original files in order")
     p.add_argument("--selectors", type=Path, help="restrict reader replay to the given original selectors")
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--hol2mg", type=Path)
@@ -259,8 +263,6 @@ def main():
         p.error("worker counts and time limits must be positive")
     if args.export_loaded and not args.hol2mg:
         p.error("--export-loaded requires --hol2mg")
-    if args.load and not args.export_loaded:
-        p.error("--load requires --export-loaded")
     if not args.export_loaded and not args.input:
         p.error("native replay requires --input")
     for field in ("checkpoint", "startup", "edition", "input", "out", "hol2mg", "selectors"):
