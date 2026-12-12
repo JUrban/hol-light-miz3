@@ -49,7 +49,6 @@ Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:1015:4:DET_CO
 Logic/resolution.ml	@binding:Logic/resolution.ml:706:4:RESOLUTION_COMPLETE:0	463	1249	429
 Library/primitive.ml	@binding:Library/primitive.ml:1321:4:COUNT_ROOTS_MODULO_ODD_GEN:0	461	1746	1186
 Arithmetic/fol.ml	@binding:Arithmetic/fol.ml:224:4:HOLDS_VALUATION:0	456	918	237
-Library/products.ml	@binding:Library/products.ml:269:4:HAS_SIZE_CART:0	441	1017	494
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:1100:4:COFACTOR_CMUL:0	440	1301	5
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:3515:4:MEASURABLE_OUTER_CLOSED_INTERVALS:0	428	1437	206
 Library/primitive.ml	@binding:Library/primitive.ml:163:4:COUNT_ORDERS_MODULO_PRIME:0	417	1138	34
@@ -356,6 +355,7 @@ Arithmetic/tarski.ml	@binding:Arithmetic/tarski.ml:237:4:FV_QDIAG:0	94	249	6
 Formal_ineqs/trig/matan.hl	@binding:Formal_ineqs/trig/matan.hl:311:4:Matan.matan_second_derivative_abs1:0	93	570	1
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:3188:4:LEADSTO_thm35_lemma01_3:0	93	341	5
 Unity/mk_comp_unity.ml	@binding:Unity/mk_comp_unity.ml:372:4:COMP_UNITY_cor8:0	92	394	1
+Library/products.ml	@binding:Library/products.ml:269:4:HAS_SIZE_CART:0	92	345	958
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:2145:4:LEADSTO2_thm3_lemma1:0	92	236	5
 Logic/skolem.ml	@binding:Logic/skolem.ml:1187:4:SKOLEM_SATISFIABLE:0	92	226	2
 GL/misc.ml	@binding:GL/misc.ml:134:4:HAS_SIZE_LENGTH_EQ:0	92	177	34
@@ -826,7 +826,6 @@ Multivariate/measure.ml	@binding:Multivariate/measure.ml:771:4:MEASURE_UNIONS_LE
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:2297:4:SEQITERATE_OUTERGA_EQ_0:0	31	95	24
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:12174:4:LEBESGUE_MEASURABLE_SMALL_IMP_NEGLIGIBLE:0	31	68	14
 Logic/herbrand.ml	@binding:Logic/herbrand.ml:150:4:HERBRAND_THEOREM:0	31	67	213
-Library/products.ml	@binding:Library/products.ml:333:4:CARD_CART:0	31	65	1
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:6060:4:CONTENT_IMAGE_STRETCH_INTERVAL:0	30	427	1
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:5893:4:HAS_INTEGRAL_TWIZZLE_EQ:0	30	345	15
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:51:4:Series.power_series_simple_bound:0	30	283	1
@@ -2818,6 +2817,9 @@ Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:3377:4:metric_continuou
 Library/card.ml	@binding:Library/card.ml:739:4:CARD_ADD_C:0	0	17	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:13373:4:GROUP_SEMIDIRECT_SUM_KER_IM:0	0	17	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:16534:4:GROUP_EXACTNESS_EPIMORPHISM:0	0	17	
+Library/products.ml	@binding:Library/products.ml:192:4:NPRODUCT_RELATED_NONEMPTY:0	0	17	
+Library/products.ml	@binding:Library/products.ml:579:4:IPRODUCT_RELATED_NONEMPTY:0	0	17	
+Library/products.ml	@binding:Library/products.ml:898:4:PRODUCT_RELATED_NONEMPTY:0	0	17	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:20575:4:ISOMORPHIC_RING_POWSER_POWSER:0	0	17	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:20887:4:ISOMORPHIC_RING_POLY_POLY:0	0	17	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:6488:4:CARD_LE_RING_MONOMORPHIC_IMAGE:0	0	17	
@@ -3020,6 +3022,9 @@ Library/grouptheory.ml	@binding:Library/grouptheory.ml:3494:4:SUBGROUP_OF_HOMOMO
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:4126:4:ABELIAN_GROUP_HOMOMORPHISM_GROUP_MUL:0	0	14	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:8111:4:SUBGROUP_GROUP_IMAGE:0	0	14	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:8995:4:GROUP_ELEMENT_ORDER_POW:0	0	14	
+Library/products.ml	@binding:Library/products.ml:170:4:NPRODUCT_RELATED:0	0	14	
+Library/products.ml	@binding:Library/products.ml:557:4:IPRODUCT_RELATED:0	0	14	
+Library/products.ml	@binding:Library/products.ml:876:4:PRODUCT_RELATED:0	0	14	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:12299:4:RING_IRREDUCIBLE_EQ_MAXIMAL_IDEAL:0	0	14	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:14355:4:EUCLIDEAN_RING_UNIVERSAL_SIDE_DIVISOR:0	0	14	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:29428:4:RING_ORDER_POW:0	0	14	

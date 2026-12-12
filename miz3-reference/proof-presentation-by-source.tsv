@@ -259,7 +259,7 @@ Library/poly.ml	118	21	19	207	996	45333
 Library/pratt.ml	43	28	21	524	1850	109001
 Library/prime.ml	286	42	38	558	349	38239
 Library/primitive.ml	57	54	46	1321	7537	360833
-Library/products.ml	150	51	22	177	602	145956
+Library/products.ml	150	4	4	72	318	66099
 Library/rabin_test.ml	17	3	3	311	5504	137655
 Library/ringtheory.ml	2062	164	148	5336	637	768805
 Library/rstc.ml	119	2	1	30	130	15590

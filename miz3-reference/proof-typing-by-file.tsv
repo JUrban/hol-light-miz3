@@ -96,7 +96,6 @@ Library/calc_real.ml	66	11005	39
 Examples/cooper.ml	117	10970	63
 Library/integer.ml	218	10861	61
 Unity/mk_unless.ml	54	10606	49
-Library/products.ml	150	9729	84
 Arithmetic/definability.ml	35	9496	81
 Logic/fole.ml	49	9308	100
 Unity/mk_ensures.ml	36	9085	38
@@ -251,6 +250,7 @@ Tutorial/Number_theory.ml	23	849	26
 Rqe/dedmatrix_thms.ml	13	847	29
 Formal_ineqs/trig/atn.hl	31	842	32
 Examples/dlo.ml	14	799	31
+Library/products.ml	150	798	45
 ind_types.ml	30	797	33
 100/circle.ml	5	791	50
 EC/jacobian.ml	25	761	2

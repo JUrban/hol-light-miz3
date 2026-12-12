@@ -348,7 +348,7 @@ Library/poly.ml	118	0	94	0	0	0	24	0
 Library/pratt.ml	43	2	0	0	0	0	41	0
 Library/prime.ml	286	0	234	0	0	0	52	0
 Library/primitive.ml	57	0	0	0	0	0	57	0
-Library/products.ml	150	0	0	0	0	0	150	0
+Library/products.ml	150	91	0	0	0	0	59	0
 Library/q.ml	0	0	0	0	0	0	0	0
 Library/rabin_test.ml	17	0	17	0	0	0	0	0
 Library/records.ml	0	0	0	0	0	0	0	0

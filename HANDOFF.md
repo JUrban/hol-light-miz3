@@ -6,6 +6,8 @@ See the [migration report](handoff/REPORT.md) for audited coverage, proof automa
 
 Editions carrying `miz3-reference/importer-runtime.json` identify the bundled importer commit and the SHA-256 of every runtime source. The edition audit checks those bytes against the native regression receipt and validates the accompanying transcript.
 
+When a full original-context replay allocates different numeric names for invented type variables in a closed sequent, the edition keeps the exact sequent from the new independent check. `prior_original_sequent_digests` in the correspondence ledger links earlier byte representations to independently checked proof archive entries. The edition audit checks that the variable renumbering is bijective and that every other serialized atom is identical.
+
 ## Migration checkpoint
 
 Checkpoint part `native-129.zip` preserves the automatic Words re-export, all 18 Morley proofs, and six Gamma initializer proofs and five arithmetic initializer proofs. The [replay records](handoff/evidence/words-morley-and-gamma-replays.json) link the independent checks, whole-file replays, and typing measurements.
@@ -104,7 +106,9 @@ Checkpoint part `native-070.zip` preserves 165 independently checked elliptic-cu
 
 Checkpoint part `native-065.zip` preserves 68 independently checked proofs from the first `Tutorial/all.ml` session, one previously checked core prerequisite, and 92 additional measure proofs. It also retains the original load transcript for the later Tutorial notation conflict. The checkpoint manifest records the archive size and SHA-256.
 
-The latest source edition embeds 47,281 independently checked proofs across 458 original files and has 440 complete-file receipts. It adds 29 proofs. The original loading contexts returned the rewritten files after checking 858 embedded sequents in `Library/words.ml`, 18 embedded sequents in `100/morley.ml`, 84 embedded sequents in `Multivariate/gamma.ml`, 20 embedded sequents in `Formal_ineqs/arith/float_pow.hl`, 62 embedded sequents in `Formal_ineqs/arith/arith_num.hl`. [Download the 47,281-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47281).
+The latest source edition embeds 47,281 independently checked proofs across 458 original files and has 440 complete-file receipts. It adds 0 proofs. The original loading contexts returned the rewritten files after checking 150 embedded sequents in `Library/products.ml`. [Download the 47,281-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47281-library-products-original-prerequisites-unknown-provenance-replay).
+
+The prior source edition embeds 47,281 independently checked proofs across 458 original files and has 440 complete-file receipts. It adds 29 proofs. The original loading contexts returned the rewritten files after checking 858 embedded sequents in `Library/words.ml`, 18 embedded sequents in `100/morley.ml`, 84 embedded sequents in `Multivariate/gamma.ml`, 20 embedded sequents in `Formal_ineqs/arith/float_pow.hl`, 62 embedded sequents in `Formal_ineqs/arith/arith_num.hl`. [Download the 47,281-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47281).
 
 The prior source edition embeds 47,252 independently checked proofs across 457 original files and has 439 complete-file receipts. It adds 10 proofs. The original loading contexts returned the rewritten files after checking 1,038 embedded sequents in `Multivariate/paths.ml`. [Download the 47,252-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47252).
 

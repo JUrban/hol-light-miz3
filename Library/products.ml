@@ -60,21 +60,15 @@ let NPRODUCT_ADD_SPLIT = Miz3_inline.prove
  (`!f m n p.
         m <= n + 1
         ==> (nproduct (m..(n+p)) f = nproduct(m..n) f * nproduct(n+1..n+p) f)`,
-  ("@binding:Library/products.ml:34:4:NPRODUCT_ADD_SPLIT:0", {miz|!(f:num->num) (m:num) (n:num) (p:num).
-    (m:num) <= (n:num) + 1
-    ==> (nproduct:(num->bool)->(num->num)->num)
-        ((m:num)..(n:num) + (p:num))
-        (f:num->num) =
-        (nproduct:(num->bool)->(num->num)->num) ((m:num)..(n:num))
-        (f:num->num) *
-        (nproduct:(num->bool)->(num->num)->num)
-        ((n:num) + 1..(n:num) + (p:num))
-        (f:num->num) [1] by SIMP_TAC
+  ("@binding:Library/products.ml:34:4:NPRODUCT_ADD_SPLIT:0", {miz|forall f m n p.
+    m <= n + 1
+    ==> nproduct (m..n + p) f =
+        nproduct (m..n) f * nproduct (n + 1..n + p) f by SIMP_TAC
   [NUMSEG_ADD_SPLIT;
   NPRODUCT_UNION;
   DISJOINT_NUMSEG;
   FINITE_NUMSEG;
-  ARITH_RULE (parse_term "x < x + 1")];
+  ARITH_RULE `x < x + 1`];
 |miz}));;
 
 let NPRODUCT_POS_LT = Miz3_inline.prove
@@ -96,33 +90,15 @@ qed by REWRITE_TAC [IMP_CONJ], sufficient;
 
 let NPRODUCT_POS_LT_NUMSEG = Miz3_inline.prove
  (`!f m n. (!x. m <= x /\ x <= n ==> 0 < f x) ==> 0 < nproduct(m..n) f`,
-  ("@binding:Library/products.ml:47:4:NPRODUCT_POS_LT_NUMSEG:0", {miz|!(f:num->num) (m:num) (n:num).
-    (!(x:num).
-         (m:num) <= (x:num) /\ (x:num) <= (n:num)
-         ==> 0 < (f:num->num) (x:num))
-    ==> 0 <
-        (nproduct:(num->bool)->(num->num)->num) ((m:num)..(n:num))
-        (f:num->num) [1] by SIMP_TAC [NPRODUCT_POS_LT; FINITE_NUMSEG; IN_NUMSEG];
+  ("@binding:Library/products.ml:47:4:NPRODUCT_POS_LT_NUMSEG:0", {miz|forall f m n.
+    (forall x. m <= x /\ x <= n ==> 0 < f x) ==> 0 < nproduct (m..n) f by SIMP_TAC [NPRODUCT_POS_LT; FINITE_NUMSEG; IN_NUMSEG];
 |miz}));;
 
 let NPRODUCT_OFFSET = Miz3_inline.prove
  (`!f m p. nproduct(m+p..n+p) f = nproduct(m..n) (\i. f(i + p))`,
   ("@binding:Library/products.ml:51:4:NPRODUCT_OFFSET:0", {miz|parameter n be num;
-!(f:num->num) (m:num) (p:num).
-    (nproduct:(num->bool)->(num->num)->num)
-    ((m:num) + (p:num)..(n:num) + (p:num))
-    (f:num->num) =
-    (nproduct:(num->bool)->(num->num)->num) ((m:num)..(n:num))
-    (\(i:num). (f:num->num) ((i:num) + (p:num))) [1]
-proof
-  !(f:num->num) (m:num) (p:num).
-      (nproduct:(num->bool)->(num->num)->num) ((m:num)..(n:num))
-      ((f:num->num) o (\(i:num). (i:num) + (p:num))) =
-      (nproduct:(num->bool)->(num->num)->num) ((m:num)..(n:num))
-      (\(i:num). (f:num->num) ((i:num) + (p:num))) [2]
-    by REWRITE_TAC [o_DEF];
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [NUMSEG_OFFSET_IMAGE; NPRODUCT_IMAGE; EQ_ADD_RCANCEL; FINITE_NUMSEG]),2;
+forall f m p.
+    nproduct (m + p..n + p) f = nproduct (m..n) (\i. f (i + p)) by (SIMP_TAC [NUMSEG_OFFSET_IMAGE; NPRODUCT_IMAGE; EQ_ADD_RCANCEL; FINITE_NUMSEG] THEN REWRITE_TAC [o_DEF]);
 |miz}));;
 
 let NPRODUCT_SING = Miz3_inline.prove
@@ -132,10 +108,7 @@ let NPRODUCT_SING = Miz3_inline.prove
 
 let NPRODUCT_SING_NUMSEG = Miz3_inline.prove
  (`!f n. nproduct(n..n) f = f(n)`,
-  ("@binding:Library/products.ml:61:4:NPRODUCT_SING_NUMSEG:0", {miz|!(f:num->num) (n:num).
-    (nproduct:(num->bool)->(num->num)->num) ((n:num)..(n:num))
-    (f:num->num) =
-    (f:num->num) (n:num) [1] by REWRITE_TAC [NUMSEG_SING; NPRODUCT_SING];
+  ("@binding:Library/products.ml:61:4:NPRODUCT_SING_NUMSEG:0", {miz|forall f n. nproduct (n..n) f = f n by REWRITE_TAC [NUMSEG_SING; NPRODUCT_SING];
 |miz}));;
 
 let NPRODUCT_CLAUSES_NUMSEG = Miz3_inline.prove
@@ -143,115 +116,64 @@ let NPRODUCT_CLAUSES_NUMSEG = Miz3_inline.prove
    (!m n. nproduct(m..SUC n) f = if m <= SUC n then nproduct(m..n) f * f(SUC n)
                                 else nproduct(m..n) f)`,
   ("@binding:Library/products.ml:65:4:NPRODUCT_CLAUSES_NUMSEG:0", {miz|parameter f be num->num;
-(!(m:num).
-     (nproduct:(num->bool)->(num->num)->num) ((m:num)..0) (f:num->num) =
-     (if (m:num) = 0 then (f:num->num) 0 else 1)) /\
-(!(m:num) (n:num).
-     (nproduct:(num->bool)->(num->num)->num)
-     ((m:num)..(SUC:num->num) (n:num))
-     (f:num->num) =
-     (if (m:num) <= (SUC:num->num) (n:num)
-      then (nproduct:(num->bool)->(num->num)->num) ((m:num)..(n:num))
-           (f:num->num) *
-           (f:num->num) ((SUC:num->num) (n:num))
-      else (nproduct:(num->bool)->(num->num)->num) ((m:num)..(n:num))
-           (f:num->num))) [1]
+(!m. nproduct (m..0) f = (if m = 0 then f 0 else 1)) /\
+(!m n.
+     nproduct (m..SUC n) f =
+     (if m <= SUC n
+      then nproduct (m..n) f * f (SUC n)
+      else nproduct (m..n) f)) [1]
 proof
-  !(m:num).
-      (nproduct:(num->bool)->(num->num)->num)
-      (if (m:num) = 0 then {0} else {})
-      (f:num->num) =
-      (if (m:num) = 0 then (f:num->num) 0 else 1) [2]
+  !m.
+      nproduct (if m = 0 then {0} else {}) f =
+      (if m = 0 then f 0 else 1) [2]
   proof
     let m be num;
-    (m:num) = 0
-    ==> (nproduct:(num->bool)->(num->num)->num) {0} (f:num->num) =
-        (if (T:bool) then (f:num->num) 0 else 1) [3]
+    m = 0 ==> nproduct {0} f = (if T then f 0 else 1) [3]
     proof
-      assume (m:num) = 0 [4];
+      assume m = 0 [4];
     qed
       by MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [NPRODUCT_SING; NPRODUCT_CLAUSES; FINITE_NUMSEG; IN_NUMSEG]),4;
-    ~((m:num) = 0)
-    ==> (nproduct:(num->bool)->(num->num)->num) {} (f:num->num) =
-        (if (F:bool) then (f:num->num) 0 else 1) [5]
+    ~(m = 0) ==> nproduct {} f = (if F then f 0 else 1) [5]
     proof
-      assume ~((m:num) = 0) [6];
+      assume ~(m = 0) [6];
     qed
       by MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [NPRODUCT_SING; NPRODUCT_CLAUSES; FINITE_NUMSEG; IN_NUMSEG]),6;
   qed by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),3,5;
-  !(m:num) (n:num).
-      (nproduct:(num->bool)->(num->num)->num)
-      (if (m:num) <= (SUC:num->num) (n:num)
-       then (SUC:num->num) (n:num) INSERT ((m:num)..(n:num))
-       else (m:num)..(n:num))
-      (f:num->num) =
-      (if (m:num) <= (SUC:num->num) (n:num)
-       then (nproduct:(num->bool)->(num->num)->num) ((m:num)..(n:num))
-            (f:num->num) *
-            (f:num->num) ((SUC:num->num) (n:num))
-       else (nproduct:(num->bool)->(num->num)->num) ((m:num)..(n:num))
-            (f:num->num)) [7]
+  !m n.
+      nproduct (if m <= SUC n then SUC n INSERT (m..n) else m..n) f =
+      (if m <= SUC n
+       then nproduct (m..n) f * f (SUC n)
+       else nproduct (m..n) f) [7]
   proof
     let m n be num;
-    (m:num) <= (SUC:num->num) (n:num)
-    ==> (nproduct:(num->bool)->(num->num)->num)
-        ((SUC:num->num) (n:num) INSERT ((m:num)..(n:num)))
-        (f:num->num) =
-        (if (T:bool)
-         then (nproduct:(num->bool)->(num->num)->num)
-              ((m:num)..(n:num))
-              (f:num->num) *
-              (f:num->num) ((SUC:num->num) (n:num))
-         else (nproduct:(num->bool)->(num->num)->num)
-              ((m:num)..(n:num))
-              (f:num->num)) [8]
+    m <= SUC n
+    ==> nproduct (SUC n INSERT (m..n)) f =
+    (if T then nproduct (m..n) f * f (SUC n) else nproduct (m..n) f) [8]
     proof
-      assume (m:num) <= (SUC:num->num) (n:num) [9];
-      (if (SUC:num->num) (n:num) <= (n:num)
-       then (nproduct:(num->bool)->(num->num)->num) ((m:num)..(n:num))
-            (f:num->num)
-       else (f:num->num) ((SUC:num->num) (n:num)) *
-            (nproduct:(num->bool)->(num->num)->num) ((m:num)..(n:num))
-            (f:num->num)) =
-      (nproduct:(num->bool)->(num->num)->num) ((m:num)..(n:num))
-      (f:num->num) *
-      (f:num->num) ((SUC:num->num) (n:num)) [10]
+      assume m <= SUC n [9];
+      (if SUC n <= n
+       then nproduct (m..n) f
+       else f (SUC n) * nproduct (m..n) f) =
+      nproduct (m..n) f * f (SUC n) [10]
         by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [ARITH_RULE (parse_term "~(SUC n <= n)"); MULT_AC]),9;
     qed
       by MIZ3_HOL_BRANCHES [""] 1 (ASM_SIMP_TAC [NPRODUCT_SING; NPRODUCT_CLAUSES; FINITE_NUMSEG; IN_NUMSEG]),9,10;
-    ~((m:num) <= (SUC:num->num) (n:num))
-    ==> (nproduct:(num->bool)->(num->num)->num) ((m:num)..(n:num))
-        (f:num->num) =
-        (if (F:bool)
-         then (nproduct:(num->bool)->(num->num)->num)
-              ((m:num)..(n:num))
-              (f:num->num) *
-              (f:num->num) ((SUC:num->num) (n:num))
-         else (nproduct:(num->bool)->(num->num)->num)
-              ((m:num)..(n:num))
-              (f:num->num)) [11]
+    ~(m <= SUC n)
+    ==> nproduct (m..n) f =
+    (if F then nproduct (m..n) f * f (SUC n) else nproduct (m..n) f) [11]
     proof
-      assume ~((m:num) <= (SUC:num->num) (n:num)) [12];
+      assume ~(m <= SUC n) [12];
     qed
       by MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [NPRODUCT_SING; NPRODUCT_CLAUSES; FINITE_NUMSEG; IN_NUMSEG]),12;
   qed by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),8,11;
-  (!(m:num).
-       (nproduct:(num->bool)->(num->num)->num)
-       (if (m:num) = 0 then {0} else {})
-       (f:num->num) =
-       (if (m:num) = 0 then (f:num->num) 0 else 1)) /\
-  (!(m:num) (n:num).
-       (nproduct:(num->bool)->(num->num)->num)
-       (if (m:num) <= (SUC:num->num) (n:num)
-        then (SUC:num->num) (n:num) INSERT ((m:num)..(n:num))
-        else (m:num)..(n:num))
-       (f:num->num) =
-       (if (m:num) <= (SUC:num->num) (n:num)
-        then (nproduct:(num->bool)->(num->num)->num) ((m:num)..(n:num))
-             (f:num->num) *
-             (f:num->num) ((SUC:num->num) (n:num))
-        else (nproduct:(num->bool)->(num->num)->num) ((m:num)..(n:num))
-             (f:num->num))) [13]
+  (!m.
+       nproduct (if m = 0 then {0} else {}) f =
+       (if m = 0 then f 0 else 1)) /\
+  (!m n.
+       nproduct (if m <= SUC n then SUC n INSERT (m..n) else m..n) f =
+       (if m <= SUC n
+        then nproduct (m..n) f * f (SUC n)
+        else nproduct (m..n) f)) [13]
     by MIZ3_HOL_BRANCHES [] 2 (REPEAT STRIP_TAC),2,7;
 qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [NUMSEG_CLAUSES]),13;
 |miz}));;
@@ -270,14 +192,9 @@ qed by REWRITE_TAC [nproduct], sufficient;
 let NPRODUCT_EQ_NUMSEG = Miz3_inline.prove
  (`!f g m n. (!i. m <= i /\ i <= n ==> (f(i) = g(i)))
              ==> (nproduct(m..n) f = nproduct(m..n) g)`,
-  ("@binding:Library/products.ml:79:4:NPRODUCT_EQ_NUMSEG:0", {miz|!(f:num->num) (g:num->num) (m:num) (n:num).
-    (!(i:num).
-         (m:num) <= (i:num) /\ (i:num) <= (n:num)
-         ==> (f:num->num) (i:num) = (g:num->num) (i:num))
-    ==> (nproduct:(num->bool)->(num->num)->num) ((m:num)..(n:num))
-        (f:num->num) =
-        (nproduct:(num->bool)->(num->num)->num) ((m:num)..(n:num))
-        (g:num->num) [1] by MESON_TAC [NPRODUCT_EQ; FINITE_NUMSEG; IN_NUMSEG];
+  ("@binding:Library/products.ml:79:4:NPRODUCT_EQ_NUMSEG:0", {miz|forall f g m n.
+    (forall i. m <= i /\ i <= n ==> f i = g i)
+    ==> nproduct (m..n) f = nproduct (m..n) g by MESON_TAC [NPRODUCT_EQ; FINITE_NUMSEG; IN_NUMSEG];
 |miz}));;
 
 let NPRODUCT_EQ_0 = Miz3_inline.prove
@@ -297,14 +214,8 @@ qed by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient;
 
 let NPRODUCT_EQ_0_NUMSEG = Miz3_inline.prove
  (`!f m n. nproduct(m..n) f = 0 <=> ?x. m <= x /\ x <= n /\ f(x) = 0`,
-  ("@binding:Library/products.ml:90:4:NPRODUCT_EQ_0_NUMSEG:0", {miz|!(f:num->num) (m:num) (n:num).
-    ((nproduct:(num->bool)->(num->num)->num) ((m:num)..(n:num))
-     (f:num->num) =
-     0) =
-    (?(x:num).
-         (m:num) <= (x:num) /\
-         (x:num) <= (n:num) /\
-         (f:num->num) (x:num) = 0) [1] by SIMP_TAC [NPRODUCT_EQ_0; FINITE_NUMSEG; IN_NUMSEG; GSYM CONJ_ASSOC];
+  ("@binding:Library/products.ml:90:4:NPRODUCT_EQ_0_NUMSEG:0", {miz|forall f m n.
+    nproduct (m..n) f = 0 <=> (exists x. m <= x /\ x <= n /\ f x = 0) by SIMP_TAC [NPRODUCT_EQ_0; FINITE_NUMSEG; IN_NUMSEG; GSYM CONJ_ASSOC];
 |miz}));;
 
 let NPRODUCT_RESTRICT = Miz3_inline.prove
@@ -322,30 +233,14 @@ qed by MATCH_MP_TAC NPRODUCT_EQ, sufficient;
 let NPRODUCT_RESTRICT_SET = Miz3_inline.prove
  (`!P s f. nproduct {i:A | i IN s /\ P i} f =
            nproduct s (\i. if P i then f i else 1)`,
-  ("@binding:Library/products.ml:99:4:NPRODUCT_RESTRICT_SET:0", {miz|!(P:A->bool) (s:A->bool) (f:A->num).
-    (nproduct:(A->bool)->(A->num)->num)
-    {(i:A) | (i:A) IN (s:A->bool) /\ (P:A->bool) (i:A)}
-    (f:A->num) =
-    (nproduct:(A->bool)->(A->num)->num) (s:A->bool)
-    (\(i:A). if (P:A->bool) (i:A) then (f:A->num) (i:A) else 1) [1]
+  ("@binding:Library/products.ml:99:4:NPRODUCT_RESTRICT_SET:0", {miz|!(P:A->bool) s f. (nproduct {i | i IN s /\ P i} f =
+nproduct s (\i. if P i then f i else 1))
 proof
-  (monoidal:(num->num->num)->bool) ((*):num->num->num) [2]
-    by REWRITE_TAC [MONOIDAL_MUL];
-  !(P:A->bool) (s:A->bool) (f:A->num).
-      (iterate:(num->num->num)->(A->bool)->(A->num)->num)
-      ((*):num->num->num)
-      {(i:A) | (i:A) IN (s:A->bool) /\ (P:A->bool) (i:A)}
-      (f:A->num) =
-      (iterate:(num->num->num)->(A->bool)->(A->num)->num)
-      ((*):num->num->num)
-      (s:A->bool)
-      (\(i:A).
-           if (P:A->bool) (i:A)
-           then (f:A->num) (i:A)
-           else (neutral:(num->num->num)->num) ((*):num->num->num)) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC ITERATE_RESTRICT_SET),2;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [nproduct; GSYM NEUTRAL_MUL]),3;
+  (monoidal :(num->num->num)->bool) (*) [sufficient2] by REWRITE_TAC [MONOIDAL_MUL];
+  forall P s (f :A->num).
+      iterate (*) {i | i IN s /\ P i} (f :A->num) =
+      iterate (*) s (\i. if P i then (f :A->num) i else neutral (*)) [sufficient] by MATCH_MP_TAC ITERATE_RESTRICT_SET, sufficient2;
+qed by REWRITE_TAC [nproduct; GSYM NEUTRAL_MUL], sufficient;
 |miz}));;
 
 let NPRODUCT_LE = Miz3_inline.prove
@@ -376,46 +271,20 @@ let NPRODUCT_LE_NUMSEG = Miz3_inline.prove
  (`!f m n. (!i. m <= i /\ i <= n ==> f(i) <= g(i))
            ==> nproduct(m..n) f <= nproduct(m..n) g`,
   ("@binding:Library/products.ml:113:4:NPRODUCT_LE_NUMSEG:0", {miz|parameter g be num->num;
-!(f:num->num) (m:num) (n:num).
-    (!(i:num).
-         (m:num) <= (i:num) /\ (i:num) <= (n:num)
-         ==> (f:num->num) (i:num) <= (g:num->num) (i:num))
-    ==> (nproduct:(num->bool)->(num->num)->num) ((m:num)..(n:num))
-        (f:num->num) <=
-        (nproduct:(num->bool)->(num->num)->num) ((m:num)..(n:num))
-        (g:num->num) [1] by SIMP_TAC [NPRODUCT_LE; FINITE_NUMSEG; IN_NUMSEG];
+forall f m n.
+    (forall i. m <= i /\ i <= n ==> f i <= g i)
+    ==> nproduct (m..n) f <= nproduct (m..n) g by SIMP_TAC [NPRODUCT_LE; FINITE_NUMSEG; IN_NUMSEG];
 |miz}));;
 
 let NPRODUCT_EQ_1 = Miz3_inline.prove
  (`!f s. (!x:A. x IN s ==> f(x) = 1) ==> nproduct s f = 1`,
-  ("@binding:Library/products.ml:118:4:NPRODUCT_EQ_1:0", {miz|!(f:A->num) (s:A->bool).
-    (!(x:A). (x:A) IN (s:A->bool) ==> (f:A->num) (x:A) = 1)
-    ==> (nproduct:(A->bool)->(A->num)->num) (s:A->bool) (f:A->num) = 1 [1]
-proof
-  !(f:A->num) (s:A->bool).
-      (!(x:A).
-           (x:A) IN (s:A->bool)
-           ==> (f:A->num) (x:A) =
-               (neutral:(num->num->num)->num) ((*):num->num->num))
-      ==> (iterate:(num->num->num)->(A->bool)->(A->num)->num)
-          ((*):num->num->num)
-          (s:A->bool)
-          (f:A->num) =
-          (neutral:(num->num->num)->num) ((*):num->num->num) [2]
-    by SIMP_TAC [ITERATE_EQ_NEUTRAL; MONOIDAL_MUL];
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [nproduct; GSYM NEUTRAL_MUL]),2;
+  ("@binding:Library/products.ml:118:4:NPRODUCT_EQ_1:0", {miz|forall f s. (!(x :A). x IN s ==> f x = 1) ==> nproduct s f = 1 by (REWRITE_TAC [nproduct; GSYM NEUTRAL_MUL] THEN SIMP_TAC [ITERATE_EQ_NEUTRAL; MONOIDAL_MUL]);
 |miz}));;
 
 let NPRODUCT_EQ_1_NUMSEG = Miz3_inline.prove
  (`!f m n. (!i. m <= i /\ i <= n ==> f(i) = 1) ==> nproduct(m..n) f = 1`,
-  ("@binding:Library/products.ml:123:4:NPRODUCT_EQ_1_NUMSEG:0", {miz|!(f:num->num) (m:num) (n:num).
-    (!(i:num).
-         (m:num) <= (i:num) /\ (i:num) <= (n:num)
-         ==> (f:num->num) (i:num) = 1)
-    ==> (nproduct:(num->bool)->(num->num)->num) ((m:num)..(n:num))
-        (f:num->num) =
-        1 [1] by SIMP_TAC [NPRODUCT_EQ_1; IN_NUMSEG];
+  ("@binding:Library/products.ml:123:4:NPRODUCT_EQ_1_NUMSEG:0", {miz|forall f m n.
+    (forall i. m <= i /\ i <= n ==> f i = 1) ==> nproduct (m..n) f = 1 by SIMP_TAC [NPRODUCT_EQ_1; IN_NUMSEG];
 |miz}));;
 
 let NPRODUCT_MUL_GEN = Miz3_inline.prove
@@ -454,13 +323,9 @@ qed by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient;
 let NPRODUCT_MUL_NUMSEG = Miz3_inline.prove
  (`!f g m n.
      nproduct(m..n) (\x. f x * g x) = nproduct(m..n) f * nproduct(m..n) g`,
-  ("@binding:Library/products.ml:140:4:NPRODUCT_MUL_NUMSEG:0", {miz|!(f:num->num) (g:num->num) (m:num) (n:num).
-    (nproduct:(num->bool)->(num->num)->num) ((m:num)..(n:num))
-    (\(x:num). (f:num->num) (x:num) * (g:num->num) (x:num)) =
-    (nproduct:(num->bool)->(num->num)->num) ((m:num)..(n:num))
-    (f:num->num) *
-    (nproduct:(num->bool)->(num->num)->num) ((m:num)..(n:num))
-    (g:num->num) [1] by SIMP_TAC [NPRODUCT_MUL; FINITE_NUMSEG];
+  ("@binding:Library/products.ml:140:4:NPRODUCT_MUL_NUMSEG:0", {miz|forall f g m n.
+    nproduct (m..n) (\x. f x * g x) =
+    nproduct (m..n) f * nproduct (m..n) g by SIMP_TAC [NPRODUCT_MUL; FINITE_NUMSEG];
 |miz}));;
 
 let NPRODUCT_CONST = Miz3_inline.prove
@@ -484,18 +349,12 @@ qed by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient;
 
 let NPRODUCT_CONST_NUMSEG = Miz3_inline.prove
  (`!c m n. nproduct (m..n) (\x. c) = c EXP ((n + 1) - m)`,
-  ("@binding:Library/products.ml:150:4:NPRODUCT_CONST_NUMSEG:0", {miz|!(c:num) (m:num) (n:num).
-    (nproduct:(num->bool)->(num->num)->num) ((m:num)..(n:num))
-    (\(x:num). (c:num)) =
-    (c:num) EXP (((n:num) + 1) - (m:num)) [1] by SIMP_TAC [NPRODUCT_CONST; CARD_NUMSEG; FINITE_NUMSEG];
+  ("@binding:Library/products.ml:150:4:NPRODUCT_CONST_NUMSEG:0", {miz|forall c m n. nproduct (m..n) (\x. c) = c EXP ((n + 1) - m) by SIMP_TAC [NPRODUCT_CONST; CARD_NUMSEG; FINITE_NUMSEG];
 |miz}));;
 
 let NPRODUCT_CONST_NUMSEG_1 = Miz3_inline.prove
  (`!c n. nproduct(1..n) (\x. c) = c EXP n`,
-  ("@binding:Library/products.ml:154:4:NPRODUCT_CONST_NUMSEG_1:0", {miz|!(c:num) (n:num).
-    (nproduct:(num->bool)->(num->num)->num) (1..(n:num))
-    (\(x:num). (c:num)) =
-    (c:num) EXP (n:num) [1] by SIMP_TAC [NPRODUCT_CONST; CARD_NUMSEG_1; FINITE_NUMSEG];
+  ("@binding:Library/products.ml:154:4:NPRODUCT_CONST_NUMSEG_1:0", {miz|forall c n. nproduct (1..n) (\x. c) = c EXP n by SIMP_TAC [NPRODUCT_CONST; CARD_NUMSEG_1; FINITE_NUMSEG];
 |miz}));;
 
 let NPRODUCT_ONE = Miz3_inline.prove
@@ -507,77 +366,25 @@ let NPRODUCT_CLOSED = Miz3_inline.prove
  (`!P f:A->num s.
         P(1) /\ (!x y. P x /\ P y ==> P(x * y)) /\ (!a. a IN s ==> P(f a))
         ==> P(nproduct s f)`,
-  ("@binding:Library/products.ml:162:4:NPRODUCT_CLOSED:0", {miz|!(P:num->bool) (f:A->num) (s:A->bool).
-    (P:num->bool) 1 /\
-    (!(x:num) (y:num).
-         (P:num->bool) (x:num) /\ (P:num->bool) (y:num)
-         ==> (P:num->bool) ((x:num) * (y:num))) /\
-    (!(a:A). (a:A) IN (s:A->bool) ==> (P:num->bool) ((f:A->num) (a:A)))
-    ==> (P:num->bool)
-        ((nproduct:(A->bool)->(A->num)->num) (s:A->bool) (f:A->num)) [1]
+  ("@binding:Library/products.ml:162:4:NPRODUCT_CLOSED:0", {miz|!P (f:A->num) s. (P 1 /\
+(forall x y. P x /\ P y ==> P (x * y)) /\
+(forall a. a IN s ==> P (f a))
+==> P (nproduct s f))
 proof
-  !(P:num->bool) (s:A->bool) (f:A->num).
-      (!(a:A).
-           (a:A) IN (s:A->bool) ==> (P:num->bool) ((f:A->num) (a:A)))
-      ==> (!(x:num) (y:num).
-               (P:num->bool) (x:num) /\ (P:num->bool) (y:num)
-               ==> (P:num->bool) ((x:num) * (y:num)))
-      ==> (P:num->bool) 1
-      ==> (P:num->bool)
-          ((nproduct:(A->bool)->(A->num)->num) (s:A->bool) (f:A->num)) [2]
-  proof
-    let P be num->bool;
-    let s be A->bool;
-    let f be A->num;
-    assume !(a:A).
-               (a:A) IN (s:A->bool)
-               ==> (P:num->bool) ((f:A->num) (a:A)) [3];
-    assume !(x:num) (y:num).
-               (P:num->bool) (x:num) /\ (P:num->bool) (y:num)
-               ==> (P:num->bool) ((x:num) * (y:num)) [4];
-    assume (P:num->bool) 1 [5];
-    ((P:num->bool) ((neutral:(num->num->num)->num) ((*):num->num->num)) /\
-     (!(x:num) (y:num).
-          (P:num->bool) (x:num) /\ (P:num->bool) (y:num)
-          ==> (P:num->bool) ((x:num) * (y:num)))
-     ==> (!(f:A->num) (s:A->bool).
-              (!(x:A).
-                   (x:A) IN (s:A->bool) /\
-                   ~((f:A->num) (x:A) =
-                     (neutral:(num->num->num)->num) ((*):num->num->num))
-                   ==> (P:num->bool) ((f:A->num) (x:A)))
-              ==> (P:num->bool)
-                  ((iterate:(num->num->num)->(A->bool)->(A->num)->num)
-                   ((*):num->num->num)
-                   (s:A->bool)
-                  (f:A->num))))
-    ==> (P:num->bool)
-        ((nproduct:(A->bool)->(A->num)->num) (s:A->bool) (f:A->num)) [6]
-      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_SIMP_TAC [NEUTRAL_MUL; GSYM nproduct]),5,4,3;
-    (!(P:num->bool).
-         (P:num->bool)
-         ((neutral:(num->num->num)->num) ((*):num->num->num)) /\
-         (!(x:num) (y:num).
-              (P:num->bool) (x:num) /\ (P:num->bool) (y:num)
-              ==> (P:num->bool) ((x:num) * (y:num)))
-         ==> (!(f:A->num) (s:A->bool).
-                  (!(x:A).
-                       (x:A) IN (s:A->bool) /\
-                       ~((f:A->num) (x:A) =
-                         (neutral:(num->num->num)->num)
-                         ((*):num->num->num))
-                       ==> (P:num->bool) ((f:A->num) (x:A)))
-                  ==> (P:num->bool)
-                      ((iterate:(num->num->num)->(A->bool)->(A->num)->num)
-                       ((*):num->num->num)
-                       (s:A->bool)
-                      (f:A->num))))
-    ==> (P:num->bool)
-        ((nproduct:(A->bool)->(A->num)->num) (s:A->bool) (f:A->num)) [7]
-      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "P:num->bool")))),5,4,3,6;
-  qed
-    by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MP_TAC (MATCH_MP ITERATE_CLOSED MONOIDAL_MUL)),5,4,3,7;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+  let P be num->bool;
+  let f be A->num;
+  let s be A->bool;
+  assume P 1 /\
+  (forall x y. P x /\ P y ==> P (x * y)) /\
+  (forall a. a IN s ==> P (f a)) [hyp];
+  (forall P.
+       P (neutral (*)) /\ (forall x y. P x /\ P y ==> P (x * y))
+       ==> (!(f :A->num).
+            forall s.
+                (forall x. x IN s /\ ~(f x = neutral (*)) ==> P (f x))
+                ==> P (iterate (*) s f)))
+  ==> P (nproduct s (f :A->num)) [sufficient] by (DISCH_THEN ((o) MP_TAC (SPEC `P:num->bool`)) THEN ASM_SIMP_TAC [NEUTRAL_MUL; GSYM nproduct]), hyp;
+qed by MP_TAC (MATCH_MP ITERATE_CLOSED MONOIDAL_MUL), hyp, sufficient;
 |miz}));;
 
 let NPRODUCT_RELATED = Miz3_inline.prove
@@ -586,137 +393,39 @@ let NPRODUCT_RELATED = Miz3_inline.prove
         (!m n m' n'. R m n /\ R m' n' ==> R (m * m') (n * n')) /\
         FINITE s /\ (!i. i IN s ==> R (f i) (g i))
         ==> R (nproduct s f) (nproduct s g)`,
-  ("@binding:Library/products.ml:170:4:NPRODUCT_RELATED:0", {miz|!(R:num->num->bool) (f:A->num) (g:A->num) (s:A->bool).
-    (R:num->num->bool) 1 1 /\
-    (!(m:num) (n:num) (m':num) (n':num).
-         (R:num->num->bool) (m:num) (n:num) /\
-         (R:num->num->bool) (m':num) (n':num)
-         ==> (R:num->num->bool) ((m:num) * (m':num))
-             ((n:num) * (n':num))) /\
-    (FINITE:(A->bool)->bool) (s:A->bool) /\
-    (!(i:A).
-         (i:A) IN (s:A->bool)
-         ==> (R:num->num->bool) ((f:A->num) (i:A)) ((g:A->num) (i:A)))
-    ==> (R:num->num->bool)
-        ((nproduct:(A->bool)->(A->num)->num) (s:A->bool) (f:A->num))
-        ((nproduct:(A->bool)->(A->num)->num) (s:A->bool) (g:A->num)) [1]
+  ("@binding:Library/products.ml:170:4:NPRODUCT_RELATED:0", {miz|!R (f:A->num) g s. (R 1 1 /\
+(forall m n m' n'. R m n /\ R m' n' ==> R (m * m') (n * n')) /\
+FINITE s /\
+(forall i. i IN s ==> R (f i) (g i))
+==> R (nproduct s f) (nproduct s g))
 proof
-  !(R:num->num->bool).
-      (R:num->num->bool) 1 1
-      ==> (!(m:num) (n:num).
-               (R:num->num->bool) (m:num) (n:num)
-               ==> (!(m':num) (n':num).
-                        (R:num->num->bool) (m':num) (n':num)
-                        ==> (R:num->num->bool) ((m:num) * (m':num))
-                            ((n:num) * (n':num))))
-      ==> (!(f:A->num) (g:A->num) (s:A->bool).
-               (FINITE:(A->bool)->bool) (s:A->bool)
-               ==> (!(i:A).
-                        (i:A) IN (s:A->bool)
-                        ==> (R:num->num->bool) ((f:A->num) (i:A))
-                            ((g:A->num) (i:A)))
-               ==> (R:num->num->bool)
-                   ((nproduct:(A->bool)->(A->num)->num) (s:A->bool)
-                   (f:A->num))
-                   ((nproduct:(A->bool)->(A->num)->num) (s:A->bool)
-                   (g:A->num))) [2]
+  forall R.
+      R 1 1
+      ==> (forall m n.
+               R m n ==> (forall m' n'. R m' n' ==> R (m * m') (n * n')))
+      ==> (forall f g (s :A->bool).
+               FINITE (s :A->bool)
+               ==> (forall i. i IN (s :A->bool) ==> R (f i) (g i))
+               ==> R (nproduct (s :A->bool) f) (nproduct (s :A->bool) g)) [sufficient]
   proof
     let R be num->num->bool;
-    (!(m:num) (n:num).
-         (R:num->num->bool) (m:num) (n:num)
-         ==> (!(m':num) (n':num).
-                  (R:num->num->bool) (m':num) (n':num)
-                  ==> (R:num->num->bool) ((m:num) * (m':num))
-                      ((n:num) * (n':num))))
-    ==> (R:num->num->bool) 1 1
-    ==> (!(f:A->num) (g:A->num) (s:A->bool).
-             (FINITE:(A->bool)->bool) (s:A->bool)
-             ==> (!(i:A).
-                      (i:A) IN (s:A->bool)
-                      ==> (R:num->num->bool) ((f:A->num) (i:A))
-                          ((g:A->num) (i:A)))
-             ==> (R:num->num->bool)
-                 ((nproduct:(A->bool)->(A->num)->num) (s:A->bool)
-                 (f:A->num))
-                 ((nproduct:(A->bool)->(A->num)->num) (s:A->bool)
-                 (g:A->num))) [3]
-    proof
-      assume !(m:num) (n:num).
-                 (R:num->num->bool) (m:num) (n:num)
-                 ==> (!(m':num) (n':num).
-                          (R:num->num->bool) (m':num) (n':num)
-                          ==> (R:num->num->bool) ((m:num) * (m':num))
-                              ((n:num) * (n':num))) [4];
-      assume (R:num->num->bool) 1 1 [5];
-      ((!(x1:num) (y1:num) (x2:num) (y2:num).
-            (R:num->num->bool) (x1:num) (x2:num) /\
-            (R:num->num->bool) (y1:num) (y2:num)
-            ==> (R:num->num->bool) ((x1:num) * (y1:num))
-                ((x2:num) * (y2:num)))
-       ==> (!(f:A->num) (g:A->num) (s:A->bool).
-                (FINITE:(A->bool)->bool) (s:A->bool) /\
-                (!(x:A).
-                     (x:A) IN (s:A->bool)
-                     ==> (R:num->num->bool) ((f:A->num) (x:A))
-                         ((g:A->num) (x:A)))
-                ==> (R:num->num->bool)
-                    ((nproduct:(A->bool)->(A->num)->num) (s:A->bool)
-                    (f:A->num))
-                    ((nproduct:(A->bool)->(A->num)->num) (s:A->bool)
-                    (g:A->num))))
-      ==> (!(f:A->num) (g:A->num) (s:A->bool).
-               (FINITE:(A->bool)->bool) (s:A->bool)
-               ==> (!(i:A).
-                        (i:A) IN (s:A->bool)
-                        ==> (R:num->num->bool) ((f:A->num) (i:A))
-                            ((g:A->num) (i:A)))
-               ==> (R:num->num->bool)
-                   ((nproduct:(A->bool)->(A->num)->num) (s:A->bool)
-                   (f:A->num))
-                   ((nproduct:(A->bool)->(A->num)->num) (s:A->bool)
-                   (g:A->num))) [6]
-        by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC []),5,4;
-      ((R:num->num->bool)
-       ((neutral:(num->num->num)->num) ((*):num->num->num))
-       ((neutral:(num->num->num)->num) ((*):num->num->num)) /\
-       (!(x1:num) (y1:num) (x2:num) (y2:num).
-            (R:num->num->bool) (x1:num) (x2:num) /\
-            (R:num->num->bool) (y1:num) (y2:num)
-            ==> (R:num->num->bool) ((x1:num) * (y1:num))
-                ((x2:num) * (y2:num)))
-       ==> (!(f:A->num) (g:A->num) (s:A->bool).
-                (FINITE:(A->bool)->bool) (s:A->bool) /\
-                (!(x:A).
-                     (x:A) IN (s:A->bool)
-                     ==> (R:num->num->bool) ((f:A->num) (x:A))
-                         ((g:A->num) (x:A)))
-                ==> (R:num->num->bool)
-                    ((iterate:(num->num->num)->(A->bool)->(A->num)->num)
-                     ((*):num->num->num)
-                     (s:A->bool)
-                    (f:A->num))
-                    ((iterate:(num->num->num)->(A->bool)->(A->num)->num)
-                     ((*):num->num->num)
-                     (s:A->bool)
-                    (g:A->num))))
-      ==> (!(f:A->num) (g:A->num) (s:A->bool).
-               (FINITE:(A->bool)->bool) (s:A->bool)
-               ==> (!(i:A).
-                        (i:A) IN (s:A->bool)
-                        ==> (R:num->num->bool) ((f:A->num) (i:A))
-                            ((g:A->num) (i:A)))
-               ==> (R:num->num->bool)
-                   ((nproduct:(A->bool)->(A->num)->num) (s:A->bool)
-                   (f:A->num))
-                   ((nproduct:(A->bool)->(A->num)->num) (s:A->bool)
-                   (g:A->num))) [7]
-        by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [GSYM nproduct; NEUTRAL_MUL]),5,4,6;
-    qed by MIZ3_HOL_BRANCHES [""; ""] 1 (MP_TAC
-  (ISPEC (parse_term "R:num->num->bool")
-     (MATCH_MP ITERATE_RELATED MONOIDAL_MUL))),5,4,7;
-  qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT DISCH_TAC),3;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [IMP_CONJ; RIGHT_FORALL_IMP_THM]),2;
+    assume R 1 1 [hyp];
+    assume forall m n. R m n ==> (forall m' n'. R m' n' ==> R (m * m') (n * n')) [hyp2];
+    (R (neutral (*)) (neutral (*)) /\
+     (forall x1 y1 x2 y2. R x1 x2 /\ R y1 y2 ==> R (x1 * y1) (x2 * y2))
+     ==> (forall f g (s :A->bool).
+              FINITE (s :A->bool) /\
+              (forall x. x IN (s :A->bool) ==> R (f x) (g x))
+              ==> R (iterate (*) (s :A->bool) f)
+                  (iterate (*) (s :A->bool) g)))
+    ==> (forall f g (s :A->bool).
+             FINITE (s :A->bool)
+             ==> (forall i. i IN (s :A->bool) ==> R (f i) (g i))
+             ==> R (nproduct (s :A->bool) f) (nproduct (s :A->bool) g)) [sufficient2] by (ASM_REWRITE_TAC [GSYM nproduct; NEUTRAL_MUL] THEN ASM_MESON_TAC []), hyp, hyp2;
+  qed by MP_TAC
+    (ISPEC `R:num->num->bool`
+       (MATCH_MP ITERATE_RELATED MONOIDAL_MUL)), hyp, hyp2, sufficient2;
+qed by REWRITE_TAC [IMP_CONJ; RIGHT_FORALL_IMP_THM], sufficient;
 |miz}));;
 
 let NPRODUCT_CLOSED_NONEMPTY = Miz3_inline.prove
@@ -724,76 +433,27 @@ let NPRODUCT_CLOSED_NONEMPTY = Miz3_inline.prove
         FINITE s /\ ~(s = {}) /\
         (!x y. P x /\ P y ==> P(x * y)) /\ (!a. a IN s ==> P(f a))
         ==> P(nproduct s f)`,
-  ("@binding:Library/products.ml:182:4:NPRODUCT_CLOSED_NONEMPTY:0", {miz|!(P:num->bool) (f:A->num) (s:A->bool).
-    (FINITE:(A->bool)->bool) (s:A->bool) /\
-    ~((s:A->bool) = {}) /\
-    (!(x:num) (y:num).
-         (P:num->bool) (x:num) /\ (P:num->bool) (y:num)
-         ==> (P:num->bool) ((x:num) * (y:num))) /\
-    (!(a:A). (a:A) IN (s:A->bool) ==> (P:num->bool) ((f:A->num) (a:A)))
-    ==> (P:num->bool)
-        ((nproduct:(A->bool)->(A->num)->num) (s:A->bool) (f:A->num)) [1]
+  ("@binding:Library/products.ml:182:4:NPRODUCT_CLOSED_NONEMPTY:0", {miz|!P (f:A->num) s. (FINITE s /\
+~(s = {}) /\
+(forall x y. P x /\ P y ==> P (x * y)) /\
+(forall a. a IN s ==> P (f a))
+==> P (nproduct s f))
 proof
-  !(P:num->bool) (s:A->bool) (f:A->num).
-      (!(a:A).
-           (a:A) IN (s:A->bool) ==> (P:num->bool) ((f:A->num) (a:A)))
-      ==> (!(x:num) (y:num).
-               (P:num->bool) (x:num) /\ (P:num->bool) (y:num)
-               ==> (P:num->bool) ((x:num) * (y:num)))
-      ==> ~((s:A->bool) = {})
-      ==> (FINITE:(A->bool)->bool) (s:A->bool)
-      ==> (P:num->bool)
-          ((nproduct:(A->bool)->(A->num)->num) (s:A->bool) (f:A->num)) [2]
-  proof
-    let P be num->bool;
-    let s be A->bool;
-    let f be A->num;
-    assume !(a:A).
-               (a:A) IN (s:A->bool)
-               ==> (P:num->bool) ((f:A->num) (a:A)) [3];
-    assume !(x:num) (y:num).
-               (P:num->bool) (x:num) /\ (P:num->bool) (y:num)
-               ==> (P:num->bool) ((x:num) * (y:num)) [4];
-    assume ~((s:A->bool) = {}) [5];
-    assume (FINITE:(A->bool)->bool) (s:A->bool) [6];
-    ((!(x:num) (y:num).
-          (P:num->bool) (x:num) /\ (P:num->bool) (y:num)
-          ==> (P:num->bool) ((x:num) * (y:num)))
-     ==> (!(f:A->num) (s:A->bool).
-              (FINITE:(A->bool)->bool) (s:A->bool) /\
-              ~((s:A->bool) = {}) /\
-              (!(x:A).
-                   (x:A) IN (s:A->bool)
-                   ==> (P:num->bool) ((f:A->num) (x:A)))
-              ==> (P:num->bool)
-                  ((iterate:(num->num->num)->(A->bool)->(A->num)->num)
-                   ((*):num->num->num)
-                   (s:A->bool)
-                  (f:A->num))))
-    ==> (P:num->bool)
-        ((nproduct:(A->bool)->(A->num)->num) (s:A->bool) (f:A->num)) [7]
-      by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_SIMP_TAC [NEUTRAL_MUL; GSYM nproduct]),6,5,4,3;
-    (!(P:num->bool).
-         (!(x:num) (y:num).
-              (P:num->bool) (x:num) /\ (P:num->bool) (y:num)
-              ==> (P:num->bool) ((x:num) * (y:num)))
-         ==> (!(f:A->num) (s:A->bool).
-                  (FINITE:(A->bool)->bool) (s:A->bool) /\
-                  ~((s:A->bool) = {}) /\
-                  (!(x:A).
-                       (x:A) IN (s:A->bool)
-                       ==> (P:num->bool) ((f:A->num) (x:A)))
-                  ==> (P:num->bool)
-                      ((iterate:(num->num->num)->(A->bool)->(A->num)->num)
-                       ((*):num->num->num)
-                       (s:A->bool)
-                      (f:A->num))))
-    ==> (P:num->bool)
-        ((nproduct:(A->bool)->(A->num)->num) (s:A->bool) (f:A->num)) [8]
-      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "P:num->bool")))),6,5,4,3,7;
-  qed
-    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MP_TAC (MATCH_MP ITERATE_CLOSED_NONEMPTY MONOIDAL_MUL)),6,5,4,3,8;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+  let P be num->bool;
+  let f be A->num;
+  let s be A->bool;
+  assume FINITE s /\
+  ~(s = {}) /\
+  (forall x y. P x /\ P y ==> P (x * y)) /\
+  (forall a. a IN s ==> P (f a)) [hyp];
+  (forall P.
+       (forall x y. P x /\ P y ==> P (x * y))
+       ==> (!(f :A->num).
+            forall s.
+                FINITE s /\ ~(s = {}) /\ (forall x. x IN s ==> P (f x))
+                ==> P (iterate (*) s f)))
+  ==> P (nproduct s (f :A->num)) [sufficient] by (DISCH_THEN ((o) MP_TAC (SPEC `P:num->bool`)) THEN ASM_SIMP_TAC [NEUTRAL_MUL; GSYM nproduct]), hyp;
+qed by MP_TAC (MATCH_MP ITERATE_CLOSED_NONEMPTY MONOIDAL_MUL), hyp, sufficient;
 |miz}));;
 
 let NPRODUCT_RELATED_NONEMPTY = Miz3_inline.prove
@@ -801,455 +461,136 @@ let NPRODUCT_RELATED_NONEMPTY = Miz3_inline.prove
         (!m n m' n'. R m n /\ R m' n' ==> R (m * m') (n * n')) /\
         FINITE s /\ ~(s = {}) /\ (!i. i IN s ==> R (f i) (g i))
         ==> R (nproduct s f) (nproduct s g)`,
-  ("@binding:Library/products.ml:192:4:NPRODUCT_RELATED_NONEMPTY:0", {miz|!(R:num->num->bool) (f:A->num) (g:A->num) (s:A->bool).
-    (!(m:num) (n:num) (m':num) (n':num).
-         (R:num->num->bool) (m:num) (n:num) /\
-         (R:num->num->bool) (m':num) (n':num)
-         ==> (R:num->num->bool) ((m:num) * (m':num))
-             ((n:num) * (n':num))) /\
-    (FINITE:(A->bool)->bool) (s:A->bool) /\
-    ~((s:A->bool) = {}) /\
-    (!(i:A).
-         (i:A) IN (s:A->bool)
-         ==> (R:num->num->bool) ((f:A->num) (i:A)) ((g:A->num) (i:A)))
-    ==> (R:num->num->bool)
-        ((nproduct:(A->bool)->(A->num)->num) (s:A->bool) (f:A->num))
-        ((nproduct:(A->bool)->(A->num)->num) (s:A->bool) (g:A->num)) [1]
+  ("@binding:Library/products.ml:192:4:NPRODUCT_RELATED_NONEMPTY:0", {miz|!R (f:A->num) g s. ((forall m n m' n'. R m n /\ R m' n' ==> R (m * m') (n * n')) /\
+FINITE s /\
+~(s = {}) /\
+(forall i. i IN s ==> R (f i) (g i))
+==> R (nproduct s f) (nproduct s g))
 proof
-  !(R:num->num->bool).
-      (!(m:num) (n:num).
-           (R:num->num->bool) (m:num) (n:num)
-           ==> (!(m':num) (n':num).
-                    (R:num->num->bool) (m':num) (n':num)
-                    ==> (R:num->num->bool) ((m:num) * (m':num))
-                        ((n:num) * (n':num))))
-      ==> (!(f:A->num) (g:A->num) (s:A->bool).
-               (FINITE:(A->bool)->bool) (s:A->bool)
-               ==> ~((s:A->bool) = {})
-               ==> (!(i:A).
-                        (i:A) IN (s:A->bool)
-                        ==> (R:num->num->bool) ((f:A->num) (i:A))
-                            ((g:A->num) (i:A)))
-               ==> (R:num->num->bool)
-                   ((nproduct:(A->bool)->(A->num)->num) (s:A->bool)
-                   (f:A->num))
-                   ((nproduct:(A->bool)->(A->num)->num) (s:A->bool)
-                   (g:A->num))) [2]
+  forall R.
+      (forall m n.
+           R m n ==> (forall m' n'. R m' n' ==> R (m * m') (n * n')))
+      ==> (forall f g (s :A->bool).
+               FINITE (s :A->bool)
+               ==> ~((s :A->bool) = {})
+               ==> (forall i. i IN (s :A->bool) ==> R (f i) (g i))
+               ==> R (nproduct (s :A->bool) f) (nproduct (s :A->bool) g)) [sufficient]
   proof
     let R be num->num->bool;
-    (!(m:num) (n:num).
-         (R:num->num->bool) (m:num) (n:num)
-         ==> (!(m':num) (n':num).
-                  (R:num->num->bool) (m':num) (n':num)
-                  ==> (R:num->num->bool) ((m:num) * (m':num))
-                      ((n:num) * (n':num))))
-    ==> (!(f:A->num) (g:A->num) (s:A->bool).
-             (FINITE:(A->bool)->bool) (s:A->bool)
-             ==> ~((s:A->bool) = {})
-             ==> (!(i:A).
-                      (i:A) IN (s:A->bool)
-                      ==> (R:num->num->bool) ((f:A->num) (i:A))
-                          ((g:A->num) (i:A)))
-             ==> (R:num->num->bool)
-                 ((nproduct:(A->bool)->(A->num)->num) (s:A->bool)
-                 (f:A->num))
-                 ((nproduct:(A->bool)->(A->num)->num) (s:A->bool)
-                 (g:A->num))) [3]
-    proof
-      assume !(m:num) (n:num).
-                 (R:num->num->bool) (m:num) (n:num)
-                 ==> (!(m':num) (n':num).
-                          (R:num->num->bool) (m':num) (n':num)
-                          ==> (R:num->num->bool) ((m:num) * (m':num))
-                              ((n:num) * (n':num))) [4];
-      ((!(x1:num) (y1:num) (x2:num) (y2:num).
-            (R:num->num->bool) (x1:num) (x2:num) /\
-            (R:num->num->bool) (y1:num) (y2:num)
-            ==> (R:num->num->bool) ((x1:num) * (y1:num))
-                ((x2:num) * (y2:num)))
-       ==> (!(f:A->num) (g:A->num) (s:A->bool).
-                (FINITE:(A->bool)->bool) (s:A->bool) /\
-                ~((s:A->bool) = {}) /\
-                (!(x:A).
-                     (x:A) IN (s:A->bool)
-                     ==> (R:num->num->bool) ((f:A->num) (x:A))
-                         ((g:A->num) (x:A)))
-                ==> (R:num->num->bool)
-                    ((nproduct:(A->bool)->(A->num)->num) (s:A->bool)
-                    (f:A->num))
-                    ((nproduct:(A->bool)->(A->num)->num) (s:A->bool)
-                    (g:A->num))))
-      ==> (!(f:A->num) (g:A->num) (s:A->bool).
-               (FINITE:(A->bool)->bool) (s:A->bool)
-               ==> ~((s:A->bool) = {})
-               ==> (!(i:A).
-                        (i:A) IN (s:A->bool)
-                        ==> (R:num->num->bool) ((f:A->num) (i:A))
-                            ((g:A->num) (i:A)))
-               ==> (R:num->num->bool)
-                   ((nproduct:(A->bool)->(A->num)->num) (s:A->bool)
-                   (f:A->num))
-                   ((nproduct:(A->bool)->(A->num)->num) (s:A->bool)
-                   (g:A->num))) [5]
-        by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC []),4;
-      ((!(x1:num) (y1:num) (x2:num) (y2:num).
-            (R:num->num->bool) (x1:num) (x2:num) /\
-            (R:num->num->bool) (y1:num) (y2:num)
-            ==> (R:num->num->bool) ((x1:num) * (y1:num))
-                ((x2:num) * (y2:num)))
-       ==> (!(f:A->num) (g:A->num) (s:A->bool).
-                (FINITE:(A->bool)->bool) (s:A->bool) /\
-                ~((s:A->bool) = {}) /\
-                (!(x:A).
-                     (x:A) IN (s:A->bool)
-                     ==> (R:num->num->bool) ((f:A->num) (x:A))
-                         ((g:A->num) (x:A)))
-                ==> (R:num->num->bool)
-                    ((iterate:(num->num->num)->(A->bool)->(A->num)->num)
-                     ((*):num->num->num)
-                     (s:A->bool)
-                    (f:A->num))
-                    ((iterate:(num->num->num)->(A->bool)->(A->num)->num)
-                     ((*):num->num->num)
-                     (s:A->bool)
-                    (g:A->num))))
-      ==> (!(f:A->num) (g:A->num) (s:A->bool).
-               (FINITE:(A->bool)->bool) (s:A->bool)
-               ==> ~((s:A->bool) = {})
-               ==> (!(i:A).
-                        (i:A) IN (s:A->bool)
-                        ==> (R:num->num->bool) ((f:A->num) (i:A))
-                            ((g:A->num) (i:A)))
-               ==> (R:num->num->bool)
-                   ((nproduct:(A->bool)->(A->num)->num) (s:A->bool)
-                   (f:A->num))
-                   ((nproduct:(A->bool)->(A->num)->num) (s:A->bool)
-                   (g:A->num))) [6]
-        by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [GSYM nproduct; NEUTRAL_MUL]),4,5;
-    qed by MIZ3_HOL_BRANCHES [""] 1 (MP_TAC
-  (ISPEC (parse_term "R:num->num->bool")
-     (MATCH_MP ITERATE_RELATED_NONEMPTY MONOIDAL_MUL))),4,6;
-  qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT DISCH_TAC),3;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [IMP_CONJ; RIGHT_FORALL_IMP_THM]),2;
+    assume forall m n. R m n ==> (forall m' n'. R m' n' ==> R (m * m') (n * n')) [hyp];
+    ((forall x1 y1 x2 y2. R x1 x2 /\ R y1 y2 ==> R (x1 * y1) (x2 * y2))
+     ==> (forall f g (s :A->bool).
+              FINITE (s :A->bool) /\
+              ~((s :A->bool) = {}) /\
+              (forall x. x IN (s :A->bool) ==> R (f x) (g x))
+              ==> R (iterate (*) (s :A->bool) f)
+                  (iterate (*) (s :A->bool) g)))
+    ==> (forall f g (s :A->bool).
+             FINITE (s :A->bool)
+             ==> ~((s :A->bool) = {})
+             ==> (forall i. i IN (s :A->bool) ==> R (f i) (g i))
+             ==> R (nproduct (s :A->bool) f) (nproduct (s :A->bool) g)) [sufficient2] by (ASM_REWRITE_TAC [GSYM nproduct; NEUTRAL_MUL] THEN ASM_MESON_TAC []), hyp;
+  qed by MP_TAC
+    (ISPEC `R:num->num->bool`
+       (MATCH_MP ITERATE_RELATED_NONEMPTY MONOIDAL_MUL)), hyp, sufficient2;
+qed by REWRITE_TAC [IMP_CONJ; RIGHT_FORALL_IMP_THM], sufficient;
 |miz}));;
 
 let CONG_NPRODUCT = Miz3_inline.prove
  (`!n f g s:A->bool.
          FINITE s /\ (!x. x IN s ==> (f x == g x) (mod n))
          ==> (nproduct s f == nproduct s g) (mod n)`,
-  ("@binding:Library/products.ml:203:4:CONG_NPRODUCT:0", {miz|!(n:num) (f:A->num) (g:A->num) (s:A->bool).
-    (FINITE:(A->bool)->bool) (s:A->bool) /\
-    (!(x:A).
-         (x:A) IN (s:A->bool)
-         ==> ((f:A->num) (x:A) == (g:A->num) (x:A))
-             ((num_mod:num->num->num->bool) (n:num)))
-    ==> ((nproduct:(A->bool)->(A->num)->num) (s:A->bool) (f:A->num) ==
-         (nproduct:(A->bool)->(A->num)->num) (s:A->bool) (g:A->num))
-        ((num_mod:num->num->num->bool) (n:num)) [1]
+  ("@binding:Library/products.ml:203:4:CONG_NPRODUCT:0", {miz|!n (f:A->num) g s. (FINITE s /\ (forall x. x IN s ==> (f x == g x) (mod n))
+==> (nproduct s f == nproduct s g) (mod n))
 proof
-  !(f:A->num) (g:A->num) (s:A->bool) (n:num).
-      (!(x:A).
-           (x:A) IN (s:A->bool)
-           ==> ((f:A->num) (x:A) == (g:A->num) (x:A))
-               ((num_mod:num->num->num->bool) (n:num)))
-      ==> (FINITE:(A->bool)->bool) (s:A->bool)
-      ==> ((nproduct:(A->bool)->(A->num)->num) (s:A->bool) (f:A->num) ==
-           (nproduct:(A->bool)->(A->num)->num) (s:A->bool) (g:A->num))
-          ((num_mod:num->num->num->bool) (n:num)) [2]
-  proof
-    let f g be A->num;
-    let s be A->bool;
-    let n be num;
-    assume !(x:A).
-               (x:A) IN (s:A->bool)
-               ==> ((f:A->num) (x:A) == (g:A->num) (x:A))
-                   ((num_mod:num->num->num->bool) (n:num)) [3];
-    assume (FINITE:(A->bool)->bool) (s:A->bool) [4];
-    (1 == 1) ((num_mod:num->num->num->bool) (n:num)) /\
-    (!(m:num) (n':num) (m':num) (n'':num).
-         ((m:num) == (n':num)) ((num_mod:num->num->num->bool) (n:num)) /\
-         ((m':num) == (n'':num))
-         ((num_mod:num->num->num->bool) (n:num))
-         ==> ((m:num) * (m':num) == (n':num) * (n'':num))
-             ((num_mod:num->num->num->bool) (n:num))) [5]
-      by MIZ3_HOL_CONTEXT [""; ""] (CONV_TAC NUMBER_RULE),4,3;
-    ((1 == 1) ((num_mod:num->num->num->bool) (n:num)) /\
-     (!(m:num) (n':num) (m':num) (n'':num).
-          ((m:num) == (n':num)) ((num_mod:num->num->num->bool) (n:num)) /\
-          ((m':num) == (n'':num))
-          ((num_mod:num->num->num->bool) (n:num))
-          ==> ((m:num) * (m':num) == (n':num) * (n'':num))
-              ((num_mod:num->num->num->bool) (n:num)))
-     ==> ((nproduct:(A->bool)->(A->num)->num) (s:A->bool) (f:A->num) ==
-          (nproduct:(A->bool)->(A->num)->num) (s:A->bool) (g:A->num))
-         ((num_mod:num->num->num->bool) (n:num)))
-    ==> ((nproduct:(A->bool)->(A->num)->num) (s:A->bool) (f:A->num) ==
-         (nproduct:(A->bool)->(A->num)->num) (s:A->bool) (g:A->num))
-        ((num_mod:num->num->num->bool) (n:num)) [6]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN MATCH_MP_TAC),4,3,5;
-    ((\(x:num) (y:num).
-          ((x:num) == (y:num)) ((num_mod:num->num->num->bool) (n:num)))
-     1
-     1 /\
-     (!(m:num) (n':num) (m':num) (n'':num).
-          (\(x:num) (y:num).
-               ((x:num) == (y:num))
-               ((num_mod:num->num->num->bool) (n:num)))
-          (m:num)
-          (n':num) /\
-          (\(x:num) (y:num).
-               ((x:num) == (y:num))
-               ((num_mod:num->num->num->bool) (n:num)))
-          (m':num)
-          (n'':num)
-          ==> (\(x:num) (y:num).
-                   ((x:num) == (y:num))
-                   ((num_mod:num->num->num->bool) (n:num)))
-              ((m:num) * (m':num))
-              ((n':num) * (n'':num))) /\
-     (FINITE:(A->bool)->bool) (s:A->bool) /\
-     (!(i:A).
-          (i:A) IN (s:A->bool)
-          ==> (\(x:num) (y:num).
-                   ((x:num) == (y:num))
-                   ((num_mod:num->num->num->bool) (n:num)))
-              ((f:A->num) (i:A))
-              ((g:A->num) (i:A)))
-     ==> (\(x:num) (y:num).
-              ((x:num) == (y:num))
-              ((num_mod:num->num->num->bool) (n:num)))
-         ((nproduct:(A->bool)->(A->num)->num) (s:A->bool) (f:A->num))
-         ((nproduct:(A->bool)->(A->num)->num) (s:A->bool) (g:A->num)))
-    ==> ((nproduct:(A->bool)->(A->num)->num) (s:A->bool) (f:A->num) ==
-         (nproduct:(A->bool)->(A->num)->num) (s:A->bool) (g:A->num))
-        ((num_mod:num->num->num->bool) (n:num)) [7]
-      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [])),4,3,6;
-  qed by MIZ3_HOL_BRANCHES [""; ""] 1 (MP_TAC
+  let n be num;
+  let f g be A->num;
+  let s be A->bool;
+  assume FINITE s /\ (forall x. x IN s ==> (f x == g x) (mod n)) [hyp];
+  ((1 == 1) (mod n) /\
+   (forall m n' m' n''.
+        (m == n') (mod n) /\ (m' == n'') (mod n)
+        ==> (m * m' == n' * n'') (mod n))
+   ==> (nproduct s f == nproduct s g) (mod n))
+  ==> (nproduct s f == nproduct s g) (mod n) [sufficient2] by (DISCH_THEN MATCH_MP_TAC THEN CONV_TAC NUMBER_RULE), hyp;
+  ((\x y. (x == y) (mod n)) 1 1 /\
+   (forall m n' m' n''.
+        (\x y. (x == y) (mod n)) m n' /\ (\x y. (x == y) (mod n)) m' n''
+        ==> (\x y. (x == y) (mod n)) (m * m') (n' * n'')) /\
+   FINITE s /\
+   (forall i. i IN s ==> (\x y. (x == y) (mod n)) (f i) (g i))
+   ==> (\x y. (x == y) (mod n)) (nproduct s f) (nproduct s g))
+  ==> (nproduct s f == nproduct s g) (mod n) [sufficient] by ASM_REWRITE_TAC [], hyp, sufficient2;
+qed by MP_TAC
   (ISPECL
-     [parse_term "\\x y:num. (x == y) (mod n)";
-     parse_term "f:A->num";
-     parse_term "g:A->num";
-     parse_term "s:A->bool"] NPRODUCT_RELATED)),4,3,7;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+     [`\x y:num. (x == y) (mod n)`;
+     `f:A->num`;
+     `g:A->num`;
+     `s:A->bool`] NPRODUCT_RELATED), hyp, sufficient;
 |miz}));;
 
 let NPRODUCT_CLAUSES_LEFT = Miz3_inline.prove
  (`!f m n. m <= n ==> nproduct(m..n) f = f(m) * nproduct(m+1..n) f`,
-  ("@binding:Library/products.ml:213:4:NPRODUCT_CLAUSES_LEFT:0", {miz|!(f:num->num) (m:num) (n:num).
-    (m:num) <= (n:num)
-    ==> (nproduct:(num->bool)->(num->num)->num) ((m:num)..(n:num))
-        (f:num->num) =
-        (f:num->num) (m:num) *
-        (nproduct:(num->bool)->(num->num)->num) ((m:num) + 1..(n:num))
-        (f:num->num) [1]
-proof
-  !(f:num->num) (m:num) (n:num).
-      (m:num) <= (n:num)
-      ==> (if (m:num) + 1 <= (m:num)
-           then (nproduct:(num->bool)->(num->num)->num)
-                ((m:num) + 1..(n:num))
-                (f:num->num)
-           else (f:num->num) (m:num) *
-                (nproduct:(num->bool)->(num->num)->num)
-                ((m:num) + 1..(n:num))
-                (f:num->num)) =
-          (f:num->num) (m:num) *
-          (nproduct:(num->bool)->(num->num)->num)
-          ((m:num) + 1..(n:num))
-          (f:num->num) [2] by ARITH_TAC;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [GSYM NUMSEG_LREC; NPRODUCT_CLAUSES; FINITE_NUMSEG; IN_NUMSEG]),2;
+  ("@binding:Library/products.ml:213:4:NPRODUCT_CLAUSES_LEFT:0", {miz|forall f m n.
+    m <= n ==> nproduct (m..n) f = f m * nproduct (m + 1..n) f by (SIMP_TAC [GSYM NUMSEG_LREC; NPRODUCT_CLAUSES; FINITE_NUMSEG; IN_NUMSEG] THEN ARITH_TAC);
 |miz}));;
 
 let NPRODUCT_CLAUSES_RIGHT = Miz3_inline.prove
  (`!f m n. 0 < n /\ m <= n ==> nproduct(m..n) f = nproduct(m..n-1) f * f(n)`,
-  ("@binding:Library/products.ml:218:4:NPRODUCT_CLAUSES_RIGHT:0", {miz|!(f:num->num) (m:num) (n:num).
-    0 < (n:num) /\ (m:num) <= (n:num)
-    ==> (nproduct:(num->bool)->(num->num)->num) ((m:num)..(n:num))
-        (f:num->num) =
-        (nproduct:(num->bool)->(num->num)->num) ((m:num)..(n:num) - 1)
-        (f:num->num) *
-        (f:num->num) (n:num) [1]
+  ("@binding:Library/products.ml:218:4:NPRODUCT_CLAUSES_RIGHT:0", {miz|forall f m n.
+    0 < n /\ m <= n ==> nproduct (m..n) f = nproduct (m..n - 1) f * f n
 proof
   let f be num->num;
-  !(m:num) (n:num).
-      0 < (n:num) /\ (m:num) <= (n:num)
-      ==> (nproduct:(num->bool)->(num->num)->num) ((m:num)..(n:num))
-          (f:num->num) =
-          (nproduct:(num->bool)->(num->num)->num)
-          ((m:num)..(n:num) - 1)
-          (f:num->num) *
-          (f:num->num) (n:num) [2]
-  proof
-    let m be num;
-    0 < 0 /\ (m:num) <= 0
-    ==> (nproduct:(num->bool)->(num->num)->num) ((m:num)..0)
-        (f:num->num) =
-        (nproduct:(num->bool)->(num->num)->num) ((m:num)..0 - 1)
-        (f:num->num) *
-        (f:num->num) 0 [3]
-      by SIMP_TAC [LT_REFL; NPRODUCT_CLAUSES_NUMSEG; SUC_SUB1];
-    !(n:num).
-        (0 < (n:num) /\ (m:num) <= (n:num)
-         ==> (nproduct:(num->bool)->(num->num)->num) ((m:num)..(n:num))
-             (f:num->num) =
-             (nproduct:(num->bool)->(num->num)->num)
-             ((m:num)..(n:num) - 1)
-             (f:num->num) *
-             (f:num->num) (n:num))
-        ==> 0 < (SUC:num->num) (n:num) /\
-            (m:num) <= (SUC:num->num) (n:num)
-        ==> (nproduct:(num->bool)->(num->num)->num)
-            ((m:num)..(SUC:num->num) (n:num))
-            (f:num->num) =
-            (nproduct:(num->bool)->(num->num)->num)
-            ((m:num)..(SUC:num->num) (n:num) - 1)
-            (f:num->num) *
-            (f:num->num) ((SUC:num->num) (n:num)) [4]
-    proof
-      let n be num;
-      assume 0 < (n:num) /\ (m:num) <= (n:num)
-             ==> (nproduct:(num->bool)->(num->num)->num)
-                 ((m:num)..(n:num))
-                 (f:num->num) =
-                 (nproduct:(num->bool)->(num->num)->num)
-                 ((m:num)..(n:num) - 1)
-                 (f:num->num) *
-                 (f:num->num) (n:num) [5];
-    qed
-      by MIZ3_HOL_CONTEXT [""] (SIMP_TAC [LT_REFL; NPRODUCT_CLAUSES_NUMSEG; SUC_SUB1]),5;
-  qed by MIZ3_HOL_BRANCHES [] 2 (INDUCT_TAC),3,4;
-qed by MIZ3_HOL_BRANCHES [] 1 (GEN_TAC),2;
+  let m be num;
+  0 < 0 /\ m <= 0 ==> nproduct (m..0) f = nproduct (m..0 - 1) f * f 0 [base] by SIMP_TAC [LT_REFL; NPRODUCT_CLAUSES_NUMSEG; SUC_SUB1];
+  now [step]
+    let n be num;
+    thus 0 < SUC n /\ m <= SUC n
+    ==> nproduct (m..SUC n) f = nproduct (m..SUC n - 1) f * f (SUC n) by SIMP_TAC [LT_REFL; NPRODUCT_CLAUSES_NUMSEG; SUC_SUB1];
+  end;
+qed by INDUCT_TAC, base, step;
 |miz}));;
 
 let NPRODUCT_SUPERSET = Miz3_inline.prove
  (`!f:A->num u v.
         u SUBSET v /\ (!x. x IN v /\ ~(x IN u) ==> f(x) = 1)
         ==> nproduct v f = nproduct u f`,
-  ("@binding:Library/products.ml:223:4:NPRODUCT_SUPERSET:0", {miz|!(f:A->num) (u:A->bool) (v:A->bool).
-    (u:A->bool) SUBSET (v:A->bool) /\
-    (!(x:A).
-         (x:A) IN (v:A->bool) /\ ~((x:A) IN (u:A->bool))
-         ==> (f:A->num) (x:A) = 1)
-    ==> (nproduct:(A->bool)->(A->num)->num) (v:A->bool) (f:A->num) =
-        (nproduct:(A->bool)->(A->num)->num) (u:A->bool) (f:A->num) [1] by SIMP_TAC [nproduct; GSYM NEUTRAL_MUL; ITERATE_SUPERSET; MONOIDAL_MUL];
+  ("@binding:Library/products.ml:223:4:NPRODUCT_SUPERSET:0", {miz|!(f:A->num) u v. (u SUBSET v /\ (forall x. x IN v /\ ~(x IN u) ==> f x = 1)
+==> nproduct v f = nproduct u f) by SIMP_TAC [nproduct; GSYM NEUTRAL_MUL; ITERATE_SUPERSET; MONOIDAL_MUL];
 |miz}));;
 
 let NPRODUCT_UNIV = Miz3_inline.prove
  (`!f:A->num s.
         support ( * ) f (:A) SUBSET s ==> nproduct s f = nproduct (:A) f`,
-  ("@binding:Library/products.ml:229:4:NPRODUCT_UNIV:0", {miz|!(f:A->num) (s:A->bool).
-    (support:(num->num->num)->(A->num)->(A->bool)->A->bool)
-    ((*):num->num->num)
-    (f:A->num)
-    (:A) SUBSET
-    (s:A->bool)
-    ==> (nproduct:(A->bool)->(A->num)->num) (s:A->bool) (f:A->num) =
-        (nproduct:(A->bool)->(A->num)->num) (:A) (f:A->num) [1]
+  ("@binding:Library/products.ml:229:4:NPRODUCT_UNIV:0", {miz|!f s. (support (*) f (:A) SUBSET s ==> nproduct s f = nproduct (:A) f)
 proof
-  (monoidal:(num->num->num)->bool) ((*):num->num->num) [2]
-    by REWRITE_TAC [MONOIDAL_MUL];
-  !(f:A->num) (s:A->bool).
-      (support:(num->num->num)->(A->num)->(A->bool)->A->bool)
-      ((*):num->num->num)
-      (f:A->num)
-      (:A) SUBSET
-      (s:A->bool)
-      ==> (iterate:(num->num->num)->(A->bool)->(A->num)->num)
-          ((*):num->num->num)
-          (s:A->bool)
-          (f:A->num) =
-          (iterate:(num->num->num)->(A->bool)->(A->num)->num)
-          ((*):num->num->num)
-          (:A)
-          (f:A->num) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC ITERATE_UNIV),2;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [nproduct]),3;
+  (monoidal :(num->num->num)->bool) (*) [sufficient2] by REWRITE_TAC [MONOIDAL_MUL];
+  (!(f :A->num).
+   forall s.
+       support (*) f (:A) SUBSET s
+       ==> iterate (*) s f = iterate (*) (:A) f) [sufficient] by MATCH_MP_TAC ITERATE_UNIV, sufficient2;
+qed by REWRITE_TAC [nproduct], sufficient;
 |miz}));;
 
 let NPRODUCT_PAIR = Miz3_inline.prove
  (`!f m n. nproduct(2*m..2*n+1) f = nproduct(m..n) (\i. f(2*i) * f(2*i+1))`,
-  ("@binding:Library/products.ml:235:4:NPRODUCT_PAIR:0", {miz|!(f:num->num) (m:num) (n:num).
-    (nproduct:(num->bool)->(num->num)->num)
-    (2 * (m:num)..2 * (n:num) + 1)
-    (f:num->num) =
-    (nproduct:(num->bool)->(num->num)->num) ((m:num)..(n:num))
-    (\(i:num).
-         (f:num->num) (2 * (i:num)) * (f:num->num) (2 * (i:num) + 1)) [1]
-proof
-  (!(f:num->num) (m:num) (n:num).
-       (iterate:(num->num->num)->(num->bool)->(num->num)->num)
-       ((*):num->num->num)
-       (2 * (m:num)..2 * (n:num) + 1)
-       (f:num->num) =
-       (iterate:(num->num->num)->(num->bool)->(num->num)->num)
-       ((*):num->num->num)
-       ((m:num)..(n:num))
-       (\(i:num).
-            (f:num->num) (2 * (i:num)) * (f:num->num) (2 * (i:num) + 1)))
-  ==> (!(f:num->num) (m:num) (n:num).
-           (nproduct:(num->bool)->(num->num)->num)
-           (2 * (m:num)..2 * (n:num) + 1)
-           (f:num->num) =
-           (nproduct:(num->bool)->(num->num)->num) ((m:num)..(n:num))
-           (\(i:num).
-                (f:num->num) (2 * (i:num)) *
-                (f:num->num) (2 * (i:num) + 1))) [2]
-    by REWRITE_TAC [nproduct; NEUTRAL_MUL];
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (MP_TAC (MATCH_MP ITERATE_PAIR MONOIDAL_MUL)),2;
+  ("@binding:Library/products.ml:235:4:NPRODUCT_PAIR:0", {miz|forall f m n.
+    nproduct (2 * m..2 * n + 1) f =
+    nproduct (m..n) (\i. f (2 * i) * f (2 * i + 1)) by (MP_TAC (MATCH_MP ITERATE_PAIR MONOIDAL_MUL) THEN REWRITE_TAC [nproduct; NEUTRAL_MUL]);
 |miz}));;
 
 let NPRODUCT_REFLECT = Miz3_inline.prove
  (`!x m n. nproduct(m..n) x =
            if n < m then 1 else nproduct(0..n-m) (\i. x(n - i))`,
-  ("@binding:Library/products.ml:240:4:NPRODUCT_REFLECT:0", {miz|!(x:num->num) (m:num) (n:num).
-    (nproduct:(num->bool)->(num->num)->num) ((m:num)..(n:num))
-    (x:num->num) =
-    (if (n:num) < (m:num)
-     then 1
-     else (nproduct:(num->bool)->(num->num)->num)
-          (0..(n:num) - (m:num))
-          (\(i:num). (x:num->num) ((n:num) - (i:num)))) [1]
+  ("@binding:Library/products.ml:240:4:NPRODUCT_REFLECT:0", {miz|forall x m n.
+    nproduct (m..n) x =
+    (if n < m then 1 else nproduct (0..n - m) (\i. x (n - i)))
 proof
-  !(m:num) (n:num) (x:num->num).
-      (nproduct:(num->bool)->(num->num)->num) ((m:num)..(n:num))
-      (x:num->num) =
-      (if (n:num) < (m:num)
-       then 1
-       else (nproduct:(num->bool)->(num->num)->num)
-            (0..(n:num) - (m:num))
-            (\(i:num). (x:num->num) ((n:num) - (i:num)))) [2]
-  proof
-    let m n be num;
-    let x be num->num;
-    (if (n:num) < (m:num)
-     then (neutral:(num->num->num)->num) ((*):num->num->num)
-     else (iterate:(num->num->num)->(num->bool)->(num->num)->num)
-      ((*):num->num->num)
-      (0..(n:num) - (m:num))
-      (\(i:num). (x:num->num) ((n:num) - (i:num)))) =
-    (if (n:num) < (m:num)
-     then 1
-     else (iterate:(num->num->num)->(num->bool)->(num->num)->num)
-      ((*):num->num->num)
-      (0..(n:num) - (m:num))
-      (\(i:num). (x:num->num) ((n:num) - (i:num)))) [3]
-      by REWRITE_TAC [NEUTRAL_MUL];
-    (iterate:(num->num->num)->(num->bool)->(num->num)->num)
-    ((*):num->num->num)
-    ((m:num)..(n:num))
-    (x:num->num) =
-    (if (n:num) < (m:num)
-     then 1
-     else (iterate:(num->num->num)->(num->bool)->(num->num)->num)
-          ((*):num->num->num)
-          (0..(n:num) - (m:num))
-          (\(i:num). (x:num->num) ((n:num) - (i:num)))) [4]
-      by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC LAND_CONV [MATCH_MP ITERATE_REFLECT MONOIDAL_MUL]),3;
-  qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [nproduct]),4;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+  let x be num->num;
+  let m n be num;
+  iterate (*) (m..n) x =
+  (if n < m then 1 else iterate (*) (0..n - m) (\i. x (n - i))) [sufficient] by (GEN_REWRITE_TAC LAND_CONV [MATCH_MP ITERATE_REFLECT MONOIDAL_MUL] THEN REWRITE_TAC [NEUTRAL_MUL]);
+qed by REWRITE_TAC [nproduct], sufficient;
 |miz}));;
 
 let NPRODUCT_DELETE = Miz3_inline.prove
@@ -1260,38 +601,15 @@ let NPRODUCT_DELETE = Miz3_inline.prove
 
 let NPRODUCT_FACT = Miz3_inline.prove
  (`!n. nproduct(1..n) (\m. m) = FACT n`,
-  ("@binding:Library/products.ml:252:4:NPRODUCT_FACT:0", {miz|!(n:num).
-    (nproduct:(num->bool)->(num->num)->num) (1..(n:num))
-    (\(m:num). (m:num)) =
-    (FACT:num->num) (n:num) [1]
+  ("@binding:Library/products.ml:252:4:NPRODUCT_FACT:0", {miz|forall n. nproduct (1..n) (\m. m) = FACT n
 proof
-  (nproduct:(num->bool)->(num->num)->num) (1..0) (\(m:num). (m:num)) =
-  (FACT:num->num) 0 [2]
-    by REWRITE_TAC [NPRODUCT_CLAUSES_NUMSEG; FACT; ARITH];
-  !(n:num).
-      (nproduct:(num->bool)->(num->num)->num) (1..(n:num))
-      (\(m:num). (m:num)) =
-      (FACT:num->num) (n:num)
-      ==> (nproduct:(num->bool)->(num->num)->num)
-          (1..(SUC:num->num) (n:num))
-          (\(m:num). (m:num)) =
-          (FACT:num->num) ((SUC:num->num) (n:num)) [3]
-  proof
+  nproduct (1..0) (\m. m) = FACT 0 [base] by REWRITE_TAC [NPRODUCT_CLAUSES_NUMSEG; FACT; ARITH];
+  now [step]
     let n be num;
-    assume (nproduct:(num->bool)->(num->num)->num) (1..(n:num))
-           (\(m:num). (m:num)) =
-           (FACT:num->num) (n:num) [4];
-    (if 1 <= (SUC:num->num) (n:num)
-     then (nproduct:(num->bool)->(num->num)->num) (1..(n:num))
-          (\(m:num). (m:num)) *
-          (SUC:num->num) (n:num)
-     else (nproduct:(num->bool)->(num->num)->num) (1..(n:num))
-          (\(m:num). (m:num))) =
-    (SUC:num->num) (n:num) * (FACT:num->num) (n:num) [5]
-      by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [ARITH_RULE (parse_term "1 <= SUC n"); MULT_SYM]),4;
-  qed
-    by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [NPRODUCT_CLAUSES_NUMSEG; FACT; ARITH]),4,5;
-qed by MIZ3_HOL_BRANCHES [] 2 (INDUCT_TAC),2,3;
+    assume nproduct (1..n) (\m. m) = FACT n [hyp];
+    thus nproduct (1..SUC n) (\m. m) = FACT (SUC n) by (REWRITE_TAC [NPRODUCT_CLAUSES_NUMSEG; FACT; ARITH] THEN ASM_REWRITE_TAC [ARITH_RULE `1 <= SUC n`; MULT_SYM]), hyp;
+  end;
+qed by INDUCT_TAC, base, step;
 |miz}));;
 
 let NPRODUCT_DELTA = Miz3_inline.prove
@@ -1304,2206 +622,981 @@ let NPRODUCT_DELTA = Miz3_inline.prove
 let EXP_NSUM = Miz3_inline.prove
  (`!m n s:A->bool.
         FINITE s ==> m EXP (nsum s n) = nproduct s (\i. m EXP n i)`,
-  ("@binding:Library/products.ml:263:4:EXP_NSUM:0", {miz|!(m:num) (n:A->num) (s:A->bool).
-    (FINITE:(A->bool)->bool) (s:A->bool)
-    ==> (m:num) EXP
-        (nsum:(A->bool)->(A->num)->num) (s:A->bool) (n:A->num) =
-        (nproduct:(A->bool)->(A->num)->num) (s:A->bool)
-        (\(i:A). (m:num) EXP (n:A->num) (i:A)) [1]
+  ("@binding:Library/products.ml:263:4:EXP_NSUM:0", {miz|!m (n:A->num) s. (FINITE s ==> m EXP nsum s n = nproduct s (\i. m EXP n i))
 proof
   let m be num;
-  !(n:A->num) (s:A->bool).
-      (FINITE:(A->bool)->bool) (s:A->bool)
-      ==> (m:num) EXP
-          (nsum:(A->bool)->(A->num)->num) (s:A->bool) (n:A->num) =
-          (nproduct:(A->bool)->(A->num)->num) (s:A->bool)
-          (\(i:A). (m:num) EXP (n:A->num) (i:A)) [2]
-  proof
-    let n be A->num;
-    (m:num) EXP (nsum:(A->bool)->(A->num)->num) {} (n:A->num) =
-    (nproduct:(A->bool)->(A->num)->num) {} (\(i:A). (m:num) EXP (n:A->num) (i:A)) /\
-    (!(x:A) (s:A->bool).
-    (m:num) EXP (nsum:(A->bool)->(A->num)->num) (s:A->bool) (n:A->num) =
-    (nproduct:(A->bool)->(A->num)->num) (s:A->bool)
-    (\(i:A). (m:num) EXP (n:A->num) (i:A)) /\
-    ~((x:A) IN (s:A->bool)) /\
-    (FINITE:(A->bool)->bool) (s:A->bool)
-    ==> (m:num) EXP
-    (nsum:(A->bool)->(A->num)->num) ((x:A) INSERT (s:A->bool))
-    (n:A->num) =
-    (nproduct:(A->bool)->(A->num)->num) ((x:A) INSERT (s:A->bool))
-    (\(i:A). (m:num) EXP (n:A->num) (i:A))) [3]
-      by SIMP_TAC [NSUM_CLAUSES; NPRODUCT_CLAUSES; EXP; EXP_ADD];
-  qed by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC FINITE_INDUCT_STRONG),3;
-qed by MIZ3_HOL_BRANCHES [] 1 (GEN_TAC),2;
+  let n be A->num;
+  m EXP nsum {} n = nproduct {} (\i. m EXP n i) /\
+  (forall x s.
+       m EXP nsum s n = nproduct s (\i. m EXP n i) /\
+       ~(x IN s) /\
+       FINITE s
+       ==> m EXP nsum (x INSERT s) n =
+           nproduct (x INSERT s) (\i. m EXP n i)) [sufficient] by SIMP_TAC [NSUM_CLAUSES; NPRODUCT_CLAUSES; EXP; EXP_ADD];
+qed by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient;
 |miz}));;
 
 let HAS_SIZE_CART = Miz3_inline.prove
  (`!P m. (!i. 1 <= i /\ i <= dimindex(:N) ==> {x | P i x} HAS_SIZE m i)
          ==> {v:A^N | !i. 1 <= i /\ i <= dimindex(:N) ==> P i (v$i)}
              HAS_SIZE nproduct (1..dimindex(:N)) m`,
-  ("@binding:Library/products.ml:269:4:HAS_SIZE_CART:0", {miz|!(P:num->A->bool) (m:num->num).
-    (!(i:num).
-         1 <= (i:num) /\ (i:num) <= (dimindex:(N->bool)->num) (:N)
-         ==> {(x:A) | (P:num->A->bool) (i:num) (x:A)} HAS_SIZE
-             (m:num->num) (i:num))
-    ==> {(v':A^N) | !(i:num).
-                        1 <= (i:num) /\
-                        (i:num) <= (dimindex:(N->bool)->num) (:N)
-                        ==> (P:num->A->bool) (i:num) ((v':A^N)$(i:num))} HAS_SIZE
-        (nproduct:(num->bool)->(num->num)->num)
-        (1..(dimindex:(N->bool)->num) (:N))
-        (m:num->num) [1]
+  ("@binding:Library/products.ml:269:4:HAS_SIZE_CART:0", {miz|!P m.
+    (!i. 1 <= i /\ i <= dimindex (:N) ==> {x | P i x} HAS_SIZE m i)
+    ==> {(v' :A^N) | !i.
+                         1 <= i /\ i <= dimindex (:N)
+                         ==> P i ((v' :A^N)$i)} HAS_SIZE
+        nproduct (1..dimindex (:N)) m [1]
 proof
   let P be num->A->bool;
   let m be num->num;
-  (!(i:num).
-       1 <= (i:num) /\ (i:num) <= (dimindex:(N->bool)->num) (:N)
-       ==> {(x:A) | (P:num->A->bool) (i:num) (x:A)} HAS_SIZE
-           (m:num->num) (i:num))
-  ==> {(v':A^N) | !(i:num).
-                      1 <= (i:num) /\
-                      (i:num) <= (dimindex:(N->bool)->num) (:N)
-                      ==> (P:num->A->bool) (i:num) ((v':A^N)$(i:num))} HAS_SIZE
-      (nproduct:(num->bool)->(num->num)->num)
-      (1..(dimindex:(N->bool)->num) (:N))
-      (m:num->num) [2]
+  (!i. 1 <= i /\ i <= dimindex (:N) ==> {x | P i x} HAS_SIZE m i)
+  ==> {(v' :A^N) | !i.
+                       1 <= i /\ i <= dimindex (:N)
+                       ==> P i ((v' :A^N)$i)} HAS_SIZE
+      nproduct (1..dimindex (:N)) m [2]
   proof
-    assume !(i:num).
-               1 <= (i:num) /\
-               (i:num) <= (dimindex:(N->bool)->num) (:N)
-               ==> {(x:A) | (P:num->A->bool) (i:num) (x:A)} HAS_SIZE
-                   (m:num->num) (i:num) [3];
-    {(v':A^N) | !(i:num).
-                    1 <= (i:num) /\
-                    (i:num) <= (dimindex:(N->bool)->num) (:N)
-                    ==> (v':A^N)$(i:num) = (@(x:A). (F:bool))} =
-    {(lambda (i:num). @(x:A). (F:bool))} [4]
+    assume !i.
+               1 <= i /\ i <= dimindex (:N)
+               ==> {x | P i x} HAS_SIZE m i [3];
+    {(v' :A^N) | !i. 1 <= i /\ i <= dimindex (:N) ==> (v' :A^N)$i = (@x. F)} =
+    {(lambda i. @x. F)} [4]
       by MIZ3_HOL_CONTEXT [""] (SIMP_TAC [EXTENSION; IN_SING; IN_ELIM_THM; CART_EQ; LAMBDA_BETA]),3;
-    0 <= (dimindex:(N->bool)->num) (:N)
-    ==> {(v':A^N) | !(i:num).
-                        1 <= (i:num) /\
-                        (i:num) <= (dimindex:(N->bool)->num) (:N)
-                        ==> (v':A^N)$(i:num) = (@(x:A). (F:bool))} HAS_SIZE
-        1 [5] by MIZ3_HOL_BRANCHES [""] 1 (SUBGOAL_THEN
+    0 <= dimindex (:N)
+    ==> {(v' :A^N) | !i. 1 <= i /\ i <= dimindex (:N) ==> (v' :A^N)$i = (@x. F)} HAS_SIZE
+    1 [5] by MIZ3_HOL_BRANCHES [""] 1 (SUBGOAL_THEN
   (parse_term
      "{v | !i. 1 <= i /\\ i <= dimindex (:N) ==> v$i = (@x. F)} =\n      {(lambda i. @x. F):A^N}")
   (fun th -> SIMP_TAC [th; HAS_SIZE; FINITE_SING; CARD_SING])),3,4;
-    0 <= (dimindex:(N->bool)->num) (:N)
-    ==> {(v':A^N) | !(i:num).
-                        1 <= (i:num) /\
-                        (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                        0 < (i:num)
-                        ==> (v':A^N)$(i:num) = (@(x:A). (F:bool))} HAS_SIZE
-        1 [6]
+    0 <= dimindex (:N)
+    ==> {(v' :A^N) | !i.
+               1 <= i /\ i <= dimindex (:N) /\ 0 < i
+               ==> (v' :A^N)$i = (@x. F)} HAS_SIZE
+    1 [6]
       by MIZ3_HOL_BRANCHES [""] 1 (SIMP_TAC
   [ARITH_RULE
      (parse_term "1 <= i /\\ i <= n /\\ 0 < i <=> 1 <= i /\\ i <= n")]),3,5;
-    0 <= (dimindex:(N->bool)->num) (:N)
-    ==> {(v':A^N) | (!(i:num).
-                         1 <= (i:num) /\
-                         (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                         (i:num) <= 0
-                         ==> (P:num->A->bool) (i:num)
-                             ((v':A^N)$(i:num))) /\
-                    (!(i:num).
-                         1 <= (i:num) /\
-                         (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                         0 < (i:num)
-                         ==> (v':A^N)$(i:num) = (@(x:A). (F:bool)))} HAS_SIZE
-        1 [7]
+    0 <= dimindex (:N)
+    ==> {(v' :A^N) | (!i.
+                1 <= i /\ i <= dimindex (:N) /\ i <= 0
+                ==> P i ((v' :A^N)$i)) /\
+           (!i.
+                1 <= i /\ i <= dimindex (:N) /\ 0 < i
+                ==> (v' :A^N)$i = (@x. F))} HAS_SIZE
+    1 [7]
       by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [ARITH_RULE (parse_term "1 <= i /\\ i <= n /\\ i <= 0 <=> F")]),3,6;
-    0 <= (dimindex:(N->bool)->num) (:N)
-    ==> {(v':A^N) | (!(i:num).
-                         1 <= (i:num) /\
-                         (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                         (i:num) <= 0
-                         ==> (P:num->A->bool) (i:num)
-                             ((v':A^N)$(i:num))) /\
-                    (!(i:num).
-                         1 <= (i:num) /\
-                         (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                         0 < (i:num)
-                         ==> (v':A^N)$(i:num) = (@(x:A). (F:bool)))} HAS_SIZE
-        (nproduct:(num->bool)->(num->num)->num) (1..0) (m:num->num) [8]
+    0 <= dimindex (:N)
+    ==> {(v' :A^N) | (!i.
+                1 <= i /\ i <= dimindex (:N) /\ i <= 0
+                ==> P i ((v' :A^N)$i)) /\
+           (!i.
+                1 <= i /\ i <= dimindex (:N) /\ 0 < i
+                ==> (v' :A^N)$i = (@x. F))} HAS_SIZE
+    nproduct (1..0) m [8]
       by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [NPRODUCT_CLAUSES_NUMSEG; ARITH_EQ]),3,7;
-    !(n:num).
-        ((n:num) <= (dimindex:(N->bool)->num) (:N)
-         ==> {(v':A^N) | (!(i:num).
-                              1 <= (i:num) /\
-                              (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                              (i:num) <= (n:num)
-                              ==> 
-                              (P:num->A->bool) (i:num)
-                              ((v':A^N)$(i:num))) /\
-                         (!(i:num).
-                              1 <= (i:num) /\
-                              (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                              (n:num) < (i:num)
-                              ==> 
-                              (v':A^N)$(i:num) = (@(x:A). (F:bool)))} HAS_SIZE
-             (nproduct:(num->bool)->(num->num)->num) (1..(n:num))
-             (m:num->num))
-        ==> (SUC:num->num) (n:num) <= (dimindex:(N->bool)->num) (:N)
-        ==> {(v':A^N) | (!(i:num).
-                             1 <= (i:num) /\
-                             (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                             (i:num) <= (SUC:num->num) (n:num)
-                             ==> 
-                             (P:num->A->bool) (i:num)
-                             ((v':A^N)$(i:num))) /\
-                        (!(i:num).
-                             1 <= (i:num) /\
-                             (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                             (SUC:num->num) (n:num) < (i:num)
-                             ==> 
-                             (v':A^N)$(i:num) = (@(x:A). (F:bool)))} HAS_SIZE
-            (nproduct:(num->bool)->(num->num)->num)
-            (1..(SUC:num->num) (n:num))
-            (m:num->num) [9]
+    !n.
+    (n <= dimindex (:N)
+    ==> {(v' :A^N) | (!i.
+                     1 <= i /\ i <= dimindex (:N) /\ i <= n
+                     ==> P i ((v' :A^N)$i)) /\
+                (!i.
+                     1 <= i /\ i <= dimindex (:N) /\ n < i
+                     ==> (v' :A^N)$i = (@x. F))} HAS_SIZE
+    nproduct (1..n) m)
+    ==> SUC n <= dimindex (:N)
+    ==> {(v' :A^N) | (!i.
+                    1 <= i /\ i <= dimindex (:N) /\ i <= SUC n
+                    ==> P i ((v' :A^N)$i)) /\
+               (!i.
+                    1 <= i /\ i <= dimindex (:N) /\ SUC n < i
+                    ==> (v' :A^N)$i = (@x. F))} HAS_SIZE
+    nproduct (1..SUC n) m [9]
     proof
       let n be num;
-      assume (n:num) <= (dimindex:(N->bool)->num) (:N)
-             ==> {(v':A^N) | (!(i:num).
-                                  1 <= (i:num) /\
-                                  (i:num) <=
-                                  (dimindex:(N->bool)->num) (:N) /\
-                                  (i:num) <= (n:num)
-                                  ==> (P:num->A->bool) (i:num)
-                                      ((v':A^N)$(i:num))) /\
-                             (!(i:num).
-                                  1 <= (i:num) /\
-                                  (i:num) <=
-                                  (dimindex:(N->bool)->num) (:N) /\
-                                  (n:num) < (i:num)
-                                  ==> (v':A^N)$(i:num) =
-                                      (@(x:A). (F:bool)))} HAS_SIZE
-                 (nproduct:(num->bool)->(num->num)->num) (1..(n:num))
-                 (m:num->num) [10];
-      (SUC:num->num) (n:num) <= (dimindex:(N->bool)->num) (:N)
-      ==> {(v':A^N) | (!(i:num).
-                           1 <= (i:num) /\
-                           (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                           (i:num) <= (SUC:num->num) (n:num)
-                           ==> (P:num->A->bool) (i:num)
-                               ((v':A^N)$(i:num))) /\
-                      (!(i:num).
-                           1 <= (i:num) /\
-                           (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                           (SUC:num->num) (n:num) < (i:num)
-                           ==> (v':A^N)$(i:num) = (@(x:A). (F:bool)))} HAS_SIZE
-          (if 1 <= (SUC:num->num) (n:num)
-           then (nproduct:(num->bool)->(num->num)->num) (1..(n:num))
-                (m:num->num) *
-                (m:num->num) ((SUC:num->num) (n:num))
-           else (nproduct:(num->bool)->(num->num)->num) (1..(n:num))
-                (m:num->num)) [11]
+      assume n <= dimindex (:N)
+             ==> {(v' :A^N) | (!i.
+                                   1 <= i /\
+                                   i <= dimindex (:N) /\
+                                   i <= n
+                                   ==> P i ((v' :A^N)$i)) /\
+                              (!i.
+                                   1 <= i /\
+                                   i <= dimindex (:N) /\
+                                   n < i
+                                   ==> (v' :A^N)$i = (@x. F))} HAS_SIZE
+                 nproduct (1..n) m [10];
+      SUC n <= dimindex (:N)
+      ==> {(v' :A^N) | (!i.
+                            1 <= i /\ i <= dimindex (:N) /\ i <= SUC n
+                            ==> P i ((v' :A^N)$i)) /\
+                       (!i.
+                            1 <= i /\ i <= dimindex (:N) /\ SUC n < i
+                            ==> (v' :A^N)$i = (@x. F))} HAS_SIZE
+          (if 1 <= SUC n
+           then nproduct (1..n) m * m (SUC n)
+           else nproduct (1..n) m) [11]
       proof
-        assume (SUC:num->num) (n:num) <= (dimindex:(N->bool)->num) (:N) [12];
-        !(x:A) (v:A^N).
-            (P:num->A->bool) ((SUC:num->num) (n:num)) (x:A) /\
-            (!(i:num).
-                 1 <= (i:num) /\
-                 (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                 (i:num) <= (n:num)
-                 ==> (P:num->A->bool) (i:num) ((v:A^N)$(i:num))) /\
-            (!(i:num).
-                 1 <= (i:num) /\
-                 (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                 (n:num) < (i:num)
-                 ==> (v:A^N)$(i:num) = (@(x:A). (F:bool)))
-            ==> (!(i:num).
-                     1 <= (i:num) /\
-                     (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                     (i:num) <= (SUC:num->num) (n:num)
-                     ==> (P:num->A->bool) (i:num)
-                         (if (i:num) = (SUC:num->num) (n:num)
-                          then (x:A)
-                          else (v:A^N)$(i:num))) /\
-                (!(i:num).
-                     1 <= (i:num) /\
-                     (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                     (SUC:num->num) (n:num) < (i:num)
-                     ==> (if (i:num) = (SUC:num->num) (n:num)
-                          then (x:A)
-                          else (v:A^N)$(i:num)) =
-                         (@(x:A). (F:bool))) [13]
+        assume SUC n <= dimindex (:N) [12];
+        !x (v :A^N).
+            P (SUC n) x /\
+            (!i.
+                 1 <= i /\ i <= dimindex (:N) /\ i <= n
+                 ==> P i ((v :A^N)$i)) /\
+            (!i.
+                 1 <= i /\ i <= dimindex (:N) /\ n < i
+                 ==> (v :A^N)$i = (@x. F))
+            ==> (!i.
+                     1 <= i /\ i <= dimindex (:N) /\ i <= SUC n
+                     ==> P i (if i = SUC n then x else (v :A^N)$i)) /\
+                (!i.
+                     1 <= i /\ i <= dimindex (:N) /\ SUC n < i
+                     ==> (if i = SUC n then x else (v :A^N)$i) =
+                         (@x. F)) [13]
         proof
           let x be A;
           let v be A^N;
-          (!(i:num).
-               1 <= (i:num) /\
-               (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-               (n:num) < (i:num)
-               ==> (v:A^N)$(i:num) = (@(x:A). (F:bool)))
-          ==> (!(i:num).
-                   1 <= (i:num) /\
-                   (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                   (i:num) <= (n:num)
-                   ==> (P:num->A->bool) (i:num) ((v:A^N)$(i:num)))
-          ==> (P:num->A->bool) ((SUC:num->num) (n:num)) (x:A)
-          ==> (!(i:num).
-                   1 <= (i:num) /\
-                   (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                   (i:num) <= (SUC:num->num) (n:num)
-                   ==> (P:num->A->bool) (i:num)
-                       (if (i:num) = (SUC:num->num) (n:num)
-                        then (x:A)
-                        else (v:A^N)$(i:num))) /\
-              (!(i:num).
-                   1 <= (i:num) /\
-                   (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                   (SUC:num->num) (n:num) < (i:num)
-                   ==> (if (i:num) = (SUC:num->num) (n:num)
-                        then (x:A)
-                        else (v:A^N)$(i:num)) =
-                       (@(x:A). (F:bool))) [14]
+          (!i. 1 <= i /\ i <= dimindex (:N) /\ n < i ==> v$i = (@x. F))
+          ==> (!i.
+                   1 <= i /\ i <= dimindex (:N) /\ i <= n ==> P i (v$i))
+          ==> P (SUC n) x
+          ==> (!i.
+                   1 <= i /\ i <= dimindex (:N) /\ i <= SUC n
+                   ==> P i (if i = SUC n then x else v$i)) /\
+              (!i.
+                   1 <= i /\ i <= dimindex (:N) /\ SUC n < i
+                   ==> (if i = SUC n then x else v$i) = (@x. F)) [14]
           proof
-            assume !(i:num).
-                       1 <= (i:num) /\
-                       (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                       (n:num) < (i:num)
-                       ==> (v:A^N)$(i:num) = (@(x:A). (F:bool)) [15];
-            assume !(i:num).
-                       1 <= (i:num) /\
-                       (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                       (i:num) <= (n:num)
-                       ==> (P:num->A->bool) (i:num) ((v:A^N)$(i:num)) [16];
-            assume (P:num->A->bool) ((SUC:num->num) (n:num)) (x:A) [17];
-            !(i:num).
-                (i:num) <= (SUC:num->num) (n:num)
-                ==> (i:num) <= (dimindex:(N->bool)->num) (:N)
-                ==> 1 <= (i:num)
-                ==> (P:num->A->bool) (i:num)
-                    (if (i:num) = (SUC:num->num) (n:num)
-                     then (x:A)
-                     else (v:A^N)$(i:num)) [18]
+            assume !i.
+                       1 <= i /\ i <= dimindex (:N) /\ n < i
+                       ==> v$i = (@x. F) [15];
+            assume !i.
+                       1 <= i /\ i <= dimindex (:N) /\ i <= n
+                       ==> P i (v$i) [16];
+            assume P (SUC n) x [17];
+            !i.
+                i <= SUC n
+                ==> i <= dimindex (:N)
+                ==> 1 <= i
+                ==> P i (if i = SUC n then x else v$i) [18]
             proof
               let i be num;
-              assume (i:num) <= (SUC:num->num) (n:num) [19];
-              assume (i:num) <= (dimindex:(N->bool)->num) (:N) [20];
-              assume 1 <= (i:num) [21];
-              (i:num) = (SUC:num->num) (n:num)
-              ==> (P:num->A->bool) (i:num) (x:A) [22]
+              assume i <= SUC n [19];
+              assume i <= dimindex (:N) [20];
+              assume 1 <= i [21];
+              i = SUC n ==> P i x [22]
               proof
-                assume (i:num) = (SUC:num->num) (n:num) [23];
+                assume i = SUC n [23];
               qed
                 by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [LT_REFL]),3,10,12,17,16,15,21,20,19,23;
-              ~((i:num) = (SUC:num->num) (n:num))
-              ==> (P:num->A->bool) (i:num) ((v:A^N)$(i:num)) [24]
+              ~(i = SUC n) ==> P i (v$i) [24]
               proof
-                assume ~((i:num) = (SUC:num->num) (n:num)) [25];
-                1 <= (i:num) /\
-                (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                (i:num) <= (n:num) [26]
+                assume ~(i = SUC n) [25];
+                1 <= i /\ i <= dimindex (:N) /\ i <= n [26]
                   by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_ARITH_TAC),3,10,12,17,15,21,20,19,25;
-                (P:num->A->bool) (i:num) ((v:A^N)$(i:num)) [27]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM MATCH_MP_TAC),3,10,12,17,16,15,21,20,19,25,26;
               qed
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [LT_REFL]),3,10,12,17,16,15,21,20,19,25,27;
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM MATCH_MP_TAC),3,10,12,17,16,15,21,20,19,25,26;
             qed
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),3,10,12,17,16,15,21,20,19,22,24;
-            !(i:num).
-                1 <= (i:num) /\
-                (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                (i:num) <= (SUC:num->num) (n:num)
-                ==> (P:num->A->bool) (i:num)
-                    (if (i:num) = (SUC:num->num) (n:num)
-                     then (x:A)
-                     else (v:A^N)$(i:num)) [28]
+            !i.
+                1 <= i /\ i <= dimindex (:N) /\ i <= SUC n
+                ==> P i (if i = SUC n then x else v$i) [27]
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REPEAT STRIP_TAC),3,10,12,17,16,15,18;
-            !(i:num).
-                (SUC:num->num) (n:num) < (i:num)
-                ==> (i:num) <= (dimindex:(N->bool)->num) (:N)
-                ==> 1 <= (i:num)
-                ==> (if (i:num) = (SUC:num->num) (n:num)
-                     then (x:A)
-                     else (v:A^N)$(i:num)) =
-                    (@(x:A). (F:bool)) [29]
+            !i.
+                SUC n < i
+                ==> i <= dimindex (:N)
+                ==> 1 <= i
+                ==> (if i = SUC n then x else v$i) = (@x. F) [28]
             proof
               let i be num;
-              assume (SUC:num->num) (n:num) < (i:num) [30];
-              assume (i:num) <= (dimindex:(N->bool)->num) (:N) [31];
-              assume 1 <= (i:num) [32];
-              (i:num) = (SUC:num->num) (n:num)
-              ==> (x:A) = (@(x:A). (F:bool)) [33]
+              assume SUC n < i [29];
+              assume i <= dimindex (:N) [30];
+              assume 1 <= i [31];
+              i = SUC n ==> x = (@x. F) [32]
               proof
-                assume (i:num) = (SUC:num->num) (n:num) [34];
-                (x:A) = (@(x:A). (F:bool)) [35]
-                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (TRY ASM_ARITH_TAC),3,10,12,17,16,15,32,31,30,34;
+                assume i = SUC n [33];
               qed
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [LT_REFL]),3,10,12,17,16,15,32,31,30,34,35;
-              ~((i:num) = (SUC:num->num) (n:num))
-              ==> (v:A^N)$(i:num) = (@(x:A). (F:bool)) [36]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (TRY ASM_ARITH_TAC),3,10,12,17,16,15,31,30,29,33;
+              ~(i = SUC n) ==> v$i = (@x. F) [34]
               proof
-                assume ~((i:num) = (SUC:num->num) (n:num)) [37];
-                1 <= (i:num) /\
-                (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                (n:num) < (i:num) [38]
-                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_ARITH_TAC),3,10,12,17,16,32,31,30,37;
-                (v:A^N)$(i:num) = (@(x:A). (F:bool)) [39]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM MATCH_MP_TAC),3,10,12,17,16,15,32,31,30,37,38;
+                assume ~(i = SUC n) [35];
+                1 <= i /\ i <= dimindex (:N) /\ n < i [36]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_ARITH_TAC),3,10,12,17,16,31,30,29,35;
               qed
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [LT_REFL]),3,10,12,17,16,15,32,31,30,37,39;
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM MATCH_MP_TAC),3,10,12,17,16,15,31,30,29,35,36;
             qed
-              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),3,10,12,17,16,15,32,31,30,33,36;
-            !(i:num).
-                1 <= (i:num) /\
-                (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                (SUC:num->num) (n:num) < (i:num)
-                ==> (if (i:num) = (SUC:num->num) (n:num)
-                     then (x:A)
-                     else (v:A^N)$(i:num)) =
-                    (@(x:A). (F:bool)) [40]
-              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REPEAT STRIP_TAC),3,10,12,17,16,15,29;
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),3,10,12,17,16,15,31,30,29,32,34;
+            !i.
+                1 <= i /\ i <= dimindex (:N) /\ SUC n < i
+                ==> (if i = SUC n then x else v$i) = (@x. F) [37]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REPEAT STRIP_TAC),3,10,12,17,16,15,28;
           qed
-            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),3,10,12,17,16,15,28,40;
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),3,10,12,17,16,15,27,37;
         qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (STRIP_TAC),3,10,12,14;
-        !(x:A) (v:A^N).
-            (x:A) IN
-            {(x:A) | (P:num->A->bool) ((SUC:num->num) (n:num)) (x:A)} /\
-            (v:A^N) IN
-            {(v':A^N) | (!(i:num).
-                             1 <= (i:num) /\
-                             (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                             (i:num) <= (n:num)
-                             ==> (P:num->A->bool) (i:num)
-                                 ((v':A^N)$(i:num))) /\
-                        (!(i:num).
-                             1 <= (i:num) /\
-                             (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                             (n:num) < (i:num)
-                             ==> (v':A^N)$(i:num) = (@(x:A). (F:bool)))}
-            ==> (lambda (i:num).
-                     if (i:num) = (SUC:num->num) (n:num)
-                     then (x:A)
-                     else (v:A^N)$(i:num)) IN
-                {(v':A^N) | (!(i:num).
-                                 1 <= (i:num) /\
-                                 (i:num) <=
-                                 (dimindex:(N->bool)->num) (:N) /\
-                                 (i:num) <= (SUC:num->num) (n:num)
-                                 ==> (P:num->A->bool) (i:num)
-                                     ((v':A^N)$(i:num))) /\
-                            (!(i:num).
-                                 1 <= (i:num) /\
-                                 (i:num) <=
-                                 (dimindex:(N->bool)->num) (:N) /\
-                                 (SUC:num->num) (n:num) < (i:num)
-                                 ==> (v':A^N)$(i:num) =
-                                     (@(x:A). (F:bool)))} [41]
+        !x v.
+            x IN {x | P (SUC n) x} /\
+            v IN
+            {(v' :A^N) | (!i.
+                              1 <= i /\ i <= dimindex (:N) /\ i <= n
+                              ==> P i ((v' :A^N)$i)) /\
+                         (!i.
+                              1 <= i /\ i <= dimindex (:N) /\ n < i
+                              ==> (v' :A^N)$i = (@x. F))}
+            ==> (lambda i. if i = SUC n then x else v$i) IN
+                {(v' :A^N) | (!i.
+                                  1 <= i /\
+                                  i <= dimindex (:N) /\
+                                  i <= SUC n
+                                  ==> P i ((v' :A^N)$i)) /\
+                             (!i.
+                                  1 <= i /\
+                                  i <= dimindex (:N) /\
+                                  SUC n < i
+                                  ==> (v' :A^N)$i = (@x. F))} [38]
           by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (SIMP_TAC [IN_ELIM_THM; LAMBDA_BETA]),3,10,12,13;
-        (IMAGE:(A#A^N->A^N)->(A#A^N->bool)->A^N->bool)
-        (\((x:A),(v:A^N)).
-             lambda (i:num).
-                 if (i:num) = (SUC:num->num) (n:num)
-                 then (x:A)
-                 else (v:A^N)$(i:num))
-        {(x:A),(v':A^N) | (x:A) IN
-                          {(x:A) | (P:num->A->bool)
-                                   ((SUC:num->num) (n:num))
-                                   (x:A)} /\
-                          (v':A^N) IN
-                          {(v':A^N) | (!(i:num).
-                                           1 <= (i:num) /\
-                                           (i:num) <=
-                                           (dimindex:(N->bool)->num)
-                                           (:N) /\
-                                           (i:num) <= (n:num)
-                                           ==> (P:num->A->bool) (i:num)
-                                               ((v':A^N)$(i:num))) /\
-                                      (!(i:num).
-                                           1 <= (i:num) /\
-                                           (i:num) <=
-                                           (dimindex:(N->bool)->num)
-                                           (:N) /\
-                                           (n:num) < (i:num)
-                                           ==> (v':A^N)$(i:num) =
-                                               (@(x:A). (F:bool)))}} SUBSET
-        {(v':A^N) | (!(i:num).
-                         1 <= (i:num) /\
-                         (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                         (i:num) <= (SUC:num->num) (n:num)
-                         ==> (P:num->A->bool) (i:num)
-                             ((v':A^N)$(i:num))) /\
-                    (!(i:num).
-                         1 <= (i:num) /\
-                         (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                         (SUC:num->num) (n:num) < (i:num)
-                         ==> (v':A^N)$(i:num) = (@(x:A). (F:bool)))} [42]
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [SUBSET; FORALL_IN_IMAGE; FORALL_IN_GSPEC]),3,10,12,41;
-        !(v:A^N).
-            (v:A^N) IN
-            {(v':A^N) | (!(i:num).
-                             1 <= (i:num) /\
-                             (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                             (i:num) <= (SUC:num->num) (n:num)
-                             ==> (P:num->A->bool) (i:num)
-                                 ((v':A^N)$(i:num))) /\
-                        (!(i:num).
-                             1 <= (i:num) /\
-                             (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                             (SUC:num->num) (n:num) < (i:num)
-                             ==> (v':A^N)$(i:num) = (@(x:A). (F:bool)))}
-            ==> (?(p1:A) (p2:A^N).
-                     (v:A^N) =
-                     (lambda (i:num).
-                          if (i:num) = (SUC:num->num) (n:num)
-                          then (p1:A)
-                          else (p2:A^N)$(i:num)) /\
-                     (p1:A) IN
-                     {(x:A) | (P:num->A->bool) ((SUC:num->num) (n:num))
-                              (x:A)} /\
-                     (p2:A^N) IN
-                     {(v':A^N) | (!(i:num).
-                                      1 <= (i:num) /\
-                                      (i:num) <=
-                                      (dimindex:(N->bool)->num) (:N) /\
-                                      (i:num) <= (n:num)
-                                      ==> (P:num->A->bool) (i:num)
-                                          ((v':A^N)$(i:num))) /\
-                                 (!(i:num).
-                                      1 <= (i:num) /\
-                                      (i:num) <=
-                                      (dimindex:(N->bool)->num) (:N) /\
-                                      (n:num) < (i:num)
-                                      ==> (v':A^N)$(i:num) =
-                                          (@(x:A). (F:bool)))}) [43]
+        IMAGE (\(x,v). lambda i. if i = SUC n then x else v$i)
+        {x,(v' :A^N) | x IN {x | P (SUC n) x} /\
+                       (v' :A^N) IN
+                       {(v' :A^N) | (!i.
+                                         1 <= i /\
+                                         i <= dimindex (:N) /\
+                                         i <= n
+                                         ==> P i ((v' :A^N)$i)) /\
+                                    (!i.
+                                         1 <= i /\
+                                         i <= dimindex (:N) /\
+                                         n < i
+                                         ==> (v' :A^N)$i = (@x. F))}} SUBSET
+        {(v' :A^N) | (!i.
+                          1 <= i /\ i <= dimindex (:N) /\ i <= SUC n
+                          ==> P i ((v' :A^N)$i)) /\
+                     (!i.
+                          1 <= i /\ i <= dimindex (:N) /\ SUC n < i
+                          ==> (v' :A^N)$i = (@x. F))} [39]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [SUBSET; FORALL_IN_IMAGE; FORALL_IN_GSPEC]),3,10,12,38;
+        !v.
+            v IN
+            {(v' :A^N) | (!i.
+                              1 <= i /\
+                              i <= dimindex (:N) /\
+                              i <= SUC n
+                              ==> P i ((v' :A^N)$i)) /\
+                         (!i.
+                              1 <= i /\ i <= dimindex (:N) /\ SUC n < i
+                              ==> (v' :A^N)$i = (@x. F))}
+            ==> (?p1 p2.
+                     v = (lambda i. if i = SUC n then p1 else p2$i) /\
+                     p1 IN {x | P (SUC n) x} /\
+                     p2 IN
+                     {(v' :A^N) | (!i.
+                                       1 <= i /\
+                                       i <= dimindex (:N) /\
+                                       i <= n
+                                       ==> P i ((v' :A^N)$i)) /\
+                                  (!i.
+                                       1 <= i /\
+                                       i <= dimindex (:N) /\
+                                       n < i
+                                       ==> (v' :A^N)$i = (@x. F))}) [40]
         proof
           let v be A^N;
-          (!(i:num).
-               1 <= (i:num) /\
-               (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-               (SUC:num->num) (n:num) < (i:num)
-               ==> (v:A^N)$(i:num) = (@(x:A). (F:bool)))
-          ==> (!(i:num).
-                   1 <= (i:num) /\
-                   (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                   (i:num) <= (SUC:num->num) (n:num)
-                   ==> (P:num->A->bool) (i:num) ((v:A^N)$(i:num)))
-          ==> (?(p1:A) (p2:A^N).
-                   (v:A^N) =
-                   (lambda (i:num).
-                        if (i:num) = (SUC:num->num) (n:num)
-                        then (p1:A)
-                        else (p2:A^N)$(i:num)) /\
-                   (P:num->A->bool) ((SUC:num->num) (n:num)) (p1:A) /\
-                   (!(i:num).
-                        1 <= (i:num) /\
-                        (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                        (i:num) <= (n:num)
-                        ==> (P:num->A->bool) (i:num) ((p2:A^N)$(i:num))) /\
-                   (!(i:num).
-                        1 <= (i:num) /\
-                        (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                        (n:num) < (i:num)
-                        ==> (p2:A^N)$(i:num) = (@(x:A). (F:bool)))) [44]
+          (!i.
+               1 <= i /\ i <= dimindex (:N) /\ SUC n < i
+               ==> v$i = (@x. F))
+          ==> (!i.
+                   1 <= i /\ i <= dimindex (:N) /\ i <= SUC n
+                   ==> P i (v$i))
+          ==> (?p1 (p2 :A^N).
+                   v =
+                   (lambda i. if i = SUC n then p1 else (p2 :A^N)$i) /\
+                   P (SUC n) p1 /\
+                   (!i.
+                        1 <= i /\ i <= dimindex (:N) /\ i <= n
+                        ==> P i ((p2 :A^N)$i)) /\
+                   (!i.
+                        1 <= i /\ i <= dimindex (:N) /\ n < i
+                        ==> (p2 :A^N)$i = (@x. F))) [41]
           proof
-            assume !(i:num).
-                       1 <= (i:num) /\
-                       (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                       (SUC:num->num) (n:num) < (i:num)
-                       ==> (v:A^N)$(i:num) = (@(x:A). (F:bool)) [45];
-            assume !(i:num).
-                       1 <= (i:num) /\
-                       (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                       (i:num) <= (SUC:num->num) (n:num)
-                       ==> (P:num->A->bool) (i:num) ((v:A^N)$(i:num)) [46];
-            (!(i:num).
-                 1 <= (i:num) /\
-                 (i:num) <= (dimindex:(N->bool)->num) (:N)
-                 ==> (v:A^N)$(i:num) =
-                     (if (i:num) = (SUC:num->num) (n:num)
-                      then (v:A^N)$(SUC:num->num) (n:num)
-                      else (v:A^N)$(i:num))) /\
-            (P:num->A->bool) ((SUC:num->num) (n:num))
-            ((v:A^N)$(SUC:num->num) (n:num)) /\
-            (!(i:num).
-                 1 <= (i:num) /\
-                 (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                 (i:num) <= (n:num)
-                 ==> (P:num->A->bool) (i:num) ((v:A^N)$(i:num))) /\
-            (!(i:num).
-                 1 <= (i:num) /\
-                 (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                 (n:num) < (i:num)
-                 ==> (if (i:num) = (SUC:num->num) (n:num)
-                      then @(x:A). (F:bool)
-                      else (v:A^N)$(i:num)) =
-                     (@(x:A). (F:bool))) [47]
+            assume !i.
+                       1 <= i /\ i <= dimindex (:N) /\ SUC n < i
+                       ==> v$i = (@x. F) [42];
+            assume !i.
+                       1 <= i /\ i <= dimindex (:N) /\ i <= SUC n
+                       ==> P i (v$i) [43];
+            (!i.
+                 1 <= i /\ i <= dimindex (:N)
+                 ==> v$i = (if i = SUC n then v$SUC n else v$i)) /\
+            P (SUC n) (v$SUC n) /\
+            (!i. 1 <= i /\ i <= dimindex (:N) /\ i <= n ==> P i (v$i)) /\
+            (!i.
+                 1 <= i /\ i <= dimindex (:N) /\ n < i
+                 ==> (if i = SUC n then @x. F else v$i) = (@x. F)) [44]
               by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_MESON_TAC
   [LE;
   ARITH_RULE (parse_term "1 <= SUC n");
-  ARITH_RULE (parse_term "n < i /\\ ~(i = SUC n) ==> SUC n < i")]),3,10,12,46,45;
-            ((((/\) :bool->bool->bool)
-              ((((=) :A^N->A^N->bool) (v :A^N))
-               (((lambda) :(num->A)->A^N)
-                (\(i :num).
-                 ((((COND :bool->A->A->A)
-                    ((((=) :num->num->bool) (i :num))
-                     ((SUC :num->num) (n :num))))
-                   (((($) :A^N->num->A) (v :A^N))
-                    ((SUC :num->num) (n :num))))
-                  (((($) :A^N->num->A)
-                    (((lambda) :(num->A)->A^N)
-                     (\(i :num).
-                      ((((COND :bool->A->A->A)
-                         ((((=) :num->num->bool) (i :num))
-                          ((SUC :num->num) (n :num))))
-                        (((@) :(A->bool)->A) (\(x :A). (F :bool))))
-                       (((($) :A^N->num->A) (v :A^N)) (i :num))))))
-                   (i :num)))))))
-             ((((/\) :bool->bool->bool)
-               (((P :num->A->bool) ((SUC :num->num) (n :num)))
-                (((($) :A^N->num->A) (v :A^N))
-                 ((SUC :num->num) (n :num)))))
-              ((((/\) :bool->bool->bool)
-                (((!) :(num->bool)->bool)
-                 (\(i :num).
-                  ((((==>) :bool->bool->bool)
-                    ((((/\) :bool->bool->bool)
-                      ((((<=) :num->num->bool)
-                        ((NUMERAL :num->num)
-                         ((BIT1 :num->num) (_0 :num)))) (i :num)))
-                     ((((/\) :bool->bool->bool)
-                       ((((<=) :num->num->bool) (i :num))
-                        ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-                      ((((<=) :num->num->bool) (i :num)) (n :num)))))
-                   (((P :num->A->bool) (i :num))
-                    (((($) :A^N->num->A)
-                      (((lambda) :(num->A)->A^N)
-                       (\(i :num).
-                        ((((COND :bool->A->A->A)
-                           ((((=) :num->num->bool) (i :num))
-                            ((SUC :num->num) (n :num))))
-                          (((@) :(A->bool)->A) (\(x :A). (F :bool))))
-                         (((($) :A^N->num->A) (v :A^N)) (i :num))))))
-                     (i :num)))))))
-               (((!) :(num->bool)->bool)
-                (\(i :num).
-                 ((((==>) :bool->bool->bool)
-                   ((((/\) :bool->bool->bool)
-                     ((((<=) :num->num->bool)
-                       ((NUMERAL :num->num)
-                        ((BIT1 :num->num) (_0 :num)))) (i :num)))
-                    ((((/\) :bool->bool->bool)
-                      ((((<=) :num->num->bool) (i :num))
-                       ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-                     ((((<) :num->num->bool) (n :num)) (i :num)))))
-                  ((((=) :A->A->bool)
-                    (((($) :A^N->num->A)
-                      (((lambda) :(num->A)->A^N)
-                       (\(i :num).
-                        ((((COND :bool->A->A->A)
-                           ((((=) :num->num->bool) (i :num))
-                            ((SUC :num->num) (n :num))))
-                          (((@) :(A->bool)->A) (\(x :A). (F :bool))))
-                         (((($) :A^N->num->A) (v :A^N)) (i :num))))))
-                     (i :num)))
-                   (((@) :(A->bool)->A) (\(x :A). (F :bool)))))))))) [48]
+  ARITH_RULE (parse_term "n < i /\\ ~(i = SUC n) ==> SUC n < i")]),3,10,12,43,42;
+            v =
+            (lambda i.
+                 if i = SUC n
+                 then v$SUC n
+                 else ((lambda i. if i = SUC n then @x. F else v$i) :A^N)$
+                      i) /\
+            P (SUC n) (v$SUC n) /\
+            (!i.
+                 1 <= i /\ i <= dimindex (:N) /\ i <= n
+                 ==> P i
+                     (((lambda i. if i = SUC n then @x. F else v$i) :A^N)$
+                      i)) /\
+            (!i.
+                 1 <= i /\ i <= dimindex (:N) /\ n < i
+                 ==> ((lambda i. if i = SUC n then @x. F else v$i) :A^N)$
+                     i =
+                     (@x. F)) [45]
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (SIMP_TAC
-  [CART_EQ; LAMBDA_BETA; ARITH_RULE (parse_term "i <= n ==> ~(i = SUC n)")]),3,10,12,46,45,47;
-            ?(p2:A^N).
-                (v:A^N) =
-                (lambda (i:num).
-                     if (i:num) = (SUC:num->num) (n:num)
-                     then (v:A^N)$(SUC:num->num) (n:num)
-                     else (p2:A^N)$(i:num)) /\
-                (P:num->A->bool) ((SUC:num->num) (n:num))
-                ((v:A^N)$(SUC:num->num) (n:num)) /\
-                (!(i:num).
-                     1 <= (i:num) /\
-                     (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                     (i:num) <= (n:num)
-                     ==> (P:num->A->bool) (i:num) ((p2:A^N)$(i:num))) /\
-                (!(i:num).
-                     1 <= (i:num) /\
-                     (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                     (n:num) < (i:num)
-                     ==> (p2:A^N)$(i:num) = (@(x:A). (F:bool))) [49]
+  [CART_EQ; LAMBDA_BETA; ARITH_RULE (parse_term "i <= n ==> ~(i = SUC n)")]),3,10,12,43,42,44;
+            (?(p2 :A^N).
+             v = (lambda i. if i = SUC n then v$SUC n else p2$i) /\
+             P (SUC n) (v$SUC n) /\
+             (!i.
+                  1 <= i /\ i <= dimindex (:N) /\ i <= n ==> P i (p2$i)) /\
+             (!i.
+                  1 <= i /\ i <= dimindex (:N) /\ n < i
+                  ==> p2$i = (@x. F))) [46]
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (EXISTS_TAC
-  (parse_term "(lambda i. if i = SUC n then @x. F else (v:A^N)$i):A^N")),3,10,12,46,45,48;
+  (parse_term "(lambda i. if i = SUC n then @x. F else (v:A^N)$i):A^N")),3,10,12,43,42,45;
           qed
-            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "(v:A^N)$(SUC n)")),3,10,12,46,45,49;
-          (!(i:num).
-               1 <= (i:num) /\
-               (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-               (i:num) <= (SUC:num->num) (n:num)
-               ==> (P:num->A->bool) (i:num) ((v:A^N)$(i:num))) /\
-          (!(i:num).
-               1 <= (i:num) /\
-               (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-               (SUC:num->num) (n:num) < (i:num)
-               ==> (v:A^N)$(i:num) = (@(x:A). (F:bool)))
-          ==> (?(p1:A) (p2:A^N).
-                   (v:A^N) =
-                   (lambda (i:num).
-                        if (i:num) = (SUC:num->num) (n:num)
-                        then (p1:A)
-                        else (p2:A^N)$(i:num)) /\
-                   (P:num->A->bool) ((SUC:num->num) (n:num)) (p1:A) /\
-                   (!(i:num).
-                        1 <= (i:num) /\
-                        (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                        (i:num) <= (n:num)
-                        ==> (P:num->A->bool) (i:num) ((p2:A^N)$(i:num))) /\
-                   (!(i:num).
-                        1 <= (i:num) /\
-                        (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                        (n:num) < (i:num)
-                        ==> (p2:A^N)$(i:num) = (@(x:A). (F:bool)))) [50]
-            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (STRIP_TAC),3,10,12,44;
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "(v:A^N)$(SUC n)")),3,10,12,43,42,46;
+          (!i.
+               1 <= i /\ i <= dimindex (:N) /\ i <= SUC n ==> P i (v$i)) /\
+          (!i.
+               1 <= i /\ i <= dimindex (:N) /\ SUC n < i
+               ==> v$i = (@x. F))
+          ==> (?p1 (p2 :A^N).
+                   v =
+                   (lambda i. if i = SUC n then p1 else (p2 :A^N)$i) /\
+                   P (SUC n) p1 /\
+                   (!i.
+                        1 <= i /\ i <= dimindex (:N) /\ i <= n
+                        ==> P i ((p2 :A^N)$i)) /\
+                   (!i.
+                        1 <= i /\ i <= dimindex (:N) /\ n < i
+                        ==> (p2 :A^N)$i = (@x. F))) [47]
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (STRIP_TAC),3,10,12,41;
         qed
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [IN_ELIM_THM]),3,10,12,50;
-        !(x:A^N).
-            (x:A^N) IN
-            {(v':A^N) | (!(i:num).
-                             1 <= (i:num) /\
-                             (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                             (i:num) <= (SUC:num->num) (n:num)
-                             ==> (P:num->A->bool) (i:num)
-                                 ((v':A^N)$(i:num))) /\
-                        (!(i:num).
-                             1 <= (i:num) /\
-                             (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                             (SUC:num->num) (n:num) < (i:num)
-                             ==> (v':A^N)$(i:num) = (@(x:A). (F:bool)))}
-            ==> (?(p1:A) (p2:A^N).
-                     (x:A^N) =
-                     (lambda (i:num).
-                          if (i:num) = (SUC:num->num) (n:num)
-                          then (p1:A)
-                          else (p2:A^N)$(i:num)) /\
-                     (p1:A) IN
-                     {(x:A) | (P:num->A->bool) ((SUC:num->num) (n:num))
-                              (x:A)} /\
-                     (p2:A^N) IN
-                     {(v':A^N) | (!(i:num).
-                                      1 <= (i:num) /\
-                                      (i:num) <=
-                                      (dimindex:(N->bool)->num) (:N) /\
-                                      (i:num) <= (n:num)
-                                      ==> (P:num->A->bool) (i:num)
-                                          ((v':A^N)$(i:num))) /\
-                                 (!(i:num).
-                                      1 <= (i:num) /\
-                                      (i:num) <=
-                                      (dimindex:(N->bool)->num) (:N) /\
-                                      (n:num) < (i:num)
-                                      ==> (v':A^N)$(i:num) =
-                                          (@(x:A). (F:bool)))}) [51]
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (X_GEN_TAC (parse_term "v:A^N")),3,10,12,43;
-        {(v':A^N) | (!(i:num).
-                         1 <= (i:num) /\
-                         (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                         (i:num) <= (SUC:num->num) (n:num)
-                         ==> (P:num->A->bool) (i:num)
-                             ((v':A^N)$(i:num))) /\
-                    (!(i:num).
-                         1 <= (i:num) /\
-                         (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                         (SUC:num->num) (n:num) < (i:num)
-                         ==> (v':A^N)$(i:num) = (@(x:A). (F:bool)))} SUBSET
-        (IMAGE:(A#A^N->A^N)->(A#A^N->bool)->A^N->bool)
-        (\((x:A),(v:A^N)).
-             lambda (i:num).
-                 if (i:num) = (SUC:num->num) (n:num)
-                 then (x:A)
-                 else (v:A^N)$(i:num))
-        {(x:A),(v':A^N) | (x:A) IN
-                          {(x:A) | (P:num->A->bool)
-                                   ((SUC:num->num) (n:num))
-                                   (x:A)} /\
-                          (v':A^N) IN
-                          {(v':A^N) | (!(i:num).
-                                           1 <= (i:num) /\
-                                           (i:num) <=
-                                           (dimindex:(N->bool)->num)
-                                           (:N) /\
-                                           (i:num) <= (n:num)
-                                           ==> (P:num->A->bool) (i:num)
-                                               ((v':A^N)$(i:num))) /\
-                                      (!(i:num).
-                                           1 <= (i:num) /\
-                                           (i:num) <=
-                                           (dimindex:(N->bool)->num)
-                                           (:N) /\
-                                           (n:num) < (i:num)
-                                           ==> (v':A^N)$(i:num) =
-                                               (@(x:A). (F:bool)))}} [52]
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [SUBSET; IN_IMAGE; IN_ELIM_PAIR_THM; EXISTS_PAIR_THM]),3,10,12,51;
-        ((((/\) :bool->bool->bool)
-          ((((SUBSET) :(A^N->bool)->(A^N->bool)->bool)
-            (((IMAGE :(A#A^N->A^N)->(A#A^N->bool)->A^N->bool)
-              ((GABS :((A#A^N->A^N)->bool)->A#A^N->A^N)
-               (\(f :A#A^N->A^N).
-                (((!) :(A->bool)->bool)
-                 (\(x :A).
-                  (((!) :(A^N->bool)->bool)
-                   (\(v :A^N).
-                    (((GEQ :A^N->A^N->bool)
-                      ((f :A#A^N->A^N)
-                       ((((,) :A->A^N->A#A^N) (x :A)) (v :A^N))))
-                     (((lambda) :(num->A)->A^N)
-                      (\(i :num).
-                       ((((COND :bool->A->A->A)
-                          ((((=) :num->num->bool) (i :num))
-                           ((SUC :num->num) (n :num)))) (x :A))
-                        (((($) :A^N->num->A) (v :A^N)) (i :num)))))))))))))
-             ((GSPEC :(A#A^N->bool)->A#A^N->bool)
-              (\(v :A#A^N).
-               (((?) :(A->bool)->bool)
-                (\(x :A).
-                 (((?) :(A^N->bool)->bool)
-                  (\(v' :A^N).
-                   ((((SETSPEC :A#A^N->bool->A#A^N->bool) (v :A#A^N))
-                     ((((/\) :bool->bool->bool)
-                       ((((IN) :A->(A->bool)->bool) (x :A))
-                        ((GSPEC :(A->bool)->A->bool)
-                         (\(v :A).
-                          (((?) :(A->bool)->bool)
-                           (\(x :A).
-                            ((((SETSPEC :A->bool->A->bool) (v :A))
-                              (((P :num->A->bool)
-                                ((SUC :num->num) (n :num))) (x :A)))
-                             (x :A))))))))
-                      ((((IN) :A^N->(A^N->bool)->bool) (v' :A^N))
-                       ((GSPEC :(A^N->bool)->A^N->bool)
-                        (\(v :A^N).
-                         (((?) :(A^N->bool)->bool)
-                          (\(v' :A^N).
-                           ((((SETSPEC :A^N->bool->A^N->bool) (v :A^N))
-                             ((((/\) :bool->bool->bool)
-                               (((!) :(num->bool)->bool)
-                                (\(i :num).
-                                 ((((==>) :bool->bool->bool)
-                                   ((((/\) :bool->bool->bool)
-                                     ((((<=) :num->num->bool)
-                                       ((NUMERAL :num->num)
-                                        ((BIT1 :num->num) (_0 :num))))
-                                      (i :num)))
-                                    ((((/\) :bool->bool->bool)
-                                      ((((<=) :num->num->bool)
-                                        (i :num))
-                                       ((dimindex :(N->bool)->num)
-                                        (UNIV :N->bool))))
-                                     ((((<=) :num->num->bool) (i :num))
-                                      (n :num)))))
-                                  (((P :num->A->bool) (i :num))
-                                   (((($) :A^N->num->A) (v' :A^N))
-                                    (i :num)))))))
-                              (((!) :(num->bool)->bool)
-                               (\(i :num).
-                                ((((==>) :bool->bool->bool)
-                                  ((((/\) :bool->bool->bool)
-                                    ((((<=) :num->num->bool)
-                                      ((NUMERAL :num->num)
-                                       ((BIT1 :num->num) (_0 :num))))
-                                     (i :num)))
-                                   ((((/\) :bool->bool->bool)
-                                     ((((<=) :num->num->bool) (i :num))
-                                      ((dimindex :(N->bool)->num)
-                                       (UNIV :N->bool))))
-                                    ((((<) :num->num->bool) (n :num))
-                                     (i :num)))))
-                                 ((((=) :A->A->bool)
-                                   (((($) :A^N->num->A) (v' :A^N))
-                                    (i :num)))
-                                  (((@) :(A->bool)->A)
-                                   (\(x :A). (F :bool)))))))))
-                            (v' :A^N)))))))))
-                    ((((,) :A->A^N->A#A^N) (x :A)) (v' :A^N)))))))))))
-           ((GSPEC :(A^N->bool)->A^N->bool)
-            (\(v :A^N).
-             (((?) :(A^N->bool)->bool)
-              (\(v' :A^N).
-               ((((SETSPEC :A^N->bool->A^N->bool) (v :A^N))
-                 ((((/\) :bool->bool->bool)
-                   (((!) :(num->bool)->bool)
-                    (\(i :num).
-                     ((((==>) :bool->bool->bool)
-                       ((((/\) :bool->bool->bool)
-                         ((((<=) :num->num->bool)
-                           ((NUMERAL :num->num)
-                            ((BIT1 :num->num) (_0 :num)))) (i :num)))
-                        ((((/\) :bool->bool->bool)
-                          ((((<=) :num->num->bool) (i :num))
-                           ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-                         ((((<=) :num->num->bool) (i :num))
-                          ((SUC :num->num) (n :num))))))
-                      (((P :num->A->bool) (i :num))
-                       (((($) :A^N->num->A) (v' :A^N)) (i :num)))))))
-                  (((!) :(num->bool)->bool)
-                   (\(i :num).
-                    ((((==>) :bool->bool->bool)
-                      ((((/\) :bool->bool->bool)
-                        ((((<=) :num->num->bool)
-                          ((NUMERAL :num->num)
-                           ((BIT1 :num->num) (_0 :num)))) (i :num)))
-                       ((((/\) :bool->bool->bool)
-                         ((((<=) :num->num->bool) (i :num))
-                          ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-                        ((((<) :num->num->bool)
-                          ((SUC :num->num) (n :num))) (i :num)))))
-                     ((((=) :A->A->bool)
-                       (((($) :A^N->num->A) (v' :A^N)) (i :num)))
-                      (((@) :(A->bool)->A) (\(x :A). (F :bool)))))))))
-                (v' :A^N))))))))
-         ((((SUBSET) :(A^N->bool)->(A^N->bool)->bool)
-           ((GSPEC :(A^N->bool)->A^N->bool)
-            (\(v :A^N).
-             (((?) :(A^N->bool)->bool)
-              (\(v' :A^N).
-               ((((SETSPEC :A^N->bool->A^N->bool) (v :A^N))
-                 ((((/\) :bool->bool->bool)
-                   (((!) :(num->bool)->bool)
-                    (\(i :num).
-                     ((((==>) :bool->bool->bool)
-                       ((((/\) :bool->bool->bool)
-                         ((((<=) :num->num->bool)
-                           ((NUMERAL :num->num)
-                            ((BIT1 :num->num) (_0 :num)))) (i :num)))
-                        ((((/\) :bool->bool->bool)
-                          ((((<=) :num->num->bool) (i :num))
-                           ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-                         ((((<=) :num->num->bool) (i :num))
-                          ((SUC :num->num) (n :num))))))
-                      (((P :num->A->bool) (i :num))
-                       (((($) :A^N->num->A) (v' :A^N)) (i :num)))))))
-                  (((!) :(num->bool)->bool)
-                   (\(i :num).
-                    ((((==>) :bool->bool->bool)
-                      ((((/\) :bool->bool->bool)
-                        ((((<=) :num->num->bool)
-                          ((NUMERAL :num->num)
-                           ((BIT1 :num->num) (_0 :num)))) (i :num)))
-                       ((((/\) :bool->bool->bool)
-                         ((((<=) :num->num->bool) (i :num))
-                          ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-                        ((((<) :num->num->bool)
-                          ((SUC :num->num) (n :num))) (i :num)))))
-                     ((((=) :A->A->bool)
-                       (((($) :A^N->num->A) (v' :A^N)) (i :num)))
-                      (((@) :(A->bool)->A) (\(x :A). (F :bool)))))))))
-                (v' :A^N)))))))
-          (((IMAGE :(A#A^N->A^N)->(A#A^N->bool)->A^N->bool)
-            ((GABS :((A#A^N->A^N)->bool)->A#A^N->A^N)
-             (\(f :A#A^N->A^N).
-              (((!) :(A->bool)->bool)
-               (\(x :A).
-                (((!) :(A^N->bool)->bool)
-                 (\(v :A^N).
-                  (((GEQ :A^N->A^N->bool)
-                    ((f :A#A^N->A^N)
-                     ((((,) :A->A^N->A#A^N) (x :A)) (v :A^N))))
-                   (((lambda) :(num->A)->A^N)
-                    (\(i :num).
-                     ((((COND :bool->A->A->A)
-                        ((((=) :num->num->bool) (i :num))
-                         ((SUC :num->num) (n :num)))) (x :A))
-                      (((($) :A^N->num->A) (v :A^N)) (i :num)))))))))))))
-           ((GSPEC :(A#A^N->bool)->A#A^N->bool)
-            (\(v :A#A^N).
-             (((?) :(A->bool)->bool)
-              (\(x :A).
-               (((?) :(A^N->bool)->bool)
-                (\(v' :A^N).
-                 ((((SETSPEC :A#A^N->bool->A#A^N->bool) (v :A#A^N))
-                   ((((/\) :bool->bool->bool)
-                     ((((IN) :A->(A->bool)->bool) (x :A))
-                      ((GSPEC :(A->bool)->A->bool)
-                       (\(v :A).
-                        (((?) :(A->bool)->bool)
-                         (\(x :A).
-                          ((((SETSPEC :A->bool->A->bool) (v :A))
-                            (((P :num->A->bool)
-                              ((SUC :num->num) (n :num))) (x :A)))
-                           (x :A))))))))
-                    ((((IN) :A^N->(A^N->bool)->bool) (v' :A^N))
-                     ((GSPEC :(A^N->bool)->A^N->bool)
-                      (\(v :A^N).
-                       (((?) :(A^N->bool)->bool)
-                        (\(v' :A^N).
-                         ((((SETSPEC :A^N->bool->A^N->bool) (v :A^N))
-                           ((((/\) :bool->bool->bool)
-                             (((!) :(num->bool)->bool)
-                              (\(i :num).
-                               ((((==>) :bool->bool->bool)
-                                 ((((/\) :bool->bool->bool)
-                                   ((((<=) :num->num->bool)
-                                     ((NUMERAL :num->num)
-                                      ((BIT1 :num->num) (_0 :num))))
-                                    (i :num)))
-                                  ((((/\) :bool->bool->bool)
-                                    ((((<=) :num->num->bool) (i :num))
-                                     ((dimindex :(N->bool)->num)
-                                      (UNIV :N->bool))))
-                                   ((((<=) :num->num->bool) (i :num))
-                                    (n :num)))))
-                                (((P :num->A->bool) (i :num))
-                                 (((($) :A^N->num->A) (v' :A^N))
-                                  (i :num)))))))
-                            (((!) :(num->bool)->bool)
-                             (\(i :num).
-                              ((((==>) :bool->bool->bool)
-                                ((((/\) :bool->bool->bool)
-                                  ((((<=) :num->num->bool)
-                                    ((NUMERAL :num->num)
-                                     ((BIT1 :num->num) (_0 :num))))
-                                   (i :num)))
-                                 ((((/\) :bool->bool->bool)
-                                   ((((<=) :num->num->bool) (i :num))
-                                    ((dimindex :(N->bool)->num)
-                                     (UNIV :N->bool))))
-                                  ((((<) :num->num->bool) (n :num))
-                                   (i :num)))))
-                               ((((=) :A->A->bool)
-                                 (((($) :A^N->num->A) (v' :A^N))
-                                  (i :num)))
-                                (((@) :(A->bool)->A)
-                                 (\(x :A). (F :bool))))))))) (v' :A^N)))))))))
-                  ((((,) :A->A^N->A#A^N) (x :A)) (v' :A^N)))))))))))) [53]
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (CONJ_TAC),3,10,12,42,52;
-        (IMAGE:(A#A^N->A^N)->(A#A^N->bool)->A^N->bool)
-        (\((x:A),(v:A^N)).
-             lambda (i:num).
-                 if (i:num) = (SUC:num->num) (n:num)
-                 then (x:A)
-                 else (v:A^N)$(i:num))
-        {(x:A),(v':A^N) | (x:A) IN
-                          {(x:A) | (P:num->A->bool)
-                                   ((SUC:num->num) (n:num))
-                                   (x:A)} /\
-                          (v':A^N) IN
-                          {(v':A^N) | 
-                          (!(i:num).
-                               1 <= (i:num) /\
-                               (i:num) <=
-                               (dimindex:(N->bool)->num) (:N) /\
-                               (i:num) <= (n:num)
-                               ==> (P:num->A->bool) (i:num)
-                                   ((v':A^N)$(i:num))) /\
-                          (!(i:num).
-                               1 <= (i:num) /\
-                               (i:num) <=
-                               (dimindex:(N->bool)->num) (:N) /\
-                               (n:num) < (i:num)
-                               ==> (v':A^N)$(i:num) =
-                                   (@(x:A). (F:bool)))}} =
-        {(v':A^N) | (!(i:num).
-                         1 <= (i:num) /\
-                         (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                         (i:num) <= (SUC:num->num) (n:num)
-                         ==> (P:num->A->bool) (i:num)
-                             ((v':A^N)$(i:num))) /\
-                    (!(i:num).
-                         1 <= (i:num) /\
-                         (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                         (SUC:num->num) (n:num) < (i:num)
-                         ==> (v':A^N)$(i:num) = (@(x:A). (F:bool)))} [54]
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [GSYM SUBSET_ANTISYM_EQ]),3,10,12,53;
-        !(a:A).
-            (P:num->A->bool) ((SUC:num->num) (n:num)) (a:A)
-            ==> (!(v:A^N).
-                     (!(i:num).
-                          (1 <= (i:num) /\
-                           (i:num) <= (dimindex:(N->bool)->num) (:N)) /\
-                          (i:num) <= (n:num)
-                          ==> (P:num->A->bool) (i:num)
-                              ((v:A^N)$(i:num))) /\
-                     (!(i:num).
-                          (1 <= (i:num) /\
-                           (i:num) <= (dimindex:(N->bool)->num) (:N)) /\
-                          (n:num) < (i:num)
-                          ==> (v:A^N)$(i:num) = (@(x:A). (F:bool)))
-                     ==> (!(x':A).
-                              (P:num->A->bool) ((SUC:num->num) (n:num))
-                              (x':A)
-                              ==> (!(v':A^N).
-                                    ((!(i:num).
-                                    (1 <= (i:num) /\
-                                    (i:num) <=
-                                    (dimindex:(N->bool)->num) (:N)) /\
-                                    (i:num) <= (n:num)
-                                    ==> 
-                                    (P:num->A->bool) (i:num)
-                                    ((v':A^N)$(i:num))) /\
-                                    (!(i:num).
-                                    (1 <= (i:num) /\
-                                    (i:num) <=
-                                    (dimindex:(N->bool)->num) (:N)) /\
-                                    (n:num) < (i:num)
-                                    ==> 
-                                    (v':A^N)$(i:num) =
-                                    (@(x:A). (F:bool)))) /\
-                                    (!(i:num).
-                                    1 <= (i:num) /\
-                                    (i:num) <=
-                                    (dimindex:(N->bool)->num) (:N)
-                                    ==> 
-                                    (
-                                    if 
-                                   (i:num) = (SUC:num->num) (n:num)
-                                    then 
-                                   (a:A)
-                                    else 
-                                   (v:A^N)$(i:num)) =
-                                    (
-                                    if 
-                                   (i:num) = (SUC:num->num) (n:num)
-                                    then 
-                                   (x':A)
-                                    else 
-                                   (v':A^N)$(i:num)))
-                                    ==> 
-                                    (a:A) = (x':A) /\
-                                    (!(i:num).
-                                    1 <= (i:num) /\
-                                    (i:num) <=
-                                    (dimindex:(N->bool)->num) (:N)
-                                    ==> 
-                                    (v:A^N)$(i:num) =
-                                    (v':A^N)$(i:num))))) [55]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [IN_ELIM_THM]),3,10,12,47;
+        !x.
+            x IN
+            {(v' :A^N) | (!i.
+                              1 <= i /\
+                              i <= dimindex (:N) /\
+                              i <= SUC n
+                              ==> P i ((v' :A^N)$i)) /\
+                         (!i.
+                              1 <= i /\ i <= dimindex (:N) /\ SUC n < i
+                              ==> (v' :A^N)$i = (@x. F))}
+            ==> (?p1 p2.
+                     x = (lambda i. if i = SUC n then p1 else p2$i) /\
+                     p1 IN {x | P (SUC n) x} /\
+                     p2 IN
+                     {(v' :A^N) | (!i.
+                                       1 <= i /\
+                                       i <= dimindex (:N) /\
+                                       i <= n
+                                       ==> P i ((v' :A^N)$i)) /\
+                                  (!i.
+                                       1 <= i /\
+                                       i <= dimindex (:N) /\
+                                       n < i
+                                       ==> (v' :A^N)$i = (@x. F))}) [48]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (X_GEN_TAC (parse_term "v:A^N")),3,10,12,40;
+        {(v' :A^N) | (!i.
+                          1 <= i /\ i <= dimindex (:N) /\ i <= SUC n
+                          ==> P i ((v' :A^N)$i)) /\
+                     (!i.
+                          1 <= i /\ i <= dimindex (:N) /\ SUC n < i
+                          ==> (v' :A^N)$i = (@x. F))} SUBSET
+        IMAGE (\(x,v). lambda i. if i = SUC n then x else v$i)
+        {x,(v' :A^N) | x IN {x | P (SUC n) x} /\
+                       (v' :A^N) IN
+                       {(v' :A^N) | (!i.
+                                         1 <= i /\
+                                         i <= dimindex (:N) /\
+                                         i <= n
+                                         ==> P i ((v' :A^N)$i)) /\
+                                    (!i.
+                                         1 <= i /\
+                                         i <= dimindex (:N) /\
+                                         n < i
+                                         ==> (v' :A^N)$i = (@x. F))}} [49]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [SUBSET; IN_IMAGE; IN_ELIM_PAIR_THM; EXISTS_PAIR_THM]),3,10,12,48;
+        IMAGE (\(x,v). lambda i. if i = SUC n then x else v$i)
+        {x,(v' :A^N) | x IN {x | P (SUC n) x} /\
+                       (v' :A^N) IN
+                       {(v' :A^N) | (!i.
+                                         1 <= i /\
+                                         i <= dimindex (:N) /\
+                                         i <= n
+                                         ==> P i ((v' :A^N)$i)) /\
+                                    (!i.
+                                         1 <= i /\
+                                         i <= dimindex (:N) /\
+                                         n < i
+                                         ==> (v' :A^N)$i = (@x. F))}} SUBSET
+        {(v' :A^N) | (!i.
+                          1 <= i /\ i <= dimindex (:N) /\ i <= SUC n
+                          ==> P i ((v' :A^N)$i)) /\
+                     (!i.
+                          1 <= i /\ i <= dimindex (:N) /\ SUC n < i
+                          ==> (v' :A^N)$i = (@x. F))} /\
+        {(v' :A^N) | (!i.
+                          1 <= i /\ i <= dimindex (:N) /\ i <= SUC n
+                          ==> P i ((v' :A^N)$i)) /\
+                     (!i.
+                          1 <= i /\ i <= dimindex (:N) /\ SUC n < i
+                          ==> (v' :A^N)$i = (@x. F))} SUBSET
+        IMAGE (\(x,v). lambda i. if i = SUC n then x else v$i)
+        {x,(v' :A^N) | x IN {x | P (SUC n) x} /\
+                       (v' :A^N) IN
+                       {(v' :A^N) | (!i.
+                                         1 <= i /\
+                                         i <= dimindex (:N) /\
+                                         i <= n
+                                         ==> P i ((v' :A^N)$i)) /\
+                                    (!i.
+                                         1 <= i /\
+                                         i <= dimindex (:N) /\
+                                         n < i
+                                         ==> (v' :A^N)$i = (@x. F))}} [50]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (CONJ_TAC),3,10,12,39,49;
+        IMAGE (\(x,v). lambda i. if i = SUC n then x else v$i)
+        {x,(v' :A^N) | x IN {x | P (SUC n) x} /\
+                       (v' :A^N) IN
+                       {(v' :A^N) | (!i.
+                                         1 <= i /\
+                                         i <= dimindex (:N) /\
+                                         i <= n
+                                         ==> P i ((v' :A^N)$i)) /\
+                                    (!i.
+                                         1 <= i /\
+                                         i <= dimindex (:N) /\
+                                         n < i
+                                         ==> (v' :A^N)$i = (@x. F))}} =
+        {(v' :A^N) | (!i.
+                          1 <= i /\ i <= dimindex (:N) /\ i <= SUC n
+                          ==> P i ((v' :A^N)$i)) /\
+                     (!i.
+                          1 <= i /\ i <= dimindex (:N) /\ SUC n < i
+                          ==> (v' :A^N)$i = (@x. F))} [51]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [GSYM SUBSET_ANTISYM_EQ]),3,10,12,50;
+        !a.
+            P (SUC n) a
+            ==> (!(v :A^N).
+                 (!i.
+                      (1 <= i /\ i <= dimindex (:N)) /\ i <= n
+                      ==> P i (v$i)) /\
+                 (!i.
+                      (1 <= i /\ i <= dimindex (:N)) /\ n < i
+                      ==> v$i = (@x. F))
+                 ==> (!x'.
+                          P (SUC n) x'
+                          ==> (!(v' :A^N).
+                               ((!i.
+                                     (1 <= i /\ i <= dimindex (:N)) /\
+                                     i <= n
+                                     ==> P i (v'$i)) /\
+                                (!i.
+                                     (1 <= i /\ i <= dimindex (:N)) /\
+                                     n < i
+                                     ==> v'$i = (@x. F))) /\
+                               (!i.
+                                    1 <= i /\ i <= dimindex (:N)
+                                    ==> (if i = SUC n then a else v$i) =
+                                        (if i = SUC n then x' else v'$i))
+                               ==> a = x' /\
+                                   (!i.
+                                        1 <= i /\ i <= dimindex (:N)
+                                        ==> v$i = v'$i)))) [52]
         proof
           let a be A;
-          (P:num->A->bool) ((SUC:num->num) (n:num)) (a:A)
-          ==> (!(v:A^N).
-                   (!(i:num).
-                        (1 <= (i:num) /\
-                         (i:num) <= (dimindex:(N->bool)->num) (:N)) /\
-                        (i:num) <= (n:num)
-                        ==> (P:num->A->bool) (i:num) ((v:A^N)$(i:num))) /\
-                   (!(i:num).
-                        (1 <= (i:num) /\
-                         (i:num) <= (dimindex:(N->bool)->num) (:N)) /\
-                        (n:num) < (i:num)
-                        ==> (v:A^N)$(i:num) = (@(x:A). (F:bool)))
-                   ==> (!(x':A).
-                            (P:num->A->bool) ((SUC:num->num) (n:num))
-                            (x':A)
-                            ==> (!(v':A^N).
-                                     ((!(i:num).
-                                      (1 <= (i:num) /\
-                                      (i:num) <=
-                                      (dimindex:(N->bool)->num) (:N)) /\
-                                      (i:num) <= (n:num)
-                                      ==> 
-                                      (P:num->A->bool) (i:num)
-                                      ((v':A^N)$(i:num))) /\
-                                      (!(i:num).
-                                      (1 <= (i:num) /\
-                                      (i:num) <=
-                                      (dimindex:(N->bool)->num) (:N)) /\
-                                      (n:num) < (i:num)
-                                      ==> 
-                                      (v':A^N)$(i:num) =
-                                      (@(x:A). (F:bool)))) /\
-                                     (!(i:num).
-                                      1 <= (i:num) /\
-                                      (i:num) <=
-                                      (dimindex:(N->bool)->num) (:N)
-                                      ==> 
-                                      (
-                                      if 
-                                     (i:num) =
-                                     (SUC:num->num) (n:num)
-                                      then 
-                                     (a:A)
-                                      else 
-                                     (v:A^N)$(i:num)) =
-                                      (
-                                      if 
-                                     (i:num) =
-                                     (SUC:num->num) (n:num)
-                                      then 
-                                     (x':A)
-                                      else 
-                                     (v':A^N)$(i:num)))
-                                     ==> 
-                                     (a:A) = (x':A) /\
-                                     (!(i:num).
-                                      1 <= (i:num) /\
-                                      (i:num) <=
-                                      (dimindex:(N->bool)->num) (:N)
-                                      ==> 
-                                      (v:A^N)$(i:num) =
-                                      (v':A^N)$(i:num))))) [56]
+          P (SUC n) a
+          ==> (!(v :A^N).
+               (!i.
+                    (1 <= i /\ i <= dimindex (:N)) /\ i <= n
+                    ==> P i (v$i)) /\
+               (!i.
+                    (1 <= i /\ i <= dimindex (:N)) /\ n < i
+                    ==> v$i = (@x. F))
+               ==> (!x'.
+                        P (SUC n) x'
+                        ==> (!(v' :A^N).
+                             ((!i.
+                                   (1 <= i /\ i <= dimindex (:N)) /\
+                                   i <= n
+                                   ==> P i (v'$i)) /\
+                              (!i.
+                                   (1 <= i /\ i <= dimindex (:N)) /\
+                                   n < i
+                                   ==> v'$i = (@x. F))) /\
+                             (!i.
+                                  1 <= i /\ i <= dimindex (:N)
+                                  ==> (if i = SUC n then a else v$i) =
+                                      (if i = SUC n then x' else v'$i))
+                             ==> a = x' /\
+                                 (!i.
+                                      1 <= i /\ i <= dimindex (:N)
+                                      ==> v$i = v'$i)))) [53]
           proof
-            assume (P:num->A->bool) ((SUC:num->num) (n:num)) (a:A) [57];
-            !(v:A^N).
-                (!(i:num).
-                     (1 <= (i:num) /\
-                      (i:num) <= (dimindex:(N->bool)->num) (:N)) /\
-                     (i:num) <= (n:num)
-                     ==> (P:num->A->bool) (i:num) ((v:A^N)$(i:num))) /\
-                (!(i:num).
-                     (1 <= (i:num) /\
-                      (i:num) <= (dimindex:(N->bool)->num) (:N)) /\
-                     (n:num) < (i:num)
-                     ==> (v:A^N)$(i:num) = (@(x:A). (F:bool)))
-                ==> (!(x':A).
-                         (P:num->A->bool) ((SUC:num->num) (n:num))
-                         (x':A)
-                         ==> (!(v':A^N).
-                                  ((!(i:num).
-                                        (1 <= (i:num) /\
-                                        (i:num) <=
-                                        (dimindex:(N->bool)->num) (:N)) /\
-                                        (i:num) <= (n:num)
-                                        ==> 
-                                        (P:num->A->bool) (i:num)
-                                        ((v':A^N)$(i:num))) /\
-                                   (!(i:num).
-                                        (1 <= (i:num) /\
-                                        (i:num) <=
-                                        (dimindex:(N->bool)->num) (:N)) /\
-                                        (n:num) < (i:num)
-                                        ==> 
-                                        (v':A^N)$(i:num) =
-                                        (@(x:A). (F:bool)))) /\
-                                  (!(i:num).
-                                       1 <= (i:num) /\
-                                       (i:num) <=
-                                       (dimindex:(N->bool)->num) (:N)
-                                       ==> 
-                                       (if 
-                                       (i:num) =
-                                       (SUC:num->num) (n:num)
-                                        then 
-                                       (a:A)
-                                        else 
-                                       (v:A^N)$(i:num)) =
-                                       (if 
-                                       (i:num) =
-                                       (SUC:num->num) (n:num)
-                                        then 
-                                       (x':A)
-                                        else 
-                                       (v':A^N)$(i:num)))
-                                  ==> (a:A) = (x':A) /\
-                                      (!(i:num).
-                                        1 <= (i:num) /\
-                                        (i:num) <=
-                                        (dimindex:(N->bool)->num) (:N)
-                                        ==> 
-                                        (v:A^N)$(i:num) =
-                                        (v':A^N)$(i:num)))) [58]
+            assume P (SUC n) a [54];
+            (!(v :A^N).
+             (!i.
+                  (1 <= i /\ i <= dimindex (:N)) /\ i <= n
+                  ==> P i (v$i)) /\
+             (!i.
+                  (1 <= i /\ i <= dimindex (:N)) /\ n < i
+                  ==> v$i = (@x. F))
+             ==> (!x'.
+                      P (SUC n) x'
+                      ==> (!(v' :A^N).
+                           ((!i.
+                                 (1 <= i /\ i <= dimindex (:N)) /\
+                                 i <= n
+                                 ==> P i (v'$i)) /\
+                            (!i.
+                                 (1 <= i /\ i <= dimindex (:N)) /\
+                                 n < i
+                                 ==> v'$i = (@x. F))) /\
+                           (!i.
+                                1 <= i /\ i <= dimindex (:N)
+                                ==> (if i = SUC n then a else v$i) =
+                                    (if i = SUC n then x' else v'$i))
+                           ==> a = x' /\
+                               (!i.
+                                    1 <= i /\ i <= dimindex (:N)
+                                    ==> v$i = v'$i)))) [55]
             proof
               let v be A^N;
-              (!(i:num).
-                   (1 <= (i:num) /\
-                    (i:num) <= (dimindex:(N->bool)->num) (:N)) /\
-                   (n:num) < (i:num)
-                   ==> (v:A^N)$(i:num) = (@(x:A). (F:bool)))
-              ==> (!(i:num).
-                       (1 <= (i:num) /\
-                        (i:num) <= (dimindex:(N->bool)->num) (:N)) /\
-                       (i:num) <= (n:num)
-                       ==> (P:num->A->bool) (i:num) ((v:A^N)$(i:num)))
-              ==> (!(x':A).
-                       (P:num->A->bool) ((SUC:num->num) (n:num)) (x':A)
-                       ==> (!(v':A^N).
-                                ((!(i:num).
-                                      (1 <= (i:num) /\
-                                       (i:num) <=
-                                       (dimindex:(N->bool)->num) (:N)) /\
-                                      (i:num) <= (n:num)
-                                      ==> (P:num->A->bool) (i:num)
-                                          ((v':A^N)$(i:num))) /\
-                                 (!(i:num).
-                                      (1 <= (i:num) /\
-                                       (i:num) <=
-                                       (dimindex:(N->bool)->num) (:N)) /\
-                                      (n:num) < (i:num)
-                                      ==> (v':A^N)$(i:num) =
-                                          (@(x:A). (F:bool)))) /\
-                                (!(i:num).
-                                     1 <= (i:num) /\
-                                     (i:num) <=
-                                     (dimindex:(N->bool)->num) (:N)
-                                     ==> (if 
-                                         (i:num) =
-                                         (SUC:num->num) (n:num)
-                                          then 
-                                         (a:A)
-                                          else 
-                                         (v:A^N)$(i:num)) =
-                                         (if 
-                                         (i:num) =
-                                         (SUC:num->num) (n:num)
-                                          then 
-                                         (x':A)
-                                          else 
-                                         (v':A^N)$(i:num)))
-                                ==> (a:A) = (x':A) /\
-                                    (!(i:num).
-                                         1 <= (i:num) /\
-                                         (i:num) <=
-                                         (dimindex:(N->bool)->num) (:N)
-                                         ==> 
-                                         (v:A^N)$(i:num) =
-                                         (v':A^N)$(i:num)))) [59]
+              (!i.
+                   (1 <= i /\ i <= dimindex (:N)) /\ n < i
+                   ==> v$i = (@x. F))
+              ==> (!i.
+                       (1 <= i /\ i <= dimindex (:N)) /\ i <= n
+                       ==> P i (v$i))
+              ==> (!x'.
+                       P (SUC n) x'
+                       ==> (!(v' :A^N).
+                            ((!i.
+                                  (1 <= i /\ i <= dimindex (:N)) /\
+                                  i <= n
+                                  ==> P i (v'$i)) /\
+                             (!i.
+                                  (1 <= i /\ i <= dimindex (:N)) /\
+                                  n < i
+                                  ==> v'$i = (@x. F))) /\
+                            (!i.
+                                 1 <= i /\ i <= dimindex (:N)
+                                 ==> (if i = SUC n then a else v$i) =
+                                     (if i = SUC n then x' else v'$i))
+                            ==> a = x' /\
+                                (!i.
+                                     1 <= i /\ i <= dimindex (:N)
+                                     ==> v$i = v'$i))) [56]
               proof
-                assume !(i:num).
-                           (1 <= (i:num) /\
-                            (i:num) <= (dimindex:(N->bool)->num) (:N)) /\
-                           (n:num) < (i:num)
-                           ==> (v:A^N)$(i:num) = (@(x:A). (F:bool)) [60];
-                assume !(i:num).
-                           (1 <= (i:num) /\
-                            (i:num) <= (dimindex:(N->bool)->num) (:N)) /\
-                           (i:num) <= (n:num)
-                           ==> (P:num->A->bool) (i:num)
-                               ((v:A^N)$(i:num)) [61];
-                !(b:A).
-                    (P:num->A->bool) ((SUC:num->num) (n:num)) (b:A)
-                    ==> (!(v':A^N).
-                             ((!(i:num).
-                                   (1 <= (i:num) /\
-                                    (i:num) <=
-                                    (dimindex:(N->bool)->num) (:N)) /\
-                                   (i:num) <= (n:num)
-                                   ==> (P:num->A->bool) (i:num)
-                                       ((v':A^N)$(i:num))) /\
-                              (!(i:num).
-                                   (1 <= (i:num) /\
-                                    (i:num) <=
-                                    (dimindex:(N->bool)->num) (:N)) /\
-                                   (n:num) < (i:num)
-                                   ==> (v':A^N)$(i:num) =
-                                       (@(x:A). (F:bool)))) /\
-                             (!(i:num).
-                                  1 <= (i:num) /\
-                                  (i:num) <=
-                                  (dimindex:(N->bool)->num) (:N)
-                                  ==> (if (i:num) =
-                                          (SUC:num->num) (n:num)
-                                       then (a:A)
-                                       else (v:A^N)$(i:num)) =
-                                      (if (i:num) =
-                                          (SUC:num->num) (n:num)
-                                       then (b:A)
-                                       else (v':A^N)$(i:num)))
-                             ==> (a:A) = (b:A) /\
-                                 (!(i:num).
-                                      1 <= (i:num) /\
-                                      (i:num) <=
-                                      (dimindex:(N->bool)->num) (:N)
-                                      ==> (v:A^N)$(i:num) =
-                                          (v':A^N)$(i:num))) [62]
+                assume !i.
+                           (1 <= i /\ i <= dimindex (:N)) /\ n < i
+                           ==> v$i = (@x. F) [57];
+                assume !i.
+                           (1 <= i /\ i <= dimindex (:N)) /\ i <= n
+                           ==> P i (v$i) [58];
+                !b.
+                    P (SUC n) b
+                    ==> (!(v' :A^N).
+                         ((!i.
+                               (1 <= i /\ i <= dimindex (:N)) /\ i <= n
+                               ==> P i (v'$i)) /\
+                          (!i.
+                               (1 <= i /\ i <= dimindex (:N)) /\ n < i
+                               ==> v'$i = (@x. F))) /\
+                         (!i.
+                              1 <= i /\ i <= dimindex (:N)
+                              ==> (if i = SUC n then a else v$i) =
+                                  (if i = SUC n then b else v'$i))
+                         ==> a = b /\
+                             (!i.
+                                  1 <= i /\ i <= dimindex (:N)
+                                  ==> v$i = v'$i)) [59]
                 proof
                   let b be A;
-                  (P:num->A->bool) ((SUC:num->num) (n:num)) (b:A)
-                  ==> (!(v':A^N).
-                           ((!(i:num).
-                                 (1 <= (i:num) /\
-                                  (i:num) <=
-                                  (dimindex:(N->bool)->num) (:N)) /\
-                                 (i:num) <= (n:num)
-                                 ==> (P:num->A->bool) (i:num)
-                                     ((v':A^N)$(i:num))) /\
-                            (!(i:num).
-                                 (1 <= (i:num) /\
-                                  (i:num) <=
-                                  (dimindex:(N->bool)->num) (:N)) /\
-                                 (n:num) < (i:num)
-                                 ==> (v':A^N)$(i:num) =
-                                     (@(x:A). (F:bool)))) /\
-                           (!(i:num).
-                                1 <= (i:num) /\
-                                (i:num) <=
-                                (dimindex:(N->bool)->num) (:N)
-                                ==> (if (i:num) =
-                                        (SUC:num->num) (n:num)
-                                     then (a:A)
-                                     else (v:A^N)$(i:num)) =
-                                    (if (i:num) =
-                                        (SUC:num->num) (n:num)
-                                     then (b:A)
-                                     else (v':A^N)$(i:num)))
-                           ==> (a:A) = (b:A) /\
-                               (!(i:num).
-                                    1 <= (i:num) /\
-                                    (i:num) <=
-                                    (dimindex:(N->bool)->num) (:N)
-                                    ==> (v:A^N)$(i:num) =
-                                        (v':A^N)$(i:num))) [63]
+                  P (SUC n) b
+                  ==> (!(v' :A^N).
+                       ((!i.
+                             (1 <= i /\ i <= dimindex (:N)) /\ i <= n
+                             ==> P i (v'$i)) /\
+                        (!i.
+                             (1 <= i /\ i <= dimindex (:N)) /\ n < i
+                             ==> v'$i = (@x. F))) /\
+                       (!i.
+                            1 <= i /\ i <= dimindex (:N)
+                            ==> (if i = SUC n then a else v$i) =
+                                (if i = SUC n then b else v'$i))
+                       ==> a = b /\
+                           (!i.
+                                1 <= i /\ i <= dimindex (:N)
+                                ==> v$i = v'$i)) [60]
                   proof
-                    assume (P:num->A->bool) ((SUC:num->num) (n:num))
-                           (b:A) [64];
-                    !(w:A^N).
-                        ((!(i:num).
-                              (1 <= (i:num) /\
-                               (i:num) <=
-                               (dimindex:(N->bool)->num) (:N)) /\
-                              (i:num) <= (n:num)
-                              ==> (P:num->A->bool) (i:num)
-                                  ((w:A^N)$(i:num))) /\
-                         (!(i:num).
-                              (1 <= (i:num) /\
-                               (i:num) <=
-                               (dimindex:(N->bool)->num) (:N)) /\
-                              (n:num) < (i:num)
-                              ==> (w:A^N)$(i:num) = (@(x:A). (F:bool)))) /\
-                        (!(i:num).
-                             1 <= (i:num) /\
-                             (i:num) <= (dimindex:(N->bool)->num) (:N)
-                             ==> (if (i:num) = (SUC:num->num) (n:num)
-                                  then (a:A)
-                                  else (v:A^N)$(i:num)) =
-                                 (if (i:num) = (SUC:num->num) (n:num)
-                                  then (b:A)
-                                  else (w:A^N)$(i:num)))
-                        ==> (a:A) = (b:A) /\
-                            (!(i:num).
-                                 1 <= (i:num) /\
-                                 (i:num) <=
-                                 (dimindex:(N->bool)->num) (:N)
-                                 ==> (v:A^N)$(i:num) = (w:A^N)$(i:num)) [65]
+                    assume P (SUC n) b [61];
+                    (!(w :A^N).
+                     ((!i.
+                           (1 <= i /\ i <= dimindex (:N)) /\ i <= n
+                           ==> P i (w$i)) /\
+                      (!i.
+                           (1 <= i /\ i <= dimindex (:N)) /\ n < i
+                           ==> w$i = (@x. F))) /\
+                     (!i.
+                          1 <= i /\ i <= dimindex (:N)
+                          ==> (if i = SUC n then a else v$i) =
+                              (if i = SUC n then b else w$i))
+                     ==> a = b /\
+                         (!i.
+                              1 <= i /\ i <= dimindex (:N)
+                              ==> v$i = w$i)) [62]
                     proof
                       let w be A^N;
-                      (!(i:num).
-                           1 <= (i:num) /\
-                           (i:num) <= (dimindex:(N->bool)->num) (:N)
-                           ==> (if (i:num) = (SUC:num->num) (n:num)
-                                then (a:A)
-                                else (v:A^N)$(i:num)) =
-                               (if (i:num) = (SUC:num->num) (n:num)
-                                then (b:A)
-                                else (w:A^N)$(i:num)))
-                      ==> (!(i:num).
-                               (1 <= (i:num) /\
-                                (i:num) <=
-                                (dimindex:(N->bool)->num) (:N)) /\
-                               (n:num) < (i:num)
-                               ==> (w:A^N)$(i:num) = (@(x:A). (F:bool)))
-                      ==> (!(i:num).
-                               (1 <= (i:num) /\
-                                (i:num) <=
-                                (dimindex:(N->bool)->num) (:N)) /\
-                               (i:num) <= (n:num)
-                               ==> (P:num->A->bool) (i:num)
-                                   ((w:A^N)$(i:num)))
-                      ==> (a:A) = (b:A) /\
-                          (!(i:num).
-                               1 <= (i:num) /\
-                               (i:num) <=
-                               (dimindex:(N->bool)->num) (:N)
-                               ==> (v:A^N)$(i:num) = (w:A^N)$(i:num)) [66]
+                      (!i.
+                           1 <= i /\ i <= dimindex (:N)
+                           ==> (if i = SUC n then a else v$i) =
+                               (if i = SUC n then b else w$i))
+                      ==> (!i.
+                               (1 <= i /\ i <= dimindex (:N)) /\ n < i
+                               ==> w$i = (@x. F))
+                      ==> (!i.
+                               (1 <= i /\ i <= dimindex (:N)) /\ i <= n
+                               ==> P i (w$i))
+                      ==> a = b /\
+                          (!i.
+                               1 <= i /\ i <= dimindex (:N)
+                               ==> v$i = w$i) [63]
                       proof
-                        assume !(i:num).
-                                   1 <= (i:num) /\
-                                   (i:num) <=
-                                   (dimindex:(N->bool)->num) (:N)
-                                   ==> (if (i:num) =
-                                           (SUC:num->num) (n:num)
-                                        then (a:A)
-                                        else (v:A^N)$(i:num)) =
-                                       (if (i:num) =
-                                           (SUC:num->num) (n:num)
-                                        then (b:A)
-                                        else (w:A^N)$(i:num)) [67];
-                        assume !(i:num).
-                                   (1 <= (i:num) /\
-                                    (i:num) <=
-                                    (dimindex:(N->bool)->num) (:N)) /\
-                                   (n:num) < (i:num)
-                                   ==> (w:A^N)$(i:num) =
-                                       (@(x:A). (F:bool)) [68];
-                        assume !(i:num).
-                                   (1 <= (i:num) /\
-                                    (i:num) <=
-                                    (dimindex:(N->bool)->num) (:N)) /\
-                                   (i:num) <= (n:num)
-                                   ==> (P:num->A->bool) (i:num)
-                                       ((w:A^N)$(i:num)) [69];
-                        (1 <= (SUC:num->num) (n:num) /\
-                         (SUC:num->num) (n:num) <=
-                         (dimindex:(N->bool)->num) (:N)
-                         ==> {(x:A) | (P:num->A->bool)
-                                      ((SUC:num->num) (n:num))
-                                      (x:A)} HAS_SIZE
-                             (m:num->num) ((SUC:num->num) (n:num)))
-                        ==> ((1 <= (SUC:num->num) (n:num) /\
-                              (SUC:num->num) (n:num) <=
-                              (dimindex:(N->bool)->num) (:N)) /\
-                             (SUC:num->num) (n:num) <= (n:num)
-                             ==> (P:num->A->bool)
-                                 ((SUC:num->num) (n:num))
-                                 ((v:A^N)$(SUC:num->num) (n:num)))
-                        ==> ((1 <= (SUC:num->num) (n:num) /\
-                              (SUC:num->num) (n:num) <=
-                              (dimindex:(N->bool)->num) (:N)) /\
-                             (n:num) < (SUC:num->num) (n:num)
-                             ==> (v:A^N)$(SUC:num->num) (n:num) =
-                                 (@(x:A). (F:bool)))
-                        ==> ((1 <= (SUC:num->num) (n:num) /\
-                              (SUC:num->num) (n:num) <=
-                              (dimindex:(N->bool)->num) (:N)) /\
-                             (SUC:num->num) (n:num) <= (n:num)
-                             ==> (P:num->A->bool)
-                                 ((SUC:num->num) (n:num))
-                                 ((w:A^N)$(SUC:num->num) (n:num)))
-                        ==> ((1 <= (SUC:num->num) (n:num) /\
-                              (SUC:num->num) (n:num) <=
-                              (dimindex:(N->bool)->num) (:N)) /\
-                             (n:num) < (SUC:num->num) (n:num)
-                             ==> (w:A^N)$(SUC:num->num) (n:num) =
-                                 (@(x:A). (F:bool)))
-                        ==> (1 <= (SUC:num->num) (n:num) /\
-                             (SUC:num->num) (n:num) <=
-                             (dimindex:(N->bool)->num) (:N)
-                             ==> (if (SUC:num->num) (n:num) =
-                                     (SUC:num->num) (n:num)
-                                  then (a:A)
-                                  else (v:A^N)$(SUC:num->num) (n:num)) =
-                                 (if (SUC:num->num) (n:num) =
-                                     (SUC:num->num) (n:num)
-                                  then (b:A)
-                                  else (w:A^N)$(SUC:num->num) (n:num)))
-                        ==> (a:A) = (b:A) [70]
-                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REWRITE_TAC [ARITH_RULE (parse_term "1 <= SUC n")]),10,12,57,64;
-                        (a:A) = (b:A) [71]
-                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "SUC n"))))),3,10,12,57,61,60,64,69,68,67,70;
-                        !(i:num).
-                            1 <= (i:num) /\
-                            (i:num) <= (dimindex:(N->bool)->num) (:N)
-                            ==> (v:A^N)$(i:num) = (w:A^N)$(i:num) [72]
+                        assume !i.
+                                   1 <= i /\ i <= dimindex (:N)
+                                   ==> (if i = SUC n then a else v$i) =
+                                       (if i = SUC n then b else w$i) [64];
+                        assume !i.
+                                   (1 <= i /\ i <= dimindex (:N)) /\
+                                   n < i
+                                   ==> w$i = (@x. F) [65];
+                        assume !i.
+                                   (1 <= i /\ i <= dimindex (:N)) /\
+                                   i <= n
+                                   ==> P i (w$i) [66];
+                        (1 <= SUC n /\ SUC n <= dimindex (:N)
+                         ==> {x | P (SUC n) x} HAS_SIZE m (SUC n))
+                        ==> ((1 <= SUC n /\ SUC n <= dimindex (:N)) /\
+                             SUC n <= n
+                             ==> P (SUC n) (v$SUC n))
+                        ==> ((1 <= SUC n /\ SUC n <= dimindex (:N)) /\
+                             n < SUC n
+                             ==> v$SUC n = (@x. F))
+                        ==> ((1 <= SUC n /\ SUC n <= dimindex (:N)) /\
+                             SUC n <= n
+                             ==> P (SUC n) (w$SUC n))
+                        ==> ((1 <= SUC n /\ SUC n <= dimindex (:N)) /\
+                             n < SUC n
+                             ==> w$SUC n = (@x. F))
+                        ==> (1 <= SUC n /\ SUC n <= dimindex (:N)
+                             ==> (if SUC n = SUC n then a else v$SUC n) =
+                                 (if SUC n = SUC n then b else w$SUC n))
+                        ==> a = b [67]
+                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REWRITE_TAC [ARITH_RULE (parse_term "1 <= SUC n")]),10,12,54,61;
+                        a = b [68]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "SUC n"))))),3,10,12,54,58,57,61,66,65,64,67;
+                        !i. 1 <= i /\ i <= dimindex (:N) ==> v$i = w$i [69]
                         proof
                           let i be num;
-                          (i:num) <= (dimindex:(N->bool)->num) (:N)
-                          ==> 1 <= (i:num)
-                          ==> (v:A^N)$(i:num) = (w:A^N)$(i:num) [73]
+                          i <= dimindex (:N) ==> 1 <= i ==> v$i = w$i [70]
                           proof
-                            assume (i:num) <=
-                                   (dimindex:(N->bool)->num) (:N) [74];
-                            assume 1 <= (i:num) [75];
-                            (n:num) < (i:num)
-                            ==> {(x:A) | (P:num->A->bool) (i:num) (x:A)} HAS_SIZE
-                                (m:num->num) (i:num)
-                            ==> ((i:num) <= (n:num)
-                                 ==> (P:num->A->bool) (i:num)
-                                     ((v:A^N)$(i:num)))
-                            ==> ((n:num) < (i:num)
-                                 ==> (v:A^N)$(i:num) =
-                                     (@(x:A). (F:bool)))
-                            ==> ((i:num) <= (n:num)
-                                 ==> (P:num->A->bool) (i:num)
-                                     ((w:A^N)$(i:num)))
-                            ==> ((n:num) < (i:num)
-                                 ==> (w:A^N)$(i:num) =
-                                     (@(x:A). (F:bool)))
-                            ==> (if (i:num) = (SUC:num->num) (n:num)
-                                 then (a:A)
-                                 else (v:A^N)$(i:num)) =
-                                (if (i:num) = (SUC:num->num) (n:num)
-                                 then (b:A)
-                                 else (w:A^N)$(i:num))
-                            ==> (v:A^N)$(i:num) = (w:A^N)$(i:num) [76]
+                            assume i <= dimindex (:N) [71];
+                            assume 1 <= i [72];
+                            n < i
+                            ==> {x | P i x} HAS_SIZE m i
+                            ==> (i <= n ==> P i (v$i))
+                            ==> (n < i ==> v$i = (@x. F))
+                            ==> (i <= n ==> P i (w$i))
+                            ==> (n < i ==> w$i = (@x. F))
+                            ==> (if i = SUC n then a else v$i) =
+                                (if i = SUC n then b else w$i)
+                            ==> v$i = w$i [73]
                             proof
-                              assume (n:num) < (i:num) [77];
-                              {(x:A) | (P:num->A->bool) (i:num) (x:A)} HAS_SIZE
-                              (m:num->num) (i:num)
-                              ==> (v:A^N)$(i:num) = (@(x:A). (F:bool))
-                              ==> (w:A^N)$(i:num) = (@(x:A). (F:bool))
-                              ==> (if (i:num) = (SUC:num->num) (n:num)
-                                   then (a:A)
-                                   else (v:A^N)$(i:num)) =
-                                  (if (i:num) = (SUC:num->num) (n:num)
-                                   then (b:A)
-                                   else (w:A^N)$(i:num))
-                              ==> (v:A^N)$(i:num) = (w:A^N)$(i:num) [78]
-                                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),10,12,57,64,75,74,77;
+                              assume n < i [74];
+                              {x | P i x} HAS_SIZE m i
+                              ==> v$i = (@x. F)
+                              ==> w$i = (@x. F)
+                              ==> (if i = SUC n then a else v$i) =
+                                  (if i = SUC n then b else w$i)
+                              ==> v$i = w$i [75]
+                                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),10,12,54,61,72,71,74;
                             qed
-                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [GSYM NOT_LT]),10,12,57,64,75,74,77,78;
-                            ~((n:num) < (i:num))
-                            ==> {(x:A) | (P:num->A->bool) (i:num) (x:A)} HAS_SIZE
-                                (m:num->num) (i:num)
-                            ==> ((i:num) <= (n:num)
-                                 ==> (P:num->A->bool) (i:num)
-                                     ((v:A^N)$(i:num)))
-                            ==> ((n:num) < (i:num)
-                                 ==> (v:A^N)$(i:num) =
-                                     (@(x:A). (F:bool)))
-                            ==> ((i:num) <= (n:num)
-                                 ==> (P:num->A->bool) (i:num)
-                                     ((w:A^N)$(i:num)))
-                            ==> ((n:num) < (i:num)
-                                 ==> (w:A^N)$(i:num) =
-                                     (@(x:A). (F:bool)))
-                            ==> (if (i:num) = (SUC:num->num) (n:num)
-                                 then (a:A)
-                                 else (v:A^N)$(i:num)) =
-                                (if (i:num) = (SUC:num->num) (n:num)
-                                 then (b:A)
-                                 else (w:A^N)$(i:num))
-                            ==> (v:A^N)$(i:num) = (w:A^N)$(i:num) [79]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [GSYM NOT_LT]),10,12,54,61,72,71,74,75;
+                            ~(n < i)
+                            ==> {x | P i x} HAS_SIZE m i
+                            ==> (i <= n ==> P i (v$i))
+                            ==> (n < i ==> v$i = (@x. F))
+                            ==> (i <= n ==> P i (w$i))
+                            ==> (n < i ==> w$i = (@x. F))
+                            ==> (if i = SUC n then a else v$i) =
+                                (if i = SUC n then b else w$i)
+                            ==> v$i = w$i [76]
                             proof
-                              assume ~((n:num) < (i:num)) [80];
-                              {(x:A) | (P:num->A->bool) (i:num) (x:A)} HAS_SIZE
-                              (m:num->num) (i:num)
-                              ==> (P:num->A->bool) (i:num)
-                                  ((v:A^N)$(i:num))
-                              ==> (P:num->A->bool) (i:num)
-                                  ((w:A^N)$(i:num))
-                              ==> (if (i:num) = (SUC:num->num) (n:num)
-                                   then (a:A)
-                                   else (v:A^N)$(i:num)) =
-                                  (if (i:num) = (SUC:num->num) (n:num)
-                                   then (b:A)
-                                   else (w:A^N)$(i:num))
-                              ==> (v:A^N)$(i:num) = (w:A^N)$(i:num) [81]
-                                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (TRY ASM_ARITH_TAC),10,12,57,64,75,74,80;
+                              assume ~(n < i) [77];
+                              {x | P i x} HAS_SIZE m i
+                              ==> P i (v$i)
+                              ==> P i (w$i)
+                              ==> (if i = SUC n then a else v$i) =
+                                  (if i = SUC n then b else w$i)
+                              ==> v$i = w$i [78]
+                                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (TRY ASM_ARITH_TAC),10,12,54,61,72,71,77;
                             qed
-                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [GSYM NOT_LT]),10,12,57,64,75,74,80,81;
-                            {(x:A) | (P:num->A->bool) (i:num) (x:A)} HAS_SIZE
-                            (m:num->num) (i:num)
-                            ==> ((i:num) <= (n:num)
-                                 ==> (P:num->A->bool) (i:num)
-                                     ((v:A^N)$(i:num)))
-                            ==> ((n:num) < (i:num)
-                                 ==> (v:A^N)$(i:num) =
-                                     (@(x:A). (F:bool)))
-                            ==> ((i:num) <= (n:num)
-                                 ==> (P:num->A->bool) (i:num)
-                                     ((w:A^N)$(i:num)))
-                            ==> ((n:num) < (i:num)
-                                 ==> (w:A^N)$(i:num) =
-                                     (@(x:A). (F:bool)))
-                            ==> (if (i:num) = (SUC:num->num) (n:num)
-                                 then (a:A)
-                                 else (v:A^N)$(i:num)) =
-                                (if (i:num) = (SUC:num->num) (n:num)
-                                 then (b:A)
-                                 else (w:A^N)$(i:num))
-                            ==> (v:A^N)$(i:num) = (w:A^N)$(i:num) [82]
-                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "(n:num) < i")),10,12,57,64,75,74,76,79;
-                            (1 <= (i:num) /\
-                             (i:num) <= (dimindex:(N->bool)->num) (:N)
-                             ==> {(x:A) | (P:num->A->bool) (i:num)
-                                          (x:A)} HAS_SIZE
-                                 (m:num->num) (i:num))
-                            ==> ((1 <= (i:num) /\
-                                  (i:num) <=
-                                  (dimindex:(N->bool)->num) (:N)) /\
-                                 (i:num) <= (n:num)
-                                 ==> (P:num->A->bool) (i:num)
-                                     ((v:A^N)$(i:num)))
-                            ==> ((1 <= (i:num) /\
-                                  (i:num) <=
-                                  (dimindex:(N->bool)->num) (:N)) /\
-                                 (n:num) < (i:num)
-                                 ==> (v:A^N)$(i:num) =
-                                     (@(x:A). (F:bool)))
-                            ==> ((1 <= (i:num) /\
-                                  (i:num) <=
-                                  (dimindex:(N->bool)->num) (:N)) /\
-                                 (i:num) <= (n:num)
-                                 ==> (P:num->A->bool) (i:num)
-                                     ((w:A^N)$(i:num)))
-                            ==> ((1 <= (i:num) /\
-                                  (i:num) <=
-                                  (dimindex:(N->bool)->num) (:N)) /\
-                                 (n:num) < (i:num)
-                                 ==> (w:A^N)$(i:num) =
-                                     (@(x:A). (F:bool)))
-                            ==> (1 <= (i:num) /\
-                                 (i:num) <=
-                                 (dimindex:(N->bool)->num) (:N)
-                                 ==> (if (i:num) =
-                                         (SUC:num->num) (n:num)
-                                      then (a:A)
-                                      else (v:A^N)$(i:num)) =
-                                     (if (i:num) =
-                                         (SUC:num->num) (n:num)
-                                      then (b:A)
-                                      else (w:A^N)$(i:num)))
-                            ==> (v:A^N)$(i:num) = (w:A^N)$(i:num) [83]
-                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),10,12,57,64,75,74,82;
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [GSYM NOT_LT]),10,12,54,61,72,71,77,78;
+                            {x | P i x} HAS_SIZE m i
+                            ==> (i <= n ==> P i (v$i))
+                            ==> (n < i ==> v$i = (@x. F))
+                            ==> (i <= n ==> P i (w$i))
+                            ==> (n < i ==> w$i = (@x. F))
+                            ==> (if i = SUC n then a else v$i) =
+                                (if i = SUC n then b else w$i)
+                            ==> v$i = w$i [79]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "(n:num) < i")),10,12,54,61,72,71,73,76;
+                            (1 <= i /\ i <= dimindex (:N)
+                             ==> {x | P i x} HAS_SIZE m i)
+                            ==> ((1 <= i /\ i <= dimindex (:N)) /\
+                                 i <= n
+                                 ==> P i (v$i))
+                            ==> ((1 <= i /\ i <= dimindex (:N)) /\
+                                 n < i
+                                 ==> v$i = (@x. F))
+                            ==> ((1 <= i /\ i <= dimindex (:N)) /\
+                                 i <= n
+                                 ==> P i (w$i))
+                            ==> ((1 <= i /\ i <= dimindex (:N)) /\
+                                 n < i
+                                 ==> w$i = (@x. F))
+                            ==> (1 <= i /\ i <= dimindex (:N)
+                                 ==> (if i = SUC n then a else v$i) =
+                                     (if i = SUC n then b else w$i))
+                            ==> v$i = w$i [80]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),10,12,54,61,72,71,79;
                           qed
-                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "i:num"))))),3,10,12,57,61,60,64,69,68,67,75,74,83;
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "i:num"))))),3,10,12,54,58,57,61,66,65,64,72,71,80;
                         qed
-                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),3,10,12,57,61,60,64,69,68,67,73;
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),3,10,12,54,58,57,61,66,65,64,70;
                       qed
-                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),3,10,12,57,61,60,64,69,68,67,71,72;
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),3,10,12,54,58,57,61,66,65,64,68,69;
                     qed
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),3,10,12,57,61,60,64,66;
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),3,10,12,54,58,57,61,63;
                   qed
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "w:A^N")),3,10,12,57,61,60,64,65;
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "w:A^N")),3,10,12,54,58,57,61,62;
                 qed
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),3,10,12,57,61,60,63;
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),3,10,12,54,58,57,60;
               qed
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "b:A")),3,10,12,57,61,60,62;
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "b:A")),3,10,12,54,58,57,59;
             qed
-              by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (STRIP_TAC),3,10,12,57,59;
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (STRIP_TAC),3,10,12,54,56;
           qed
-            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "v:A^N")),3,10,12,57,58;
-        qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_TAC),3,10,12,56;
-        !(x:A).
-            (P:num->A->bool) ((SUC:num->num) (n:num)) (x:A)
-            ==> (!(v:A^N).
-                     (!(i:num).
-                          (1 <= (i:num) /\
-                           (i:num) <= (dimindex:(N->bool)->num) (:N)) /\
-                          (i:num) <= (n:num)
-                          ==> (P:num->A->bool) (i:num)
-                              ((v:A^N)$(i:num))) /\
-                     (!(i:num).
-                          (1 <= (i:num) /\
-                           (i:num) <= (dimindex:(N->bool)->num) (:N)) /\
-                          (n:num) < (i:num)
-                          ==> (v:A^N)$(i:num) = (@(x:A). (F:bool)))
-                     ==> (!(x':A).
-                              (P:num->A->bool) ((SUC:num->num) (n:num))
-                              (x':A)
-                              ==> (!(v':A^N).
-                                    ((!(i:num).
-                                    (1 <= (i:num) /\
-                                    (i:num) <=
-                                    (dimindex:(N->bool)->num) (:N)) /\
-                                    (i:num) <= (n:num)
-                                    ==> 
-                                    (P:num->A->bool) (i:num)
-                                    ((v':A^N)$(i:num))) /\
-                                    (!(i:num).
-                                    (1 <= (i:num) /\
-                                    (i:num) <=
-                                    (dimindex:(N->bool)->num) (:N)) /\
-                                    (n:num) < (i:num)
-                                    ==> 
-                                    (v':A^N)$(i:num) =
-                                    (@(x:A). (F:bool)))) /\
-                                    (!(i:num).
-                                    1 <= (i:num) /\
-                                    (i:num) <=
-                                    (dimindex:(N->bool)->num) (:N)
-                                    ==> 
-                                    (
-                                    if 
-                                   (i:num) = (SUC:num->num) (n:num)
-                                    then 
-                                   (x:A)
-                                    else 
-                                   (v:A^N)$(i:num)) =
-                                    (
-                                    if 
-                                   (i:num) = (SUC:num->num) (n:num)
-                                    then 
-                                   (x':A)
-                                    else 
-                                   (v':A^N)$(i:num)))
-                                    ==> 
-                                    (x:A) = (x':A) /\
-                                    (!(i:num).
-                                    1 <= (i:num) /\
-                                    (i:num) <=
-                                    (dimindex:(N->bool)->num) (:N)
-                                    ==> 
-                                    (v:A^N)$(i:num) =
-                                    (v':A^N)$(i:num))))) [84]
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (X_GEN_TAC (parse_term "a:A")),3,10,12,55;
-        (((!) :(A->bool)->bool)
-         (\(x :A).
-          ((((==>) :bool->bool->bool)
-            (((P :num->A->bool) ((SUC :num->num) (n :num))) (x :A)))
-           (((!) :(A^N->bool)->bool)
-            (\(v :A^N).
-             ((((==>) :bool->bool->bool)
-               ((((/\) :bool->bool->bool)
-                 (((!) :(num->bool)->bool)
-                  (\(i :num).
-                   ((((==>) :bool->bool->bool)
-                     ((((/\) :bool->bool->bool)
-                       ((((/\) :bool->bool->bool)
-                         ((((<=) :num->num->bool)
-                           ((NUMERAL :num->num)
-                            ((BIT1 :num->num) (_0 :num)))) (i :num)))
-                        ((((<=) :num->num->bool) (i :num))
-                         ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
-                      ((((<=) :num->num->bool) (i :num)) (n :num))))
-                    (((P :num->A->bool) (i :num))
-                     (((($) :A^N->num->A) (v :A^N)) (i :num)))))))
-                (((!) :(num->bool)->bool)
-                 (\(i :num).
-                  ((((==>) :bool->bool->bool)
-                    ((((/\) :bool->bool->bool)
-                      ((((/\) :bool->bool->bool)
-                        ((((<=) :num->num->bool)
-                          ((NUMERAL :num->num)
-                           ((BIT1 :num->num) (_0 :num)))) (i :num)))
-                       ((((<=) :num->num->bool) (i :num))
-                        ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
-                     ((((<) :num->num->bool) (n :num)) (i :num))))
-                   ((((=) :A->A->bool)
-                     (((($) :A^N->num->A) (v :A^N)) (i :num)))
-                    (((@) :(A->bool)->A) (\(x :A). (F :bool)))))))))
-              (((!) :(A->bool)->bool)
-               (\(x' :A).
-                ((((==>) :bool->bool->bool)
-                  (((P :num->A->bool) ((SUC :num->num) (n :num)))
-                   (x' :A)))
-                 (((!) :(A^N->bool)->bool)
-                  (\(v' :A^N).
-                   ((((==>) :bool->bool->bool)
-                     ((((/\) :bool->bool->bool)
-                       ((((/\) :bool->bool->bool)
-                         (((!) :(num->bool)->bool)
-                          (\(i :num).
-                           ((((==>) :bool->bool->bool)
-                             ((((/\) :bool->bool->bool)
-                               ((((/\) :bool->bool->bool)
-                                 ((((<=) :num->num->bool)
-                                   ((NUMERAL :num->num)
-                                    ((BIT1 :num->num) (_0 :num))))
-                                  (i :num)))
-                                ((((<=) :num->num->bool) (i :num))
-                                 ((dimindex :(N->bool)->num)
-                                  (UNIV :N->bool)))))
-                              ((((<=) :num->num->bool) (i :num))
-                               (n :num))))
-                            (((P :num->A->bool) (i :num))
-                             (((($) :A^N->num->A) (v' :A^N)) (i :num)))))))
-                        (((!) :(num->bool)->bool)
-                         (\(i :num).
-                          ((((==>) :bool->bool->bool)
-                            ((((/\) :bool->bool->bool)
-                              ((((/\) :bool->bool->bool)
-                                ((((<=) :num->num->bool)
-                                  ((NUMERAL :num->num)
-                                   ((BIT1 :num->num) (_0 :num))))
-                                 (i :num)))
-                               ((((<=) :num->num->bool) (i :num))
-                                ((dimindex :(N->bool)->num)
-                                 (UNIV :N->bool)))))
-                             ((((<) :num->num->bool) (n :num))
-                              (i :num))))
-                           ((((=) :A->A->bool)
-                             (((($) :A^N->num->A) (v' :A^N)) (i :num)))
-                            (((@) :(A->bool)->A) (\(x :A). (F :bool)))))))))
-                      (((!) :(num->bool)->bool)
-                       (\(i :num).
-                        ((((==>) :bool->bool->bool)
-                          ((((/\) :bool->bool->bool)
-                            ((((<=) :num->num->bool)
-                              ((NUMERAL :num->num)
-                               ((BIT1 :num->num) (_0 :num)))) (i :num)))
-                           ((((<=) :num->num->bool) (i :num))
-                            ((dimindex :(N->bool)->num)
-                             (UNIV :N->bool)))))
-                         ((((=) :A->A->bool)
-                           (((($) :A^N->num->A)
-                             (((lambda) :(num->A)->A^N)
-                              (\(i :num).
-                               ((((COND :bool->A->A->A)
-                                  ((((=) :num->num->bool) (i :num))
-                                   ((SUC :num->num) (n :num)))) (x :A))
-                                (((($) :A^N->num->A) (v :A^N))
-                                 (i :num)))))) (i :num)))
-                          (((($) :A^N->num->A)
-                            (((lambda) :(num->A)->A^N)
-                             (\(i :num).
-                              ((((COND :bool->A->A->A)
-                                 ((((=) :num->num->bool) (i :num))
-                                  ((SUC :num->num) (n :num)))) (x' :A))
-                               (((($) :A^N->num->A) (v' :A^N))
-                                (i :num)))))) (i :num))))))))
-                    ((((/\) :bool->bool->bool)
-                      ((((=) :A->A->bool) (x :A)) (x' :A)))
-                     (((!) :(num->bool)->bool)
-                      (\(i :num).
-                       ((((==>) :bool->bool->bool)
-                         ((((/\) :bool->bool->bool)
-                           ((((<=) :num->num->bool)
-                             ((NUMERAL :num->num)
-                              ((BIT1 :num->num) (_0 :num)))) (i :num)))
-                          ((((<=) :num->num->bool) (i :num))
-                           ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
-                        ((((=) :A->A->bool)
-                          (((($) :A^N->num->A) (v :A^N)) (i :num)))
-                         (((($) :A^N->num->A) (v' :A^N)) (i :num))))))))))))))))))) [85]
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (SIMP_TAC [LAMBDA_BETA]),3,10,12,84;
-        (((!) :(A->bool)->bool)
-         (\(x :A).
-          ((((==>) :bool->bool->bool)
-            (((P :num->A->bool) ((SUC :num->num) (n :num))) (x :A)))
-           (((!) :(A^N->bool)->bool)
-            (\(v :A^N).
-             ((((==>) :bool->bool->bool)
-               (((!) :(num->bool)->bool)
-                (\(i :num).
-                 ((((==>) :bool->bool->bool)
-                   ((((<=) :num->num->bool)
-                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                    (i :num)))
-                  ((((==>) :bool->bool->bool)
-                    ((((<=) :num->num->bool) (i :num))
-                     ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-                   ((((==>) :bool->bool->bool)
-                     ((((<=) :num->num->bool) (i :num)) (n :num)))
-                    (((P :num->A->bool) (i :num))
-                     (((($) :A^N->num->A) (v :A^N)) (i :num)))))))))
-              ((((==>) :bool->bool->bool)
-                (((!) :(num->bool)->bool)
-                 (\(i :num).
-                  ((((==>) :bool->bool->bool)
-                    ((((<=) :num->num->bool)
-                      ((NUMERAL :num->num)
-                       ((BIT1 :num->num) (_0 :num)))) (i :num)))
-                   ((((==>) :bool->bool->bool)
-                     ((((<=) :num->num->bool) (i :num))
-                      ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-                    ((((==>) :bool->bool->bool)
-                      ((((<) :num->num->bool) (n :num)) (i :num)))
-                     ((((=) :A->A->bool)
-                       (((($) :A^N->num->A) (v :A^N)) (i :num)))
-                      (((@) :(A->bool)->A) (\(x :A). (F :bool))))))))))
-               (((!) :(A->bool)->bool)
-                (\(x' :A).
-                 ((((==>) :bool->bool->bool)
-                   (((P :num->A->bool) ((SUC :num->num) (n :num)))
-                    (x' :A)))
-                  (((!) :(A^N->bool)->bool)
-                   (\(v' :A^N).
-                    ((((==>) :bool->bool->bool)
-                      (((!) :(num->bool)->bool)
-                       (\(i :num).
-                        ((((==>) :bool->bool->bool)
-                          ((((<=) :num->num->bool)
-                            ((NUMERAL :num->num)
-                             ((BIT1 :num->num) (_0 :num)))) (i :num)))
-                         ((((==>) :bool->bool->bool)
-                           ((((<=) :num->num->bool) (i :num))
-                            ((dimindex :(N->bool)->num)
-                             (UNIV :N->bool))))
-                          ((((==>) :bool->bool->bool)
-                            ((((<=) :num->num->bool) (i :num))
-                             (n :num)))
-                           (((P :num->A->bool) (i :num))
-                            (((($) :A^N->num->A) (v' :A^N)) (i :num)))))))))
-                     ((((==>) :bool->bool->bool)
-                       (((!) :(num->bool)->bool)
-                        (\(i :num).
-                         ((((==>) :bool->bool->bool)
-                           ((((<=) :num->num->bool)
-                             ((NUMERAL :num->num)
-                              ((BIT1 :num->num) (_0 :num)))) (i :num)))
-                          ((((==>) :bool->bool->bool)
-                            ((((<=) :num->num->bool) (i :num))
-                             ((dimindex :(N->bool)->num)
-                              (UNIV :N->bool))))
-                           ((((==>) :bool->bool->bool)
-                             ((((<) :num->num->bool) (n :num))
-                              (i :num)))
-                            ((((=) :A->A->bool)
-                              (((($) :A^N->num->A) (v' :A^N)) (i :num)))
-                             (((@) :(A->bool)->A) (\(x :A). (F :bool))))))))))
-                      ((((==>) :bool->bool->bool)
-                        ((((=) :A^N->A^N->bool)
-                          (((lambda) :(num->A)->A^N)
-                           (\(i :num).
-                            ((((COND :bool->A->A->A)
-                               ((((=) :num->num->bool) (i :num))
-                                ((SUC :num->num) (n :num)))) (x :A))
-                             (((($) :A^N->num->A) (v :A^N)) (i :num))))))
-                         (((lambda) :(num->A)->A^N)
-                          (\(i :num).
-                           ((((COND :bool->A->A->A)
-                              ((((=) :num->num->bool) (i :num))
-                               ((SUC :num->num) (n :num)))) (x' :A))
-                            (((($) :A^N->num->A) (v' :A^N)) (i :num)))))))
-                       ((((=) :A#A^N->A#A^N->bool)
-                         ((((,) :A->A^N->A#A^N) (x :A)) (v :A^N)))
-                        ((((,) :A->A^N->A#A^N) (x' :A)) (v' :A^N)))))))))))))))))) [86]
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [IMP_IMP; PAIR_EQ; CART_EQ]),3,10,12,85;
-        (((!) :(A#A^N->bool)->bool)
-         (\(x :A#A^N).
-          (((!) :(A#A^N->bool)->bool)
-           (\(y :A#A^N).
-            ((((==>) :bool->bool->bool)
-              ((((/\) :bool->bool->bool)
-                ((((IN) :A#A^N->(A#A^N->bool)->bool) (x :A#A^N))
-                 ((GSPEC :(A#A^N->bool)->A#A^N->bool)
-                  (\(v :A#A^N).
-                   (((?) :(A->bool)->bool)
-                    (\(x :A).
-                     (((?) :(A^N->bool)->bool)
-                      (\(v' :A^N).
-                       ((((SETSPEC :A#A^N->bool->A#A^N->bool)
-                          (v :A#A^N))
-                         ((((/\) :bool->bool->bool)
-                           ((((IN) :A->(A->bool)->bool) (x :A))
-                            ((GSPEC :(A->bool)->A->bool)
-                             (\(v :A).
-                              (((?) :(A->bool)->bool)
-                               (\(x :A).
-                                ((((SETSPEC :A->bool->A->bool) (v :A))
-                                  (((P :num->A->bool)
-                                    ((SUC :num->num) (n :num))) (x :A)))
-                                 (x :A))))))))
-                          ((((IN) :A^N->(A^N->bool)->bool) (v' :A^N))
-                           ((GSPEC :(A^N->bool)->A^N->bool)
-                            (\(v :A^N).
-                             (((?) :(A^N->bool)->bool)
-                              (\(v' :A^N).
-                               ((((SETSPEC :A^N->bool->A^N->bool)
-                                  (v :A^N))
-                                 ((((/\) :bool->bool->bool)
-                                   (((!) :(num->bool)->bool)
-                                    (\(i :num).
-                                     ((((==>) :bool->bool->bool)
-                                       ((((/\) :bool->bool->bool)
-                                         ((((<=) :num->num->bool)
-                                           ((NUMERAL :num->num)
-                                            ((BIT1 :num->num)
-                                             (_0 :num)))) (i :num)))
-                                        ((((/\) :bool->bool->bool)
-                                          ((((<=) :num->num->bool)
-                                            (i :num))
-                                           ((dimindex :(N->bool)->num)
-                                            (UNIV :N->bool))))
-                                         ((((<=) :num->num->bool)
-                                           (i :num)) (n :num)))))
-                                      (((P :num->A->bool) (i :num))
-                                       (((($) :A^N->num->A) (v' :A^N))
-                                        (i :num)))))))
-                                  (((!) :(num->bool)->bool)
-                                   (\(i :num).
-                                    ((((==>) :bool->bool->bool)
-                                      ((((/\) :bool->bool->bool)
-                                        ((((<=) :num->num->bool)
-                                          ((NUMERAL :num->num)
-                                           ((BIT1 :num->num) (_0 :num))))
-                                         (i :num)))
-                                       ((((/\) :bool->bool->bool)
-                                         ((((<=) :num->num->bool)
-                                           (i :num))
-                                          ((dimindex :(N->bool)->num)
-                                           (UNIV :N->bool))))
-                                        ((((<) :num->num->bool)
-                                          (n :num)) (i :num)))))
-                                     ((((=) :A->A->bool)
-                                       (((($) :A^N->num->A) (v' :A^N))
-                                        (i :num)))
-                                      (((@) :(A->bool)->A)
-                                       (\(x :A). (F :bool)))))))))
-                                (v' :A^N)))))))))
-                        ((((,) :A->A^N->A#A^N) (x :A)) (v' :A^N)))))))))))
-               ((((/\) :bool->bool->bool)
-                 ((((IN) :A#A^N->(A#A^N->bool)->bool) (y :A#A^N))
-                  ((GSPEC :(A#A^N->bool)->A#A^N->bool)
-                   (\(v :A#A^N).
-                    (((?) :(A->bool)->bool)
-                     (\(x :A).
-                      (((?) :(A^N->bool)->bool)
-                       (\(v' :A^N).
-                        ((((SETSPEC :A#A^N->bool->A#A^N->bool)
-                           (v :A#A^N))
-                          ((((/\) :bool->bool->bool)
-                            ((((IN) :A->(A->bool)->bool) (x :A))
-                             ((GSPEC :(A->bool)->A->bool)
-                              (\(v :A).
-                               (((?) :(A->bool)->bool)
-                                (\(x :A).
-                                 ((((SETSPEC :A->bool->A->bool) (v :A))
-                                   (((P :num->A->bool)
-                                     ((SUC :num->num) (n :num)))
-                                    (x :A))) (x :A))))))))
-                           ((((IN) :A^N->(A^N->bool)->bool) (v' :A^N))
-                            ((GSPEC :(A^N->bool)->A^N->bool)
-                             (\(v :A^N).
-                              (((?) :(A^N->bool)->bool)
-                               (\(v' :A^N).
-                                ((((SETSPEC :A^N->bool->A^N->bool)
-                                   (v :A^N))
-                                  ((((/\) :bool->bool->bool)
-                                    (((!) :(num->bool)->bool)
-                                     (\(i :num).
-                                      ((((==>) :bool->bool->bool)
-                                        ((((/\) :bool->bool->bool)
-                                          ((((<=) :num->num->bool)
-                                            ((NUMERAL :num->num)
-                                             ((BIT1 :num->num)
-                                              (_0 :num)))) (i :num)))
-                                         ((((/\) :bool->bool->bool)
-                                           ((((<=) :num->num->bool)
-                                             (i :num))
-                                            ((dimindex :(N->bool)->num)
-                                             (UNIV :N->bool))))
-                                          ((((<=) :num->num->bool)
-                                            (i :num)) (n :num)))))
-                                       (((P :num->A->bool) (i :num))
-                                        (((($) :A^N->num->A) (v' :A^N))
-                                         (i :num)))))))
-                                   (((!) :(num->bool)->bool)
-                                    (\(i :num).
-                                     ((((==>) :bool->bool->bool)
-                                       ((((/\) :bool->bool->bool)
-                                         ((((<=) :num->num->bool)
-                                           ((NUMERAL :num->num)
-                                            ((BIT1 :num->num)
-                                             (_0 :num)))) (i :num)))
-                                        ((((/\) :bool->bool->bool)
-                                          ((((<=) :num->num->bool)
-                                            (i :num))
-                                           ((dimindex :(N->bool)->num)
-                                            (UNIV :N->bool))))
-                                         ((((<) :num->num->bool)
-                                           (n :num)) (i :num)))))
-                                      ((((=) :A->A->bool)
-                                        (((($) :A^N->num->A) (v' :A^N))
-                                         (i :num)))
-                                       (((@) :(A->bool)->A)
-                                        (\(x :A). (F :bool)))))))))
-                                 (v' :A^N)))))))))
-                         ((((,) :A->A^N->A#A^N) (x :A)) (v' :A^N)))))))))))
-                ((((=) :A^N->A^N->bool)
-                  (((GABS :((A#A^N->A^N)->bool)->A#A^N->A^N)
-                    (\(f :A#A^N->A^N).
-                     (((!) :(A->bool)->bool)
-                      (\(x :A).
-                       (((!) :(A^N->bool)->bool)
-                        (\(v :A^N).
-                         (((GEQ :A^N->A^N->bool)
-                           ((f :A#A^N->A^N)
-                            ((((,) :A->A^N->A#A^N) (x :A)) (v :A^N))))
-                          (((lambda) :(num->A)->A^N)
-                           (\(i :num).
-                            ((((COND :bool->A->A->A)
-                               ((((=) :num->num->bool) (i :num))
-                                ((SUC :num->num) (n :num)))) (x :A))
-                             (((($) :A^N->num->A) (v :A^N)) (i :num))))))))))))
-                   (x :A#A^N)))
-                 (((GABS :((A#A^N->A^N)->bool)->A#A^N->A^N)
-                   (\(f :A#A^N->A^N).
-                    (((!) :(A->bool)->bool)
-                     (\(x :A).
-                      (((!) :(A^N->bool)->bool)
-                       (\(v :A^N).
-                        (((GEQ :A^N->A^N->bool)
-                          ((f :A#A^N->A^N)
-                           ((((,) :A->A^N->A#A^N) (x :A)) (v :A^N))))
-                         (((lambda) :(num->A)->A^N)
-                          (\(i :num).
-                           ((((COND :bool->A->A->A)
-                              ((((=) :num->num->bool) (i :num))
-                               ((SUC :num->num) (n :num)))) (x :A))
-                            (((($) :A^N->num->A) (v :A^N)) (i :num))))))))))))
-                  (y :A#A^N))))))
-             ((((=) :A#A^N->A#A^N->bool) (x :A#A^N)) (y :A#A^N))))))) [87]
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [IMP_CONJ; RIGHT_FORALL_IMP_THM; FORALL_IN_GSPEC]),3,10,12,86;
-        1 <= (SUC:num->num) (n:num) /\
-        (SUC:num->num) (n:num) <= (dimindex:(N->bool)->num) (:N) [88]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "v:A^N")),3,10,12,54,55;
+        qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_TAC),3,10,12,53;
+        !x.
+            P (SUC n) x
+            ==> (!(v :A^N).
+                 (!i.
+                      (1 <= i /\ i <= dimindex (:N)) /\ i <= n
+                      ==> P i (v$i)) /\
+                 (!i.
+                      (1 <= i /\ i <= dimindex (:N)) /\ n < i
+                      ==> v$i = (@x. F))
+                 ==> (!x'.
+                          P (SUC n) x'
+                          ==> (!(v' :A^N).
+                               ((!i.
+                                     (1 <= i /\ i <= dimindex (:N)) /\
+                                     i <= n
+                                     ==> P i (v'$i)) /\
+                                (!i.
+                                     (1 <= i /\ i <= dimindex (:N)) /\
+                                     n < i
+                                     ==> v'$i = (@x. F))) /\
+                               (!i.
+                                    1 <= i /\ i <= dimindex (:N)
+                                    ==> (if i = SUC n then x else v$i) =
+                                        (if i = SUC n then x' else v'$i))
+                               ==> x = x' /\
+                                   (!i.
+                                        1 <= i /\ i <= dimindex (:N)
+                                        ==> v$i = v'$i)))) [81]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (X_GEN_TAC (parse_term "a:A")),3,10,12,52;
+        !x.
+            P (SUC n) x
+            ==> (!(v :A^N).
+                 (!i.
+                      (1 <= i /\ i <= dimindex (:N)) /\ i <= n
+                      ==> P i (v$i)) /\
+                 (!i.
+                      (1 <= i /\ i <= dimindex (:N)) /\ n < i
+                      ==> v$i = (@x. F))
+                 ==> (!x'.
+                          P (SUC n) x'
+                          ==> (!(v' :A^N).
+                               ((!i.
+                                     (1 <= i /\ i <= dimindex (:N)) /\
+                                     i <= n
+                                     ==> P i (v'$i)) /\
+                                (!i.
+                                     (1 <= i /\ i <= dimindex (:N)) /\
+                                     n < i
+                                     ==> v'$i = (@x. F))) /\
+                               (!i.
+                                    1 <= i /\ i <= dimindex (:N)
+                                    ==> ((lambda i.
+                                              if i = SUC n
+                                              then x
+                                              else v$i) :A^N)$
+                                        i =
+                                        ((lambda i.
+                                              if i = SUC n
+                                              then x'
+                                              else v'$i) :A^N)$
+                                        i)
+                               ==> x = x' /\
+                                   (!i.
+                                        1 <= i /\ i <= dimindex (:N)
+                                        ==> v$i = v'$i)))) [82]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (SIMP_TAC [LAMBDA_BETA]),3,10,12,81;
+        !x.
+            P (SUC n) x
+            ==> (!(v :A^N).
+                 (!i.
+                      1 <= i
+                      ==> i <= dimindex (:N)
+                      ==> i <= n
+                      ==> P i (v$i))
+                 ==> (!i.
+                          1 <= i
+                          ==> i <= dimindex (:N)
+                          ==> n < i
+                          ==> v$i = (@x. F))
+                 ==> (!x'.
+                          P (SUC n) x'
+                          ==> (!v'.
+                                   (!i.
+                                        1 <= i
+                                        ==> i <= dimindex (:N)
+                                        ==> i <= n
+                                        ==> P i (v'$i))
+                                   ==> (!i.
+                                            1 <= i
+                                            ==> i <= dimindex (:N)
+                                            ==> n < i
+                                            ==> v'$i = (@x. F))
+                                   ==> ((lambda i.
+                                             if i = SUC n
+                                             then x
+                                             else v$i) :A^N) =
+                                       (lambda i.
+                                            if i = SUC n
+                                            then x'
+                                            else v'$i)
+                                   ==> x,v = x',v'))) [83]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [IMP_IMP; PAIR_EQ; CART_EQ]),3,10,12,82;
+        !x y.
+            x IN
+            {x,v' | x IN {x | P (SUC n) x} /\
+                    v' IN
+                    {v' | (!i.
+                               1 <= i /\ i <= dimindex (:N) /\ i <= n
+                               ==> P i (v'$i)) /\
+                          (!i.
+                               1 <= i /\ i <= dimindex (:N) /\ n < i
+                               ==> v'$i = (@x. F))}} /\
+            y IN
+            {x,v' | x IN {x | P (SUC n) x} /\
+                    v' IN
+                    {v' | (!i.
+                               1 <= i /\ i <= dimindex (:N) /\ i <= n
+                               ==> P i (v'$i)) /\
+                          (!i.
+                               1 <= i /\ i <= dimindex (:N) /\ n < i
+                               ==> v'$i = (@x. F))}} /\
+            (\(x,(v :A^N)).
+                 ((lambda i. if i = SUC n then x else (v :A^N)$i) :A^N))
+            x =
+            (\(x,(v :A^N)).
+                 ((lambda i. if i = SUC n then x else (v :A^N)$i) :A^N))
+            y
+            ==> x = y [84]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [IMP_CONJ; RIGHT_FORALL_IMP_THM; FORALL_IN_GSPEC]),3,10,12,83;
+        1 <= SUC n /\ SUC n <= dimindex (:N) [85]
           by MIZ3_HOL_CONTEXT [""; ""] (ASM_ARITH_TAC),10,12;
-        {(x:A) | (P:num->A->bool) ((SUC:num->num) (n:num)) (x:A)} HAS_SIZE
-        (m:num->num) ((SUC:num->num) (n:num)) [89]
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_X_ASSUM MATCH_MP_TAC),3,10,12,88;
-        (n:num) <= (dimindex:(N->bool)->num) (:N) [90]
+        {x | P (SUC n) x} HAS_SIZE m (SUC n) [86]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_X_ASSUM MATCH_MP_TAC),3,10,12,85;
+        n <= dimindex (:N) [87]
           by MIZ3_HOL_CONTEXT [""; ""] (ASM_ARITH_TAC),3,12;
-        {(v':A^N) | (!(i:num).
-                         1 <= (i:num) /\
-                         (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                         (i:num) <= (n:num)
-                         ==> (P:num->A->bool) (i:num)
-                             ((v':A^N)$(i:num))) /\
-                    (!(i:num).
-                         1 <= (i:num) /\
-                         (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                         (n:num) < (i:num)
-                         ==> (v':A^N)$(i:num) = (@(x:A). (F:bool)))} HAS_SIZE
-        (nproduct:(num->bool)->(num->num)->num) (1..(n:num))
-        (m:num->num) [91]
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_X_ASSUM MATCH_MP_TAC),3,10,12,90;
-        {(x:A) | (P:num->A->bool) ((SUC:num->num) (n:num)) (x:A)} HAS_SIZE
-        (m:num->num) ((SUC:num->num) (n:num)) /\
-        {(v':A^N) | (!(i:num).
-                         1 <= (i:num) /\
-                         (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                         (i:num) <= (n:num)
-                         ==> (P:num->A->bool) (i:num)
-                             ((v':A^N)$(i:num))) /\
-                    (!(i:num).
-                         1 <= (i:num) /\
-                         (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                         (n:num) < (i:num)
-                         ==> (v':A^N)$(i:num) = (@(x:A). (F:bool)))} HAS_SIZE
-        (nproduct:(num->bool)->(num->num)->num) (1..(n:num))
-        (m:num->num) [92]
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (CONJ_TAC),3,10,12,89,91;
-        {(x:A),(v':A^N) | (x:A) IN
-                          {(x:A) | (P:num->A->bool)
-                                   ((SUC:num->num) (n:num))
-                                   (x:A)} /\
-                          (v':A^N) IN
-                          {(v':A^N) | 
-                          (!(i:num).
-                               1 <= (i:num) /\
-                               (i:num) <=
-                               (dimindex:(N->bool)->num) (:N) /\
-                               (i:num) <= (n:num)
-                               ==> (P:num->A->bool) (i:num)
-                                   ((v':A^N)$(i:num))) /\
-                          (!(i:num).
-                               1 <= (i:num) /\
-                               (i:num) <=
-                               (dimindex:(N->bool)->num) (:N) /\
-                               (n:num) < (i:num)
-                               ==> (v':A^N)$(i:num) =
-                                   (@(x:A). (F:bool)))}} HAS_SIZE
-        (m:num->num) ((SUC:num->num) (n:num)) *
-        (nproduct:(num->bool)->(num->num)->num) (1..(n:num))
-        (m:num->num) [93]
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC HAS_SIZE_PRODUCT),3,10,12,92;
-        {(x:A),(v':A^N) | (x:A) IN
-                          {(x:A) | (P:num->A->bool)
-                                   ((SUC:num->num) (n:num))
-                                   (x:A)} /\
-                          (v':A^N) IN
-                          {(v':A^N) | 
-                          (!(i:num).
-                               1 <= (i:num) /\
-                               (i:num) <=
-                               (dimindex:(N->bool)->num) (:N) /\
-                               (i:num) <= (n:num)
-                               ==> (P:num->A->bool) (i:num)
-                                   ((v':A^N)$(i:num))) /\
-                          (!(i:num).
-                               1 <= (i:num) /\
-                               (i:num) <=
-                               (dimindex:(N->bool)->num) (:N) /\
-                               (n:num) < (i:num)
-                               ==> (v':A^N)$(i:num) =
-                                   (@(x:A). (F:bool)))}} HAS_SIZE
-        (nproduct:(num->bool)->(num->num)->num) (1..(n:num))
-        (m:num->num) *
-        (m:num->num) ((SUC:num->num) (n:num)) [94]
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (GEN_REWRITE_TAC RAND_CONV [MULT_SYM]),3,10,12,93;
-        {(x:A),(v':A^N) | (x:A) IN
-                          {(x:A) | (P:num->A->bool)
-                                   ((SUC:num->num) (n:num))
-                                   (x:A)} /\
-                          (v':A^N) IN
-                          {(v':A^N) | 
-                          (!(i:num).
-                               1 <= (i:num) /\
-                               (i:num) <=
-                               (dimindex:(N->bool)->num) (:N) /\
-                               (i:num) <= (n:num)
-                               ==> (P:num->A->bool) (i:num)
-                                   ((v':A^N)$(i:num))) /\
-                          (!(i:num).
-                               1 <= (i:num) /\
-                               (i:num) <=
-                               (dimindex:(N->bool)->num) (:N) /\
-                               (n:num) < (i:num)
-                               ==> (v':A^N)$(i:num) =
-                                   (@(x:A). (F:bool)))}} HAS_SIZE
-        (if 1 <= (SUC:num->num) (n:num)
-         then (nproduct:(num->bool)->(num->num)->num) (1..(n:num))
-              (m:num->num) *
-              (m:num->num) ((SUC:num->num) (n:num))
-         else (nproduct:(num->bool)->(num->num)->num) (1..(n:num))
-              (m:num->num)) [95]
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [ARITH_RULE (parse_term "1 <= SUC n")]),3,10,12,94;
+        {(v' :A^N) | (!i.
+                          1 <= i /\ i <= dimindex (:N) /\ i <= n
+                          ==> P i ((v' :A^N)$i)) /\
+                     (!i.
+                          1 <= i /\ i <= dimindex (:N) /\ n < i
+                          ==> (v' :A^N)$i = (@x. F))} HAS_SIZE
+        nproduct (1..n) m [88]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_X_ASSUM MATCH_MP_TAC),3,10,12,87;
+        {x | P (SUC n) x} HAS_SIZE m (SUC n) /\
+        {(v' :A^N) | (!i.
+                          1 <= i /\ i <= dimindex (:N) /\ i <= n
+                          ==> P i ((v' :A^N)$i)) /\
+                     (!i.
+                          1 <= i /\ i <= dimindex (:N) /\ n < i
+                          ==> (v' :A^N)$i = (@x. F))} HAS_SIZE
+        nproduct (1..n) m [89]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (CONJ_TAC),3,10,12,86,88;
+        {x,(v' :A^N) | x IN {x | P (SUC n) x} /\
+                       (v' :A^N) IN
+                       {(v' :A^N) | (!i.
+                                         1 <= i /\
+                                         i <= dimindex (:N) /\
+                                         i <= n
+                                         ==> P i ((v' :A^N)$i)) /\
+                                    (!i.
+                                         1 <= i /\
+                                         i <= dimindex (:N) /\
+                                         n < i
+                                         ==> (v' :A^N)$i = (@x. F))}} HAS_SIZE
+        m (SUC n) * nproduct (1..n) m [90]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC HAS_SIZE_PRODUCT),3,10,12,89;
+        {x,(v' :A^N) | x IN {x | P (SUC n) x} /\
+                       (v' :A^N) IN
+                       {(v' :A^N) | (!i.
+                                         1 <= i /\
+                                         i <= dimindex (:N) /\
+                                         i <= n
+                                         ==> P i ((v' :A^N)$i)) /\
+                                    (!i.
+                                         1 <= i /\
+                                         i <= dimindex (:N) /\
+                                         n < i
+                                         ==> (v' :A^N)$i = (@x. F))}} HAS_SIZE
+        nproduct (1..n) m * m (SUC n) [91]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (GEN_REWRITE_TAC RAND_CONV [MULT_SYM]),3,10,12,90;
+        {x,(v' :A^N) | x IN {x | P (SUC n) x} /\
+                       (v' :A^N) IN
+                       {(v' :A^N) | (!i.
+                                         1 <= i /\
+                                         i <= dimindex (:N) /\
+                                         i <= n
+                                         ==> P i ((v' :A^N)$i)) /\
+                                    (!i.
+                                         1 <= i /\
+                                         i <= dimindex (:N) /\
+                                         n < i
+                                         ==> (v' :A^N)$i = (@x. F))}} HAS_SIZE
+        (if 1 <= SUC n
+         then nproduct (1..n) m * m (SUC n)
+         else nproduct (1..n) m) [92]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [ARITH_RULE (parse_term "1 <= SUC n")]),3,10,12,91;
         ((((/\) :bool->bool->bool)
           (((!) :(A#A^N->bool)->bool)
            (\(x :A#A^N).
@@ -3758,325 +1851,100 @@ proof
            (((nproduct :(num->bool)->(num->num)->num)
              ((((..) :num->num->num->bool)
                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-              (n :num))) (m :num->num))))) [96]
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (CONJ_TAC),3,10,12,87,95;
-        (IMAGE:(A#A^N->A^N)->(A#A^N->bool)->A^N->bool)
-        (\((x:A),(v:A^N)).
-             lambda (i:num).
-                 if (i:num) = (SUC:num->num) (n:num)
-                 then (x:A)
-                 else (v:A^N)$(i:num))
-        {(x:A),(v':A^N) | (x:A) IN
-                          {(x:A) | (P:num->A->bool)
-                                   ((SUC:num->num) (n:num))
-                                   (x:A)} /\
-                          (v':A^N) IN
-                          {(v':A^N) | 
-                          (!(i:num).
-                               1 <= (i:num) /\
-                               (i:num) <=
-                               (dimindex:(N->bool)->num) (:N) /\
-                               (i:num) <= (n:num)
-                               ==> (P:num->A->bool) (i:num)
-                                   ((v':A^N)$(i:num))) /\
-                          (!(i:num).
-                               1 <= (i:num) /\
-                               (i:num) <=
-                               (dimindex:(N->bool)->num) (:N) /\
-                               (n:num) < (i:num)
-                               ==> (v':A^N)$(i:num) =
-                                   (@(x:A). (F:bool)))}} HAS_SIZE
-        (if 1 <= (SUC:num->num) (n:num)
-         then (nproduct:(num->bool)->(num->num)->num) (1..(n:num))
-              (m:num->num) *
-              (m:num->num) ((SUC:num->num) (n:num))
-         else (nproduct:(num->bool)->(num->num)->num) (1..(n:num))
-              (m:num->num)) [97]
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC HAS_SIZE_IMAGE_INJ),3,10,12,96;
-        ((((/\) :bool->bool->bool)
-          ((((=) :(A^N->bool)->(A^N->bool)->bool)
-            (((IMAGE :(A#A^N->A^N)->(A#A^N->bool)->A^N->bool)
-              ((GABS :((A#A^N->A^N)->bool)->A#A^N->A^N)
-               (\(f :A#A^N->A^N).
-                (((!) :(A->bool)->bool)
-                 (\(x :A).
-                  (((!) :(A^N->bool)->bool)
-                   (\(v :A^N).
-                    (((GEQ :A^N->A^N->bool)
-                      ((f :A#A^N->A^N)
-                       ((((,) :A->A^N->A#A^N) (x :A)) (v :A^N))))
-                     (((lambda) :(num->A)->A^N)
-                      (\(i :num).
-                       ((((COND :bool->A->A->A)
-                          ((((=) :num->num->bool) (i :num))
-                           ((SUC :num->num) (n :num)))) (x :A))
-                        (((($) :A^N->num->A) (v :A^N)) (i :num)))))))))))))
-             ((GSPEC :(A#A^N->bool)->A#A^N->bool)
-              (\(v :A#A^N).
-               (((?) :(A->bool)->bool)
-                (\(x :A).
-                 (((?) :(A^N->bool)->bool)
-                  (\(v' :A^N).
-                   ((((SETSPEC :A#A^N->bool->A#A^N->bool) (v :A#A^N))
-                     ((((/\) :bool->bool->bool)
-                       ((((IN) :A->(A->bool)->bool) (x :A))
-                        ((GSPEC :(A->bool)->A->bool)
-                         (\(v :A).
-                          (((?) :(A->bool)->bool)
-                           (\(x :A).
-                            ((((SETSPEC :A->bool->A->bool) (v :A))
-                              (((P :num->A->bool)
-                                ((SUC :num->num) (n :num))) (x :A)))
-                             (x :A))))))))
-                      ((((IN) :A^N->(A^N->bool)->bool) (v' :A^N))
-                       ((GSPEC :(A^N->bool)->A^N->bool)
-                        (\(v :A^N).
-                         (((?) :(A^N->bool)->bool)
-                          (\(v' :A^N).
-                           ((((SETSPEC :A^N->bool->A^N->bool) (v :A^N))
-                             ((((/\) :bool->bool->bool)
-                               (((!) :(num->bool)->bool)
-                                (\(i :num).
-                                 ((((==>) :bool->bool->bool)
-                                   ((((/\) :bool->bool->bool)
-                                     ((((<=) :num->num->bool)
-                                       ((NUMERAL :num->num)
-                                        ((BIT1 :num->num) (_0 :num))))
-                                      (i :num)))
-                                    ((((/\) :bool->bool->bool)
-                                      ((((<=) :num->num->bool)
-                                        (i :num))
-                                       ((dimindex :(N->bool)->num)
-                                        (UNIV :N->bool))))
-                                     ((((<=) :num->num->bool) (i :num))
-                                      (n :num)))))
-                                  (((P :num->A->bool) (i :num))
-                                   (((($) :A^N->num->A) (v' :A^N))
-                                    (i :num)))))))
-                              (((!) :(num->bool)->bool)
-                               (\(i :num).
-                                ((((==>) :bool->bool->bool)
-                                  ((((/\) :bool->bool->bool)
-                                    ((((<=) :num->num->bool)
-                                      ((NUMERAL :num->num)
-                                       ((BIT1 :num->num) (_0 :num))))
-                                     (i :num)))
-                                   ((((/\) :bool->bool->bool)
-                                     ((((<=) :num->num->bool) (i :num))
-                                      ((dimindex :(N->bool)->num)
-                                       (UNIV :N->bool))))
-                                    ((((<) :num->num->bool) (n :num))
-                                     (i :num)))))
-                                 ((((=) :A->A->bool)
-                                   (((($) :A^N->num->A) (v' :A^N))
-                                    (i :num)))
-                                  (((@) :(A->bool)->A)
-                                   (\(x :A). (F :bool)))))))))
-                            (v' :A^N)))))))))
-                    ((((,) :A->A^N->A#A^N) (x :A)) (v' :A^N)))))))))))
-           ((GSPEC :(A^N->bool)->A^N->bool)
-            (\(v :A^N).
-             (((?) :(A^N->bool)->bool)
-              (\(v' :A^N).
-               ((((SETSPEC :A^N->bool->A^N->bool) (v :A^N))
-                 ((((/\) :bool->bool->bool)
-                   (((!) :(num->bool)->bool)
-                    (\(i :num).
-                     ((((==>) :bool->bool->bool)
-                       ((((/\) :bool->bool->bool)
-                         ((((<=) :num->num->bool)
-                           ((NUMERAL :num->num)
-                            ((BIT1 :num->num) (_0 :num)))) (i :num)))
-                        ((((/\) :bool->bool->bool)
-                          ((((<=) :num->num->bool) (i :num))
-                           ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-                         ((((<=) :num->num->bool) (i :num))
-                          ((SUC :num->num) (n :num))))))
-                      (((P :num->A->bool) (i :num))
-                       (((($) :A^N->num->A) (v' :A^N)) (i :num)))))))
-                  (((!) :(num->bool)->bool)
-                   (\(i :num).
-                    ((((==>) :bool->bool->bool)
-                      ((((/\) :bool->bool->bool)
-                        ((((<=) :num->num->bool)
-                          ((NUMERAL :num->num)
-                           ((BIT1 :num->num) (_0 :num)))) (i :num)))
-                       ((((/\) :bool->bool->bool)
-                         ((((<=) :num->num->bool) (i :num))
-                          ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-                        ((((<) :num->num->bool)
-                          ((SUC :num->num) (n :num))) (i :num)))))
-                     ((((=) :A->A->bool)
-                       (((($) :A^N->num->A) (v' :A^N)) (i :num)))
-                      (((@) :(A->bool)->A) (\(x :A). (F :bool)))))))))
-                (v' :A^N))))))))
-         ((((HAS_SIZE) :(A^N->bool)->num->bool)
-           (((IMAGE :(A#A^N->A^N)->(A#A^N->bool)->A^N->bool)
-             ((GABS :((A#A^N->A^N)->bool)->A#A^N->A^N)
-              (\(f :A#A^N->A^N).
-               (((!) :(A->bool)->bool)
-                (\(x :A).
-                 (((!) :(A^N->bool)->bool)
-                  (\(v :A^N).
-                   (((GEQ :A^N->A^N->bool)
-                     ((f :A#A^N->A^N)
-                      ((((,) :A->A^N->A#A^N) (x :A)) (v :A^N))))
-                    (((lambda) :(num->A)->A^N)
-                     (\(i :num).
-                      ((((COND :bool->A->A->A)
-                         ((((=) :num->num->bool) (i :num))
-                          ((SUC :num->num) (n :num)))) (x :A))
-                       (((($) :A^N->num->A) (v :A^N)) (i :num)))))))))))))
-            ((GSPEC :(A#A^N->bool)->A#A^N->bool)
-             (\(v :A#A^N).
-              (((?) :(A->bool)->bool)
-               (\(x :A).
-                (((?) :(A^N->bool)->bool)
-                 (\(v' :A^N).
-                  ((((SETSPEC :A#A^N->bool->A#A^N->bool) (v :A#A^N))
-                    ((((/\) :bool->bool->bool)
-                      ((((IN) :A->(A->bool)->bool) (x :A))
-                       ((GSPEC :(A->bool)->A->bool)
-                        (\(v :A).
-                         (((?) :(A->bool)->bool)
-                          (\(x :A).
-                           ((((SETSPEC :A->bool->A->bool) (v :A))
-                             (((P :num->A->bool)
-                               ((SUC :num->num) (n :num))) (x :A)))
-                            (x :A))))))))
-                     ((((IN) :A^N->(A^N->bool)->bool) (v' :A^N))
-                      ((GSPEC :(A^N->bool)->A^N->bool)
-                       (\(v :A^N).
-                        (((?) :(A^N->bool)->bool)
-                         (\(v' :A^N).
-                          ((((SETSPEC :A^N->bool->A^N->bool) (v :A^N))
-                            ((((/\) :bool->bool->bool)
-                              (((!) :(num->bool)->bool)
-                               (\(i :num).
-                                ((((==>) :bool->bool->bool)
-                                  ((((/\) :bool->bool->bool)
-                                    ((((<=) :num->num->bool)
-                                      ((NUMERAL :num->num)
-                                       ((BIT1 :num->num) (_0 :num))))
-                                     (i :num)))
-                                   ((((/\) :bool->bool->bool)
-                                     ((((<=) :num->num->bool) (i :num))
-                                      ((dimindex :(N->bool)->num)
-                                       (UNIV :N->bool))))
-                                    ((((<=) :num->num->bool) (i :num))
-                                     (n :num)))))
-                                 (((P :num->A->bool) (i :num))
-                                  (((($) :A^N->num->A) (v' :A^N))
-                                   (i :num)))))))
-                             (((!) :(num->bool)->bool)
-                              (\(i :num).
-                               ((((==>) :bool->bool->bool)
-                                 ((((/\) :bool->bool->bool)
-                                   ((((<=) :num->num->bool)
-                                     ((NUMERAL :num->num)
-                                      ((BIT1 :num->num) (_0 :num))))
-                                    (i :num)))
-                                  ((((/\) :bool->bool->bool)
-                                    ((((<=) :num->num->bool) (i :num))
-                                     ((dimindex :(N->bool)->num)
-                                      (UNIV :N->bool))))
-                                   ((((<) :num->num->bool) (n :num))
-                                    (i :num)))))
-                                ((((=) :A->A->bool)
-                                  (((($) :A^N->num->A) (v' :A^N))
-                                   (i :num)))
-                                 (((@) :(A->bool)->A)
-                                  (\(x :A). (F :bool)))))))))
-                           (v' :A^N)))))))))
-                   ((((,) :A->A^N->A#A^N) (x :A)) (v' :A^N)))))))))))
-          ((((COND :bool->num->num->num)
-             ((((<=) :num->num->bool)
-               ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-              ((SUC :num->num) (n :num))))
-            ((((*) :num->num->num)
-              (((nproduct :(num->bool)->(num->num)->num)
-                ((((..) :num->num->num->bool)
-                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                 (n :num))) (m :num->num)))
-             ((m :num->num) ((SUC :num->num) (n :num)))))
-           (((nproduct :(num->bool)->(num->num)->num)
-             ((((..) :num->num->num->bool)
-               ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-              (n :num))) (m :num->num))))) [98]
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (CONJ_TAC),3,10,12,54,97;
-        ?(t:A^N->bool).
-            (t:A^N->bool) =
-            {(v':A^N) | (!(i:num).
-                             1 <= (i:num) /\
-                             (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                             (i:num) <= (SUC:num->num) (n:num)
-                             ==> (P:num->A->bool) (i:num)
-                                 ((v':A^N)$(i:num))) /\
-                        (!(i:num).
-                             1 <= (i:num) /\
-                             (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                             (SUC:num->num) (n:num) < (i:num)
-                             ==> (v':A^N)$(i:num) = (@(x:A). (F:bool)))} /\
-            (t:A^N->bool) HAS_SIZE
-            (if 1 <= (SUC:num->num) (n:num)
-             then (nproduct:(num->bool)->(num->num)->num) (1..(n:num))
-                  (m:num->num) *
-                  (m:num->num) ((SUC:num->num) (n:num))
-             else (nproduct:(num->bool)->(num->num)->num) (1..(n:num))
-                  (m:num->num)) [99]
+              (n :num))) (m :num->num))))) [93]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (CONJ_TAC),3,10,12,84,92;
+        IMAGE
+        (\(x,(v :A^N)).
+             ((lambda i. if i = SUC n then x else (v :A^N)$i) :A^N))
+        {x,v' | x IN {x | P (SUC n) x} /\
+                v' IN
+                {v' | (!i.
+                           1 <= i /\ i <= dimindex (:N) /\ i <= n
+                           ==> P i (v'$i)) /\
+                      (!i.
+                           1 <= i /\ i <= dimindex (:N) /\ n < i
+                           ==> v'$i = (@x. F))}} HAS_SIZE
+        (if 1 <= SUC n
+         then nproduct (1..n) m * m (SUC n)
+         else nproduct (1..n) m) [94]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC HAS_SIZE_IMAGE_INJ),3,10,12,93;
+        IMAGE
+        (\(x,(v :A^N)).
+             ((lambda i. if i = SUC n then x else (v :A^N)$i) :A^N))
+        {x,v' | x IN {x | P (SUC n) x} /\
+                v' IN
+                {v' | (!i.
+                           1 <= i /\ i <= dimindex (:N) /\ i <= n
+                           ==> P i (v'$i)) /\
+                      (!i.
+                           1 <= i /\ i <= dimindex (:N) /\ n < i
+                           ==> v'$i = (@x. F))}} =
+        {v' | (!i.
+                   1 <= i /\ i <= dimindex (:N) /\ i <= SUC n
+                   ==> P i (v'$i)) /\
+              (!i.
+                   1 <= i /\ i <= dimindex (:N) /\ SUC n < i
+                   ==> v'$i = (@x. F))} /\
+        IMAGE
+        (\(x,(v :A^N)).
+             ((lambda i. if i = SUC n then x else (v :A^N)$i) :A^N))
+        {x,v' | x IN {x | P (SUC n) x} /\
+                v' IN
+                {v' | (!i.
+                           1 <= i /\ i <= dimindex (:N) /\ i <= n
+                           ==> P i (v'$i)) /\
+                      (!i.
+                           1 <= i /\ i <= dimindex (:N) /\ n < i
+                           ==> v'$i = (@x. F))}} HAS_SIZE
+        (if 1 <= SUC n
+         then nproduct (1..n) m * m (SUC n)
+         else nproduct (1..n) m) [95]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (CONJ_TAC),3,10,12,51,94;
+        (?(t :A^N->bool).
+         t =
+         {v' | (!i.
+                    1 <= i /\ i <= dimindex (:N) /\ i <= SUC n
+                    ==> P i (v'$i)) /\
+               (!i.
+                    1 <= i /\ i <= dimindex (:N) /\ SUC n < i
+                    ==> v'$i = (@x. F))} /\
+         t HAS_SIZE
+         (if 1 <= SUC n
+          then nproduct (1..n) m * m (SUC n)
+          else nproduct (1..n) m)) [96]
           by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (EXISTS_TAC
   (parse_term
-     "IMAGE (\\(x:A,v:A^N). (lambda i. if i = SUC n then x else v$i):A^N)\n          {x,v | x IN {x:A | P (SUC n) x} /\\\n                 v IN {v:A^N | (!i. 1 <= i /\\ i <= dimindex(:N) /\\ i <= n\n                                ==> P i (v$i)) /\\\n                           (!i. 1 <= i /\\ i <= dimindex (:N) /\\ n < i\n                                ==> v$i = (@x. F))}}")),3,10,12,98;
+     "IMAGE (\\(x:A,v:A^N). (lambda i. if i = SUC n then x else v$i):A^N)\n          {x,v | x IN {x:A | P (SUC n) x} /\\\n                 v IN {v:A^N | (!i. 1 <= i /\\ i <= dimindex(:N) /\\ i <= n\n                                ==> P i (v$i)) /\\\n                           (!i. 1 <= i /\\ i <= dimindex (:N) /\\ n < i\n                                ==> v$i = (@x. F))}}")),3,10,12,95;
       qed
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC
-  (MESON [] (parse_term "!t. t = s /\\ t HAS_SIZE n ==> s HAS_SIZE n"))),3,10,12,99;
+  (MESON [] (parse_term "!t. t = s /\\ t HAS_SIZE n ==> s HAS_SIZE n"))),3,10,12,96;
     qed
       by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [NPRODUCT_CLAUSES_NUMSEG; ARITH_EQ]),3,10,11;
-    !(n:num).
-        (n:num) <= (dimindex:(N->bool)->num) (:N)
-        ==> {(v':A^N) | (!(i:num).
-                             1 <= (i:num) /\
-                             (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                             (i:num) <= (n:num)
-                             ==> 
-                             (P:num->A->bool) (i:num)
-                             ((v':A^N)$(i:num))) /\
-                        (!(i:num).
-                             1 <= (i:num) /\
-                             (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                             (n:num) < (i:num)
-                             ==> 
-                             (v':A^N)$(i:num) = (@(x:A). (F:bool)))} HAS_SIZE
-            (nproduct:(num->bool)->(num->num)->num) (1..(n:num))
-            (m:num->num) [100]
+    !n.
+    n <= dimindex (:N)
+    ==> {(v' :A^N) | (!i.
+                    1 <= i /\ i <= dimindex (:N) /\ i <= n
+                    ==> P i ((v' :A^N)$i)) /\
+               (!i.
+                    1 <= i /\ i <= dimindex (:N) /\ n < i
+                    ==> (v' :A^N)$i = (@x. F))} HAS_SIZE
+    nproduct (1..n) m [97]
       by MIZ3_HOL_BRANCHES [""] 2 (INDUCT_TAC),3,8,9;
-    ((dimindex:(N->bool)->num) (:N) <= (dimindex:(N->bool)->num) (:N)
-     ==> {(v':A^N) | (!(i:num).
-                          1 <= (i:num) /\
-                          (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                          (i:num) <= (dimindex:(N->bool)->num) (:N)
-                          ==> (P:num->A->bool) (i:num)
-                              ((v':A^N)$(i:num))) /\
-                     (!(i:num).
-                          1 <= (i:num) /\
-                          (i:num) <= (dimindex:(N->bool)->num) (:N) /\
-                          (dimindex:(N->bool)->num) (:N) < (i:num)
-                          ==> (v':A^N)$(i:num) = (@(x:A). (F:bool)))} HAS_SIZE
-         (nproduct:(num->bool)->(num->num)->num)
-         (1..(dimindex:(N->bool)->num) (:N))
-         (m:num->num))
-    ==> {(v':A^N) | !(i:num).
-                        1 <= (i:num) /\
-                        (i:num) <= (dimindex:(N->bool)->num) (:N)
-                        ==> (P:num->A->bool) (i:num) ((v':A^N)$(i:num))} HAS_SIZE
-        (nproduct:(num->bool)->(num->num)->num)
-        (1..(dimindex:(N->bool)->num) (:N))
-        (m:num->num) [101]
+    (dimindex (:N) <= dimindex (:N)
+    ==> {(v' :A^N) | (!i.
+                 1 <= i /\ i <= dimindex (:N) /\ i <= dimindex (:N)
+                 ==> P i ((v' :A^N)$i)) /\
+            (!i.
+                 1 <= i /\ i <= dimindex (:N) /\ dimindex (:N) < i
+                 ==> (v' :A^N)$i = (@x. F))} HAS_SIZE
+    nproduct (1..dimindex (:N)) m)
+    ==> {(v' :A^N) | !i. 1 <= i /\ i <= dimindex (:N) ==> P i ((v' :A^N)$i)} HAS_SIZE
+    nproduct (1..dimindex (:N)) m [98]
       by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [LE_REFL; LET_ANTISYM]),3;
   qed by MIZ3_HOL_BRANCHES [""] 2 (SUBGOAL_THEN
   (parse_term
      "!n. n <= dimindex(:N)\n        ==> {v:A^N | (!i. 1 <= i /\\ i <= dimindex(:N) /\\ i <= n\n                          ==> P i (v$i)) /\\\n                     (!i. 1 <= i /\\ i <= dimindex(:N) /\\ n < i\n                          ==> v$i = @x. F)}\n            HAS_SIZE nproduct(1..n) m")
-  ((o) MP_TAC (SPEC (parse_term "dimindex(:N)")))),3,100,101;
+  ((o) MP_TAC (SPEC (parse_term "dimindex(:N)")))),3,97,98;
 qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_TAC),2;
 |miz}));;
 
@@ -4084,98 +1952,21 @@ let CARD_CART = Miz3_inline.prove
  (`!P. (!i. 1 <= i /\ i <= dimindex(:N) ==> FINITE {x | P i x})
        ==> CARD {v:A^N | !i. 1 <= i /\ i <= dimindex(:N) ==> P i (v$i)} =
            nproduct (1..dimindex(:N)) (\i. CARD {x | P i x})`,
-  ("@binding:Library/products.ml:333:4:CARD_CART:0", {miz|(((!) :((num->A->bool)->bool)->bool)
- (\(P :num->A->bool).
-  ((((==>) :bool->bool->bool)
-    (((!) :(num->bool)->bool)
-     (\(i :num).
-      ((((==>) :bool->bool->bool)
-        ((((/\) :bool->bool->bool)
-          ((((<=) :num->num->bool)
-            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-           (i :num)))
-         ((((<=) :num->num->bool) (i :num))
-          ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
-       ((FINITE :(A->bool)->bool)
-        ((GSPEC :(A->bool)->A->bool)
-         (\(v :A).
-          (((?) :(A->bool)->bool)
-           (\(x :A).
-            ((((SETSPEC :A->bool->A->bool) (v :A))
-              (((P :num->A->bool) (i :num)) (x :A))) (x :A)))))))))))
-   ((((=) :num->num->bool)
-     ((CARD :(A^N->bool)->num)
-      ((GSPEC :(A^N->bool)->A^N->bool)
-       (\(v :A^N).
-        (((?) :(A^N->bool)->bool)
-         (\(v' :A^N).
-          ((((SETSPEC :A^N->bool->A^N->bool) (v :A^N))
-            (((!) :(num->bool)->bool)
-             (\(i :num).
-              ((((==>) :bool->bool->bool)
-                ((((/\) :bool->bool->bool)
-                  ((((<=) :num->num->bool)
-                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                   (i :num)))
-                 ((((<=) :num->num->bool) (i :num))
-                  ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
-               (((P :num->A->bool) (i :num))
-                (((($) :A^N->num->A) (v' :A^N)) (i :num)))))))
-           (v' :A^N))))))))
-    (((nproduct :(num->bool)->(num->num)->num)
-      ((((..) :num->num->num->bool)
-        ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-       ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-     (\(i :num).
-      ((CARD :(A->bool)->num)
-       ((GSPEC :(A->bool)->A->bool)
-        (\(v :A).
-         (((?) :(A->bool)->bool)
-          (\(x :A).
-           ((((SETSPEC :A->bool->A->bool) (v :A))
-             (((P :num->A->bool) (i :num)) (x :A))) (x :A))))))))))))) [1]
+  ("@binding:Library/products.ml:333:4:CARD_CART:0", {miz|!P. ((forall i. 1 <= i /\ i <= dimindex (:N) ==> FINITE {x | P i x})
+==> CARD
+    {(v' :A^N) | forall i.
+                     1 <= i /\ i <= dimindex (:N) ==> P i ((v' :A^N)$i)} =
+    nproduct (1..dimindex (:N)) (\i. CARD {x | P i x}))
 proof
   let P be num->A->bool;
-  assume !(i:num).
-             1 <= (i:num) /\ (i:num) <= (dimindex:(N->bool)->num) (:N)
-             ==> (FINITE:(A->bool)->bool)
-                 {(x:A) | (P:num->A->bool) (i:num) (x:A)} [2];
-  (((!) :(num->bool)->bool)
-   (\(i :num).
-    ((((==>) :bool->bool->bool)
-      ((((/\) :bool->bool->bool)
-        ((((<=) :num->num->bool)
-          ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))) (i :num)))
-       ((((<=) :num->num->bool) (i :num))
-        ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
-     ((((HAS_SIZE) :(A->bool)->num->bool)
-       ((GSPEC :(A->bool)->A->bool)
-        (\(v :A).
-         (((?) :(A->bool)->bool)
-          (\(x :A).
-           ((((SETSPEC :A->bool->A->bool) (v :A))
-             (((P :num->A->bool) (i :num)) (x :A))) (x :A)))))))
-      ((\(i :num).
-        ((CARD :(A->bool)->num)
-         ((GSPEC :(A->bool)->A->bool)
-          (\(v :A).
-           (((?) :(A->bool)->bool)
-            (\(x :A).
-             ((((SETSPEC :A->bool->A->bool) (v :A))
-               (((P :num->A->bool) (i :num)) (x :A))) (x :A))))))))
-       (i :num)))))) [3]
-    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [GSYM FINITE_HAS_SIZE])),2;
-  {(v':A^N) | !(i:num).
-                  1 <= (i:num) /\
-                  (i:num) <= (dimindex:(N->bool)->num) (:N)
-                  ==> (P:num->A->bool) (i:num) ((v':A^N)$(i:num))} HAS_SIZE
-  (nproduct:(num->bool)->(num->num)->num)
-  (1..(dimindex:(N->bool)->num) (:N))
-  (\(i:num).
-       (CARD:(A->bool)->num) {(x:A) | (P:num->A->bool) (i:num) (x:A)}) [4]
-    by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC HAS_SIZE_CART),2,3;
-qed
-  by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC (MESON [HAS_SIZE] (parse_term "s HAS_SIZE n ==> CARD s = n"))),2,4;
+  assume forall i. 1 <= i /\ i <= dimindex (:N) ==> FINITE {x | P i x} [hyp];
+  forall i.
+      1 <= i /\ i <= dimindex (:N)
+      ==> {x | P i x} HAS_SIZE (\i. CARD {x | P i x}) i [sufficient2] by ASM_REWRITE_TAC [GSYM FINITE_HAS_SIZE], hyp;
+  {(v' :A^N) | forall i.
+                   1 <= i /\ i <= dimindex (:N) ==> P i ((v' :A^N)$i)} HAS_SIZE
+  nproduct (1..dimindex (:N)) (\i. CARD {x | P i x}) [sufficient] by MATCH_MP_TAC HAS_SIZE_CART, sufficient2;
+qed by MATCH_MP_TAC (MESON [HAS_SIZE] `s HAS_SIZE n ==> CARD s = n`), sufficient;
 |miz}));;
 
 let th = Miz3_inline.prove
@@ -4284,22 +2075,15 @@ let IPRODUCT_ADD_SPLIT = Miz3_inline.prove
  (`!f m n p.
         m <= n + 1
         ==> (iproduct (m..(n+p)) f = iproduct(m..n) f * iproduct(n+1..n+p) f)`,
-  ("@binding:Library/products.ml:380:4:IPRODUCT_ADD_SPLIT:0", {miz|!(f:num->int) (m:num) (n:num) (p:num).
-    (m:num) <= (n:num) + 1
-    ==> (iproduct:(num->bool)->(num->int)->int)
-        ((m:num)..(n:num) + (p:num))
-        (f:num->int) =
-        (int_mul:int->int->int)
-        ((iproduct:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-        (f:num->int))
-        ((iproduct:(num->bool)->(num->int)->int)
-         ((n:num) + 1..(n:num) + (p:num))
-        (f:num->int)) [1] by SIMP_TAC
+  ("@binding:Library/products.ml:380:4:IPRODUCT_ADD_SPLIT:0", {miz|forall f m n p.
+    m <= n + 1
+    ==> iproduct (m..n + p) f =
+        iproduct (m..n) f * iproduct (n + 1..n + p) f by SIMP_TAC
   [NUMSEG_ADD_SPLIT;
   IPRODUCT_UNION;
   DISJOINT_NUMSEG;
   FINITE_NUMSEG;
-  ARITH_RULE (parse_term "x < x + 1")];
+  ARITH_RULE `x < x + 1`];
 |miz}));;
 
 let IPRODUCT_POS_LE = Miz3_inline.prove
@@ -4323,14 +2107,9 @@ qed by REWRITE_TAC [IMP_CONJ], sufficient;
 
 let IPRODUCT_POS_LE_NUMSEG = Miz3_inline.prove
  (`!f m n. (!x. m <= x /\ x <= n ==> &0 <= f x) ==> &0 <= iproduct(m..n) f`,
-  ("@binding:Library/products.ml:393:4:IPRODUCT_POS_LE_NUMSEG:0", {miz|!(f:num->int) (m:num) (n:num).
-    (!(x:num).
-         (m:num) <= (x:num) /\ (x:num) <= (n:num)
-         ==> (int_le:int->int->bool) ((int_of_num:num->int)0)
-             ((f:num->int) (x:num)))
-    ==> (int_le:int->int->bool) ((int_of_num:num->int)0)
-        ((iproduct:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-        (f:num->int)) [1] by SIMP_TAC [IPRODUCT_POS_LE; FINITE_NUMSEG; IN_NUMSEG];
+  ("@binding:Library/products.ml:393:4:IPRODUCT_POS_LE_NUMSEG:0", {miz|forall f m n.
+    (forall x. m <= x /\ x <= n ==> &0 <= f x)
+    ==> &0 <= iproduct (m..n) f by SIMP_TAC [IPRODUCT_POS_LE; FINITE_NUMSEG; IN_NUMSEG];
 |miz}));;
 
 let IPRODUCT_POS_LT = Miz3_inline.prove
@@ -4352,34 +2131,16 @@ qed by REWRITE_TAC [IMP_CONJ], sufficient;
 
 let IPRODUCT_POS_LT_NUMSEG = Miz3_inline.prove
  (`!f m n. (!x. m <= x /\ x <= n ==> &0 < f x) ==> &0 < iproduct(m..n) f`,
-  ("@binding:Library/products.ml:403:4:IPRODUCT_POS_LT_NUMSEG:0", {miz|!(f:num->int) (m:num) (n:num).
-    (!(x:num).
-         (m:num) <= (x:num) /\ (x:num) <= (n:num)
-         ==> (int_lt:int->int->bool) ((int_of_num:num->int)0)
-             ((f:num->int) (x:num)))
-    ==> (int_lt:int->int->bool) ((int_of_num:num->int)0)
-        ((iproduct:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-        (f:num->int)) [1] by SIMP_TAC [IPRODUCT_POS_LT; FINITE_NUMSEG; IN_NUMSEG];
+  ("@binding:Library/products.ml:403:4:IPRODUCT_POS_LT_NUMSEG:0", {miz|forall f m n.
+    (forall x. m <= x /\ x <= n ==> &0 < f x)
+    ==> &0 < iproduct (m..n) f by SIMP_TAC [IPRODUCT_POS_LT; FINITE_NUMSEG; IN_NUMSEG];
 |miz}));;
 
 let IPRODUCT_OFFSET = Miz3_inline.prove
  (`!f m p. iproduct(m+p..n+p) f = iproduct(m..n) (\i. f(i + p))`,
   ("@binding:Library/products.ml:407:4:IPRODUCT_OFFSET:0", {miz|parameter n be num;
-!(f:num->int) (m:num) (p:num).
-    (iproduct:(num->bool)->(num->int)->int)
-    ((m:num) + (p:num)..(n:num) + (p:num))
-    (f:num->int) =
-    (iproduct:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-    (\(i:num). (f:num->int) ((i:num) + (p:num))) [1]
-proof
-  !(f:num->int) (m:num) (p:num).
-      (iproduct:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-      ((f:num->int) o (\(i:num). (i:num) + (p:num))) =
-      (iproduct:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-      (\(i:num). (f:num->int) ((i:num) + (p:num))) [2]
-    by REWRITE_TAC [o_DEF];
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [NUMSEG_OFFSET_IMAGE; IPRODUCT_IMAGE; EQ_ADD_RCANCEL; FINITE_NUMSEG]),2;
+forall f m p.
+    iproduct (m + p..n + p) f = iproduct (m..n) (\i. f (i + p)) by (SIMP_TAC [NUMSEG_OFFSET_IMAGE; IPRODUCT_IMAGE; EQ_ADD_RCANCEL; FINITE_NUMSEG] THEN REWRITE_TAC [o_DEF]);
 |miz}));;
 
 let IPRODUCT_SING = Miz3_inline.prove
@@ -4389,10 +2150,7 @@ let IPRODUCT_SING = Miz3_inline.prove
 
 let IPRODUCT_SING_NUMSEG = Miz3_inline.prove
  (`!f n. iproduct(n..n) f = f(n)`,
-  ("@binding:Library/products.ml:417:4:IPRODUCT_SING_NUMSEG:0", {miz|!(f:num->int) (n:num).
-    (iproduct:(num->bool)->(num->int)->int) ((n:num)..(n:num))
-    (f:num->int) =
-    (f:num->int) (n:num) [1] by REWRITE_TAC [NUMSEG_SING; IPRODUCT_SING];
+  ("@binding:Library/products.ml:417:4:IPRODUCT_SING_NUMSEG:0", {miz|forall f n. iproduct (n..n) f = f n by REWRITE_TAC [NUMSEG_SING; IPRODUCT_SING];
 |miz}));;
 
 let IPRODUCT_CLAUSES_NUMSEG = Miz3_inline.prove
@@ -4400,123 +2158,64 @@ let IPRODUCT_CLAUSES_NUMSEG = Miz3_inline.prove
    (!m n. iproduct(m..SUC n) f = if m <= SUC n then iproduct(m..n) f * f(SUC n)
                                 else iproduct(m..n) f)`,
   ("@binding:Library/products.ml:421:4:IPRODUCT_CLAUSES_NUMSEG:0", {miz|parameter f be num->int;
-(!(m:num).
-     (iproduct:(num->bool)->(num->int)->int) ((m:num)..0) (f:num->int) =
-     (if (m:num) = 0 then (f:num->int) 0 else (int_of_num:num->int)1)) /\
-(!(m:num) (n:num).
-     (iproduct:(num->bool)->(num->int)->int)
-     ((m:num)..(SUC:num->num) (n:num))
-     (f:num->int) =
-     (if (m:num) <= (SUC:num->num) (n:num)
-      then (int_mul:int->int->int)
-           ((iproduct:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-           (f:num->int))
-           ((f:num->int) ((SUC:num->num) (n:num)))
-      else (iproduct:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-           (f:num->int))) [1]
+(!m. iproduct (m..0) f = (if m = 0 then f 0 else (int_of_num 1))) /\
+(!m n.
+     iproduct (m..SUC n) f =
+     (if m <= SUC n
+      then int_mul (iproduct (m..n) f) (f (SUC n))
+      else iproduct (m..n) f)) [1]
 proof
-  !(m:num).
-      (iproduct:(num->bool)->(num->int)->int)
-      (if (m:num) = 0 then {0} else {})
-      (f:num->int) =
-      (if (m:num) = 0 then (f:num->int) 0 else (int_of_num:num->int)1) [2]
+  !m.
+      iproduct (if m = 0 then {0} else {}) f =
+      (if m = 0 then f 0 else (int_of_num 1)) [2]
   proof
     let m be num;
-    (m:num) = 0
-    ==> (iproduct:(num->bool)->(num->int)->int) {0} (f:num->int) =
-        (if (T:bool) then (f:num->int) 0 else (int_of_num:num->int)1) [3]
+    m = 0 ==> iproduct {0} f = (if T then f 0 else (int_of_num 1)) [3]
     proof
-      assume (m:num) = 0 [4];
+      assume m = 0 [4];
     qed
       by MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [IPRODUCT_SING; IPRODUCT_CLAUSES; FINITE_NUMSEG; IN_NUMSEG]),4;
-    ~((m:num) = 0)
-    ==> (iproduct:(num->bool)->(num->int)->int) {} (f:num->int) =
-        (if (F:bool) then (f:num->int) 0 else (int_of_num:num->int)1) [5]
+    ~(m = 0) ==> iproduct {} f = (if F then f 0 else (int_of_num 1)) [5]
     proof
-      assume ~((m:num) = 0) [6];
+      assume ~(m = 0) [6];
     qed
       by MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [IPRODUCT_SING; IPRODUCT_CLAUSES; FINITE_NUMSEG; IN_NUMSEG]),6;
   qed by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),3,5;
-  !(m:num) (n:num).
-      (iproduct:(num->bool)->(num->int)->int)
-      (if (m:num) <= (SUC:num->num) (n:num)
-       then (SUC:num->num) (n:num) INSERT ((m:num)..(n:num))
-       else (m:num)..(n:num))
-      (f:num->int) =
-      (if (m:num) <= (SUC:num->num) (n:num)
-       then (int_mul:int->int->int)
-            ((iproduct:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-            (f:num->int))
-            ((f:num->int) ((SUC:num->num) (n:num)))
-       else (iproduct:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-            (f:num->int)) [7]
+  !m n.
+      iproduct (if m <= SUC n then SUC n INSERT (m..n) else m..n) f =
+      (if m <= SUC n
+       then int_mul (iproduct (m..n) f) (f (SUC n))
+       else iproduct (m..n) f) [7]
   proof
     let m n be num;
-    (m:num) <= (SUC:num->num) (n:num)
-    ==> (iproduct:(num->bool)->(num->int)->int)
-        ((SUC:num->num) (n:num) INSERT ((m:num)..(n:num)))
-        (f:num->int) =
-        (if (T:bool)
-         then (int_mul:int->int->int)
-              ((iproduct:(num->bool)->(num->int)->int)
-               ((m:num)..(n:num))
-              (f:num->int))
-              ((f:num->int) ((SUC:num->num) (n:num)))
-         else (iproduct:(num->bool)->(num->int)->int)
-              ((m:num)..(n:num))
-              (f:num->int)) [8]
+    m <= SUC n
+    ==> iproduct (SUC n INSERT (m..n)) f =
+    (if T then int_mul (iproduct (m..n) f) (f (SUC n)) else iproduct (m..n) f) [8]
     proof
-      assume (m:num) <= (SUC:num->num) (n:num) [9];
-      (if (SUC:num->num) (n:num) <= (n:num)
-       then (iproduct:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-            (f:num->int)
-       else (int_mul:int->int->int)
-            ((f:num->int) ((SUC:num->num) (n:num)))
-            ((iproduct:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-            (f:num->int))) =
-      (int_mul:int->int->int)
-      ((iproduct:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-      (f:num->int))
-      ((f:num->int) ((SUC:num->num) (n:num))) [10]
+      assume m <= SUC n [9];
+      (if SUC n <= n
+       then iproduct (m..n) f
+       else int_mul (f (SUC n)) (iproduct (m..n) f)) =
+      int_mul (iproduct (m..n) f) (f (SUC n)) [10]
         by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [ARITH_RULE (parse_term "~(SUC n <= n)"); INT_MUL_AC]),9;
     qed
       by MIZ3_HOL_BRANCHES [""] 1 (ASM_SIMP_TAC [IPRODUCT_SING; IPRODUCT_CLAUSES; FINITE_NUMSEG; IN_NUMSEG]),9,10;
-    ~((m:num) <= (SUC:num->num) (n:num))
-    ==> (iproduct:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-        (f:num->int) =
-        (if (F:bool)
-         then (int_mul:int->int->int)
-              ((iproduct:(num->bool)->(num->int)->int)
-               ((m:num)..(n:num))
-              (f:num->int))
-              ((f:num->int) ((SUC:num->num) (n:num)))
-         else (iproduct:(num->bool)->(num->int)->int)
-              ((m:num)..(n:num))
-              (f:num->int)) [11]
+    ~(m <= SUC n)
+    ==> iproduct (m..n) f =
+    (if F then int_mul (iproduct (m..n) f) (f (SUC n)) else iproduct (m..n) f) [11]
     proof
-      assume ~((m:num) <= (SUC:num->num) (n:num)) [12];
+      assume ~(m <= SUC n) [12];
     qed
       by MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [IPRODUCT_SING; IPRODUCT_CLAUSES; FINITE_NUMSEG; IN_NUMSEG]),12;
   qed by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),8,11;
-  (!(m:num).
-       (iproduct:(num->bool)->(num->int)->int)
-       (if (m:num) = 0 then {0} else {})
-       (f:num->int) =
-       (if (m:num) = 0 then (f:num->int) 0 else (int_of_num:num->int)1)) /\
-  (!(m:num) (n:num).
-       (iproduct:(num->bool)->(num->int)->int)
-       (if (m:num) <= (SUC:num->num) (n:num)
-        then (SUC:num->num) (n:num) INSERT ((m:num)..(n:num))
-        else (m:num)..(n:num))
-       (f:num->int) =
-       (if (m:num) <= (SUC:num->num) (n:num)
-        then (int_mul:int->int->int)
-             ((iproduct:(num->bool)->(num->int)->int)
-              ((m:num)..(n:num))
-             (f:num->int))
-             ((f:num->int) ((SUC:num->num) (n:num)))
-        else (iproduct:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-             (f:num->int))) [13]
+  (!m.
+       iproduct (if m = 0 then {0} else {}) f =
+       (if m = 0 then f 0 else (int_of_num 1))) /\
+  (!m n.
+       iproduct (if m <= SUC n then SUC n INSERT (m..n) else m..n) f =
+       (if m <= SUC n
+        then int_mul (iproduct (m..n) f) (f (SUC n))
+        else iproduct (m..n) f)) [13]
     by MIZ3_HOL_BRANCHES [] 2 (REPEAT STRIP_TAC),2,7;
 qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [NUMSEG_CLAUSES]),13;
 |miz}));;
@@ -4535,14 +2234,9 @@ qed by REWRITE_TAC [iproduct], sufficient;
 let IPRODUCT_EQ_NUMSEG = Miz3_inline.prove
  (`!f g m n. (!i. m <= i /\ i <= n ==> (f(i) = g(i)))
              ==> (iproduct(m..n) f = iproduct(m..n) g)`,
-  ("@binding:Library/products.ml:435:4:IPRODUCT_EQ_NUMSEG:0", {miz|!(f:num->int) (g:num->int) (m:num) (n:num).
-    (!(i:num).
-         (m:num) <= (i:num) /\ (i:num) <= (n:num)
-         ==> (f:num->int) (i:num) = (g:num->int) (i:num))
-    ==> (iproduct:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-        (f:num->int) =
-        (iproduct:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-        (g:num->int) [1] by MESON_TAC [IPRODUCT_EQ; FINITE_NUMSEG; IN_NUMSEG];
+  ("@binding:Library/products.ml:435:4:IPRODUCT_EQ_NUMSEG:0", {miz|forall f g m n.
+    (forall i. m <= i /\ i <= n ==> f i = g i)
+    ==> iproduct (m..n) f = iproduct (m..n) g by MESON_TAC [IPRODUCT_EQ; FINITE_NUMSEG; IN_NUMSEG];
 |miz}));;
 
 let IPRODUCT_EQ_0 = Miz3_inline.prove
@@ -4568,14 +2262,8 @@ qed by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient;
 
 let IPRODUCT_EQ_0_NUMSEG = Miz3_inline.prove
  (`!f m n. iproduct(m..n) f = &0 <=> ?x. m <= x /\ x <= n /\ f(x) = &0`,
-  ("@binding:Library/products.ml:447:4:IPRODUCT_EQ_0_NUMSEG:0", {miz|!(f:num->int) (m:num) (n:num).
-    ((iproduct:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-     (f:num->int) =
-     (int_of_num:num->int)0) =
-    (?(x:num).
-         (m:num) <= (x:num) /\
-         (x:num) <= (n:num) /\
-         (f:num->int) (x:num) = (int_of_num:num->int)0) [1] by SIMP_TAC [IPRODUCT_EQ_0; FINITE_NUMSEG; IN_NUMSEG; GSYM CONJ_ASSOC];
+  ("@binding:Library/products.ml:447:4:IPRODUCT_EQ_0_NUMSEG:0", {miz|forall f m n.
+    iproduct (m..n) f = &0 <=> (exists x. m <= x /\ x <= n /\ f x = &0) by SIMP_TAC [IPRODUCT_EQ_0; FINITE_NUMSEG; IN_NUMSEG; GSYM CONJ_ASSOC];
 |miz}));;
 
 let IPRODUCT_RESTRICT = Miz3_inline.prove
@@ -4593,33 +2281,14 @@ qed by MATCH_MP_TAC IPRODUCT_EQ, sufficient;
 let IPRODUCT_RESTRICT_SET = Miz3_inline.prove
  (`!P s f. iproduct {i:A | i IN s /\ P i} f =
            iproduct s (\i. if P i then f i else &1)`,
-  ("@binding:Library/products.ml:456:4:IPRODUCT_RESTRICT_SET:0", {miz|!(P:A->bool) (s:A->bool) (f:A->int).
-    (iproduct:(A->bool)->(A->int)->int)
-    {(i:A) | (i:A) IN (s:A->bool) /\ (P:A->bool) (i:A)}
-    (f:A->int) =
-    (iproduct:(A->bool)->(A->int)->int) (s:A->bool)
-    (\(i:A).
-         if (P:A->bool) (i:A)
-         then (f:A->int) (i:A)
-         else (int_of_num:num->int)1) [1]
+  ("@binding:Library/products.ml:456:4:IPRODUCT_RESTRICT_SET:0", {miz|!(P:A->bool) s f. (iproduct {i | i IN s /\ P i} f =
+iproduct s (\i. if P i then f i else &1))
 proof
-  (monoidal:(int->int->int)->bool) (int_mul:int->int->int) [2]
-    by REWRITE_TAC [MONOIDAL_INT_MUL];
-  !(P:A->bool) (s:A->bool) (f:A->int).
-      (iterate:(int->int->int)->(A->bool)->(A->int)->int)
-      (int_mul:int->int->int)
-      {(i:A) | (i:A) IN (s:A->bool) /\ (P:A->bool) (i:A)}
-      (f:A->int) =
-      (iterate:(int->int->int)->(A->bool)->(A->int)->int)
-      (int_mul:int->int->int)
-      (s:A->bool)
-      (\(i:A).
-           if (P:A->bool) (i:A)
-           then (f:A->int) (i:A)
-           else (neutral:(int->int->int)->int) (int_mul:int->int->int)) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC ITERATE_RESTRICT_SET),2;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [iproduct; GSYM NEUTRAL_INT_MUL]),3;
+  (monoidal :(int->int->int)->bool) (*) [sufficient2] by REWRITE_TAC [MONOIDAL_INT_MUL];
+  forall P s (f :A->int).
+      iterate (*) {i | i IN s /\ P i} (f :A->int) =
+      iterate (*) s (\i. if P i then (f :A->int) i else neutral (*)) [sufficient] by MATCH_MP_TAC ITERATE_RESTRICT_SET, sufficient2;
+qed by REWRITE_TAC [iproduct; GSYM NEUTRAL_INT_MUL], sufficient;
 |miz}));;
 
 let IPRODUCT_LE = Miz3_inline.prove
@@ -4651,53 +2320,21 @@ let IPRODUCT_LE_NUMSEG = Miz3_inline.prove
  (`!f m n. (!i. m <= i /\ i <= n ==> &0 <= f(i) /\ f(i) <= g(i))
            ==> iproduct(m..n) f <= iproduct(m..n) g`,
   ("@binding:Library/products.ml:470:4:IPRODUCT_LE_NUMSEG:0", {miz|parameter g be num->int;
-!(f:num->int) (m:num) (n:num).
-    (!(i:num).
-         (m:num) <= (i:num) /\ (i:num) <= (n:num)
-         ==> (int_le:int->int->bool) ((int_of_num:num->int)0)
-             ((f:num->int) (i:num)) /\
-             (int_le:int->int->bool) ((f:num->int) (i:num))
-             ((g:num->int) (i:num)))
-    ==> (int_le:int->int->bool)
-        ((iproduct:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-        (f:num->int))
-        ((iproduct:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-        (g:num->int)) [1] by SIMP_TAC [IPRODUCT_LE; FINITE_NUMSEG; IN_NUMSEG];
+forall f m n.
+    (forall i. m <= i /\ i <= n ==> &0 <= f i /\ f i <= g i)
+    ==> iproduct (m..n) f <= iproduct (m..n) g by SIMP_TAC [IPRODUCT_LE; FINITE_NUMSEG; IN_NUMSEG];
 |miz}));;
 
 let IPRODUCT_EQ_1 = Miz3_inline.prove
  (`!f s. (!x:A. x IN s ==> (f(x) = &1)) ==> (iproduct s f = &1)`,
-  ("@binding:Library/products.ml:475:4:IPRODUCT_EQ_1:0", {miz|!(f:A->int) (s:A->bool).
-    (!(x:A).
-         (x:A) IN (s:A->bool)
-         ==> (f:A->int) (x:A) = (int_of_num:num->int)1)
-    ==> (iproduct:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int) =
-        (int_of_num:num->int)1 [1]
-proof
-  !(f:A->int) (s:A->bool).
-      (!(x:A).
-           (x:A) IN (s:A->bool)
-           ==> (f:A->int) (x:A) =
-               (neutral:(int->int->int)->int) (int_mul:int->int->int))
-      ==> (iterate:(int->int->int)->(A->bool)->(A->int)->int)
-          (int_mul:int->int->int)
-          (s:A->bool)
-          (f:A->int) =
-          (neutral:(int->int->int)->int) (int_mul:int->int->int) [2]
-    by SIMP_TAC [ITERATE_EQ_NEUTRAL; MONOIDAL_INT_MUL];
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [iproduct; GSYM NEUTRAL_INT_MUL]),2;
+  ("@binding:Library/products.ml:475:4:IPRODUCT_EQ_1:0", {miz|forall f s. (!(x :A). x IN s ==> f x = &1) ==> iproduct s f = &1 by (REWRITE_TAC [iproduct; GSYM NEUTRAL_INT_MUL] THEN SIMP_TAC [ITERATE_EQ_NEUTRAL; MONOIDAL_INT_MUL]);
 |miz}));;
 
 let IPRODUCT_EQ_1_NUMSEG = Miz3_inline.prove
  (`!f m n. (!i. m <= i /\ i <= n ==> (f(i) = &1)) ==> (iproduct(m..n) f = &1)`,
-  ("@binding:Library/products.ml:480:4:IPRODUCT_EQ_1_NUMSEG:0", {miz|!(f:num->int) (m:num) (n:num).
-    (!(i:num).
-         (m:num) <= (i:num) /\ (i:num) <= (n:num)
-         ==> (f:num->int) (i:num) = (int_of_num:num->int)1)
-    ==> (iproduct:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-        (f:num->int) =
-        (int_of_num:num->int)1 [1] by SIMP_TAC [IPRODUCT_EQ_1; IN_NUMSEG];
+  ("@binding:Library/products.ml:480:4:IPRODUCT_EQ_1_NUMSEG:0", {miz|forall f m n.
+    (forall i. m <= i /\ i <= n ==> f i = &1)
+    ==> iproduct (m..n) f = &1 by SIMP_TAC [IPRODUCT_EQ_1; IN_NUMSEG];
 |miz}));;
 
 let IPRODUCT_MUL_GEN = Miz3_inline.prove
@@ -4737,16 +2374,9 @@ qed by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient;
 let IPRODUCT_MUL_NUMSEG = Miz3_inline.prove
  (`!f g m n.
      iproduct(m..n) (\x. f x * g x) = iproduct(m..n) f * iproduct(m..n) g`,
-  ("@binding:Library/products.ml:497:4:IPRODUCT_MUL_NUMSEG:0", {miz|!(f:num->int) (g:num->int) (m:num) (n:num).
-    (iproduct:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-    (\(x:num).
-         (int_mul:int->int->int) ((f:num->int) (x:num))
-         ((g:num->int) (x:num))) =
-    (int_mul:int->int->int)
-    ((iproduct:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-    (f:num->int))
-    ((iproduct:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-    (g:num->int)) [1] by SIMP_TAC [IPRODUCT_MUL; FINITE_NUMSEG];
+  ("@binding:Library/products.ml:497:4:IPRODUCT_MUL_NUMSEG:0", {miz|forall f g m n.
+    iproduct (m..n) (\x. f x * g x) =
+    iproduct (m..n) f * iproduct (m..n) g by SIMP_TAC [IPRODUCT_MUL; FINITE_NUMSEG];
 |miz}));;
 
 let IPRODUCT_CONST = Miz3_inline.prove
@@ -4770,72 +2400,33 @@ qed by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient;
 
 let IPRODUCT_CONST_NUMSEG = Miz3_inline.prove
  (`!c m n. iproduct (m..n) (\x. c) = c pow ((n + 1) - m)`,
-  ("@binding:Library/products.ml:507:4:IPRODUCT_CONST_NUMSEG:0", {miz|!(c:int) (m:num) (n:num).
-    (iproduct:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-    (\(x:num). (c:int)) =
-    (int_pow:int->num->int) (c:int) (((n:num) + 1) - (m:num)) [1] by SIMP_TAC [IPRODUCT_CONST; CARD_NUMSEG; FINITE_NUMSEG];
+  ("@binding:Library/products.ml:507:4:IPRODUCT_CONST_NUMSEG:0", {miz|forall c m n. iproduct (m..n) (\x. c) = c pow ((n + 1) - m) by SIMP_TAC [IPRODUCT_CONST; CARD_NUMSEG; FINITE_NUMSEG];
 |miz}));;
 
 let IPRODUCT_CONST_NUMSEG_1 = Miz3_inline.prove
  (`!c n. iproduct(1..n) (\x. c) = c pow n`,
-  ("@binding:Library/products.ml:511:4:IPRODUCT_CONST_NUMSEG_1:0", {miz|!(c:int) (n:num).
-    (iproduct:(num->bool)->(num->int)->int) (1..(n:num))
-    (\(x:num). (c:int)) =
-    (int_pow:int->num->int) (c:int) (n:num) [1] by SIMP_TAC [IPRODUCT_CONST; CARD_NUMSEG_1; FINITE_NUMSEG];
+  ("@binding:Library/products.ml:511:4:IPRODUCT_CONST_NUMSEG_1:0", {miz|forall c n. iproduct (1..n) (\x. c) = c pow n by SIMP_TAC [IPRODUCT_CONST; CARD_NUMSEG_1; FINITE_NUMSEG];
 |miz}));;
 
 let IPRODUCT_NEG = Miz3_inline.prove
  (`!f s:A->bool.
      FINITE s
      ==> iproduct s (\i. --(f i)) = --(&1) pow (CARD s) * iproduct s f`,
-  ("@binding:Library/products.ml:515:4:IPRODUCT_NEG:0", {miz|!(f:A->int) (s:A->bool).
-    (FINITE:(A->bool)->bool) (s:A->bool)
-    ==> (iproduct:(A->bool)->(A->int)->int) (s:A->bool)
-        (\(i:A). (int_neg:int->int) ((f:A->int) (i:A))) =
-        (int_mul:int->int->int)
-        ((int_pow:int->num->int)
-         ((int_neg:int->int) ((int_of_num:num->int)1))
-        ((CARD:(A->bool)->num) (s:A->bool)))
-        ((iproduct:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int)) [1]
-proof
-  !(f:A->int) (s:A->bool).
-      (FINITE:(A->bool)->bool) (s:A->bool)
-      ==> (iproduct:(A->bool)->(A->int)->int) (s:A->bool)
-          (\(i:A). (int_neg:int->int) ((f:A->int) (i:A))) =
-          (iproduct:(A->bool)->(A->int)->int) (s:A->bool)
-          (\(x:A).
-               (int_mul:int->int->int)
-               ((int_neg:int->int) ((int_of_num:num->int)1))
-               ((f:A->int) (x:A))) [2]
-    by REWRITE_TAC [INT_MUL_LNEG; INT_MUL_LID];
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [GSYM IPRODUCT_CONST; GSYM IPRODUCT_MUL]),2;
+  ("@binding:Library/products.ml:515:4:IPRODUCT_NEG:0", {miz|!(f:A->int) s. (FINITE s ==> iproduct s (\i. --f i) = -- &1 pow CARD s * iproduct s f) by (SIMP_TAC [GSYM IPRODUCT_CONST; GSYM IPRODUCT_MUL] THEN REWRITE_TAC [INT_MUL_LNEG; INT_MUL_LID]);
 |miz}));;
 
 let IPRODUCT_NEG_NUMSEG = Miz3_inline.prove
  (`!f m n. iproduct(m..n) (\i. --(f i)) =
            --(&1) pow ((n + 1) - m) * iproduct(m..n) f`,
-  ("@binding:Library/products.ml:522:4:IPRODUCT_NEG_NUMSEG:0", {miz|!(f:num->int) (m:num) (n:num).
-    (iproduct:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-    (\(i:num). (int_neg:int->int) ((f:num->int) (i:num))) =
-    (int_mul:int->int->int)
-    ((int_pow:int->num->int)
-     ((int_neg:int->int) ((int_of_num:num->int)1))
-    (((n:num) + 1) - (m:num)))
-    ((iproduct:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-    (f:num->int)) [1] by SIMP_TAC [IPRODUCT_NEG; CARD_NUMSEG; FINITE_NUMSEG];
+  ("@binding:Library/products.ml:522:4:IPRODUCT_NEG_NUMSEG:0", {miz|forall f m n.
+    iproduct (m..n) (\i. --f i) =
+    -- &1 pow ((n + 1) - m) * iproduct (m..n) f by SIMP_TAC [IPRODUCT_NEG; CARD_NUMSEG; FINITE_NUMSEG];
 |miz}));;
 
 let IPRODUCT_NEG_NUMSEG_1 = Miz3_inline.prove
  (`!f n. iproduct(1..n) (\i. --(f i)) = --(&1) pow n * iproduct(1..n) f`,
-  ("@binding:Library/products.ml:527:4:IPRODUCT_NEG_NUMSEG_1:0", {miz|!(f:num->int) (n:num).
-    (iproduct:(num->bool)->(num->int)->int) (1..(n:num))
-    (\(i:num). (int_neg:int->int) ((f:num->int) (i:num))) =
-    (int_mul:int->int->int)
-    ((int_pow:int->num->int)
-     ((int_neg:int->int) ((int_of_num:num->int)1))
-    (n:num))
-    ((iproduct:(num->bool)->(num->int)->int) (1..(n:num)) (f:num->int)) [1] by REWRITE_TAC [IPRODUCT_NEG_NUMSEG; ADD_SUB];
+  ("@binding:Library/products.ml:527:4:IPRODUCT_NEG_NUMSEG_1:0", {miz|forall f n.
+    iproduct (1..n) (\i. --f i) = -- &1 pow n * iproduct (1..n) f by REWRITE_TAC [IPRODUCT_NEG_NUMSEG; ADD_SUB];
 |miz}));;
 
 let IPRODUCT_ONE = Miz3_inline.prove
@@ -4902,82 +2493,25 @@ let IPRODUCT_CLOSED = Miz3_inline.prove
  (`!P f:A->int s.
         P(&1) /\ (!x y. P x /\ P y ==> P(x * y)) /\ (!a. a IN s ==> P(f a))
         ==> P(iproduct s f)`,
-  ("@binding:Library/products.ml:549:4:IPRODUCT_CLOSED:0", {miz|!(P:int->bool) (f:A->int) (s:A->bool).
-    (P:int->bool) ((int_of_num:num->int)1) /\
-    (!(x:int) (y:int).
-         (P:int->bool) (x:int) /\ (P:int->bool) (y:int)
-         ==> (P:int->bool) ((int_mul:int->int->int) (x:int) (y:int))) /\
-    (!(a:A). (a:A) IN (s:A->bool) ==> (P:int->bool) ((f:A->int) (a:A)))
-    ==> (P:int->bool)
-        ((iproduct:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int)) [1]
+  ("@binding:Library/products.ml:549:4:IPRODUCT_CLOSED:0", {miz|!P (f:A->int) s. (P (&1) /\
+(forall x y. P x /\ P y ==> P (x * y)) /\
+(forall a. a IN s ==> P (f a))
+==> P (iproduct s f))
 proof
-  !(P:int->bool) (s:A->bool) (f:A->int).
-      (!(a:A).
-           (a:A) IN (s:A->bool) ==> (P:int->bool) ((f:A->int) (a:A)))
-      ==> (!(x:int) (y:int).
-               (P:int->bool) (x:int) /\ (P:int->bool) (y:int)
-               ==> (P:int->bool)
-                   ((int_mul:int->int->int) (x:int) (y:int)))
-      ==> (P:int->bool) ((int_of_num:num->int)1)
-      ==> (P:int->bool)
-          ((iproduct:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int)) [2]
-  proof
-    let P be int->bool;
-    let s be A->bool;
-    let f be A->int;
-    assume !(a:A).
-               (a:A) IN (s:A->bool)
-               ==> (P:int->bool) ((f:A->int) (a:A)) [3];
-    assume !(x:int) (y:int).
-               (P:int->bool) (x:int) /\ (P:int->bool) (y:int)
-               ==> (P:int->bool)
-                   ((int_mul:int->int->int) (x:int) (y:int)) [4];
-    assume (P:int->bool) ((int_of_num:num->int)1) [5];
-    ((P:int->bool)
-     ((neutral:(int->int->int)->int) (int_mul:int->int->int)) /\
-     (!(x:int) (y:int).
-          (P:int->bool) (x:int) /\ (P:int->bool) (y:int)
-          ==> (P:int->bool) ((int_mul:int->int->int) (x:int) (y:int)))
-     ==> (!(f:A->int) (s:A->bool).
-              (!(x:A).
-                   (x:A) IN (s:A->bool) /\
-                   ~((f:A->int) (x:A) =
-                     (neutral:(int->int->int)->int)
-                     (int_mul:int->int->int))
-                   ==> (P:int->bool) ((f:A->int) (x:A)))
-              ==> (P:int->bool)
-                  ((iterate:(int->int->int)->(A->bool)->(A->int)->int)
-                   (int_mul:int->int->int)
-                   (s:A->bool)
-                  (f:A->int))))
-    ==> (P:int->bool)
-        ((iproduct:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int)) [6]
-      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_SIMP_TAC [NEUTRAL_INT_MUL; GSYM iproduct]),5,4,3;
-    (!(P:int->bool).
-         (P:int->bool)
-         ((neutral:(int->int->int)->int) (int_mul:int->int->int)) /\
-         (!(x:int) (y:int).
-              (P:int->bool) (x:int) /\ (P:int->bool) (y:int)
-              ==> (P:int->bool)
-                  ((int_mul:int->int->int) (x:int) (y:int)))
-         ==> (!(f:A->int) (s:A->bool).
-                  (!(x:A).
-                       (x:A) IN (s:A->bool) /\
-                       ~((f:A->int) (x:A) =
-                         (neutral:(int->int->int)->int)
-                         (int_mul:int->int->int))
-                       ==> (P:int->bool) ((f:A->int) (x:A)))
-                  ==> (P:int->bool)
-                      ((iterate:(int->int->int)->(A->bool)->(A->int)->int)
-                       (int_mul:int->int->int)
-                       (s:A->bool)
-                      (f:A->int))))
-    ==> (P:int->bool)
-        ((iproduct:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int)) [7]
-      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "P:int->bool")))),5,4,3,6;
-  qed
-    by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MP_TAC (MATCH_MP ITERATE_CLOSED MONOIDAL_INT_MUL)),5,4,3,7;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+  let P be int->bool;
+  let f be A->int;
+  let s be A->bool;
+  assume P (&1) /\
+  (forall x y. P x /\ P y ==> P (x * y)) /\
+  (forall a. a IN s ==> P (f a)) [hyp];
+  (forall P.
+       P (neutral (*)) /\ (forall x y. P x /\ P y ==> P (x * y))
+       ==> (!(f :A->int).
+            forall s.
+                (forall x. x IN s /\ ~(f x = neutral (*)) ==> P (f x))
+                ==> P (iterate (*) s f)))
+  ==> P (iproduct s (f :A->int)) [sufficient] by (DISCH_THEN ((o) MP_TAC (SPEC `P:int->bool`)) THEN ASM_SIMP_TAC [NEUTRAL_INT_MUL; GSYM iproduct]), hyp;
+qed by MP_TAC (MATCH_MP ITERATE_CLOSED MONOIDAL_INT_MUL), hyp, sufficient;
 |miz}));;
 
 let IPRODUCT_RELATED = Miz3_inline.prove
@@ -4986,149 +2520,39 @@ let IPRODUCT_RELATED = Miz3_inline.prove
         (!m n m' n'. R m n /\ R m' n' ==> R (m * m') (n * n')) /\
         FINITE s /\ (!i. i IN s ==> R (f i) (g i))
         ==> R (iproduct s f) (iproduct s g)`,
-  ("@binding:Library/products.ml:557:4:IPRODUCT_RELATED:0", {miz|!(R:int->int->bool) (f:A->int) (g:A->int) (s:A->bool).
-    (R:int->int->bool) ((int_of_num:num->int)1)
-    ((int_of_num:num->int)1) /\
-    (!(m:int) (n:int) (m':int) (n':int).
-         (R:int->int->bool) (m:int) (n:int) /\
-         (R:int->int->bool) (m':int) (n':int)
-         ==> (R:int->int->bool)
-             ((int_mul:int->int->int) (m:int) (m':int))
-             ((int_mul:int->int->int) (n:int) (n':int))) /\
-    (FINITE:(A->bool)->bool) (s:A->bool) /\
-    (!(i:A).
-         (i:A) IN (s:A->bool)
-         ==> (R:int->int->bool) ((f:A->int) (i:A)) ((g:A->int) (i:A)))
-    ==> (R:int->int->bool)
-        ((iproduct:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int))
-        ((iproduct:(A->bool)->(A->int)->int) (s:A->bool) (g:A->int)) [1]
+  ("@binding:Library/products.ml:557:4:IPRODUCT_RELATED:0", {miz|!R (f:A->int) g s. (R (&1) (&1) /\
+(forall m n m' n'. R m n /\ R m' n' ==> R (m * m') (n * n')) /\
+FINITE s /\
+(forall i. i IN s ==> R (f i) (g i))
+==> R (iproduct s f) (iproduct s g))
 proof
-  !(R:int->int->bool).
-      (R:int->int->bool) ((int_of_num:num->int)1)
-      ((int_of_num:num->int)1)
-      ==> (!(m:int) (n:int).
-               (R:int->int->bool) (m:int) (n:int)
-               ==> (!(m':int) (n':int).
-                        (R:int->int->bool) (m':int) (n':int)
-                        ==> (R:int->int->bool)
-                            ((int_mul:int->int->int) (m:int) (m':int))
-                            ((int_mul:int->int->int) (n:int) (n':int))))
-      ==> (!(f:A->int) (g:A->int) (s:A->bool).
-               (FINITE:(A->bool)->bool) (s:A->bool)
-               ==> (!(i:A).
-                        (i:A) IN (s:A->bool)
-                        ==> (R:int->int->bool) ((f:A->int) (i:A))
-                            ((g:A->int) (i:A)))
-               ==> (R:int->int->bool)
-                   ((iproduct:(A->bool)->(A->int)->int) (s:A->bool)
-                   (f:A->int))
-                   ((iproduct:(A->bool)->(A->int)->int) (s:A->bool)
-                   (g:A->int))) [2]
+  forall R.
+      R (&1) (&1)
+      ==> (forall m n.
+               R m n ==> (forall m' n'. R m' n' ==> R (m * m') (n * n')))
+      ==> (forall f g (s :A->bool).
+               FINITE (s :A->bool)
+               ==> (forall i. i IN (s :A->bool) ==> R (f i) (g i))
+               ==> R (iproduct (s :A->bool) f) (iproduct (s :A->bool) g)) [sufficient]
   proof
     let R be int->int->bool;
-    (!(m:int) (n:int).
-         (R:int->int->bool) (m:int) (n:int)
-         ==> (!(m':int) (n':int).
-                  (R:int->int->bool) (m':int) (n':int)
-                  ==> (R:int->int->bool)
-                      ((int_mul:int->int->int) (m:int) (m':int))
-                      ((int_mul:int->int->int) (n:int) (n':int))))
-    ==> (R:int->int->bool) ((int_of_num:num->int)1)
-        ((int_of_num:num->int)1)
-    ==> (!(f:A->int) (g:A->int) (s:A->bool).
-             (FINITE:(A->bool)->bool) (s:A->bool)
-             ==> (!(i:A).
-                      (i:A) IN (s:A->bool)
-                      ==> (R:int->int->bool) ((f:A->int) (i:A))
-                          ((g:A->int) (i:A)))
-             ==> (R:int->int->bool)
-                 ((iproduct:(A->bool)->(A->int)->int) (s:A->bool)
-                 (f:A->int))
-                 ((iproduct:(A->bool)->(A->int)->int) (s:A->bool)
-                 (g:A->int))) [3]
-    proof
-      assume !(m:int) (n:int).
-                 (R:int->int->bool) (m:int) (n:int)
-                 ==> (!(m':int) (n':int).
-                          (R:int->int->bool) (m':int) (n':int)
-                          ==> (R:int->int->bool)
-                              ((int_mul:int->int->int) (m:int)
-                              (m':int))
-                              ((int_mul:int->int->int) (n:int)
-                              (n':int))) [4];
-      assume (R:int->int->bool) ((int_of_num:num->int)1)
-             ((int_of_num:num->int)1) [5];
-      ((!(x1:int) (y1:int) (x2:int) (y2:int).
-            (R:int->int->bool) (x1:int) (x2:int) /\
-            (R:int->int->bool) (y1:int) (y2:int)
-            ==> (R:int->int->bool)
-                ((int_mul:int->int->int) (x1:int) (y1:int))
-                ((int_mul:int->int->int) (x2:int) (y2:int)))
-       ==> (!(f:A->int) (g:A->int) (s:A->bool).
-                (FINITE:(A->bool)->bool) (s:A->bool) /\
-                (!(x:A).
-                     (x:A) IN (s:A->bool)
-                     ==> (R:int->int->bool) ((f:A->int) (x:A))
-                         ((g:A->int) (x:A)))
-                ==> (R:int->int->bool)
-                    ((iproduct:(A->bool)->(A->int)->int) (s:A->bool)
-                    (f:A->int))
-                    ((iproduct:(A->bool)->(A->int)->int) (s:A->bool)
-                    (g:A->int))))
-      ==> (!(f:A->int) (g:A->int) (s:A->bool).
-               (FINITE:(A->bool)->bool) (s:A->bool)
-               ==> (!(i:A).
-                        (i:A) IN (s:A->bool)
-                        ==> (R:int->int->bool) ((f:A->int) (i:A))
-                            ((g:A->int) (i:A)))
-               ==> (R:int->int->bool)
-                   ((iproduct:(A->bool)->(A->int)->int) (s:A->bool)
-                   (f:A->int))
-                   ((iproduct:(A->bool)->(A->int)->int) (s:A->bool)
-                   (g:A->int))) [6]
-        by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC []),5,4;
-      ((R:int->int->bool)
-       ((neutral:(int->int->int)->int) (int_mul:int->int->int))
-       ((neutral:(int->int->int)->int) (int_mul:int->int->int)) /\
-       (!(x1:int) (y1:int) (x2:int) (y2:int).
-            (R:int->int->bool) (x1:int) (x2:int) /\
-            (R:int->int->bool) (y1:int) (y2:int)
-            ==> (R:int->int->bool)
-                ((int_mul:int->int->int) (x1:int) (y1:int))
-                ((int_mul:int->int->int) (x2:int) (y2:int)))
-       ==> (!(f:A->int) (g:A->int) (s:A->bool).
-                (FINITE:(A->bool)->bool) (s:A->bool) /\
-                (!(x:A).
-                     (x:A) IN (s:A->bool)
-                     ==> (R:int->int->bool) ((f:A->int) (x:A))
-                         ((g:A->int) (x:A)))
-                ==> (R:int->int->bool)
-                    ((iterate:(int->int->int)->(A->bool)->(A->int)->int)
-                     (int_mul:int->int->int)
-                     (s:A->bool)
-                    (f:A->int))
-                    ((iterate:(int->int->int)->(A->bool)->(A->int)->int)
-                     (int_mul:int->int->int)
-                     (s:A->bool)
-                    (g:A->int))))
-      ==> (!(f:A->int) (g:A->int) (s:A->bool).
-               (FINITE:(A->bool)->bool) (s:A->bool)
-               ==> (!(i:A).
-                        (i:A) IN (s:A->bool)
-                        ==> (R:int->int->bool) ((f:A->int) (i:A))
-                            ((g:A->int) (i:A)))
-               ==> (R:int->int->bool)
-                   ((iproduct:(A->bool)->(A->int)->int) (s:A->bool)
-                   (f:A->int))
-                   ((iproduct:(A->bool)->(A->int)->int) (s:A->bool)
-                   (g:A->int))) [7]
-        by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [GSYM iproduct; NEUTRAL_INT_MUL]),5,4,6;
-    qed by MIZ3_HOL_BRANCHES [""; ""] 1 (MP_TAC
-  (ISPEC (parse_term "R:int->int->bool")
-     (MATCH_MP ITERATE_RELATED MONOIDAL_INT_MUL))),5,4,7;
-  qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT DISCH_TAC),3;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [IMP_CONJ; RIGHT_FORALL_IMP_THM]),2;
+    assume R (&1) (&1) [hyp];
+    assume forall m n. R m n ==> (forall m' n'. R m' n' ==> R (m * m') (n * n')) [hyp2];
+    (R (neutral (*)) (neutral (*)) /\
+     (forall x1 y1 x2 y2. R x1 x2 /\ R y1 y2 ==> R (x1 * y1) (x2 * y2))
+     ==> (forall f g (s :A->bool).
+              FINITE (s :A->bool) /\
+              (forall x. x IN (s :A->bool) ==> R (f x) (g x))
+              ==> R (iterate (*) (s :A->bool) f)
+                  (iterate (*) (s :A->bool) g)))
+    ==> (forall f g (s :A->bool).
+             FINITE (s :A->bool)
+             ==> (forall i. i IN (s :A->bool) ==> R (f i) (g i))
+             ==> R (iproduct (s :A->bool) f) (iproduct (s :A->bool) g)) [sufficient2] by (ASM_REWRITE_TAC [GSYM iproduct; NEUTRAL_INT_MUL] THEN ASM_MESON_TAC []), hyp, hyp2;
+  qed by MP_TAC
+    (ISPEC `R:int->int->bool`
+       (MATCH_MP ITERATE_RELATED MONOIDAL_INT_MUL)), hyp, hyp2, sufficient2;
+qed by REWRITE_TAC [IMP_CONJ; RIGHT_FORALL_IMP_THM], sufficient;
 |miz}));;
 
 let IPRODUCT_CLOSED_NONEMPTY = Miz3_inline.prove
@@ -5136,79 +2560,27 @@ let IPRODUCT_CLOSED_NONEMPTY = Miz3_inline.prove
         FINITE s /\ ~(s = {}) /\
         (!x y. P x /\ P y ==> P(x * y)) /\ (!a. a IN s ==> P(f a))
         ==> P(iproduct s f)`,
-  ("@binding:Library/products.ml:569:4:IPRODUCT_CLOSED_NONEMPTY:0", {miz|!(P:int->bool) (f:A->int) (s:A->bool).
-    (FINITE:(A->bool)->bool) (s:A->bool) /\
-    ~((s:A->bool) = {}) /\
-    (!(x:int) (y:int).
-         (P:int->bool) (x:int) /\ (P:int->bool) (y:int)
-         ==> (P:int->bool) ((int_mul:int->int->int) (x:int) (y:int))) /\
-    (!(a:A). (a:A) IN (s:A->bool) ==> (P:int->bool) ((f:A->int) (a:A)))
-    ==> (P:int->bool)
-        ((iproduct:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int)) [1]
+  ("@binding:Library/products.ml:569:4:IPRODUCT_CLOSED_NONEMPTY:0", {miz|!P (f:A->int) s. (FINITE s /\
+~(s = {}) /\
+(forall x y. P x /\ P y ==> P (x * y)) /\
+(forall a. a IN s ==> P (f a))
+==> P (iproduct s f))
 proof
-  !(P:int->bool) (s:A->bool) (f:A->int).
-      (!(a:A).
-           (a:A) IN (s:A->bool) ==> (P:int->bool) ((f:A->int) (a:A)))
-      ==> (!(x:int) (y:int).
-               (P:int->bool) (x:int) /\ (P:int->bool) (y:int)
-               ==> (P:int->bool)
-                   ((int_mul:int->int->int) (x:int) (y:int)))
-      ==> ~((s:A->bool) = {})
-      ==> (FINITE:(A->bool)->bool) (s:A->bool)
-      ==> (P:int->bool)
-          ((iproduct:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int)) [2]
-  proof
-    let P be int->bool;
-    let s be A->bool;
-    let f be A->int;
-    assume !(a:A).
-               (a:A) IN (s:A->bool)
-               ==> (P:int->bool) ((f:A->int) (a:A)) [3];
-    assume !(x:int) (y:int).
-               (P:int->bool) (x:int) /\ (P:int->bool) (y:int)
-               ==> (P:int->bool)
-                   ((int_mul:int->int->int) (x:int) (y:int)) [4];
-    assume ~((s:A->bool) = {}) [5];
-    assume (FINITE:(A->bool)->bool) (s:A->bool) [6];
-    ((!(x:int) (y:int).
-          (P:int->bool) (x:int) /\ (P:int->bool) (y:int)
-          ==> (P:int->bool) ((int_mul:int->int->int) (x:int) (y:int)))
-     ==> (!(f:A->int) (s:A->bool).
-              (FINITE:(A->bool)->bool) (s:A->bool) /\
-              ~((s:A->bool) = {}) /\
-              (!(x:A).
-                   (x:A) IN (s:A->bool)
-                   ==> (P:int->bool) ((f:A->int) (x:A)))
-              ==> (P:int->bool)
-                  ((iterate:(int->int->int)->(A->bool)->(A->int)->int)
-                   (int_mul:int->int->int)
-                   (s:A->bool)
-                  (f:A->int))))
-    ==> (P:int->bool)
-        ((iproduct:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int)) [7]
-      by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_SIMP_TAC [NEUTRAL_INT_MUL; GSYM iproduct]),6,5,4,3;
-    (!(P:int->bool).
-         (!(x:int) (y:int).
-              (P:int->bool) (x:int) /\ (P:int->bool) (y:int)
-              ==> (P:int->bool)
-                  ((int_mul:int->int->int) (x:int) (y:int)))
-         ==> (!(f:A->int) (s:A->bool).
-                  (FINITE:(A->bool)->bool) (s:A->bool) /\
-                  ~((s:A->bool) = {}) /\
-                  (!(x:A).
-                       (x:A) IN (s:A->bool)
-                       ==> (P:int->bool) ((f:A->int) (x:A)))
-                  ==> (P:int->bool)
-                      ((iterate:(int->int->int)->(A->bool)->(A->int)->int)
-                       (int_mul:int->int->int)
-                       (s:A->bool)
-                      (f:A->int))))
-    ==> (P:int->bool)
-        ((iproduct:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int)) [8]
-      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "P:int->bool")))),6,5,4,3,7;
-  qed
-    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MP_TAC (MATCH_MP ITERATE_CLOSED_NONEMPTY MONOIDAL_INT_MUL)),6,5,4,3,8;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+  let P be int->bool;
+  let f be A->int;
+  let s be A->bool;
+  assume FINITE s /\
+  ~(s = {}) /\
+  (forall x y. P x /\ P y ==> P (x * y)) /\
+  (forall a. a IN s ==> P (f a)) [hyp];
+  (forall P.
+       (forall x y. P x /\ P y ==> P (x * y))
+       ==> (!(f :A->int).
+            forall s.
+                FINITE s /\ ~(s = {}) /\ (forall x. x IN s ==> P (f x))
+                ==> P (iterate (*) s f)))
+  ==> P (iproduct s (f :A->int)) [sufficient] by (DISCH_THEN ((o) MP_TAC (SPEC `P:int->bool`)) THEN ASM_SIMP_TAC [NEUTRAL_INT_MUL; GSYM iproduct]), hyp;
+qed by MP_TAC (MATCH_MP ITERATE_CLOSED_NONEMPTY MONOIDAL_INT_MUL), hyp, sufficient;
 |miz}));;
 
 let IPRODUCT_RELATED_NONEMPTY = Miz3_inline.prove
@@ -5216,404 +2588,116 @@ let IPRODUCT_RELATED_NONEMPTY = Miz3_inline.prove
         (!m n m' n'. R m n /\ R m' n' ==> R (m * m') (n * n')) /\
         FINITE s /\ ~(s = {}) /\ (!i. i IN s ==> R (f i) (g i))
         ==> R (iproduct s f) (iproduct s g)`,
-  ("@binding:Library/products.ml:579:4:IPRODUCT_RELATED_NONEMPTY:0", {miz|!(R:int->int->bool) (f:A->int) (g:A->int) (s:A->bool).
-    (!(m:int) (n:int) (m':int) (n':int).
-         (R:int->int->bool) (m:int) (n:int) /\
-         (R:int->int->bool) (m':int) (n':int)
-         ==> (R:int->int->bool)
-             ((int_mul:int->int->int) (m:int) (m':int))
-             ((int_mul:int->int->int) (n:int) (n':int))) /\
-    (FINITE:(A->bool)->bool) (s:A->bool) /\
-    ~((s:A->bool) = {}) /\
-    (!(i:A).
-         (i:A) IN (s:A->bool)
-         ==> (R:int->int->bool) ((f:A->int) (i:A)) ((g:A->int) (i:A)))
-    ==> (R:int->int->bool)
-        ((iproduct:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int))
-        ((iproduct:(A->bool)->(A->int)->int) (s:A->bool) (g:A->int)) [1]
+  ("@binding:Library/products.ml:579:4:IPRODUCT_RELATED_NONEMPTY:0", {miz|!R (f:A->int) g s. ((forall m n m' n'. R m n /\ R m' n' ==> R (m * m') (n * n')) /\
+FINITE s /\
+~(s = {}) /\
+(forall i. i IN s ==> R (f i) (g i))
+==> R (iproduct s f) (iproduct s g))
 proof
-  !(R:int->int->bool).
-      (!(m:int) (n:int).
-           (R:int->int->bool) (m:int) (n:int)
-           ==> (!(m':int) (n':int).
-                    (R:int->int->bool) (m':int) (n':int)
-                    ==> (R:int->int->bool)
-                        ((int_mul:int->int->int) (m:int) (m':int))
-                        ((int_mul:int->int->int) (n:int) (n':int))))
-      ==> (!(f:A->int) (g:A->int) (s:A->bool).
-               (FINITE:(A->bool)->bool) (s:A->bool)
-               ==> ~((s:A->bool) = {})
-               ==> (!(i:A).
-                        (i:A) IN (s:A->bool)
-                        ==> (R:int->int->bool) ((f:A->int) (i:A))
-                            ((g:A->int) (i:A)))
-               ==> (R:int->int->bool)
-                   ((iproduct:(A->bool)->(A->int)->int) (s:A->bool)
-                   (f:A->int))
-                   ((iproduct:(A->bool)->(A->int)->int) (s:A->bool)
-                   (g:A->int))) [2]
+  forall R.
+      (forall m n.
+           R m n ==> (forall m' n'. R m' n' ==> R (m * m') (n * n')))
+      ==> (forall f g (s :A->bool).
+               FINITE (s :A->bool)
+               ==> ~((s :A->bool) = {})
+               ==> (forall i. i IN (s :A->bool) ==> R (f i) (g i))
+               ==> R (iproduct (s :A->bool) f) (iproduct (s :A->bool) g)) [sufficient]
   proof
     let R be int->int->bool;
-    (!(m:int) (n:int).
-         (R:int->int->bool) (m:int) (n:int)
-         ==> (!(m':int) (n':int).
-                  (R:int->int->bool) (m':int) (n':int)
-                  ==> (R:int->int->bool)
-                      ((int_mul:int->int->int) (m:int) (m':int))
-                      ((int_mul:int->int->int) (n:int) (n':int))))
-    ==> (!(f:A->int) (g:A->int) (s:A->bool).
-             (FINITE:(A->bool)->bool) (s:A->bool)
-             ==> ~((s:A->bool) = {})
-             ==> (!(i:A).
-                      (i:A) IN (s:A->bool)
-                      ==> (R:int->int->bool) ((f:A->int) (i:A))
-                          ((g:A->int) (i:A)))
-             ==> (R:int->int->bool)
-                 ((iproduct:(A->bool)->(A->int)->int) (s:A->bool)
-                 (f:A->int))
-                 ((iproduct:(A->bool)->(A->int)->int) (s:A->bool)
-                 (g:A->int))) [3]
-    proof
-      assume !(m:int) (n:int).
-                 (R:int->int->bool) (m:int) (n:int)
-                 ==> (!(m':int) (n':int).
-                          (R:int->int->bool) (m':int) (n':int)
-                          ==> (R:int->int->bool)
-                              ((int_mul:int->int->int) (m:int)
-                              (m':int))
-                              ((int_mul:int->int->int) (n:int)
-                              (n':int))) [4];
-      ((!(x1:int) (y1:int) (x2:int) (y2:int).
-            (R:int->int->bool) (x1:int) (x2:int) /\
-            (R:int->int->bool) (y1:int) (y2:int)
-            ==> (R:int->int->bool)
-                ((int_mul:int->int->int) (x1:int) (y1:int))
-                ((int_mul:int->int->int) (x2:int) (y2:int)))
-       ==> (!(f:A->int) (g:A->int) (s:A->bool).
-                (FINITE:(A->bool)->bool) (s:A->bool) /\
-                ~((s:A->bool) = {}) /\
-                (!(x:A).
-                     (x:A) IN (s:A->bool)
-                     ==> (R:int->int->bool) ((f:A->int) (x:A))
-                         ((g:A->int) (x:A)))
-                ==> (R:int->int->bool)
-                    ((iproduct:(A->bool)->(A->int)->int) (s:A->bool)
-                    (f:A->int))
-                    ((iproduct:(A->bool)->(A->int)->int) (s:A->bool)
-                    (g:A->int))))
-      ==> (!(f:A->int) (g:A->int) (s:A->bool).
-               (FINITE:(A->bool)->bool) (s:A->bool)
-               ==> ~((s:A->bool) = {})
-               ==> (!(i:A).
-                        (i:A) IN (s:A->bool)
-                        ==> (R:int->int->bool) ((f:A->int) (i:A))
-                            ((g:A->int) (i:A)))
-               ==> (R:int->int->bool)
-                   ((iproduct:(A->bool)->(A->int)->int) (s:A->bool)
-                   (f:A->int))
-                   ((iproduct:(A->bool)->(A->int)->int) (s:A->bool)
-                   (g:A->int))) [5]
-        by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC []),4;
-      ((!(x1:int) (y1:int) (x2:int) (y2:int).
-            (R:int->int->bool) (x1:int) (x2:int) /\
-            (R:int->int->bool) (y1:int) (y2:int)
-            ==> (R:int->int->bool)
-                ((int_mul:int->int->int) (x1:int) (y1:int))
-                ((int_mul:int->int->int) (x2:int) (y2:int)))
-       ==> (!(f:A->int) (g:A->int) (s:A->bool).
-                (FINITE:(A->bool)->bool) (s:A->bool) /\
-                ~((s:A->bool) = {}) /\
-                (!(x:A).
-                     (x:A) IN (s:A->bool)
-                     ==> (R:int->int->bool) ((f:A->int) (x:A))
-                         ((g:A->int) (x:A)))
-                ==> (R:int->int->bool)
-                    ((iterate:(int->int->int)->(A->bool)->(A->int)->int)
-                     (int_mul:int->int->int)
-                     (s:A->bool)
-                    (f:A->int))
-                    ((iterate:(int->int->int)->(A->bool)->(A->int)->int)
-                     (int_mul:int->int->int)
-                     (s:A->bool)
-                    (g:A->int))))
-      ==> (!(f:A->int) (g:A->int) (s:A->bool).
-               (FINITE:(A->bool)->bool) (s:A->bool)
-               ==> ~((s:A->bool) = {})
-               ==> (!(i:A).
-                        (i:A) IN (s:A->bool)
-                        ==> (R:int->int->bool) ((f:A->int) (i:A))
-                            ((g:A->int) (i:A)))
-               ==> (R:int->int->bool)
-                   ((iproduct:(A->bool)->(A->int)->int) (s:A->bool)
-                   (f:A->int))
-                   ((iproduct:(A->bool)->(A->int)->int) (s:A->bool)
-                   (g:A->int))) [6]
-        by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [GSYM iproduct; NEUTRAL_INT_MUL]),4,5;
-    qed by MIZ3_HOL_BRANCHES [""] 1 (MP_TAC
-  (ISPEC (parse_term "R:int->int->bool")
-     (MATCH_MP ITERATE_RELATED_NONEMPTY MONOIDAL_INT_MUL))),4,6;
-  qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT DISCH_TAC),3;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [IMP_CONJ; RIGHT_FORALL_IMP_THM]),2;
+    assume forall m n. R m n ==> (forall m' n'. R m' n' ==> R (m * m') (n * n')) [hyp];
+    ((forall x1 y1 x2 y2. R x1 x2 /\ R y1 y2 ==> R (x1 * y1) (x2 * y2))
+     ==> (forall f g (s :A->bool).
+              FINITE (s :A->bool) /\
+              ~((s :A->bool) = {}) /\
+              (forall x. x IN (s :A->bool) ==> R (f x) (g x))
+              ==> R (iterate (*) (s :A->bool) f)
+                  (iterate (*) (s :A->bool) g)))
+    ==> (forall f g (s :A->bool).
+             FINITE (s :A->bool)
+             ==> ~((s :A->bool) = {})
+             ==> (forall i. i IN (s :A->bool) ==> R (f i) (g i))
+             ==> R (iproduct (s :A->bool) f) (iproduct (s :A->bool) g)) [sufficient2] by (ASM_REWRITE_TAC [GSYM iproduct; NEUTRAL_INT_MUL] THEN ASM_MESON_TAC []), hyp;
+  qed by MP_TAC
+    (ISPEC `R:int->int->bool`
+       (MATCH_MP ITERATE_RELATED_NONEMPTY MONOIDAL_INT_MUL)), hyp, sufficient2;
+qed by REWRITE_TAC [IMP_CONJ; RIGHT_FORALL_IMP_THM], sufficient;
 |miz}));;
 
 let IPRODUCT_CLAUSES_LEFT = Miz3_inline.prove
  (`!f m n. m <= n ==> iproduct(m..n) f = f(m) * iproduct(m+1..n) f`,
-  ("@binding:Library/products.ml:590:4:IPRODUCT_CLAUSES_LEFT:0", {miz|!(f:num->int) (m:num) (n:num).
-    (m:num) <= (n:num)
-    ==> (iproduct:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-        (f:num->int) =
-        (int_mul:int->int->int) ((f:num->int) (m:num))
-        ((iproduct:(num->bool)->(num->int)->int) ((m:num) + 1..(n:num))
-        (f:num->int)) [1]
-proof
-  !(f:num->int) (m:num) (n:num).
-      (m:num) <= (n:num)
-      ==> (if (m:num) + 1 <= (m:num)
-           then (iproduct:(num->bool)->(num->int)->int)
-                ((m:num) + 1..(n:num))
-                (f:num->int)
-           else (int_mul:int->int->int) ((f:num->int) (m:num))
-                ((iproduct:(num->bool)->(num->int)->int)
-                 ((m:num) + 1..(n:num))
-                (f:num->int))) =
-          (int_mul:int->int->int) ((f:num->int) (m:num))
-          ((iproduct:(num->bool)->(num->int)->int)
-           ((m:num) + 1..(n:num))
-          (f:num->int)) [2] by ARITH_TAC;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [GSYM NUMSEG_LREC; IPRODUCT_CLAUSES; FINITE_NUMSEG; IN_NUMSEG]),2;
+  ("@binding:Library/products.ml:590:4:IPRODUCT_CLAUSES_LEFT:0", {miz|forall f m n.
+    m <= n ==> iproduct (m..n) f = f m * iproduct (m + 1..n) f by (SIMP_TAC [GSYM NUMSEG_LREC; IPRODUCT_CLAUSES; FINITE_NUMSEG; IN_NUMSEG] THEN ARITH_TAC);
 |miz}));;
 
 let IPRODUCT_CLAUSES_RIGHT = Miz3_inline.prove
  (`!f m n. 0 < n /\ m <= n ==> iproduct(m..n) f = iproduct(m..n-1) f * f(n)`,
-  ("@binding:Library/products.ml:595:4:IPRODUCT_CLAUSES_RIGHT:0", {miz|!(f:num->int) (m:num) (n:num).
-    0 < (n:num) /\ (m:num) <= (n:num)
-    ==> (iproduct:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-        (f:num->int) =
-        (int_mul:int->int->int)
-        ((iproduct:(num->bool)->(num->int)->int) ((m:num)..(n:num) - 1)
-        (f:num->int))
-        ((f:num->int) (n:num)) [1]
+  ("@binding:Library/products.ml:595:4:IPRODUCT_CLAUSES_RIGHT:0", {miz|forall f m n.
+    0 < n /\ m <= n ==> iproduct (m..n) f = iproduct (m..n - 1) f * f n
 proof
   let f be num->int;
-  !(m:num) (n:num).
-      0 < (n:num) /\ (m:num) <= (n:num)
-      ==> (iproduct:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-          (f:num->int) =
-          (int_mul:int->int->int)
-          ((iproduct:(num->bool)->(num->int)->int)
-           ((m:num)..(n:num) - 1)
-          (f:num->int))
-          ((f:num->int) (n:num)) [2]
-  proof
-    let m be num;
-    0 < 0 /\ (m:num) <= 0
-    ==> (iproduct:(num->bool)->(num->int)->int) ((m:num)..0)
-        (f:num->int) =
-        (int_mul:int->int->int)
-        ((iproduct:(num->bool)->(num->int)->int) ((m:num)..0 - 1)
-        (f:num->int))
-        ((f:num->int) 0) [3]
-      by SIMP_TAC [LT_REFL; IPRODUCT_CLAUSES_NUMSEG; SUC_SUB1];
-    !(n:num).
-        (0 < (n:num) /\ (m:num) <= (n:num)
-         ==> (iproduct:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-             (f:num->int) =
-             (int_mul:int->int->int)
-             ((iproduct:(num->bool)->(num->int)->int)
-              ((m:num)..(n:num) - 1)
-             (f:num->int))
-             ((f:num->int) (n:num)))
-        ==> 0 < (SUC:num->num) (n:num) /\
-            (m:num) <= (SUC:num->num) (n:num)
-        ==> (iproduct:(num->bool)->(num->int)->int)
-            ((m:num)..(SUC:num->num) (n:num))
-            (f:num->int) =
-            (int_mul:int->int->int)
-            ((iproduct:(num->bool)->(num->int)->int)
-             ((m:num)..(SUC:num->num) (n:num) - 1)
-            (f:num->int))
-            ((f:num->int) ((SUC:num->num) (n:num))) [4]
-    proof
-      let n be num;
-      assume 0 < (n:num) /\ (m:num) <= (n:num)
-             ==> (iproduct:(num->bool)->(num->int)->int)
-                 ((m:num)..(n:num))
-                 (f:num->int) =
-                 (int_mul:int->int->int)
-                 ((iproduct:(num->bool)->(num->int)->int)
-                  ((m:num)..(n:num) - 1)
-                 (f:num->int))
-                 ((f:num->int) (n:num)) [5];
-    qed
-      by MIZ3_HOL_CONTEXT [""] (SIMP_TAC [LT_REFL; IPRODUCT_CLAUSES_NUMSEG; SUC_SUB1]),5;
-  qed by MIZ3_HOL_BRANCHES [] 2 (INDUCT_TAC),3,4;
-qed by MIZ3_HOL_BRANCHES [] 1 (GEN_TAC),2;
+  let m be num;
+  0 < 0 /\ m <= 0 ==> iproduct (m..0) f = iproduct (m..0 - 1) f * f 0 [base] by SIMP_TAC [LT_REFL; IPRODUCT_CLAUSES_NUMSEG; SUC_SUB1];
+  now [step]
+    let n be num;
+    thus 0 < SUC n /\ m <= SUC n
+    ==> iproduct (m..SUC n) f = iproduct (m..SUC n - 1) f * f (SUC n) by SIMP_TAC [LT_REFL; IPRODUCT_CLAUSES_NUMSEG; SUC_SUB1];
+  end;
+qed by INDUCT_TAC, base, step;
 |miz}));;
 
 let INT_OF_NUM_NPRODUCT = Miz3_inline.prove
  (`!f:A->num s. FINITE s ==> &(nproduct s f) = iproduct s (\x. &(f x))`,
-  ("@binding:Library/products.ml:600:4:INT_OF_NUM_NPRODUCT:0", {miz|!(f:A->num) (s:A->bool).
-    (FINITE:(A->bool)->bool) (s:A->bool)
-    ==> (int_of_num:num->int)((nproduct:(A->bool)->(A->num)->num)
-                              (s:A->bool)
-                             (f:A->num)) =
-        (iproduct:(A->bool)->(A->int)->int) (s:A->bool)
-        (\(x:A). (int_of_num:num->int)((f:A->num) (x:A))) [1]
+  ("@binding:Library/products.ml:600:4:INT_OF_NUM_NPRODUCT:0", {miz|!(f:A->num) s. (FINITE s ==> &(nproduct s f) = iproduct s (\x. &(f x)))
 proof
   let f be A->num;
-  (int_of_num:num->int)((nproduct:(A->bool)->(A->num)->num) {}
-                       (f:A->num)) =
-  (iproduct:(A->bool)->(A->int)->int) {}
-  (\(x:A). (int_of_num:num->int)((f:A->num) (x:A))) /\
-  (!(x:A) (s:A->bool).
-       (int_of_num:num->int)((nproduct:(A->bool)->(A->num)->num)
-                             (s:A->bool)
-                            (f:A->num)) =
-       (iproduct:(A->bool)->(A->int)->int) (s:A->bool)
-       (\(x:A). (int_of_num:num->int)((f:A->num) (x:A))) /\
-       ~((x:A) IN (s:A->bool)) /\
-       (FINITE:(A->bool)->bool) (s:A->bool)
-       ==> (int_of_num:num->int)((nproduct:(A->bool)->(A->num)->num)
-                                 ((x:A) INSERT (s:A->bool))
-                                (f:A->num)) =
-           (iproduct:(A->bool)->(A->int)->int)
-           ((x:A) INSERT (s:A->bool))
-           (\(x:A). (int_of_num:num->int)((f:A->num) (x:A)))) [2]
-    by SIMP_TAC [IPRODUCT_CLAUSES; NPRODUCT_CLAUSES; GSYM INT_OF_NUM_MUL];
-qed by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC FINITE_INDUCT_STRONG),2;
+  &(nproduct {} f) = iproduct {} (\x. &(f x)) /\
+  (forall x s.
+       &(nproduct s f) = iproduct s (\x. &(f x)) /\ ~(x IN s) /\ FINITE s
+       ==> &(nproduct (x INSERT s) f) =
+           iproduct (x INSERT s) (\x. &(f x))) [sufficient] by SIMP_TAC [IPRODUCT_CLAUSES; NPRODUCT_CLAUSES; GSYM INT_OF_NUM_MUL];
+qed by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient;
 |miz}));;
 
 let IPRODUCT_SUPERSET = Miz3_inline.prove
  (`!f:A->int u v.
         u SUBSET v /\ (!x. x IN v /\ ~(x IN u) ==> f(x) = &1)
         ==> iproduct v f = iproduct u f`,
-  ("@binding:Library/products.ml:605:4:IPRODUCT_SUPERSET:0", {miz|!(f:A->int) (u:A->bool) (v:A->bool).
-    (u:A->bool) SUBSET (v:A->bool) /\
-    (!(x:A).
-         (x:A) IN (v:A->bool) /\ ~((x:A) IN (u:A->bool))
-         ==> (f:A->int) (x:A) = (int_of_num:num->int)1)
-    ==> (iproduct:(A->bool)->(A->int)->int) (v:A->bool) (f:A->int) =
-        (iproduct:(A->bool)->(A->int)->int) (u:A->bool) (f:A->int) [1] by SIMP_TAC [iproduct; GSYM NEUTRAL_INT_MUL; ITERATE_SUPERSET; MONOIDAL_INT_MUL];
+  ("@binding:Library/products.ml:605:4:IPRODUCT_SUPERSET:0", {miz|!(f:A->int) u v. (u SUBSET v /\ (forall x. x IN v /\ ~(x IN u) ==> f x = &1)
+==> iproduct v f = iproduct u f) by SIMP_TAC [iproduct; GSYM NEUTRAL_INT_MUL; ITERATE_SUPERSET; MONOIDAL_INT_MUL];
 |miz}));;
 
 let IPRODUCT_UNIV = Miz3_inline.prove
  (`!f:A->int s.
         support ( * ) f (:A) SUBSET s ==> iproduct s f = iproduct (:A) f`,
-  ("@binding:Library/products.ml:612:4:IPRODUCT_UNIV:0", {miz|!(f:A->int) (s:A->bool).
-    (support:(int->int->int)->(A->int)->(A->bool)->A->bool)
-    (int_mul:int->int->int)
-    (f:A->int)
-    (:A) SUBSET
-    (s:A->bool)
-    ==> (iproduct:(A->bool)->(A->int)->int) (s:A->bool) (f:A->int) =
-        (iproduct:(A->bool)->(A->int)->int) (:A) (f:A->int) [1]
+  ("@binding:Library/products.ml:612:4:IPRODUCT_UNIV:0", {miz|!f s. (support (*) f (:A) SUBSET s ==> iproduct s f = iproduct (:A) f)
 proof
-  (monoidal:(int->int->int)->bool) (int_mul:int->int->int) [2]
-    by REWRITE_TAC [MONOIDAL_INT_MUL];
-  !(f:A->int) (s:A->bool).
-      (support:(int->int->int)->(A->int)->(A->bool)->A->bool)
-      (int_mul:int->int->int)
-      (f:A->int)
-      (:A) SUBSET
-      (s:A->bool)
-      ==> (iterate:(int->int->int)->(A->bool)->(A->int)->int)
-          (int_mul:int->int->int)
-          (s:A->bool)
-          (f:A->int) =
-          (iterate:(int->int->int)->(A->bool)->(A->int)->int)
-          (int_mul:int->int->int)
-          (:A)
-          (f:A->int) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC ITERATE_UNIV),2;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [iproduct]),3;
+  (monoidal :(int->int->int)->bool) (*) [sufficient2] by REWRITE_TAC [MONOIDAL_INT_MUL];
+  (!(f :A->int).
+   forall s.
+       support (*) f (:A) SUBSET s
+       ==> iterate (*) s f = iterate (*) (:A) f) [sufficient] by MATCH_MP_TAC ITERATE_UNIV, sufficient2;
+qed by REWRITE_TAC [iproduct], sufficient;
 |miz}));;
 
 let IPRODUCT_PAIR = Miz3_inline.prove
  (`!f m n. iproduct(2*m..2*n+1) f = iproduct(m..n) (\i. f(2*i) * f(2*i+1))`,
-  ("@binding:Library/products.ml:618:4:IPRODUCT_PAIR:0", {miz|!(f:num->int) (m:num) (n:num).
-    (iproduct:(num->bool)->(num->int)->int)
-    (2 * (m:num)..2 * (n:num) + 1)
-    (f:num->int) =
-    (iproduct:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-    (\(i:num).
-         (int_mul:int->int->int) ((f:num->int) (2 * (i:num)))
-         ((f:num->int) (2 * (i:num) + 1))) [1]
-proof
-  (!(f:num->int) (m:num) (n:num).
-       (iterate:(int->int->int)->(num->bool)->(num->int)->int)
-       (int_mul:int->int->int)
-       (2 * (m:num)..2 * (n:num) + 1)
-       (f:num->int) =
-       (iterate:(int->int->int)->(num->bool)->(num->int)->int)
-       (int_mul:int->int->int)
-       ((m:num)..(n:num))
-       (\(i:num).
-            (int_mul:int->int->int) ((f:num->int) (2 * (i:num)))
-            ((f:num->int) (2 * (i:num) + 1))))
-  ==> (!(f:num->int) (m:num) (n:num).
-           (iproduct:(num->bool)->(num->int)->int)
-           (2 * (m:num)..2 * (n:num) + 1)
-           (f:num->int) =
-           (iproduct:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-           (\(i:num).
-                (int_mul:int->int->int) ((f:num->int) (2 * (i:num)))
-                ((f:num->int) (2 * (i:num) + 1)))) [2]
-    by REWRITE_TAC [iproduct; NEUTRAL_INT_MUL];
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (MP_TAC (MATCH_MP ITERATE_PAIR MONOIDAL_INT_MUL)),2;
+  ("@binding:Library/products.ml:618:4:IPRODUCT_PAIR:0", {miz|forall f m n.
+    iproduct (2 * m..2 * n + 1) f =
+    iproduct (m..n) (\i. f (2 * i) * f (2 * i + 1)) by (MP_TAC (MATCH_MP ITERATE_PAIR MONOIDAL_INT_MUL) THEN REWRITE_TAC [iproduct; NEUTRAL_INT_MUL]);
 |miz}));;
 
 let IPRODUCT_REFLECT = Miz3_inline.prove
  (`!x m n. iproduct(m..n) x =
            if n < m then &1 else iproduct(0..n-m) (\i. x(n - i))`,
-  ("@binding:Library/products.ml:623:4:IPRODUCT_REFLECT:0", {miz|!(x:num->int) (m:num) (n:num).
-    (iproduct:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-    (x:num->int) =
-    (if (n:num) < (m:num)
-     then (int_of_num:num->int)1
-     else (iproduct:(num->bool)->(num->int)->int)
-          (0..(n:num) - (m:num))
-          (\(i:num). (x:num->int) ((n:num) - (i:num)))) [1]
+  ("@binding:Library/products.ml:623:4:IPRODUCT_REFLECT:0", {miz|forall x m n.
+    iproduct (m..n) x =
+    (if n < m then &1 else iproduct (0..n - m) (\i. x (n - i)))
 proof
-  !(m:num) (n:num) (x:num->int).
-      (iproduct:(num->bool)->(num->int)->int) ((m:num)..(n:num))
-      (x:num->int) =
-      (if (n:num) < (m:num)
-       then (int_of_num:num->int)1
-       else (iproduct:(num->bool)->(num->int)->int)
-            (0..(n:num) - (m:num))
-            (\(i:num). (x:num->int) ((n:num) - (i:num)))) [2]
-  proof
-    let m n be num;
-    let x be num->int;
-    (if (n:num) < (m:num)
-     then (neutral:(int->int->int)->int) (int_mul:int->int->int)
-     else (iterate:(int->int->int)->(num->bool)->(num->int)->int)
-      (int_mul:int->int->int)
-      (0..(n:num) - (m:num))
-      (\(i:num). (x:num->int) ((n:num) - (i:num)))) =
-    (if (n:num) < (m:num)
-     then (int_of_num:num->int)1
-     else (iterate:(int->int->int)->(num->bool)->(num->int)->int)
-      (int_mul:int->int->int)
-      (0..(n:num) - (m:num))
-      (\(i:num). (x:num->int) ((n:num) - (i:num)))) [3]
-      by REWRITE_TAC [NEUTRAL_INT_MUL];
-    (iterate:(int->int->int)->(num->bool)->(num->int)->int)
-    (int_mul:int->int->int)
-    ((m:num)..(n:num))
-    (x:num->int) =
-    (if (n:num) < (m:num)
-     then (int_of_num:num->int)1
-     else (iterate:(int->int->int)->(num->bool)->(num->int)->int)
-          (int_mul:int->int->int)
-          (0..(n:num) - (m:num))
-          (\(i:num). (x:num->int) ((n:num) - (i:num)))) [4]
-      by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC LAND_CONV [MATCH_MP ITERATE_REFLECT MONOIDAL_INT_MUL]),3;
-  qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [iproduct]),4;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+  let x be num->int;
+  let m n be num;
+  iterate (*) (m..n) x =
+  (if n < m then &1 else iterate (*) (0..n - m) (\i. x (n - i))) [sufficient] by (GEN_REWRITE_TAC LAND_CONV [MATCH_MP ITERATE_REFLECT MONOIDAL_INT_MUL] THEN REWRITE_TAC [NEUTRAL_INT_MUL]);
+qed by REWRITE_TAC [iproduct], sufficient;
 |miz}));;
 
 let IPRODUCT_DELETE = Miz3_inline.prove
@@ -5632,41 +2716,18 @@ let IPRODUCT_DELTA = Miz3_inline.prove
 let INT_POW_NSUM = Miz3_inline.prove
  (`!x n s:A->bool.
         FINITE s ==> x pow (nsum s n) = iproduct s (\i. x pow n i)`,
-  ("@binding:Library/products.ml:641:4:INT_POW_NSUM:0", {miz|!(x:int) (n:A->num) (s:A->bool).
-    (FINITE:(A->bool)->bool) (s:A->bool)
-    ==> (int_pow:int->num->int) (x:int)
-        ((nsum:(A->bool)->(A->num)->num) (s:A->bool) (n:A->num)) =
-        (iproduct:(A->bool)->(A->int)->int) (s:A->bool)
-        (\(i:A). (int_pow:int->num->int) (x:int) ((n:A->num) (i:A))) [1]
+  ("@binding:Library/products.ml:641:4:INT_POW_NSUM:0", {miz|!x (n:A->num) s. (FINITE s ==> x pow nsum s n = iproduct s (\i. x pow n i))
 proof
   let x be int;
-  !(n:A->num) (s:A->bool).
-      (FINITE:(A->bool)->bool) (s:A->bool)
-      ==> (int_pow:int->num->int) (x:int)
-          ((nsum:(A->bool)->(A->num)->num) (s:A->bool) (n:A->num)) =
-          (iproduct:(A->bool)->(A->int)->int) (s:A->bool)
-          (\(i:A). (int_pow:int->num->int) (x:int) ((n:A->num) (i:A))) [2]
-  proof
-    let n be A->num;
-    (int_pow:int->num->int) (x:int)
-    ((nsum:(A->bool)->(A->num)->num) {} (n:A->num)) =
-    (iproduct:(A->bool)->(A->int)->int) {}
-    (\(i:A). (int_pow:int->num->int) (x:int) ((n:A->num) (i:A))) /\
-    (!(x':A) (s:A->bool).
-    (int_pow:int->num->int) (x:int)
-    ((nsum:(A->bool)->(A->num)->num) (s:A->bool) (n:A->num)) =
-    (iproduct:(A->bool)->(A->int)->int) (s:A->bool)
-    (\(i:A). (int_pow:int->num->int) (x:int) ((n:A->num) (i:A))) /\
-    ~((x':A) IN (s:A->bool)) /\
-    (FINITE:(A->bool)->bool) (s:A->bool)
-    ==> (int_pow:int->num->int) (x:int)
-    ((nsum:(A->bool)->(A->num)->num) ((x':A) INSERT (s:A->bool))
-    (n:A->num)) =
-    (iproduct:(A->bool)->(A->int)->int) ((x':A) INSERT (s:A->bool))
-    (\(i:A). (int_pow:int->num->int) (x:int) ((n:A->num) (i:A)))) [3]
-      by SIMP_TAC [NSUM_CLAUSES; IPRODUCT_CLAUSES; INT_POW; INT_POW_ADD];
-  qed by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC FINITE_INDUCT_STRONG),3;
-qed by MIZ3_HOL_BRANCHES [] 1 (GEN_TAC),2;
+  let n be A->num;
+  x pow nsum {} n = iproduct {} (\i. x pow n i) /\
+  (forall x' s.
+       x pow nsum s n = iproduct s (\i. x pow n i) /\
+       ~(x' IN s) /\
+       FINITE s
+       ==> x pow nsum (x' INSERT s) n =
+           iproduct (x' INSERT s) (\i. x pow n i)) [sufficient] by SIMP_TAC [NSUM_CLAUSES; IPRODUCT_CLAUSES; INT_POW; INT_POW_ADD];
+qed by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient;
 |miz}));;
 
 let th = Miz3_inline.prove
@@ -5783,22 +2844,15 @@ let PRODUCT_ADD_SPLIT = Miz3_inline.prove
  (`!f m n p.
         m <= n + 1
         ==> (product (m..(n+p)) f = product(m..n) f * product(n+1..n+p) f)`,
-  ("@binding:Library/products.ml:687:4:PRODUCT_ADD_SPLIT:0", {miz|!(f:num->real) (m:num) (n:num) (p:num).
-    (m:num) <= (n:num) + 1
-    ==> (product:(num->bool)->(num->real)->real)
-        ((m:num)..(n:num) + (p:num))
-        (f:num->real) =
-        (real_mul:real->real->real)
-        ((product:(num->bool)->(num->real)->real) ((m:num)..(n:num))
-        (f:num->real))
-        ((product:(num->bool)->(num->real)->real)
-         ((n:num) + 1..(n:num) + (p:num))
-        (f:num->real)) [1] by SIMP_TAC
+  ("@binding:Library/products.ml:687:4:PRODUCT_ADD_SPLIT:0", {miz|forall f m n p.
+    m <= n + 1
+    ==> product (m..n + p) f =
+        product (m..n) f * product (n + 1..n + p) f by SIMP_TAC
   [NUMSEG_ADD_SPLIT;
   PRODUCT_UNION;
   DISJOINT_NUMSEG;
   FINITE_NUMSEG;
-  ARITH_RULE (parse_term "x < x + 1")];
+  ARITH_RULE `x < x + 1`];
 |miz}));;
 
 let PRODUCT_POS_LE = Miz3_inline.prove
@@ -5820,14 +2874,9 @@ qed by REWRITE_TAC [IMP_CONJ], sufficient;
 
 let PRODUCT_POS_LE_NUMSEG = Miz3_inline.prove
  (`!f m n. (!x. m <= x /\ x <= n ==> &0 <= f x) ==> &0 <= product(m..n) f`,
-  ("@binding:Library/products.ml:700:4:PRODUCT_POS_LE_NUMSEG:0", {miz|!(f:num->real) (m:num) (n:num).
-    (!(x:num).
-         (m:num) <= (x:num) /\ (x:num) <= (n:num)
-         ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
-             ((f:num->real) (x:num)))
-    ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
-        ((product:(num->bool)->(num->real)->real) ((m:num)..(n:num))
-        (f:num->real)) [1] by SIMP_TAC [PRODUCT_POS_LE; FINITE_NUMSEG; IN_NUMSEG];
+  ("@binding:Library/products.ml:700:4:PRODUCT_POS_LE_NUMSEG:0", {miz|forall f m n.
+    (forall x. m <= x /\ x <= n ==> &0 <= f x)
+    ==> &0 <= product (m..n) f by SIMP_TAC [PRODUCT_POS_LE; FINITE_NUMSEG; IN_NUMSEG];
 |miz}));;
 
 let PRODUCT_POS_LT = Miz3_inline.prove
@@ -5849,34 +2898,14 @@ qed by REWRITE_TAC [IMP_CONJ], sufficient;
 
 let PRODUCT_POS_LT_NUMSEG = Miz3_inline.prove
  (`!f m n. (!x. m <= x /\ x <= n ==> &0 < f x) ==> &0 < product(m..n) f`,
-  ("@binding:Library/products.ml:710:4:PRODUCT_POS_LT_NUMSEG:0", {miz|!(f:num->real) (m:num) (n:num).
-    (!(x:num).
-         (m:num) <= (x:num) /\ (x:num) <= (n:num)
-         ==> (real_lt:real->real->bool) ((real_of_num:num->real)0)
-             ((f:num->real) (x:num)))
-    ==> (real_lt:real->real->bool) ((real_of_num:num->real)0)
-        ((product:(num->bool)->(num->real)->real) ((m:num)..(n:num))
-        (f:num->real)) [1] by SIMP_TAC [PRODUCT_POS_LT; FINITE_NUMSEG; IN_NUMSEG];
+  ("@binding:Library/products.ml:710:4:PRODUCT_POS_LT_NUMSEG:0", {miz|forall f m n.
+    (forall x. m <= x /\ x <= n ==> &0 < f x) ==> &0 < product (m..n) f by SIMP_TAC [PRODUCT_POS_LT; FINITE_NUMSEG; IN_NUMSEG];
 |miz}));;
 
 let PRODUCT_OFFSET = Miz3_inline.prove
  (`!f m p. product(m+p..n+p) f = product(m..n) (\i. f(i + p))`,
   ("@binding:Library/products.ml:714:4:PRODUCT_OFFSET:0", {miz|parameter n be num;
-!(f:num->real) (m:num) (p:num).
-    (product:(num->bool)->(num->real)->real)
-    ((m:num) + (p:num)..(n:num) + (p:num))
-    (f:num->real) =
-    (product:(num->bool)->(num->real)->real) ((m:num)..(n:num))
-    (\(i:num). (f:num->real) ((i:num) + (p:num))) [1]
-proof
-  !(f:num->real) (m:num) (p:num).
-      (product:(num->bool)->(num->real)->real) ((m:num)..(n:num))
-      ((f:num->real) o (\(i:num). (i:num) + (p:num))) =
-      (product:(num->bool)->(num->real)->real) ((m:num)..(n:num))
-      (\(i:num). (f:num->real) ((i:num) + (p:num))) [2]
-    by REWRITE_TAC [o_DEF];
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [NUMSEG_OFFSET_IMAGE; PRODUCT_IMAGE; EQ_ADD_RCANCEL; FINITE_NUMSEG]),2;
+forall f m p. product (m + p..n + p) f = product (m..n) (\i. f (i + p)) by (SIMP_TAC [NUMSEG_OFFSET_IMAGE; PRODUCT_IMAGE; EQ_ADD_RCANCEL; FINITE_NUMSEG] THEN REWRITE_TAC [o_DEF]);
 |miz}));;
 
 let PRODUCT_SING = Miz3_inline.prove
@@ -5886,10 +2915,7 @@ let PRODUCT_SING = Miz3_inline.prove
 
 let PRODUCT_SING_NUMSEG = Miz3_inline.prove
  (`!f n. product(n..n) f = f(n)`,
-  ("@binding:Library/products.ml:724:4:PRODUCT_SING_NUMSEG:0", {miz|!(f:num->real) (n:num).
-    (product:(num->bool)->(num->real)->real) ((n:num)..(n:num))
-    (f:num->real) =
-    (f:num->real) (n:num) [1] by REWRITE_TAC [NUMSEG_SING; PRODUCT_SING];
+  ("@binding:Library/products.ml:724:4:PRODUCT_SING_NUMSEG:0", {miz|forall f n. product (n..n) f = f n by REWRITE_TAC [NUMSEG_SING; PRODUCT_SING];
 |miz}));;
 
 let PRODUCT_CLAUSES_NUMSEG = Miz3_inline.prove
@@ -5897,131 +2923,64 @@ let PRODUCT_CLAUSES_NUMSEG = Miz3_inline.prove
    (!m n. product(m..SUC n) f = if m <= SUC n then product(m..n) f * f(SUC n)
                                 else product(m..n) f)`,
   ("@binding:Library/products.ml:728:4:PRODUCT_CLAUSES_NUMSEG:0", {miz|parameter f be num->real;
-(!(m:num).
-     (product:(num->bool)->(num->real)->real) ((m:num)..0)
-     (f:num->real) =
-     (if (m:num) = 0 then (f:num->real) 0 else (real_of_num:num->real)1)) /\
-(!(m:num) (n:num).
-     (product:(num->bool)->(num->real)->real)
-     ((m:num)..(SUC:num->num) (n:num))
-     (f:num->real) =
-     (if (m:num) <= (SUC:num->num) (n:num)
-      then (real_mul:real->real->real)
-           ((product:(num->bool)->(num->real)->real) ((m:num)..(n:num))
-           (f:num->real))
-           ((f:num->real) ((SUC:num->num) (n:num)))
-      else (product:(num->bool)->(num->real)->real) ((m:num)..(n:num))
-           (f:num->real))) [1]
+(!m. product (m..0) f = (if m = 0 then f 0 else (real_of_num 1))) /\
+(!m n.
+     product (m..SUC n) f =
+     (if m <= SUC n
+      then real_mul (product (m..n) f) (f (SUC n))
+      else product (m..n) f)) [1]
 proof
-  !(m:num).
-      (product:(num->bool)->(num->real)->real)
-      (if (m:num) = 0 then {0} else {})
-      (f:num->real) =
-      (if (m:num) = 0
-       then (f:num->real) 0
-       else (real_of_num:num->real)1) [2]
+  !m.
+      product (if m = 0 then {0} else {}) f =
+      (if m = 0 then f 0 else (real_of_num 1)) [2]
   proof
     let m be num;
-    (m:num) = 0
-    ==> (product:(num->bool)->(num->real)->real) {0} (f:num->real) =
-        (if (T:bool) then (f:num->real) 0 else (real_of_num:num->real)1) [3]
+    m = 0 ==> product {0} f = (if T then f 0 else (real_of_num 1)) [3]
     proof
-      assume (m:num) = 0 [4];
+      assume m = 0 [4];
     qed
       by MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [PRODUCT_SING; PRODUCT_CLAUSES; FINITE_NUMSEG; IN_NUMSEG]),4;
-    ~((m:num) = 0)
-    ==> (product:(num->bool)->(num->real)->real) {} (f:num->real) =
-        (if (F:bool) then (f:num->real) 0 else (real_of_num:num->real)1) [5]
+    ~(m = 0) ==> product {} f = (if F then f 0 else (real_of_num 1)) [5]
     proof
-      assume ~((m:num) = 0) [6];
+      assume ~(m = 0) [6];
     qed
       by MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [PRODUCT_SING; PRODUCT_CLAUSES; FINITE_NUMSEG; IN_NUMSEG]),6;
   qed by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),3,5;
-  !(m:num) (n:num).
-      (product:(num->bool)->(num->real)->real)
-      (if (m:num) <= (SUC:num->num) (n:num)
-       then (SUC:num->num) (n:num) INSERT ((m:num)..(n:num))
-       else (m:num)..(n:num))
-      (f:num->real) =
-      (if (m:num) <= (SUC:num->num) (n:num)
-       then (real_mul:real->real->real)
-            ((product:(num->bool)->(num->real)->real)
-             ((m:num)..(n:num))
-            (f:num->real))
-            ((f:num->real) ((SUC:num->num) (n:num)))
-       else (product:(num->bool)->(num->real)->real) ((m:num)..(n:num))
-            (f:num->real)) [7]
+  !m n.
+      product (if m <= SUC n then SUC n INSERT (m..n) else m..n) f =
+      (if m <= SUC n
+       then real_mul (product (m..n) f) (f (SUC n))
+       else product (m..n) f) [7]
   proof
     let m n be num;
-    (m:num) <= (SUC:num->num) (n:num)
-    ==> (product:(num->bool)->(num->real)->real)
-        ((SUC:num->num) (n:num) INSERT ((m:num)..(n:num)))
-        (f:num->real) =
-        (if (T:bool)
-         then (real_mul:real->real->real)
-              ((product:(num->bool)->(num->real)->real)
-               ((m:num)..(n:num))
-              (f:num->real))
-              ((f:num->real) ((SUC:num->num) (n:num)))
-         else (product:(num->bool)->(num->real)->real)
-              ((m:num)..(n:num))
-              (f:num->real)) [8]
+    m <= SUC n
+    ==> product (SUC n INSERT (m..n)) f =
+    (if T then real_mul (product (m..n) f) (f (SUC n)) else product (m..n) f) [8]
     proof
-      assume (m:num) <= (SUC:num->num) (n:num) [9];
-      (if (SUC:num->num) (n:num) <= (n:num)
-       then (product:(num->bool)->(num->real)->real) ((m:num)..(n:num))
-            (f:num->real)
-       else (real_mul:real->real->real)
-            ((f:num->real) ((SUC:num->num) (n:num)))
-            ((product:(num->bool)->(num->real)->real)
-             ((m:num)..(n:num))
-            (f:num->real))) =
-      (real_mul:real->real->real)
-      ((product:(num->bool)->(num->real)->real) ((m:num)..(n:num))
-      (f:num->real))
-      ((f:num->real) ((SUC:num->num) (n:num))) [10]
+      assume m <= SUC n [9];
+      (if SUC n <= n
+       then product (m..n) f
+       else real_mul (f (SUC n)) (product (m..n) f)) =
+      real_mul (product (m..n) f) (f (SUC n)) [10]
         by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [ARITH_RULE (parse_term "~(SUC n <= n)"); REAL_MUL_AC]),9;
     qed
       by MIZ3_HOL_BRANCHES [""] 1 (ASM_SIMP_TAC [PRODUCT_SING; PRODUCT_CLAUSES; FINITE_NUMSEG; IN_NUMSEG]),9,10;
-    ~((m:num) <= (SUC:num->num) (n:num))
-    ==> (product:(num->bool)->(num->real)->real) ((m:num)..(n:num))
-        (f:num->real) =
-        (if (F:bool)
-         then (real_mul:real->real->real)
-              ((product:(num->bool)->(num->real)->real)
-               ((m:num)..(n:num))
-              (f:num->real))
-              ((f:num->real) ((SUC:num->num) (n:num)))
-         else (product:(num->bool)->(num->real)->real)
-              ((m:num)..(n:num))
-              (f:num->real)) [11]
+    ~(m <= SUC n)
+    ==> product (m..n) f =
+    (if F then real_mul (product (m..n) f) (f (SUC n)) else product (m..n) f) [11]
     proof
-      assume ~((m:num) <= (SUC:num->num) (n:num)) [12];
+      assume ~(m <= SUC n) [12];
     qed
       by MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [PRODUCT_SING; PRODUCT_CLAUSES; FINITE_NUMSEG; IN_NUMSEG]),12;
   qed by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),8,11;
-  (!(m:num).
-       (product:(num->bool)->(num->real)->real)
-       (if (m:num) = 0 then {0} else {})
-       (f:num->real) =
-       (if (m:num) = 0
-        then (f:num->real) 0
-        else (real_of_num:num->real)1)) /\
-  (!(m:num) (n:num).
-       (product:(num->bool)->(num->real)->real)
-       (if (m:num) <= (SUC:num->num) (n:num)
-        then (SUC:num->num) (n:num) INSERT ((m:num)..(n:num))
-        else (m:num)..(n:num))
-       (f:num->real) =
-       (if (m:num) <= (SUC:num->num) (n:num)
-        then (real_mul:real->real->real)
-             ((product:(num->bool)->(num->real)->real)
-              ((m:num)..(n:num))
-             (f:num->real))
-             ((f:num->real) ((SUC:num->num) (n:num)))
-        else (product:(num->bool)->(num->real)->real)
-             ((m:num)..(n:num))
-             (f:num->real))) [13]
+  (!m.
+       product (if m = 0 then {0} else {}) f =
+       (if m = 0 then f 0 else (real_of_num 1))) /\
+  (!m n.
+       product (if m <= SUC n then SUC n INSERT (m..n) else m..n) f =
+       (if m <= SUC n
+        then real_mul (product (m..n) f) (f (SUC n))
+        else product (m..n) f)) [13]
     by MIZ3_HOL_BRANCHES [] 2 (REPEAT STRIP_TAC),2,7;
 qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [NUMSEG_CLAUSES]),13;
 |miz}));;
@@ -6041,14 +3000,9 @@ qed by REWRITE_TAC [product], sufficient;
 let PRODUCT_EQ_NUMSEG = Miz3_inline.prove
  (`!f g m n. (!i. m <= i /\ i <= n ==> (f(i) = g(i)))
              ==> (product(m..n) f = product(m..n) g)`,
-  ("@binding:Library/products.ml:742:4:PRODUCT_EQ_NUMSEG:0", {miz|!(f:num->real) (g:num->real) (m:num) (n:num).
-    (!(i:num).
-         (m:num) <= (i:num) /\ (i:num) <= (n:num)
-         ==> (f:num->real) (i:num) = (g:num->real) (i:num))
-    ==> (product:(num->bool)->(num->real)->real) ((m:num)..(n:num))
-        (f:num->real) =
-        (product:(num->bool)->(num->real)->real) ((m:num)..(n:num))
-        (g:num->real) [1] by MESON_TAC [PRODUCT_EQ; FINITE_NUMSEG; IN_NUMSEG];
+  ("@binding:Library/products.ml:742:4:PRODUCT_EQ_NUMSEG:0", {miz|forall f g m n.
+    (forall i. m <= i /\ i <= n ==> f i = g i)
+    ==> product (m..n) f = product (m..n) g by MESON_TAC [PRODUCT_EQ; FINITE_NUMSEG; IN_NUMSEG];
 |miz}));;
 
 let PRODUCT_EQ_0 = Miz3_inline.prove
@@ -6074,14 +3028,8 @@ qed by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient;
 
 let PRODUCT_EQ_0_NUMSEG = Miz3_inline.prove
  (`!f m n. product(m..n) f = &0 <=> ?x. m <= x /\ x <= n /\ f(x) = &0`,
-  ("@binding:Library/products.ml:754:4:PRODUCT_EQ_0_NUMSEG:0", {miz|!(f:num->real) (m:num) (n:num).
-    ((product:(num->bool)->(num->real)->real) ((m:num)..(n:num))
-     (f:num->real) =
-     (real_of_num:num->real)0) =
-    (?(x:num).
-         (m:num) <= (x:num) /\
-         (x:num) <= (n:num) /\
-         (f:num->real) (x:num) = (real_of_num:num->real)0) [1] by SIMP_TAC [PRODUCT_EQ_0; FINITE_NUMSEG; IN_NUMSEG; GSYM CONJ_ASSOC];
+  ("@binding:Library/products.ml:754:4:PRODUCT_EQ_0_NUMSEG:0", {miz|forall f m n.
+    product (m..n) f = &0 <=> (exists x. m <= x /\ x <= n /\ f x = &0) by SIMP_TAC [PRODUCT_EQ_0; FINITE_NUMSEG; IN_NUMSEG; GSYM CONJ_ASSOC];
 |miz}));;
 
 let PRODUCT_RESTRICT = Miz3_inline.prove
@@ -6099,34 +3047,13 @@ qed by MATCH_MP_TAC PRODUCT_EQ, sufficient;
 let PRODUCT_RESTRICT_SET = Miz3_inline.prove
  (`!P s f. product {i:A | i IN s /\ P i} f =
            product s (\i. if P i then f i else &1)`,
-  ("@binding:Library/products.ml:763:4:PRODUCT_RESTRICT_SET:0", {miz|!(P:A->bool) (s:A->bool) (f:A->real).
-    (product:(A->bool)->(A->real)->real)
-    {(i:A) | (i:A) IN (s:A->bool) /\ (P:A->bool) (i:A)}
-    (f:A->real) =
-    (product:(A->bool)->(A->real)->real) (s:A->bool)
-    (\(i:A).
-         if (P:A->bool) (i:A)
-         then (f:A->real) (i:A)
-         else (real_of_num:num->real)1) [1]
+  ("@binding:Library/products.ml:763:4:PRODUCT_RESTRICT_SET:0", {miz|!(P:A->bool) s f. (product {i | i IN s /\ P i} f = product s (\i. if P i then f i else &1))
 proof
-  (monoidal:(real->real->real)->bool) (real_mul:real->real->real) [2]
-    by REWRITE_TAC [MONOIDAL_REAL_MUL];
-  !(P:A->bool) (s:A->bool) (f:A->real).
-      (iterate:(real->real->real)->(A->bool)->(A->real)->real)
-      (real_mul:real->real->real)
-      {(i:A) | (i:A) IN (s:A->bool) /\ (P:A->bool) (i:A)}
-      (f:A->real) =
-      (iterate:(real->real->real)->(A->bool)->(A->real)->real)
-      (real_mul:real->real->real)
-      (s:A->bool)
-      (\(i:A).
-           if (P:A->bool) (i:A)
-           then (f:A->real) (i:A)
-           else (neutral:(real->real->real)->real)
-                (real_mul:real->real->real)) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC ITERATE_RESTRICT_SET),2;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [product; GSYM NEUTRAL_REAL_MUL]),3;
+  monoidal (*) [sufficient2] by REWRITE_TAC [MONOIDAL_REAL_MUL];
+  forall P s f.
+      iterate (*) {(i :A) | (i :A) IN s /\ P (i :A)} f =
+      iterate (*) s (\(i :A). if P i then f i else neutral (*)) [sufficient] by MATCH_MP_TAC ITERATE_RESTRICT_SET, sufficient2;
+qed by REWRITE_TAC [product; GSYM NEUTRAL_REAL_MUL], sufficient;
 |miz}));;
 
 let PRODUCT_LE = Miz3_inline.prove
@@ -6158,55 +3085,20 @@ let PRODUCT_LE_NUMSEG = Miz3_inline.prove
  (`!f m n. (!i. m <= i /\ i <= n ==> &0 <= f(i) /\ f(i) <= g(i))
            ==> product(m..n) f <= product(m..n) g`,
   ("@binding:Library/products.ml:777:4:PRODUCT_LE_NUMSEG:0", {miz|parameter g be num->real;
-!(f:num->real) (m:num) (n:num).
-    (!(i:num).
-         (m:num) <= (i:num) /\ (i:num) <= (n:num)
-         ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
-             ((f:num->real) (i:num)) /\
-             (real_le:real->real->bool) ((f:num->real) (i:num))
-             ((g:num->real) (i:num)))
-    ==> (real_le:real->real->bool)
-        ((product:(num->bool)->(num->real)->real) ((m:num)..(n:num))
-        (f:num->real))
-        ((product:(num->bool)->(num->real)->real) ((m:num)..(n:num))
-        (g:num->real)) [1] by SIMP_TAC [PRODUCT_LE; FINITE_NUMSEG; IN_NUMSEG];
+forall f m n.
+    (forall i. m <= i /\ i <= n ==> &0 <= f i /\ f i <= g i)
+    ==> product (m..n) f <= product (m..n) g by SIMP_TAC [PRODUCT_LE; FINITE_NUMSEG; IN_NUMSEG];
 |miz}));;
 
 let PRODUCT_EQ_1 = Miz3_inline.prove
  (`!f s. (!x:A. x IN s ==> (f(x) = &1)) ==> (product s f = &1)`,
-  ("@binding:Library/products.ml:782:4:PRODUCT_EQ_1:0", {miz|!(f:A->real) (s:A->bool).
-    (!(x:A).
-         (x:A) IN (s:A->bool)
-         ==> (f:A->real) (x:A) = (real_of_num:num->real)1)
-    ==> (product:(A->bool)->(A->real)->real) (s:A->bool) (f:A->real) =
-        (real_of_num:num->real)1 [1]
-proof
-  !(f:A->real) (s:A->bool).
-      (!(x:A).
-           (x:A) IN (s:A->bool)
-           ==> (f:A->real) (x:A) =
-               (neutral:(real->real->real)->real)
-               (real_mul:real->real->real))
-      ==> (iterate:(real->real->real)->(A->bool)->(A->real)->real)
-          (real_mul:real->real->real)
-          (s:A->bool)
-          (f:A->real) =
-          (neutral:(real->real->real)->real)
-          (real_mul:real->real->real) [2]
-    by SIMP_TAC [ITERATE_EQ_NEUTRAL; MONOIDAL_REAL_MUL];
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [product; GSYM NEUTRAL_REAL_MUL]),2;
+  ("@binding:Library/products.ml:782:4:PRODUCT_EQ_1:0", {miz|forall f s. (!(x :A). x IN s ==> f x = &1) ==> product s f = &1 by (REWRITE_TAC [product; GSYM NEUTRAL_REAL_MUL] THEN SIMP_TAC [ITERATE_EQ_NEUTRAL; MONOIDAL_REAL_MUL]);
 |miz}));;
 
 let PRODUCT_EQ_1_NUMSEG = Miz3_inline.prove
  (`!f m n. (!i. m <= i /\ i <= n ==> (f(i) = &1)) ==> (product(m..n) f = &1)`,
-  ("@binding:Library/products.ml:787:4:PRODUCT_EQ_1_NUMSEG:0", {miz|!(f:num->real) (m:num) (n:num).
-    (!(i:num).
-         (m:num) <= (i:num) /\ (i:num) <= (n:num)
-         ==> (f:num->real) (i:num) = (real_of_num:num->real)1)
-    ==> (product:(num->bool)->(num->real)->real) ((m:num)..(n:num))
-        (f:num->real) =
-        (real_of_num:num->real)1 [1] by SIMP_TAC [PRODUCT_EQ_1; IN_NUMSEG];
+  ("@binding:Library/products.ml:787:4:PRODUCT_EQ_1_NUMSEG:0", {miz|forall f m n.
+    (forall i. m <= i /\ i <= n ==> f i = &1) ==> product (m..n) f = &1 by SIMP_TAC [PRODUCT_EQ_1; IN_NUMSEG];
 |miz}));;
 
 let PRODUCT_MUL_GEN = Miz3_inline.prove
@@ -6245,16 +3137,9 @@ qed by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient;
 let PRODUCT_MUL_NUMSEG = Miz3_inline.prove
  (`!f g m n.
      product(m..n) (\x. f x * g x) = product(m..n) f * product(m..n) g`,
-  ("@binding:Library/products.ml:803:4:PRODUCT_MUL_NUMSEG:0", {miz|!(f:num->real) (g:num->real) (m:num) (n:num).
-    (product:(num->bool)->(num->real)->real) ((m:num)..(n:num))
-    (\(x:num).
-         (real_mul:real->real->real) ((f:num->real) (x:num))
-         ((g:num->real) (x:num))) =
-    (real_mul:real->real->real)
-    ((product:(num->bool)->(num->real)->real) ((m:num)..(n:num))
-    (f:num->real))
-    ((product:(num->bool)->(num->real)->real) ((m:num)..(n:num))
-    (g:num->real)) [1] by SIMP_TAC [PRODUCT_MUL; FINITE_NUMSEG];
+  ("@binding:Library/products.ml:803:4:PRODUCT_MUL_NUMSEG:0", {miz|forall f g m n.
+    product (m..n) (\x. f x * g x) =
+    product (m..n) f * product (m..n) g by SIMP_TAC [PRODUCT_MUL; FINITE_NUMSEG];
 |miz}));;
 
 let PRODUCT_CONST = Miz3_inline.prove
@@ -6278,72 +3163,31 @@ qed by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient;
 
 let PRODUCT_CONST_NUMSEG = Miz3_inline.prove
  (`!c m n. product (m..n) (\x. c) = c pow ((n + 1) - m)`,
-  ("@binding:Library/products.ml:813:4:PRODUCT_CONST_NUMSEG:0", {miz|!(c:real) (m:num) (n:num).
-    (product:(num->bool)->(num->real)->real) ((m:num)..(n:num))
-    (\(x:num). (c:real)) =
-    (real_pow:real->num->real) (c:real) (((n:num) + 1) - (m:num)) [1] by SIMP_TAC [PRODUCT_CONST; CARD_NUMSEG; FINITE_NUMSEG];
+  ("@binding:Library/products.ml:813:4:PRODUCT_CONST_NUMSEG:0", {miz|forall c m n. product (m..n) (\x. c) = c pow ((n + 1) - m) by SIMP_TAC [PRODUCT_CONST; CARD_NUMSEG; FINITE_NUMSEG];
 |miz}));;
 
 let PRODUCT_CONST_NUMSEG_1 = Miz3_inline.prove
  (`!c n. product(1..n) (\x. c) = c pow n`,
-  ("@binding:Library/products.ml:817:4:PRODUCT_CONST_NUMSEG_1:0", {miz|!(c:real) (n:num).
-    (product:(num->bool)->(num->real)->real) (1..(n:num))
-    (\(x:num). (c:real)) =
-    (real_pow:real->num->real) (c:real) (n:num) [1] by SIMP_TAC [PRODUCT_CONST; CARD_NUMSEG_1; FINITE_NUMSEG];
+  ("@binding:Library/products.ml:817:4:PRODUCT_CONST_NUMSEG_1:0", {miz|forall c n. product (1..n) (\x. c) = c pow n by SIMP_TAC [PRODUCT_CONST; CARD_NUMSEG_1; FINITE_NUMSEG];
 |miz}));;
 
 let PRODUCT_NEG = Miz3_inline.prove
  (`!f s:A->bool.
      FINITE s ==> product s (\i. --(f i)) = --(&1) pow (CARD s) * product s f`,
-  ("@binding:Library/products.ml:821:4:PRODUCT_NEG:0", {miz|!(f:A->real) (s:A->bool).
-    (FINITE:(A->bool)->bool) (s:A->bool)
-    ==> (product:(A->bool)->(A->real)->real) (s:A->bool)
-        (\(i:A). (real_neg:real->real) ((f:A->real) (i:A))) =
-        (real_mul:real->real->real)
-        ((real_pow:real->num->real)
-         ((real_neg:real->real) ((real_of_num:num->real)1))
-        ((CARD:(A->bool)->num) (s:A->bool)))
-        ((product:(A->bool)->(A->real)->real) (s:A->bool) (f:A->real)) [1]
-proof
-  !(f:A->real) (s:A->bool).
-      (FINITE:(A->bool)->bool) (s:A->bool)
-      ==> (product:(A->bool)->(A->real)->real) (s:A->bool)
-          (\(i:A). (real_neg:real->real) ((f:A->real) (i:A))) =
-          (product:(A->bool)->(A->real)->real) (s:A->bool)
-          (\(x:A).
-               (real_mul:real->real->real)
-               ((real_neg:real->real) ((real_of_num:num->real)1))
-               ((f:A->real) (x:A))) [2]
-    by REWRITE_TAC [REAL_MUL_LNEG; REAL_MUL_LID];
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [GSYM PRODUCT_CONST; GSYM PRODUCT_MUL]),2;
+  ("@binding:Library/products.ml:821:4:PRODUCT_NEG:0", {miz|!(f:A->real) s. (FINITE s ==> product s (\i. --f i) = -- &1 pow CARD s * product s f) by (SIMP_TAC [GSYM PRODUCT_CONST; GSYM PRODUCT_MUL] THEN REWRITE_TAC [REAL_MUL_LNEG; REAL_MUL_LID]);
 |miz}));;
 
 let PRODUCT_NEG_NUMSEG = Miz3_inline.prove
  (`!f m n. product(m..n) (\i. --(f i)) =
            --(&1) pow ((n + 1) - m) * product(m..n) f`,
-  ("@binding:Library/products.ml:827:4:PRODUCT_NEG_NUMSEG:0", {miz|!(f:num->real) (m:num) (n:num).
-    (product:(num->bool)->(num->real)->real) ((m:num)..(n:num))
-    (\(i:num). (real_neg:real->real) ((f:num->real) (i:num))) =
-    (real_mul:real->real->real)
-    ((real_pow:real->num->real)
-     ((real_neg:real->real) ((real_of_num:num->real)1))
-    (((n:num) + 1) - (m:num)))
-    ((product:(num->bool)->(num->real)->real) ((m:num)..(n:num))
-    (f:num->real)) [1] by SIMP_TAC [PRODUCT_NEG; CARD_NUMSEG; FINITE_NUMSEG];
+  ("@binding:Library/products.ml:827:4:PRODUCT_NEG_NUMSEG:0", {miz|forall f m n.
+    product (m..n) (\i. --f i) =
+    -- &1 pow ((n + 1) - m) * product (m..n) f by SIMP_TAC [PRODUCT_NEG; CARD_NUMSEG; FINITE_NUMSEG];
 |miz}));;
 
 let PRODUCT_NEG_NUMSEG_1 = Miz3_inline.prove
  (`!f n. product(1..n) (\i. --(f i)) = --(&1) pow n * product(1..n) f`,
-  ("@binding:Library/products.ml:832:4:PRODUCT_NEG_NUMSEG_1:0", {miz|!(f:num->real) (n:num).
-    (product:(num->bool)->(num->real)->real) (1..(n:num))
-    (\(i:num). (real_neg:real->real) ((f:num->real) (i:num))) =
-    (real_mul:real->real->real)
-    ((real_pow:real->num->real)
-     ((real_neg:real->real) ((real_of_num:num->real)1))
-    (n:num))
-    ((product:(num->bool)->(num->real)->real) (1..(n:num))
-    (f:num->real)) [1] by REWRITE_TAC [PRODUCT_NEG_NUMSEG; ADD_SUB];
+  ("@binding:Library/products.ml:832:4:PRODUCT_NEG_NUMSEG_1:0", {miz|forall f n. product (1..n) (\i. --f i) = -- &1 pow n * product (1..n) f by REWRITE_TAC [PRODUCT_NEG_NUMSEG; ADD_SUB];
 |miz}));;
 
 let PRODUCT_INV = Miz3_inline.prove
@@ -6369,16 +3213,9 @@ let PRODUCT_DIV = Miz3_inline.prove
 let PRODUCT_DIV_NUMSEG = Miz3_inline.prove
  (`!f g m n.
          product(m..n) (\x. f x / g x) = product(m..n) f / product(m..n) g`,
-  ("@binding:Library/products.ml:845:4:PRODUCT_DIV_NUMSEG:0", {miz|!(f:num->real) (g:num->real) (m:num) (n:num).
-    (product:(num->bool)->(num->real)->real) ((m:num)..(n:num))
-    (\(x:num).
-         (real_div:real->real->real) ((f:num->real) (x:num))
-         ((g:num->real) (x:num))) =
-    (real_div:real->real->real)
-    ((product:(num->bool)->(num->real)->real) ((m:num)..(n:num))
-    (f:num->real))
-    ((product:(num->bool)->(num->real)->real) ((m:num)..(n:num))
-    (g:num->real)) [1] by SIMP_TAC [PRODUCT_DIV; FINITE_NUMSEG];
+  ("@binding:Library/products.ml:845:4:PRODUCT_DIV_NUMSEG:0", {miz|forall f g m n.
+    product (m..n) (\x. f x / g x) =
+    product (m..n) f / product (m..n) g by SIMP_TAC [PRODUCT_DIV; FINITE_NUMSEG];
 |miz}));;
 
 let PRODUCT_ONE = Miz3_inline.prove
@@ -6444,87 +3281,24 @@ let PRODUCT_CLOSED = Miz3_inline.prove
  (`!P f:A->real s.
         P(&1) /\ (!x y. P x /\ P y ==> P(x * y)) /\ (!a. a IN s ==> P(f a))
         ==> P(product s f)`,
-  ("@binding:Library/products.ml:868:4:PRODUCT_CLOSED:0", {miz|!(P:real->bool) (f:A->real) (s:A->bool).
-    (P:real->bool) ((real_of_num:num->real)1) /\
-    (!(x:real) (y:real).
-         (P:real->bool) (x:real) /\ (P:real->bool) (y:real)
-         ==> (P:real->bool)
-             ((real_mul:real->real->real) (x:real) (y:real))) /\
-    (!(a:A).
-         (a:A) IN (s:A->bool) ==> (P:real->bool) ((f:A->real) (a:A)))
-    ==> (P:real->bool)
-        ((product:(A->bool)->(A->real)->real) (s:A->bool) (f:A->real)) [1]
+  ("@binding:Library/products.ml:868:4:PRODUCT_CLOSED:0", {miz|!P (f:A->real) s. (P (&1) /\
+(forall x y. P x /\ P y ==> P (x * y)) /\
+(forall a. a IN s ==> P (f a))
+==> P (product s f))
 proof
-  !(P:real->bool) (s:A->bool) (f:A->real).
-      (!(a:A).
-           (a:A) IN (s:A->bool) ==> (P:real->bool) ((f:A->real) (a:A)))
-      ==> (!(x:real) (y:real).
-               (P:real->bool) (x:real) /\ (P:real->bool) (y:real)
-               ==> (P:real->bool)
-                   ((real_mul:real->real->real) (x:real) (y:real)))
-      ==> (P:real->bool) ((real_of_num:num->real)1)
-      ==> (P:real->bool)
-          ((product:(A->bool)->(A->real)->real) (s:A->bool)
-          (f:A->real)) [2]
-  proof
-    let P be real->bool;
-    let s be A->bool;
-    let f be A->real;
-    assume !(a:A).
-               (a:A) IN (s:A->bool)
-               ==> (P:real->bool) ((f:A->real) (a:A)) [3];
-    assume !(x:real) (y:real).
-               (P:real->bool) (x:real) /\ (P:real->bool) (y:real)
-               ==> (P:real->bool)
-                   ((real_mul:real->real->real) (x:real) (y:real)) [4];
-    assume (P:real->bool) ((real_of_num:num->real)1) [5];
-    ((P:real->bool)
-     ((neutral:(real->real->real)->real) (real_mul:real->real->real)) /\
-     (!(x:real) (y:real).
-          (P:real->bool) (x:real) /\ (P:real->bool) (y:real)
-          ==> (P:real->bool)
-              ((real_mul:real->real->real) (x:real) (y:real)))
-     ==> (!(f:A->real) (s:A->bool).
-              (!(x:A).
-                   (x:A) IN (s:A->bool) /\
-                   ~((f:A->real) (x:A) =
-                     (neutral:(real->real->real)->real)
-                     (real_mul:real->real->real))
-                   ==> (P:real->bool) ((f:A->real) (x:A)))
-              ==> (P:real->bool)
-                  ((iterate:(real->real->real)->(A->bool)->(A->real)->real)
-                   (real_mul:real->real->real)
-                   (s:A->bool)
-                  (f:A->real))))
-    ==> (P:real->bool)
-        ((product:(A->bool)->(A->real)->real) (s:A->bool) (f:A->real)) [6]
-      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_SIMP_TAC [NEUTRAL_REAL_MUL; GSYM product]),5,4,3;
-    (!(P:real->bool).
-         (P:real->bool)
-         ((neutral:(real->real->real)->real)
-         (real_mul:real->real->real)) /\
-         (!(x:real) (y:real).
-              (P:real->bool) (x:real) /\ (P:real->bool) (y:real)
-              ==> (P:real->bool)
-                  ((real_mul:real->real->real) (x:real) (y:real)))
-         ==> (!(f:A->real) (s:A->bool).
-                  (!(x:A).
-                       (x:A) IN (s:A->bool) /\
-                       ~((f:A->real) (x:A) =
-                         (neutral:(real->real->real)->real)
-                         (real_mul:real->real->real))
-                       ==> (P:real->bool) ((f:A->real) (x:A)))
-                  ==> (P:real->bool)
-                      ((iterate:(real->real->real)->(A->bool)->(A->real)->real)
-                       (real_mul:real->real->real)
-                       (s:A->bool)
-                      (f:A->real))))
-    ==> (P:real->bool)
-        ((product:(A->bool)->(A->real)->real) (s:A->bool) (f:A->real)) [7]
-      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "P:real->bool")))),5,4,3,6;
-  qed
-    by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MP_TAC (MATCH_MP ITERATE_CLOSED MONOIDAL_REAL_MUL)),5,4,3,7;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+  let P be real->bool;
+  let f be A->real;
+  let s be A->bool;
+  assume P (&1) /\
+  (forall x y. P x /\ P y ==> P (x * y)) /\
+  (forall a. a IN s ==> P (f a)) [hyp];
+  (forall P.
+       P (neutral (*)) /\ (forall x y. P x /\ P y ==> P (x * y))
+       ==> (forall f s.
+                (!(x :A). x IN s /\ ~(f x = neutral (*)) ==> P (f x))
+                ==> P (iterate (*) s f)))
+  ==> P (product s f) [sufficient] by (DISCH_THEN ((o) MP_TAC (SPEC `P:real->bool`)) THEN ASM_SIMP_TAC [NEUTRAL_REAL_MUL; GSYM product]), hyp;
+qed by MP_TAC (MATCH_MP ITERATE_CLOSED MONOIDAL_REAL_MUL), hyp, sufficient;
 |miz}));;
 
 let PRODUCT_RELATED = Miz3_inline.prove
@@ -6533,152 +3307,39 @@ let PRODUCT_RELATED = Miz3_inline.prove
         (!m n m' n'. R m n /\ R m' n' ==> R (m * m') (n * n')) /\
         FINITE s /\ (!i. i IN s ==> R (f i) (g i))
         ==> R (product s f) (product s g)`,
-  ("@binding:Library/products.ml:876:4:PRODUCT_RELATED:0", {miz|!(R:real->real->bool) (f:A->real) (g:A->real) (s:A->bool).
-    (R:real->real->bool) ((real_of_num:num->real)1)
-    ((real_of_num:num->real)1) /\
-    (!(m:real) (n:real) (m':real) (n':real).
-         (R:real->real->bool) (m:real) (n:real) /\
-         (R:real->real->bool) (m':real) (n':real)
-         ==> (R:real->real->bool)
-             ((real_mul:real->real->real) (m:real) (m':real))
-             ((real_mul:real->real->real) (n:real) (n':real))) /\
-    (FINITE:(A->bool)->bool) (s:A->bool) /\
-    (!(i:A).
-         (i:A) IN (s:A->bool)
-         ==> (R:real->real->bool) ((f:A->real) (i:A))
-             ((g:A->real) (i:A)))
-    ==> (R:real->real->bool)
-        ((product:(A->bool)->(A->real)->real) (s:A->bool) (f:A->real))
-        ((product:(A->bool)->(A->real)->real) (s:A->bool) (g:A->real)) [1]
+  ("@binding:Library/products.ml:876:4:PRODUCT_RELATED:0", {miz|!R (f:A->real) g s. (R (&1) (&1) /\
+(forall m n m' n'. R m n /\ R m' n' ==> R (m * m') (n * n')) /\
+FINITE s /\
+(forall i. i IN s ==> R (f i) (g i))
+==> R (product s f) (product s g))
 proof
-  !(R:real->real->bool).
-      (R:real->real->bool) ((real_of_num:num->real)1)
-      ((real_of_num:num->real)1)
-      ==> (!(m:real) (n:real).
-               (R:real->real->bool) (m:real) (n:real)
-               ==> (!(m':real) (n':real).
-                        (R:real->real->bool) (m':real) (n':real)
-                        ==> (R:real->real->bool)
-                            ((real_mul:real->real->real) (m:real)
-                            (m':real))
-                            ((real_mul:real->real->real) (n:real)
-                            (n':real))))
-      ==> (!(f:A->real) (g:A->real) (s:A->bool).
-               (FINITE:(A->bool)->bool) (s:A->bool)
-               ==> (!(i:A).
-                        (i:A) IN (s:A->bool)
-                        ==> (R:real->real->bool) ((f:A->real) (i:A))
-                            ((g:A->real) (i:A)))
-               ==> (R:real->real->bool)
-                   ((product:(A->bool)->(A->real)->real) (s:A->bool)
-                   (f:A->real))
-                   ((product:(A->bool)->(A->real)->real) (s:A->bool)
-                   (g:A->real))) [2]
+  forall R.
+      R (&1) (&1)
+      ==> (forall m n.
+               R m n ==> (forall m' n'. R m' n' ==> R (m * m') (n * n')))
+      ==> (forall f g (s :A->bool).
+               FINITE (s :A->bool)
+               ==> (forall i. i IN (s :A->bool) ==> R (f i) (g i))
+               ==> R (product (s :A->bool) f) (product (s :A->bool) g)) [sufficient]
   proof
     let R be real->real->bool;
-    (!(m:real) (n:real).
-         (R:real->real->bool) (m:real) (n:real)
-         ==> (!(m':real) (n':real).
-                  (R:real->real->bool) (m':real) (n':real)
-                  ==> (R:real->real->bool)
-                      ((real_mul:real->real->real) (m:real) (m':real))
-                      ((real_mul:real->real->real) (n:real) (n':real))))
-    ==> (R:real->real->bool) ((real_of_num:num->real)1)
-        ((real_of_num:num->real)1)
-    ==> (!(f:A->real) (g:A->real) (s:A->bool).
-             (FINITE:(A->bool)->bool) (s:A->bool)
-             ==> (!(i:A).
-                      (i:A) IN (s:A->bool)
-                      ==> (R:real->real->bool) ((f:A->real) (i:A))
-                          ((g:A->real) (i:A)))
-             ==> (R:real->real->bool)
-                 ((product:(A->bool)->(A->real)->real) (s:A->bool)
-                 (f:A->real))
-                 ((product:(A->bool)->(A->real)->real) (s:A->bool)
-                 (g:A->real))) [3]
-    proof
-      assume !(m:real) (n:real).
-                 (R:real->real->bool) (m:real) (n:real)
-                 ==> (!(m':real) (n':real).
-                          (R:real->real->bool) (m':real) (n':real)
-                          ==> (R:real->real->bool)
-                              ((real_mul:real->real->real) (m:real)
-                              (m':real))
-                              ((real_mul:real->real->real) (n:real)
-                              (n':real))) [4];
-      assume (R:real->real->bool) ((real_of_num:num->real)1)
-             ((real_of_num:num->real)1) [5];
-      ((!(x1:real) (y1:real) (x2:real) (y2:real).
-            (R:real->real->bool) (x1:real) (x2:real) /\
-            (R:real->real->bool) (y1:real) (y2:real)
-            ==> (R:real->real->bool)
-                ((real_mul:real->real->real) (x1:real) (y1:real))
-                ((real_mul:real->real->real) (x2:real) (y2:real)))
-       ==> (!(f:A->real) (g:A->real) (s:A->bool).
-                (FINITE:(A->bool)->bool) (s:A->bool) /\
-                (!(x:A).
-                     (x:A) IN (s:A->bool)
-                     ==> (R:real->real->bool) ((f:A->real) (x:A))
-                         ((g:A->real) (x:A)))
-                ==> (R:real->real->bool)
-                    ((product:(A->bool)->(A->real)->real) (s:A->bool)
-                    (f:A->real))
-                    ((product:(A->bool)->(A->real)->real) (s:A->bool)
-                    (g:A->real))))
-      ==> (!(f:A->real) (g:A->real) (s:A->bool).
-               (FINITE:(A->bool)->bool) (s:A->bool)
-               ==> (!(i:A).
-                        (i:A) IN (s:A->bool)
-                        ==> (R:real->real->bool) ((f:A->real) (i:A))
-                            ((g:A->real) (i:A)))
-               ==> (R:real->real->bool)
-                   ((product:(A->bool)->(A->real)->real) (s:A->bool)
-                   (f:A->real))
-                   ((product:(A->bool)->(A->real)->real) (s:A->bool)
-                   (g:A->real))) [6]
-        by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC []),5,4;
-      ((R:real->real->bool)
-       ((neutral:(real->real->real)->real) (real_mul:real->real->real))
-       ((neutral:(real->real->real)->real) (real_mul:real->real->real)) /\
-       (!(x1:real) (y1:real) (x2:real) (y2:real).
-            (R:real->real->bool) (x1:real) (x2:real) /\
-            (R:real->real->bool) (y1:real) (y2:real)
-            ==> (R:real->real->bool)
-                ((real_mul:real->real->real) (x1:real) (y1:real))
-                ((real_mul:real->real->real) (x2:real) (y2:real)))
-       ==> (!(f:A->real) (g:A->real) (s:A->bool).
-                (FINITE:(A->bool)->bool) (s:A->bool) /\
-                (!(x:A).
-                     (x:A) IN (s:A->bool)
-                     ==> (R:real->real->bool) ((f:A->real) (x:A))
-                         ((g:A->real) (x:A)))
-                ==> (R:real->real->bool)
-                    ((iterate:(real->real->real)->(A->bool)->(A->real)->real)
-                     (real_mul:real->real->real)
-                     (s:A->bool)
-                    (f:A->real))
-                    ((iterate:(real->real->real)->(A->bool)->(A->real)->real)
-                     (real_mul:real->real->real)
-                     (s:A->bool)
-                    (g:A->real))))
-      ==> (!(f:A->real) (g:A->real) (s:A->bool).
-               (FINITE:(A->bool)->bool) (s:A->bool)
-               ==> (!(i:A).
-                        (i:A) IN (s:A->bool)
-                        ==> (R:real->real->bool) ((f:A->real) (i:A))
-                            ((g:A->real) (i:A)))
-               ==> (R:real->real->bool)
-                   ((product:(A->bool)->(A->real)->real) (s:A->bool)
-                   (f:A->real))
-                   ((product:(A->bool)->(A->real)->real) (s:A->bool)
-                   (g:A->real))) [7]
-        by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [GSYM product; NEUTRAL_REAL_MUL]),5,4,6;
-    qed by MIZ3_HOL_BRANCHES [""; ""] 1 (MP_TAC
-  (ISPEC (parse_term "R:real->real->bool")
-     (MATCH_MP ITERATE_RELATED MONOIDAL_REAL_MUL))),5,4,7;
-  qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT DISCH_TAC),3;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [IMP_CONJ; RIGHT_FORALL_IMP_THM]),2;
+    assume R (&1) (&1) [hyp];
+    assume forall m n. R m n ==> (forall m' n'. R m' n' ==> R (m * m') (n * n')) [hyp2];
+    (R (neutral (*)) (neutral (*)) /\
+     (forall x1 y1 x2 y2. R x1 x2 /\ R y1 y2 ==> R (x1 * y1) (x2 * y2))
+     ==> (forall f g (s :A->bool).
+              FINITE (s :A->bool) /\
+              (forall x. x IN (s :A->bool) ==> R (f x) (g x))
+              ==> R (iterate (*) (s :A->bool) f)
+                  (iterate (*) (s :A->bool) g)))
+    ==> (forall f g (s :A->bool).
+             FINITE (s :A->bool)
+             ==> (forall i. i IN (s :A->bool) ==> R (f i) (g i))
+             ==> R (product (s :A->bool) f) (product (s :A->bool) g)) [sufficient2] by (ASM_REWRITE_TAC [GSYM product; NEUTRAL_REAL_MUL] THEN ASM_MESON_TAC []), hyp, hyp2;
+  qed by MP_TAC
+    (ISPEC `R:real->real->bool`
+       (MATCH_MP ITERATE_RELATED MONOIDAL_REAL_MUL)), hyp, hyp2, sufficient2;
+qed by REWRITE_TAC [IMP_CONJ; RIGHT_FORALL_IMP_THM], sufficient;
 |miz}));;
 
 let PRODUCT_CLOSED_NONEMPTY = Miz3_inline.prove
@@ -6686,83 +3347,28 @@ let PRODUCT_CLOSED_NONEMPTY = Miz3_inline.prove
         FINITE s /\ ~(s = {}) /\
         (!x y. P x /\ P y ==> P(x * y)) /\ (!a. a IN s ==> P(f a))
         ==> P(product s f)`,
-  ("@binding:Library/products.ml:888:4:PRODUCT_CLOSED_NONEMPTY:0", {miz|!(P:real->bool) (f:A->real) (s:A->bool).
-    (FINITE:(A->bool)->bool) (s:A->bool) /\
-    ~((s:A->bool) = {}) /\
-    (!(x:real) (y:real).
-         (P:real->bool) (x:real) /\ (P:real->bool) (y:real)
-         ==> (P:real->bool)
-             ((real_mul:real->real->real) (x:real) (y:real))) /\
-    (!(a:A).
-         (a:A) IN (s:A->bool) ==> (P:real->bool) ((f:A->real) (a:A)))
-    ==> (P:real->bool)
-        ((product:(A->bool)->(A->real)->real) (s:A->bool) (f:A->real)) [1]
+  ("@binding:Library/products.ml:888:4:PRODUCT_CLOSED_NONEMPTY:0", {miz|!P (f:A->real) s. (FINITE s /\
+~(s = {}) /\
+(forall x y. P x /\ P y ==> P (x * y)) /\
+(forall a. a IN s ==> P (f a))
+==> P (product s f))
 proof
-  !(P:real->bool) (s:A->bool) (f:A->real).
-      (!(a:A).
-           (a:A) IN (s:A->bool) ==> (P:real->bool) ((f:A->real) (a:A)))
-      ==> (!(x:real) (y:real).
-               (P:real->bool) (x:real) /\ (P:real->bool) (y:real)
-               ==> (P:real->bool)
-                   ((real_mul:real->real->real) (x:real) (y:real)))
-      ==> ~((s:A->bool) = {})
-      ==> (FINITE:(A->bool)->bool) (s:A->bool)
-      ==> (P:real->bool)
-          ((product:(A->bool)->(A->real)->real) (s:A->bool)
-          (f:A->real)) [2]
-  proof
-    let P be real->bool;
-    let s be A->bool;
-    let f be A->real;
-    assume !(a:A).
-               (a:A) IN (s:A->bool)
-               ==> (P:real->bool) ((f:A->real) (a:A)) [3];
-    assume !(x:real) (y:real).
-               (P:real->bool) (x:real) /\ (P:real->bool) (y:real)
-               ==> (P:real->bool)
-                   ((real_mul:real->real->real) (x:real) (y:real)) [4];
-    assume ~((s:A->bool) = {}) [5];
-    assume (FINITE:(A->bool)->bool) (s:A->bool) [6];
-    ((!(x:real) (y:real).
-          (P:real->bool) (x:real) /\ (P:real->bool) (y:real)
-          ==> (P:real->bool)
-              ((real_mul:real->real->real) (x:real) (y:real)))
-     ==> (!(f:A->real) (s:A->bool).
-              (FINITE:(A->bool)->bool) (s:A->bool) /\
-              ~((s:A->bool) = {}) /\
-              (!(x:A).
-                   (x:A) IN (s:A->bool)
-                   ==> (P:real->bool) ((f:A->real) (x:A)))
-              ==> (P:real->bool)
-                  ((iterate:(real->real->real)->(A->bool)->(A->real)->real)
-                   (real_mul:real->real->real)
-                   (s:A->bool)
-                  (f:A->real))))
-    ==> (P:real->bool)
-        ((product:(A->bool)->(A->real)->real) (s:A->bool) (f:A->real)) [7]
-      by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_SIMP_TAC [NEUTRAL_REAL_MUL; GSYM product]),6,5,4,3;
-    (!(P:real->bool).
-         (!(x:real) (y:real).
-              (P:real->bool) (x:real) /\ (P:real->bool) (y:real)
-              ==> (P:real->bool)
-                  ((real_mul:real->real->real) (x:real) (y:real)))
-         ==> (!(f:A->real) (s:A->bool).
-                  (FINITE:(A->bool)->bool) (s:A->bool) /\
-                  ~((s:A->bool) = {}) /\
-                  (!(x:A).
-                       (x:A) IN (s:A->bool)
-                       ==> (P:real->bool) ((f:A->real) (x:A)))
-                  ==> (P:real->bool)
-                      ((iterate:(real->real->real)->(A->bool)->(A->real)->real)
-                       (real_mul:real->real->real)
-                       (s:A->bool)
-                      (f:A->real))))
-    ==> (P:real->bool)
-        ((product:(A->bool)->(A->real)->real) (s:A->bool) (f:A->real)) [8]
-      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "P:real->bool")))),6,5,4,3,7;
-  qed
-    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MP_TAC (MATCH_MP ITERATE_CLOSED_NONEMPTY MONOIDAL_REAL_MUL)),6,5,4,3,8;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+  let P be real->bool;
+  let f be A->real;
+  let s be A->bool;
+  assume FINITE s /\
+  ~(s = {}) /\
+  (forall x y. P x /\ P y ==> P (x * y)) /\
+  (forall a. a IN s ==> P (f a)) [hyp];
+  (forall P.
+       (forall x y. P x /\ P y ==> P (x * y))
+       ==> (forall f (s :A->bool).
+                FINITE (s :A->bool) /\
+                ~((s :A->bool) = {}) /\
+                (forall x. x IN (s :A->bool) ==> P (f x))
+                ==> P (iterate (*) (s :A->bool) f)))
+  ==> P (product (s :A->bool) f) [sufficient] by (DISCH_THEN ((o) MP_TAC (SPEC `P:real->bool`)) THEN ASM_SIMP_TAC [NEUTRAL_REAL_MUL; GSYM product]), hyp;
+qed by MP_TAC (MATCH_MP ITERATE_CLOSED_NONEMPTY MONOIDAL_REAL_MUL), hyp, sufficient;
 |miz}));;
 
 let PRODUCT_RELATED_NONEMPTY = Miz3_inline.prove
@@ -6770,412 +3376,114 @@ let PRODUCT_RELATED_NONEMPTY = Miz3_inline.prove
         (!m n m' n'. R m n /\ R m' n' ==> R (m * m') (n * n')) /\
         FINITE s /\ ~(s = {}) /\ (!i. i IN s ==> R (f i) (g i))
         ==> R (product s f) (product s g)`,
-  ("@binding:Library/products.ml:898:4:PRODUCT_RELATED_NONEMPTY:0", {miz|!(R:real->real->bool) (f:A->real) (g:A->real) (s:A->bool).
-    (!(m:real) (n:real) (m':real) (n':real).
-         (R:real->real->bool) (m:real) (n:real) /\
-         (R:real->real->bool) (m':real) (n':real)
-         ==> (R:real->real->bool)
-             ((real_mul:real->real->real) (m:real) (m':real))
-             ((real_mul:real->real->real) (n:real) (n':real))) /\
-    (FINITE:(A->bool)->bool) (s:A->bool) /\
-    ~((s:A->bool) = {}) /\
-    (!(i:A).
-         (i:A) IN (s:A->bool)
-         ==> (R:real->real->bool) ((f:A->real) (i:A))
-             ((g:A->real) (i:A)))
-    ==> (R:real->real->bool)
-        ((product:(A->bool)->(A->real)->real) (s:A->bool) (f:A->real))
-        ((product:(A->bool)->(A->real)->real) (s:A->bool) (g:A->real)) [1]
+  ("@binding:Library/products.ml:898:4:PRODUCT_RELATED_NONEMPTY:0", {miz|!R (f:A->real) g s. ((forall m n m' n'. R m n /\ R m' n' ==> R (m * m') (n * n')) /\
+FINITE s /\
+~(s = {}) /\
+(forall i. i IN s ==> R (f i) (g i))
+==> R (product s f) (product s g))
 proof
-  !(R:real->real->bool).
-      (!(m:real) (n:real).
-           (R:real->real->bool) (m:real) (n:real)
-           ==> (!(m':real) (n':real).
-                    (R:real->real->bool) (m':real) (n':real)
-                    ==> (R:real->real->bool)
-                        ((real_mul:real->real->real) (m:real)
-                        (m':real))
-                        ((real_mul:real->real->real) (n:real)
-                        (n':real))))
-      ==> (!(f:A->real) (g:A->real) (s:A->bool).
-               (FINITE:(A->bool)->bool) (s:A->bool)
-               ==> ~((s:A->bool) = {})
-               ==> (!(i:A).
-                        (i:A) IN (s:A->bool)
-                        ==> (R:real->real->bool) ((f:A->real) (i:A))
-                            ((g:A->real) (i:A)))
-               ==> (R:real->real->bool)
-                   ((product:(A->bool)->(A->real)->real) (s:A->bool)
-                   (f:A->real))
-                   ((product:(A->bool)->(A->real)->real) (s:A->bool)
-                   (g:A->real))) [2]
+  forall R.
+      (forall m n.
+           R m n ==> (forall m' n'. R m' n' ==> R (m * m') (n * n')))
+      ==> (forall f g (s :A->bool).
+               FINITE (s :A->bool)
+               ==> ~((s :A->bool) = {})
+               ==> (forall i. i IN (s :A->bool) ==> R (f i) (g i))
+               ==> R (product (s :A->bool) f) (product (s :A->bool) g)) [sufficient]
   proof
     let R be real->real->bool;
-    (!(m:real) (n:real).
-         (R:real->real->bool) (m:real) (n:real)
-         ==> (!(m':real) (n':real).
-                  (R:real->real->bool) (m':real) (n':real)
-                  ==> (R:real->real->bool)
-                      ((real_mul:real->real->real) (m:real) (m':real))
-                      ((real_mul:real->real->real) (n:real) (n':real))))
-    ==> (!(f:A->real) (g:A->real) (s:A->bool).
-             (FINITE:(A->bool)->bool) (s:A->bool)
-             ==> ~((s:A->bool) = {})
-             ==> (!(i:A).
-                      (i:A) IN (s:A->bool)
-                      ==> (R:real->real->bool) ((f:A->real) (i:A))
-                          ((g:A->real) (i:A)))
-             ==> (R:real->real->bool)
-                 ((product:(A->bool)->(A->real)->real) (s:A->bool)
-                 (f:A->real))
-                 ((product:(A->bool)->(A->real)->real) (s:A->bool)
-                 (g:A->real))) [3]
-    proof
-      assume !(m:real) (n:real).
-                 (R:real->real->bool) (m:real) (n:real)
-                 ==> (!(m':real) (n':real).
-                          (R:real->real->bool) (m':real) (n':real)
-                          ==> (R:real->real->bool)
-                              ((real_mul:real->real->real) (m:real)
-                              (m':real))
-                              ((real_mul:real->real->real) (n:real)
-                              (n':real))) [4];
-      ((!(x1:real) (y1:real) (x2:real) (y2:real).
-            (R:real->real->bool) (x1:real) (x2:real) /\
-            (R:real->real->bool) (y1:real) (y2:real)
-            ==> (R:real->real->bool)
-                ((real_mul:real->real->real) (x1:real) (y1:real))
-                ((real_mul:real->real->real) (x2:real) (y2:real)))
-       ==> (!(f:A->real) (g:A->real) (s:A->bool).
-                (FINITE:(A->bool)->bool) (s:A->bool) /\
-                ~((s:A->bool) = {}) /\
-                (!(x:A).
-                     (x:A) IN (s:A->bool)
-                     ==> (R:real->real->bool) ((f:A->real) (x:A))
-                         ((g:A->real) (x:A)))
-                ==> (R:real->real->bool)
-                    ((product:(A->bool)->(A->real)->real) (s:A->bool)
-                    (f:A->real))
-                    ((product:(A->bool)->(A->real)->real) (s:A->bool)
-                    (g:A->real))))
-      ==> (!(f:A->real) (g:A->real) (s:A->bool).
-               (FINITE:(A->bool)->bool) (s:A->bool)
-               ==> ~((s:A->bool) = {})
-               ==> (!(i:A).
-                        (i:A) IN (s:A->bool)
-                        ==> (R:real->real->bool) ((f:A->real) (i:A))
-                            ((g:A->real) (i:A)))
-               ==> (R:real->real->bool)
-                   ((product:(A->bool)->(A->real)->real) (s:A->bool)
-                   (f:A->real))
-                   ((product:(A->bool)->(A->real)->real) (s:A->bool)
-                   (g:A->real))) [5]
-        by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC []),4;
-      ((!(x1:real) (y1:real) (x2:real) (y2:real).
-            (R:real->real->bool) (x1:real) (x2:real) /\
-            (R:real->real->bool) (y1:real) (y2:real)
-            ==> (R:real->real->bool)
-                ((real_mul:real->real->real) (x1:real) (y1:real))
-                ((real_mul:real->real->real) (x2:real) (y2:real)))
-       ==> (!(f:A->real) (g:A->real) (s:A->bool).
-                (FINITE:(A->bool)->bool) (s:A->bool) /\
-                ~((s:A->bool) = {}) /\
-                (!(x:A).
-                     (x:A) IN (s:A->bool)
-                     ==> (R:real->real->bool) ((f:A->real) (x:A))
-                         ((g:A->real) (x:A)))
-                ==> (R:real->real->bool)
-                    ((iterate:(real->real->real)->(A->bool)->(A->real)->real)
-                     (real_mul:real->real->real)
-                     (s:A->bool)
-                    (f:A->real))
-                    ((iterate:(real->real->real)->(A->bool)->(A->real)->real)
-                     (real_mul:real->real->real)
-                     (s:A->bool)
-                    (g:A->real))))
-      ==> (!(f:A->real) (g:A->real) (s:A->bool).
-               (FINITE:(A->bool)->bool) (s:A->bool)
-               ==> ~((s:A->bool) = {})
-               ==> (!(i:A).
-                        (i:A) IN (s:A->bool)
-                        ==> (R:real->real->bool) ((f:A->real) (i:A))
-                            ((g:A->real) (i:A)))
-               ==> (R:real->real->bool)
-                   ((product:(A->bool)->(A->real)->real) (s:A->bool)
-                   (f:A->real))
-                   ((product:(A->bool)->(A->real)->real) (s:A->bool)
-                   (g:A->real))) [6]
-        by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [GSYM product; NEUTRAL_REAL_MUL]),4,5;
-    qed by MIZ3_HOL_BRANCHES [""] 1 (MP_TAC
-  (ISPEC (parse_term "R:real->real->bool")
-     (MATCH_MP ITERATE_RELATED_NONEMPTY MONOIDAL_REAL_MUL))),4,6;
-  qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT DISCH_TAC),3;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [IMP_CONJ; RIGHT_FORALL_IMP_THM]),2;
+    assume forall m n. R m n ==> (forall m' n'. R m' n' ==> R (m * m') (n * n')) [hyp];
+    ((forall x1 y1 x2 y2. R x1 x2 /\ R y1 y2 ==> R (x1 * y1) (x2 * y2))
+     ==> (forall f g (s :A->bool).
+              FINITE (s :A->bool) /\
+              ~((s :A->bool) = {}) /\
+              (forall x. x IN (s :A->bool) ==> R (f x) (g x))
+              ==> R (iterate (*) (s :A->bool) f)
+                  (iterate (*) (s :A->bool) g)))
+    ==> (forall f g (s :A->bool).
+             FINITE (s :A->bool)
+             ==> ~((s :A->bool) = {})
+             ==> (forall i. i IN (s :A->bool) ==> R (f i) (g i))
+             ==> R (product (s :A->bool) f) (product (s :A->bool) g)) [sufficient2] by (ASM_REWRITE_TAC [GSYM product; NEUTRAL_REAL_MUL] THEN ASM_MESON_TAC []), hyp;
+  qed by MP_TAC
+    (ISPEC `R:real->real->bool`
+       (MATCH_MP ITERATE_RELATED_NONEMPTY MONOIDAL_REAL_MUL)), hyp, sufficient2;
+qed by REWRITE_TAC [IMP_CONJ; RIGHT_FORALL_IMP_THM], sufficient;
 |miz}));;
 
 let PRODUCT_CLAUSES_LEFT = Miz3_inline.prove
  (`!f m n. m <= n ==> product(m..n) f = f(m) * product(m+1..n) f`,
-  ("@binding:Library/products.ml:909:4:PRODUCT_CLAUSES_LEFT:0", {miz|!(f:num->real) (m:num) (n:num).
-    (m:num) <= (n:num)
-    ==> (product:(num->bool)->(num->real)->real) ((m:num)..(n:num))
-        (f:num->real) =
-        (real_mul:real->real->real) ((f:num->real) (m:num))
-        ((product:(num->bool)->(num->real)->real)
-         ((m:num) + 1..(n:num))
-        (f:num->real)) [1]
-proof
-  !(f:num->real) (m:num) (n:num).
-      (m:num) <= (n:num)
-      ==> (if (m:num) + 1 <= (m:num)
-           then (product:(num->bool)->(num->real)->real)
-                ((m:num) + 1..(n:num))
-                (f:num->real)
-           else (real_mul:real->real->real) ((f:num->real) (m:num))
-                ((product:(num->bool)->(num->real)->real)
-                 ((m:num) + 1..(n:num))
-                (f:num->real))) =
-          (real_mul:real->real->real) ((f:num->real) (m:num))
-          ((product:(num->bool)->(num->real)->real)
-           ((m:num) + 1..(n:num))
-          (f:num->real)) [2] by ARITH_TAC;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [GSYM NUMSEG_LREC; PRODUCT_CLAUSES; FINITE_NUMSEG; IN_NUMSEG]),2;
+  ("@binding:Library/products.ml:909:4:PRODUCT_CLAUSES_LEFT:0", {miz|forall f m n. m <= n ==> product (m..n) f = f m * product (m + 1..n) f by (SIMP_TAC [GSYM NUMSEG_LREC; PRODUCT_CLAUSES; FINITE_NUMSEG; IN_NUMSEG] THEN ARITH_TAC);
 |miz}));;
 
 let PRODUCT_CLAUSES_RIGHT = Miz3_inline.prove
  (`!f m n. 0 < n /\ m <= n ==> product(m..n) f = product(m..n-1) f * f(n)`,
-  ("@binding:Library/products.ml:914:4:PRODUCT_CLAUSES_RIGHT:0", {miz|!(f:num->real) (m:num) (n:num).
-    0 < (n:num) /\ (m:num) <= (n:num)
-    ==> (product:(num->bool)->(num->real)->real) ((m:num)..(n:num))
-        (f:num->real) =
-        (real_mul:real->real->real)
-        ((product:(num->bool)->(num->real)->real)
-         ((m:num)..(n:num) - 1)
-        (f:num->real))
-        ((f:num->real) (n:num)) [1]
+  ("@binding:Library/products.ml:914:4:PRODUCT_CLAUSES_RIGHT:0", {miz|forall f m n.
+    0 < n /\ m <= n ==> product (m..n) f = product (m..n - 1) f * f n
 proof
   let f be num->real;
-  !(m:num) (n:num).
-      0 < (n:num) /\ (m:num) <= (n:num)
-      ==> (product:(num->bool)->(num->real)->real) ((m:num)..(n:num))
-          (f:num->real) =
-          (real_mul:real->real->real)
-          ((product:(num->bool)->(num->real)->real)
-           ((m:num)..(n:num) - 1)
-          (f:num->real))
-          ((f:num->real) (n:num)) [2]
-  proof
-    let m be num;
-    0 < 0 /\ (m:num) <= 0
-    ==> (product:(num->bool)->(num->real)->real) ((m:num)..0)
-        (f:num->real) =
-        (real_mul:real->real->real)
-        ((product:(num->bool)->(num->real)->real) ((m:num)..0 - 1)
-        (f:num->real))
-        ((f:num->real) 0) [3]
-      by SIMP_TAC [LT_REFL; PRODUCT_CLAUSES_NUMSEG; SUC_SUB1];
-    !(n:num).
-        (0 < (n:num) /\ (m:num) <= (n:num)
-         ==> (product:(num->bool)->(num->real)->real)
-             ((m:num)..(n:num))
-             (f:num->real) =
-             (real_mul:real->real->real)
-             ((product:(num->bool)->(num->real)->real)
-              ((m:num)..(n:num) - 1)
-             (f:num->real))
-             ((f:num->real) (n:num)))
-        ==> 0 < (SUC:num->num) (n:num) /\
-            (m:num) <= (SUC:num->num) (n:num)
-        ==> (product:(num->bool)->(num->real)->real)
-            ((m:num)..(SUC:num->num) (n:num))
-            (f:num->real) =
-            (real_mul:real->real->real)
-            ((product:(num->bool)->(num->real)->real)
-             ((m:num)..(SUC:num->num) (n:num) - 1)
-            (f:num->real))
-            ((f:num->real) ((SUC:num->num) (n:num))) [4]
-    proof
-      let n be num;
-      assume 0 < (n:num) /\ (m:num) <= (n:num)
-             ==> (product:(num->bool)->(num->real)->real)
-                 ((m:num)..(n:num))
-                 (f:num->real) =
-                 (real_mul:real->real->real)
-                 ((product:(num->bool)->(num->real)->real)
-                  ((m:num)..(n:num) - 1)
-                 (f:num->real))
-                 ((f:num->real) (n:num)) [5];
-    qed
-      by MIZ3_HOL_CONTEXT [""] (SIMP_TAC [LT_REFL; PRODUCT_CLAUSES_NUMSEG; SUC_SUB1]),5;
-  qed by MIZ3_HOL_BRANCHES [] 2 (INDUCT_TAC),3,4;
-qed by MIZ3_HOL_BRANCHES [] 1 (GEN_TAC),2;
+  let m be num;
+  0 < 0 /\ m <= 0 ==> product (m..0) f = product (m..0 - 1) f * f 0 [base] by SIMP_TAC [LT_REFL; PRODUCT_CLAUSES_NUMSEG; SUC_SUB1];
+  now [step]
+    let n be num;
+    thus 0 < SUC n /\ m <= SUC n
+    ==> product (m..SUC n) f = product (m..SUC n - 1) f * f (SUC n) by SIMP_TAC [LT_REFL; PRODUCT_CLAUSES_NUMSEG; SUC_SUB1];
+  end;
+qed by INDUCT_TAC, base, step;
 |miz}));;
 
 let REAL_OF_NUM_NPRODUCT = Miz3_inline.prove
  (`!f:A->num s. FINITE s ==> &(nproduct s f) = product s (\x. &(f x))`,
-  ("@binding:Library/products.ml:919:4:REAL_OF_NUM_NPRODUCT:0", {miz|!(f:A->num) (s:A->bool).
-    (FINITE:(A->bool)->bool) (s:A->bool)
-    ==> (real_of_num:num->real)((nproduct:(A->bool)->(A->num)->num)
-                                (s:A->bool)
-                               (f:A->num)) =
-        (product:(A->bool)->(A->real)->real) (s:A->bool)
-        (\(x:A). (real_of_num:num->real)((f:A->num) (x:A))) [1]
+  ("@binding:Library/products.ml:919:4:REAL_OF_NUM_NPRODUCT:0", {miz|!(f:A->num) s. (FINITE s ==> &(nproduct s f) = product s (\x. &(f x)))
 proof
   let f be A->num;
-  (real_of_num:num->real)((nproduct:(A->bool)->(A->num)->num) {}
-                         (f:A->num)) =
-  (product:(A->bool)->(A->real)->real) {}
-  (\(x:A). (real_of_num:num->real)((f:A->num) (x:A))) /\
-  (!(x:A) (s:A->bool).
-       (real_of_num:num->real)((nproduct:(A->bool)->(A->num)->num)
-                               (s:A->bool)
-                              (f:A->num)) =
-       (product:(A->bool)->(A->real)->real) (s:A->bool)
-       (\(x:A). (real_of_num:num->real)((f:A->num) (x:A))) /\
-       ~((x:A) IN (s:A->bool)) /\
-       (FINITE:(A->bool)->bool) (s:A->bool)
-       ==> (real_of_num:num->real)((nproduct:(A->bool)->(A->num)->num)
-                                   ((x:A) INSERT (s:A->bool))
-                                  (f:A->num)) =
-           (product:(A->bool)->(A->real)->real)
-           ((x:A) INSERT (s:A->bool))
-           (\(x:A). (real_of_num:num->real)((f:A->num) (x:A)))) [2]
-    by SIMP_TAC [PRODUCT_CLAUSES; NPRODUCT_CLAUSES; GSYM REAL_OF_NUM_MUL];
-qed by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC FINITE_INDUCT_STRONG),2;
+  &(nproduct {} f) = product {} (\x. &(f x)) /\
+  (forall x s.
+       &(nproduct s f) = product s (\x. &(f x)) /\ ~(x IN s) /\ FINITE s
+       ==> &(nproduct (x INSERT s) f) = product (x INSERT s) (\x. &(f x))) [sufficient] by SIMP_TAC [PRODUCT_CLAUSES; NPRODUCT_CLAUSES; GSYM REAL_OF_NUM_MUL];
+qed by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient;
 |miz}));;
 
 let PRODUCT_SUPERSET = Miz3_inline.prove
  (`!f:A->real u v.
         u SUBSET v /\ (!x. x IN v /\ ~(x IN u) ==> f(x) = &1)
         ==> product v f = product u f`,
-  ("@binding:Library/products.ml:924:4:PRODUCT_SUPERSET:0", {miz|!(f:A->real) (u:A->bool) (v:A->bool).
-    (u:A->bool) SUBSET (v:A->bool) /\
-    (!(x:A).
-         (x:A) IN (v:A->bool) /\ ~((x:A) IN (u:A->bool))
-         ==> (f:A->real) (x:A) = (real_of_num:num->real)1)
-    ==> (product:(A->bool)->(A->real)->real) (v:A->bool) (f:A->real) =
-        (product:(A->bool)->(A->real)->real) (u:A->bool) (f:A->real) [1] by SIMP_TAC
+  ("@binding:Library/products.ml:924:4:PRODUCT_SUPERSET:0", {miz|!(f:A->real) u v. (u SUBSET v /\ (forall x. x IN v /\ ~(x IN u) ==> f x = &1)
+==> product v f = product u f) by SIMP_TAC
   [product; GSYM NEUTRAL_REAL_MUL; ITERATE_SUPERSET; MONOIDAL_REAL_MUL];
 |miz}));;
 
 let PRODUCT_UNIV = Miz3_inline.prove
  (`!f:A->real s.
         support ( * ) f (:A) SUBSET s ==> product s f = product (:A) f`,
-  ("@binding:Library/products.ml:931:4:PRODUCT_UNIV:0", {miz|!(f:A->real) (s:A->bool).
-    (support:(real->real->real)->(A->real)->(A->bool)->A->bool)
-    (real_mul:real->real->real)
-    (f:A->real)
-    (:A) SUBSET
-    (s:A->bool)
-    ==> (product:(A->bool)->(A->real)->real) (s:A->bool) (f:A->real) =
-        (product:(A->bool)->(A->real)->real) (:A) (f:A->real) [1]
+  ("@binding:Library/products.ml:931:4:PRODUCT_UNIV:0", {miz|!f s. (support (*) f (:A) SUBSET s ==> product s f = product (:A) f)
 proof
-  (monoidal:(real->real->real)->bool) (real_mul:real->real->real) [2]
-    by REWRITE_TAC [MONOIDAL_REAL_MUL];
-  !(f:A->real) (s:A->bool).
-      (support:(real->real->real)->(A->real)->(A->bool)->A->bool)
-      (real_mul:real->real->real)
-      (f:A->real)
-      (:A) SUBSET
-      (s:A->bool)
-      ==> (iterate:(real->real->real)->(A->bool)->(A->real)->real)
-          (real_mul:real->real->real)
-          (s:A->bool)
-          (f:A->real) =
-          (iterate:(real->real->real)->(A->bool)->(A->real)->real)
-          (real_mul:real->real->real)
-          (:A)
-          (f:A->real) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC ITERATE_UNIV),2;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [product]),3;
+  monoidal (*) [sufficient2] by REWRITE_TAC [MONOIDAL_REAL_MUL];
+  forall f s.
+      support (*) f (:A) SUBSET s
+      ==> iterate (*) s f = iterate (*) (:A) f [sufficient] by MATCH_MP_TAC ITERATE_UNIV, sufficient2;
+qed by REWRITE_TAC [product], sufficient;
 |miz}));;
 
 let PRODUCT_PAIR = Miz3_inline.prove
  (`!f m n. product(2*m..2*n+1) f = product(m..n) (\i. f(2*i) * f(2*i+1))`,
-  ("@binding:Library/products.ml:937:4:PRODUCT_PAIR:0", {miz|!(f:num->real) (m:num) (n:num).
-    (product:(num->bool)->(num->real)->real)
-    (2 * (m:num)..2 * (n:num) + 1)
-    (f:num->real) =
-    (product:(num->bool)->(num->real)->real) ((m:num)..(n:num))
-    (\(i:num).
-         (real_mul:real->real->real) ((f:num->real) (2 * (i:num)))
-         ((f:num->real) (2 * (i:num) + 1))) [1]
-proof
-  (!(f:num->real) (m:num) (n:num).
-       (iterate:(real->real->real)->(num->bool)->(num->real)->real)
-       (real_mul:real->real->real)
-       (2 * (m:num)..2 * (n:num) + 1)
-       (f:num->real) =
-       (iterate:(real->real->real)->(num->bool)->(num->real)->real)
-       (real_mul:real->real->real)
-       ((m:num)..(n:num))
-       (\(i:num).
-            (real_mul:real->real->real) ((f:num->real) (2 * (i:num)))
-            ((f:num->real) (2 * (i:num) + 1))))
-  ==> (!(f:num->real) (m:num) (n:num).
-           (product:(num->bool)->(num->real)->real)
-           (2 * (m:num)..2 * (n:num) + 1)
-           (f:num->real) =
-           (product:(num->bool)->(num->real)->real) ((m:num)..(n:num))
-           (\(i:num).
-                (real_mul:real->real->real)
-                ((f:num->real) (2 * (i:num)))
-                ((f:num->real) (2 * (i:num) + 1)))) [2]
-    by REWRITE_TAC [product; NEUTRAL_REAL_MUL];
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (MP_TAC (MATCH_MP ITERATE_PAIR MONOIDAL_REAL_MUL)),2;
+  ("@binding:Library/products.ml:937:4:PRODUCT_PAIR:0", {miz|forall f m n.
+    product (2 * m..2 * n + 1) f =
+    product (m..n) (\i. f (2 * i) * f (2 * i + 1)) by (MP_TAC (MATCH_MP ITERATE_PAIR MONOIDAL_REAL_MUL) THEN REWRITE_TAC [product; NEUTRAL_REAL_MUL]);
 |miz}));;
 
 let PRODUCT_REFLECT = Miz3_inline.prove
  (`!x m n. product(m..n) x =
            if n < m then &1 else product(0..n-m) (\i. x(n - i))`,
-  ("@binding:Library/products.ml:942:4:PRODUCT_REFLECT:0", {miz|!(x:num->real) (m:num) (n:num).
-    (product:(num->bool)->(num->real)->real) ((m:num)..(n:num))
-    (x:num->real) =
-    (if (n:num) < (m:num)
-     then (real_of_num:num->real)1
-     else (product:(num->bool)->(num->real)->real)
-          (0..(n:num) - (m:num))
-          (\(i:num). (x:num->real) ((n:num) - (i:num)))) [1]
+  ("@binding:Library/products.ml:942:4:PRODUCT_REFLECT:0", {miz|forall x m n.
+    product (m..n) x =
+    (if n < m then &1 else product (0..n - m) (\i. x (n - i)))
 proof
-  !(m:num) (n:num) (x:num->real).
-      (product:(num->bool)->(num->real)->real) ((m:num)..(n:num))
-      (x:num->real) =
-      (if (n:num) < (m:num)
-       then (real_of_num:num->real)1
-       else (product:(num->bool)->(num->real)->real)
-            (0..(n:num) - (m:num))
-            (\(i:num). (x:num->real) ((n:num) - (i:num)))) [2]
-  proof
-    let m n be num;
-    let x be num->real;
-    (if (n:num) < (m:num)
-     then (neutral:(real->real->real)->real) (real_mul:real->real->real)
-     else (iterate:(real->real->real)->(num->bool)->(num->real)->real)
-      (real_mul:real->real->real)
-      (0..(n:num) - (m:num))
-      (\(i:num). (x:num->real) ((n:num) - (i:num)))) =
-    (if (n:num) < (m:num)
-     then (real_of_num:num->real)1
-     else (iterate:(real->real->real)->(num->bool)->(num->real)->real)
-      (real_mul:real->real->real)
-      (0..(n:num) - (m:num))
-      (\(i:num). (x:num->real) ((n:num) - (i:num)))) [3]
-      by REWRITE_TAC [NEUTRAL_REAL_MUL];
-    (iterate:(real->real->real)->(num->bool)->(num->real)->real)
-    (real_mul:real->real->real)
-    ((m:num)..(n:num))
-    (x:num->real) =
-    (if (n:num) < (m:num)
-     then (real_of_num:num->real)1
-     else (iterate:(real->real->real)->(num->bool)->(num->real)->real)
-          (real_mul:real->real->real)
-          (0..(n:num) - (m:num))
-          (\(i:num). (x:num->real) ((n:num) - (i:num)))) [4]
-      by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC LAND_CONV [MATCH_MP ITERATE_REFLECT MONOIDAL_REAL_MUL]),3;
-  qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [product]),4;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+  let x be num->real;
+  let m n be num;
+  iterate (*) (m..n) x =
+  (if n < m then &1 else iterate (*) (0..n - m) (\i. x (n - i))) [sufficient] by (GEN_REWRITE_TAC LAND_CONV [MATCH_MP ITERATE_REFLECT MONOIDAL_REAL_MUL] THEN REWRITE_TAC [NEUTRAL_REAL_MUL]);
+qed by REWRITE_TAC [product], sufficient;
 |miz}));;
 
 let PRODUCT_DELETE = Miz3_inline.prove
@@ -7193,132 +3501,47 @@ let PRODUCT_DELTA = Miz3_inline.prove
 let REAL_POW_NSUM = Miz3_inline.prove
  (`!x n s:A->bool.
         FINITE s ==> x pow (nsum s n) = product s (\i. x pow n i)`,
-  ("@binding:Library/products.ml:959:4:REAL_POW_NSUM:0", {miz|!(x:real) (n:A->num) (s:A->bool).
-    (FINITE:(A->bool)->bool) (s:A->bool)
-    ==> (real_pow:real->num->real) (x:real)
-        ((nsum:(A->bool)->(A->num)->num) (s:A->bool) (n:A->num)) =
-        (product:(A->bool)->(A->real)->real) (s:A->bool)
-        (\(i:A).
-             (real_pow:real->num->real) (x:real) ((n:A->num) (i:A))) [1]
+  ("@binding:Library/products.ml:959:4:REAL_POW_NSUM:0", {miz|!x (n:A->num) s. (FINITE s ==> x pow nsum s n = product s (\i. x pow n i))
 proof
   let x be real;
-  !(n:A->num) (s:A->bool).
-      (FINITE:(A->bool)->bool) (s:A->bool)
-      ==> (real_pow:real->num->real) (x:real)
-          ((nsum:(A->bool)->(A->num)->num) (s:A->bool) (n:A->num)) =
-          (product:(A->bool)->(A->real)->real) (s:A->bool)
-          (\(i:A).
-               (real_pow:real->num->real) (x:real) ((n:A->num) (i:A))) [2]
-  proof
-    let n be A->num;
-    (real_pow:real->num->real) (x:real)
-    ((nsum:(A->bool)->(A->num)->num) {} (n:A->num)) =
-    (product:(A->bool)->(A->real)->real) {}
-    (\(i:A). (real_pow:real->num->real) (x:real) ((n:A->num) (i:A))) /\
-    (!(x':A) (s:A->bool).
-    (real_pow:real->num->real) (x:real)
-    ((nsum:(A->bool)->(A->num)->num) (s:A->bool) (n:A->num)) =
-    (product:(A->bool)->(A->real)->real) (s:A->bool)
-    (\(i:A). (real_pow:real->num->real) (x:real) ((n:A->num) (i:A))) /\
-    ~((x':A) IN (s:A->bool)) /\
-    (FINITE:(A->bool)->bool) (s:A->bool)
-    ==> (real_pow:real->num->real) (x:real)
-    ((nsum:(A->bool)->(A->num)->num) ((x':A) INSERT (s:A->bool))
-    (n:A->num)) =
-    (product:(A->bool)->(A->real)->real) ((x':A) INSERT (s:A->bool))
-    (\(i:A). (real_pow:real->num->real) (x:real) ((n:A->num) (i:A)))) [3]
-      by SIMP_TAC [NSUM_CLAUSES; PRODUCT_CLAUSES; real_pow; REAL_POW_ADD];
-  qed by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC FINITE_INDUCT_STRONG),3;
-qed by MIZ3_HOL_BRANCHES [] 1 (GEN_TAC),2;
+  let n be A->num;
+  x pow nsum {} n = product {} (\i. x pow n i) /\
+  (forall x' s.
+       x pow nsum s n = product s (\i. x pow n i) /\
+       ~(x' IN s) /\
+       FINITE s
+       ==> x pow nsum (x' INSERT s) n =
+           product (x' INSERT s) (\i. x pow n i)) [sufficient] by SIMP_TAC [NSUM_CLAUSES; PRODUCT_CLAUSES; real_pow; REAL_POW_ADD];
+qed by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient;
 |miz}));;
 
 let POLYNOMIAL_FUNCTION_PRODUCT = Miz3_inline.prove
  (`!s:A->bool p.
         FINITE s /\ (!i. i IN s ==> polynomial_function(\x. p x i))
         ==> polynomial_function (\x. product s (p x))`,
-  ("@binding:Library/products.ml:965:4:POLYNOMIAL_FUNCTION_PRODUCT:0", {miz|!(s:A->bool) (p:real->A->real).
-    (FINITE:(A->bool)->bool) (s:A->bool) /\
-    (!(i:A).
-         (i:A) IN (s:A->bool)
-         ==> (polynomial_function:(real->real)->bool)
-             (\(x:real). (p:real->A->real) (x:real) (i:A)))
-    ==> (polynomial_function:(real->real)->bool)
-        (\(x:real).
-             (product:(A->bool)->(A->real)->real) (s:A->bool)
-             ((p:real->A->real) (x:real))) [1]
+  ("@binding:Library/products.ml:965:4:POLYNOMIAL_FUNCTION_PRODUCT:0", {miz|!(s:A->bool) p. (FINITE s /\ (forall i. i IN s ==> polynomial_function (\x. p x i))
+==> polynomial_function (\x. product s (p x)))
 proof
-  !(x:A) (s:A->bool).
-      (!(p:real->A->real).
-           (!(i:A).
-                (i:A) IN (s:A->bool)
-                ==> (polynomial_function:(real->real)->bool)
-                    (\(x:real). (p:real->A->real) (x:real) (i:A)))
-           ==> (polynomial_function:(real->real)->bool)
-               (\(x:real).
-                    (product:(A->bool)->(A->real)->real) (s:A->bool)
-                    ((p:real->A->real) (x:real)))) /\
-      ~((x:A) IN (s:A->bool)) /\
-      (FINITE:(A->bool)->bool) (s:A->bool)
-      ==> (!(p:real->A->real).
-               (!(i:A).
-                    (i:A) IN (x:A) INSERT (s:A->bool)
-                    ==> (polynomial_function:(real->real)->bool)
-                        (\(x:real). (p:real->A->real) (x:real) (i:A)))
-               ==> (polynomial_function:(real->real)->bool)
-                   (\(x':real).
-                        (real_mul:real->real->real)
-                        ((p:real->A->real) (x':real) (x:A))
-                        ((product:(A->bool)->(A->real)->real)
-                         (s:A->bool)
-                        ((p:real->A->real) (x':real))))) [2]
-    by SIMP_TAC [FORALL_IN_INSERT; POLYNOMIAL_FUNCTION_MUL];
-  (!(p:real->A->real).
-       (!(i:A).
-            (i:A) IN {}
-            ==> (polynomial_function:(real->real)->bool)
-                (\(x:real). (p:real->A->real) (x:real) (i:A)))
-       ==> (polynomial_function:(real->real)->bool)
-           (\(x:real).
-                (product:(A->bool)->(A->real)->real) {}
-                ((p:real->A->real) (x:real)))) /\
-  (!(x:A) (s:A->bool).
-       (!(p:real->A->real).
-            (!(i:A).
-                 (i:A) IN (s:A->bool)
-                 ==> (polynomial_function:(real->real)->bool)
-                     (\(x:real). (p:real->A->real) (x:real) (i:A)))
-            ==> (polynomial_function:(real->real)->bool)
-                (\(x:real).
-                     (product:(A->bool)->(A->real)->real) (s:A->bool)
-                     ((p:real->A->real) (x:real)))) /\
-       ~((x:A) IN (s:A->bool)) /\
-       (FINITE:(A->bool)->bool) (s:A->bool)
-       ==> (!(p:real->A->real).
-                (!(i:A).
-                     (i:A) IN (x:A) INSERT (s:A->bool)
-                     ==> (polynomial_function:(real->real)->bool)
-                         (\(x:real). (p:real->A->real) (x:real) (i:A)))
-                ==> (polynomial_function:(real->real)->bool)
-                    (\(x':real).
-                         (product:(A->bool)->(A->real)->real)
-                         ((x:A) INSERT (s:A->bool))
-                         ((p:real->A->real) (x':real))))) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [PRODUCT_CLAUSES; POLYNOMIAL_FUNCTION_CONST]),2;
-  !(s:A->bool).
-      (FINITE:(A->bool)->bool) (s:A->bool)
-      ==> (!(p:real->A->real).
-               (!(i:A).
-                    (i:A) IN (s:A->bool)
-                    ==> (polynomial_function:(real->real)->bool)
-                        (\(x:real). (p:real->A->real) (x:real) (i:A)))
-               ==> (polynomial_function:(real->real)->bool)
-                   (\(x:real).
-                        (product:(A->bool)->(A->real)->real)
-                        (s:A->bool)
-                        ((p:real->A->real) (x:real)))) [4]
-    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC FINITE_INDUCT_STRONG),3;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [IMP_CONJ; RIGHT_FORALL_IMP_THM]),4;
+  (forall p.
+       (!(i :A). i IN {} ==> polynomial_function (\x. p x i))
+       ==> polynomial_function (\x. product {} (p x))) /\
+  (forall x s.
+       (forall p.
+            (!(i :A). i IN s ==> polynomial_function (\x. p x i))
+            ==> polynomial_function (\x. product s (p x))) /\
+       ~(x IN s) /\
+       FINITE s
+       ==> (forall p.
+                (!(i :A).
+                 i IN x INSERT s ==> polynomial_function (\x. p x i))
+                ==> polynomial_function
+                    (\x'. product (x INSERT s) (p x')))) [sufficient2] by SIMP_TAC [PRODUCT_CLAUSES; POLYNOMIAL_FUNCTION_CONST; FORALL_IN_INSERT; POLYNOMIAL_FUNCTION_MUL];
+  (!(s :A->bool).
+   FINITE s
+   ==> (forall p.
+            (forall i. i IN s ==> polynomial_function (\x. p x i))
+            ==> polynomial_function (\x. product s (p x)))) [sufficient] by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient2;
+qed by REWRITE_TAC [IMP_CONJ; RIGHT_FORALL_IMP_THM], sufficient;
 |miz}));;
 
 let th = Miz3_inline.prove

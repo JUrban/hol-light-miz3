@@ -1,0 +1,11 @@
+{
+  "files": {
+    "Library/products.ml": "cdbbac21918fc02aa53219ade91d2ba0971e83d53cb5b6ab7be3bacc6aa48650"
+  },
+  "loads": [
+    "Library/products.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [],
+  "original_source_sha256": "61ceb957860dc3bf53fbf3e0e1c4e613e71d411abb6ce8cc683bb3f9cc83a8ba"
+}

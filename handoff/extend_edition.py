@@ -16,6 +16,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'miz3'))
 from audit_edition import audit
+from build_miz3_sources import same_sequent_up_to_invented_types
 from index_proof_typing import index as typing_index
 from index_remaining_files import evidence_rows, selector_file
 from miz3_proof_provenance import HISTORY_MEMBER as PROVENANCE_HISTORY
@@ -266,12 +267,10 @@ def extend(stock, previous, output, updates, native_inputs, spans, proof_calls, 
             index_rows, sequents = candidates[generated]
             rows = index_rows.get(file, ())
             selectors = proof_keys(rows)
-            earlier = proof_keys(old.get(file, ()))
-            if not rows or len(selectors) != len(rows) or not earlier <= selectors:
+            earlier = {row['selector']: row for row in old.get(file, ())}
+            if not rows or len(selectors) != len(rows) or not earlier.keys() <= selectors:
                 raise ValueError(f'Update drops an existing checked source position in {file}')
             data = (generated / file).read_bytes()
-            if reuse_checked_corpus and (rows != old.get(file) or data != published.read('hol-light/' + file)):
-                raise ValueError(f'Reusing the checked corpus requires identical source bytes and proof correspondence in {file}')
             if file in window_files:
                 original = subprocess.check_output(['git', 'show', pin.decode().strip() + ':' + file], cwd=stock)
                 covered = set()
@@ -293,11 +292,25 @@ def extend(stock, previous, output, updates, native_inputs, spans, proof_calls, 
                     raise ValueError(f'No byte-exact original-context return for {file}')
                 if any(checked.get(selector) != 'checked' for selector in selectors):
                     raise ValueError(f'Missing rewritten source proof check in {file}')
-            for selector in selectors:
+            for row in rows:
+                selector = row['selector']
                 member = md5(selector.encode()).hexdigest() + '.sequent'
-                if selector in earlier and original_sequents[member] != sequents[member]:
-                    raise ValueError(f'Original sequent differs at {selector}')
-                original_sequents[member] = sequents[member]
+                current = sequents[member]
+                if selector in earlier:
+                    previous = original_sequents[member]
+                    previous_row = earlier[selector]
+                    prior_digests = set(previous_row.get('prior_original_sequent_digests', ()))
+                    if previous != current:
+                        if (file in window_files or previous_row.get('kernel_rule') or row.get('kernel_rule') or
+                                not same_sequent_up_to_invented_types(previous, current)):
+                            raise ValueError(f'Original sequent differs at {selector}')
+                        prior_digests.add(sha256(previous).hexdigest())
+                    prior_digests.discard(sha256(current).hexdigest())
+                    if prior_digests:
+                        row['prior_original_sequent_digests'] = sorted(prior_digests)
+                original_sequents[member] = current
+            if reuse_checked_corpus and (rows != old.get(file) or data != published.read('hol-light/' + file)):
+                raise ValueError(f'Reusing the checked corpus requires identical source bytes and proof correspondence in {file}')
             update_prerequisites(reference, generated, selectors)
             updates_by_file[file] = rows
             store_file(tree, file, data)
