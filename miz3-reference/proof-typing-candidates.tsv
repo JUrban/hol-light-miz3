@@ -306,7 +306,6 @@ Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:279:4:FREEFORM_LEMMA2:0
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:1778:4:DIAGONAL_MATRIX_INV_EXPLICIT:0	87	275	649
 100/reciprocity.ml	@binding:100/reciprocity.ml:207:4:NPRODUCT_DELTA_CONST:0	87	210	14
 Unity/mk_ensures.ml	@binding:Unity/mk_ensures.ml:124:4:EXIST_TRANSITION_thm1:0	87	207	1
-100/pascal.ml	@binding:100/pascal.ml:596:4:PASCAL_AFFINE_CIRCLE:0	87	196	454
 Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:392:4:COMPLEXITY_FORMSUBST:0	87	188	6
 Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:557:4:FV_SUBSET_VARS:0	87	188	129
 Logic/given.ml	@binding:Logic/given.ml:602:4:ALLRESOLVENTS_CLAUSE:0	87	188	15

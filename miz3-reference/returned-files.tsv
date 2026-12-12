@@ -26,7 +26,7 @@ file	run	load_files	released_sha256	run_status
 100/isosceles.ml	extension-isosceles-original-context-inline	100/isosceles.ml	394577d8f44e9c599c1b606640c1a76d35f8809d5207fef721cccacd6551c69e	completed
 100/minkowski.ml	extension-minkowski-inline	100/minkowski.ml	e46c2ae67eca7adb07950d127965922966dfc8ec25b53acd7f1424cd002a0913	completed
 100/morley.ml	extension-morley-checker-first-original-context-inline	100/morley.ml	f35a51c94394843ade380925bbca00ecd9809755ee2b398ea63af13d0d556cee	completed
-100/pascal.ml	extension-pascal-inline	100/pascal.ml	fcc9f80873327af03dd068799bdeb1f9e2595227f16b219b9d1441e1ea921895	completed
+100/pascal.ml	extension-100-pascal-original-prerequisites-original-ranked-pascal-typing-inline	100/pascal.ml	7272445d162535456ff1af2d2ac7293c365993e93539af7837fb2e9e2116510e	completed
 100/pick.ml	extension-pick-inline	100/pick.ml	24a6e281fbd32294236b84b6059efa8ce003dbc2d8868201a62b36ac178b5604	completed
 100/piseries.ml	extension-piseries-polynomial-zero-original-context-inline	100/piseries.ml	7a11048b8b3c38957b2a05362727a757c30a62d0586565d4fce079db08489f24	completed
 100/platonic.ml	extension-platonic-compact-cramer-complete-inline	100/platonic.ml	12569d064f0c8d880771986facc6a9e038045ef579d43c64d2023ff347634cec	completed

@@ -2,7 +2,6 @@ file	selector	typed_symbols	distinct_symbols
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:15052:4:MEASURABLE_ON_PARTIAL_DERIVATIVES:0	26720	98
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:31273:4:RADEMACHER_UNIV:0	24612	91
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:2866:4:COVERING_LEMMA:0	24204	80
-100/pascal.ml	@binding:100/pascal.ml:423:4:PASCAL:0	23229	17
 Examples/brunn_minkowski.ml	@binding:Examples/brunn_minkowski.ml:94:4:BRUNN_MINKOWSKI_ELEMENTARY:0	22893	86
 Autoformalization/fifteen_theorem.ml	@binding:Autoformalization/fifteen_theorem.ml:3289:4:IQ_111_CORNER_CASES:0	21553	9
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:31792:4:STEPANOV_GEN:0	20495	67
@@ -120,7 +119,6 @@ Multivariate/paths.ml	@binding:Multivariate/paths.ml:4095:4:LOCALLY_LIPSCHITZ_GE
 Logic/linear.ml	@binding:Logic/linear.ml:577:4:LINEAR_RESOLUTION_COMPLETE:0	5846	98
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:23880:4:URYSOHN_LEMMA:0	5838	49
 100/piseries.ml	@binding:100/piseries.ml:2933:4:TAYLOR_COT_BOUND_GENERAL:0	5806	27
-100/pascal.ml	@binding:100/pascal.ml:350:4:PASCAL_DIRECT:0	5768	20
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:3237:4:Multivariate_taylor.partial_convex_max:0	5711	64
 Multivariate/geom.ml	@binding:Multivariate/geom.ml:1136:4:ANGLE_TRIANGLE_LAW:0	5649	124
 Logic/support.ml	@binding:Logic/support.ml:678:4:SOS_RESOLUTION_COMPLETE:0	5639	84
@@ -3072,7 +3070,6 @@ Probability/distributions.ml	@binding:Probability/distributions.ml:1452:4:NB_SER
 Probability/expectation.ml	@binding:Probability/expectation.ml:16326:4:SLLN_GAP_CONTROL_BOUNDED:0	274	29
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:14517:4:SUMS_OFFSET_REV:0	274	20
 define.ml	@binding:define.ml:136:4:ADMISSIBLE_SEQPATTERN:0	274	14
-100/pascal.ml	@binding:100/pascal.ml:596:4:PASCAL_AFFINE_CIRCLE:0	273	24
 Logic/birkhoff.ml	@binding:Logic/birkhoff.ml:9:4:MAP_EQ_ALL2:0	273	12
 calc_rat.ml	@binding:calc_rat.ml:50:4:RAT_LEMMA4:0	273	12
 Arithmetic/godel.ml	@binding:Arithmetic/godel.ml:512:4:COMPLETE_SOUND_SENTENCE:0	272	22
@@ -12676,6 +12673,7 @@ wf.ml	@binding:wf.ml:155:4:WF_EREC:0	6	1
 100/green.ml	@binding:100/green.ml:2273:4:RADIAL_INTEGRAL_NEG_FW:0	5	2
 100/green.ml	@binding:100/green.ml:645:4:NEGLIGIBLE_GRAPH_PRODUCT:0	5	4
 100/independence.ml	@binding:100/independence.ml:223:4:NORM_KLEINIFY_LT:0	5	1
+100/pascal.ml	@binding:100/pascal.ml:596:4:PASCAL_AFFINE_CIRCLE:0	5	1
 100/piseries.ml	@binding:100/piseries.ml:100:4:COT_TAN:0	5	4
 100/polyhedron.ml	@binding:100/polyhedron.ml:298:4:HYPERPLANE_CELL_INTER:0	5	1
 100/transcendence.ml	@binding:100/transcendence.ml:11032:4:algebraic_number_is_root_monic_irreducible_QinC_poly:0	5	2
@@ -19096,6 +19094,8 @@ wf.ml	@binding:wf.ml:226:4:WF_LEX:0	2	2
 100/morley.ml	@binding:100/morley.ml:124:4:ROTATE_EQ_REFLECT_LEMMA:0	1	1
 100/morley.ml	@binding:100/morley.ml:215:4:AFFINE_GROUP_EQ:0	1	1
 100/pascal.ml	@binding:100/pascal.ml:11:4:NORMAL_EXISTS:0	1	1
+100/pascal.ml	@binding:100/pascal.ml:350:4:PASCAL_DIRECT:0	1	1
+100/pascal.ml	@binding:100/pascal.ml:423:4:PASCAL:0	1	1
 100/perfect.ml	@binding:100/perfect.ml:86:4:SIGMA_0:0	1	1
 100/pick.ml	@binding:100/pick.ml:1035:4:POLYGONAL_PATH_CONS_CONS:0	1	1
 100/pick.ml	@binding:100/pick.ml:122:4:INTEGRAL_VECTOR_VEC:0	1	1

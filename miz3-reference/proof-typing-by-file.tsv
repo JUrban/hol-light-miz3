@@ -35,7 +35,6 @@ Logic/positive.ml	53	32264	150
 Arithmetic/sigmacomplete.ml	52	31607	108
 100/polyhedron.ml	53	31024	139
 Arithmetic/derived.ml	110	30196	96
-100/pascal.ml	44	29834	57
 Logic/birkhoff.ml	40	28943	137
 Model/semantics.ml	30	28437	136
 Multivariate/cauchy.ml	476	26309	150
@@ -268,6 +267,7 @@ Examples/bitblast_generic.ml	43	601	33
 Examples/holby.ml	47	598	28
 Autoformalization/three_squares.ml	88	581	54
 Quaternions/qderivative.hl	6	572	18
+100/pascal.ml	44	571	22
 Tutorial/Tactics_and_tacticals.ml	9	561	12
 class.ml	44	534	17
 Mizarlight/duality_holby.ml	17	531	29
