@@ -1,0 +1,148 @@
+{
+  "archives": [
+    "geometric_algebra-geometricalgebra-original-prerequisites-original-trip-fin-sum-witness/archives/3201c381eb1d34c5b9ba.zip",
+    "multivariate-topology-original-prerequisites-original-local-meson-context/archives/25b13d16b3ba5a2e0d24.zip",
+    "pocklington-original-upstream-recipe-unclassified-automation/archives/923c231e317884264fc4.zip",
+    "sets-and-first-order-logic-generator-evidence/archives/fol.zip",
+    "sets-and-first-order-logic-generator-evidence/archives/sets.zip",
+    "standalone-original-vector-generator/archives/Vectors.zip",
+    "tutorial-defining_new_types-original-prerequisites-original-type-witness/archives/a720becaf121f82dbe2e.zip",
+    "wz-examples-original-maxima-driver-current-scanner/archives/90f5644db7959671cd8b.zip"
+  ],
+  "checkpoint": "native-143.zip",
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47484-original-lexical-and-automatic-replays",
+  "original_replays": [
+    {
+      "file": "Multivariate/topology.ml",
+      "matched_sequents": 2447,
+      "rewritten_source_sha256": "6ce2b973e0cf568940b112f656b5a0926fd8a4d4ef25bcb166aa7150c5b4abe7"
+    },
+    {
+      "file": "Library/pocklington.ml",
+      "matched_sequents": 201,
+      "rewritten_source_sha256": "59a7299515f4110d9b5860dafdc33cbf574bfbb1cf1cec380232f509d0c1b892"
+    },
+    {
+      "file": "Tutorial/Defining_new_types.ml",
+      "matched_sequents": 22,
+      "rewritten_source_sha256": "a95d14a434234fc4cee9babdb82b87575f451f0a3706120c481273db8fe606ef"
+    },
+    {
+      "file": "Geometric_Algebra/geometricalgebra.ml",
+      "matched_sequents": 217,
+      "rewritten_source_sha256": "beff41c4f4d4780a9d54338c3da3d8c763314f3e60916aecb76a51b9979cb577"
+    }
+  ],
+  "typed_generator_receipts": [
+    {
+      "archive": "standalone-original-vector-generator/archives/Vectors.zip",
+      "archive_sha256": "97ce373f5ce854e42b0467de3c9c5061265423fb2337007f3aa7b69d8be6d962",
+      "corpus_transcript": "runs/standalone-original-vector-generator/Vectors/original.log",
+      "enclosing_binding": "VEC3_RULE",
+      "file": "Tutorial/Vectors.ml",
+      "literal_call": "prove(tm,VEC3_TAC)",
+      "ordinary_signature": "MIZ3_GENERATOR_TYPE\tTutorial/Vectors.ml\tVEC3_RULE\t2382\t2405\tterm -> thm",
+      "original_range": [
+        2387,
+        2405
+      ],
+      "original_sha256": "54d8b98587dc256f371206ebc1ecf0351c2c42a0ba6a6dbde03743073e070e54",
+      "reason": "The vector rule takes the target term from the caller.",
+      "reproduction_phrases": [
+        "loadt \"stock-position-observer.ml\";;",
+        "let restore = Miz3_probe_generator_types.install \"Tutorial/Vectors.ml\" [\"VEC3_RULE\"];;",
+        "loadt \"Tutorial/Vectors.ml\";;",
+        "restore ();;"
+      ],
+      "reproduction_source": "runs/standalone-original-vector-generator/Vectors/stock-position-observer.ml",
+      "reproduction_source_sha256": "ccab7e588d130bf791c9769495b3f13a5a58c9cc75b39e8139904792fa7bf834",
+      "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+      "transcript_line": 25641,
+      "transcript_member": "original.log",
+      "transcript_sha256": "f871ac09aac895e6556d4548d990516227b11383cf00394cc05884bfafcd6b99",
+      "typed_binding_range": [
+        2382,
+        2405
+      ]
+    },
+    {
+      "archive": "sets-and-first-order-logic-generator-evidence/archives/fol.zip",
+      "archive_sha256": "949a984c240a468cf62f40481f0f5c3fefc1ed10b8f112588c84b9718b7f7708",
+      "corpus_transcript": "runs/sets-and-first-order-logic-generator-evidence/fol/original.log",
+      "enclosing_binding": "new_nested_recursive_definition/eth",
+      "file": "Logic/fol.ml",
+      "literal_call": "prove(tm',\n                  REWRITE_TAC[GSYM SKOLEM_THM] THEN\n                  REPEAT GEN_TAC THEN\n                  W(ACCEPT_TAC o rawprover o snd o dest_exists o snd))",
+      "ordinary_signature": "MIZ3_GENERATOR_TYPE\tLogic/fol.ml\tnew_nested_recursive_definition\t3001\t3494\tthm -> term -> thm",
+      "original_range": [
+        3263,
+        3434
+      ],
+      "original_sha256": "e00178e2f5b4b3090f648499e098a2ee3503ee9b57075d1b950772ec21dc01c5",
+      "reason": "The rule constructs the existence proposition from the supplied nested recursive equation and recursion theorem.",
+      "reproduction_phrases": [
+        "loadt \"stock-position-observer.ml\";;",
+        "let restore = Miz3_probe_generator_types.install \"Logic/fol.ml\" [\"new_nested_recursive_definition\"];;",
+        "loadt \"Logic/fol.ml\";;",
+        "restore ();;"
+      ],
+      "reproduction_source": "runs/sets-and-first-order-logic-generator-evidence/fol/stock-position-observer.ml",
+      "reproduction_source_sha256": "ccab7e588d130bf791c9769495b3f13a5a58c9cc75b39e8139904792fa7bf834",
+      "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+      "transcript_line": 80,
+      "transcript_member": "original.log",
+      "transcript_sha256": "5b0402a9caf1ae0542f4b60ca558509df0cfbcc9ad7911ec11c5a48435f816cc",
+      "typed_binding_range": [
+        3001,
+        3494
+      ]
+    },
+    {
+      "archive": "sets-and-first-order-logic-generator-evidence/archives/sets.zip",
+      "archive_sha256": "bab30ca557331749f396ce73463b7aacaa8404544ed678c6f59d096444628ec6",
+      "corpus_transcript": "runs/sets-and-first-order-logic-generator-evidence/sets/original.log",
+      "enclosing_binding": "SET_RULE",
+      "file": "sets.ml",
+      "literal_call": "prove(tm,SET_TAC[])",
+      "ordinary_signature": "MIZ3_GENERATOR_TYPE\tsets.ml\tSET_RULE\t12912\t12936\tterm -> thm",
+      "original_driver_prefix": {
+        "archive_member": "source-prefix.ml",
+        "bytes": 6363,
+        "corpus_member": "runs/sets-and-first-order-logic-generator-evidence/sets/source-prefix.ml",
+        "driver": "hol_lib.ml",
+        "sha256": "1e5cc00b037d0246ac0ae315bcd194cc081a8ee89938c7c340d7781c4d8273ca"
+      },
+      "original_range": [
+        12917,
+        12936
+      ],
+      "original_sha256": "1e1ed89a8b2fe689105f3ff49866588b85a32568b35ad6be2d4ee211796d2ecb",
+      "reason": "The rule proves the supplied HOL proposition using the original set tactic.",
+      "reproduction_phrases": [
+        "loadt \"stock-position-observer.ml\";;",
+        "let restore = Miz3_probe_generator_types.install \"sets.ml\" [\"SET_RULE\"];;",
+        "loads \"sets.ml\";;",
+        "restore ();;"
+      ],
+      "reproduction_source": "runs/sets-and-first-order-logic-generator-evidence/sets/stock-position-observer.ml",
+      "reproduction_source_sha256": "ccab7e588d130bf791c9769495b3f13a5a58c9cc75b39e8139904792fa7bf834",
+      "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+      "transcript_line": 2380,
+      "transcript_member": "original.log",
+      "transcript_sha256": "4db63c112c8820ea112f224cdfbcda7611d6c588a884d2a8a2f537f94fb127a7",
+      "typed_binding_range": [
+        12912,
+        12936
+      ]
+    }
+  ],
+  "wz_original_driver": {
+    "bound_theorems": 42,
+    "original_archive": "wz-examples-original-maxima-driver-current-scanner/archives/90f5644db7959671cd8b.zip",
+    "original_returned": true,
+    "tool": {
+      "package": "Ubuntu noble maxima 5.46.0-11build3",
+      "version": "Warning: SIMPLE-WARNING: Maxima is unable to set up the help system.\n(Details: CL-INFO::LOAD-PRIMARY-INDEX: Condition in CL-INFO::LOAD-PRIMARY-INDEX [or a callee]: INTERNAL-SIMPLE-FILE-ERROR: File error on #p\"/usr/share/doc/maxima/info/maxima-index.lisp\": File does not exist.)\n\nMaxima 5.46.0",
+      "wrapper_sha256": "bef7c6adf233662b89c09a547aaa80e49bedaf3c47cc738df08c71f98abfaec0"
+    }
+  }
+}

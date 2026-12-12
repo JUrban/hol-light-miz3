@@ -4,8 +4,8 @@
   "base_commit": "60ea90417c2f1c8600e1d5c5ea5eb976a7a6fb10",
   "checked_positions": 19254,
   "files_with_positions": 334,
-  "raw_archives": 1400,
-  "member_count": 12386,
+  "raw_archives": 1408,
+  "member_count": 12399,
   "queues": [
     "continue-readable-sweep.py",
     "repair-wave-275-elliptic-curve-driver/run-articles.py",
@@ -751,6 +751,11 @@
       "file": "native-142.zip",
       "bytes": 565795,
       "sha256": "1a29968303868102d9ba3678be65dbf9fa7b21c74da6ab03bdd65b9b0bf82869"
+    },
+    {
+      "file": "native-143.zip",
+      "bytes": 1371769,
+      "sha256": "af99c24894fd17cca01994eb49f23981abb2dce36429d933cca54a65f0059be4"
     }
   ],
   "migration_checkpoint": {
@@ -3110,6 +3115,43 @@
         "source/Multivariate/integration.ml": {
           "archives": 1,
           "independently_checked_positions": 22
+        }
+      }
+    },
+    {
+      "part": "native-143.zip",
+      "native_runs": {
+        "source/Geometric_Algebra/geometricalgebra.ml": {
+          "archives": 1,
+          "independently_checked_positions": 1
+        },
+        "source/Multivariate/topology.ml": {
+          "archives": 1,
+          "independently_checked_positions": 2
+        },
+        "source/Library/pocklington.ml": {
+          "archives": 1,
+          "independently_checked_positions": 200
+        },
+        "source/Logic/fol.ml": {
+          "archives": 1,
+          "independently_checked_positions": 0
+        },
+        "source/sets.ml": {
+          "archives": 1,
+          "independently_checked_positions": 0
+        },
+        "source/Tutorial/Vectors.ml": {
+          "archives": 1,
+          "independently_checked_positions": 0
+        },
+        "source/Tutorial/Defining_new_types.ml": {
+          "archives": 1,
+          "independently_checked_positions": 1
+        },
+        "WZ/make": {
+          "archives": 1,
+          "independently_checked_positions": 0
         }
       }
     }
