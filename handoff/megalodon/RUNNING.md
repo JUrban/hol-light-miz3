@@ -113,6 +113,8 @@ Eta reduction follows the lexical target binders. This preserves graph-to-functi
 
 Witness steps follow the goal recorded by the native reader. If an earlier source step left the target checker at a different goal, the renderer keeps the witness in a local conditional claim with its recorded assumptions. The four reference fixtures and four Core controls passed with all 78 observed steps retained.
 
+A local claim for a source `let` preserves the native goal's binder even when the outer statement has simplified it away. The claim keeps the source goal's recorded assumptions. `DIMINDEX_NONZERO` and `HAS_SIZE_FINITE_IMAGE` retain their full proof bodies, with all six observed steps accepted across the two controls.
+
 HOL set comprehensions without bound variables become conditional singletons. The checker accepted the `RING_SPAN_FINITE` control with all 31 observed steps.
 
 A partially applied HOL conditional receives its missing arguments as typed lambdas, then follows the ordinary conditional translation. The three Ringtheory controls retained all 65 observed steps, including six that previously lacked a mapping.

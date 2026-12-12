@@ -75,7 +75,7 @@ let rec rename scope = function
   | App (f,x) -> App (rename scope f,rename scope x)
   | term -> term
 
-let elaborate st scope tm view =
+let elaborate ?(rewrite=true) st scope tm view =
   ignore (Hol.type_of [] tm);
   List.iter (fun name ->
     if not (List.mem_assoc name st.ctx.tyvar_names) then
@@ -87,9 +87,10 @@ let elaborate st scope tm view =
     let meta_scope = List.filter_map (fun b -> match b.view with
       | Elab.VMetaFun (ds,_) | Elab.VMetaPred ds -> Some (b.target,List.length ds)
       | _ -> None) scope in
-    let result = Elab.elab st.ctx (rename scope tm) view in fst (Rewrite.run ~scope:meta_scope result))
+    let result = Elab.elab st.ctx (rename scope tm) view in
+    if rewrite then fst (Rewrite.run ~scope:meta_scope result) else result)
 
-let proposition st scope tm = elaborate st scope tm Elab.VProp
+let proposition ?rewrite st scope tm = elaborate ?rewrite st scope tm Elab.VProp
 let subst variable value = Mg.subst [variable,value]
 
 let same_target a b =
@@ -197,9 +198,17 @@ let assumptions st scope node =
   List.map (function
     | `List [`String label; `Int index] ->
         if index < 0 || index >= Array.length st.facts then
-          missing "witness goal assumption has no typed fact";
+          missing "source goal assumption has no typed fact";
         label,proposition st scope (tm_of_json st.facts.(index))
-    | _ -> missing "invalid witness goal assumption") (list "assumptions" (field "before" node))
+    | _ -> missing "invalid source goal assumption") (list "assumptions" (field "before" node))
+
+let scoped_goal st depth scope node name goal render =
+  let premises = assumptions st scope node in
+  let conditional = List.fold_right (fun (_,fact) body -> Mg.Imp (fact,body)) premises goal in
+  claim st depth (fresh st name) conditional (fun depth ->
+    List.iter (fun (label,fact) -> assume st depth (fresh st ("H" ^ label)) fact) premises;
+    render depth;
+    admitted st depth)
 
 let rec open_exists st depth node scope proof goal = function
   | [] -> scope
@@ -241,11 +250,10 @@ let rec render_steps st depth goal scope = function
         | None ->
             Buffer.truncate st.buffer length;
             st.ctx.used <- names;
-            let original_goal = proposition st scope (before node) in
-            claim st depth (fresh st "Hgeneralized") original_goal (fun depth ->
+            let original_goal = proposition ~rewrite:false st scope (before node) in
+            scoped_goal st depth scope node "Hgeneralized" original_goal (fun depth ->
               let active, scope = introduce_step st depth original_goal scope node in
-              ignore (render_steps st depth active scope rest);
-              admitted st depth);
+              ignore (render_steps st depth active scope rest));
             goal,scope)
   | node::rest when List.mem (kind node) ["assume"; "suppose"] ->
       attempt st node (goal,scope) (fun () ->
@@ -274,12 +282,7 @@ let rec render_steps st depth goal scope = function
           render_steps st depth next scope rest in
         if same_target active goal then Some (continue depth goal)
         else begin
-          let premises = assumptions st scope node in
-          let conditional = List.fold_right (fun (_,fact) body -> Mg.Imp (fact,body)) premises active in
-          claim st depth (fresh st "Hwitness") conditional (fun depth ->
-            List.iter (fun (label,fact) -> assume st depth (fresh st ("H" ^ label)) fact) premises;
-            ignore (continue depth active);
-            admitted st depth);
+          scoped_goal st depth scope node "Hwitness" active (fun depth -> ignore (continue depth active));
           Some (goal,scope)
         end) in
       (match rendered with Some result -> result | None -> render_steps st depth goal scope rest)
