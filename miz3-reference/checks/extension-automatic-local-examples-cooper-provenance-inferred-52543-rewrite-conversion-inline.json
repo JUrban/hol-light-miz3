@@ -1,0 +1,10 @@
+{
+  "files": {
+    "Examples/cooper.ml": "52bde58e21a391aeffa7e518213ac9c74c5852680600c65f2fcca7b6c44a47ef"
+  },
+  "loads": [
+    "Examples/cooper.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": []
+}

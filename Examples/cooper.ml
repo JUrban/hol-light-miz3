@@ -5819,7 +5819,9 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [INT_NOT_LT; INT_GT]),3;
 
 let COOPER_CONV =
   let FORALL_ELIM_CONV = GEN_REWRITE_CONV I
-   [prove(`(!x. P x) <=> ~(?x. ~(P x))`,MESON_TAC[])]
+   [Miz3_inline.prove(`(!x. P x) <=> ~(?x. ~(P x))`,("@binding:Examples/cooper.ml:1261:4:__miz3_local_52543:0", {miz|parameter P be ?147823->bool;
+(forall x. P x) <=> ~(exists x. ~P x) by MESON_TAC [];
+|miz}))]
   and not_tm = `(~)` in
   let rec conv vars tm =
     if is_conj tm || is_disj tm then

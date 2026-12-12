@@ -8082,7 +8082,7 @@ Examples/cooper.ml	46308	46452	INTERP_CONV/pth_comp	checked call	@binding:Exampl
 Examples/cooper.ml	47979	48062	EXPAND_INT_CASES_CONV/pth_base	checked call	@binding:Examples/cooper.ml:1157:17:__miz3_local_47979:0	5a4173af5ec182ebf67e84c7a399aa097055ff558d1a2381239180e631364263
 Examples/cooper.ml	48080	48433	EXPAND_INT_CASES_CONV/pth_step	checked call	@binding:Examples/cooper.ml:1160:17:__miz3_local_48080:0	8072a45d83f4b0f9b72660a7fd77b55fde229c0b5de744e1952dfc9703d5884c
 Examples/cooper.ml	51435	51626	NNF_POSINEQ_CONV/pth	checked call	@binding:Examples/cooper.ml:1236:12:__miz3_local_51435:0	f7a123ae09726d42959e167201b85b83db6def1680a5fd1e4e8c7298f2d94bf2
-Examples/cooper.ml	52543	52591	COOPER_CONV/FORALL_ELIM_CONV	original call retained		ece6821d05d7cf55f10adb557fbd11ce2374c1f909dcb8d2a18a579925bf8432
+Examples/cooper.ml	52543	52591	COOPER_CONV/FORALL_ELIM_CONV	checked call	@binding:Examples/cooper.ml:1261:4:__miz3_local_52543:0	ece6821d05d7cf55f10adb557fbd11ce2374c1f909dcb8d2a18a579925bf8432
 Examples/dickson.ml	495	2882	DICKSON	checked call	@binding:Examples/dickson.ml:8:4:DICKSON:0	2c62696dcdd26a7f02122a9415693058f67e50de5f6d1efa532fc30408b82384
 Examples/digit_serial_methods.ml	1001	4656	THEOREM_V_1	checked call	@binding:Examples/digit_serial_methods.ml:18:4:THEOREM_V_1:0	ae26c07a2791ea08c40afe0588cd14bb5780fe1e0b421fb3fd593fba2f21a42c
 Examples/digit_serial_methods.ml	5127	5316	POSYNOMIAL_0	checked call	@binding:Examples/digit_serial_methods.ml:119:4:POSYNOMIAL_0:0	4e232a07cc29d7fdcacf0117bb073e460ea33f4c81e36f111592e10491bb8419

@@ -35837,6 +35837,7 @@ Examples/complexpolygon.ml	@binding:Examples/complexpolygon.ml:34:4:ABELIAN_CIRC
 Examples/complexpolygon.ml	@binding:Examples/complexpolygon.ml:38:4:GROUP_POW_CIRCLE_GROUP:0	0	0
 Examples/complexpolygon.ml	@binding:Examples/complexpolygon.ml:43:4:FINITE_SUBGROUP_OF_CIRCLE_GROUP:0	0	0
 Examples/complexpolygon.ml	@binding:Examples/complexpolygon.ml:79:4:DARIO_LEMMA1:0	0	0
+Examples/cooper.ml	@binding:Examples/cooper.ml:1261:4:__miz3_local_52543:0	0	0
 Examples/cooper.ml	@binding:Examples/cooper.ml:573:13:__miz3_local_23582:0	0	0
 Examples/cooper.ml	@binding:Examples/cooper.ml:651:12:__miz3_local_26922:0	0	0
 Examples/digit_serial_methods.ml	@binding:Examples/digit_serial_methods.ml:119:4:POSYNOMIAL_0:0	0	0
