@@ -1,0 +1,81 @@
+{
+  "checkpoint": "native-125.zip",
+  "importer_commit": "8ff6ec228a432f66e04c16bee2df6b99938101e2",
+  "local_batch": {
+    "after_archive": "partial-local-site-isum-explicit-runtime/archives/9f3384708fb8beda7580.zip",
+    "after_independently_checked": 1,
+    "after_runner": "8ff6ec228a432f66e04c16bee2df6b99938101e2",
+    "before_archive": "strict-local-site-isum-baseline/archives/54376e44a45a7c46ac9d.zip",
+    "before_independently_checked": 0,
+    "before_runner": "d90fd0e70fed4f2f2e9759faa081eeaef0dddd05",
+    "missing_offsets": [
+      [
+        "Library/isum.ml",
+        1482
+      ]
+    ],
+    "requested_offsets": [
+      [
+        "Library/isum.ml",
+        1481
+      ],
+      [
+        "Library/isum.ml",
+        1482
+      ]
+    ],
+    "selector": "@binding:Library/isum.ml:34:16:__miz3_local_1481:0",
+    "sequent_sha256": "477b10c9a4b43afbc42863bfc34141a31c7cf4a24b41d9b3be7b91b7c7b37400",
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+  },
+  "original_apery_control": {
+    "archive": "apery-original-source-control/archives/original-source-control.zip",
+    "elapsed_seconds": 221.109,
+    "exit_code": -11,
+    "last_printed_binding": "SIGMA_DEF",
+    "original_needs": [
+      "100/pnt.ml"
+    ],
+    "raised": false,
+    "returned": false,
+    "source": "Examples/apery.ml",
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+    "source_sha256": "9afba57bc93e77595aae39a3fbb5416b49882d101c1966636ae2990a86740ead"
+  },
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "taylor": {
+    "archive": "formal-multivariate-taylor-typed-expression-probe/archives/e94e65005fa375410596.zip",
+    "file": "Formal_ineqs/taylor/m_taylor.hl",
+    "matched_sequents": 26,
+    "previous_archive": "formal-multivariate-taylor-original-driver/archives/994c35c7dade19627c04.zip",
+    "proofs": [
+      {
+        "origin": "automatic",
+        "proof_sha256": "95967623b3c8281f4f3a55a48feb7b9d42a54242382b0f5e2c09984da9d7b9a7",
+        "selector": "@binding:Formal_ineqs/taylor/m_taylor.hl:291:4:M_taylor.MK_M_TAYLOR_INTERVAL':0",
+        "sequent_sha256": "8d6e2bda2efc9d83c63c15c49bafba098c510d4fd45a08e5e1531a2e3104ff6f"
+      },
+      {
+        "origin": "automatic",
+        "proof_sha256": "233725b02d30ac2df1939e85573a20178213f887a8ccdcd22b7e5ed128d05d37",
+        "selector": "@binding:Formal_ineqs/taylor/m_taylor.hl:61:4:M_taylor.interval0:0",
+        "sequent_sha256": "76125866ec6ec0f58c05719c0ac0437e435637c2352d63e2dca97d3361d31c35"
+      }
+    ],
+    "release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47186",
+    "source_receipt": {
+      "files": {
+        "Formal_ineqs/taylor/m_taylor.hl": "1b8a180fd4c4d8c5016fbfc65c05d9b1d11b067dfb5e99a914c0f587d398c898"
+      },
+      "loads": [
+        "Formal_ineqs/make.ml"
+      ],
+      "original_driver_sha256": "33436ce0ed242c0e0ec1995db0f5b327edcf16b8df0f1dea3704789fa3390efc",
+      "original_loading_driver": "Formal_ineqs/make.ml",
+      "shared_needs_in_order": [
+        "Multivariate/realanalysis.ml"
+      ],
+      "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+    }
+  }
+}

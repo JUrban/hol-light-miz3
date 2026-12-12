@@ -8,6 +8,8 @@ Editions carrying `miz3-reference/importer-runtime.json` identify the bundled im
 
 ## Migration checkpoint
 
+Checkpoint part `native-125.zip` preserves the two automatic Taylor exports, the comparison of the two local-site batch behaviors, six retained Taylor proof-generator records, and the original Apéry control run. The [replay records](handoff/evidence/taylor-theorem-expression-and-local-batch-replay.json) give the original source receipts, provenance, and diagnostic outcomes.
+
 Checkpoint part `native-124.zip` preserves the automatic exports and original sequents for the ranked Gamma and PNT proofs, plus the failed complete Apéry recheck. The [replay records](handoff/evidence/gamma-and-pnt-ranked-typing-replays.json) identify the exact rewritten source receipts and the Apéry process exit after 47 matched sequents.
 
 Checkpoint part `native-123.zip` preserves seven automatic Topology proofs and their independently matched HOL sequents. Six smaller proofs were installed and all 2,443 embedded sequents matched during the complete original-file replay. The [ranked typing comparison](handoff/evidence/topology-ranked-typing-replay.json) records the six changes and the automatic candidate for the manually edited homeomorphism theorem.
