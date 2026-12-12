@@ -1,0 +1,46 @@
+{
+  "archive": "wz-examples-original-checked-explicit-certificates/archives/90f5644db7959671cd8b.zip",
+  "checkpoint": "native-148.zip",
+  "earlier_original_driver_archive": "wz-examples-original-maxima-driver-current-scanner/archives/90f5644db7959671cd8b.zip",
+  "earlier_original_driver_archive_sha256": "9ac4d187d1380e3e6f6d0c1b8e6cdb523db7b529f43316af50d49a9715e9b604",
+  "exact_original_sequents": 42,
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47535",
+  "importer_commit": "774139161d442476e3d56b6a13e98c883e52a8e9",
+  "original_replay": {
+    "files": {
+      "WZ/examples.ml": "18ea56ba9b173f4d698b022f9ba8ebdaa3e3e08b73a10ad8fbc80deec419cdfb"
+    },
+    "loads": [
+      "WZ/make.ml"
+    ],
+    "original_driver_sha256": "df8697b9109dc2fbef6185f8f1e49882c75402c7bf9a6e214777365ed5de9880",
+    "original_gamma_context": {
+      "ancestor_receipt": "/project/.git/miz3-recovery/dmtcp/derived/cauchy-original-dependencies/derived.json",
+      "ancestor_sha256": "cff74a7d4c492bd5128ac12e59b63a34dfd63239c8cbdfda2383f75d5a9a2754",
+      "bytes": 4185141248,
+      "entry": "WZ/wz.ml",
+      "image": "ckpt_ocamlrun_d26a4555-40000-334043b09b9a8.dmtcp",
+      "load_seconds": 32.348835088079795,
+      "needs": [
+        "Multivariate/gamma.ml"
+      ],
+      "original_initial_needs_chain": [
+        "Multivariate/gamma.ml",
+        "Multivariate/cauchy.ml"
+      ],
+      "own_dispatcher": true,
+      "preparation": "needs \"miz3/miz3_shared_context.ml\";;\nMiz3_shared_context.prepare ~then_needs:[] ~uncaptured:[\"WZ/wz.ml\"] [\"WZ/wz.ml\"] \"Multivariate/gamma.ml\" \"/project/.git/miz3-recovery/dmtcp/derived/gamma-original-postload-for-wz/shared-load.tsv\";;\n",
+      "revision": "433477862bb90b328a593e012e09390e99b2439b",
+      "root": "/project/.git/miz3-recovery/reserved-variable-stock",
+      "save_seconds": 4.735553306993097
+    },
+    "original_loading_driver": "WZ/make.ml",
+    "solver": {
+      "package": "Ubuntu noble maxima 5.46.0-11build3",
+      "version": "Warning: SIMPLE-WARNING: Maxima is unable to set up the help system.\n(Details: CL-INFO::LOAD-PRIMARY-INDEX: Condition in CL-INFO::LOAD-PRIMARY-INDEX [or a callee]: INTERNAL-SIMPLE-FILE-ERROR: File error on #p\"/usr/share/doc/maxima/info/maxima-index.lisp\": File does not exist.)\n\nMaxima 5.46.0",
+      "wrapper_sha256": "bef7c6adf233662b89c09a547aaa80e49bedaf3c47cc738df08c71f98abfaec0"
+    },
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+  },
+  "source": "WZ/examples.ml"
+}
