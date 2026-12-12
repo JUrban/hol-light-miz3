@@ -614,6 +614,22 @@ let test_miz3_hol_import () =
      initializer_dependencies
        "let test t = let fact = prove (`T`, REWRITE_TAC[]) in (fact,t);;" <> []
   then failwith "incorrect scope for a selected deferred proof";
+  let eager_argument_dependencies source = inspect_initializer source (fun _ expression ->
+    let captured = ref [] in
+    let record _ _ dependencies rhs = captured := dependencies :: !captured; rhs in
+    let unchanged _ _ _ rhs = rhs in
+    ignore(Miz3_source_expression.initial_expression_proofs ~deferred:unchanged
+      ~argument_proofs:record unchanged expression);
+    !captured) in
+  let tactic_argument =
+    "let test = prove (`T`, ASSUME_TAC (prove (`T`, REWRITE_TAC[])) THEN REWRITE_TAC[]);;" in
+  if eager_argument_dependencies tactic_argument <> [[]] ||
+     initializer_dependencies tactic_argument <> [] ||
+     eager_argument_dependencies
+       "let test = prove (`T`, CONJ_TAC THENL [MP_TAC (prove (`T`, REWRITE_TAC[])); ALL_TAC]);;" <> [[]] ||
+     eager_argument_dependencies
+       "let test t = prove (`T`, ASSUME_TAC (prove (`T`, t)) THEN ALL_TAC);;" <> []
+  then failwith "incorrect scope or selection for a proof passed to a tactic";
   let local_prover_calls source_form source = inspect_initializer source (fun _ expression ->
     let captured = ref [] in
     ignore(Miz3_source_expression.initial_expression_proofs ~source_form

@@ -341,13 +341,21 @@ module Miz3_binding_log = struct
               ~in_source:(fun loc -> Option.is_some(entry_of ("",loc))) original_items in
             let items=if !local_sites=[] && not !auto_local_proofs then items else
               let inferred_functions = lazy (function_results items) in
+              let selected_file = match original_items with
+                | item::_ ->
+                    (match entry_of("",item.pstr_loc) with
+                     | Some(file,_,_,_) when List.exists (fun (f,_) -> f=file) !local_sites -> Some file
+                     | _ -> None)
+                | [] -> None in
               let map_locals visit =
                 let rec structure scope items =
                   let at automatic name = visit automatic (String.concat "." (scope @ [name])) in
                   let terminal=if !local_sites=[] then None else Some(at (fun () -> false)) in
+                  let argument_proofs=Option.map (fun _ -> at (fun () -> false)) selected_file in
                   List.map (fun item -> match item.pstr_desc with
                     | Pstr_eval(e,attrs) when scope=[] ->
-                        {item with pstr_desc=Pstr_eval(Miz3_source_expression.initial_expression_proofs ?terminal (at (fun () -> true)) e,attrs)}
+                        {item with pstr_desc=Pstr_eval(Miz3_source_expression.initial_expression_proofs
+                          ?terminal ?argument_proofs (at (fun () -> true)) e,attrs)}
                     | Pstr_value(recursion,bs) ->
                         let value b =
                           let expr = b.pvb_expr in
@@ -355,7 +363,8 @@ module Miz3_binding_log = struct
                             returns_definition_with_witness expr ||
                             returns_composed_tactic expr ||
                             Hashtbl.mem (Lazy.force inferred_functions) expr.pexp_loc in
-                          Miz3_source_expression.initial_local_proofs ?terminal ?deferred:terminal (at automatic) b in
+                          Miz3_source_expression.initial_local_proofs ?terminal ?deferred:terminal
+                            ?argument_proofs (at automatic) b in
                         {item with pstr_desc=Pstr_value(recursion,List.map value bs)}
                     | Pstr_module m ->
                         (match m.pmb_name.txt with None -> item | Some name ->
@@ -368,25 +377,22 @@ module Miz3_binding_log = struct
                 structure [] items in
               let offset loc=loc.Location.loc_start.Lexing.pos_cnum in
               let wanted=Hashtbl.create 8 in
-              (match original_items with
-               | item::_ when !local_sites<>[] ->
-                   (match entry_of("",item.pstr_loc) with
-                    | Some(file,_,_,_) when List.exists (fun (f,_) -> f=file) !local_sites ->
-                        let earlier=Hashtbl.create 8 in
-                        let rec require pos =
-                          if not(Hashtbl.mem wanted pos) then begin
-                            Hashtbl.add wanted pos ();
-                            List.iter require (Option.value (Hashtbl.find_opt earlier pos) ~default:[])
-                          end in
-                        ignore(map_locals (fun _ _ loc deps rhs ->
-                          let pos=offset loc in
-                          Hashtbl.add earlier pos (List.filter_map (function
-                            | _,Miz3_source_expression.Proof loc -> Some(offset loc)
-                            | _,Miz3_source_expression.Closed_expression _ -> None) deps);
-                          if List.mem (file,pos) !local_sites then require pos;
-                          rhs))
-                    | _ -> ())
-               | _ -> ());
+              (match selected_file with
+               | Some file ->
+                     let earlier=Hashtbl.create 8 in
+                     let rec require pos =
+                       if not(Hashtbl.mem wanted pos) then begin
+                         Hashtbl.add wanted pos ();
+                         List.iter require (Option.value (Hashtbl.find_opt earlier pos) ~default:[])
+                       end in
+                     ignore(map_locals (fun _ _ loc deps rhs ->
+                       let pos=offset loc in
+                       Hashtbl.add earlier pos (List.filter_map (function
+                         | _,Miz3_source_expression.Proof loc -> Some(offset loc)
+                         | _,Miz3_source_expression.Closed_expression _ -> None) deps);
+                       if List.mem (file,pos) !local_sites then require pos;
+                       rhs))
+               | None -> ());
               let wrap automatic name loc _ rhs = match entry_of(name,loc) with
                 | Some key when Hashtbl.mem wanted (offset loc) || !auto_local_proofs && automatic () ->
                     let fn=Exp.ident (Location.mknoloc (Longident.Ldot(Longident.Lident "Miz3_binding_log","local_value"))) in

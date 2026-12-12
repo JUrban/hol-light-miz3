@@ -170,7 +170,7 @@ module Miz3_source_expression = struct
     | "SIMP_TAC" | "PURE_SIMP_TAC" | "ONCE_SIMP_TAC" | "ASM_SIMP_TAC" -> Some 0
     | _ -> None
 
-  let rec initial_expression_proofs ?terminal ?deferred ?(source_form=false)
+  let rec initial_expression_proofs ?terminal ?deferred ?argument_proofs ?(source_form=false)
       ?(outer_scope=Names.empty) transform expr =
     let proof_initializer scope rhs =
       let local_body = match call rhs [] with
@@ -192,7 +192,7 @@ module Miz3_source_expression = struct
           (* A selected proof can run after initialization. Keep each formal
              parameter in scope so a proof using one cannot be detached. *)
           let inspect=Option.get deferred in
-          let body=initial_expression_proofs ?terminal ~deferred:inspect ~source_form
+          let body=initial_expression_proofs ?terminal ~deferred:inspect ?argument_proofs ~source_form
             ~outer_scope:scope inspect body in
           {e with pexp_desc=Pexp_fun(label,default,parameter,body)}
       | Pexp_apply _ when Option.is_some(definition_witness e) ->
@@ -229,8 +229,16 @@ module Miz3_source_expression = struct
                      if pos=index && label=Asttypes.Nolabel then label,walk_rules scope arg
                      else label,arg) args in
                    {e with pexp_desc=Pexp_apply(fn,args)}
-               | None -> finish scope e)
+               | None ->
+                   let e=match argument_proofs with
+                     | None -> e
+                     | Some _ ->
+                         let args=List.map (fun (label,arg) -> label,walk_argument scope arg) args in
+                         {e with pexp_desc=Pexp_apply(walk scope fn,args)} in
+                   finish scope e)
       | Pexp_construct ({txt=Longident.Lident "::";_},_) -> walk_rules scope e
+      | Pexp_tuple values when Option.is_some argument_proofs ->
+          {e with pexp_desc=Pexp_tuple(List.map (walk_argument scope) values)}
       | Pexp_constraint (inner,typ) -> {e with pexp_desc=Pexp_constraint(walk scope inner,typ)}
       | Pexp_let(recursion,bindings,body) ->
           let after=ref scope and introduced_module=ref false in
@@ -266,6 +274,12 @@ module Miz3_source_expression = struct
                let loc=e.pexp_loc in emit (local_name loc) loc deps e
            | _ -> e)
       | _ -> e
+    and walk_argument scope expr =
+      (* OCaml constructs an argument before applying its function. Observe
+         a selected proof there at the same evaluation point. *)
+      match argument_proofs,proof_initializer scope expr with
+      | Some emit,Some(loc,deps,proof) -> emit (local_name loc) loc deps proof
+      | _ -> walk scope expr
     and walk_rules scope e = match e.pexp_desc with
       | Pexp_construct (({txt=Longident.Lident "::";_} as head),
             Some ({pexp_desc=Pexp_tuple [rule;rest];_} as pair)) ->
@@ -310,17 +324,17 @@ module Miz3_source_expression = struct
       | _ -> item in
     let mapper={base with expr;module_expr;structure_item} in mapper.expr mapper root
 
-  let initial_local_proofs ?terminal ?deferred ?source_form transform outer =
+  let initial_local_proofs ?terminal ?deferred ?argument_proofs ?source_form transform outer =
     let rec pattern_shape pattern = match pattern.ppat_desc with
       | Ppat_constraint(inner,_) -> pattern_shape inner
       | shape -> shape in
     match pattern_shape outer.pvb_pat with
     | Ppat_var _ | Ppat_construct({txt=Longident.Lident "::";_},_) ->
-        {outer with pvb_expr=initial_expression_proofs ?terminal ?deferred ?source_form transform outer.pvb_expr}
+        {outer with pvb_expr=initial_expression_proofs ?terminal ?deferred ?argument_proofs ?source_form transform outer.pvb_expr}
     | Ppat_tuple _ when Option.is_some(definition_witness outer.pvb_expr) ->
         {outer with pvb_expr=initial_expression_proofs ?source_form transform outer.pvb_expr}
     | Ppat_tuple _ ->
-        let rhs=initial_expression_proofs ?terminal ?deferred ?source_form transform outer.pvb_expr in
+        let rhs=initial_expression_proofs ?terminal ?deferred ?argument_proofs ?source_form transform outer.pvb_expr in
         {outer with pvb_expr=tuple_initializer_rules transform rhs}
     | _ -> outer
 
