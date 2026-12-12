@@ -11069,11 +11069,11 @@ Library/calc_real.ml	72879	75669	TAYLOR_LN	checked call	@binding:Library/calc_re
 Library/calc_real.ml	75934	78689	APPROX_LEMMA1	checked call	@binding:Library/calc_real.ml:1577:4:APPROX_LEMMA1:0	169b299651c6bc490e4c91917cbb6fecad6b13d801e5be0e3ff15e203e244ead
 Library/calc_real.ml	78951	80155	APPROX_EXP	checked call	@binding:Library/calc_real.ml:1635:4:APPROX_EXP:0	e4889572e2d78d899cb7c1cc865fbb9fd55b30649337a812db9745bc4a185a0c
 Library/calc_real.ml	80175	81915	APPROX_LN	checked call	@binding:Library/calc_real.ml:1663:4:APPROX_LN:0	0d63032155807ba3552fb7395970c6159959c4f7d3343164040550c7fb912e22
-Library/calc_real.ml	87409	87937	REALCALC_EXP_CONV/pth	original call retained		46ddcf2558915fabf0336170bca14f51b13f335df5cda18bc2e1eb99e0347cd8
-Library/calc_real.ml	87990	88033	REALCALC_EXP_CONV/LEFT_ZERO_RULE	original call retained		a81d15066c946ec13847373ddb65a33fc276e7326bc8b02ba65b4b513f1d92ad
-Library/calc_real.ml	91032	91826	REALCALC_LN_CONV/pth	original call retained		26843f9c7f517ef951669796ad6c9b645d756fa73eda89c7352b2d6eb3871d33
-Library/calc_real.ml	91879	91922	REALCALC_LN_CONV/LEFT_ZERO_RULE	original call retained		a81d15066c946ec13847373ddb65a33fc276e7326bc8b02ba65b4b513f1d92ad
-Library/calc_real.ml	94942	95486	REALCALC_SQRT_CONV/PROVE_1_LE_SQRT/pth	original call retained		397c8500e520be92b0597fa525c31d15b9ecace2ad41e143fbaaaf276d42c711
+Library/calc_real.ml	87409	87937	REALCALC_EXP_CONV/pth	checked call	@binding:Library/calc_real.ml:1851:14:__miz3_local_87409:0	46ddcf2558915fabf0336170bca14f51b13f335df5cda18bc2e1eb99e0347cd8
+Library/calc_real.ml	87990	88033	REALCALC_EXP_CONV/LEFT_ZERO_RULE	checked call	@binding:Library/calc_real.ml:1866:24:__miz3_local_87990:0	a81d15066c946ec13847373ddb65a33fc276e7326bc8b02ba65b4b513f1d92ad
+Library/calc_real.ml	91032	91826	REALCALC_LN_CONV/pth	checked call	@binding:Library/calc_real.ml:1938:14:__miz3_local_91032:0	26843f9c7f517ef951669796ad6c9b645d756fa73eda89c7352b2d6eb3871d33
+Library/calc_real.ml	91879	91922	REALCALC_LN_CONV/LEFT_ZERO_RULE	checked call	@binding:Library/calc_real.ml:1958:24:__miz3_local_91879:0	a81d15066c946ec13847373ddb65a33fc276e7326bc8b02ba65b4b513f1d92ad
+Library/calc_real.ml	94942	95486	REALCALC_SQRT_CONV/PROVE_1_LE_SQRT/pth	checked call	@binding:Library/calc_real.ml:2027:16:__miz3_local_94942:0	397c8500e520be92b0597fa525c31d15b9ecace2ad41e143fbaaaf276d42c711
 Library/calc_real.ml	95585	95598	REALCALC_SQRT_CONV/PROVE_1_LE_SQRT	original call retained		89b91a41eb1a9f77937f14ebd8ad91dc9ba3d87906161b68b0200976be4748be
 Library/calc_real.ml	103047	103408	REALCALC_LT	checked call	@binding:Library/calc_real.ml:2217:4:REALCALC_LT:0	868529184b17a9ebb84d39e6e6c9b40a72da83aa5a889b46353a90fa0f81e997
 Library/calc_real.ml	103430	103794	REALCALC_LE	checked call	@binding:Library/calc_real.ml:2225:4:REALCALC_LE:0	e0ea1dffbd100885f44de53485fb3949eaf85d0f57398afb5a6d17663a7898eb

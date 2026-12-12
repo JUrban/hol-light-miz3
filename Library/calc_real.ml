@@ -15714,7 +15714,7 @@ let REALCALC_CONV,thm_eval,raw_eval,thm_wrap =
         t'::acc in
       fun p s m -> let p2 = power_num (num 2) p in
                    rev(calculate_exp_sequence p2 s (m -/ num 1)) in
-    let pth = prove
+    let pth = Miz3_inline.prove
      (`abs(x) <= &1 ==>
        abs(s - &2 pow p * x) < &1 ==>
        (n + e + 2 = p) /\
@@ -15726,10 +15726,50 @@ let REALCALC_CONV,thm_eval,raw_eval,thm_wrap =
                     <= &2 pow p * &(SUC k)) /\
        abs(u * &2 pow (e + 2) - sum(0,m) t) <= &2 pow (e + 1)
        ==> abs(u - &2 pow n * exp(x)) < &1`,
-      REPEAT STRIP_TAC THEN MATCH_MP_TAC APPROX_EXP THEN
-      ASM_REWRITE_TAC[]) in
+      ("@binding:Library/calc_real.ml:1851:14:__miz3_local_87409:0", {miz|parameter s u x be real;
+parameter p m e n be num;
+parameter t be num->real;
+abs x <= &1
+==> abs (s - &2 pow p * x) < &1
+==> n + e + 2 = p /\
+    &3 * &2 pow (n + 2) <= &(FACT m) /\
+    &2 * &m <= &2 pow e /\
+    t 0 = &2 pow p /\
+    (forall k.
+         SUC k < m
+         ==> &2 * abs (t (SUC k) * &2 pow p * &(SUC k) - s * t k) <=
+             &2 pow p * &(SUC k)) /\
+    abs (u * &2 pow (e + 2) - sum (0,m) t) <= &2 pow (e + 1)
+==> abs (u - &2 pow n * exp x) < &1
+proof
+  assume abs x <= &1 [hyp];
+  assume abs (s - &2 pow p * x) < &1 [hyp2];
+  assume n + e + 2 = p /\
+  &3 * &2 pow (n + 2) <= &(FACT m) /\
+  &2 * &m <= &2 pow e /\
+  t 0 = &2 pow p /\
+  (forall k.
+       SUC k < m
+       ==> &2 * abs (t (SUC k) * &2 pow p * &(SUC k) - s * t k) <=
+           &2 pow p * &(SUC k)) /\
+  abs (u * &2 pow (e + 2) - sum (0,m) t) <= &2 pow (e + 1) [hyp3];
+  n + e + 2 = p /\
+  &3 * &2 pow (n + 2) <= &(FACT m) /\
+  &2 * &m <= &2 pow e /\
+  abs x <= &1 /\
+  abs (s - &2 pow p * x) < &1 /\
+  t 0 = &2 pow p /\
+  (forall k.
+       SUC k < m
+       ==> &2 * abs (t (SUC k) * &2 pow p * &(SUC k) - s * t k) <=
+           &2 pow p * &(SUC k)) /\
+  abs (u * &2 pow (e + 2) - sum (0,m) t) <= &2 pow (e + 1) [sufficient] by ASM_REWRITE_TAC [], hyp, hyp2, hyp3;
+qed by MATCH_MP_TAC APPROX_EXP, sufficient;
+|miz})) in
     let LEFT_ZERO_RULE =
-      ONCE_REWRITE_RULE[prove(`0 + n = n`,REWRITE_TAC[ADD_CLAUSES])] in
+      ONCE_REWRITE_RULE[Miz3_inline.prove(`0 + n = n`,("@binding:Library/calc_real.ml:1866:24:__miz3_local_87990:0", {miz|parameter n be num;
+0 + n = n by REWRITE_TAC [ADD_CLAUSES];
+|miz}))] in
     fun (fn1,fn2) ->
       let raw_fn n =
         let m = calculate_m (num 1) (num 0)
@@ -15801,7 +15841,7 @@ let REALCALC_CONV,thm_eval,raw_eval,thm_wrap =
         t'::acc in
       fun p s m -> let p2 = power_num (num 2) p in
                    rev(calculate_ln_sequence p2 s (m -/ num 1)) in
-    let pth = prove
+    let pth = Miz3_inline.prove
      (`&0 <= x /\ x <= inv(&2 pow k) ==>
        abs(s - &2 pow p * x) < &1 ==>
        ~(k = 0) /\
@@ -15815,13 +15855,62 @@ let REALCALC_CONV,thm_eval,raw_eval,thm_wrap =
                     <= &2 pow p * &(SUC(SUC k))) /\
        abs(u * &2 pow (e + 2) - sum(0,m) t) <= &2 pow (e + 1)
        ==> abs(u - &2 pow n * ln(&1 + x)) < &1`,
-      REPEAT STRIP_TAC THEN MATCH_MP_TAC(INST [`--s`,`s:real`] APPROX_LN) THEN
-      ASM_REWRITE_TAC[REAL_NEG_NEG] THEN
-      REWRITE_TAC[REAL_MUL_RNEG] THEN
-      REWRITE_TAC[REAL_ARITH `abs(--a - --b) = abs(a - b)`] THEN
-      ASM_REWRITE_TAC[]) in
+      ("@binding:Library/calc_real.ml:1938:14:__miz3_local_91032:0", {miz|parameter k p m e n be num;
+parameter s u x be real;
+parameter t be num->real;
+&0 <= x /\ x <= inv (&2 pow k)
+==> abs (s - &2 pow p * x) < &1
+==> ~(k = 0) /\
+    n + e + 2 = p /\
+    &2 pow (n + 2) <= &2 pow (k * SUC m) * &(SUC m) /\
+    &3 * &m <= &2 pow e /\
+    t 0 = s /\
+    (forall k.
+         SUC k < m
+         ==> &2 *
+             abs
+             (t (SUC k) * &2 pow p * &(SUC (SUC k)) -
+              &(SUC k) * --s * t k) <=
+             &2 pow p * &(SUC (SUC k))) /\
+    abs (u * &2 pow (e + 2) - sum (0,m) t) <= &2 pow (e + 1)
+==> abs (u - &2 pow n * ln (&1 + x)) < &1
+proof
+  assume &0 <= x /\ x <= inv (&2 pow k) [hyp];
+  assume abs (s - &2 pow p * x) < &1 [hyp2];
+  assume ~(k = 0) /\
+  n + e + 2 = p /\
+  &2 pow (n + 2) <= &2 pow (k * SUC m) * &(SUC m) /\
+  &3 * &m <= &2 pow e /\
+  t 0 = s /\
+  (forall k.
+       SUC k < m
+       ==> &2 *
+           abs
+           (t (SUC k) * &2 pow p * &(SUC (SUC k)) - &(SUC k) * --s * t k) <=
+           &2 pow p * &(SUC (SUC k))) /\
+  abs (u * &2 pow (e + 2) - sum (0,m) t) <= &2 pow (e + 1) [hyp3];
+  abs (--s - --(&2 pow p * x)) < &1 [sufficient3] by (REWRITE_TAC [REAL_ARITH `abs(--a - --b) = abs(a - b)`] THEN ASM_REWRITE_TAC []), hyp, hyp2, hyp3;
+  abs (--s - &2 pow p * --x) < &1 [sufficient2] by REWRITE_TAC [REAL_MUL_RNEG], sufficient3;
+  ~(k = 0) /\
+  n + e + 2 = p /\
+  &2 pow (n + 2) <= &2 pow (k * SUC m) * &(SUC m) /\
+  &3 * &m <= &2 pow e /\
+  (&0 <= x /\ x <= inv (&2 pow k)) /\
+  abs (--s - &2 pow p * --x) < &1 /\
+  t 0 = -- --s /\
+  (forall k.
+       SUC k < m
+       ==> &2 *
+           abs
+           (t (SUC k) * &2 pow p * &(SUC (SUC k)) - &(SUC k) * --s * t k) <=
+           &2 pow p * &(SUC (SUC k))) /\
+  abs (u * &2 pow (e + 2) - sum (0,m) t) <= &2 pow (e + 1) [sufficient] by ASM_REWRITE_TAC [REAL_NEG_NEG], hyp, hyp2, hyp3, sufficient2;
+qed by MATCH_MP_TAC (INST [(`--s`, `s:real`)] APPROX_LN), sufficient;
+|miz})) in
     let LEFT_ZERO_RULE =
-      ONCE_REWRITE_RULE[prove(`0 + n = n`,REWRITE_TAC[ADD_CLAUSES])] in
+      ONCE_REWRITE_RULE[Miz3_inline.prove(`0 + n = n`,("@binding:Library/calc_real.ml:1958:24:__miz3_local_91879:0", {miz|parameter n be num;
+0 + n = n by REWRITE_TAC [ADD_CLAUSES];
+|miz}))] in
     let pow2_tm = `(pow) (&2)` in
     let default_tdefs = [`t 0 = &0`] in
     fun (fn1,fn2) ->
@@ -15890,18 +15979,36 @@ let REALCALC_CONV,thm_eval,raw_eval,thm_wrap =
     let MATCH_pth = MATCH_MP REALCALC_SQRT in
     let b_tm = `b:real` in
     let PROVE_1_LE_SQRT =
-      let pth = prove
+      let pth = Miz3_inline.prove
        (`&1 <= x ==> &1 <= sqrt(x)`,
-        DISCH_THEN(fun th ->
-          ASSUME_TAC(MATCH_MP (REAL_ARITH `&1 <= x ==> &0 <= x`) th) THEN
-          MP_TAC th) THEN
-        CONV_TAC CONTRAPOS_CONV THEN REWRITE_TAC[REAL_NOT_LE] THEN
-        DISCH_TAC THEN
-        SUBGOAL_THEN `x = sqrt(x) pow 2` SUBST1_TAC THENL
-         [CONV_TAC SYM_CONV THEN ASM_REWRITE_TAC[SQRT_POW2];
-          GEN_REWRITE_TAC RAND_CONV [GSYM REAL_MUL_LID] THEN
-          REWRITE_TAC[POW_2] THEN MATCH_MP_TAC REAL_LT_MUL2 THEN
-          ASM_SIMP_TAC[SQRT_POS_LE]]) in
+        ("@binding:Library/calc_real.ml:2027:16:__miz3_local_94942:0", {miz|parameter x be real;
+&1 <= x ==> &1 <= sqrt x
+proof
+  now [sufficient]
+    assume &0 <= x [hyp];
+    thus &1 <= x ==> &1 <= sqrt x
+    proof
+      sqrt x < &1 ==> x < &1 [sufficient3]
+      proof
+        assume sqrt x < &1 [hyp2];
+        x = sqrt x pow 2 [first] by (CONV_TAC SYM_CONV THEN ASM_REWRITE_TAC [SQRT_POW2]), hyp, hyp2;
+        sqrt x pow 2 < &1 [second]
+        proof
+          &0 <= sqrt x /\ sqrt x < &1 /\ &0 <= sqrt x /\ sqrt x < &1 [sufficient6] by ASM_SIMP_TAC [SQRT_POS_LE], hyp, hyp2;
+          sqrt x * sqrt x < &1 * &1 [sufficient5] by MATCH_MP_TAC REAL_LT_MUL2, sufficient6;
+          sqrt x pow 2 < &1 * &1 [sufficient4] by REWRITE_TAC [POW_2], sufficient5;
+        qed by GEN_REWRITE_TAC RAND_CONV [GSYM REAL_MUL_LID], hyp, hyp2, sufficient4;
+      qed by SUBGOAL_THEN `x = sqrt(x) pow 2` SUBST1_TAC, hyp, hyp2, first, second;
+      ~(&1 <= sqrt x) ==> ~(&1 <= x) [sufficient2] by REWRITE_TAC [REAL_NOT_LE], sufficient3;
+    qed by CONV_TAC CONTRAPOS_CONV, hyp, sufficient2;
+  end;
+qed by DISCH_THEN
+  (fun th ->
+     then_
+       (ASSUME_TAC
+          (MATCH_MP (REAL_ARITH `&1 <= x ==> &0 <= x`) th))
+       (MP_TAC th)), sufficient;
+|miz})) in
       let tac = REPEAT(MATCH_MP_TAC pth) THEN CONV_TAC REAL_RAT_LE_CONV in
       fun tm -> try prove(tm,tac)
                 with Failure _ -> failwith "Need root body >= &1" in

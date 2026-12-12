@@ -328,7 +328,7 @@ Library/binary.ml	18	0	0	0	0	0	18	0
 Library/binomial.ml	31	0	12	0	0	0	19	0
 Library/bitmatch.ml	24	2	0	0	0	0	22	0
 Library/bitsize.ml	23	0	0	0	0	0	23	0
-Library/calc_real.ml	61	0	37	0	0	0	24	0
+Library/calc_real.ml	66	5	37	0	0	0	24	0
 Library/card.ml	286	0	0	0	0	0	286	0
 Library/components.ml	25	0	0	0	0	0	25	0
 Library/fieldtheory.ml	344	0	344	0	0	0	0	0

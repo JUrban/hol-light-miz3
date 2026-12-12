@@ -232,7 +232,7 @@ Library/binary.ml	18	12	5	105	673	31586
 Library/binomial.ml	31	7	6	82	1121	46805
 Library/bitmatch.ml	24	4	0	24	502	4334
 Library/bitsize.ml	23	20	10	71	513	5755
-Library/calc_real.ml	61	17	15	528	3668	200154
+Library/calc_real.ml	66	17	15	528	2932	200154
 Library/card.ml	286	237	140	1952	1519	214226
 Library/components.ml	25	5	4	13	418	10816
 Library/fieldtheory.ml	344	32	30	1670	790	737185

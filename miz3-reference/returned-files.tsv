@@ -157,6 +157,7 @@ Jordan/misc_defs_and_lemmas.ml	extension-jordan-original-misc-defs-and-lemmas-re
 LP_arith/make.ml	80-checked-78755b84438b00	LP_arith/make.ml	8a27285c06e30c9826d4b2ec6f123ae7fab23bd964ee6125a8ea367fe6933909	completed
 Library/analysis.ml	80-checked-9498ab766daf03-stated	Library/analysis.ml	2b1c8c0d57a44f02c174548711ba02cc4f985bcab652745ffb63c295580dc833	completed
 Library/bitmatch.ml	extension-library-bitmatch-original-prerequisites-quoted-witness-inline	Library/bitmatch.ml	ac0d40c56719e4d8c82c9532dd99a5741390c8fd8f69a5fe567a60c77516b9eb	completed
+Library/calc_real.ml	extension-automatic-local-library-calc_real-provenance-inferred-87409-87990-91032-91879-94942-eager-rule-lists-inline	Library/calc_real.ml	3b60cf9245a7a7165a37b4e939ccd5ceedb79f94ec305dc2e7ee0cfa2bfa1714	completed
 Library/fieldtheory.ml	field-final-verified	Library/fieldtheory.ml	7777f1593c07fe371670339d0ec22decc6c0da3a9d8ae8e7d389eb7c8aa9aa67	completed
 Library/floor.ml	release-floor-2fc7050c414dd5	Library/integer.ml|Library/floor.ml	2fc7050c414dd5a37dc87c155ccfdfa0e3f0deafbb57454d96c6495bd7591dbc	completed
 Library/grouptheory.ml	extension-grouptheory-inline	Library/grouptheory.ml	f21e4f62d3ded372a54b19c9f9eca5a9e5267f0fd8cce8081e896141d345ec5e	completed

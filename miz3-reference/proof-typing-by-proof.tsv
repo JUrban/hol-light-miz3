@@ -38555,7 +38555,12 @@ Library/calc_real.ml	@binding:Library/calc_real.ml:1577:4:APPROX_LEMMA1:0	0	0
 Library/calc_real.ml	@binding:Library/calc_real.ml:173:4:REALCALC_INT:0	0	0
 Library/calc_real.ml	@binding:Library/calc_real.ml:177:4:REALCALC_NEG:0	0	0
 Library/calc_real.ml	@binding:Library/calc_real.ml:183:4:REALCALC_ABS:0	0	0
+Library/calc_real.ml	@binding:Library/calc_real.ml:1851:14:__miz3_local_87409:0	0	0
+Library/calc_real.ml	@binding:Library/calc_real.ml:1866:24:__miz3_local_87990:0	0	0
+Library/calc_real.ml	@binding:Library/calc_real.ml:1938:14:__miz3_local_91032:0	0	0
+Library/calc_real.ml	@binding:Library/calc_real.ml:1958:24:__miz3_local_91879:0	0	0
 Library/calc_real.ml	@binding:Library/calc_real.ml:19:4:REAL_ABS_LEMMA:0	0	0
+Library/calc_real.ml	@binding:Library/calc_real.ml:2027:16:__miz3_local_94942:0	0	0
 Library/calc_real.ml	@binding:Library/calc_real.ml:2233:4:REALCALC_GT:0	0	0
 Library/calc_real.ml	@binding:Library/calc_real.ml:2239:4:REALCALC_GE:0	0	0
 Library/calc_real.ml	@binding:Library/calc_real.ml:2245:4:REALCALC_EQ:0	0	0
