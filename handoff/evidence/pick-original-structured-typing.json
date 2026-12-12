@@ -1,0 +1,50 @@
+{
+  "archive_paths": [
+    "100-pick-original-prerequisites-original-ranked-readable-proofs/archives/0263e3e80936fb6fc06d.zip"
+  ],
+  "changed_proofs": {
+    "@binding:100/pick.ml:1055:4:POLYGONAL_PATH_LINEAR_IMAGE:0": {
+      "after": 2,
+      "before": 717,
+      "original_sequent_sha256": "276322aae1631fcb6551a40cd3c9c5d45d277fa7cad13f8e53445754b9b10d1c",
+      "proof_sha256": "fdda98aa377691197b8e56de2a3ef5525ae921ef6f07cad01b6660a0c836692b"
+    },
+    "@binding:100/pick.ml:1373:4:ROTATE_LIST_TO_FRONT_1:0": {
+      "after": 4,
+      "before": 688,
+      "original_sequent_sha256": "7028d824faa0d03b79bd417d1fe5a72e0f52b3a42fdd0b72ebc9a1e80a05ff9e",
+      "proof_sha256": "806d7605cd355557d942c23867330afe3c97ebbb5dad73901857d717094fe647"
+    },
+    "@binding:100/pick.ml:242:4:PICK_ELEMENTARY_TRIANGLE_0:0": {
+      "after": 44,
+      "before": 2281,
+      "original_sequent_sha256": "06cfbb07983b133d27bc8cc515b50705ed42679df2d30ae6960110a95d88b8a2",
+      "proof_sha256": "460922bb206c52b60b0ef9d131b74b94e77af57fe3fa317108a95b2983c32a96"
+    },
+    "@binding:100/pick.ml:611:4:PARITY_LEMMA:0": {
+      "after": 12,
+      "before": 11014,
+      "original_sequent_sha256": "cfa5d093b47d634664babf1b13a2b3b704e698bf53be137064c4f5ec917bece1",
+      "proof_sha256": "0c99f469c7d2d14dec3a16a289f09687d6e81d026b726894b8964b651ba5acdf"
+    }
+  },
+  "checkpoint": "native-182.zip",
+  "file": "100/pick.ml",
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47620-100-pick-original-prerequisites-original-structured-typing",
+  "source_replay": {
+    "files": {
+      "100/pick.ml": "a3e79d8521a9202a1efe6440e6d229c2ac6d725f78646658de8d6fb02f96adb4"
+    },
+    "loads": [
+      "100/pick.ml"
+    ],
+    "original_source_sha256": "2b9d45cc0ad88eb7d09c5b70cab39b559089f25d412f4c7bd3d23874cecd6c72",
+    "shared_needs_in_order": [
+      "Multivariate/polytope.ml",
+      "Multivariate/measure.ml",
+      "Multivariate/moretop.ml"
+    ],
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+  },
+  "whole_original_sequents": 41
+}
