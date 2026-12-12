@@ -325,6 +325,19 @@ let test_miz3_hol_import () =
   let annotations=List.filter (function _,Resword ":",_ -> true | _ -> false) (lex2 union_header) in
   if List.length annotations<>1 || not(aconv union_goal (parse_term union_header))
   then failwith ("polymorphic binder annotations: " ^ union_header);
+  let typed_proof = {miz|
+    !(x:num). (x:num) = (x:num)
+    proof
+      let x be num;
+      (x:num) = (x:num) [reflexive] by REFL_TAC;
+      thus thesis by ACCEPT_TAC, reflexive;
+    qed;
+  |miz} in
+  let compact_proof = Miz3_readable.compact_proof typed_proof in
+  if String.length compact_proof >= String.length typed_proof ||
+     not(contains compact_proof "x = x [reflexive] by REFL_TAC;")
+  then failwith ("archived proof did not compact in its original scope: " ^ compact_proof);
+  exact "compacted archived proof" (thm_of_string typed_proof) (thm_of_string compact_proof);
   check_presentation "sets.ml" "INSERT_UNION" ["suppose ";"by SET_TAC, case_hyp"];
   let conditional=`(if p then SUC n else SUC m) = SUC (if p then n else m)` in
   let conditional_steps=[Tac("COND_CASES_TAC",COND_CASES_TAC);Tac("ASM_REWRITE_TAC []",ASM_REWRITE_TAC [])] in

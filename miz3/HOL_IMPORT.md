@@ -233,6 +233,12 @@ A proof corpus can include definitions and axioms from the loaded HOL developmen
 
 The current importer expects an exported theorem to have an empty kernel hypothesis list. Its conclusion can contain free term and type parameters. An OCaml binding that produces a theorem with outstanding kernel hypotheses, or uses an unknown theorem-producing expression, receives a per-binding failure. Start from that binding's source and diagnostic when extending support.
 
+## Compact an archived proof
+
+Load the original theory and `miz3/miz3_readable.ml` before calling `Miz3_readable.compact_proof` with the saved proof text. The compactor shortens typed claims within their original lexical scopes and preserves the proof steps and their justifications. It uses the HOL parser to confirm the type and meaning of each change.
+
+Use the independent archive reader to check the resulting proof against the original sequent. Rebuild and replay the rewritten source in its original loader before installing the new text in a source release.
+
 ## Run the remaining HOL Light developments
 
 Use a stock checkout at the pinned revision for generation. Install the supplied importer under `miz3/` in that checkout. To see the development entry points and their source dependencies, run

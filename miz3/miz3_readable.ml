@@ -10,6 +10,58 @@ module Miz3_readable = struct
   let print tm = String.trim(miz3_compact_term1 "" 0 tm)
   let claim tm =
     let s=print tm in if String.ends_with ~suffix:"]" s then "(" ^ s ^ ")" else s
+  (* Reprint the claims of an archived proof in the same lexical scope.
+     Each shorter claim must parse as the same typed HOL term. The caller
+     checks the complete result before replacing the saved proof. *)
+  let compact_proof text =
+    let claim_scope = function
+      | Have (tm,_,_) | Assume (tm,_) | Thus (tm,_,_) | Take tm | Suppose (tm,_) -> Some tm
+      | _ -> None in
+    let compact_claim scope substep = function
+      | [head; claim; labels; reason; ending] as original ->
+          (match claim_scope substep with
+           | None -> original
+           | Some tm ->
+               let before,body,after = strings_of_toks claim in
+               let indent = match String.rindex_opt before '\n' with
+                 | Some last -> String.length before - last - 1
+                 | None -> 0 in
+               let printed = miz3_compact_term_in_scope scope (String.make indent ' ') 0 tm in
+               let printed = if String.ends_with ~suffix:"]" printed then "(" ^ printed ^ ")" else printed in
+               if String.length printed >= String.length body then original else
+                 let tokens=lex2 (before ^ printed ^ after) in
+                 let error,again=term_of_hol (type_of tm=bool_ty) scope tokens in
+                 if error=0 && aconv tm again then [head;tokens;labels;reason;ending] else original)
+      | original -> original in
+    let rec steps scope = function
+      | [] -> []
+      | step::rest ->
+          let compact,scope'=one scope step in
+          compact :: steps scope' rest
+    and one scope (status,source,substep) =
+      let source'=compact_claim scope substep source in
+      let substep',scope'=match substep with
+        | Have(tm,labels,proof) -> Have(tm,labels,just scope proof),scope
+        | Thus(tm,labels,proof) -> Thus(tm,labels,just scope proof),scope
+        | Now(labels,proof) -> Now(labels,just scope proof),scope
+        | Qed(proof) -> Qed(just scope proof),scope
+        | Consider(vars,tm,labels,proof) -> Consider(vars,tm,labels,just scope proof),List.rev_append vars scope
+        | Cases(proof,branches) -> Cases(just scope proof,List.map (just scope) branches),scope
+        | Let vars -> substep,List.rev_append vars scope
+        | Parameter vars -> substep,vars@scope
+        | Set(tm,_) -> substep,fst(dest_eq tm)::scope
+        | _ -> substep,scope in
+      (status,source',substep'),scope'
+    and just scope = function
+      | Proof(first,body,last) ->
+          let edge=Option.map (fun step -> fst(one scope step)) in
+          Proof(edge first,steps scope body,edge last)
+      | original -> original in
+    let proof = parse_proof text in
+    if List.exists (fun (status,_) -> status>0) (src_of_steps proof) then
+      failwith "proof compaction requires a parsed proof";
+    string_of_src 0 (src_of_steps (steps [] proof))
+
   let header tm =
     let tm=miz3_printable_term tm in
     let vs,body=strip_forall tm in
