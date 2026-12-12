@@ -426,7 +426,7 @@ EC/edwards25519.ml	0	0	0
 EC/edwards448.ml	0	0	0
 EC/family25519.ml	0	0	0
 EC/make.ml	0	0	0
-EC/nistp384.ml	0	0	0
+EC/nistp384.ml	13	0	0
 EC/nistp521.ml	0	0	0
 EC/secp192k1.ml	0	0	0
 EC/secp224k1.ml	0	0	0

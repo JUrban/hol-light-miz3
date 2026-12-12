@@ -141,7 +141,7 @@ EC/montwe.ml	12	0	0	0	0	0	12	0
 EC/nistp192.ml	15	0	0	0	0	0	15	0
 EC/nistp224.ml	15	0	0	0	0	0	15	0
 EC/nistp256.ml	15	0	0	0	0	0	15	0
-EC/nistp384.ml	0	0	0	0	0	0	0	0
+EC/nistp384.ml	13	0	0	0	0	0	13	0
 EC/nistp521.ml	0	0	0	0	0	0	0	0
 EC/projective.ml	23	0	0	0	0	0	23	0
 EC/secp192k1.ml	0	0	0	0	0	0	0	0
