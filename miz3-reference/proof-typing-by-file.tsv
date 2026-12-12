@@ -38,7 +38,6 @@ Probability/clt.ml	223	17054	105
 Arithmetic/godel.ml	44	17050	110
 define.ml	40	16652	89
 100/stirling.ml	33	16492	54
-100/pick.ml	41	16274	127
 GL/completeness.ml	48	16250	106
 100/reciprocity.ml	36	16044	99
 Probability/expectation.ml	479	15756	136
@@ -176,6 +175,7 @@ Quaternions/qanal.hl	58	1880	32
 Multivariate/moretop.ml	144	1848	45
 Permutation/permuted.ml	24	1846	45
 Library/symmetric_group.ml	25	1702	35
+100/pick.ml	41	1636	71
 Examples/bondy.ml	1	1605	39
 100/green.ml	110	1587	72
 Ntrie/ntrie.ml	13	1548	24

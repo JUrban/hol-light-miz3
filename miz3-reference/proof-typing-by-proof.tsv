@@ -9,7 +9,6 @@ Multivariate/measure.ml	@binding:Multivariate/measure.ml:6405:4:INTEGRABLE_CCONT
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:23498:4:ABSOLUTELY_CONTINUOUS_ON_INTERIOR:0	11515	55
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:37632:5:METRIZABLE_SPACE_PRODUCT_TOPOLOGY:0	11072	78
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:37633:5:COMPLETELY_METRIZABLE_SPACE_PRODUCT_TOPOLOGY:0	11072	78
-100/pick.ml	@binding:100/pick.ml:611:4:PARITY_LEMMA:0	11014	61
 IEEE/float_thms.hl	@binding:IEEE/float_thms.hl:2959:4:FLOAT_IS_CLOSEST_FIXED:0	10844	38
 IEEE/float_thms.hl	@binding:IEEE/float_thms.hl:1171:4:FLOAT_RD_IS_FLOAT:0	10839	39
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:11333:4:DOMINATED_CONVERGENCE:0	10783	41
@@ -386,7 +385,6 @@ Examples/zolotarev.ml	@binding:Examples/zolotarev.ml:146:4:JACOBI_EQ_ZOLOTAREV_P
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:29090:4:EISENSTEIN_IRREDUCIBILITY_FRACTION_RING:0	2314	40
 EC/misc.ml	@binding:EC/misc.ml:143:4:ASSOCIATIVITY_LEMMA:0	2293	10
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:4743:12:__miz3_local_221898:0	2284	28
-100/pick.ml	@binding:100/pick.ml:242:4:PICK_ELEMENTARY_TRIANGLE_0:0	2281	44
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:14189:4:EUCLIDEAN_RING:0	2279	21
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:826:4:SUBFIELD_GENERATED_INDUCT:0	2271	16
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:816:4:PATH_JOIN_PATH_ENDS:0	2246	27
@@ -1404,7 +1402,6 @@ iterate.ml	@binding:iterate.ml:3023:4:POLYNOMIAL_FUNCTION_MUL:0	721	15
 calc_num.ml	@binding:calc_num.ml:196:4:ARITH:0	720	12
 Multivariate/transcendentals.ml	@binding:Multivariate/transcendentals.ml:29:4:CEXP_CONVERGES_UNIFORMLY_CAUCHY:0	719	23
 Model/semantics.ml	@binding:Model/semantics.ml:605:4:INST_correct:0	718	25
-100/pick.ml	@binding:100/pick.ml:1055:4:POLYGONAL_PATH_LINEAR_IMAGE:0	717	12
 Autoformalization/fourier_transform.ml	@binding:Autoformalization/fourier_transform.ml:113:4:FOURIER_SHIFT:0	717	22
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:1985:4:Taylor_interval.nth_diff_strong2_eq:0	717	13
 Model/semantics.ml	@binding:Model/semantics.ml:1048:4:INST_TYPE_correct:0	717	25
@@ -1464,7 +1461,6 @@ Complex/quelim.ml	@binding:Complex/quelim.ml:537:14:__miz3_local_24261:0	691	22
 Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:810:4:CGAMMA_1:0	691	37
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:26753:4:POLY_SQUARE_DIVIDES_DERIV:0	689	19
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:4472:4:REALLIM_X_TIMES_LOG:0	689	18
-100/pick.ml	@binding:100/pick.ml:1373:4:ROTATE_LIST_TO_FRONT_1:0	688	15
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:6168:4:REAL_SERIES_ROOT_TEST:0	688	25
 Arithmetic/godel.ml	@binding:Arithmetic/godel.ml:270:4:SIGMAPI_RTC:0	687	22
 Formal_ineqs/trig/matan.hl	@binding:Formal_ineqs/trig/matan.hl:311:4:Matan.matan_second_derivative_abs1:0	687	29
@@ -5300,6 +5296,7 @@ Probability/clt.ml	@binding:Probability/clt.ml:17714:4:PRODUCT_INDICATOR_FN_INTE
 RichterHilbertAxiomGeometry/HilbertAxiom_read.ml	@binding:RichterHilbertAxiomGeometry/HilbertAxiom_read.ml:1045:4:FourPointsOrder:0	45	8
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:529:4:TRIVIAL_LIMIT_WITHIN:0	45	1
 100/friendship.ml	@binding:100/friendship.ml:39:4:LOOP_GCD:0	44	5
+100/pick.ml	@binding:100/pick.ml:242:4:PICK_ELEMENTARY_TRIANGLE_0:0	44	6
 Arithmetic/fol.ml	@binding:Arithmetic/fol.ml:165:4:FVT_FINITE:0	44	9
 Boyer_Moore/terms_and_clauses.ml	@binding:Boyer_Moore/terms_and_clauses.ml:105:4:COND_LEFT:0	44	6
 Boyer_Moore/terms_and_clauses.ml	@binding:Boyer_Moore/terms_and_clauses.ml:117:4:COND_RIGHT:0	44	6
@@ -8233,6 +8230,7 @@ theorems.ml	@binding:theorems.ml:269:4:OR_EXISTS_THM:0	13	3
 100/green.ml	@binding:100/green.ml:2616:4:POLAR_INTEGRAL_DECOMPOSITION:0	12	3
 100/independence.ml	@binding:100/independence.ml:657:4:TARSKI_AXIOM_8_NONEUCLIDEAN:0	12	2
 100/pick.ml	@binding:100/pick.ml:1105:4:ARC_POLYGONAL_PATH_IMP_DISTINCT:0	12	3
+100/pick.ml	@binding:100/pick.ml:611:4:PARITY_LEMMA:0	12	1
 100/polyhedron.ml	@binding:100/polyhedron.ml:91:4:HYPERPLANE_CELL_SING_CASES:0	12	2
 100/transcendence.ml	@binding:100/transcendence.ml:11353:4:associates_monic_vanishing_at_if_complex_lemma:0	12	9
 100/transcendence.ml	@binding:100/transcendence.ml:18110:4:carrier_QinC_series_subring_generated_refl:0	12	1
@@ -12123,6 +12121,7 @@ sets.ml	@binding:sets.ml:4684:4:LE_C:0	5	3
 100/independence.ml	@binding:100/independence.ml:217:4:NORM_KLEINIFY:0	4	1
 100/morley.ml	@binding:100/morley.ml:61:4:REFLECT_ACROSS_COMPOSE_INVOLUTION:0	4	1
 100/perfect.ml	@binding:100/perfect.ml:90:4:SIGMA_1:0	4	3
+100/pick.ml	@binding:100/pick.ml:1373:4:ROTATE_LIST_TO_FRONT_1:0	4	2
 100/piseries.ml	@binding:100/piseries.ml:70:12:__miz3_local_3006:0	4	3
 100/ramsey.ml	@binding:100/ramsey.ml:921:4:INFINITE_MEMBER:0	4	4
 100/transcendence.ml	@binding:100/transcendence.ml:11419:4:monic_vanishing_at_if_monic_complex:0	4	1
@@ -14533,6 +14532,7 @@ trivia.ml	@binding:trivia.ml:76:4:one_RECURSION:0	3	2
 100/independence.ml	@binding:100/independence.ml:500:11:__miz3_local_26900:0	2	2
 100/isoperimetric.ml	@binding:100/isoperimetric.ml:3139:4:ISOPERIMETRIC_THEOREM:0	2	2
 100/isosceles.ml	@binding:100/isosceles.ml:190:4:ISOSCELES_TRIANGLE_6:0	2	1
+100/pick.ml	@binding:100/pick.ml:1055:4:POLYGONAL_PATH_LINEAR_IMAGE:0	2	1
 100/pick.ml	@binding:100/pick.ml:126:4:INTEGRAL_VECTOR_STDBASIS:0	2	2
 100/pick.ml	@binding:100/pick.ml:1424:4:ROTATE_LIST_TO_FRONT_0:0	2	2
 100/pick.ml	@binding:100/pick.ml:1495:4:DISTINGUISHING_ROTATION_EXISTS_POLYGON:0	2	1

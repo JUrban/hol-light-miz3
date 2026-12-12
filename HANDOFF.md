@@ -161,7 +161,9 @@ Checkpoint part `native-070.zip` preserves 165 independently checked elliptic-cu
 
 Checkpoint part `native-065.zip` preserves 68 independently checked proofs from the first `Tutorial/all.ml` session, one previously checked core prerequisite, and 92 additional measure proofs. It also retains the original load transcript for the later Tutorial notation conflict. The checkpoint manifest records the archive size and SHA-256.
 
-The latest source edition embeds 47,620 independently checked proofs across 463 original files and has 459 complete-file receipts. It adds 0 proofs. The original loading contexts returned the rewritten files after checking 85 embedded sequents in `100/piseries.ml`. [Download the 47,620-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47620-100-piseries-original-prerequisites-original-structured-typing).
+The latest source edition embeds 47,620 independently checked proofs across 463 original files and has 459 complete-file receipts. It adds 0 proofs. The original loading contexts returned the rewritten files after checking 41 embedded sequents in `100/pick.ml`. [Download the 47,620-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47620-100-pick-original-prerequisites-original-structured-typing).
+
+The prior source edition embeds 47,620 independently checked proofs across 463 original files and has 459 complete-file receipts. It adds 0 proofs. The original loading contexts returned the rewritten files after checking 85 embedded sequents in `100/piseries.ml`. [Download the 47,620-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47620-100-piseries-original-prerequisites-original-structured-typing).
 
 The prior source edition embeds 47,620 independently checked proofs across 463 original files and has 459 complete-file receipts. It adds the original Rqe example loader attempts and a reproduction route to the file ledger. [Download the 47,620-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47620-original-load-evidence).
 

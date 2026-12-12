@@ -27,7 +27,7 @@ file	run	load_files	released_sha256	run_status
 100/minkowski.ml	extension-minkowski-inline	100/minkowski.ml	e46c2ae67eca7adb07950d127965922966dfc8ec25b53acd7f1424cd002a0913	completed
 100/morley.ml	extension-morley-checker-first-original-context-inline	100/morley.ml	f35a51c94394843ade380925bbca00ecd9809755ee2b398ea63af13d0d556cee	completed
 100/pascal.ml	extension-100-pascal-original-prerequisites-original-ranked-pascal-typing-inline	100/pascal.ml	7272445d162535456ff1af2d2ac7293c365993e93539af7837fb2e9e2116510e	completed
-100/pick.ml	extension-100-pick-original-prerequisites-original-exact-retained-call-offsets-inline	100/pick.ml	f6544850838437bfba106318dab53455c027ed6d58958c7f184446e81d719db6	completed
+100/pick.ml	extension-100-pick-original-prerequisites-original-structured-typing-inline	100/pick.ml	a3e79d8521a9202a1efe6440e6d229c2ac6d725f78646658de8d6fb02f96adb4	completed
 100/piseries.ml	extension-100-piseries-original-prerequisites-original-structured-typing-inline	100/piseries.ml	1afc17857b903bfb8faeceb35edb03607080517ca77c0bb4f977214fd6fc412b	completed
 100/platonic.ml	extension-platonic-compact-cramer-complete-inline	100/platonic.ml	12569d064f0c8d880771986facc6a9e038045ef579d43c64d2023ff347634cec	completed
 100/pnt.ml	extension-100-pnt-original-prerequisites-original-exact-retained-call-offsets-inline	100/pnt.ml	e637edb553952781a638648f4c31f707458f1810b624817f4f227c9537b78c07	completed
