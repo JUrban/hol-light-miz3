@@ -70,11 +70,11 @@ Library/card	checked	Library/card.ml	runs/corpus-main/5896c0de00fae63c9dc2/
 Cadical/make-test	checked	Cadical/make.ml|Minisat/taut.ml|Cadical/test.ml	runs/corpus-main/d7a40834fc0f1225b199/|runs/repair-wave-23-Cadical/d7a40834fc0f1225b199/
 100/friendship	checked	100/friendship.ml	runs/corpus-main/3c8890d53e64421d02fa/|runs/friendship-typing-ranked-replay/a787523b3d044dba1022/
 Minisat/make-test	checked	Minisat/make.ml|Minisat/taut.ml|Minisat/test.ml	runs/corpus-main/059201f49c3c8ee6b20f/|runs/repair-wave-23-Minisat/059201f49c3c8ee6b20f/
-RichterHilbertAxiomGeometry/miz3/make	checked	RichterHilbertAxiomGeometry/miz3/make.ml	runs/corpus-main/8cb936dd1f3b275a154f/|runs/repair-wave-56-native-hilbert/82d1def9d568c9a2b46c/|runs/repair-wave-56-native-hilbert/8823da73df0f9a613d6d/|runs/repair-wave-56-native-hilbert/95db4acad481971cf973/|runs/repair-wave-57-stock-native-hilbert/4c1c4aa5f62528687b3d/|runs/repair-wave-57-stock-native-hilbert/628c97c981be5c69ca34/|runs/repair-wave-57-stock-native-hilbert/8c71526882daf50fca67/|runs/repair-wave-57-stock-native-hilbert/a18b869b2e81c0c52955/|runs/repair-wave-62-fixed-native-hilbert/a18b869b2e81c0c52955/
 Library/multiplicative	checked	Library/multiplicative.ml	runs/corpus-main/c757c18b06b41b66ad82/
 100/reciprocity	checked	100/reciprocity.ml	runs/corpus-main/1d75e53daf95ac5a63fd/|runs/repair-wave-59-reciprocity-definition/1d75e53daf95ac5a63fd/
 Library/matroids	selected bindings checked	Library/matroids.ml	runs/automatic-local-library-matroids-provenance/6bce5225ae74e04bfced/
 Arithmetic/make	selected bindings checked	Arithmetic/make.ml	runs/arithmetic-original-driver-inventory/a99cde5a931433016539/|runs/corpus-main/27fcbbe488dc46d4cbec/|runs/corpus-main/88945f06b460702ae648/|runs/repair-wave-117-Arithmetic-OBJECTIFY/05fd0ddd1ce189822d56/|runs/repair-wave-125-Arithmetic-OBJECTIFY_RTC/994dc29d643dba317d2b/|runs/repair-wave-139-Arithmetic-arithprov-first-pair/f5318ba34084937fab61/|runs/repair-wave-197-Arithmetic-make/27fcbbe488dc46d4cbec/|runs/repair-wave-198-Arithmetic-make/27fcbbe488dc46d4cbec/|runs/repair-wave-200-Arithmetic-make/27fcbbe488dc46d4cbec/|runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/|runs/repair-wave-76-arithmetic-defining-returns/definition-generators/|runs/repair-wave-94-arithmetic-independent/arithmetic-independent/
+RichterHilbertAxiomGeometry/miz3/make	checked	RichterHilbertAxiomGeometry/miz3/make.ml	runs/corpus-main/8cb936dd1f3b275a154f/|runs/repair-wave-56-native-hilbert/82d1def9d568c9a2b46c/|runs/repair-wave-56-native-hilbert/8823da73df0f9a613d6d/|runs/repair-wave-56-native-hilbert/95db4acad481971cf973/|runs/repair-wave-57-stock-native-hilbert/4c1c4aa5f62528687b3d/|runs/repair-wave-57-stock-native-hilbert/628c97c981be5c69ca34/|runs/repair-wave-57-stock-native-hilbert/8c71526882daf50fca67/|runs/repair-wave-57-stock-native-hilbert/a18b869b2e81c0c52955/|runs/repair-wave-62-fixed-native-hilbert/a18b869b2e81c0c52955/
 100/lhopital	checked	100/lhopital.ml	runs/corpus-main/d291cdd0ed245801d629/|runs/repair-wave-58-shared-analysis/5c910b7ab60cda016aea/
 Unity/make	checked	Unity/make.ml	runs/corpus-main/18c319cf83b14e603bc3/|runs/repair-wave-60-unity-preload/18c319cf83b14e603bc3/|runs/repair-wave-66-unity-tactics/18c319cf83b14e603bc3/|runs/repair-wave-77-unity-resolution/unity-resolution/
 Model/make	checked	Model/make.ml	runs/corpus-main/83617460ce9de2b48b45/|runs/ranked-model-and-logic-proof-typing/model-checked-reprints/|runs/repair-wave-70-frozen-corpus/83617460ce9de2b48b45/
@@ -449,24 +449,24 @@ source/Formal_ineqs/arith/float_theory.hl	selected bindings checked	Formal_ineqs
 source/pa_j/pa_j_3.1x_6.11.ml	HOL implementation or alternate kernel	pa_j/pa_j_3.1x_6.11.ml	
 source/pa_j/pa_j_4.xx_7.06.ml	HOL implementation or alternate kernel	pa_j/pa_j_4.xx_7.06.ml	
 source/pa_j/pa_j_4.xx_7.xx.ml	HOL implementation or alternate kernel	pa_j/pa_j_4.xx_7.xx.ml	
-source/miz3/miz3.ml	Miz3 implementation or test driver	miz3/miz3.ml	
 source/Tutorial/Semantics_of_programming_languages_shallow.ml	selected bindings checked	Tutorial/Semantics_of_programming_languages_shallow.ml	runs/repair-wave-244-program-semantics/93eb83f6954e608e5197/
 source/miz3/Samples/lagrange.ml	checked	miz3/Samples/lagrange.ml	runs/repair-wave-37-native-samples/90a3a4d1cb52dc41126b/|runs/repair-wave-63-lagrange-positions/90a3a4d1cb52dc41126b/|runs/repair-wave-65-lagrange-source-settings/90a3a4d1cb52dc41126b/|runs/repair-wave-73-native-original-witnesses/90a3a4d1cb52dc41126b/
 source/IEEE/fixed_thms.hl	loaded as dependency	IEEE/fixed_thms.hl	
 source/miz3/Samples/lagrange1.ml	checked	miz3/Samples/lagrange1.ml	runs/repair-wave-37-native-samples/e111f823e838d69caea0/|runs/repair-wave-67-native-samples-retest/e111f823e838d69caea0/
-source/miz3/miz3_of_hol.ml	Miz3 implementation or test driver	miz3/miz3_of_hol.ml	
 source/Functionspaces/cfunspace.ml	source load observed; binding coverage pending	Functionspaces/cfunspace.ml	
 source/pa_j/pa_j_4.xx_8.00.ml	HOL implementation or alternate kernel	pa_j/pa_j_4.xx_8.00.ml	
 source/pa_j/pa_j_4.xx_8.02.ml	HOL implementation or alternate kernel	pa_j/pa_j_4.xx_8.02.ml	
-source/RichterHilbertAxiomGeometry/thmFontHilbertAxiom.ml	upstream theorem listing	RichterHilbertAxiomGeometry/thmFontHilbertAxiom.ml	runs/repair-wave-33-hilbert-listing/507cbcf85f44c25152b8/
+source/miz3/miz3.ml	Miz3 implementation or test driver	miz3/miz3.ml	
 source/100/sqrt.ml	checked	100/sqrt.ml	runs/repair-wave-43-small-developments/b80adbcb494a22efff11/
 source/pa_j/pa_j_4.xx_8.03.ml	HOL implementation or alternate kernel	pa_j/pa_j_4.xx_8.03.ml	
 source/pa_j/pa_j_4.xx_8.03.06.ml	HOL implementation or alternate kernel	pa_j/pa_j_4.xx_8.03.06.ml	
 source/Functionspaces/L2.ml	source load observed; binding coverage pending	Functionspaces/L2.ml	
 source/pa_j/pa_j_5.4_8.04.00.ml	HOL implementation or alternate kernel	pa_j/pa_j_5.4_8.04.00.ml	
 source/Unity/mk_leadsto.ml	loaded as dependency	Unity/mk_leadsto.ml	
+source/miz3/miz3_of_hol.ml	Miz3 implementation or test driver	miz3/miz3_of_hol.ml	
 source/RichterHilbertAxiomGeometry/miz3/FontHilbertAxiom.ml	checked equivalent source edition	RichterHilbertAxiomGeometry/miz3/FontHilbertAxiom.ml	runs/repair-wave-61-geometry-font-edition/ae4999bae9180f870d29/
 source/RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml	loaded as dependency	RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml	
+source/RichterHilbertAxiomGeometry/thmFontHilbertAxiom.ml	upstream theorem listing	RichterHilbertAxiomGeometry/thmFontHilbertAxiom.ml	runs/repair-wave-33-hilbert-listing/507cbcf85f44c25152b8/
 source/EC/excluderoots.ml	selected bindings checked	EC/excluderoots.ml	runs/eager-conversion-proofs/8904f6bb8f5db34f5426/
 source/Formal_ineqs/lib/ssrnat.hl	selected bindings checked	Formal_ineqs/lib/ssrnat.hl	runs/repair-wave-210-formal-arithmetic-and-sections/64e7fbc93a027bb9781d/|runs/repair-wave-217-native-source-opens/b5eb02446e05f0541c59/|runs/repair-wave-222-lexical-source-constructors/b5eb02446e05f0541c59/|runs/repair-wave-227-ssreflect-section-bindings/b5eb02446e05f0541c59/|runs/repair-wave-234-labelled-section-hypotheses/b5eb02446e05f0541c59/
 source/Jordan/metric_spaces.ml	source load observed; binding coverage pending	Jordan/metric_spaces.ml	

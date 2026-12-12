@@ -1,5 +1,5 @@
 symbol	count
-x	558160
+x	558164
 real_of_num	215119
 n	196962
 y	178422
@@ -39,7 +39,7 @@ SUC	27861
 drop	27073
 _0	25947
 NUMERAL	25685
-int_of_num	25380
+int_of_num	25394
 top	25368
 P	25280
 closed_interval	24834
@@ -111,7 +111,7 @@ integral	6507
 cl	6420
 BIT0	6405
 interpsign	6398
-int_add	6277
+int_add	6279
 MEM	6133
 sgns	6124
 num_divides	6025
@@ -237,7 +237,7 @@ psum	2741
 k2	2733
 fld	2728
 x''	2709
-int_pow	2704
+int_pow	2706
 unused	2693
 path_image	2690
 closed_in	2640
@@ -353,9 +353,9 @@ language	1535
 pairwise	1535
 suminf	1535
 pathstart	1530
+group_id	1523
 UNION	1521
 sndcart	1520
-group_id	1519
 linear	1507
 n1	1504
 pholds	1501
@@ -455,8 +455,8 @@ sphere	1012
 ii	1010
 True	1007
 qfree	998
+int_mod	996
 jordan'h_edge	996
-int_mod	994
 nn	994
 ring_neg	991
 compact	985
@@ -686,6 +686,7 @@ kt	462
 psresproof	460
 TC	459
 kn	459
+group_pow	458
 term_valuation	457
 jacobi	455
 fam	454
@@ -693,7 +694,6 @@ h2	454
 lo	454
 u0	454
 fixed	453
-group_pow	452
 sol	451
 ring_irreducible	448
 typeof	447
@@ -744,6 +744,7 @@ poly_vars	400
 ring_localequiv	399
 fns	398
 gg	398
+NONE	395
 fmt'	395
 between	393
 gi	393
@@ -754,7 +755,6 @@ OCC	390
 size	389
 energy_f	388
 ideal_generated	388
-NONE	387
 ff'	386
 termsize	386
 Abs	385
@@ -1022,6 +1022,7 @@ is_frac	227
 eqs'	226
 frag_support	226
 iword	226
+SOME	225
 conic	224
 isaresolvent	224
 finsat	223
@@ -1033,7 +1034,6 @@ complex_root	222
 jordan'floor	222
 nc	222
 DELETE	221
-SOME	221
 cfourier_coeff	221
 gg'	221
 nd	221
@@ -1049,12 +1049,12 @@ prob	218
 ca	217
 jordan'part_below	217
 main	217
+group_element_order	216
 Vn	215
 mangoldt	215
 matrix_sub	215
 ri	215
 c1'	214
-group_element_order	214
 out	214
 dist	213
 jordan'down	213
@@ -2764,7 +2764,9 @@ minn	6
 more	6
 mvinverse	6
 p192_group	6
+p192k1_group	6
 p224_group	6
+p224k1_group	6
 p256_group	6
 perm	6
 projective	6
@@ -2937,7 +2939,9 @@ En	3
 FALSE	3
 FUNCTION	3
 G_192	3
+G_192K1	3
 G_224	3
+G_224K1	3
 G_256	3
 I'	3
 Lit	3
@@ -2995,7 +2999,9 @@ mk_geomalg	3
 munion	3
 mutex	3
 n_192	3
+n_192k1	3
 n_224	3
+n_224k1	3
 n_256	3
 outer	3
 p''''	3
@@ -3286,7 +3292,9 @@ op4	1
 ops	1
 oriented_simplex	1
 p_192	1
+p_192k1	1
 p_224	1
+p_224k1	1
 p_256	1
 pcancel	1
 pick	1

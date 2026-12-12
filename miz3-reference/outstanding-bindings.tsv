@@ -1198,13 +1198,13 @@ selector	producer	independent_checker	run	detail
 @binding:Jordan/metric_spaces.ml:97:4:EQ_EMPTY:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=0,2,0
 @binding:Jordan/metric_spaces.ml:97:4:EQ_EMPTY:0	check_failed		runs/repair-wave-184-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,2,0
 @binding:Jordan/metric_spaces.ml:97:4:EQ_EMPTY:0	check_failed		runs/repair-wave-201-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,1,0
+@binding:Jordan/misc_defs_and_lemmas.ml:2132:4:PI_EST:0	check_failed		runs/jordan-original-misc-defs-and-lemmas-retained-selectors/80d881e7b777cad08ea6/	header=true errors=0,4,0
 @binding:Jordan/misc_defs_and_lemmas.ml:2132:4:PI_EST:0	check_failed		runs/repair-wave-101-jordan-written-candidates/original-prefix-through-metric-spaces/	errors=0,4,0
 @binding:Jordan/misc_defs_and_lemmas.ml:2132:4:PI_EST:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=0,4,0
 @binding:Jordan/misc_defs_and_lemmas.ml:2132:4:PI_EST:0	check_failed		runs/repair-wave-184-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,4,0
-@binding:Jordan/misc_defs_and_lemmas.ml:2132:4:PI_EST:0	check_failed		runs/jordan-original-misc-defs-and-lemmas-retained-selectors/80d881e7b777cad08ea6/	header=true errors=0,4,0
+@binding:Jordan/misc_defs_and_lemmas.ml:805:4:COUNTABLE_UNIONS:0	check_failed		runs/jordan-original-misc-defs-and-lemmas-retained-selectors/80d881e7b777cad08ea6/	header=true errors=0,1,0
 @binding:Jordan/misc_defs_and_lemmas.ml:805:4:COUNTABLE_UNIONS:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=0,15,0
 @binding:Jordan/misc_defs_and_lemmas.ml:805:4:COUNTABLE_UNIONS:0	check_failed		runs/repair-wave-184-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,15,0
-@binding:Jordan/misc_defs_and_lemmas.ml:805:4:COUNTABLE_UNIONS:0	check_failed		runs/jordan-original-misc-defs-and-lemmas-retained-selectors/80d881e7b777cad08ea6/	header=true errors=0,1,0
 @binding:Multivariate/cauchy.ml:12733:4:OPEN_MAPPING_THM:0	timeout		runs/cauchy-progressive/fc668b5da4923c0b2134/	240s
 @binding:Multivariate/cauchy.ml:21224:4:TORHORST_CONFORMAL_EXTENSION_THEOREM:0	timeout		runs/cauchy-progressive/5fb2a4cb48979e6a273d/	240s
 @binding:Multivariate/cauchy.ml:23238:45:JORDAN_SCHOENFLIES_CIRCLE:0	timeout		runs/cauchy-progressive/1f3ba872774b38772d97/	240s

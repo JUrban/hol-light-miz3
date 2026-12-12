@@ -107,7 +107,10 @@ EC/nistp192.ml	15	1	0	4	385	14843
 EC/nistp224.ml	15	1	0	4	385	15715
 EC/nistp256.ml	15	1	0	4	385	16125
 EC/nistp384.ml	13	0	0	0	360	17683
+EC/nistp521.ml	13	0	0	0	360	19365
 EC/projective.ml	23	1	1	66	1184	198414
+EC/secp192k1.ml	15	1	0	4	282	13413
+EC/secp224k1.ml	15	1	0	4	282	14275
 EC/weierstrass.ml	13	5	5	118	6776	68331
 EC/xzprojective.ml	8	1	1	10	3914	22229
 Examples/apery.ml	44	5	4	163	1827	45954
