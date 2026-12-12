@@ -8163,7 +8163,6 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:22544:4:INFSUM_ODD:0	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:27422:4:CARD_EQ_COMPACT_SETS:0	31	3
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:30804:4:EFFECTIVELY_COUNTABLE_CLOPEN_IN_CHAIN_INTERS:0	31	15
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:5497:4:COMPACT_EQ_BOLZANO_WEIERSTRASS:0	31	2
-Multivariate/topology.ml	@binding:Multivariate/topology.ml:899:4:HOMEOMORPHIC_MAPS_EUCLIDEAN_SPACE_EUCLIDEAN_GEN:0	31	3
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:3074:4:TRANSP_EQ_0:0	31	7
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:377:4:IN_TRANSLATION_GALOIS_ALT:0	31	7
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:5540:4:CARD_EQ_DIM:0	31	7
@@ -27495,6 +27494,7 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:8931:4:OPEN_MAP_CLOSE
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:8943:4:CLOSED_MAP_OPEN_SUPERSET_PREIMAGE:0	1	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:8955:4:CLOSED_MAP_OPEN_SUPERSET_PREIMAGE_EQ:0	1	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:8967:4:CLOSED_MAP_OPEN_SUPERSET_PREIMAGE_POINT:0	1	1
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:899:4:HOMEOMORPHIC_MAPS_EUCLIDEAN_SPACE_EUCLIDEAN_GEN:0	1	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:9017:4:PROPER_MAP_INTO_EUCLIDEAN:0	1	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:9042:4:PROPER_MAP:0	1	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:9057:4:PROPER_MAP_EQ:0	1	1

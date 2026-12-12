@@ -2015,212 +2015,71 @@ let HOMEOMORPHIC_MAPS_EUCLIDEAN_SPACE_EUCLIDEAN_GEN = Miz3_inline.prove
               subtopology euclidean (span(IMAGE basis (1..n)):real^N->bool))
              ((\x. lambda i. if 1 <= i /\ i <= n then x i else &0),
               (\x i. if 1 <= i /\ i <= n then x$i else &0))`,
-  ("@binding:Multivariate/topology.ml:899:4:HOMEOMORPHIC_MAPS_EUCLIDEAN_SPACE_EUCLIDEAN_GEN:0", {miz|!n. (n <= dimindex (:N)
-==> homeomorphic_maps
-    (euclidean_space n,
-     subtopology euclidean (span (IMAGE basis (1..n))))
-    ((\x. lambda i. if 1 <= i /\ i <= n then x i else &0),
-     (\(x :real^N) i. if 1 <= i /\ i <= n then (x :real^N)$i else &0)))
+  ("@binding:Multivariate/topology.ml:899:4:HOMEOMORPHIC_MAPS_EUCLIDEAN_SPACE_EUCLIDEAN_GEN:0", {miz|forall n. n <= dimindex (:N)
+    ==> homeomorphic_maps
+        (euclidean_space n,
+         subtopology euclidean (span (IMAGE basis (1..n)) :real^N->bool))
+        ((\x. lambda i. if 1 <= i /\ i <= n then x i else &0),
+         (\x i. if 1 <= i /\ i <= n then x$i else &0))
 proof
   let n be num;
-  assume n <= dimindex (:N) [hyp];
-  forall i.
-      1 <= i /\ i <= dimindex (:N)
+  assume n <= dimindex (:N) [bound];
+  forall i. 1 <= i /\ i <= dimindex (:N)
       ==> continuous_map (euclidean_space n,euclideanreal)
-          (\x. if i <= n then x i else &0) [branch]
+          (\x. if i <= n then x i else &0) [components]
   proof
     let i be num;
     cases;
-    suppose i <= n [case_hyp];
-      1 <= i /\ i <= dimindex (:N)
-      ==> continuous_map (euclidean_space n,euclideanreal) (\x. x i) [sufficient5] by SIMP_TAC
-        [CONTINUOUS_MAP_PRODUCT_PROJECTION;
-        IN_UNIV;
-        euclidean_space;
-        CONTINUOUS_MAP_FROM_SUBTOPOLOGY];
-    qed by ASM_REWRITE_TAC [CONTINUOUS_MAP_REAL_CONST], hyp, case_hyp, sufficient5;
-    suppose ~(i <= n) [case_hyp2];
-    qed by ASM_REWRITE_TAC [CONTINUOUS_MAP_REAL_CONST], case_hyp2;
+    suppose i <= n [in_range];
+    qed by (ASM_REWRITE_TAC [CONTINUOUS_MAP_REAL_CONST] THEN
+            SIMP_TAC [CONTINUOUS_MAP_PRODUCT_PROJECTION; IN_UNIV;
+                      euclidean_space; CONTINUOUS_MAP_FROM_SUBTOPOLOGY]), in_range;
+    suppose ~(i <= n) [outside_range];
+    qed by ASM_REWRITE_TAC [CONTINUOUS_MAP_REAL_CONST], outside_range;
   end;
-  forall x.
-      x IN {x | forall i. ~(i IN 1..n) ==> x i = &0}
+  forall x. x IN {x | forall i. ~(i IN 1..n) ==> x i = &0}
       ==> (lambda i. if 1 <= i /\ i <= n then x i else &0) IN
-          span (IMAGE (basis :num->real^N) (1..n)) [branch2]
+          span (IMAGE (basis :num->real^N) (1..n)) [image_in_span]
+    by (REWRITE_TAC [IN_SPAN_IMAGE_BASIS; IN_ELIM_THM; IN_NUMSEG]
+        THEN SIMP_TAC [LAMBDA_BETA]), bound;
+  forall x. (forall i. ~(1 <= i /\ i <= n) ==> x i = &0)
+      ==> (\i. if 1 <= i /\ i <= n
+               then ((lambda j. if 1 <= j /\ j <= n then x j else &0) :real^N)$i
+               else &0) = x [pointwise_inverse]
   proof
     let x be num->real;
-  qed by (REWRITE_TAC [IN_SPAN_IMAGE_BASIS; IN_ELIM_THM; IN_NUMSEG] THEN SIMP_TAC [LAMBDA_BETA]), hyp;
-  forall x.
-      x IN {x | forall i. ~(i IN 1..n) ==> x i = &0}
-      ==> (\i.
-               if 1 <= i /\ i <= n
-               then ((lambda i. if 1 <= i /\ i <= n then x i else &0) :real^N)$
-                    i
-               else &0) =
-          x [branch3]
-  proof
-    forall x.
-        (forall i. ~(1 <= i /\ i <= n) ==> x i = &0)
-        ==> (\i.
-                 if 1 <= i /\ i <= n
-                 then ((lambda i. if 1 <= i /\ i <= n then x i else &0) :real^N)$
-                      i
-                 else &0) =
-            x [sufficient6]
+    assume forall i. ~(1 <= i /\ i <= n) ==> x i = &0 [outside];
+    forall i. (if 1 <= i /\ i <= n
+               then ((lambda j. if 1 <= j /\ j <= n then x j else &0) :real^N)$i
+               else &0) = x i [coordinates]
     proof
-      let x be num->real;
-      assume forall i. ~(1 <= i /\ i <= n) ==> x i = &0 [hyp2];
-      now [sufficient8]
-        let i be num;
-        thus (\i.
-             if 1 <= i /\ i <= n
-             then ((lambda i. if 1 <= i /\ i <= n then x i else &0) :real^N)$i
-             else &0)
-        i =
-        x i
-        proof
-          (if 1 <= i /\ i <= n
-           then ((lambda i. if 1 <= i /\ i <= n then x i else &0) :real^N)$i
-           else &0) =
-          x i [sufficient9]
-          proof
-            cases;
-            suppose 1 <= i /\ i <= n [case_hyp3];
-              i <= dimindex (:N) [first] by ASM_ARITH_TAC, hyp, case_hyp3;
-              i <= dimindex (:N)
-              ==> ((lambda i. if 1 <= i /\ i <= n then x i else &0) :real^N)$i = x i [second] by ASM_SIMP_TAC [LAMBDA_BETA], case_hyp3;
-              ((lambda i. if 1 <= i /\ i <= n then x i else &0) :real^N)$i = x i [reduced] by SUBGOAL_THEN `i <= dimindex(:N)` MP_TAC, hyp, hyp2, case_hyp3, first, second;
-            qed by REWRITE_TAC, case_hyp3, reduced;
-            suppose ~(1 <= i /\ i <= n) [case_hyp4];
-            qed by ASM_SIMP_TAC [], hyp2, case_hyp4;
-          end;
-        qed by REWRITE_TAC [], sufficient9;
-      end;
-      forall x'.
-          (\i.
-               if 1 <= i /\ i <= n
-               then ((lambda i. if 1 <= i /\ i <= n then x i else &0) :real^N)$
-                    i
-               else &0)
-          x' =
-          x x' [sufficient7] by X_GEN_TAC `i:num`, hyp, hyp2, sufficient8;
-    qed by GEN_REWRITE_TAC I [FUN_EQ_THM], hyp, hyp2, sufficient7;
-  qed by REWRITE_TAC [IN_ELIM_THM; IN_NUMSEG], sufficient6;
-  forall (y :real^N).
-      (y :real^N) IN
-      topspace (subtopology euclidean (span (IMAGE basis (1..n))))
-      ==> (lambda i. if 1 <= i /\ i <= n then (y :real^N)$i else &0) =
-          (y :real^N) [branch4]
-  proof
-    forall (y :real^N).
-        (forall i.
-             1 <= i /\ i <= dimindex (:N) /\ ~(i IN 1..n)
-             ==> (y :real^N)$i = &0)
-        ==> (lambda i. if 1 <= i /\ i <= n then (y :real^N)$i else &0) =
-            (y :real^N) [sufficient10] by (SIMP_TAC [CART_EQ; IN_NUMSEG; LAMBDA_BETA] THEN MESON_TAC []), hyp;
-  qed by REWRITE_TAC [TOPSPACE_EUCLIDEAN_SUBTOPOLOGY; IN_SPAN_IMAGE_BASIS], sufficient10;
-  ((forall i.
-        1 <= i /\ i <= dimindex (:N)
-        ==> continuous_map (euclidean_space n,euclideanreal)
-            (\x. if i <= n then x i else &0)) /\
-   (forall x.
-        x IN {x | forall i. ~(i IN 1..n) ==> x i = &0}
-        ==> ((lambda i. if 1 <= i /\ i <= n then x i else &0) :real^N) IN
-            span (IMAGE basis (1..n)))) /\
-  (forall x.
-       x IN {x | forall i. ~(i IN 1..n) ==> x i = &0}
-       ==> (\i.
-                if 1 <= i /\ i <= n
-                then ((lambda i. if 1 <= i /\ i <= n then x i else &0) :real^N)$
-                     i
-                else &0) =
-           x) /\
-  (forall (y :real^N).
-       (y :real^N) IN
-       topspace (subtopology euclidean (span (IMAGE basis (1..n))))
-       ==> (lambda i. if 1 <= i /\ i <= n then (y :real^N)$i else &0) =
-           (y :real^N)) [sufficient4] by REPEAT CONJ_TAC, hyp, branch, branch2, branch3, branch4;
-  ((forall i.
-        1 <= i /\ i <= dimindex (:N)
-        ==> continuous_map (euclidean_space n,euclideanreal)
-            (\x. if i <= n then x i else &0)) /\
-   IMAGE (\x. ((lambda i. if 1 <= i /\ i <= n then x i else &0) :real^N))
-   (topspace (euclidean_space n)) SUBSET
-   span (IMAGE basis (1..n))) /\
-  (forall x.
-       x IN topspace (euclidean_space n)
-       ==> (\i.
-                if 1 <= i /\ i <= n
-                then ((lambda i. if 1 <= i /\ i <= n then x i else &0) :real^N)$
-                     i
-                else &0) =
-           x) /\
-  (forall (y :real^N).
-       (y :real^N) IN
-       topspace (subtopology euclidean (span (IMAGE basis (1..n))))
-       ==> (lambda i. if 1 <= i /\ i <= n then (y :real^N)$i else &0) =
-           (y :real^N)) [sufficient3] by REWRITE_TAC [SUBSET; FORALL_IN_IMAGE; TOPSPACE_EUCLIDEAN_SPACE], sufficient4;
-  ((forall i.
-        1 <= i /\ i <= dimindex (:N)
-        ==> continuous_map (euclidean_space n,euclideanreal)
-            (\x.
-                 ((lambda i. if 1 <= i /\ i <= n then x i else &0) :real^N)$
-                 i)) /\
-   IMAGE (\x. ((lambda i. if 1 <= i /\ i <= n then x i else &0) :real^N))
-   (topspace (euclidean_space n)) SUBSET
-   span (IMAGE basis (1..n))) /\
-  (forall i.
-       1 <= i /\ i <= n
-       ==> continuous_map
-           (subtopology euclidean (span (IMAGE basis (1..n))),
-            euclideanreal)
-           (\(x :real^N). (x :real^N)$i)) /\
-  (forall x.
-       x IN topspace (euclidean_space n)
-       ==> (\i.
-                if 1 <= i /\ i <= n
-                then ((lambda i. if 1 <= i /\ i <= n then x i else &0) :real^N)$
-                     i
-                else &0) =
-           x) /\
-  (forall (y :real^N).
-       (y :real^N) IN
-       topspace (subtopology euclidean (span (IMAGE basis (1..n))))
-       ==> (lambda i.
-                if 1 <= i /\ i <= n
-                then if 1 <= i /\ i <= n then (y :real^N)$i else &0
-                else &0) =
-           (y :real^N)) [sufficient2] by SIMP_TAC
-    [CONTINUOUS_MAP_FROM_SUBTOPOLOGY;
-    CONTINUOUS_MAP_EUCLIDEAN_COMPONENT;
-    LAMBDA_BETA;
-    CONTINUOUS_MAP_ID], hyp, sufficient3;
-  continuous_map
-  (euclidean_space n,subtopology euclidean (span (IMAGE basis (1..n))))
-  (\x. ((lambda i. if 1 <= i /\ i <= n then x i else &0) :real^N)) /\
-  continuous_map
-  (subtopology euclidean (span (IMAGE basis (1..n))),euclidean_space n)
-  (\(x :real^N) i. if 1 <= i /\ i <= n then (x :real^N)$i else &0) /\
-  (forall x.
-       x IN topspace (euclidean_space n)
-       ==> (\i.
-                if 1 <= i /\ i <= n
-                then ((lambda i. if 1 <= i /\ i <= n then x i else &0) :real^N)$
-                     i
-                else &0) =
-           x) /\
-  (forall (y :real^N).
-       (y :real^N) IN
-       topspace (subtopology euclidean (span (IMAGE basis (1..n))))
-       ==> (lambda i.
-                if 1 <= i /\ i <= n
-                then if 1 <= i /\ i <= n then (y :real^N)$i else &0
-                else &0) =
-           (y :real^N)) [sufficient] by REWRITE_TAC
-    [CONTINUOUS_MAP_COMPONENTWISE_EUCLIDEAN_SPACE;
-    CONTINUOUS_MAP_IN_SUBTOPOLOGY;
-    CONTINUOUS_MAP_COMPONENTWISE_UNIV;
-    CONTINUOUS_MAP_COMPONENTWISE_REAL], sufficient2;
-qed by REWRITE_TAC [homeomorphic_maps], sufficient;
+      let i be num;
+      cases;
+      suppose 1 <= i /\ i <= n [in_range];
+        i <= dimindex (:N) [dimension] by ASM_ARITH_TAC, bound, in_range;
+      qed by ASM_SIMP_TAC [LAMBDA_BETA], in_range, dimension;
+      suppose ~(1 <= i /\ i <= n) [outside_range];
+      qed by ASM_SIMP_TAC [], outside, outside_range;
+    end;
+  qed by (GEN_REWRITE_TAC I [FUN_EQ_THM] THEN REWRITE_TAC []), coordinates;
+  forall x. x IN {x | forall i. ~(i IN 1..n) ==> x i = &0}
+      ==> (\i. if 1 <= i /\ i <= n
+               then ((lambda j. if 1 <= j /\ j <= n then x j else &0) :real^N)$i
+               else &0) = x [inverse_on_functions]
+    by REWRITE_TAC [IN_ELIM_THM; IN_NUMSEG], pointwise_inverse;
+  forall y:real^N. y IN topspace (subtopology euclidean (span (IMAGE basis (1..n))))
+      ==> (lambda i. if 1 <= i /\ i <= n then y$i else &0) = y [inverse_on_vectors]
+    by (REWRITE_TAC [TOPSPACE_EUCLIDEAN_SUBTOPOLOGY; IN_SPAN_IMAGE_BASIS]
+        THEN SIMP_TAC [CART_EQ; IN_NUMSEG; LAMBDA_BETA] THEN MESON_TAC []), bound;
+qed by (REWRITE_TAC [homeomorphic_maps;
+                     CONTINUOUS_MAP_COMPONENTWISE_EUCLIDEAN_SPACE;
+                     CONTINUOUS_MAP_IN_SUBTOPOLOGY; CONTINUOUS_MAP_COMPONENTWISE_UNIV;
+                     CONTINUOUS_MAP_COMPONENTWISE_REAL]
+        THEN SIMP_TAC [CONTINUOUS_MAP_FROM_SUBTOPOLOGY; CONTINUOUS_MAP_EUCLIDEAN_COMPONENT;
+                       LAMBDA_BETA; CONTINUOUS_MAP_ID]
+        THEN REWRITE_TAC [SUBSET; FORALL_IN_IMAGE; TOPSPACE_EUCLIDEAN_SPACE]
+        THEN REPEAT CONJ_TAC),
+  bound, components, image_in_span, inverse_on_functions, inverse_on_vectors;
 |miz}));;
 
 let HOMEOMORPHIC_MAPS_EUCLIDEAN_SPACE_EUCLIDEAN = Miz3_inline.prove

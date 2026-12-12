@@ -2107,7 +2107,6 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:14394:4:SEPARATED_BETWEEN
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:25015:4:OPEN_IN_SEPARATED_UNION:0	0	28	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:27422:4:CARD_EQ_COMPACT_SETS:0	0	28	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:5497:4:COMPACT_EQ_BOLZANO_WEIERSTRASS:0	0	28	
-Multivariate/topology.ml	@binding:Multivariate/topology.ml:899:4:HOMEOMORPHIC_MAPS_EUCLIDEAN_SPACE_EUCLIDEAN_GEN:0	0	28	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:17455:4:CARD_EQ_COMPACT_SETS:0	0	28	
 sets.ml	@binding:sets.ml:2859:4:CROSS_INTER:0	0	28	
 sets.ml	@binding:sets.ml:2867:4:CROSS_UNION:0	0	28	

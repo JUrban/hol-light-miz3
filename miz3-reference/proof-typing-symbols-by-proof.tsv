@@ -140085,8 +140085,6 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:8979:4:CONNECTED_OPEN
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:8996:4:CONNECTED_CLOSED_MONOTONE_PREIMAGE:0	f	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:8996:4:CONNECTED_CLOSED_MONOTONE_PREIMAGE:0	s	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:8996:4:CONNECTED_CLOSED_MONOTONE_PREIMAGE:0	t	1
-Multivariate/topology.ml	@binding:Multivariate/topology.ml:899:4:HOMEOMORPHIC_MAPS_EUCLIDEAN_SPACE_EUCLIDEAN_GEN:0	y	24
-Multivariate/topology.ml	@binding:Multivariate/topology.ml:899:4:HOMEOMORPHIC_MAPS_EUCLIDEAN_SPACE_EUCLIDEAN_GEN:0	x	6
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:899:4:HOMEOMORPHIC_MAPS_EUCLIDEAN_SPACE_EUCLIDEAN_GEN:0	basis	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:9017:4:PROPER_MAP_INTO_EUCLIDEAN:0	f	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:9033:4:PROPER_MAP_EUCLIDEAN:0	f	6
