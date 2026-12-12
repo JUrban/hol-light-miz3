@@ -1,0 +1,26 @@
+{
+  "archive": "ring-theory-original-monomial-runtime-generator/archives/original-generator-type.zip",
+  "archive_sha256": "5812de7256c48d84ef2ddc149b2c8b0df47ca062d1696b60d280b7e15c40a803",
+  "corpus_transcript": "runs/ring-theory-original-monomial-runtime-generator/original-generator-type/original.log",
+  "enclosing_binding": "MONOMIAL_RULE",
+  "file": "Library/ringtheory.ml",
+  "literal_call": "prove(tm,MONOMIAL_TAC)",
+  "native_replay": "runs/ring-theory-original-monomial-runtime-generator/original-generator-type/native-checker-comparison.ml",
+  "ordinary_signature": "MIZ3_GENERATOR_TYPE\tLibrary/ringtheory.ml\tMONOMIAL_RULE\t785584\t785611\tterm -> thm",
+  "original_range": [
+    785589,
+    785611
+  ],
+  "original_sha256": "6068758e6b8429205bf9a80d62eea612627dda2c665675d564b717db84c06f81",
+  "reason": "The theorem goal comes from the term passed to MONOMIAL_RULE by its caller.",
+  "reproduction_source": "runs/ring-theory-original-monomial-runtime-generator/original-generator-type/stock-position-observer.ml",
+  "reproduction_source_sha256": "5f8e80b3069fc018a6bed64c99c539f0d1f7cbbac625f28823881890ec0d6159",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 12,
+  "transcript_member": "original.log",
+  "transcript_sha256": "cb08d68440b157c988572114e8cfc167f23c72449d076534ec2c6cd036250bc9",
+  "typed_binding_range": [
+    785584,
+    785611
+  ]
+}

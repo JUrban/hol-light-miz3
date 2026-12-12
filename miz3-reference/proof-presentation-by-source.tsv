@@ -431,7 +431,7 @@ grobner.ml	4	4	1	20	1346	6488
 impconv.ml	21	0	0	0	83	115
 ind_defs.ml	1	1	1	5	1089	1089
 ind_types.ml	30	5	5	34	375	16783
-int.ml	497	27	23	222	121	29571
+int.ml	500	27	23	222	122	29571
 iterate.ml	319	19	19	232	467	85300
 lists.ml	112	6	6	19	423	5425
 miz3/Samples/bug2.ml	1	0	0	0	83	83

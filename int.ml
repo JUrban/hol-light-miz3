@@ -6544,22 +6544,136 @@ let INT_ARITH =
          [MAP_EVERY EXISTS_TAC [`m div n`; `m rem n`] THEN
           ASM_SIMP_TAC[INT_DIVISION; INT_LE_DIV];
           ASM_METIS_TAC[INT_DIVMOD_UNIQ]]] in
-    let DIVREM_ELIM_THM = prove
+    let DIVREM_ELIM_THM = Miz3_inline.prove
      (`P (m div n) (m rem n) <=>
        ?q r. (n = &0 /\ q = &0 /\ r = m \/
               m = q * n + r /\
               &0 <= r /\ r + &1 <= abs n) /\
              P q r`,
-      tac)
-    and DIVREM_ELIM_THM' = prove
+      ("@binding:int.ml:2240:26:__miz3_local_97329:0", {miz|parameter m n be int;
+parameter P be int->int->bool;
+P (m div n) (m rem n) <=>
+(exists q r.
+     (n = &0 /\ q = &0 /\ r = m \/
+      m = q * n + r /\ &0 <= r /\ r + &1 <= abs n) /\
+     P q r)
+proof
+  P (m div n) (m rem n) <=>
+  (exists q r.
+       (n = &0 /\ q = &0 /\ r = m \/
+        m = q * n + r /\ &0 <= r /\ r < abs n) /\
+       P q r) [sufficient]
+  proof
+    cases;
+    suppose n = &0 [case_hyp];
+      P (m div &0) (m rem &0) <=> (exists q r. (q = &0 /\ r = m) /\ P q r) [sufficient3] by REWRITE_TAC [UNWIND_THM2; GSYM CONJ_ASSOC; RIGHT_EXISTS_AND_THM; INT_DIV_0; INT_REM_0];
+      P (m div &0) (m rem &0) <=>
+      (exists q r.
+           (q = &0 /\ r = m \/ m = q * &0 + r /\ &0 <= r /\ r < abs (&0)) /\
+           P q r) [sufficient2] by ASM_REWRITE_TAC [INT_ABS_NUM; INT_LET_ANTISYM], case_hyp, sufficient3;
+    qed by ASM_REWRITE_TAC [], case_hyp, sufficient2;
+    suppose ~(n = &0) [case_hyp2];
+      now [forward]
+        assume P (m div n) (m rem n) [hyp];
+        thus exists q r. (m = q * n + r /\ &0 <= r /\ r < abs n) /\ P q r by (MAP_EVERY EXISTS_TAC [`m div n`; `m rem n`] THEN ASM_SIMP_TAC [INT_DIVISION; INT_LE_DIV]), case_hyp2, hyp;
+      end;
+      (exists q r. (m = q * n + r /\ &0 <= r /\ r < abs n) /\ P q r)
+      ==> P (m div n) (m rem n) [backward]
+      proof
+        now [sufficient5]
+          let q r be int;
+          assume m = q * n + r [hyp2];
+          assume &0 <= r [hyp3];
+          assume r < abs n [hyp4];
+          assume P q r [hyp5];
+          thus P (m div n) (m rem n) by ASM_METIS_TAC [INT_DIVMOD_UNIQ], case_hyp2, hyp2, hyp3, hyp4, hyp5;
+        end;
+      qed by STRIP_TAC, case_hyp2, sufficient5;
+      P (m div n) (m rem n) <=>
+      (exists q r. (m = q * n + r /\ &0 <= r /\ r < abs n) /\ P q r) [sufficient4] by EQ_TAC, forward, backward;
+    qed by ASM_REWRITE_TAC [], case_hyp2, sufficient4;
+  end;
+qed by REWRITE_TAC [GSYM INT_LT_DISCRETE], sufficient;
+|miz}))
+    and DIVREM_ELIM_THM' = Miz3_inline.prove
      (`P (m div n) (m rem n) <=>
        ?q r. (n = &0 /\ q = &0 /\ r = m \/
               m = q * n + r /\
               (&0 <= m /\ &0 <= n ==> &0 <= q) /\
               &0 <= r /\ r + &1 <= abs n) /\
              P q r`,
-      tac) in
-    let DIVREM_ELIM_THM_POS = prove
+      ("@binding:int.ml:2247:27:__miz3_local_97546:0", {miz|parameter m n be int;
+parameter P be int->int->bool;
+P (m div n) (m rem n) <=>
+(exists q r.
+     (n = &0 /\ q = &0 /\ r = m \/
+      m = q * n + r /\
+      (&0 <= m /\ &0 <= n ==> &0 <= q) /\
+      &0 <= r /\
+      r + &1 <= abs n) /\
+     P q r)
+proof
+  P (m div n) (m rem n) <=>
+  (exists q r.
+       (n = &0 /\ q = &0 /\ r = m \/
+        m = q * n + r /\
+        (&0 <= m /\ &0 <= n ==> &0 <= q) /\
+        &0 <= r /\
+        r < abs n) /\
+       P q r) [sufficient]
+  proof
+    cases;
+    suppose n = &0 [case_hyp];
+      P (m div &0) (m rem &0) <=> (exists q r. (q = &0 /\ r = m) /\ P q r) [sufficient3] by REWRITE_TAC [UNWIND_THM2; GSYM CONJ_ASSOC; RIGHT_EXISTS_AND_THM; INT_DIV_0; INT_REM_0];
+      P (m div (&0 :int)) (m rem (&0 :int)) <=>
+      (exists q r.
+           (q = (&0 :int) /\ r = m \/
+            m = q * (&0 :int) + r /\
+            ((&0 :int) <= m /\ (&0 :int) <= (&0 :int) ==> (&0 :int) <= q) /\
+            (&0 :int) <= r /\
+            r < abs (&0 :int)) /\
+           P q r) [sufficient2] by ASM_REWRITE_TAC [INT_ABS_NUM; INT_LET_ANTISYM], case_hyp, sufficient3;
+    qed by ASM_REWRITE_TAC [], case_hyp, sufficient2;
+    suppose ~(n = &0) [case_hyp2];
+      now [forward]
+        assume P (m div n) (m rem n) [hyp];
+        thus exists q r.
+            (m = q * n + r /\
+             (&0 <= m /\ &0 <= n ==> &0 <= q) /\
+             &0 <= r /\
+             r < abs n) /\
+            P q r by (MAP_EVERY EXISTS_TAC [`m div n`; `m rem n`] THEN ASM_SIMP_TAC [INT_DIVISION; INT_LE_DIV]), case_hyp2, hyp;
+      end;
+      (exists q r.
+           (m = q * n + r /\
+            (&0 <= m /\ &0 <= n ==> &0 <= q) /\
+            &0 <= r /\
+            r < abs n) /\
+           P q r)
+      ==> P (m div n) (m rem n) [backward]
+      proof
+        now [sufficient5]
+          let q r be int;
+          assume m = q * n + r [hyp2];
+          assume &0 <= m /\ &0 <= n ==> &0 <= q [hyp3];
+          assume &0 <= r [hyp4];
+          assume r < abs n [hyp5];
+          assume P q r [hyp6];
+          thus P (m div n) (m rem n) by ASM_METIS_TAC [INT_DIVMOD_UNIQ], case_hyp2, hyp2, hyp3, hyp4, hyp5, hyp6;
+        end;
+      qed by STRIP_TAC, case_hyp2, sufficient5;
+      P (m div n) (m rem n) <=>
+      (exists q r.
+           (m = q * n + r /\
+            (&0 <= m /\ &0 <= n ==> &0 <= q) /\
+            &0 <= r /\
+            r < abs n) /\
+           P q r) [sufficient4] by EQ_TAC, forward, backward;
+    qed by ASM_REWRITE_TAC [], case_hyp2, sufficient4;
+  end;
+qed by REWRITE_TAC [GSYM INT_LT_DISCRETE], sufficient;
+|miz})) in
+    let DIVREM_ELIM_THM_POS = Miz3_inline.prove
      (`&0 <= m /\ &0 <= n
        ==> (P (m div n) (m rem n) <=>
             ?q r. (n = &0 /\ q = &0 /\ r = m \/
@@ -6567,7 +6681,15 @@ let INT_ARITH =
                    &0 <= q /\
                    &0 <= r /\ r + &1 <= n) /\
                   P q r)`,
-      SIMP_TAC[DIVREM_ELIM_THM'; INT_ABS])
+      ("@binding:int.ml:2255:30:__miz3_local_97819:0", {miz|parameter m n be int;
+parameter P be int->int->bool;
+&0 <= m /\ &0 <= n
+==> (P (m div n) (m rem n) <=>
+     (exists q r.
+          (n = &0 /\ q = &0 /\ r = m \/
+           m = q * n + r /\ &0 <= q /\ &0 <= r /\ r + &1 <= n) /\
+          P q r)) by exec_tactic "let DIVREM_ELIM_THM' =\n  Miz3_import_facts.get \"@binding:int.ml:2247:27:__miz3_local_97546:0\" in\nSIMP_TAC [DIVREM_ELIM_THM'; INT_ABS]";
+|miz}))
     and BETA2_CONV = RATOR_CONV BETA_CONV THENC BETA_CONV
     and div_tm = `(div):int->int->int`
     and rem_tm = `(rem):int->int->int`

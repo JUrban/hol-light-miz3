@@ -46484,6 +46484,9 @@ int.ml	@binding:int.ml:2093:4:NUM_OF_INT_MUL:0	0	0
 int.ml	@binding:int.ml:2099:4:NUM_OF_INT_POW:0	0	0
 int.ml	@binding:int.ml:2139:23:__miz3_local_92863:0	0	0
 int.ml	@binding:int.ml:2195:14:__miz3_local_95237:0	0	0
+int.ml	@binding:int.ml:2240:26:__miz3_local_97329:0	0	0
+int.ml	@binding:int.ml:2247:27:__miz3_local_97546:0	0	0
+int.ml	@binding:int.ml:2255:30:__miz3_local_97819:0	0	0
 int.ml	@binding:int.ml:2327:4:BINARY_INDUCT:0	0	0
 int.ml	@binding:int.ml:2334:4:NUM_CASES_BINARY:0	0	0
 int.ml	@binding:int.ml:2357:4:INT_REM_REM_POW_MIN:0	0	0
