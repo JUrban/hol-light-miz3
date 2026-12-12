@@ -1182,32 +1182,31 @@ module Miz3_hol_input = struct
                   | "splitlist",[pair] -> arguments pair []=("CONJ_PAIR",[])
                   | _ -> false) -> Some(g,t)
         | _ -> None in
+      let render_projection fallback g combined subtree project rule =
+        let goal=concl (project (ASSUME combined)) in
+        let label="SUBGOAL_THEN (" ^ text (printed g) ^ ") " ^ rule in
+        let tactic=SUBGOAL_THEN combined (fun th -> ACCEPT_TAC (project th)) in
+        let proof=Prooftree(([],goal),(label,tactic),[subtree]) in
+        let premise_rule name=if name=label then Some rule else None in
+        match Miz3_readable.checked !check_reader (Miz3_readable.render ~premise_rule None) proof with
+        | Ok step -> Sketch("readable-structured",step)
+        | Result.Error _ -> fallback proof in
       match projected,split_projection with
       | Some(i,g,t),_ ->
           let combined,subtree = proof ~scope ~printed g t in
-          let select th = List.nth (CONJUNCTS th) i in
-          let goal = concl(select(ASSUME combined)) in
-          let tac = SUBGOAL_THEN combined (fun th -> ACCEPT_TAC(select th)) in
-          let label = "SUBGOAL_THEN (" ^ text (printed g) ^
-            ") (fun th -> ACCEPT_TAC (List.nth (CONJUNCTS th) " ^ string_of_int i ^ "))" in
-          Sketch("projection",finish(Prooftree(([],goal),(label,tac),[subtree])))
+          let project th = List.nth (CONJUNCTS th) i in
+          let rule = "(fun th -> ACCEPT_TAC (List.nth (CONJUNCTS th) " ^ string_of_int i ^ "))" in
+          render_projection (fun t -> Sketch("projection",finish t)) g combined subtree project rule
       | None,Some(g,t) ->
           let combined,subtree=proof ~scope ~printed g t in
           let project th =
             let front,last=splitlist CONJ_PAIR th in
             if List.length front+1<>List.length b.names then failwith "different splitlist result shape";
             if b.index=List.length front then last else List.nth front b.index in
-          let goal=concl (project (ASSUME combined)) in
           let forward=if b.index=List.length b.names-1 then "(snd (splitlist CONJ_PAIR th))"
             else "(List.nth (fst (splitlist CONJ_PAIR th)) " ^ string_of_int b.index ^ ")" in
           let rule="(fun th -> ACCEPT_TAC " ^ forward ^ ")" in
-          let label="SUBGOAL_THEN (" ^ text (printed g) ^ ") " ^ rule in
-          let tac=SUBGOAL_THEN combined (fun th -> ACCEPT_TAC (project th)) in
-          let proof=Prooftree(([],goal),(label,tac),[subtree]) in
-          let premise_rule s=if s=label then Some rule else None in
-          (match Miz3_readable.checked !check_reader (Miz3_readable.render ~premise_rule None) proof with
-           | Ok step -> Sketch("readable-structured",step)
-           | Result.Error _ -> tactic_sketch proof)
+          render_projection (fun t -> tactic_sketch t) g combined subtree project rule
       | None,None -> match arguments body [] with
     | "thm",[argument] -> (match arguments argument [] with
         | "parse_qproof",[{pexp_desc=Pexp_constant(Pconst_string(raw,_,_));_}]

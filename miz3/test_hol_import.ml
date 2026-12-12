@@ -36,6 +36,9 @@ let miz3_composed_bound =
 let [miz3_normalized_left; miz3_normalized_right] =
   let pair = (`!n:num. n + 0 = n /\ 0 + n = n`, REWRITE_TAC[ADD_CLAUSES]) in
   (CONJUNCTS o REWRITE_RULE [FORALL_AND_THM] o prove) pair;;
+let [miz3_project_first; miz3_project_second; miz3_project_third] = (CONJUNCTS o prove)
+  (`(!n:num. n + 0 = n) /\ (!n:num. 0 + n = n) /\ (!n:num. n * 1 = n)`,
+   REWRITE_TAC [ADD_CLAUSES; MULT_CLAUSES]);;
 let miz3_vacuous_projection,miz3_ground_projection =
   (CONJ_PAIR o prove) (`(!x. T) /\ 0 = 0`, REWRITE_TAC[]);;
 let miz3_undisch_proof = UNDISCH (prove (`p /\ q ==> p:bool`,MESON_TAC[]));;
@@ -98,6 +101,10 @@ let test_miz3_hol_import () =
   exact "composed logical projection" miz3_composed_projection (thm_of_string projection);
   let bound = miz3_of_hol_text fixture "miz3_composed_bound" in
   exact "partially applied MATCH_MP in a theorem rule" miz3_composed_bound (thm_of_string bound);
+  List.iteri (fun i name ->
+    check_presentation "miz3/test_hol_import.ml" name
+      ["ACCEPT_TAC (List.nth (CONJUNCTS th) " ^ string_of_int i ^ ")"])
+    ["miz3_project_first";"miz3_project_second";"miz3_project_third"];
   (match miz3_of_hol_extended fixture "miz3_undisch_proof" with
    | Miz3_hol_input.Sketch("UNDISCH",step) ->
        let closed=thm_of_string (string_of_miz3_theorem step) in
