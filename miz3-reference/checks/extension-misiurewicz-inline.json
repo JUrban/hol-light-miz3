@@ -1,0 +1,13 @@
+{
+  "files": {
+    "Examples/misiurewicz.ml": "38147826dda7a67b1e216bbe186b5f26d12f66a2bd0174cad3378436a8e199d0"
+  },
+  "loads": [
+    "Examples/misiurewicz.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Multivariate/cauchy.ml"
+  ],
+  "checkpoint_original_dependencies": "moretop-b8848e987a44222a21d9"
+}

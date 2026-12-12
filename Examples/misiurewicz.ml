@@ -10,183 +10,942 @@ needs "Multivariate/cauchy.ml";;
 (* Some preliminaries.                                                       *)
 (* ------------------------------------------------------------------------- *)
 
-let HAS_COMPLEX_DERIVATIVE_CEXP_COMPOSE = prove
+let HAS_COMPLEX_DERIVATIVE_CEXP_COMPOSE = Miz3_inline.prove
  (`!f z. (f has_complex_derivative f') (at z)
          ==> ((\w. cexp(f w)) has_complex_derivative (f' * cexp(f z))) (at z)`,
-  REPEAT STRIP_TAC THEN ONCE_REWRITE_TAC[GSYM o_DEF] THEN
-  ONCE_REWRITE_TAC[COMPLEX_MUL_SYM] THEN
-  MATCH_MP_TAC COMPLEX_DIFF_CHAIN_AT THEN ASM_REWRITE_TAC[] THEN
-  GEN_REWRITE_TAC (RATOR_CONV o LAND_CONV) [GSYM ETA_AX] THEN
-  COMPLEX_DIFF_TAC THEN REWRITE_TAC[COMPLEX_MUL_LID]);;
+  ("@binding:Examples/misiurewicz.ml:13:4:HAS_COMPLEX_DERIVATIVE_CEXP_COMPOSE:0", {miz|parameter f' be real^2;
+forall f z.
+    (f has_complex_derivative f') (at z)
+    ==> ((\w. cexp (f w)) has_complex_derivative f' * cexp (f z))
+        (at z)
+proof
+  let f be real^2->real^2;
+  let z be real^2;
+  assume (f has_complex_derivative f') (at z) [hyp];
+  ((\x. cexp x) has_complex_derivative cexp (f z)) (at (f z)) [sufficient5] by (COMPLEX_DIFF_TAC THEN REWRITE_TAC [COMPLEX_MUL_LID]), hyp;
+  (cexp has_complex_derivative cexp (f z)) (at (f z)) [sufficient4] by GEN_REWRITE_TAC ((o) RATOR_CONV LAND_CONV) [GSYM ETA_AX], hyp, sufficient5;
+  (f has_complex_derivative f') (at z) /\
+  (cexp has_complex_derivative cexp (f z)) (at (f z)) [sufficient3] by ASM_REWRITE_TAC [], hyp, sufficient4;
+  (cexp o f has_complex_derivative cexp (f z) * f') (at z) [sufficient2] by MATCH_MP_TAC COMPLEX_DIFF_CHAIN_AT, sufficient3;
+  (cexp o f has_complex_derivative f' * cexp (f z)) (at z) [sufficient] by ONCE_REWRITE_TAC [COMPLEX_MUL_SYM], sufficient2;
+qed by ONCE_REWRITE_TAC [GSYM o_DEF], sufficient;
+|miz}));;
 
-let COMPLEX_DIFFERENTIABLE_CEXP_COMPOSE = prove
+let COMPLEX_DIFFERENTIABLE_CEXP_COMPOSE = Miz3_inline.prove
  (`!f z. f complex_differentiable at z
          ==> (\w. cexp(f w)) complex_differentiable at z`,
-  MESON_TAC[complex_differentiable; HAS_COMPLEX_DERIVATIVE_CEXP_COMPOSE]);;
+  ("@binding:Examples/misiurewicz.ml:22:4:COMPLEX_DIFFERENTIABLE_CEXP_COMPOSE:0", {miz|forall f z.
+    f complex_differentiable at z
+    ==> (\w. cexp (f w)) complex_differentiable at z by MESON_TAC [complex_differentiable; HAS_COMPLEX_DERIVATIVE_CEXP_COMPOSE];
+|miz}));;
 
-let COMPLEX_DERIVATIVE_CEXP_COMPOSE = prove
+let COMPLEX_DERIVATIVE_CEXP_COMPOSE = Miz3_inline.prove
  (`!f z. f complex_differentiable at z
          ==> complex_derivative (\w. cexp(f w)) z =
              complex_derivative f z * cexp(f z)`,
-  REPEAT STRIP_TAC THEN MATCH_MP_TAC HAS_COMPLEX_DERIVATIVE_DERIVATIVE THEN
-  MATCH_MP_TAC HAS_COMPLEX_DERIVATIVE_CEXP_COMPOSE THEN
-  ASM_REWRITE_TAC[HAS_COMPLEX_DERIVATIVE_DIFFERENTIABLE]);;
+  ("@binding:Examples/misiurewicz.ml:27:4:COMPLEX_DERIVATIVE_CEXP_COMPOSE:0", {miz|forall f z.
+    f complex_differentiable at z
+    ==> complex_derivative (\w. cexp (f w)) z =
+        complex_derivative f z * cexp (f z)
+proof
+  let f be real^2->real^2;
+  let z be real^2;
+  assume f complex_differentiable at z [hyp];
+  (f has_complex_derivative complex_derivative f z) (at z) [sufficient2] by ASM_REWRITE_TAC [HAS_COMPLEX_DERIVATIVE_DIFFERENTIABLE], hyp;
+  ((\w. cexp (f w)) has_complex_derivative
+   complex_derivative f z * cexp (f z))
+  (at z) [sufficient] by MATCH_MP_TAC HAS_COMPLEX_DERIVATIVE_CEXP_COMPOSE, sufficient2;
+qed by MATCH_MP_TAC HAS_COMPLEX_DERIVATIVE_DERIVATIVE, sufficient;
+|miz}));;
 
-let COMPLEX_DIFFERENTIABLE_ITER_CEXP = prove
+let COMPLEX_DIFFERENTIABLE_ITER_CEXP = Miz3_inline.prove
  (`!n z. (ITER n cexp) complex_differentiable at z`,
-  GEN_REWRITE_TAC (funpow 2 BINDER_CONV o LAND_CONV) [GSYM ETA_AX] THEN
-  INDUCT_TAC THEN ASM_SIMP_TAC[ITER; COMPLEX_DIFFERENTIABLE_ID] THEN
-  ASM_SIMP_TAC[COMPLEX_DIFFERENTIABLE_CEXP_COMPOSE]);;
+  ("@binding:Examples/misiurewicz.ml:35:4:COMPLEX_DIFFERENTIABLE_ITER_CEXP:0", {miz|forall n z. ITER n cexp complex_differentiable at z
+proof
+  forall z. (\x. ITER 0 cexp x) complex_differentiable at z [base] by ASM_SIMP_TAC [ITER; COMPLEX_DIFFERENTIABLE_ID];
+  now [step]
+    let n be num;
+    assume forall z. (\x. ITER n cexp x) complex_differentiable at z [hyp];
+    thus forall z. (\x. ITER (SUC n) cexp x) complex_differentiable at z by ASM_SIMP_TAC [ITER; COMPLEX_DIFFERENTIABLE_ID; COMPLEX_DIFFERENTIABLE_CEXP_COMPOSE], hyp;
+  end;
+  forall n z. (\x. ITER n cexp x) complex_differentiable at z [sufficient] by INDUCT_TAC, base, step;
+qed by GEN_REWRITE_TAC ((o) (funpow 2 BINDER_CONV) LAND_CONV) [GSYM ETA_AX], sufficient;
+|miz}));;
 
-let CONTINUOUS_ITER_CEXP = prove
+let CONTINUOUS_ITER_CEXP = Miz3_inline.prove
  (`!n z. (ITER n cexp) continuous at z`,
-  SIMP_TAC[COMPLEX_DIFFERENTIABLE_IMP_CONTINUOUS_AT;
-           COMPLEX_DIFFERENTIABLE_ITER_CEXP]);;
+  ("@binding:Examples/misiurewicz.ml:41:4:CONTINUOUS_ITER_CEXP:0", {miz|forall n z. ITER n cexp continuous at z by SIMP_TAC
+  [COMPLEX_DIFFERENTIABLE_IMP_CONTINUOUS_AT;
+  COMPLEX_DIFFERENTIABLE_ITER_CEXP];
+|miz}));;
 
-let HOLOMORPHIC_ON_ITER_CEXP = prove
+let HOLOMORPHIC_ON_ITER_CEXP = Miz3_inline.prove
  (`!n s. (ITER n cexp) holomorphic_on s`,
-  SIMP_TAC[HOLOMORPHIC_ON_DIFFERENTIABLE; COMPLEX_DIFFERENTIABLE_AT_WITHIN;
-           COMPLEX_DIFFERENTIABLE_ITER_CEXP]);;
+  ("@binding:Examples/misiurewicz.ml:46:4:HOLOMORPHIC_ON_ITER_CEXP:0", {miz|forall n s. ITER n cexp holomorphic_on s by SIMP_TAC
+  [HOLOMORPHIC_ON_DIFFERENTIABLE;
+  COMPLEX_DIFFERENTIABLE_AT_WITHIN;
+  COMPLEX_DIFFERENTIABLE_ITER_CEXP];
+|miz}));;
 
-let CONTINUOUS_ON_ITER_CEXP = prove
+let CONTINUOUS_ON_ITER_CEXP = Miz3_inline.prove
  (`!n s. (ITER n cexp) continuous_on s`,
-  SIMP_TAC[HOLOMORPHIC_ON_IMP_CONTINUOUS_ON; HOLOMORPHIC_ON_ITER_CEXP]);;
+  ("@binding:Examples/misiurewicz.ml:51:4:CONTINUOUS_ON_ITER_CEXP:0", {miz|forall n s. ITER n cexp continuous_on s by SIMP_TAC [HOLOMORPHIC_ON_IMP_CONTINUOUS_ON; HOLOMORPHIC_ON_ITER_CEXP];
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Lemma 1.                                                                  *)
 (* ------------------------------------------------------------------------- *)
 
-let LEMMA_1 = prove
+let LEMMA_1 = Miz3_inline.prove
  (`!n z. 1 <= n
          ==> abs(Im(ITER n cexp z)) <= norm(complex_derivative(ITER n cexp) z)`,
-  INDUCT_TAC THEN REWRITE_TAC[ITER; ARITH] THEN
-  X_GEN_TAC `z:complex` THEN DISCH_THEN(K ALL_TAC) THEN
-  GEN_REWRITE_TAC (RAND_CONV o RAND_CONV o LAND_CONV) [GSYM ETA_AX] THEN
-  REWRITE_TAC[ITER] THEN
-  ASM_SIMP_TAC[COMPLEX_DERIVATIVE_CEXP_COMPOSE;
-               COMPLEX_DIFFERENTIABLE_ITER_CEXP; ETA_AX] THEN
-  ASM_CASES_TAC `n = 0` THEN
-  ASM_REWRITE_TAC[ITER_POINTLESS; I_DEF; o_DEF; COMPLEX_DERIVATIVE_ID;
-                  COMPLEX_MUL_LID; COMPLEX_NORM_GE_RE_IM] THEN
-  TRANS_TAC REAL_LE_TRANS
-   `abs(Im(ITER n cexp z)) * norm(cexp (ITER n cexp z))` THEN
-  ASM_SIMP_TAC[COMPLEX_NORM_MUL; REAL_LE_RMUL; NORM_POS_LE; LE_1] THEN
-  SPEC_TAC(`ITER n cexp z`,`w:complex`) THEN POP_ASSUM_LIST(K ALL_TAC) THEN
-  GEN_TAC THEN ONCE_REWRITE_TAC[REAL_MUL_SYM] THEN
-  REWRITE_TAC[IM_CEXP; NORM_CEXP; REAL_ABS_MUL; REAL_ABS_EXP] THEN
-  SIMP_TAC[REAL_LE_LMUL_EQ; REAL_EXP_POS_LT; REAL_ABS_SIN_BOUND_LE]);;
+  ("@binding:Examples/misiurewicz.ml:59:4:LEMMA_1:0", {miz|!n z. (1 <= n
+==> abs (Im (ITER n cexp z)) <=
+    norm (complex_derivative (ITER n cexp) z))
+proof
+  forall z.
+      1 <= 0
+      ==> abs (Im (ITER 0 cexp z)) <=
+          norm (complex_derivative (ITER 0 cexp) z) [base] by REWRITE_TAC [ITER; ARITH];
+  now [step]
+    let n be num;
+    assume forall z.
+        1 <= n
+        ==> abs (Im (ITER n cexp z)) <=
+            norm (complex_derivative (ITER n cexp) z) [hyp];
+    thus forall z.
+        1 <= SUC n
+        ==> abs (Im (ITER (SUC n) cexp z)) <=
+            norm (complex_derivative (ITER (SUC n) cexp) z)
+    proof
+      forall z.
+          1 <= SUC n
+          ==> abs (Im (cexp (ITER n cexp z))) <=
+              norm (complex_derivative (ITER (SUC n) cexp) z) [sufficient]
+      proof
+        let z be real^2;
+        abs (Im (cexp (ITER n cexp z))) <=
+        norm (complex_derivative (ITER n cexp) z * cexp (ITER n cexp z)) [sufficient5]
+        proof
+          cases;
+          suppose n = 0 [case_hyp];
+          qed by ASM_REWRITE_TAC
+            [ITER_POINTLESS;
+            I_DEF;
+            o_DEF;
+            COMPLEX_DERIVATIVE_ID;
+            COMPLEX_MUL_LID;
+            COMPLEX_NORM_GE_RE_IM], case_hyp;
+          suppose ~(n = 0) [case_hyp2];
+            forall w. abs (Im (cexp w)) <= abs (Im w) * norm (cexp w) [sufficient9]
+            proof
+              let w be real^2;
+              abs (Im (cexp w)) <= norm (cexp w) * abs (Im w) [sufficient10] by (REWRITE_TAC [IM_CEXP; NORM_CEXP; REAL_ABS_MUL; REAL_ABS_EXP] THEN SIMP_TAC [REAL_LE_LMUL_EQ; REAL_EXP_POS_LT; REAL_ABS_SIN_BOUND_LE]);
+            qed by ONCE_REWRITE_TAC [REAL_MUL_SYM], sufficient10;
+            forall w. abs (Im (cexp w)) <= abs (Im w) * norm (cexp w) [sufficient8] by POP_ASSUM_LIST (K ALL_TAC), hyp, case_hyp2, sufficient9;
+            abs (Im (cexp (ITER n cexp z))) <=
+            abs (Im (ITER n cexp z)) * norm (cexp (ITER n cexp z)) [sufficient7] by SPEC_TAC (`ITER n cexp z`, `w:complex`), hyp, case_hyp2, sufficient8;
+            abs (Im (cexp (ITER n cexp z))) <=
+            abs (Im (ITER n cexp z)) * norm (cexp (ITER n cexp z)) /\
+            abs (Im (ITER n cexp z)) * norm (cexp (ITER n cexp z)) <=
+            norm (complex_derivative (ITER n cexp) z * cexp (ITER n cexp z)) [sufficient6] by ASM_SIMP_TAC [COMPLEX_NORM_MUL; REAL_LE_RMUL; NORM_POS_LE; LE_1], hyp, case_hyp2, sufficient7;
+          qed by TRANS_TAC REAL_LE_TRANS
+            `abs(Im(ITER n cexp z)) * norm(cexp (ITER n cexp z))`, hyp, case_hyp2, sufficient6;
+        end;
+        abs (Im (cexp (ITER n cexp z))) <=
+        norm (complex_derivative (\x. cexp (ITER n cexp x)) z) [sufficient4] by ASM_SIMP_TAC
+          [COMPLEX_DERIVATIVE_CEXP_COMPOSE; COMPLEX_DIFFERENTIABLE_ITER_CEXP; ETA_AX], hyp, sufficient5;
+        abs (Im (cexp (ITER n cexp z))) <=
+        norm (complex_derivative (\x. ITER (SUC n) cexp x) z) [sufficient3] by REWRITE_TAC [ITER], sufficient4;
+        abs (Im (cexp (ITER n cexp z))) <=
+        norm (complex_derivative (ITER (SUC n) cexp) z) [sufficient2] by GEN_REWRITE_TAC ((o) ((o) RAND_CONV RAND_CONV) LAND_CONV) [GSYM ETA_AX], hyp, sufficient3;
+      qed by DISCH_THEN (K ALL_TAC), hyp, sufficient2;
+    qed by REWRITE_TAC [ITER; ARITH], sufficient;
+  end;
+qed by INDUCT_TAC, base, step;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Lemma 2 (two parts)                                                       *)
 (* ------------------------------------------------------------------------- *)
 
-let LEMMA_2a = prove
+let LEMMA_2a = Miz3_inline.prove
  (`!z. abs(Im z) <= pi / &3 ==> Re(cexp z) >= Re z + (&1 - log(&2))`,
-  REPEAT STRIP_TAC THEN REWRITE_TAC[RE_CEXP; real_ge] THEN
-  TRANS_TAC REAL_LE_TRANS `exp(Re z) / &2` THEN CONJ_TAC THENL
-   [ALL_TAC;
-    SIMP_TAC[real_div; REAL_LE_LMUL_EQ; REAL_EXP_POS_LT] THEN
-    MP_TAC(ISPECL [`pi / &3`; `abs(Im z)`] COS_MONO_LE_EQ) THEN
-    ASM_REWRITE_TAC[COS_ABS] THEN
-    ANTS_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-    MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ] REAL_LE_TRANS) THEN
-    REWRITE_TAC[COS_PI3] THEN CONV_TAC REAL_RAT_REDUCE_CONV] THEN
-  ABBREV_TAC `x = Re z - log(&2)` THEN
-  FIRST_ASSUM(SUBST1_TAC o MATCH_MP (REAL_ARITH
-   `z - l:real = x ==> z = x + l`)) THEN
-  SIMP_TAC[REAL_EXP_ADD; EXP_LOG; REAL_OF_NUM_LT; ARITH] THEN
-  REWRITE_TAC[REAL_EXP_LE_X; REAL_ARITH
-   `(x + l) + &1 - l <= (e * &2) / &2 <=> &1 + x <= e`]);;
+  ("@binding:Examples/misiurewicz.ml:83:4:LEMMA_2a:0", {miz|forall z. abs (Im z) <= pi / &3 ==> Re (cexp z) >= Re z + &1 - log (&2)
+proof
+  let z be real^2;
+  assume abs (Im z) <= pi / &3 [hyp];
+  Re z + &1 - log (&2) <= exp (Re z) / &2 /\
+  exp (Re z) / &2 <= exp (Re z) * cos (Im z) [sufficient2]
+  proof
+    thus Re z + &1 - log (&2) <= exp (Re z) / &2
+    proof
+      set x = Re z - log (&2);
+      Re z - log (&2) = x [fold] by REFL_TAC;
+      (x + log (&2)) + &1 - log (&2) <= (exp x * &2) / &2 [sufficient8] by REWRITE_TAC
+        [REAL_EXP_LE_X;
+        REAL_ARITH `(x + l) + &1 - l <= (e * &2) / &2 <=> &1 + x <= e`];
+      (x + log (&2)) + &1 - log (&2) <= exp (x + log (&2)) / &2 [sufficient7] by SIMP_TAC [REAL_EXP_ADD; EXP_LOG; REAL_OF_NUM_LT; ARITH], hyp, fold, sufficient8;
+    qed by FIRST_ASSUM
+      ((o) SUBST1_TAC
+         (MATCH_MP (REAL_ARITH `z - l:real = x ==> z = x + l`))), hyp, fold, sufficient7;
+    thus exp (Re z) / &2 <= exp (Re z) * cos (Im z)
+    proof
+      &0 <= pi / &3 /\ pi / &3 <= pi /\ &0 <= abs (Im z) /\ abs (Im z) <= pi [first] by ASM_REAL_ARITH_TAC, hyp;
+      cos (pi / &3) <= cos (Im z) ==> inv (&2) <= cos (Im z) [second]
+      proof
+        inv (&2) <= cos (pi / &3) [sufficient6] by (REWRITE_TAC [COS_PI3] THEN CONV_TAC REAL_RAT_REDUCE_CONV), hyp;
+      qed by MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ] REAL_LE_TRANS), sufficient6;
+      (&0 <= pi / &3 /\ pi / &3 <= pi /\ &0 <= abs (Im z) /\ abs (Im z) <= pi
+       ==> cos (pi / &3) <= cos (Im z))
+      ==> inv (&2) <= cos (Im z) [sufficient5] by ANTS_TAC, hyp, first, second;
+      (&0 <= pi / &3 /\ pi / &3 <= pi /\ &0 <= abs (Im z) /\ abs (Im z) <= pi
+       ==> (cos (pi / &3) <= cos (abs (Im z)) <=> abs (Im z) <= pi / &3))
+      ==> inv (&2) <= cos (Im z) [sufficient4] by ASM_REWRITE_TAC [COS_ABS], hyp, sufficient5;
+      inv (&2) <= cos (Im z) [sufficient3] by MP_TAC (ISPECL [`pi / &3`; `abs(Im z)`] COS_MONO_LE_EQ), hyp, sufficient4;
+    qed by SIMP_TAC [real_div; REAL_LE_LMUL_EQ; REAL_EXP_POS_LT], hyp, sufficient3;
+  end;
+  Re z + &1 - log (&2) <= exp (Re z) * cos (Im z) [sufficient] by TRANS_TAC REAL_LE_TRANS `exp(Re z) / &2`, hyp, sufficient2;
+qed by REWRITE_TAC [RE_CEXP; real_ge], sufficient;
+|miz}));;
 
-let LEMMA_2b = prove
+let LEMMA_2b = Miz3_inline.prove
  (`!z. ~(real z) ==> ?n. abs(Im(ITER n cexp z)) > pi / &3`,
-  REPEAT STRIP_TAC THEN
-  ONCE_REWRITE_TAC[MESON[] `(?n. P n) <=> (!n. ~P n) ==> F`] THEN
-  REWRITE_TAC[real_gt; REAL_NOT_LT] THEN DISCH_TAC THEN
-  SUBGOAL_THEN
-   `!n. abs(Im(ITER (n + 1) cexp z)) >=
-        (&2 / &5 * exp(Re(ITER n cexp z))) * abs(Im(ITER n cexp z))`
-  (LABEL_TAC "*") THENL
-   [REPEAT GEN_TAC THEN
-    REWRITE_TAC[ITER; GSYM ADD1; IM_CEXP; REAL_ABS_EXP; REAL_ABS_MUL] THEN
-    REWRITE_TAC[REAL_ARITH `e * x >= (y * e) * z <=> e * y * z <= e * x`] THEN
-    SIMP_TAC[REAL_LE_LMUL_EQ; REAL_EXP_POS_LT] THEN
-    FIRST_X_ASSUM(MP_TAC o SPEC `n:num`) THEN
-    SPEC_TAC(`Im(ITER n cexp z)`,`x:real`) THEN
-    MATCH_MP_TAC(MESON[REAL_LE_NEGTOTAL]
-     `(!x. P(--x) <=> P x) /\ (!x. &0 <= x ==> P x) ==> !x. P x`) THEN
-    REWRITE_TAC[SIN_NEG; REAL_ABS_NEG] THEN
-    SIMP_TAC[real_abs; SIN_POS_PI_LE; REAL_ARITH
-     `&0 <= x /\ x <= pi / &3 ==> x <= pi`] THEN
-    REPEAT STRIP_TAC THEN MP_TAC(SPECL [`0`; `Cx x`] TAYLOR_CSIN) THEN
-    REWRITE_TAC[VSUM_SING_NUMSEG] THEN CONV_TAC NUM_REDUCE_CONV THEN
-    REWRITE_TAC[IM_CX; REAL_ABS_NUM; REAL_EXP_0; GSYM CX_SIN] THEN
-    REWRITE_TAC[complex_pow; COMPLEX_POW_1] THEN
-    REWRITE_TAC[GSYM CX_DIV; GSYM CX_POW; GSYM CX_MUL; GSYM CX_SUB;
-                GSYM CX_ADD; GSYM CX_NEG; COMPLEX_NORM_CX; REAL_MUL_LID] THEN
-    MATCH_MP_TAC(REAL_ARITH
-     `e <= (&1 - a) * x ==> abs(sin x - x / &1) <= e ==> a * x <= sin x`) THEN
-    ASM_SIMP_TAC[real_abs; REAL_ARITH
-     `x pow 3 / &2 <= a * x <=> x * x pow 2 <= x * &2 * a`] THEN
-    MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REWRITE_TAC[] THEN
-    TRANS_TAC REAL_LE_TRANS `(pi / &3) pow 2` THEN
-    ASM_SIMP_TAC[REAL_POW_LE2; REAL_ARITH
-     `(pi / &3) pow 2 <= a <=> pi pow 2 <= &9 * a`] THEN
-    TRANS_TAC REAL_LE_TRANS `(&16 / &5) pow 2` THEN
-    CONJ_TAC THENL [ALL_TAC; CONV_TAC REAL_RAT_REDUCE_CONV] THEN
-    MATCH_MP_TAC REAL_POW_LE2 THEN MP_TAC PI_APPROX_32 THEN REAL_ARITH_TAC;
-    ALL_TAC] THEN
-  SUBGOAL_THEN `!n. &0 < abs(Im(ITER n cexp z))` ASSUME_TAC THENL
-   [REWRITE_TAC[GSYM REAL_ABS_NZ] THEN
-    INDUCT_TAC THENL [ASM_MESON_TAC[ITER; real]; ALL_TAC] THEN
-    REMOVE_THEN "*" (MP_TAC o SPEC `n:num`) THEN
-    ONCE_REWRITE_TAC[GSYM CONTRAPOS_THM] THEN
-    SIMP_TAC[ADD1; real_ge; REAL_NOT_LE; REAL_ABS_NUM] THEN DISCH_TAC THEN
-    REPEAT(MATCH_MP_TAC REAL_LT_MUL THEN CONJ_TAC) THEN
-    ASM_REWRITE_TAC[GSYM REAL_ABS_NZ; REAL_EXP_POS_LT] THEN
-    CONV_TAC REAL_RAT_REDUCE_CONV;
-    ALL_TAC] THEN
-  SUBGOAL_THEN
-   `?N. !n. N <= n
-            ==> abs(Im(ITER (n + 1) cexp z)) >= &2 * abs(Im(ITER n cexp z))`
-  CHOOSE_TAC THENL
-   [MP_TAC(ISPEC `&1 - log(&2)` REAL_ARCH) THEN ANTS_TAC THENL
-     [MP_TAC LOG2_APPROX_32 THEN REAL_ARITH_TAC; ALL_TAC] THEN
-    DISCH_THEN(MP_TAC o SPEC `log(&5) - Re z`) THEN
-    MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `N:num` THEN DISCH_TAC THEN
-    X_GEN_TAC `n:num` THEN DISCH_TAC THEN
-    REMOVE_THEN "*" (MP_TAC o SPEC `n:num`) THEN MATCH_MP_TAC(REAL_ARITH
-     `&5 * b <= u * v ==> x >= (&2 / &5 * u) * v ==> x >= &2 * b`) THEN
-    MATCH_MP_TAC REAL_LE_RMUL THEN REWRITE_TAC[REAL_ABS_POS] THEN
-    ONCE_REWRITE_TAC[SYM(MATCH_MP EXP_LOG (REAL_ARITH `&0 < &5`))] THEN
-    REWRITE_TAC[REAL_EXP_MONO_LE] THEN
-    TRANS_TAC REAL_LE_TRANS `Re z + &N * (&1 - log(&2))` THEN
-    CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-    TRANS_TAC REAL_LE_TRANS `Re z + &n * (&1 - log(&2))` THEN CONJ_TAC THENL
-     [REWRITE_TAC[REAL_LE_LADD] THEN MATCH_MP_TAC REAL_LE_RMUL THEN
-      ASM_REWRITE_TAC[REAL_OF_NUM_LE] THEN MP_TAC LOG2_APPROX_32 THEN
-      REAL_ARITH_TAC;
-      ALL_TAC] THEN
-    SPEC_TAC(`n:num`,`m:num`) THEN INDUCT_TAC THENL
-     [REWRITE_TAC[ITER; REAL_MUL_LZERO; REAL_ADD_RID; REAL_LE_REFL];
-      REWRITE_TAC[GSYM REAL_OF_NUM_SUC]] THEN
-    FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REAL_ARITH
-     `z + m * l <= n ==> s >= n + l ==> z + (m + &1) * l <= s`)) THEN
-    REWRITE_TAC[ITER] THEN MATCH_MP_TAC LEMMA_2a THEN ASM_REWRITE_TAC[];
-    ALL_TAC] THEN
-  UNDISCH_TAC `!n. abs(Im(ITER n cexp z)) <= pi / &3` THEN
-  MP_TAC(SPECL [`&2`; `pi / &3 / abs(Im (ITER N cexp z))`]
-        REAL_ARCH_POW) THEN
-  ASM_SIMP_TAC[REAL_LT_LDIV_EQ] THEN CONV_TAC REAL_RAT_REDUCE_CONV THEN
-  DISCH_THEN(X_CHOOSE_TAC `d:num`) THEN
-  DISCH_THEN(MP_TAC o SPEC `N + d:num`) THEN
-  FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REAL_ARITH
-   `p < x ==> x <= a ==> a <= p ==> F`)) THEN
-  SPEC_TAC(`d:num`,`m:num`) THEN INDUCT_TAC THEN
-  REWRITE_TAC[ADD_CLAUSES; real_pow; REAL_MUL_LID; REAL_LE_REFL] THEN
-  FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REAL_ARITH
-   `m * a <= b ==> c >= &2 * b  ==> (&2 * m) * a <= c`)) THEN
-  REWRITE_TAC[ADD1] THEN FIRST_X_ASSUM MATCH_MP_TAC THEN REWRITE_TAC[LE_ADD]);;
+  ("@binding:Examples/misiurewicz.ml:101:4:LEMMA_2b:0", {miz|!z.
+    ~real z
+    ==> (?n.
+             real_gt (real_abs (Im (ITER n cexp z)))
+             (real_div pi (real_of_num 3))) [1]
+proof
+  let z be real^2;
+  assume ~real z [2];
+  (!n.
+       real_le (real_abs (Im (ITER n cexp z)))
+       (real_div pi (real_of_num 3)))
+  ==> F [3]
+  proof
+    assume !n.
+               real_le (real_abs (Im (ITER n cexp z)))
+               (real_div pi (real_of_num 3)) [4];
+    !n.
+    real_ge (real_abs (Im (ITER (n + 1) cexp z)))
+    (real_mul
+    (real_mul (real_div (real_of_num 2) (real_of_num 5))
+    (exp (Re (ITER n cexp z))))
+    (real_abs (Im (ITER n cexp z)))) [5]
+    proof
+      let n be num;
+      !x.
+          real_le x (real_div pi (real_of_num 3))
+          ==> real_le (real_of_num 0) x
+          ==> real_le
+              (real_mul (real_div (real_of_num 2) (real_of_num 5)) x)
+              (sin x) [6]
+      proof
+        let x be real;
+        assume real_le x (real_div pi (real_of_num 3)) [7];
+        assume real_le (real_of_num 0) x [8];
+        real_le
+        (real_abs
+        (real_sub pi
+        (real_div (real_of_num 13493037705) (real_of_num 4294967296))))
+        (real_inv (real_pow (real_of_num 2) 32))
+        ==> real_le (real_of_num 0) pi /\
+            real_le pi (real_div (real_of_num 16) (real_of_num 5)) [9]
+          by MIZ3_HOL_CONTEXT [""; ""; ""] (REAL_ARITH_TAC),2,8,7;
+        real_le (real_of_num 0) pi /\
+        real_le pi (real_div (real_of_num 16) (real_of_num 5)) [10]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MP_TAC PI_APPROX_32),2,8,7,9;
+        real_le (real_pow pi 2)
+        (real_pow (real_div (real_of_num 16) (real_of_num 5)) 2) [11]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC REAL_POW_LE2),2,8,7,10;
+        real_le
+        (real_pow (real_div (real_of_num 16) (real_of_num 5)) 2)
+        (real_mul (real_of_num 9)
+        (real_mul (real_of_num 2)
+        (real_sub (real_of_num 1)
+        (real_div (real_of_num 2) (real_of_num 5))))) [12]
+          by MIZ3_HOL_CONTEXT [""; ""; ""] (CONV_TAC REAL_RAT_REDUCE_CONV),2,8,7;
+        real_le (real_pow pi 2)
+        (real_pow (real_div (real_of_num 16) (real_of_num 5)) 2) /\
+        real_le
+        (real_pow (real_div (real_of_num 16) (real_of_num 5)) 2)
+        (real_mul (real_of_num 9)
+        (real_mul (real_of_num 2)
+        (real_sub (real_of_num 1)
+        (real_div (real_of_num 2) (real_of_num 5))))) [13]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (CONJ_TAC),2,8,7,11,12;
+        real_le (real_pow pi 2)
+        (real_mul (real_of_num 9)
+        (real_mul (real_of_num 2)
+        (real_sub (real_of_num 1)
+        (real_div (real_of_num 2) (real_of_num 5))))) [14]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (TRANS_TAC REAL_LE_TRANS (parse_term "(&16 / &5) pow 2")),2,8,7,13;
+        real_le (real_pow x 2)
+        (real_pow (real_div pi (real_of_num 3)) 2) /\
+        real_le (real_pow (real_div pi (real_of_num 3)) 2)
+        (real_mul (real_of_num 2)
+        (real_sub (real_of_num 1)
+        (real_div (real_of_num 2) (real_of_num 5)))) [15]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC
+  [REAL_POW_LE2;
+  REAL_ARITH (parse_term "(pi / &3) pow 2 <= a <=> pi pow 2 <= &9 * a")]),2,8,7,14;
+        real_le (real_pow x 2)
+        (real_mul (real_of_num 2)
+        (real_sub (real_of_num 1)
+        (real_div (real_of_num 2) (real_of_num 5)))) [16]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (TRANS_TAC REAL_LE_TRANS (parse_term "(pi / &3) pow 2")),2,8,7,15;
+        real_le (real_of_num 0) x /\
+        real_le (real_pow x 2)
+        (real_mul (real_of_num 2)
+        (real_sub (real_of_num 1)
+        (real_div (real_of_num 2) (real_of_num 5)))) [17]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC []),2,8,7,16;
+        real_le (real_mul x (real_pow x 2))
+        (real_mul x
+        (real_mul (real_of_num 2)
+        (real_sub (real_of_num 1)
+        (real_div (real_of_num 2) (real_of_num 5))))) [18]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_LMUL),2,8,7,17;
+        real_le (real_div (real_pow (real_abs x) 3) (real_of_num 2))
+        (real_mul
+         (real_sub (real_of_num 1)
+         (real_div (real_of_num 2) (real_of_num 5)))
+        x) [19]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC
+  [real_abs;
+  REAL_ARITH
+    (parse_term "x pow 3 / &2 <= a * x <=> x * x pow 2 <= x * &2 * a")]),2,8,7,18;
+        real_le
+        (real_abs (real_sub (sin x) (real_div x (real_of_num 1))))
+        (real_div (real_pow (real_abs x) 3) (real_of_num 2))
+        ==> real_le
+            (real_mul (real_div (real_of_num 2) (real_of_num 5)) x)
+            (sin x) [20]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC
+  (REAL_ARITH
+     (parse_term
+        "e <= (&1 - a) * x ==> abs(sin x - x / &1) <= e ==> a * x <= sin x"))),2,8,7,19;
+        real_le
+        (vector_norm
+        (vector_sub (Cx (sin x))
+        (complex_mul (Cx (real_of_num 1))
+        (complex_div (Cx x) (Cx (real_of_num 1))))))
+        (real_mul (real_of_num 1)
+        (real_div (real_pow (vector_norm (Cx x)) 3) (real_of_num 2)))
+        ==> real_le
+            (real_mul (real_div (real_of_num 2) (real_of_num 5)) x)
+            (sin x) [21] by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC
+  [GSYM CX_DIV;
+  GSYM CX_POW;
+  GSYM CX_MUL;
+  GSYM CX_SUB;
+  GSYM CX_ADD;
+  GSYM CX_NEG;
+  COMPLEX_NORM_CX;
+  REAL_MUL_LID]),2,8,7,20;
+        real_le
+        (vector_norm
+        (vector_sub (Cx (sin x))
+        (complex_mul (complex_pow (vector_neg (Cx (real_of_num 1))) 0)
+        (complex_div (complex_pow (Cx x) 1) (Cx (real_of_num 1))))))
+        (real_mul (real_of_num 1)
+        (real_div (real_pow (vector_norm (Cx x)) 3) (real_of_num 2)))
+        ==> real_le
+            (real_mul (real_div (real_of_num 2) (real_of_num 5)) x)
+            (sin x) [22]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [complex_pow; COMPLEX_POW_1]),2,8,7,21;
+        real_le
+        (vector_norm
+        (vector_sub (csin (Cx x))
+        (complex_mul (complex_pow (vector_neg (Cx (real_of_num 1))) 0)
+        (complex_div (complex_pow (Cx x) 1) (Cx (real_of_num 1))))))
+        (real_mul (exp (real_abs (Im (Cx x))))
+        (real_div (real_pow (vector_norm (Cx x)) 3) (real_of_num 2)))
+        ==> real_le
+            (real_mul (real_div (real_of_num 2) (real_of_num 5)) x)
+            (sin x) [23]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [IM_CX; REAL_ABS_NUM; REAL_EXP_0; GSYM CX_SIN]),2,8,7,22;
+        real_le
+        (vector_norm
+        (vector_sub (csin (Cx x))
+        (complex_mul (complex_pow (vector_neg (Cx (real_of_num 1))) 0)
+        (complex_div (complex_pow (Cx x) (2 * 0 + 1))
+        (Cx (real_of_num (FACT (2 * 0 + 1))))))))
+        (real_mul (exp (real_abs (Im (Cx x))))
+        (real_div (real_pow (vector_norm (Cx x)) (2 * 0 + 3))
+        (real_of_num (FACT (2 * 0 + 2)))))
+        ==> real_le
+            (real_mul (real_div (real_of_num 2) (real_of_num 5)) x)
+            (sin x) [24]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (CONV_TAC NUM_REDUCE_CONV),2,8,7,23;
+        real_le
+        (vector_norm
+        (vector_sub (csin (Cx x))
+        (vsum (0..0)
+        (\k.
+             complex_mul
+             (complex_pow (vector_neg (Cx (real_of_num 1))) k)
+             (complex_div (complex_pow (Cx x) (2 * k + 1))
+             (Cx (real_of_num (FACT (2 * k + 1)))))))))
+        (real_mul (exp (real_abs (Im (Cx x))))
+        (real_div (real_pow (vector_norm (Cx x)) (2 * 0 + 3))
+        (real_of_num (FACT (2 * 0 + 2)))))
+        ==> real_le
+            (real_mul (real_div (real_of_num 2) (real_of_num 5)) x)
+            (sin x) [25]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [VSUM_SING_NUMSEG]),2,8,7,24;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MP_TAC (SPECL [parse_term "0"; parse_term "Cx x"] TAYLOR_CSIN)),2,8,7,25;
+      !x.
+          real_le (real_of_num 0) x
+          ==> real_le x (real_div pi (real_of_num 3))
+          ==> real_le
+              (real_mul (real_div (real_of_num 2) (real_of_num 5)) x)
+              (sin x) [26]
+        by MIZ3_HOL_BRANCHES [""] 1 (REPEAT STRIP_TAC),2,6;
+      !x.
+          real_le (real_of_num 0) x
+          ==> real_le (real_abs x) (real_div pi (real_of_num 3))
+          ==> real_le
+              (real_mul (real_div (real_of_num 2) (real_of_num 5))
+              (real_abs x))
+              (real_abs (sin x)) [27] by MIZ3_HOL_BRANCHES [""] 1 (SIMP_TAC
+  [real_abs;
+  SIN_POS_PI_LE;
+  REAL_ARITH (parse_term "&0 <= x /\\ x <= pi / &3 ==> x <= pi")]),2,26;
+      (!x.
+           (real_le (real_abs (real_neg x))
+            (real_div pi (real_of_num 3))
+            ==> real_le
+                (real_mul (real_div (real_of_num 2) (real_of_num 5))
+                (real_abs (real_neg x)))
+                (real_abs (sin (real_neg x)))) =
+           (real_le (real_abs x) (real_div pi (real_of_num 3))
+            ==> real_le
+                (real_mul (real_div (real_of_num 2) (real_of_num 5))
+                (real_abs x))
+                (real_abs (sin x)))) /\
+      (!x.
+           real_le (real_of_num 0) x
+           ==> real_le (real_abs x) (real_div pi (real_of_num 3))
+           ==> real_le
+               (real_mul (real_div (real_of_num 2) (real_of_num 5))
+               (real_abs x))
+               (real_abs (sin x))) [28]
+        by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [SIN_NEG; REAL_ABS_NEG]),2,27;
+      !x.
+          real_le (real_abs x) (real_div pi (real_of_num 3))
+          ==> real_le
+              (real_mul (real_div (real_of_num 2) (real_of_num 5))
+              (real_abs x))
+              (real_abs (sin x)) [29]
+        by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC
+  (MESON [REAL_LE_NEGTOTAL]
+     (parse_term "(!x. P(--x) <=> P x) /\\ (!x. &0 <= x ==> P x) ==> !x. P x"))),2,28;
+      real_le (real_abs (Im (ITER n cexp z)))
+      (real_div pi (real_of_num 3))
+      ==> real_le
+          (real_mul (real_div (real_of_num 2) (real_of_num 5))
+          (real_abs (Im (ITER n cexp z))))
+          (real_abs (sin (Im (ITER n cexp z)))) [30]
+        by MIZ3_HOL_BRANCHES [""] 1 (SPEC_TAC ((parse_term "Im(ITER n cexp z)"), (parse_term "x:real"))),2,29;
+      real_le
+      (real_mul (real_div (real_of_num 2) (real_of_num 5))
+      (real_abs (Im (ITER n cexp z))))
+      (real_abs (sin (Im (ITER n cexp z)))) [31]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "n:num")))),2,4,30;
+      real_le
+      (real_mul (exp (Re (ITER n cexp z)))
+      (real_mul (real_div (real_of_num 2) (real_of_num 5))
+      (real_abs (Im (ITER n cexp z)))))
+      (real_mul (exp (Re (ITER n cexp z)))
+      (real_abs (sin (Im (ITER n cexp z))))) [32]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (SIMP_TAC [REAL_LE_LMUL_EQ; REAL_EXP_POS_LT]),2,4,31;
+      real_ge
+      (real_mul (exp (Re (ITER n cexp z)))
+      (real_abs (sin (Im (ITER n cexp z)))))
+      (real_mul
+       (real_mul (real_div (real_of_num 2) (real_of_num 5))
+       (exp (Re (ITER n cexp z))))
+      (real_abs (Im (ITER n cexp z)))) [33]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC
+  [REAL_ARITH (parse_term "e * x >= (y * e) * z <=> e * y * z <= e * x")]),2,4,32;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [ITER; GSYM ADD1; IM_CEXP; REAL_ABS_EXP; REAL_ABS_MUL]),2,4,33;
+    (!n.
+    real_ge (real_abs (Im (ITER (n + 1) cexp z)))
+    (real_mul
+    (real_mul (real_div (real_of_num 2) (real_of_num 5))
+    (exp (Re (ITER n cexp z))))
+    (real_abs (Im (ITER n cexp z)))))
+    ==> F [34]
+    proof
+      assume !n.
+                 real_ge (real_abs (Im (ITER (n + 1) cexp z)))
+                 (real_mul
+                  (real_mul (real_div (real_of_num 2) (real_of_num 5))
+                  (exp (Re (ITER n cexp z))))
+                 (real_abs (Im (ITER n cexp z)))) [35];
+      ~(Im (ITER 0 cexp z) = (real_of_num 0)) [36]
+        by MIZ3_HOL_CONTEXT [""; ""; "*"] (ASM_MESON_TAC [ITER; real]),2,4,35;
+      !n.
+          ~(Im (ITER n cexp z) = (real_of_num 0))
+          ==> ~(Im (ITER (SUC n) cexp z) = (real_of_num 0)) [37]
+      proof
+        let n be num;
+        assume ~(Im (ITER n cexp z) = (real_of_num 0)) [38];
+        Im (ITER (n + 1) cexp z) = (real_of_num 0)
+        ==> real_lt (real_of_num 0)
+            (real_mul
+             (real_mul (real_div (real_of_num 2) (real_of_num 5))
+             (exp (Re (ITER n cexp z))))
+            (real_abs (Im (ITER n cexp z)))) [39]
+        proof
+          assume Im (ITER (n + 1) cexp z) = (real_of_num 0) [40];
+          real_lt (real_of_num 0)
+          (real_div (real_of_num 2) (real_of_num 5)) [41]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (CONV_TAC REAL_RAT_REDUCE_CONV),2,4,38,40;
+          real_lt (real_of_num 0) (exp (Re (ITER n cexp z))) [42]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REWRITE_TAC [GSYM REAL_ABS_NZ; REAL_EXP_POS_LT]),2,4,38,40;
+          real_lt (real_of_num 0) (real_abs (Im (ITER n cexp z))) [43]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REWRITE_TAC [GSYM REAL_ABS_NZ; REAL_EXP_POS_LT]),2,4,38,40;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 3 (REPEAT (then_ (MATCH_MP_TAC REAL_LT_MUL) CONJ_TAC)),2,4,38,40,41,42,43;
+        ~ ~(Im (ITER (SUC n) cexp z) = (real_of_num 0))
+        ==> ~real_ge (real_abs (Im (ITER (n + 1) cexp z)))
+             (real_mul
+              (real_mul (real_div (real_of_num 2) (real_of_num 5))
+              (exp (Re (ITER n cexp z))))
+             (real_abs (Im (ITER n cexp z)))) [44]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (SIMP_TAC [ADD1; real_ge; REAL_NOT_LE; REAL_ABS_NUM]),2,4,38,39;
+        real_ge (real_abs (Im (ITER (n + 1) cexp z)))
+        (real_mul
+         (real_mul (real_div (real_of_num 2) (real_of_num 5))
+         (exp (Re (ITER n cexp z))))
+        (real_abs (Im (ITER n cexp z))))
+        ==> ~(Im (ITER (SUC n) cexp z) = (real_of_num 0)) [45]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ONCE_REWRITE_TAC [GSYM CONTRAPOS_THM]),2,4,38,44;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; "*"; ""] 1 (REMOVE_THEN "*" ((o) MP_TAC (SPEC (parse_term "n:num")))),2,4,35,38,45;
+      !n. ~(Im (ITER n cexp z) = (real_of_num 0)) [46]
+        by MIZ3_HOL_BRANCHES [""; ""; "*"] 2 (INDUCT_TAC),2,4,35,36,37;
+      !n. real_lt (real_of_num 0) (real_abs (Im (ITER n cexp z))) [47]
+        by MIZ3_HOL_BRANCHES [""; ""; "*"] 1 (REWRITE_TAC [GSYM REAL_ABS_NZ]),2,4,35,46;
+      (!n. real_lt (real_of_num 0) (real_abs (Im (ITER n cexp z))))
+      ==> F [48]
+      proof
+        assume !n.
+                   real_lt (real_of_num 0)
+                   (real_abs (Im (ITER n cexp z))) [49];
+        real_le
+        (real_abs
+        (real_sub (log (real_of_num 2))
+        (real_div (real_of_num 2977044471) (real_of_num 4294967296))))
+        (real_inv (real_pow (real_of_num 2) 32))
+        ==> real_lt (real_of_num 0)
+            (real_sub (real_of_num 1) (log (real_of_num 2))) [50]
+          by MIZ3_HOL_CONTEXT [""; ""; "*"; ""] (REAL_ARITH_TAC),2,4,35,49;
+        real_lt (real_of_num 0)
+        (real_sub (real_of_num 1) (log (real_of_num 2))) [51]
+          by MIZ3_HOL_BRANCHES [""; ""; "*"; ""] 1 (MP_TAC LOG2_APPROX_32),2,4,35,49,50;
+        !N.
+            real_lt (real_sub (log (real_of_num 5)) (Re z))
+            (real_mul (real_of_num N)
+            (real_sub (real_of_num 1) (log (real_of_num 2))))
+            ==> (!n'.
+                     N <= n'
+                     ==> real_ge (real_abs (Im (ITER (n' + 1) cexp z)))
+                         (real_mul (real_of_num 2)
+                         (real_abs (Im (ITER n' cexp z))))) [52]
+        proof
+          let N be num;
+          real_lt (real_sub (log (real_of_num 5)) (Re z))
+          (real_mul (real_of_num N)
+          (real_sub (real_of_num 1) (log (real_of_num 2))))
+          ==> (!n'.
+                   N <= n'
+                   ==> real_ge (real_abs (Im (ITER (n' + 1) cexp z)))
+                       (real_mul (real_of_num 2)
+                       (real_abs (Im (ITER n' cexp z))))) [53]
+          proof
+            assume real_lt (real_sub (log (real_of_num 5)) (Re z))
+                   (real_mul (real_of_num N)
+                   (real_sub (real_of_num 1) (log (real_of_num 2)))) [54];
+            !n.
+                N <= n
+                ==> real_ge (real_abs (Im (ITER (n + 1) cexp z)))
+                    (real_mul (real_of_num 2)
+                    (real_abs (Im (ITER n cexp z)))) [55]
+            proof
+              let n be num;
+              N <= n
+              ==> real_ge (real_abs (Im (ITER (n + 1) cexp z)))
+                  (real_mul (real_of_num 2)
+                  (real_abs (Im (ITER n cexp z)))) [56]
+              proof
+                assume N <= n [57];
+                real_le (log (real_of_num 5))
+                (real_add (Re z)
+                (real_mul (real_of_num N)
+                (real_sub (real_of_num 1) (log (real_of_num 2))))) [58]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),2,4,49,54,57;
+                real_le
+                (real_abs
+                (real_sub (log (real_of_num 2))
+                (real_div (real_of_num 2977044471)
+                (real_of_num 4294967296))))
+                (real_inv (real_pow (real_of_num 2) 32))
+                ==> real_le (real_of_num 0)
+                    (real_sub (real_of_num 1) (log (real_of_num 2))) [59]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (REAL_ARITH_TAC),2,4,49,54,57;
+                real_le (real_of_num 0)
+                (real_sub (real_of_num 1) (log (real_of_num 2))) [60]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MP_TAC LOG2_APPROX_32),2,4,49,54,57,59;
+                real_le (real_of_num N) (real_of_num n) /\
+                real_le (real_of_num 0)
+                (real_sub (real_of_num 1) (log (real_of_num 2))) [61]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_OF_NUM_LE]),2,4,49,54,57,60;
+                real_le
+                (real_mul (real_of_num N)
+                (real_sub (real_of_num 1) (log (real_of_num 2))))
+                (real_mul (real_of_num n)
+                (real_sub (real_of_num 1) (log (real_of_num 2)))) [62]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_RMUL),2,4,49,54,57,61;
+                real_le
+                (real_add (Re z)
+                (real_mul (real_of_num N)
+                (real_sub (real_of_num 1) (log (real_of_num 2)))))
+                (real_add (Re z)
+                (real_mul (real_of_num n)
+                (real_sub (real_of_num 1) (log (real_of_num 2))))) [63]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_LE_LADD]),2,4,49,54,57,62;
+                real_le
+                (real_add (Re z)
+                (real_mul (real_of_num 0)
+                (real_sub (real_of_num 1) (log (real_of_num 2)))))
+                (Re (ITER 0 cexp z)) [64]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (REWRITE_TAC [ITER; REAL_MUL_LZERO; REAL_ADD_RID; REAL_LE_REFL]),2,4,49,54,57;
+                !m.
+                    real_le
+                    (real_add (Re z)
+                    (real_mul (real_of_num m)
+                    (real_sub (real_of_num 1) (log (real_of_num 2)))))
+                    (Re (ITER m cexp z))
+                    ==> real_le
+                        (real_add (Re z)
+                        (real_mul (real_of_num (SUC m))
+                        (real_sub (real_of_num 1)
+                        (log (real_of_num 2)))))
+                        (Re (ITER (SUC m) cexp z)) [65]
+                proof
+                  let m be num;
+                  assume real_le
+                         (real_add (Re z)
+                         (real_mul (real_of_num m)
+                         (real_sub (real_of_num 1)
+                         (log (real_of_num 2)))))
+                         (Re (ITER m cexp z)) [66];
+                  real_le (real_abs (Im (ITER m cexp z)))
+                  (real_div pi (real_of_num 3)) [67]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),2,4,49,54,57;
+                  real_ge (Re (cexp (ITER m cexp z)))
+                  (real_add (Re (ITER m cexp z))
+                  (real_sub (real_of_num 1) (log (real_of_num 2)))) [68]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC LEMMA_2a),2,4,49,54,57,67;
+                  real_ge (Re (ITER (SUC m) cexp z))
+                  (real_add (Re (ITER m cexp z))
+                  (real_sub (real_of_num 1) (log (real_of_num 2)))) [69]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [ITER]),2,4,49,54,57,68;
+                  real_le
+                  (real_add (Re z)
+                  (real_mul (real_add (real_of_num m) (real_of_num 1))
+                  (real_sub (real_of_num 1) (log (real_of_num 2)))))
+                  (Re (ITER (SUC m) cexp z)) [70]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MATCH_MP_TAC
+     (MATCH_MP
+        (REAL_ARITH
+           (parse_term
+              "z + m * l <= n ==> s >= n + l ==> z + (m + &1) * l <= s"))))),2,4,49,54,57,66,69;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM REAL_OF_NUM_SUC]),2,4,49,54,57,66,70;
+                !m.
+                    real_le
+                    (real_add (Re z)
+                    (real_mul (real_of_num m)
+                    (real_sub (real_of_num 1) (log (real_of_num 2)))))
+                    (Re (ITER m cexp z)) [71]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (INDUCT_TAC),2,4,49,54,57,64,65;
+                real_le
+                (real_add (Re z)
+                (real_mul (real_of_num n)
+                (real_sub (real_of_num 1) (log (real_of_num 2)))))
+                (Re (ITER n cexp z)) [72]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (SPEC_TAC ((parse_term "n:num"), (parse_term "m:num"))),2,4,49,54,57,71;
+                real_le
+                (real_add (Re z)
+                (real_mul (real_of_num N)
+                (real_sub (real_of_num 1) (log (real_of_num 2)))))
+                (real_add (Re z)
+                (real_mul (real_of_num n)
+                (real_sub (real_of_num 1) (log (real_of_num 2))))) /\
+                real_le
+                (real_add (Re z)
+                (real_mul (real_of_num n)
+                (real_sub (real_of_num 1) (log (real_of_num 2)))))
+                (Re (ITER n cexp z)) [73]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (CONJ_TAC),2,4,49,54,57,63,72;
+                real_le
+                (real_add (Re z)
+                (real_mul (real_of_num N)
+                (real_sub (real_of_num 1) (log (real_of_num 2)))))
+                (Re (ITER n cexp z)) [74]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (TRANS_TAC REAL_LE_TRANS (parse_term "Re z + &n * (&1 - log(&2))")),2,4,49,54,57,73;
+                real_le (log (real_of_num 5))
+                (real_add (Re z)
+                (real_mul (real_of_num N)
+                (real_sub (real_of_num 1) (log (real_of_num 2))))) /\
+                real_le
+                (real_add (Re z)
+                (real_mul (real_of_num N)
+                (real_sub (real_of_num 1) (log (real_of_num 2)))))
+                (Re (ITER n cexp z)) [75]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (CONJ_TAC),2,4,49,54,57,58,74;
+                real_le (log (real_of_num 5)) (Re (ITER n cexp z)) [76]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (TRANS_TAC REAL_LE_TRANS (parse_term "Re z + &N * (&1 - log(&2))")),2,4,49,54,57,75;
+                real_le (exp (log (real_of_num 5)))
+                (exp (Re (ITER n cexp z))) [77]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_EXP_MONO_LE]),2,4,49,54,57,76;
+                real_le (real_of_num 5) (exp (Re (ITER n cexp z))) [78]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [SYM (MATCH_MP EXP_LOG (REAL_ARITH (parse_term "&0 < &5")))]),2,4,49,54,57,77;
+                real_le (real_of_num 5) (exp (Re (ITER n cexp z))) /\
+                real_le (real_of_num 0) (real_abs (Im (ITER n cexp z))) [79]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_ABS_POS]),2,4,49,54,57,78;
+                real_le
+                (real_mul (real_of_num 5)
+                (real_abs (Im (ITER n cexp z))))
+                (real_mul (exp (Re (ITER n cexp z)))
+                (real_abs (Im (ITER n cexp z)))) [80]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_RMUL),2,4,49,54,57,79;
+                real_ge (real_abs (Im (ITER (n + 1) cexp z)))
+                (real_mul
+                 (real_mul (real_div (real_of_num 2) (real_of_num 5))
+                 (exp (Re (ITER n cexp z))))
+                (real_abs (Im (ITER n cexp z))))
+                ==> real_ge (real_abs (Im (ITER (n + 1) cexp z)))
+                    (real_mul (real_of_num 2)
+                    (real_abs (Im (ITER n cexp z)))) [81]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (REAL_ARITH
+     (parse_term "&5 * b <= u * v ==> x >= (&2 / &5 * u) * v ==> x >= &2 * b"))),2,4,49,54,57,80;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; "*"; ""; ""; ""] 1 (REMOVE_THEN "*" ((o) MP_TAC (SPEC (parse_term "n:num")))),2,4,35,49,54,57,81;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; "*"; ""; ""] 1 (DISCH_TAC),2,4,35,49,54,56;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; "*"; ""; ""] 1 (X_GEN_TAC (parse_term "n:num")),2,4,35,49,54,55;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; "*"; ""] 1 (DISCH_TAC),2,4,35,49,53;
+        !n.
+            real_lt (real_sub (log (real_of_num 5)) (Re z))
+            (real_mul (real_of_num n)
+            (real_sub (real_of_num 1) (log (real_of_num 2))))
+            ==> (!n'.
+                     n <= n'
+                     ==> real_ge (real_abs (Im (ITER (n' + 1) cexp z)))
+                         (real_mul (real_of_num 2)
+                         (real_abs (Im (ITER n' cexp z))))) [82]
+          by MIZ3_HOL_BRANCHES [""; ""; "*"; ""] 1 (X_GEN_TAC (parse_term "N:num")),2,4,35,49,52;
+        (?n.
+             real_lt (real_sub (log (real_of_num 5)) (Re z))
+             (real_mul (real_of_num n)
+             (real_sub (real_of_num 1) (log (real_of_num 2)))))
+        ==> (?N.
+                 !n.
+                     N <= n
+                     ==> real_ge (real_abs (Im (ITER (n + 1) cexp z)))
+                         (real_mul (real_of_num 2)
+                         (real_abs (Im (ITER n cexp z))))) [83]
+          by MIZ3_HOL_BRANCHES [""; ""; "*"; ""] 1 (MATCH_MP_TAC MONO_EXISTS),2,4,35,49,82;
+        (!y.
+             ?n.
+                 real_lt y
+                 (real_mul (real_of_num n)
+                 (real_sub (real_of_num 1) (log (real_of_num 2)))))
+        ==> (?N.
+                 !n.
+                     N <= n
+                     ==> real_ge (real_abs (Im (ITER (n + 1) cexp z)))
+                         (real_mul (real_of_num 2)
+                         (real_abs (Im (ITER n cexp z))))) [84]
+          by MIZ3_HOL_BRANCHES [""; ""; "*"; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "log(&5) - Re z")))),2,4,35,49,83;
+        (real_lt (real_of_num 0)
+         (real_sub (real_of_num 1) (log (real_of_num 2)))
+         ==> (!y.
+                  ?n.
+                      real_lt y
+                      (real_mul (real_of_num n)
+                      (real_sub (real_of_num 1) (log (real_of_num 2))))))
+        ==> (?N.
+                 !n.
+                     N <= n
+                     ==> real_ge (real_abs (Im (ITER (n + 1) cexp z)))
+                         (real_mul (real_of_num 2)
+                         (real_abs (Im (ITER n cexp z))))) [85]
+          by MIZ3_HOL_BRANCHES [""; ""; "*"; ""] 2 (ANTS_TAC),2,4,35,49,51,84;
+        ?N.
+            !n.
+                N <= n
+                ==> real_ge (real_abs (Im (ITER (n + 1) cexp z)))
+                    (real_mul (real_of_num 2)
+                    (real_abs (Im (ITER n cexp z)))) [86]
+          by MIZ3_HOL_BRANCHES [""; ""; "*"; ""] 1 (MP_TAC (ISPEC (parse_term "&1 - log(&2)") REAL_ARCH)),2,4,35,49,85;
+        !N.
+            (!n.
+                 N <= n
+                 ==> real_ge (real_abs (Im (ITER (n + 1) cexp z)))
+                     (real_mul (real_of_num 2)
+                     (real_abs (Im (ITER n cexp z)))))
+            ==> F [87]
+        proof
+          let N be num;
+          assume !n.
+                     N <= n
+                     ==> real_ge (real_abs (Im (ITER (n + 1) cexp z)))
+                         (real_mul (real_of_num 2)
+                         (real_abs (Im (ITER n cexp z)))) [88];
+          !d.
+              real_lt (real_div pi (real_of_num 3))
+              (real_mul (real_pow (real_of_num 2) d)
+              (real_abs (Im (ITER N cexp z))))
+              ==> ~(!n.
+                        real_le (real_abs (Im (ITER n cexp z)))
+                        (real_div pi (real_of_num 3))) [89]
+          proof
+            let d be num;
+            assume real_lt (real_div pi (real_of_num 3))
+                   (real_mul (real_pow (real_of_num 2) d)
+                   (real_abs (Im (ITER N cexp z)))) [90];
+            real_le
+            (real_mul (real_pow (real_of_num 2) 0)
+            (real_abs (Im (ITER N cexp z))))
+            (real_abs (Im (ITER (N + 0) cexp z))) [91]
+              by MIZ3_HOL_CONTEXT [""; "*"; ""; ""] (REWRITE_TAC [ADD_CLAUSES; real_pow; REAL_MUL_LID; REAL_LE_REFL]),2,35,49,88;
+            !m.
+                real_le
+                (real_mul (real_pow (real_of_num 2) m)
+                (real_abs (Im (ITER N cexp z))))
+                (real_abs (Im (ITER (N + m) cexp z)))
+                ==> real_le
+                    (real_mul (real_pow (real_of_num 2) (SUC m))
+                    (real_abs (Im (ITER N cexp z))))
+                    (real_abs (Im (ITER (N + SUC m) cexp z))) [92]
+            proof
+              let m be num;
+              assume real_le
+                     (real_mul (real_pow (real_of_num 2) m)
+                     (real_abs (Im (ITER N cexp z))))
+                     (real_abs (Im (ITER (N + m) cexp z))) [93];
+              N <= N + m [94]
+                by MIZ3_HOL_CONTEXT [""; "*"; ""] (REWRITE_TAC [LE_ADD]),2,35,49;
+              real_ge (real_abs (Im (ITER ((N + m) + 1) cexp z)))
+              (real_mul (real_of_num 2)
+              (real_abs (Im (ITER (N + m) cexp z)))) [95]
+                by MIZ3_HOL_BRANCHES [""; "*"; ""; ""] 1 (FIRST_X_ASSUM MATCH_MP_TAC),2,35,49,88,94;
+              real_ge (real_abs (Im (ITER (SUC (N + m)) cexp z)))
+              (real_mul (real_of_num 2)
+              (real_abs (Im (ITER (N + m) cexp z)))) [96]
+                by MIZ3_HOL_BRANCHES [""; "*"; ""; ""] 1 (REWRITE_TAC [ADD1]),2,35,49,88,95;
+              real_le
+              (real_mul
+               (real_mul (real_of_num 2) (real_pow (real_of_num 2) m))
+              (real_abs (Im (ITER N cexp z))))
+              (real_abs (Im (ITER (SUC (N + m)) cexp z))) [97]
+                by MIZ3_HOL_BRANCHES [""; "*"; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MATCH_MP_TAC
+     (MATCH_MP
+        (REAL_ARITH
+           (parse_term "m * a <= b ==> c >= &2 * b  ==> (&2 * m) * a <= c"))))),2,35,49,88,93,96;
+            qed
+              by MIZ3_HOL_BRANCHES [""; "*"; ""; ""; ""] 1 (REWRITE_TAC [ADD_CLAUSES; real_pow; REAL_MUL_LID; REAL_LE_REFL]),2,35,49,88,93,97;
+            !m.
+                real_le
+                (real_mul (real_pow (real_of_num 2) m)
+                (real_abs (Im (ITER N cexp z))))
+                (real_abs (Im (ITER (N + m) cexp z))) [98]
+              by MIZ3_HOL_BRANCHES [""; "*"; ""; ""] 2 (INDUCT_TAC),2,35,49,88,91,92;
+            real_le
+            (real_mul (real_pow (real_of_num 2) d)
+            (real_abs (Im (ITER N cexp z))))
+            (real_abs (Im (ITER (N + d) cexp z))) [99]
+              by MIZ3_HOL_BRANCHES [""; "*"; ""; ""] 1 (SPEC_TAC ((parse_term "d:num"), (parse_term "m:num"))),2,35,49,88,98;
+            real_le (real_abs (Im (ITER (N + d) cexp z)))
+            (real_div pi (real_of_num 3))
+            ==> F [100]
+              by MIZ3_HOL_BRANCHES [""; "*"; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MATCH_MP_TAC
+     (MATCH_MP (REAL_ARITH (parse_term "p < x ==> x <= a ==> a <= p ==> F"))))),2,35,49,88,90,99;
+          qed
+            by MIZ3_HOL_BRANCHES [""; "*"; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "N + d:num")))),2,35,49,88,90,100;
+          (?n.
+               real_lt (real_div pi (real_of_num 3))
+               (real_mul (real_pow (real_of_num 2) n)
+               (real_abs (Im (ITER N cexp z)))))
+          ==> ~(!n.
+                    real_le (real_abs (Im (ITER n cexp z)))
+                    (real_div pi (real_of_num 3))) [101]
+            by MIZ3_HOL_BRANCHES [""; "*"; ""; ""] 1 (DISCH_THEN (X_CHOOSE_TAC (parse_term "d:num"))),2,35,49,88,89;
+          (real_lt (real_of_num 1) (real_of_num 2)
+           ==> (?n.
+                    real_lt (real_div pi (real_of_num 3))
+                    (real_mul (real_pow (real_of_num 2) n)
+                    (real_abs (Im (ITER N cexp z))))))
+          ==> ~(!n.
+                    real_le (real_abs (Im (ITER n cexp z)))
+                    (real_div pi (real_of_num 3))) [102]
+            by MIZ3_HOL_BRANCHES [""; "*"; ""; ""] 1 (CONV_TAC REAL_RAT_REDUCE_CONV),2,35,49,88,101;
+          (real_lt (real_of_num 1) (real_of_num 2)
+           ==> (?n.
+                    real_lt
+                    (real_div (real_div pi (real_of_num 3))
+                    (real_abs (Im (ITER N cexp z))))
+                    (real_pow (real_of_num 2) n)))
+          ==> (!n.
+                   real_le (real_abs (Im (ITER n cexp z)))
+                   (real_div pi (real_of_num 3)))
+          ==> F [103]
+            by MIZ3_HOL_BRANCHES [""; "*"; ""; ""] 1 (ASM_SIMP_TAC [REAL_LT_LDIV_EQ]),2,35,49,88,102;
+          (!n.
+               real_le (real_abs (Im (ITER n cexp z)))
+               (real_div pi (real_of_num 3)))
+          ==> F [104] by MIZ3_HOL_BRANCHES [""; "*"; ""; ""] 1 (MP_TAC
+  (SPECL [parse_term "&2"; parse_term "pi / &3 / abs(Im (ITER N cexp z))"]
+     REAL_ARCH_POW)),2,35,49,88,103;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; "*"; ""; ""] 1 (UNDISCH_TAC (parse_term "!n. abs(Im(ITER n cexp z)) <= pi / &3")),2,4,35,49,88,104;
+      qed by MIZ3_HOL_BRANCHES [""; ""; "*"; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "?N. !n. N <= n\n            ==> abs(Im(ITER (n + 1) cexp z)) >= &2 * abs(Im(ITER n cexp z))")
+  CHOOSE_TAC),2,4,35,49,86,87;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; "*"] 2 (SUBGOAL_THEN (parse_term "!n. &0 < abs(Im(ITER n cexp z))") ASSUME_TAC),2,4,35,47,48;
+  qed by MIZ3_HOL_BRANCHES [""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "!n. abs(Im(ITER (n + 1) cexp z)) >=\n        (&2 / &5 * exp(Re(ITER n cexp z))) * abs(Im(ITER n cexp z))")
+  (LABEL_TAC "*")),2,4,5,34;
+  ~(!n.
+        real_le (real_abs (Im (ITER n cexp z)))
+        (real_div pi (real_of_num 3))) [105]
+    by MIZ3_HOL_BRANCHES [""] 1 (DISCH_TAC),2,3;
+  (!n.
+       ~real_gt (real_abs (Im (ITER n cexp z)))
+        (real_div pi (real_of_num 3)))
+  ==> F [106]
+    by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [real_gt; REAL_NOT_LT]),2,105;
+qed
+  by MIZ3_HOL_BRANCHES [""] 1 (ONCE_REWRITE_TAC [MESON [] (parse_term "(?n. P n) <=> (!n. ~P n) ==> F")]),2,106;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Lemma 3.                                                                  *)
@@ -1230,67 +1989,431 @@ let THEOREM = prove
 (* Hence a strong form of topological transitivity.                          *)
 (* ------------------------------------------------------------------------- *)
 
-let STRONG = prove
+let STRONG = Miz3_inline.prove
  (`!u a. open u /\ ~(u = {}) /\ ~(a = Cx(&0))
          ==> ?n. a IN IMAGE (ITER n cexp) u`,
-  SUBGOAL_THEN
-   `!v a. open v /\ ~(v = {}) /\ connected v /\ ~(Cx(&0) IN v) /\ ~(a = Cx(&0))
-         ==> ?n. a IN IMAGE (ITER n cexp) v`
-  ASSUME_TAC THENL
-   [ALL_TAC;
-    REPEAT STRIP_TAC THEN
-    SUBGOAL_THEN `~(u SUBSET {Cx(&0),a})` MP_TAC THENL
-     [DISCH_THEN(MP_TAC o MATCH_MP
-        (REWRITE_RULE[IMP_CONJ_ALT] FINITE_SUBSET)) THEN
-      REWRITE_TAC[FINITE_INSERT; FINITE_EMPTY] THEN
-      ASM_MESON_TAC[FINITE_IMP_NOT_OPEN];
-      REWRITE_TAC[SUBSET; IN_INSERT; NOT_IN_EMPTY; NOT_FORALL_THM;
-                  NOT_IMP; DE_MORGAN_THM] THEN
-      DISCH_THEN(X_CHOOSE_THEN `b:complex` STRIP_ASSUME_TAC) THEN
-      FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [OPEN_CONTAINS_BALL]) THEN
-      DISCH_THEN(MP_TAC o SPEC `b:complex`) THEN ASM_REWRITE_TAC[] THEN
-      DISCH_THEN(X_CHOOSE_THEN `r:real` STRIP_ASSUME_TAC) THEN
-      FIRST_X_ASSUM(MP_TAC o SPECL
-       [`ball(b:complex,min r (min (norm b) (dist(b,a))))`; `a:complex`]) THEN
-      ASM_REWRITE_TAC[OPEN_BALL; CONNECTED_BALL; BALL_EQ_EMPTY] THEN
-      ASM_REWRITE_TAC[REAL_NOT_LE; REAL_LT_MIN; GSYM DIST_NZ;
-                      COMPLEX_NORM_NZ] THEN
-      REWRITE_TAC[IN_BALL; dist; COMPLEX_SUB_RZERO] THEN
-      ANTS_TAC THENL [REAL_ARITH_TAC; MATCH_MP_TAC MONO_EXISTS] THEN
-      GEN_TAC THEN MATCH_MP_TAC(SET_RULE
-       `s SUBSET t ==> a IN IMAGE f s ==> a IN IMAGE f t`) THEN
-      TRANS_TAC SUBSET_TRANS `ball(b:complex,r)` THEN
-      ASM_REWRITE_TAC[SUBSET_BALLS; DIST_REFL] THEN REAL_ARITH_TAC]] THEN
-  REPEAT STRIP_TAC THEN
-  MATCH_MP_TAC(MESON[] `((!x. ~P x) ==> F) ==> ?x. P x`) THEN
-  DISCH_TAC THEN MP_TAC(SPEC `v:complex->bool` THEOREM) THEN
-  ASM_REWRITE_TAC[NOT_EXISTS_THM] THEN X_GEN_TAC `q:num->num` THEN
-  DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN
-  MP_TAC(ISPECL [`\n:num. ITER (q n) cexp`; `{ITER n cexp | n IN (:num)}`;
-            `v:complex->bool`; `Cx(&0)`; `a:complex`] MONTEL_OMITTING) THEN
-  ASM_REWRITE_TAC[NOT_IMP; NOT_FORALL_THM] THEN DISCH_THEN MATCH_MP_TAC THEN
-  CONJ_TAC THENL [REWRITE_TAC[FORALL_IN_GSPEC]; SET_TAC[]] THEN
-  REWRITE_TAC[IN_UNIV; HOLOMORPHIC_ON_ITER_CEXP] THEN
-  REWRITE_TAC[TAUT `p ==> q /\ r <=> (p ==> q) /\ (p ==> r)`] THEN
-  REWRITE_TAC[FORALL_AND_THM] THEN
-  CONJ_TAC THENL [ALL_TAC; ASM SET_TAC[]] THEN
-  INDUCT_TAC THEN REWRITE_TAC[ITER; CEXP_NZ] THEN ASM SET_TAC[]);;
+  ("@binding:Examples/misiurewicz.ml:1233:4:STRONG:0", {miz|forall u a.
+    open u /\ ~(u = {}) /\ ~(a = Cx (&0))
+    ==> (exists n. a IN IMAGE (ITER n cexp) u)
+proof
+  forall v a.
+      open v /\
+      ~(v = {}) /\
+      connected v /\
+      ~(Cx (&0) IN v) /\
+      ~(a = Cx (&0))
+      ==> (exists n. a IN IMAGE (ITER n cexp) v) [fact]
+  proof
+    let v be real^2->bool;
+    let a be real^2;
+    assume open v /\ ~(v = {}) /\ connected v /\ ~(Cx (&0) IN v) /\ ~(a = Cx (&0)) [hyp7];
+    open v [part4] by MESON_TAC, hyp7;
+    ~(v = {}) [part5] by MESON_TAC, hyp7;
+    connected v [part6] by MESON_TAC, hyp7;
+    ~(Cx (&0) IN v) [part7] by MESON_TAC, hyp7;
+    ~(a = Cx (&0)) [part8] by MESON_TAC, hyp7;
+    (forall n. ~(a IN IMAGE (ITER n cexp) v)) ==> false [sufficient15]
+    proof
+      assume forall n. ~(a IN IMAGE (ITER n cexp) v) [hyp8];
+      forall q.
+          ~((forall (m :num) n. (m :num) < n ==> q (m :num) < q n) /\
+            (forall r.
+                 ~((forall (m :num) n. (m :num) < n ==> r (m :num) < r n) /\
+                   ((forall x.
+                         x IN v
+                         ==> ((\n. inv (ITER (q (r n)) cexp x)) --> Cx (&0))
+                             sequentially) /\
+                    (forall k c.
+                         compact k /\ k SUBSET v
+                         ==> (exists N.
+                                  forall n x.
+                                      n >= N /\ x IN k
+                                      ==> c < norm (ITER (q (r n)) cexp x))) \/
+                    (exists g.
+                         g holomorphic_on v /\
+                         (forall x.
+                              x IN v
+                              ==> ((\n. ITER (q (r n)) cexp x) --> g x)
+                                  sequentially) /\
+                         (forall k e.
+                              compact k /\ k SUBSET v /\ &0 < e
+                              ==> (exists N.
+                                       forall n x.
+                                           n >= N /\ x IN k
+                                           ==> norm
+                                               (ITER (q (r n)) cexp x - g x) <
+                                               e))))))) [sufficient17]
+      proof
+        let q be num->num;
+        now [sufficient18]
+          assume forall m n. m < n ==> q m < q n [hyp9];
+          thus (forall r.
+               ~((forall m n. m < n ==> r m < r n) /\
+                 ((forall x.
+                       x IN v
+                       ==> ((\n. inv (ITER (q (r n)) cexp x)) --> Cx (&0))
+                           sequentially) /\
+                  (forall k c.
+                       compact k /\ k SUBSET v
+                       ==> (exists N.
+                                forall n x.
+                                    n >= N /\ x IN k
+                                    ==> c < norm (ITER (q (r n)) cexp x))) \/
+                  (exists g.
+                       g holomorphic_on v /\
+                       (forall x.
+                            x IN v
+                            ==> ((\n. ITER (q (r n)) cexp x) --> g x)
+                                sequentially) /\
+                       (forall k e.
+                            compact k /\ k SUBSET v /\ &0 < e
+                            ==> (exists N.
+                                     forall n x.
+                                         n >= N /\ x IN k
+                                         ==> norm (ITER (q (r n)) cexp x - g x) <
+                                             e))))))
+          ==> false
+          proof
+            (forall h.
+                 h IN {ITER n cexp | n IN (:num)}
+                 ==> h holomorphic_on v /\
+                     (forall z. z IN v ==> ~(h z = Cx (&0)) /\ ~(h z = a))) /\
+            (forall n. ITER (q n) cexp IN {ITER n cexp | n IN (:num)}) [sufficient21]
+            proof
+              thus forall h.
+                  h IN {ITER n cexp | n IN (:num)}
+                  ==> h holomorphic_on v /\
+                      (forall z. z IN v ==> ~(h z = Cx (&0)) /\ ~(h z = a))
+              proof
+                (forall n z. z IN v ==> ~(ITER n cexp z = Cx (&0))) /\
+                (forall n z. z IN v ==> ~(ITER n cexp z = a)) [sufficient25]
+                proof
+                  thus forall n z. z IN v ==> ~(ITER n cexp z = Cx (&0))
+                  proof
+                    forall z. z IN v ==> ~(ITER 0 cexp z = Cx (&0)) [base] by (REWRITE_TAC [ITER; CEXP_NZ] THEN ASM SET_TAC []), part4, part5, part6, part7, part8, hyp8, hyp9;
+                    now [step]
+                      let n be num;
+                      thus forall z. z IN v ==> ~(ITER (SUC n) cexp z = Cx (&0)) by REWRITE_TAC [ITER; CEXP_NZ];
+                    end;
+                  qed by INDUCT_TAC, base, step;
+                  thus forall n z. z IN v ==> ~(ITER n cexp z = a) by ASM SET_TAC [], part4, part5, part6, part7, part8, hyp8, hyp9;
+                end;
+                forall n z.
+                    (z IN v ==> ~(ITER n cexp z = Cx (&0))) /\
+                    (z IN v ==> ~(ITER n cexp z = a)) [sufficient24] by REWRITE_TAC [FORALL_AND_THM], sufficient25;
+                forall n z.
+                    z IN v ==> ~(ITER n cexp z = Cx (&0)) /\ ~(ITER n cexp z = a) [sufficient23] by REWRITE_TAC [TAUT `p ==> q /\ r <=> (p ==> q) /\ (p ==> r)`], sufficient24;
+                forall n.
+                    n IN (:num)
+                    ==> ITER n cexp holomorphic_on v /\
+                        (forall z.
+                             z IN v
+                             ==> ~(ITER n cexp z = Cx (&0)) /\ ~(ITER n cexp z = a)) [sufficient22] by REWRITE_TAC [IN_UNIV; HOLOMORPHIC_ON_ITER_CEXP], sufficient23;
+              qed by REWRITE_TAC [FORALL_IN_GSPEC], sufficient22;
+              thus forall n. ITER (q n) cexp IN {ITER n cexp | n IN (:num)} by SET_TAC [], part4, part5, part6, part7, part8, hyp8, hyp9;
+            end;
+            ((forall h.
+                  h IN {ITER n cexp | n IN (:num)}
+                  ==> h holomorphic_on v /\
+                      (forall z. z IN v ==> ~(h z = Cx (&0)) /\ ~(h z = a))) /\
+             (forall n. ITER (q n) cexp IN {ITER n cexp | n IN (:num)})
+             ==> (exists r.
+                      (forall m n. m < n ==> r m < r n) /\
+                      ((forall x.
+                            x IN v
+                            ==> ((\n. inv (ITER (q (r n)) cexp x)) --> Cx (&0))
+                                sequentially) /\
+                       (forall k c.
+                            compact k /\ k SUBSET v
+                            ==> (exists N.
+                                     forall n x.
+                                         n >= N /\ x IN k
+                                         ==> c < norm (ITER (q (r n)) cexp x))) \/
+                       (exists g.
+                            g holomorphic_on v /\
+                            (forall x.
+                                 x IN v
+                                 ==> ((\n. ITER (q (r n)) cexp x) --> g x)
+                                     sequentially) /\
+                            (forall k e.
+                                 compact k /\ k SUBSET v /\ &0 < e
+                                 ==> (exists N.
+                                          forall n x.
+                                              n >= N /\ x IN k
+                                              ==> norm
+                                                  (ITER (q (r n)) cexp x - g x) <
+                                                  e))))))
+            ==> (exists r.
+                     (forall m n. m < n ==> r m < r n) /\
+                     ((forall x.
+                           x IN v
+                           ==> ((\n. inv (ITER (q (r n)) cexp x)) --> Cx (&0))
+                               sequentially) /\
+                      (forall k c.
+                           compact k /\ k SUBSET v
+                           ==> (exists N.
+                                    forall n x.
+                                        n >= N /\ x IN k
+                                        ==> c < norm (ITER (q (r n)) cexp x))) \/
+                      (exists g.
+                           g holomorphic_on v /\
+                           (forall x.
+                                x IN v
+                                ==> ((\n. ITER (q (r n)) cexp x) --> g x)
+                                    sequentially) /\
+                           (forall k e.
+                                compact k /\ k SUBSET v /\ &0 < e
+                                ==> (exists N.
+                                         forall n x.
+                                             n >= N /\ x IN k
+                                             ==> norm (ITER (q (r n)) cexp x - g x) <
+                                                 e))))) [sufficient20] by DISCH_THEN MATCH_MP_TAC, part4, part5, part6, part7, part8, hyp8, hyp9, sufficient21;
+            (open v /\
+             connected v /\
+             ~(Cx (&0) = a) /\
+             (forall h.
+                  h IN {ITER n cexp | n IN (:num)}
+                  ==> h holomorphic_on v /\
+                      (forall z. z IN v ==> ~(h z = Cx (&0)) /\ ~(h z = a))) /\
+             (forall n. (\n. ITER (q n) cexp) n IN {ITER n cexp | n IN (:num)})
+             ==> (exists r.
+                      (forall m n. m < n ==> r m < r n) /\
+                      ((forall x.
+                            x IN v
+                            ==> ((\n. inv ((\n. ITER (q n) cexp) (r n) x)) -->
+                                 Cx (&0))
+                                sequentially) /\
+                       (forall k c.
+                            compact k /\ k SUBSET v
+                            ==> (exists N.
+                                     forall n x.
+                                         n >= N /\ x IN k
+                                         ==> c <
+                                             norm ((\n. ITER (q n) cexp) (r n) x))) \/
+                       (exists g.
+                            g holomorphic_on v /\
+                            (forall x.
+                                 x IN v
+                                 ==> ((\n. (\n. ITER (q n) cexp) (r n) x) --> g x)
+                                     sequentially) /\
+                            (forall k e.
+                                 compact k /\ k SUBSET v /\ &0 < e
+                                 ==> (exists N.
+                                          forall n x.
+                                              n >= N /\ x IN k
+                                              ==> norm
+                                                  ((\n. ITER (q n) cexp) (r n) x -
+                                                   g x) <
+                                                  e))))))
+            ==> (forall r.
+                     ~((forall m n. m < n ==> r m < r n) /\
+                       ((forall x.
+                             x IN v
+                             ==> ((\n. inv (ITER (q (r n)) cexp x)) --> Cx (&0))
+                                 sequentially) /\
+                        (forall k c.
+                             compact k /\ k SUBSET v
+                             ==> (exists N.
+                                      forall n x.
+                                          n >= N /\ x IN k
+                                          ==> c < norm (ITER (q (r n)) cexp x))) \/
+                        (exists g.
+                             g holomorphic_on v /\
+                             (forall x.
+                                  x IN v
+                                  ==> ((\n. ITER (q (r n)) cexp x) --> g x)
+                                      sequentially) /\
+                             (forall k e.
+                                  compact k /\ k SUBSET v /\ &0 < e
+                                  ==> (exists N.
+                                           forall n x.
+                                               n >= N /\ x IN k
+                                               ==> norm
+                                                   (ITER (q (r n)) cexp x - g x) <
+                                                   e))))))
+            ==> false [sufficient19] by ASM_REWRITE_TAC [NOT_IMP; NOT_FORALL_THM], part4, part5, part6, part7, part8, hyp8, hyp9, sufficient20;
+          qed by MP_TAC
+            (ISPECL
+               [`\n:num. ITER (q n) cexp`;
+               `{ITER n cexp | n IN (:num)}`;
+               `v:complex->bool`;
+               `Cx(&0)`;
+               `a:complex`] MONTEL_OMITTING), part4, part5, part6, part7, part8, hyp8, hyp9, sufficient19;
+        end;
+      qed by DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC), part4, part5, part6, part7, part8, hyp8, sufficient18;
+      (open v /\ connected v /\ ~(v = {})
+       ==> (exists q.
+                (forall (m :num) n. (m :num) < n ==> q (m :num) < q n) /\
+                (forall r.
+                     (forall (m :num) n. (m :num) < n ==> r (m :num) < r n) /\
+                     ((forall x.
+                           x IN v
+                           ==> ((\n. inv (ITER (q (r n)) cexp x)) -->
+                                Cx (&0))
+                               sequentially) /\
+                      (forall k c.
+                           compact k /\ k SUBSET v
+                           ==> (exists N.
+                                    forall n x.
+                                        n >= N /\ x IN k
+                                        ==> c < norm (ITER (q (r n)) cexp x))) \/
+                      (exists g.
+                           g holomorphic_on v /\
+                           (forall x.
+                                x IN v
+                                ==> ((\n. ITER (q (r n)) cexp x) --> g x)
+                                    sequentially) /\
+                           (forall k e.
+                                compact k /\ k SUBSET v /\ &0 < e
+                                ==> (exists N.
+                                         forall n x.
+                                             n >= N /\ x IN k
+                                             ==> norm
+                                                 (ITER (q (r n)) cexp x -
+                                                  g x) <
+                                                 e))))
+                     ==> false)))
+      ==> false [sufficient16] by ASM_REWRITE_TAC [NOT_EXISTS_THM], part4, part5, part6, part7, part8, hyp8, sufficient17;
+    qed by MP_TAC (SPEC `v:complex->bool` THEOREM), part4, part5, part6, part7, part8, hyp8, sufficient16;
+  qed by MATCH_MP_TAC (MESON [] `((!x. ~P x) ==> F) ==> ?x. P x`), sufficient15;
+  let u be real^2->bool;
+  let a be real^2;
+  assume open u /\ ~(u = {}) /\ ~(a = Cx (&0)) [hyp];
+  open u [part] by MESON_TAC, hyp;
+  ~(u = {}) [part2] by MESON_TAC, hyp;
+  ~(a = Cx (&0)) [part3] by MESON_TAC, hyp;
+  ~(u SUBSET {Cx (&0), a}) [first]
+  proof
+    (FINITE {Cx (&0), a} ==> FINITE u) ==> false [sufficient] by (REWRITE_TAC [FINITE_INSERT; FINITE_EMPTY] THEN ASM_MESON_TAC [FINITE_IMP_NOT_OPEN]), fact, part, part2, part3;
+  qed by DISCH_THEN
+    ((o) MP_TAC (MATCH_MP (REWRITE_RULE [IMP_CONJ_ALT] FINITE_SUBSET))), fact, part, part2, part3, sufficient;
+  ~(u SUBSET {Cx (&0), a}) ==> (exists n. a IN IMAGE (ITER n cexp) u) [second]
+  proof
+    now [sufficient3]
+      let b be real^2;
+      assume b IN u [hyp2];
+      assume ~(b = Cx (&0)) [hyp3];
+      assume ~(b = a) [hyp4];
+      thus exists n. a IN IMAGE (ITER n cexp) u
+      proof
+        now [sufficient7]
+          let r be real;
+          assume &0 < r [hyp5];
+          assume ball (b,r) SUBSET u [hyp6];
+          thus exists n. a IN IMAGE (ITER n cexp) u
+          proof
+            open (ball (b,min r (min (norm b) (dist (b,a))))) /\
+            ~(ball (b,min r (min (norm b) (dist (b,a)))) = {}) /\
+            connected (ball (b,min r (min (norm b) (dist (b,a))))) /\
+            ~(Cx (&0) IN ball (b,min r (min (norm b) (dist (b,a))))) /\
+            ~(a = Cx (&0))
+            ==> (exists n.
+                     a IN
+                     IMAGE (ITER n cexp)
+                     (ball (b,min r (min (norm b) (dist (b,a)))))) [fact2] by SPECL
+              [`ball(b:complex,min r (min (norm b) (dist(b,a))))`;
+              `a:complex`], fact;
+            ~(norm b < min r (min (norm b) (norm (b - a)))) [first2] by REAL_ARITH_TAC, part2, part3, hyp2, hyp3, hyp4, hyp5, hyp6;
+            (exists n.
+                 a IN
+                 IMAGE (ITER n cexp) (ball (b,min r (min (norm b) (norm (b - a))))))
+            ==> (exists n. a IN IMAGE (ITER n cexp) u) [second2]
+            proof
+              forall n.
+                  a IN
+                  IMAGE (ITER n cexp) (ball (b,min r (min (norm b) (norm (b - a)))))
+                  ==> a IN IMAGE (ITER n cexp) u [sufficient12]
+              proof
+                let n be num;
+                ball (b,min r (min (norm b) (norm (b - a)))) SUBSET ball (b,r) /\
+                ball (b,r) SUBSET u [sufficient14] by (ASM_REWRITE_TAC [SUBSET_BALLS; DIST_REFL] THEN REAL_ARITH_TAC), part2, part3, hyp2, hyp3, hyp4, hyp5, hyp6;
+                ball (b,min r (min (norm b) (norm (b - a)))) SUBSET u [sufficient13] by TRANS_TAC SUBSET_TRANS `ball(b:complex,r)`, part2, part3, hyp2, hyp3, hyp4, hyp5, hyp6, sufficient14;
+              qed by MATCH_MP_TAC
+                (SET_RULE `s SUBSET t ==> a IN IMAGE f s ==> a IN IMAGE f t`), sufficient13;
+            qed by MATCH_MP_TAC MONO_EXISTS, sufficient12;
+            (~(norm b < min r (min (norm b) (norm (b - a))))
+             ==> (exists n.
+                      a IN
+                      IMAGE (ITER n cexp)
+                      (ball (b,min r (min (norm b) (norm (b - a)))))))
+            ==> (exists n. a IN IMAGE (ITER n cexp) u) [sufficient11] by ANTS_TAC, part2, part3, hyp2, hyp3, hyp4, hyp5, hyp6, first2, second2;
+            (~(Cx (&0) IN ball (b,min r (min (norm b) (dist (b,a)))))
+             ==> (exists n.
+                      a IN
+                      IMAGE (ITER n cexp)
+                      (ball (b,min r (min (norm b) (dist (b,a)))))))
+            ==> (exists n. a IN IMAGE (ITER n cexp) u) [sufficient10] by REWRITE_TAC [IN_BALL; dist; COMPLEX_SUB_RZERO], sufficient11;
+            (~(min r (min (norm b) (dist (b,a))) <= &0) /\
+             ~(Cx (&0) IN ball (b,min r (min (norm b) (dist (b,a)))))
+             ==> (exists n.
+                      a IN
+                      IMAGE (ITER n cexp)
+                      (ball (b,min r (min (norm b) (dist (b,a)))))))
+            ==> (exists n. a IN IMAGE (ITER n cexp) u) [sufficient9] by ASM_REWRITE_TAC [REAL_NOT_LE; REAL_LT_MIN; GSYM DIST_NZ; COMPLEX_NORM_NZ], part2, part3, hyp2, hyp3, hyp4, hyp5, hyp6, sufficient10;
+            (open (ball (b,min r (min (norm b) (dist (b,a))))) /\
+             ~(ball (b,min r (min (norm b) (dist (b,a)))) = {}) /\
+             connected (ball (b,min r (min (norm b) (dist (b,a))))) /\
+             ~(Cx (&0) IN ball (b,min r (min (norm b) (dist (b,a))))) /\
+             ~(a = Cx (&0))
+             ==> (exists n.
+                      a IN
+                      IMAGE (ITER n cexp)
+                      (ball (b,min r (min (norm b) (dist (b,a)))))))
+            ==> (exists n. a IN IMAGE (ITER n cexp) u) [sufficient8] by ASM_REWRITE_TAC [OPEN_BALL; CONNECTED_BALL; BALL_EQ_EMPTY], part2, part3, hyp2, hyp3, hyp4, hyp5, hyp6, sufficient9;
+          qed by MATCH_MP_TAC, sufficient8, fact2;
+        end;
+        (exists e. &0 < e /\ ball (b,e) SUBSET u)
+        ==> (exists n. a IN IMAGE (ITER n cexp) u) [sufficient6] by DISCH_THEN (X_CHOOSE_THEN `r:real` STRIP_ASSUME_TAC), fact, part2, part3, hyp2, hyp3, hyp4, sufficient7;
+        (b IN u ==> (exists e. &0 < e /\ ball (b,e) SUBSET u))
+        ==> (exists n. a IN IMAGE (ITER n cexp) u) [sufficient5] by ASM_REWRITE_TAC [], fact, part2, part3, hyp2, hyp3, hyp4, sufficient6;
+        (forall x. x IN u ==> (exists e. &0 < e /\ ball (x,e) SUBSET u))
+        ==> (exists n. a IN IMAGE (ITER n cexp) u) [sufficient4] by DISCH_THEN ((o) MP_TAC (SPEC `b:complex`)), fact, part2, part3, hyp2, hyp3, hyp4, sufficient5;
+      qed by FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [OPEN_CONTAINS_BALL])), fact, part, part2, part3, hyp2, hyp3, hyp4, sufficient4;
+    end;
+    (exists x. x IN u /\ ~(x = Cx (&0)) /\ ~(x = a))
+    ==> (exists n. a IN IMAGE (ITER n cexp) u) [sufficient2] by DISCH_THEN (X_CHOOSE_THEN `b:complex` STRIP_ASSUME_TAC), fact, part, part2, part3, sufficient3;
+  qed by REWRITE_TAC
+    [SUBSET; IN_INSERT; NOT_IN_EMPTY; NOT_FORALL_THM; NOT_IMP; DE_MORGAN_THM], sufficient2;
+qed by SUBGOAL_THEN `~(u SUBSET {Cx(&0),a})` MP_TAC, fact, part, part2, part3, first, second;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* The usual formulation.                                                    *)
 (* ------------------------------------------------------------------------- *)
 
-let COROLLARY = prove
+let COROLLARY = Miz3_inline.prove
  (`!u v. open u /\ ~(u = {}) /\ open v /\ ~(v = {})
          ==> ?n. ~(IMAGE (ITER n cexp) u INTER v = {})`,
-  REPEAT STRIP_TAC THEN
-  SUBGOAL_THEN `~(v SUBSET {Cx(&0)})` MP_TAC THENL
-   [DISCH_THEN(MP_TAC o MATCH_MP
-      (REWRITE_RULE[IMP_CONJ_ALT] FINITE_SUBSET)) THEN
-    REWRITE_TAC[FINITE_SING] THEN ASM_MESON_TAC[FINITE_IMP_NOT_OPEN];
-    DISCH_THEN(MP_TAC o MATCH_MP (SET_RULE
-     `~(s SUBSET {z}) ==> ?a. a IN s /\ ~(a = z)`)) THEN
-    DISCH_THEN(X_CHOOSE_THEN `b:complex` STRIP_ASSUME_TAC)] THEN
-  MP_TAC(ISPECL [`u:complex->bool`; `b:complex`]
-        STRONG) THEN
-  ASM_REWRITE_TAC[] THEN ASM SET_TAC[]);;
+  ("@binding:Examples/misiurewicz.ml:1283:4:COROLLARY:0", {miz|forall u v.
+    open u /\ ~(u = {}) /\ open v /\ ~(v = {})
+    ==> (exists n. ~(IMAGE (ITER n cexp) u INTER v = {}))
+proof
+  let u v be real^2->bool;
+  assume open u /\ ~(u = {}) /\ open v /\ ~(v = {}) [hyp];
+  ~(v SUBSET {Cx (&0)}) [first]
+  proof
+    (FINITE {Cx (&0)} ==> FINITE v) ==> false [sufficient] by (REWRITE_TAC [FINITE_SING] THEN ASM_MESON_TAC [FINITE_IMP_NOT_OPEN]), hyp;
+  qed by DISCH_THEN
+    ((o) MP_TAC (MATCH_MP (REWRITE_RULE [IMP_CONJ_ALT] FINITE_SUBSET))), hyp, sufficient;
+  ~(v SUBSET {Cx (&0)})
+  ==> (exists n. ~(IMAGE (ITER n cexp) u INTER v = {})) [second]
+  proof
+    now [sufficient3]
+      let b be real^2;
+      assume b IN v [hyp2];
+      assume ~(b = Cx (&0)) [hyp3];
+      thus exists n. ~(IMAGE (ITER n cexp) u INTER v = {})
+      proof
+        (open u /\ ~(u = {}) /\ ~(b = Cx (&0))
+         ==> (exists n. b IN IMAGE (ITER n cexp) u))
+        ==> (exists n. ~(IMAGE (ITER n cexp) u INTER v = {})) [sufficient4] by (ASM_REWRITE_TAC [] THEN ASM SET_TAC []), hyp, hyp2, hyp3;
+      qed by MP_TAC (ISPECL [`u:complex->bool`; `b:complex`] STRONG), hyp, hyp2, hyp3, sufficient4;
+    end;
+    (exists a. a IN v /\ ~(a = Cx (&0)))
+    ==> (exists n. ~(IMAGE (ITER n cexp) u INTER v = {})) [sufficient2] by DISCH_THEN (X_CHOOSE_THEN `b:complex` STRIP_ASSUME_TAC), hyp, sufficient3;
+  qed by DISCH_THEN
+    ((o) MP_TAC
+       (MATCH_MP
+          (SET_RULE `~(s SUBSET {z}) ==> ?a. a IN s /\ ~(a = z)`))), hyp, sufficient2;
+qed by SUBGOAL_THEN `~(v SUBSET {Cx(&0)})` MP_TAC, hyp, first, second;
+|miz}));;

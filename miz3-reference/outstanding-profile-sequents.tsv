@@ -2082,6 +2082,11 @@ Autoformalization/fifteen_theorem	@binding:Autoformalization/fifteen_theorem.ml:
 Autoformalization/fifteen_theorem	@binding:Autoformalization/fifteen_theorem.ml:924:4:IQ_EMBEDS_ONE:0	6b7f34f7c798b762bd077774df7b5874
 Autoformalization/fifteen_theorem	@binding:Autoformalization/fifteen_theorem.ml:937:4:IQGRAM_SWAP:0	aebf079fd9aa371bf5819f16c495c1fd
 Autoformalization/fifteen_theorem	@binding:Autoformalization/fifteen_theorem.ml:945:4:IQ_EMBEDS_BINARY:0	e0700e08e38dc974bd562775d8bd17c3
+Examples/misiurewicz	@binding:Examples/misiurewicz.ml:195:4:LEMMA_3:0	921752b8a744daf5893e99d933337a99
+Examples/misiurewicz	@binding:Examples/misiurewicz.ml:327:4:LEMMA_4:0	9e5d2428f6c5f9f06210e818867ea464
+Examples/misiurewicz	@binding:Examples/misiurewicz.ml:510:4:LEMMA_5:0	63c80586f11d0202202a614e91e62848
+Examples/misiurewicz	@binding:Examples/misiurewicz.ml:723:4:LEMMA_6:0	f76a3cacefa6be531343659bbd08980e
+Examples/misiurewicz	@binding:Examples/misiurewicz.ml:926:4:THEOREM:0	23b2ac718de5fb16e7f86147d275053d
 Formal_ineqs/make-ineqs	@binding:Formal_ineqs/arith/more_float.hl:100:4:More_float.float2_eq:0	8f43a08666a2f5555db32225216d9094
 Formal_ineqs/make-ineqs	@binding:Formal_ineqs/arith/more_float.hl:101:4:More_float.float3_eq:0	1a297b4bf6a9f9911f1296063c3ae0d3
 Formal_ineqs/make-ineqs	@binding:Formal_ineqs/arith/more_float.hl:102:4:More_float.float4_eq:0	c77282c6ebedb8c4d787e4db4ca3d351

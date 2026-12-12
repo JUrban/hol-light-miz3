@@ -30051,6 +30051,8 @@ Examples/miller_rabin.ml	@binding:Examples/miller_rabin.ml:665:4:MILLER_RABIN_PS
 Examples/miller_rabin.ml	@binding:Examples/miller_rabin.ml:697:4:MILLER_RABIN_PSEUDOPRIME_BOUND:0	n	1
 Examples/miller_rabin.ml	@binding:Examples/miller_rabin.ml:78:4:MILLER_RABIN_EQ_FERMAT_PSEUDOPRIME_EXPLICIT:0	a	1
 Examples/miller_rabin.ml	@binding:Examples/miller_rabin.ml:78:4:MILLER_RABIN_EQ_FERMAT_PSEUDOPRIME_EXPLICIT:0	q	1
+Examples/misiurewicz.ml	@binding:Examples/misiurewicz.ml:1233:4:STRONG:0	m	12
+Examples/misiurewicz.ml	@binding:Examples/misiurewicz.ml:1233:4:STRONG:0	b	2
 Examples/multiwf.ml	@binding:Examples/multiwf.ml:102:4:MMEMBER_MUNION:0	x	3
 Examples/multiwf.ml	@binding:Examples/multiwf.ml:102:4:MMEMBER_MUNION:0	M	2
 Examples/multiwf.ml	@binding:Examples/multiwf.ml:102:4:MMEMBER_MUNION:0	N	2

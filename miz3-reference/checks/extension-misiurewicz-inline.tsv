@@ -1,0 +1,12 @@
+@binding:Examples/misiurewicz.ml:13:4:HAS_COMPLEX_DERIVATIVE_CEXP_COMPOSE:0	checked
+@binding:Examples/misiurewicz.ml:22:4:COMPLEX_DIFFERENTIABLE_CEXP_COMPOSE:0	checked
+@binding:Examples/misiurewicz.ml:27:4:COMPLEX_DERIVATIVE_CEXP_COMPOSE:0	checked
+@binding:Examples/misiurewicz.ml:35:4:COMPLEX_DIFFERENTIABLE_ITER_CEXP:0	checked
+@binding:Examples/misiurewicz.ml:41:4:CONTINUOUS_ITER_CEXP:0	checked
+@binding:Examples/misiurewicz.ml:46:4:HOLOMORPHIC_ON_ITER_CEXP:0	checked
+@binding:Examples/misiurewicz.ml:51:4:CONTINUOUS_ON_ITER_CEXP:0	checked
+@binding:Examples/misiurewicz.ml:59:4:LEMMA_1:0	checked
+@binding:Examples/misiurewicz.ml:83:4:LEMMA_2a:0	checked
+@binding:Examples/misiurewicz.ml:101:4:LEMMA_2b:0	checked
+@binding:Examples/misiurewicz.ml:1233:4:STRONG:0	checked
+@binding:Examples/misiurewicz.ml:1283:4:COROLLARY:0	checked

@@ -42,6 +42,11 @@ selector	producer	independent_checker	run	detail
 @binding:Examples/bitblast.ml:502:0:__miz3_expression_502_0:0	timeout		runs/corpus-main/acdc383bd059fe4f1164/	1800s
 @binding:Examples/borsuk.ml:12:4:THEOREM_1:0	timeout		runs/geometry-moretop/214ba6fc6e5fba0b1e48/	240s
 @binding:Examples/division_algebras.ml:327:4:ALTERNATIVE_DIVISION_ALGEBRA_IS_QUADRATIC:0	timeout		runs/geometry-moretop/03d04b61691c3f11785e/	240s
+@binding:Examples/misiurewicz.ml:195:4:LEMMA_3:0	worker_failed		runs/cauchy-descendants-original-context/9c85ab2f13248a1d94ad/	worker received OCaml signal -10
+@binding:Examples/misiurewicz.ml:327:4:LEMMA_4:0	worker_failed		runs/cauchy-descendants-original-context/9c85ab2f13248a1d94ad/	worker received OCaml signal -10
+@binding:Examples/misiurewicz.ml:510:4:LEMMA_5:0	worker_failed		runs/cauchy-descendants-original-context/9c85ab2f13248a1d94ad/	worker received OCaml signal -10
+@binding:Examples/misiurewicz.ml:723:4:LEMMA_6:0	worker_failed		runs/cauchy-descendants-original-context/9c85ab2f13248a1d94ad/	worker received OCaml signal -10
+@binding:Examples/misiurewicz.ml:926:4:THEOREM:0	worker_failed		runs/cauchy-descendants-original-context/9c85ab2f13248a1d94ad/	worker received OCaml signal -10
 @binding:Examples/sylvester_gallai.ml:11:4:SYLVESTER_GALLAI_LEMMA:0	timeout		runs/repair-wave-215-geometry-entries/ed55c94c5132f16e4dd4/	600s
 @binding:Formal_ineqs/arith/arith_num.hl:1111:4:Arith_num.MUL_B0_t:0	source_failed		runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	Unbound value b0_const Hint: Did you mean f_const, is_const, mk_const or t_const?
 @binding:Formal_ineqs/arith/arith_num.hl:1115:4:Arith_num.MUL_t_B0:0	checked	Failure("a parameter preamble belongs to one theorem")	runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	readable-direct

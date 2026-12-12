@@ -340,6 +340,7 @@ Formal_ineqs/trig/exp_log.hl	10	24	15
 Formal_ineqs/taylor/m_taylor.hl	1	21	11
 Examples/sylvester_gallai.ml	3	20	3
 Quaternions/misc.hl	7	20	3
+Examples/misiurewicz.ml	12	14	2
 Formal_ineqs/lib/ssreflect/ssreflect.hl	10	14	4
 Tutorial/Vectors.ml	16	13	4
 Unity/aux_definitions.ml	1	13	5
@@ -428,7 +429,6 @@ Examples/apery.ml	0	0	0
 Examples/inverse_bug_puzzle_miz3.ml	0	0	0
 Examples/kb.ml	0	0	0
 Examples/mangoldt.ml	0	0	0
-Examples/misiurewicz.ml	0	0	0
 Examples/mizar.ml	1	0	0
 Examples/rectypes.ml	0	0	0
 Examples/sos.ml	1	0	0

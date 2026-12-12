@@ -10857,6 +10857,7 @@ Examples/digit_serial_methods.ml	@binding:Examples/digit_serial_methods.ml:200:4
 Examples/machin.ml	@binding:Examples/machin.ml:644:4:MACHIN_1:0	14	6
 Examples/machin.ml	@binding:Examples/machin.ml:646:4:MACHIN_3:0	14	6
 Examples/machin.ml	@binding:Examples/machin.ml:647:4:MACHIN_4:0	14	6
+Examples/misiurewicz.ml	@binding:Examples/misiurewicz.ml:1233:4:STRONG:0	14	2
 Examples/prog.ml	@binding:Examples/prog.ml:281:4:CORRECT_PRESTRENGTH:0	14	5
 Formal_ineqs/lib/ssrbool.hl	@binding:Formal_ineqs/lib/ssrbool.hl:167:4:Ssrbool.wlog_neg:0	14	3
 Formal_ineqs/lib/ssrbool.hl	@binding:Formal_ineqs/lib/ssrbool.hl:377:4:Ssrbool.andbN:0	14	3
@@ -33436,6 +33437,17 @@ Examples/miller_rabin.ml	@binding:Examples/miller_rabin.ml:178:4:MILLER_RABIN_PS
 Examples/miller_rabin.ml	@binding:Examples/miller_rabin.ml:183:4:MILLER_RABIN_PSEUDOPRIME_MOD_1:0	0	0
 Examples/miller_rabin.ml	@binding:Examples/miller_rabin.ml:33:4:NOT_MILLER_RABIN_COMPOSITE:0	0	0
 Examples/miller_rabin.ml	@binding:Examples/miller_rabin.ml:40:4:NOT_MILLER_RABIN_PSEUDOPRIME:0	0	0
+Examples/misiurewicz.ml	@binding:Examples/misiurewicz.ml:101:4:LEMMA_2b:0	0	0
+Examples/misiurewicz.ml	@binding:Examples/misiurewicz.ml:1283:4:COROLLARY:0	0	0
+Examples/misiurewicz.ml	@binding:Examples/misiurewicz.ml:13:4:HAS_COMPLEX_DERIVATIVE_CEXP_COMPOSE:0	0	0
+Examples/misiurewicz.ml	@binding:Examples/misiurewicz.ml:22:4:COMPLEX_DIFFERENTIABLE_CEXP_COMPOSE:0	0	0
+Examples/misiurewicz.ml	@binding:Examples/misiurewicz.ml:27:4:COMPLEX_DERIVATIVE_CEXP_COMPOSE:0	0	0
+Examples/misiurewicz.ml	@binding:Examples/misiurewicz.ml:35:4:COMPLEX_DIFFERENTIABLE_ITER_CEXP:0	0	0
+Examples/misiurewicz.ml	@binding:Examples/misiurewicz.ml:41:4:CONTINUOUS_ITER_CEXP:0	0	0
+Examples/misiurewicz.ml	@binding:Examples/misiurewicz.ml:46:4:HOLOMORPHIC_ON_ITER_CEXP:0	0	0
+Examples/misiurewicz.ml	@binding:Examples/misiurewicz.ml:51:4:CONTINUOUS_ON_ITER_CEXP:0	0	0
+Examples/misiurewicz.ml	@binding:Examples/misiurewicz.ml:59:4:LEMMA_1:0	0	0
+Examples/misiurewicz.ml	@binding:Examples/misiurewicz.ml:83:4:LEMMA_2a:0	0	0
 Examples/mizar.ml	@binding:Examples/mizar.ml:18:12:__miz3_local_912:0	0	0
 Examples/padics.ml	@binding:Examples/padics.ml:1002:4:PNORM_RATIONAL:0	0	0
 Examples/padics.ml	@binding:Examples/padics.ml:1010:4:PNORM_1:0	0	0
