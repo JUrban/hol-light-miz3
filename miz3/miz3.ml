@@ -108,11 +108,20 @@ let rawtoken =
   let undertail = stringof (a "_") ++ possibly simple_ident >> collect in
   let ident = (undertail ||| simple_ident) ++ many undertail >> collect in
   let septok = stringof(some issep) in
-  let stringchar =
-      some (fun i -> i <> "\\" && i <> "\"")
-  ||| (a "\\" ++ some (fun _ -> true) >> fun (_,x) -> "\\"^x) in
-  let string = a "\"" ++ many stringchar ++ ((a "\"" >> K 0) ||| finished) >>
-        (fun ((_,s),_) -> "\""^implode s^"\"") in
+  let string = function
+    | "\""::rest ->
+        let token = Buffer.create 64 in
+        Buffer.add_char token '"';
+        let finish rest = Buffer.add_char token '"'; Buffer.contents token,rest in
+        let rec scan = function
+          | [] -> finish []
+          | "\""::rest -> finish rest
+          | ["\\"] -> raise Noparse
+          | "\\"::escaped::rest ->
+              Buffer.add_char token '\\'; Buffer.add_string token escaped; scan rest
+          | char::rest -> Buffer.add_string token char; scan rest in
+        scan rest
+    | _ -> raise Noparse in
   (string ||| some isbra ||| septok ||| ident ||| a "`");;
 
 let rec whitespace e i =

@@ -99,6 +99,8 @@ To revisit older checked proofs, pass `--refresh-presentations` with the previou
 
 If an exported sequence of intermediate steps fails in the rewritten file, retry its original `--binding` selector with `--prefer-original-tactic`. The exporter checks the original goal and tries the original compound tactic before building its trace. The independent reader checks the full HOL sequent, and the rewritten file still needs its original-context replay. The archive records the preference and keeps those retry receipts separate from the default rendering.
 
+Some compound justifications carry the tactic in a quoted OCaml string. Miz3 reads the quoted token with a buffer and preserves its escape sequences. The native regression includes a quoted token with over 80,000 bytes.
+
 ```sh
 python3 miz3/run_hol_miz3_corpus.py --root . --out /tmp/structured-developments \
   --seed /path/to/hol-light-miz3-checked-corpus.zip --refresh-presentations \

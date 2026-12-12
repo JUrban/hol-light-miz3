@@ -406,6 +406,11 @@ let test_miz3_hol_import () =
        let word = match tok with Ident s | Resword s -> s in
        before ^ word ^ after) long_tokens) <> long_source then
     failwith "long Miz3 source lost tokens or whitespace";
+  let long_tactic_literal = Printf.sprintf "%S"
+    (String.concat "" (List.init 12000 (fun _ -> "A\\\"\n"))) in
+  (match lex2 (long_tactic_literal ^ ";") with
+   | [_,Ident text,_; _,Resword ";",_] when text = long_tactic_literal -> ()
+   | _ -> failwith "long quoted Miz3 tactic lost text or its closing token");
   let ty=mk_vartype "?92037" in
   let reserved=mk_var("set",ty) in
   let both=mk_forall(reserved,mk_eq(reserved,reserved)) in
