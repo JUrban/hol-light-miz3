@@ -1,0 +1,80 @@
+{
+  "checkpoint": "native-186.zip",
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47646",
+  "original_contexts": {
+    "100/pnt.ml": {
+      "archives": [
+        "100-pnt-original-prerequisites-retained-tactics-after-lexer-fix/archives/57d91077c65c465fa293.zip"
+      ],
+      "matched": 89,
+      "original_replay": {
+        "files": {
+          "100/pnt.ml": "65ab80345ee7974c32130de8ad44e012f43a7f18e41ceb3234d988256dc756cd"
+        },
+        "loads": [
+          "100/pnt.ml"
+        ],
+        "original_source_sha256": "6b39b727fd266b764f655e69e57765457b91a14068bf19b33a57ae2155a9bdc7",
+        "shared_needs_in_order": [
+          "Multivariate/cauchy.ml",
+          "Library/pocklington.ml",
+          "Examples/mangoldt.ml"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "proofs": {
+        "@binding:100/pnt.ml:3452:4:SUM_GOESTOZERO_THEOREM:0": {
+          "archive": "100-pnt-original-prerequisites-retained-tactics-after-lexer-fix/archives/57d91077c65c465fa293.zip",
+          "original_sequent_sha256": "2035c5293e1c1d6832d063d1f53b4908c3f1b4f43269eafecdda7af66ea96593",
+          "presentation": "readable-direct",
+          "proof_sha256": "aab06f2df977df88c929e9fac55cff0ab07e48a2af00f1f41c099329e67c0796"
+        },
+        "@binding:100/pnt.ml:808:4:ZETA_MULTIPLE_BOUND:0": {
+          "archive": "100-pnt-original-prerequisites-retained-tactics-after-lexer-fix/archives/57d91077c65c465fa293.zip",
+          "original_sequent_sha256": "470bd323901d649586990d9a6727b4cd0c403dd190681f8e2f845c289b88ccc3",
+          "presentation": "readable-direct",
+          "proof_sha256": "2692441b9d1c78399e9fdfbc628c08635e425acb318f7ce2557a0e090cd34902"
+        }
+      },
+      "selected_outcomes": {
+        "checked": 2
+      }
+    },
+    "Multivariate/gamma.ml": {
+      "archives": [
+        "multivariate-gamma-original-prerequisites-retained-tactics-after-lexer-fix/archives/5e3776f786dc4666b211.zip"
+      ],
+      "matched": 100,
+      "original_replay": {
+        "files": {
+          "Multivariate/gamma.ml": "55ff3218068eeef79430beed06d1e2c7f8edb25388a04eec3d9c00e1c5180a28"
+        },
+        "loads": [
+          "Multivariate/gamma.ml"
+        ],
+        "original_source_sha256": "42a4f209bfe19c3a72e0cd55a0f952ea870067e79a2d859fbc8165a90625a60a",
+        "shared_needs_in_order": [
+          "Multivariate/cauchy.ml"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "proofs": {
+        "@binding:Multivariate/gamma.ml:2102:4:EULER_HAS_INTEGRAL_CGAMMA:0": {
+          "archive": "multivariate-gamma-original-prerequisites-retained-tactics-after-lexer-fix/archives/5e3776f786dc4666b211.zip",
+          "original_sequent_sha256": "e66859d8a7e0e5394fafa2dd1e07bc461eaa2ac6d94691bdcd6c010b843a52c6",
+          "presentation": "readable-direct",
+          "proof_sha256": "f006acd0aed2949eaf64652edf39e7e8e664217241e75053deeb2a42f60e24bd"
+        },
+        "@binding:Multivariate/gamma.ml:92:4:EULER_MASCHERONI_APPROX_32:0": {
+          "archive": "multivariate-gamma-original-prerequisites-retained-tactics-after-lexer-fix/archives/5e3776f786dc4666b211.zip",
+          "original_sequent_sha256": "32710abc3e2a5a89eefd6e11f45bfd7276d4b511023aa44753baa5be948f6d90",
+          "presentation": "readable-direct",
+          "proof_sha256": "c6ecbf4c7452d0d5a68170881780d6d0d9d313b58c599d74b591d6390f377920"
+        }
+      },
+      "selected_outcomes": {
+        "checked": 2
+      }
+    }
+  }
+}
