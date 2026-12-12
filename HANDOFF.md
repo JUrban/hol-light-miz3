@@ -4,6 +4,8 @@ Start here on the new machine. The checked tree is for reading the exported proo
 
 ## Migration checkpoint
 
+Checkpoint part `native-086.zip` preserves 94 additional Cauchy proofs and 3 additional measure proofs independently checked in their original contexts.
+
 Checkpoint part `native-085.zip` preserves three additional homology proofs whose repaired Miz3 text matched the original sequents. The same part records the pinned `Cadical/make.ml` loading all four original support files and returning with an empty source binding inventory.
 
 Checkpoint parts `native-083.zip` and `native-084.zip` preserve the first 90 independently checked Cauchy proofs and their original sequents. Part `native-084.zip` also retains the first three of twelve measure retries from their saved original context, including one newly checked proof. The rewritten files still need their whole-file checks.
