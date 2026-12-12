@@ -32,7 +32,7 @@ def archive_index(index, source, releases, output):
         with ZipFile(artifact) as archive:
             if json.loads(archive.read("summary.json")) != json.loads((folder / "summary.json").read_text()):
                 raise ValueError(f"published archive uses a different checker edition at {folder}")
-        publications[str(folder.resolve())] = publication
+        publications[str(folder.resolve())] = dict(publication, checker_archive=artifact.name)
     published = set()
     for i, edition in enumerate(summary["editions"]):
         folder = edition.pop("edition")
@@ -50,7 +50,8 @@ def archive_index(index, source, releases, output):
         "# HOL Light Megalodon sketch coverage\n\n"
         "`ledger.jsonl` maps every checked source position to its best available result and retains "
         "the other source and translation attempts. `selected_edition` is an index in `summary.json` "
-        "under `editions`. Published editions link to the exact sketch ZIP and checker receipts.\n\n"
+        "under `editions`. The `checker_archive` entry selects the exact sketch ZIP from a release. "
+        "Each accepted row identifies its checker receipt inside that archive.\n\n"
         "The [checked Miz3 source edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47317) "
         "provides the original sequent and source proof bytes. The "
         "[exporter instructions](https://github.com/JUrban/hol-light-miz3/blob/"
