@@ -286,9 +286,10 @@ module Miz3_binding_log = struct
     | Pexp_let(_,_,body) | Pexp_constraint(body,_) -> initializer_result body
     | _ -> expr
 
-  let returns_type_definition expr =
+  let returns_definition_with_witness expr =
     match Miz3_source_expression.call (initializer_result expr) [] with
     | ("new_type_definition" | "new_basic_type_definition"),[_;_;_] -> true
+    | "new_specification",[_;_] -> true
     | _ -> false
 
   let returns_composed_conversion expr =
@@ -331,7 +332,7 @@ module Miz3_binding_log = struct
                         let value b =
                           let expr = b.pvb_expr in
                           let automatic () = Miz3_source_expression.returns_function expr ||
-                            returns_type_definition expr ||
+                            returns_definition_with_witness expr ||
                             returns_composed_conversion expr ||
                             Hashtbl.mem (Lazy.force inferred_functions) expr.pexp_loc in
                           Miz3_source_expression.initial_local_proofs ?terminal (at automatic) b in

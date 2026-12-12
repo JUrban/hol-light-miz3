@@ -544,7 +544,10 @@ let test_miz3_hol_import () =
        (fun _ -> Miz3_binding_log.returns_composed_conversion)) ||
      not (inspect_initializer
        "let test = let witness = prove (`?x:bool. x`, MESON_TAC[]) in new_type_definition \"review_type\" (\"review_make\",\"review_dest\") witness;;"
-       (fun _ -> Miz3_binding_log.returns_type_definition)) then
+       (fun _ -> Miz3_binding_log.returns_definition_with_witness)) ||
+     not (inspect_initializer
+       "let test = let witness = prove (`?x:bool. x`, MESON_TAC[]) in new_specification [\"review_witness\"] (REWRITE_RULE [] witness);;"
+       (fun _ -> Miz3_binding_log.returns_definition_with_witness)) then
     failwith "incorrect eager local proof initializer classification";
   let initial = Miz3_parse_scope.snapshot () in
   install_parser ("miz3_scope_regression",(fun _ -> raise Noparse));
