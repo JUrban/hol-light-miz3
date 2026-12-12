@@ -206,11 +206,24 @@ def phrase_replay(root, profile, spans):
     recorded = profile.get('ordinary_source_prefixes', {})
     if not recorded:
         return {}, []
+    driver, = profile['roots']
+    sys.path.insert(0, str(HERE.parent / 'miz3'))
+    from run_hol_miz3 import phrase_prefixes, source_window
+    if len(recorded) == 1 and (window := recorded[driver].get('original_window')):
+        path = PurePosixPath(driver)
+        if path.is_absolute() or '..' in path.parts:
+            raise ValueError(f'Invalid archived source path {driver}')
+        receipt = recorded[driver]
+        original = (root / driver).read_bytes()
+        data = source_window(original, *window)
+        if (len(data) != receipt['bytes'] or sha256(original).hexdigest() != receipt['original_sha256'] or
+                sha256(data).hexdigest() != receipt['prefix_sha256']):
+            raise ValueError(f'The checkout differs from the original source window in {driver}')
+        return {driver: data}, ['--source-window', *map(str, window)]
     if not spans.is_file():
         raise ValueError('The archived source prefix requires its original parser offsets')
     through = profile['through_binding']
     target = through.split(':')[1]
-    driver, = profile['roots']
     prefixes = {}
     for file, receipt in recorded.items():
         path = PurePosixPath(file)
@@ -233,8 +246,6 @@ def phrase_replay(root, profile, spans):
     if set(route) != prefixes.keys():
         raise ValueError('The archived driver prefixes name files outside the original load route')
     via = route[1:-1]
-    sys.path.insert(0, str(HERE.parent / 'miz3'))
-    from run_hol_miz3 import phrase_prefixes
     if phrase_prefixes(root, driver, through, spans, via=via) != prefixes:
         raise ValueError('The original parser offsets give different source prefixes')
     flags = ['--through-binding', through, '--spans', str(spans)]

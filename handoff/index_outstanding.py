@@ -37,9 +37,14 @@ def corpus_binding_flags(profile, selector, loaded_files=()):
     prefixes = profile.get('ordinary_source_prefixes', {})
     through = (profile.get('through_binding') or '').split(':')
     target = through[1] if len(through) == 6 and through[0] == '@binding' else None
-    if prefixes and (len(roots) != 1 or roots[0] not in prefixes or target not in prefixes or
-                     any('original_window' in receipt for receipt in prefixes.values())):
-        return None
+    if prefixes:
+        if len(roots) != 1 or roots[0] not in prefixes:
+            return None
+        if 'original_window' in prefixes[roots[0]]:
+            if len(prefixes) != 1 or profile.get('through_binding') or source != roots[0]:
+                return None
+        elif target not in prefixes or any('original_window' in receipt for receipt in prefixes.values()):
+            return None
     if source not in roots and source != target and not any(source.startswith(d + '/') for d in directories):
         directory = PurePosixPath(source).parent.as_posix()
         if source not in loaded_files or directory == '.':
@@ -219,7 +224,7 @@ def cases(archive, state=None):
                     if failure['producer'] == 'timeout' and detail.endswith('s') and detail[:-1].isdecimal():
                         argv.extend(('--seconds', detail[:-1]))
                     record['corpus_replay'] = dict(run=run, argv=argv)
-                    if record['contexts']['profile.json'].get('ordinary_source_prefixes'):
+                    if record['contexts']['profile.json'].get('through_binding'):
                         record['corpus_replay']['required_state_members'] = ['work/spans.tsv']
         yield record
 
