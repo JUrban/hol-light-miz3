@@ -45182,6 +45182,7 @@ Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebr
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:638:4:GEOMALG_GRADE:0	x	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:643:4:GRADE_ADD_GEOMALG:0	x	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:649:4:GRADE_CMUL_GEOMALG:0	x	1
+Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:64:14:__miz3_local_3289:0	mbasis	117
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:662:4:SYMDIFF_EMPTY:0	s	6
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:666:4:SYMDIFF_COMM:0	s	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:670:4:SYMDIFF_SUBSET:0	s	1

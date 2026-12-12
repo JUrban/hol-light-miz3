@@ -447,6 +447,7 @@ complexity	876
 outerga	876
 matrix_vector_mul	875
 frc	871
+mbasis	867
 Pos	866
 D1	865
 mvbasis	864
@@ -502,7 +503,6 @@ x0	757
 r0	756
 divstep_f	752
 L	750
-mbasis	750
 LIST_UNION	749
 group_inv	741
 quotient_ring	741

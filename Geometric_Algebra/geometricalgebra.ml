@@ -61,28 +61,149 @@ let G_P_Q_R_WITH_G_N = prove
      e i * e i = if 1 <= i /\ i <= p then mbasis {}
                  else if p + 1 <= i /\ i <= p + q then -- mbasis {}
                  else vec 0`,
-  let lemma = prove
+  let lemma = Miz3_inline.prove
    (`!i. 2 < i /\ i<= dimindex(:N) ==>
      (mbasis {i-2} * mbasis {i-1} * (mbasis {i}:real^(N)multivector)) * (mbasis {i-2} * mbasis {i-1} * mbasis {i}) = --mbasis {}`,
-    REPEAT STRIP_TAC THEN
-    GEN_REWRITE_TAC (LAND_CONV o RAND_CONV o ONCE_DEPTH_CONV)[GEOM_MBASIS_SKEWSYM] THEN
-    ASM_SIMP_TAC[ARITH_RULE `2 < i ==> ~(i - 1 = i)`] THEN
-    REWRITE_TAC[GEOM_RNEG] THEN AP_TERM_TAC THEN
-    GEN_REWRITE_TAC (LAND_CONV o RAND_CONV o ONCE_DEPTH_CONV)[GEOM_ASSOC] THEN
-    GEN_REWRITE_TAC (LAND_CONV o RAND_CONV o ONCE_DEPTH_CONV)[GEOM_MBASIS_SKEWSYM] THEN
-    ASM_SIMP_TAC[ARITH_RULE `2 < i ==> ~(i - 2 = i)`] THEN
-    REWRITE_TAC[GEOM_LNEG; GEOM_RNEG; GSYM GEOM_ASSOC] THEN
-    GEN_REWRITE_TAC (LAND_CONV o RAND_CONV o RAND_CONV o RAND_CONV o ONCE_DEPTH_CONV)[GEOM_ASSOC] THEN
-    ASM_REWRITE_TAC[IN_NUMSEG; GEOM_MBASIS_REFL] THEN
-    ASM_SIMP_TAC[ARITH_RULE `2 < i ==> 1 <= i`; GEOM_MBASIS_LID] THEN
-    ONCE_REWRITE_TAC[GEOM_MBASIS_SKEWSYM]  THEN
-    ASM_SIMP_TAC[ARITH_RULE `2 < i ==> ~(i - 2 = i - 1)`] THEN
-    REWRITE_TAC[GEOM_RNEG; VECTOR_NEG_NEG] THEN
-    GEN_REWRITE_TAC (LAND_CONV o RAND_CONV o ONCE_DEPTH_CONV)[GEOM_ASSOC] THEN
-    REWRITE_TAC[GEOM_MBASIS_REFL; IN_NUMSEG] THEN
-    ASM_SIMP_TAC[ARITH_RULE `2 < i /\ i <= dimindex (:N) ==> 1 <= i - 1 /\ i - 1 <= dimindex (:N)`] THEN
-    REWRITE_TAC[GEOM_MBASIS_LID; GEOM_MBASIS_REFL; IN_NUMSEG] THEN
-    ASM_SIMP_TAC[ARITH_RULE `2 < i /\ i <= dimindex (:N) ==> 1 <= i - 2 /\ i - 2 <= dimindex (:N)`]) in
+    ("@binding:Geometric_Algebra/geometricalgebra.ml:64:14:__miz3_local_3289:0", {miz|!i. (2 < i /\ i <= dimindex (:N)
+==> ((mbasis :(num->bool)->real^(N)multivector) {i - 2} *
+     (mbasis :(num->bool)->real^(N)multivector) {i - 1} *
+     (mbasis :(num->bool)->real^(N)multivector) {i}) *
+    (mbasis :(num->bool)->real^(N)multivector) {i - 2} *
+    (mbasis :(num->bool)->real^(N)multivector) {i - 1} *
+    (mbasis :(num->bool)->real^(N)multivector) {i} =
+    --(mbasis :(num->bool)->real^(N)multivector) {})
+proof
+  let i be num;
+  assume 2 < i /\ i <= dimindex (:N) [hyp];
+  (if 1 <= i - 2 /\ i - 2 <= dimindex (:N)
+   then (mbasis :(num->bool)->real^(N)multivector) {}
+   else vec 0) =
+  (mbasis :(num->bool)->real^(N)multivector) {} [sufficient18] by ASM_SIMP_TAC
+    [ARITH_RULE
+       `2 < i /\ i <= dimindex (:N) ==> 1 <= i - 2 /\ i - 2 <= dimindex (:N)`], hyp;
+  (mbasis :(num->bool)->real^(N)multivector) {i - 2} *
+  (mbasis :(num->bool)->real^(N)multivector) {} *
+  (mbasis :(num->bool)->real^(N)multivector) {i - 2} =
+  (mbasis :(num->bool)->real^(N)multivector) {} [sufficient17] by REWRITE_TAC [GEOM_MBASIS_LID; GEOM_MBASIS_REFL; IN_NUMSEG], sufficient18;
+  (mbasis :(num->bool)->real^(N)multivector) {i - 2} *
+  (if 1 <= i - 1 /\ i - 1 <= dimindex (:N)
+   then (mbasis :(num->bool)->real^(N)multivector) {}
+   else vec 0) *
+  (mbasis :(num->bool)->real^(N)multivector) {i - 2} =
+  (mbasis :(num->bool)->real^(N)multivector) {} [sufficient16] by ASM_SIMP_TAC
+    [ARITH_RULE
+       `2 < i /\ i <= dimindex (:N) ==> 1 <= i - 1 /\ i - 1 <= dimindex (:N)`], hyp, sufficient17;
+  (mbasis :(num->bool)->real^(N)multivector) {i - 2} *
+  ((mbasis :(num->bool)->real^(N)multivector) {i - 1} *
+   (mbasis :(num->bool)->real^(N)multivector) {i - 1}) *
+  (mbasis :(num->bool)->real^(N)multivector) {i - 2} =
+  (mbasis :(num->bool)->real^(N)multivector) {} [sufficient15] by REWRITE_TAC [GEOM_MBASIS_REFL; IN_NUMSEG], sufficient16;
+  (mbasis :(num->bool)->real^(N)multivector) {i - 2} *
+  (mbasis :(num->bool)->real^(N)multivector) {i - 1} *
+  (mbasis :(num->bool)->real^(N)multivector) {i - 1} *
+  (mbasis :(num->bool)->real^(N)multivector) {i - 2} =
+  (mbasis :(num->bool)->real^(N)multivector) {} [sufficient14] by GEN_REWRITE_TAC ((o) ((o) LAND_CONV RAND_CONV) ONCE_DEPTH_CONV) [GEOM_ASSOC], hyp, sufficient15;
+  --((mbasis :(num->bool)->real^(N)multivector) {i - 2} *
+     (mbasis :(num->bool)->real^(N)multivector) {i - 1} *
+     --((mbasis :(num->bool)->real^(N)multivector) {i - 1} *
+        (mbasis :(num->bool)->real^(N)multivector) {i - 2})) =
+  (mbasis :(num->bool)->real^(N)multivector) {} [sufficient13] by REWRITE_TAC [GEOM_RNEG; VECTOR_NEG_NEG], sufficient14;
+  --((mbasis :(num->bool)->real^(N)multivector) {i - 2} *
+     (mbasis :(num->bool)->real^(N)multivector) {i - 1} *
+     (if i - 2 = i - 1
+      then (mbasis :(num->bool)->real^(N)multivector) {i - 1} *
+           (mbasis :(num->bool)->real^(N)multivector) {i - 2}
+      else --((mbasis :(num->bool)->real^(N)multivector) {i - 1} *
+              (mbasis :(num->bool)->real^(N)multivector) {i - 2}))) =
+  (mbasis :(num->bool)->real^(N)multivector) {} [sufficient12] by ASM_SIMP_TAC [ARITH_RULE `2 < i ==> ~(i - 2 = i - 1)`], hyp, sufficient13;
+  --((mbasis :(num->bool)->real^(N)multivector) {i - 2} *
+     (mbasis :(num->bool)->real^(N)multivector) {i - 1} *
+     (mbasis :(num->bool)->real^(N)multivector) {i - 2} *
+     (mbasis :(num->bool)->real^(N)multivector) {i - 1}) =
+  (mbasis :(num->bool)->real^(N)multivector) {} [sufficient11] by ONCE_REWRITE_TAC [GEOM_MBASIS_SKEWSYM], sufficient12;
+  --((mbasis :(num->bool)->real^(N)multivector) {i - 2} *
+     (mbasis :(num->bool)->real^(N)multivector) {i - 1} *
+     (if 1 <= i
+      then (mbasis :(num->bool)->real^(N)multivector) {}
+      else vec 0) *
+     (mbasis :(num->bool)->real^(N)multivector) {i - 2} *
+     (mbasis :(num->bool)->real^(N)multivector) {i - 1}) =
+  (mbasis :(num->bool)->real^(N)multivector) {} [sufficient10] by ASM_SIMP_TAC [ARITH_RULE `2 < i ==> 1 <= i`; GEOM_MBASIS_LID], hyp, sufficient11;
+  --((mbasis :(num->bool)->real^(N)multivector) {i - 2} *
+     (mbasis :(num->bool)->real^(N)multivector) {i - 1} *
+     ((mbasis :(num->bool)->real^(N)multivector) {i} *
+      (mbasis :(num->bool)->real^(N)multivector) {i}) *
+     (mbasis :(num->bool)->real^(N)multivector) {i - 2} *
+     (mbasis :(num->bool)->real^(N)multivector) {i - 1}) =
+  (mbasis :(num->bool)->real^(N)multivector) {} [sufficient9] by ASM_REWRITE_TAC [IN_NUMSEG; GEOM_MBASIS_REFL], hyp, sufficient10;
+  --((mbasis :(num->bool)->real^(N)multivector) {i - 2} *
+     (mbasis :(num->bool)->real^(N)multivector) {i - 1} *
+     (mbasis :(num->bool)->real^(N)multivector) {i} *
+     (mbasis :(num->bool)->real^(N)multivector) {i} *
+     (mbasis :(num->bool)->real^(N)multivector) {i - 2} *
+     (mbasis :(num->bool)->real^(N)multivector) {i - 1}) =
+  (mbasis :(num->bool)->real^(N)multivector) {} [sufficient8] by GEN_REWRITE_TAC
+    ((o) ((o) ((o) ((o) LAND_CONV RAND_CONV) RAND_CONV) RAND_CONV)
+       ONCE_DEPTH_CONV) [GEOM_ASSOC], hyp, sufficient9;
+  ((mbasis :(num->bool)->real^(N)multivector) {i - 2} *
+   (mbasis :(num->bool)->real^(N)multivector) {i - 1} *
+   (mbasis :(num->bool)->real^(N)multivector) {i}) *
+  --((mbasis :(num->bool)->real^(N)multivector) {i} *
+     (mbasis :(num->bool)->real^(N)multivector) {i - 2}) *
+  (mbasis :(num->bool)->real^(N)multivector) {i - 1} =
+  (mbasis :(num->bool)->real^(N)multivector) {} [sufficient7] by REWRITE_TAC [GEOM_LNEG; GEOM_RNEG; GSYM GEOM_ASSOC], sufficient8;
+  ((mbasis :(num->bool)->real^(N)multivector) {i - 2} *
+   (mbasis :(num->bool)->real^(N)multivector) {i - 1} *
+   (mbasis :(num->bool)->real^(N)multivector) {i}) *
+  (if i - 2 = i
+   then (mbasis :(num->bool)->real^(N)multivector) {i} *
+        (mbasis :(num->bool)->real^(N)multivector) {i - 2}
+   else --((mbasis :(num->bool)->real^(N)multivector) {i} *
+           (mbasis :(num->bool)->real^(N)multivector) {i - 2})) *
+  (mbasis :(num->bool)->real^(N)multivector) {i - 1} =
+  (mbasis :(num->bool)->real^(N)multivector) {} [sufficient6] by ASM_SIMP_TAC [ARITH_RULE `2 < i ==> ~(i - 2 = i)`], hyp, sufficient7;
+  ((mbasis :(num->bool)->real^(N)multivector) {i - 2} *
+   (mbasis :(num->bool)->real^(N)multivector) {i - 1} *
+   (mbasis :(num->bool)->real^(N)multivector) {i}) *
+  ((mbasis :(num->bool)->real^(N)multivector) {i - 2} *
+   (mbasis :(num->bool)->real^(N)multivector) {i}) *
+  (mbasis :(num->bool)->real^(N)multivector) {i - 1} =
+  (mbasis :(num->bool)->real^(N)multivector) {} [sufficient5] by GEN_REWRITE_TAC ((o) ((o) LAND_CONV RAND_CONV) ONCE_DEPTH_CONV)
+    [GEOM_MBASIS_SKEWSYM], hyp, sufficient6;
+  ((mbasis :(num->bool)->real^(N)multivector) {i - 2} *
+   (mbasis :(num->bool)->real^(N)multivector) {i - 1} *
+   (mbasis :(num->bool)->real^(N)multivector) {i}) *
+  (mbasis :(num->bool)->real^(N)multivector) {i - 2} *
+  (mbasis :(num->bool)->real^(N)multivector) {i} *
+  (mbasis :(num->bool)->real^(N)multivector) {i - 1} =
+  (mbasis :(num->bool)->real^(N)multivector) {} [sufficient4] by GEN_REWRITE_TAC ((o) ((o) LAND_CONV RAND_CONV) ONCE_DEPTH_CONV) [GEOM_ASSOC], hyp, sufficient5;
+  --(((mbasis :(num->bool)->real^(N)multivector) {i - 2} *
+      (mbasis :(num->bool)->real^(N)multivector) {i - 1} *
+      (mbasis :(num->bool)->real^(N)multivector) {i}) *
+     (mbasis :(num->bool)->real^(N)multivector) {i - 2} *
+     (mbasis :(num->bool)->real^(N)multivector) {i} *
+     (mbasis :(num->bool)->real^(N)multivector) {i - 1}) =
+  --(mbasis :(num->bool)->real^(N)multivector) {} [sufficient3] by AP_TERM_TAC, sufficient4;
+  ((mbasis :(num->bool)->real^(N)multivector) {i - 2} *
+   (mbasis :(num->bool)->real^(N)multivector) {i - 1} *
+   (mbasis :(num->bool)->real^(N)multivector) {i}) *
+  (mbasis :(num->bool)->real^(N)multivector) {i - 2} *
+  --((mbasis :(num->bool)->real^(N)multivector) {i} *
+     (mbasis :(num->bool)->real^(N)multivector) {i - 1}) =
+  --(mbasis :(num->bool)->real^(N)multivector) {} [sufficient2] by REWRITE_TAC [GEOM_RNEG], sufficient3;
+  ((mbasis :(num->bool)->real^(N)multivector) {i - 2} *
+   (mbasis :(num->bool)->real^(N)multivector) {i - 1} *
+   (mbasis :(num->bool)->real^(N)multivector) {i}) *
+  (mbasis :(num->bool)->real^(N)multivector) {i - 2} *
+  (if i - 1 = i
+   then (mbasis :(num->bool)->real^(N)multivector) {i} *
+        (mbasis :(num->bool)->real^(N)multivector) {i - 1}
+   else --((mbasis :(num->bool)->real^(N)multivector) {i} *
+           (mbasis :(num->bool)->real^(N)multivector) {i - 1})) =
+  --(mbasis :(num->bool)->real^(N)multivector) {} [sufficient] by ASM_SIMP_TAC [ARITH_RULE `2 < i ==> ~(i - 1 = i)`], hyp, sufficient2;
+qed by GEN_REWRITE_TAC ((o) ((o) LAND_CONV RAND_CONV) ONCE_DEPTH_CONV)
+  [GEOM_MBASIS_SKEWSYM], hyp, sufficient;
+|miz})) in
   REPEAT STRIP_TAC THEN COND_CASES_TAC THENL
    [ASM_REWRITE_TAC[GEOM_MBASIS_REFL; IN_NUMSEG] THEN ASM_ARITH_TAC; ALL_TAC] THEN
   COND_CASES_TAC THENL

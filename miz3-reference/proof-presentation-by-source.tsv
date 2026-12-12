@@ -215,7 +215,7 @@ GL/gl.ml	140	4	3	34	138	19361
 GL/k4lr.ml	130	41	9	282	230	7683
 GL/misc.ml	24	17	10	80	763	25343
 GL/modal.ml	20	14	4	100	1822	67346
-Geometric_Algebra/geometricalgebra.ml	219	19	17	391	312	154418
+Geometric_Algebra/geometricalgebra.ml	220	19	17	391	312	154418
 Geometric_Algebra/quaternions.ml	41	1	1	35	180	20156
 IEEE/common.hl	23	14	10	287	2556	44849
 IEEE/fixed.hl	1	0	0	0	117	117

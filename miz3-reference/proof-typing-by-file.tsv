@@ -28,7 +28,7 @@ Multivariate/determinants.ml	321	42552	165
 Library/primitive.ml	57	40733	114
 Autoformalization/fifteen_theorem.ml	961	36869	65
 Logic/skolem.ml	31	34434	131
-Geometric_Algebra/geometricalgebra.ml	219	34315	125
+Geometric_Algebra/geometricalgebra.ml	220	34432	125
 Arithmetic/godel.ml	44	33024	121
 100/bertrand.ml	87	32697	68
 Logic/positive.ml	53	32264	150
