@@ -133,18 +133,19 @@ let rec whitespace e i =
 let lex1 =
   let reserve1 n =
     if mem n mizar_words || is_reserved_word n then Resword n else Ident n in
-  let rec tokens i =
-    try (many (whitespace false) ++ rawtoken ++ whitespace true
-        ++ tokens >>
-      fun (((x,y),z),w) -> (implode x,reserve1 y,z)::w) i
-    with Noparse -> [],i in
-  fun l ->
-    let (toks,rst) = tokens l in
-    let rst',rst'' = many (whitespace false) rst in
-    if rst'' <> [] then failwith "lex1" else
-    if toks = [] then toks else
-    let (x,y,z) = last toks in
-    butlast toks@[x,y,z^implode rst'];;
+  let token = many (whitespace false) ++ rawtoken ++ whitespace true >>
+    fun ((before,tok),after) -> implode before,reserve1 tok,after in
+  let rec tokens reversed input =
+    match (try Some(token input) with Noparse -> None) with
+    | Some(tok,rest) -> tokens (tok::reversed) rest
+    | None ->
+        let trailing,rest = many (whitespace false) input in
+        if rest <> [] then failwith "lex1";
+        match reversed with
+        | [] -> []
+        | (before,tok,after)::earlier ->
+            List.rev ((before,tok,after^implode trailing)::earlier) in
+  tokens [];;
 
 let lex2 = lex1 o explode;;
 
@@ -190,19 +191,20 @@ let lex2 s =
     | (x,Resword w,y)::rest when mem w mizar_words ->
         declaration ((x,Ident w,y)::names) rest
     | _ -> None in
-  let rec mark toks = match unreserve toks with
+  let rec mark reversed toks = match unreserve toks with
     | ((_,Ident "parameter",_) as tok)::rest ->
         (match declaration [] rest with
-         | Some(names,be,more) -> tok::(names @ (be::mark more))
-         | None -> tok::mark rest)
+         | Some(names,be,more) -> mark (be::List.rev_append names (tok::reversed)) more
+         | None -> mark (tok::reversed) rest)
     | (x,Resword w,y)::((_,(Ident ":" | Resword ":" | Ident ":?" | Resword ":?"),_)::_ as rest)
-        when mem w mizar_words -> (x,Ident w,y)::mark rest
+        when mem w mizar_words -> mark ((x,Ident w,y)::reversed) rest
     | ((x,Resword "let",y) as tok)::rest ->
         (match declaration [] rest with
-         | Some(names,be,more) -> tok::(names @ (be::mark more))
-         | None -> (x,Ident "let",y)::mark rest)
-    | tok::rest -> tok::mark rest | [] -> [] in
-  mark (lex1 (explode s));;
+         | Some(names,be,more) -> mark (be::List.rev_append names (tok::reversed)) more
+         | None -> mark ((x,Ident "let",y)::reversed) rest)
+    | tok::rest -> mark (tok::reversed) rest
+    | [] -> List.rev reversed in
+  mark [] (lex1 (explode s));;
 
 let rec cut_to b n c l toks =
   match toks with

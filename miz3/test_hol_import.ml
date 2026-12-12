@@ -373,6 +373,14 @@ let test_miz3_hol_import () =
     (thm_of_string (declaration ^ "thus (be) = (be) by REFL_TAC;"));
   exact "parenthesized keyword in a Miz3 parameter" (REFL keyword)
     (thm_of_string "parameter (be) be num; (be) = (be) by REFL_TAC;");
+  let long_source = String.concat "" (List.init 12000 (fun _ ->
+    "  let (be) be num;  :: variable declaration\n")) in
+  let long_tokens = lex2 long_source in
+  if List.length long_tokens <> 84000 ||
+     String.concat "" (List.map (fun (before,tok,after) ->
+       let word = match tok with Ident s | Resword s -> s in
+       before ^ word ^ after) long_tokens) <> long_source then
+    failwith "long Miz3 source lost tokens or whitespace";
   let ty=mk_vartype "?92037" in
   let reserved=mk_var("set",ty) in
   let both=mk_forall(reserved,mk_eq(reserved,reserved)) in
