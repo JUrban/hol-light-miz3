@@ -107,7 +107,6 @@ Examples/schnirelmann.ml	32	7297	61
 100/euler.ml	22	7080	69
 Logic/trs.ml	8	6941	30
 Complex/quelim.ml	31	6841	62
-Formal_ineqs/lib/ssrnat.hl	294	6792	36
 100/lhopital.ml	3	6731	30
 Formal_ineqs/trig/cos_eval.hl	51	6646	48
 Library/poly.ml	118	6556	83
@@ -329,7 +328,7 @@ Formal_ineqs/trig/exp_eval.hl	9	154	9
 calc_int.ml	24	152	15
 Examples/solovay.ml	19	147	20
 IEEE/ieee_thms.hl	32	132	22
-EC/montgomery.ml	15	122	4
+EC/montgomery.ml	16	124	4
 Tutorial/Changing_proof_style.ml	1	121	4
 UnitTests/basic_tests.ml	9	114	12
 Library/rabin_test.ml	17	110	13
@@ -385,6 +384,7 @@ Unity/aux_definitions.ml	1	13	5
 Minisat/sat_tools.ml	3	12	3
 Rqe/basic.ml	2	12	3
 Unity/mk_gen_induct.ml	1	12	3
+Formal_ineqs/lib/ssrnat.hl	294	11	2
 Formal_ineqs/list/list_float.hl	8	11	8
 100/isosceles.ml	9	10	1
 thecops.ml	3	9	4

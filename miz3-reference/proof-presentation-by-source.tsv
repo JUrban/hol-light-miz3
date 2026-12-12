@@ -112,7 +112,7 @@ EC/formulary_projective.ml	5	2	2	18	6254	28492
 EC/formulary_xzprojective.ml	2	1	1	27	7078	79372
 EC/jacobian.ml	25	3	3	124	1419	262428
 EC/misc.ml	9	2	2	43	2296	38321
-EC/montgomery.ml	15	3	3	46	2523	37022
+EC/montgomery.ml	16	3	3	46	2195	37022
 EC/montwe.ml	12	2	2	35	4099	79489
 EC/nistp192.ml	15	1	0	4	385	14843
 EC/nistp224.ml	15	1	0	4	385	15715
@@ -184,7 +184,7 @@ Formal_ineqs/lib/ipow.hl	58	0	0	0	539	2521
 Formal_ineqs/lib/ssrbool.hl	113	3	3	12	362	2761
 Formal_ineqs/lib/ssreflect/ssreflect.hl	10	0	0	0	95	953
 Formal_ineqs/lib/ssrfun.hl	56	11	8	72	260	8036
-Formal_ineqs/lib/ssrnat.hl	294	55	35	502	542	41416
+Formal_ineqs/lib/ssrnat.hl	294	40	34	414	542	28693
 Formal_ineqs/list/list_conversions.hl	30	1	1	4	114	1723
 Formal_ineqs/list/list_float.hl	8	0	0	0	155	780
 Formal_ineqs/list/more_list.hl	14	0	0	0	394	6263

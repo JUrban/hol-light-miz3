@@ -136,7 +136,7 @@ EC/formulary_xzprojective.ml	2	0	2	0	0	0	0	0
 EC/jacobian.ml	25	1	24	0	0	0	0	0
 EC/make.ml	0	0	0	0	0	0	0	0
 EC/misc.ml	9	0	9	0	0	0	0	0
-EC/montgomery.ml	15	0	15	0	0	0	0	0
+EC/montgomery.ml	16	1	15	0	0	0	0	0
 EC/montwe.ml	12	0	12	0	0	0	0	0
 EC/nistp192.ml	15	0	15	0	0	0	0	0
 EC/nistp224.ml	15	0	15	0	0	0	0	0
@@ -235,7 +235,7 @@ Formal_ineqs/lib/ssrbool.hl	113	113	0	0	0	0	0	0
 Formal_ineqs/lib/ssreflect/sections.hl	0	0	0	0	0	0	0	0
 Formal_ineqs/lib/ssreflect/ssreflect.hl	10	0	0	0	0	0	10	0
 Formal_ineqs/lib/ssrfun.hl	56	0	0	0	0	0	56	0
-Formal_ineqs/lib/ssrnat.hl	294	0	0	0	0	0	294	0
+Formal_ineqs/lib/ssrnat.hl	294	293	0	0	0	0	1	0
 Formal_ineqs/list/list_conversions.hl	30	0	0	0	0	0	30	0
 Formal_ineqs/list/list_float.hl	8	0	8	0	0	0	0	0
 Formal_ineqs/list/more_list.hl	14	0	0	0	0	0	14	0

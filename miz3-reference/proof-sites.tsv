@@ -7621,8 +7621,8 @@ EC/montgomery.ml	8662	9021	MONTGOMERY_CURVE_NEG	checked call	@binding:EC/montgom
 EC/montgomery.ml	9052	10048	MONTGOMERY_CURVE_ADD	checked call	@binding:EC/montgomery.ml:198:4:MONTGOMERY_CURVE_ADD:0	325cdd13139f79d95a921c1815d7bbe60409b00d42bca2a9f014c284e95dc60d
 EC/montgomery.ml	10078	10870	MONTGOMERY_ADD_LNEG	checked call	@binding:EC/montgomery.ml:219:4:MONTGOMERY_ADD_LNEG:0	160e09afbbc649318b67963b416f05e4b1a019b124efeed5767a7a34afef4208
 EC/montgomery.ml	10899	11732	MONTGOMERY_ADD_SYM	checked call	@binding:EC/montgomery.ml:237:4:MONTGOMERY_ADD_SYM:0	567d0fddaa62e3829f80eb2207e73a49d5fbe506c4877c971233a78d865866bb
-EC/montgomery.ml	11763	14791	MONTGOMERY_ADD_ASSOC	original call retained		d7007e98f40720198dfe2b3408f90d1ac2a7f27d45b70c59c60a38f22d479f51
-EC/montgomery.ml	12189	12727	MONTGOMERY_ADD_ASSOC/assoclemma	original call retained		ecee8caf24ce04f408ca9afe016875145653299474e03eab966264ca82974cf9
+EC/montgomery.ml	11763	14791	MONTGOMERY_ADD_ASSOC	overlaps a checked replacement	@binding:EC/montgomery.ml:267:19:__miz3_local_12189:0	d7007e98f40720198dfe2b3408f90d1ac2a7f27d45b70c59c60a38f22d479f51
+EC/montgomery.ml	12189	12727	MONTGOMERY_ADD_ASSOC/assoclemma	checked call	@binding:EC/montgomery.ml:267:19:__miz3_local_12189:0	ecee8caf24ce04f408ca9afe016875145653299474e03eab966264ca82974cf9
 EC/montgomery.ml	14818	16064	MONTGOMERY_GROUP	checked call	@binding:EC/montgomery.ml:321:4:MONTGOMERY_GROUP:0	f6a8784259d2bdb884f6c20cbe9f26eb660635157d1763d20d08efedcae83a9b
 EC/montgomery.ml	16099	16430	ABELIAN_MONTGOMERY_GROUP	checked call	@binding:EC/montgomery.ml:347:4:ABELIAN_MONTGOMERY_GROUP:0	7a5c6b2493568848e9f43e0dc79d8ee0f7d8a05ae4b389a8ac722bbb8816dab1
 EC/montgomery.ml	16469	16989	GROUP_POW_MONTGOMERY_TORSION	checked call	@binding:EC/montgomery.ml:356:4:GROUP_POW_MONTGOMERY_TORSION:0	424524a8671b5de56db7d56d47ade790a3f2e15b92c03ab549acbcc982d691a2

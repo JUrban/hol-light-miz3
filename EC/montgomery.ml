@@ -2781,7 +2781,7 @@ let MONTGOMERY_ADD_ASSOC = prove
         montgomery_curve(f,a,b) r
         ==> montgomery_add (f,a,b) p (montgomery_add (f,a,b) q r) =
             montgomery_add (f,a,b) (montgomery_add (f,a,b) p q) r`,
-  let assoclemma = prove
+  let assoclemma = Miz3_inline.prove
    (`!f (a:A) b x1 y1 x2 y2.
           field f /\
           montgomery_nonsingular(f,a,b) /\
@@ -2791,9 +2791,29 @@ let MONTGOMERY_ADD_ASSOC = prove
           ==> (~(SOME(x2,y2) = SOME(x1,y1)) /\
                ~(SOME(x2,y2) = montgomery_neg (f,a,b) (SOME(x1,y1))) <=>
                ~(x1 = x2))`,
-    REWRITE_TAC[montgomery_nonsingular] THEN
-    REWRITE_TAC[montgomery_curve; montgomery_neg; option_INJ; PAIR_EQ] THEN
-    FIELD_TAC) in
+    ("@binding:EC/montgomery.ml:267:19:__miz3_local_12189:0", {miz|!(f:(A)ring) a b x1 y1 x2 y2. (field f /\
+montgomery_nonsingular (f,a,b) /\
+a IN ring_carrier f /\
+b IN ring_carrier f /\
+montgomery_curve (f,a,b) (SOME (x1,y1)) /\
+montgomery_curve (f,a,b) (SOME (x2,y2))
+==> (~(SOME (x2,y2) = SOME (x1,y1)) /\
+     ~(SOME (x2,y2) = montgomery_neg (f,a,b) (SOME (x1,y1))) <=>
+     ~(x1 = x2)))
+proof
+  (!(f :(A)ring).
+   forall a b x1 y1 x2 y2.
+       field f /\
+       (~(b = ring_0 f) /\ ~(ring_pow f a 2 = ring_of_num f 4)) /\
+       a IN ring_carrier f /\
+       b IN ring_carrier f /\
+       montgomery_curve (f,a,b) (SOME (x1,y1)) /\
+       montgomery_curve (f,a,b) (SOME (x2,y2))
+       ==> (~(SOME (x2,y2) = SOME (x1,y1)) /\
+            ~(SOME (x2,y2) = montgomery_neg (f,a,b) (SOME (x1,y1))) <=>
+            ~(x1 = x2))) [sufficient] by (REWRITE_TAC [montgomery_curve; montgomery_neg; option_INJ; PAIR_EQ] THEN FIELD_TAC);
+qed by REWRITE_TAC [montgomery_nonsingular], sufficient;
+|miz})) in
   REWRITE_TAC[FIELD_CHAR_NOT2] THEN
   REWRITE_TAC[IMP_CONJ; RIGHT_FORALL_IMP_THM] THEN
   X_GEN_TAC `f:A ring` THEN REPEAT DISCH_TAC THEN
