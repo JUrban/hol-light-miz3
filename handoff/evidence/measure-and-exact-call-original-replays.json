@@ -1,0 +1,76 @@
+{
+  "apery_generator": null,
+  "checkpoint": "native-160.zip",
+  "files": [
+    {
+      "archives": [
+        "multivariate-measure-original-prerequisites-original-exact-retained-call-offsets/archives/1d092df1eed11d182a80.zip",
+        "multivariate-measure-original-prerequisites-original-largest-typing/archives/e93df876fa5543029a23.zip"
+      ],
+      "chosen_typing_refinements": [
+        {
+          "after": 237,
+          "after_bytes": 867353,
+          "before": 26720,
+          "before_bytes": 1684144,
+          "selector": "@binding:Multivariate/measure.ml:15052:4:MEASURABLE_ON_PARTIAL_DERIVATIVES:0"
+        },
+        {
+          "after": 49,
+          "after_bytes": 814411,
+          "before": 18914,
+          "before_bytes": 1698261,
+          "selector": "@binding:Multivariate/measure.ml:21318:4:MEASURE_DIFFERENTIABLE_IMAGE_APPROX_GEN:0"
+        },
+        {
+          "after": 1287,
+          "after_bytes": 837218,
+          "before": 24612,
+          "before_bytes": 1651378,
+          "selector": "@binding:Multivariate/measure.ml:31273:4:RADEMACHER_UNIV:0"
+        },
+        {
+          "after": 28,
+          "after_bytes": 801207,
+          "before": 20495,
+          "before_bytes": 1520754,
+          "selector": "@binding:Multivariate/measure.ml:31792:4:STEPANOV_GEN:0"
+        }
+      ],
+      "exact_whole_file_sequents": 767,
+      "file": "Multivariate/measure.ml",
+      "new_independent_proof_targets": [
+        "@binding:Multivariate/measure.ml:14509:14:__miz3_local_716139:0",
+        "@binding:Multivariate/measure.ml:23430:15:__miz3_local_1177933:0",
+        "@binding:Multivariate/measure.ml:23437:15:__miz3_local_1178246:0",
+        "@binding:Multivariate/measure.ml:23678:15:__miz3_local_1190932:0",
+        "@binding:Multivariate/measure.ml:24057:15:__miz3_local_1211575:0",
+        "@binding:Multivariate/measure.ml:24273:15:__miz3_local_1223479:0",
+        "@binding:Multivariate/measure.ml:24496:15:__miz3_local_1235355:0",
+        "@binding:Multivariate/measure.ml:24533:15:__miz3_local_1237385:0",
+        "@binding:Multivariate/measure.ml:24587:15:__miz3_local_1240321:0",
+        "@binding:Multivariate/measure.ml:4616:14:__miz3_local_222488:0",
+        "@binding:Multivariate/measure.ml:4630:15:__miz3_local_223146:0"
+      ],
+      "original_replay": {
+        "files": {
+          "Multivariate/measure.ml": "27af28e65db2f93747009409de17baa4be6a20fb652c1ffcc128ab5f2d655cf3"
+        },
+        "loads": [
+          "Multivariate/measure.ml"
+        ],
+        "original_source_sha256": "e65274cbbcb21ee112e1eef0233ac7a3c256239871be7e5b2759abd9eeac6383",
+        "shared_needs_in_order": [
+          "Library/card.ml",
+          "Library/permutations.ml",
+          "Multivariate/integration.ml",
+          "Multivariate/determinants.ml"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "other_independent_attempts": []
+    }
+  ],
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47575",
+  "reproduced_divstep_archive": "divstep-original-exact-local-call-offsets/archives/6a146200e8292565d1d7.zip"
+}
