@@ -209,8 +209,11 @@ module Miz3_private_modules = struct
         failwith ("Original module did not return: " ^ file);
       List.iter (fun ((_,_,_,name as key),theorem) ->
         let lid=Option.get (Longident.unflatten (String.split_on_char '.' name)) in
-        let exported=try ignore(Env.lookup_value ~use:false ~loc:Location.none lid !Toploop.toplevel_env);
-                         true with Env.Error _ | Not_found -> false in
+        let env= !Toploop.toplevel_env in
+        let exported=try
+          let path,_=Env.lookup_value ~use:false ~loc:Location.none lid env in
+          Toploop.eval_value_path env path==Obj.repr theorem
+          with Env.Error _ | Not_found -> false in
         if exported then Hashtbl.replace exported_values key theorem
         else Miz3_binding_log.capture_value ~private_input:(Hashtbl.find inputs key) key theorem) (List.rev !pending))
 
@@ -223,7 +226,7 @@ module Miz3_private_modules = struct
   let observe root files =
     let prev= !Toploop.parse_use_file in
     Toploop.parse_use_file := (fun buf -> List.map (function
-      | Ptop_def ([{pstr_desc=Pstr_module {pmb_expr={pmod_desc=Pmod_constraint(_,_);_};_};_}] as items)
+      | Ptop_def ([{pstr_desc=Pstr_module {pmb_expr={pmod_desc=(Pmod_constraint(_,_) | Pmod_structure _);_};_};_}] as items)
           as phrase when not !Miz3_source_expression.reading_source ->
           let first=(List.hd items).pstr_loc.loc_start.pos_fname in
           (match List.find_opt (fun f-> Filename.concat root f=first) files with
