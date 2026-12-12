@@ -592,9 +592,6 @@ selector	producer	independent_checker	run	detail
 @binding:Multivariate/convex.ml:16311:4:GRAPH_EMBEDS_IN_R3:0	timeout		runs/convex-progressive/43f97f4a915bb637c0e7/	180s
 @binding:Multivariate/convex.ml:6113:4:ROTATION_TO_GENERAL_POSITION_EXISTS_GEN:0	timeout		runs/convex-progressive/6c8808818c7448d18905/	180s
 @binding:Multivariate/convex.ml:9008:4:KIRSZBRAUN:0	timeout		runs/convex-progressive/90162d922d6235d18a4b/	180s
-@binding:Multivariate/homology.ml:1846:4:SIMPLICIAL_SUBDIVISION_SHRINKS:0	check_failed		runs/homology-progressive/b136dd9aa13a98d0ed4d/	header=true errors=31,0,0
-@binding:Multivariate/homology.ml:2367:4:CHAIN_HOMOTOPIC_SIMPLICIAL_SUBDIVISION:0	check_failed		runs/homology-progressive/e810a30ae0f1d88373c4/	header=true errors=13,0,0
-@binding:Multivariate/homology.ml:9441:4:RELATIVE_HOMOLOGY_GROUP_EUCLIDEAN_COMPLEMENT_STEP:0	check_failed		runs/homology-progressive/bd670998a54bde80e4d6/	header=true errors=17,0,0
 @binding:Multivariate/integration.ml:10421:4:BOUNDED_SETVARIATION_ABSOLUTELY_INTEGRABLE:0	timeout		runs/integration-progressive/55376aa5ace9f6a647e8/	180s
 @binding:Multivariate/integration.ml:11205:38:INTEGRAL_PASTECART_SYM_UNIV:0	source_failed		runs/integration-progressive/55376aa5ace9f6a647e8/	Failure("Miz3 import changed the historical sequent @binding:Multivariate/integration.ml:11205:38:INTEGRAL_PASTECART_SYM_UNIV:0")
 @binding:Multivariate/integration.ml:11205:5:HAS_INTEGRAL_PASTECART_SYM_UNIV:0	source_failed		runs/integration-progressive/55376aa5ace9f6a647e8/	Failure("Miz3 import changed the historical sequent @binding:Multivariate/integration.ml:11205:5:HAS_INTEGRAL_PASTECART_SYM_UNIV:0")
@@ -632,9 +629,10 @@ selector	producer	independent_checker	run	detail
 @binding:Multivariate/measure.ml:19113:4:HAS_ABSOLUTE_INTEGRAL_CHANGE_OF_VARIABLES:0	timeout		runs/measure-progressive/91ade2219fce8faff84c/	360s
 @binding:Multivariate/measure.ml:23426:4:LEBESGUE_DIFFERENTIATION_THEOREM_COMPACT:0	timeout		runs/measure-progressive/df0567cfbe0f7fc8fde1/	360s
 @binding:Multivariate/measure.ml:25964:4:ABSOLUTELY_CONTINUOUS_IMP_BANACH_SPROPERTY:0	timeout		runs/measure-progressive/df0567cfbe0f7fc8fde1/	360s
-@binding:Multivariate/measure.ml:4503:4:INDUCT_LINEAR_ELEMENTARY:0	timeout		runs/measure-progressive/c9030eabb94e2d276010/	360s
 @binding:Multivariate/measure.ml:4607:4:HAS_MEASURE_SHEAR_INTERVAL:0	timeout		runs/measure-progressive/c9030eabb94e2d276010/	360s
+@binding:Multivariate/measure.ml:4607:4:HAS_MEASURE_SHEAR_INTERVAL:0	timeout		runs/measure-twelve-timeout-retry/81b95ebb049650636f89/	600s
 @binding:Multivariate/measure.ml:4781:4:HAS_MEASURE_LINEAR_IMAGE:0	timeout		runs/measure-progressive/c9030eabb94e2d276010/	360s
+@binding:Multivariate/measure.ml:4781:4:HAS_MEASURE_LINEAR_IMAGE:0	timeout		runs/measure-twelve-timeout-retry/81b95ebb049650636f89/	600s
 @binding:Multivariate/measure.ml:8449:4:NEGLIGIBLE_LOCALLY_LIPSCHITZ_IMAGE:0	timeout		runs/measure-progressive/ed88df5d97f70513797e/	360s
 @binding:Multivariate/measure.ml:8850:4:BABY_SARD:0	timeout		runs/measure-progressive/ed88df5d97f70513797e/	360s
 @binding:Multivariate/metric.ml:24222:4:TIETZE_EXTENSION_CLOSED_REAL_INTERVAL:0	timeout		runs/metric-progressive/048f4fdf4ec260fc811e/	150s

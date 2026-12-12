@@ -106713,6 +106713,7 @@ Multivariate/homology.ml	@binding:Multivariate/homology.ml:1330:4:SIMPLICIAL_CHA
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:1330:4:SIMPLICIAL_CHAIN_SUM:0	f	1
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:1469:4:SIMPLICIAL_SIMPLEX_SIMPLEX_CONE:0	x	1
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:1600:4:CHAIN_BOUNDARY_SIMPLICIAL_CONE:0	frag_0	15
+Multivariate/homology.ml	@binding:Multivariate/homology.ml:1846:4:SIMPLICIAL_SUBDIVISION_SHRINKS:0	m	96
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:187:4:SINGULAR_SIMPLEX_EMPTY:0	top	1
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:194:4:SINGULAR_SIMPLEX_MONO:0	top	1
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:201:4:SINGULAR_SIMPLEX_SUBTOPOLOGY:0	top	7
@@ -106732,6 +106733,8 @@ Multivariate/homology.ml	@binding:Multivariate/homology.ml:2292:4:CHAIN_BOUNDARY
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:2353:4:SINGULAR_SUBDIVISION_ZERO:0	c1	5
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:2353:4:SINGULAR_SUBDIVISION_ZERO:0	frag_0	2
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:2353:4:SINGULAR_SUBDIVISION_ZERO:0	s	1
+Multivariate/homology.ml	@binding:Multivariate/homology.ml:2367:4:CHAIN_HOMOTOPIC_SIMPLICIAL_SUBDIVISION:0	m	86
+Multivariate/homology.ml	@binding:Multivariate/homology.ml:2367:4:CHAIN_HOMOTOPIC_SIMPLICIAL_SUBDIVISION:0	frag_0	21
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:248:4:SINGULAR_CHAIN_EMPTY:0	top	1
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:258:4:SINGULAR_CHAIN_MONO:0	top	1
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:2597:4:CHAIN_HOMOTOPIC_SINGULAR_SUBDIVISION:0	h	24
@@ -107120,6 +107123,18 @@ Multivariate/homology.ml	@binding:Multivariate/homology.ml:929:4:SIMPLEX_MAP_ID_
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:929:4:SIMPLEX_MAP_ID_GEN:0	top	6
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:929:4:SIMPLEX_MAP_ID_GEN:0	f	1
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:941:4:SIMPLEX_MAP_I:0	simplex_map	1
+Multivariate/homology.ml	@binding:Multivariate/homology.ml:9441:4:RELATIVE_HOMOLOGY_GROUP_EUCLIDEAN_COMPLEMENT_STEP:0	n	68
+Multivariate/homology.ml	@binding:Multivariate/homology.ml:9441:4:RELATIVE_HOMOLOGY_GROUP_EUCLIDEAN_COMPLEMENT_STEP:0	euclideanreal	9
+Multivariate/homology.ml	@binding:Multivariate/homology.ml:9441:4:RELATIVE_HOMOLOGY_GROUP_EUCLIDEAN_COMPLEMENT_STEP:0	continuous_map	3
+Multivariate/homology.ml	@binding:Multivariate/homology.ml:9441:4:RELATIVE_HOMOLOGY_GROUP_EUCLIDEAN_COMPLEMENT_STEP:0	i	3
+Multivariate/homology.ml	@binding:Multivariate/homology.ml:9441:4:RELATIVE_HOMOLOGY_GROUP_EUCLIDEAN_COMPLEMENT_STEP:0	product_topology	3
+Multivariate/homology.ml	@binding:Multivariate/homology.ml:9441:4:RELATIVE_HOMOLOGY_GROUP_EUCLIDEAN_COMPLEMENT_STEP:0	topspace	3
+Multivariate/homology.ml	@binding:Multivariate/homology.ml:9441:4:RELATIVE_HOMOLOGY_GROUP_EUCLIDEAN_COMPLEMENT_STEP:0	_1334733	2
+Multivariate/homology.ml	@binding:Multivariate/homology.ml:9441:4:RELATIVE_HOMOLOGY_GROUP_EUCLIDEAN_COMPLEMENT_STEP:0	_1334735	2
+Multivariate/homology.ml	@binding:Multivariate/homology.ml:9441:4:RELATIVE_HOMOLOGY_GROUP_EUCLIDEAN_COMPLEMENT_STEP:0	_1337745	2
+Multivariate/homology.ml	@binding:Multivariate/homology.ml:9441:4:RELATIVE_HOMOLOGY_GROUP_EUCLIDEAN_COMPLEMENT_STEP:0	c	2
+Multivariate/homology.ml	@binding:Multivariate/homology.ml:9441:4:RELATIVE_HOMOLOGY_GROUP_EUCLIDEAN_COMPLEMENT_STEP:0	k	2
+Multivariate/homology.ml	@binding:Multivariate/homology.ml:9441:4:RELATIVE_HOMOLOGY_GROUP_EUCLIDEAN_COMPLEMENT_STEP:0	I	1
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:946:4:SIMPLEX_MAP_COMPOSE:0	g	1
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:946:4:SIMPLEX_MAP_COMPOSE:0	h	1
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:953:4:SINGULAR_FACE_SIMPLEX_MAP:0	f	1

@@ -1,0 +1,14 @@
+{
+  "files": {
+    "Multivariate/homology.ml": "a51306b238e508b1ebda8bda5b0c670f709a60b82bae0f491e9d9f79c3345a81"
+  },
+  "loads": [
+    "Multivariate/homology.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Library/frag.ml",
+    "Library/grouptheory.ml",
+    "Multivariate/metric.ml"
+  ]
+}

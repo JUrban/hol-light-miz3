@@ -268,7 +268,7 @@ Multivariate/cross.ml	40	0	0	0	123	95259
 Multivariate/cvectors.ml	273	7	5	96	158	170850
 Multivariate/determinants.ml	319	22	21	612	601	181106
 Multivariate/geom.ml	97	6	6	117	432	24404
-Multivariate/homology.ml	319	19	19	2681	1598	1188665
+Multivariate/homology.ml	322	22	22	3464	1625	1188665
 Multivariate/integration.ml	863	116	101	5239	1514	740481
 Multivariate/lpspaces.ml	59	8	8	454	1627	212690
 Multivariate/measure.ml	748	110	109	11291	2256	1698261

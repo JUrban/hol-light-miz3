@@ -5625,6 +5625,7 @@ Library/prime.ml	@binding:Library/prime.ml:2193:4:PRIME_DIVIDES_ITERATE_LCM_GEN:
 Library/words.ml	@binding:Library/words.ml:2810:4:BIT_WORD_USHR:0	107	10
 Library/words.ml	@binding:Library/words.ml:6441:4:VAL_WORD_NEG_MOD_DIMINDEX:0	107	10
 Logic/given.ml	@binding:Logic/given.ml:1370:4:LEVEL_0:0	107	13
+Multivariate/homology.ml	@binding:Multivariate/homology.ml:2367:4:CHAIN_HOMOTOPIC_SIMPLICIAL_SUBDIVISION:0	107	2
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:1529:4:VSUM_DIFFS_ALT:0	107	10
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:5909:4:SPAN_SPECIAL_SCALE:0	107	9
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:9797:4:ORTHOGONAL_AND_COLLINEAR:0	107	8
@@ -5789,6 +5790,7 @@ Library/agm.ml	@binding:Library/agm.ml:38:4:CAUCHY_INDUCT:0	100	6
 Library/matroids.ml	@binding:Library/matroids.ml:122:4:MATROID_SPAN_UNION_SUBSET:0	100	5
 Library/word_automata.ml	@binding:Library/word_automata.ml:463:4:WORD_MUL_SHLADD:0	100	9
 Logic/canon.ml	@binding:Logic/canon.ml:324:4:INTERPRETATION_RESTRICTLANGUAGE:0	100	12
+Multivariate/homology.ml	@binding:Multivariate/homology.ml:9441:4:RELATIVE_HOMOLOGY_GROUP_EUCLIDEAN_COMPLEMENT_STEP:0	100	12
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:15660:4:INSIDE_SAME_COMPONENT:0	100	6
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:15672:4:OUTSIDE_SAME_COMPONENT:0	100	6
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:13912:4:CLOSED_INTERVAL_IMAGE_UNIT_INTERVAL:0	100	20
@@ -5872,6 +5874,7 @@ Library/words.ml	@binding:Library/words.ml:3925:4:VAL_WORD_JOIN_SIMPLE:0	96	5
 Library/words.ml	@binding:Library/words.ml:5831:4:WORD_LE_CLZ_VAL_MULT:0	96	5
 Logic/fol_prop.ml	@binding:Logic/fol_prop.ml:159:4:FINSAT_MAX_COMPLETE:0	96	5
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:3404:4:ONORM_DIAGONALIZED_MATRIX:0	96	14
+Multivariate/homology.ml	@binding:Multivariate/homology.ml:1846:4:SIMPLICIAL_SUBDIVISION_SHRINKS:0	96	1
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:2891:4:MATRIX_MUL_LID:0	96	21
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:2899:4:MATRIX_MUL_RID:0	96	21
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:366:4:TRANSLATION_GALOIS:0	96	7

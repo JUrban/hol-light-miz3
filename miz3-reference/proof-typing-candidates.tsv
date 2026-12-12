@@ -1963,10 +1963,12 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:25945:4:HAUSDIST_BALL
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:16654:4:HAUSDIST_BALLS:0	0	128	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:18678:4:POLY_RING:0	0	120	
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:4660:4:HOMOLOGY_EXACTNESS_AXIOM_1:0	0	119	
+Multivariate/homology.ml	@binding:Multivariate/homology.ml:2367:4:CHAIN_HOMOTOPIC_SIMPLICIAL_SUBDIVISION:0	0	104	
 EC/edwards.ml	@binding:EC/edwards.ml:169:4:EDWARDS_CURVE_ADD:0	0	103	
 Multivariate/wlog_examples.ml	@binding:Multivariate/wlog_examples.ml:513:4:LEMMA:0	0	102	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:7315:4:RING_HOMOMORPHISM_PAIRWISE:0	0	99	
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:19376:4:SIMPLY_CONNECTED_PCROSS:0	0	97	
+Multivariate/homology.ml	@binding:Multivariate/homology.ml:1846:4:SIMPLICIAL_SUBDIVISION_SHRINKS:0	0	94	
 EC/exprojective.ml	@binding:EC/exprojective.ml:289:4:EDWARDS_PREXPROJDOUBLE_EXPROJADD:0	0	92	
 EC/exprojective.ml	@binding:EC/exprojective.ml:325:4:EDWARDS_EXPROJDOUBLE_EXPROJADD:0	0	92	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:2856:4:SUBGROUP_SUM_GROUP:0	0	90	
@@ -2000,6 +2002,7 @@ Multivariate/convex.ml	@binding:Multivariate/convex.ml:11099:4:OPEN_SEGMENT_DESC
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:1054:4:POLY_OVER_SUBFIELD_GENERATED_DENOMINATOR:0	0	67	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:24858:4:UNIFORMLY_CONTINUOUS_ON_SETDIST_EQ:0	0	67	
 EC/montwe.ml	@binding:EC/montwe.ml:86:4:WEIERSTRASS_OF_MONTGOMERY:0	0	66	
+Multivariate/homology.ml	@binding:Multivariate/homology.ml:9441:4:RELATIVE_HOMOLOGY_GROUP_EUCLIDEAN_COMPLEMENT_STEP:0	0	66	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:18751:4:POWSER_RING_CLAUSES:0	0	65	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:18780:4:POLY_RING_CLAUSES:0	0	65	
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:28681:4:FUBINI_TONELLI_NEGLIGIBLE_ALT:0	0	65	
