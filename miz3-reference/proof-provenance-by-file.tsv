@@ -601,7 +601,7 @@ hol_lib_use_module.ml	0	0	0	0	0	0	0	0
 hol_loader.ml	0	0	0	0	0	0	0	0
 impconv.ml	21	0	0	0	0	0	21	0
 ind_defs.ml	1	0	0	0	0	0	1	0
-ind_types.ml	24	0	19	0	0	0	5	0
+ind_types.ml	30	6	19	0	0	0	5	0
 inline_load.ml	0	0	0	0	0	0	0	0
 int.ml	497	2	176	0	0	0	319	0
 itab.ml	0	0	0	0	0	0	0	0

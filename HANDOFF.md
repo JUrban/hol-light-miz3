@@ -100,7 +100,9 @@ Checkpoint part `native-070.zip` preserves 165 independently checked elliptic-cu
 
 Checkpoint part `native-065.zip` preserves 68 independently checked proofs from the first `Tutorial/all.ml` session, one previously checked core prerequisite, and 92 additional measure proofs. It also retains the original load transcript for the later Tutorial notation conflict. The checkpoint manifest records the archive size and SHA-256.
 
-The latest source edition embeds 47,228 independently checked proofs across 457 original files and has 438 complete-file receipts. It adds 10 proofs. The original loading contexts returned the rewritten files after checking 71 embedded sequents in `Examples/padics.ml`. [Download the 47,228-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47228).
+The latest source edition embeds 47,234 independently checked proofs across 457 original files and has 439 complete-file receipts. It adds 6 proofs. The original loading contexts returned the rewritten files after checking 30 embedded sequents in `ind_types.ml`. [Download the 47,234-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47234).
+
+The prior source edition embeds 47,228 independently checked proofs across 457 original files and has 438 complete-file receipts. It adds 10 proofs. The original loading contexts returned the rewritten files after checking 71 embedded sequents in `Examples/padics.ml`. [Download the 47,228-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47228).
 
 The prior source edition embeds 47,218 independently checked proofs across 457 original files and has 438 complete-file receipts. It adds 11 proofs. The original loading contexts returned the rewritten files after checking 497 embedded sequents in `int.ml`, 329 embedded sequents in `Multivariate/homology.ml`, 2,445 embedded sequents in `Multivariate/topology.ml`. [Download the 47,218-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47218-topology-homology-bootstrap-and-typing-replays).
 

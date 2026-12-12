@@ -2490,35 +2490,67 @@ let define_type s =
 (* ------------------------------------------------------------------------- *)
 
 let UNWIND_CONV,MATCH_CONV =
-  let pth_0 = prove
+  let pth_0 = Miz3_inline.prove
    (`(if ?!x. x = a /\ p then @x. x = a /\ p else @x. F) =
      (if p then a else @x. F)`,
-    BOOL_CASES_TAC `p:bool` THEN ASM_REWRITE_TAC[COND_ID] THEN
-    MESON_TAC[])
-  and pth_1 = prove
+    ("@binding:ind_types.ml:1422:14:__miz3_local_66499:0", {miz|parameter p be bool;
+parameter a be ?33622;
+(if existsunique x. x = a /\ p then @x. x = a /\ p else @x. false) =
+(if p then a else @x. false)
+proof
+  (if existsunique x. x = a /\ true then @x. x = a /\ true else @x. false) =
+  (if true then a else @x. false) [first] by (ASM_REWRITE_TAC [COND_ID] THEN MESON_TAC []);
+  (if existsunique x. x = a /\ false
+   then @x. x = a /\ false
+   else @x. false) =
+  (if false then a else @x. false) [second] by ASM_REWRITE_TAC [COND_ID];
+qed by BOOL_CASES_TAC `p:bool`, first, second;
+|miz}))
+  and pth_1 = Miz3_inline.prove
    (`_MATCH x (_SEQPATTERN r s) =
      (if ?y. r x y then _MATCH x r else _MATCH x s) /\
     _FUNCTION (_SEQPATTERN r s) x =
      (if ?y. r x y then _FUNCTION r x else _FUNCTION s x)`,
-    REWRITE_TAC[_MATCH; _SEQPATTERN; _FUNCTION] THEN
-    MESON_TAC[])
-  and pth_2 = prove
+    ("@binding:ind_types.ml:1427:14:__miz3_local_66690:0", {miz|parameter r s be ?33675->?33674->bool;
+parameter x be ?33675;
+_MATCH x (_SEQPATTERN r s) =
+(if exists y. r x y then _MATCH x r else _MATCH x s) /\
+_FUNCTION (_SEQPATTERN r s) x =
+(if exists y. r x y then _FUNCTION r x else _FUNCTION s x) by (REWRITE_TAC [_MATCH; _SEQPATTERN; _FUNCTION] THEN MESON_TAC []);
+|miz}))
+  and pth_2 = Miz3_inline.prove
    (`((?y. _UNGUARDED_PATTERN (GEQ s t) (GEQ u y)) <=> s = t) /\
      ((?y. _GUARDED_PATTERN (GEQ s t) p (GEQ u y)) <=> s = t /\ p)`,
-    REWRITE_TAC[_UNGUARDED_PATTERN; _GUARDED_PATTERN; GEQ_DEF] THEN
-    MESON_TAC[])
-  and pth_3 = prove
+    ("@binding:ind_types.ml:1434:14:__miz3_local_66965:0", {miz|parameter u be ?33716;
+parameter s t be ?33721;
+parameter p be bool;
+((exists y. _UNGUARDED_PATTERN (GEQ s t) (GEQ u y)) <=> s = t) /\
+((exists y. _GUARDED_PATTERN (GEQ s t) p (GEQ u y)) <=> s = t /\ p) by (REWRITE_TAC [_UNGUARDED_PATTERN; _GUARDED_PATTERN; GEQ_DEF] THEN MESON_TAC []);
+|miz}))
+  and pth_3 = Miz3_inline.prove
    (`(_MATCH x (\y z. P y z) = if ?!z. P x z then @z. P x z else @x. F) /\
      (_FUNCTION (\y z. P y z) x = if ?!z. P x z then @z. P x z else @x. F)`,
-    REWRITE_TAC[_MATCH; _FUNCTION])
-  and pth_4 = prove
+    ("@binding:ind_types.ml:1439:14:__miz3_local_67204:0", {miz|parameter P be ?33788->?33792->bool;
+parameter x be ?33788;
+_MATCH x (\y z. P y z) =
+(if existsunique z. P x z then @z. P x z else @x. false) /\
+_FUNCTION (\y z. P y z) x =
+(if existsunique z. P x z then @z. P x z else @x. false) by REWRITE_TAC [_MATCH; _FUNCTION];
+|miz}))
+  and pth_4 = Miz3_inline.prove
    (`(_UNGUARDED_PATTERN (GEQ s t) (GEQ u y) <=> y = u /\ s = t) /\
      (_GUARDED_PATTERN (GEQ s t) p (GEQ u y) <=> y = u /\ s = t /\ p)`,
-    REWRITE_TAC[_UNGUARDED_PATTERN; _GUARDED_PATTERN; GEQ_DEF] THEN
-    MESON_TAC[])
-  and pth_5 = prove
+    ("@binding:ind_types.ml:1443:14:__miz3_local_67412:0", {miz|parameter y u be ?33827;
+parameter s t be ?33832;
+parameter p be bool;
+(_UNGUARDED_PATTERN (GEQ s t) (GEQ u y) <=> y = u /\ s = t) /\
+(_GUARDED_PATTERN (GEQ s t) p (GEQ u y) <=> y = u /\ s = t /\ p) by (REWRITE_TAC [_UNGUARDED_PATTERN; _GUARDED_PATTERN; GEQ_DEF] THEN MESON_TAC []);
+|miz}))
+  and pth_5 = Miz3_inline.prove
    (`(if ?!z. z = k then @z. z = k else @x. F) = k`,
-    MESON_TAC[]) in
+    ("@binding:ind_types.ml:1448:14:__miz3_local_67657:0", {miz|parameter k be ?33860;
+(if existsunique z. z = k then @z. z = k else @x. false) = k by MESON_TAC [];
+|miz})) in
   let rec INSIDE_EXISTS_CONV conv tm =
     if is_exists tm then BINDER_CONV (INSIDE_EXISTS_CONV conv) tm
     else conv tm in

@@ -424,7 +424,7 @@ define.ml	40	26	16	120	3226	92694
 grobner.ml	4	4	1	20	1346	6488
 impconv.ml	21	0	0	0	83	115
 ind_defs.ml	1	1	1	5	1089	1089
-ind_types.ml	24	5	5	34	598	16783
+ind_types.ml	30	5	5	34	375	16783
 int.ml	497	30	24	258	235	29571
 iterate.ml	319	19	19	232	467	85300
 lists.ml	108	6	6	19	437	5425
