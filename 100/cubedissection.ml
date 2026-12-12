@@ -8578,7 +8578,7 @@ let E_PAIR_PREIMAGE_TAC =
 (* argument: it ensures wall cubes exist on all sides of k.            *)
 (* Proof uses 2D projection onto v's face + SQUARE_DISSECTION_NONEDGE *)
 
-let VALLEY_FACE_INTERIOR = prove
+let VALLEY_FACE_INTERIOR = Miz3_inline.prove
  (`!D (a:real^3) d (v:real^3->bool) k.
     &0 < d /\
     cube_dissection D /\
@@ -8601,340 +8601,4955 @@ let VALLEY_FACE_INTERIOR = prove
         interval_upperbound k $ 2 < interval_upperbound (v:real^3->bool) $ 2 /\
         interval_lowerbound (v:real^3->bool) $ 3 < interval_lowerbound k $ 3 /\
         interval_upperbound k $ 3 < interval_upperbound (v:real^3->bool) $ 3`,
-  REPEAT GEN_TAC THEN STRIP_TAC THEN
-  (* Setup: extract valley properties *)
-  FIRST_ASSUM(fun th ->
-    let th' = GEN_REWRITE_RULE I [valley] th in
-    LABEL_TAC "vcub" (CONJUNCT1 th') THEN
-    LABEL_TAC "vcov" (CONJUNCT1(CONJUNCT2 th')) THEN
-    LABEL_TAC "vcont" (CONJUNCT1(CONJUNCT2(CONJUNCT2 th'))) THEN
-    LABEL_TAC "vsz" (CONJUNCT2(CONJUNCT2(CONJUNCT2 th')))) THEN
-  MESON_ASSUME_TAC [cube_dissection] `(D:(real^3->bool)->bool) division_of UNIONS D` THEN
-  MESON_ASSUME_TAC [division_of] `FINITE(D:(real^3->bool)->bool)` THEN
-  MESON_ASSUME_TAC [cube_dissection] `cube(k:real^3->bool)` THEN
-  SUBGOAL_THEN `?cv:real^3 sv. &0 < sv /\ v = interval[cv, cv + sv % vec 1]`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[valley; cube]; ALL_TAC] THEN
-  SUBGOAL_THEN `?ck:real^3 sk. &0 < sk /\ k = interval[ck, ck + sk % vec 1]`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[cube]; ALL_TAC] THEN
-  SUBGOAL_THEN `(interval_lowerbound(v:real^3->bool) = cv /\
-      interval_upperbound v = cv + sv % vec 1:real^3) /\
-     (interval_lowerbound(k:real^3->bool) = ck /\
-      interval_upperbound k = ck + sk % vec 1:real^3)` STRIP_ASSUME_TAC THENL
-   [CONJ_TAC THEN CUBE_BOUNDS_TAC; ALL_TAC] THEN
-  ASM_REWRITE_TAC[VECTOR_ADD_COMPONENT; VECTOR_MUL_COMPONENT;
-              VEC_COMPONENT; REAL_MUL_RID] THEN
-  (* Goal: cv$2 < ck$2 /\ ck$2+sk < cv$2+sv /\
-           cv$3 < ck$3 /\ ck$3+sk < cv$3+sv *)
-  (* Establish the face condition: ck$1 = cv$1 + sv *)
-  SUBGOAL_THEN `(ck:real^3)$1 = (cv:real^3)$1 + sv` ASSUME_TAC THENL
-   [UNDISCH_TAC `interval_lowerbound(k:real^3->bool) $ 1 =
-                 interval_upperbound(v:real^3->bool) $ 1` THEN
-    ASM_REWRITE_TAC[VECTOR_ADD_COMPONENT; VECTOR_MUL_COMPONENT;
-                    VEC_COMPONENT; REAL_MUL_RID]; ALL_TAC] THEN
-  (* Weak containment from valley *)
-  SUBGOAL_THEN `(cv:real^3)$2 <= (ck:real^3)$2 /\ ck$2 + sk <= cv$2 + sv /\
-     cv$3 <= ck$3 /\ ck$3 + sk <= cv$3 + sv` STRIP_ASSUME_TAC THENL
-   [USE_THEN "vcont" (MP_TAC o SPEC `k:real^3->bool`) THEN
-    ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
-    ASM_REWRITE_TAC[VECTOR_ADD_COMPONENT; VECTOR_MUL_COMPONENT;
-                    VEC_COMPONENT; REAL_MUL_RID]; ALL_TAC] THEN
-  (* sk < sv from valley size *)
-  SUBGOAL_THEN `sk < sv` ASSUME_TAC THENL
-   [USE_THEN "vsz" (MP_TAC o SPEC `k:real^3->bool`) THEN
-    ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
-    ASM_SIMP_TAC[INTERVAL_LENGTH_CUBE_POS]; ALL_TAC] THEN
-  (* Now use the 2D projection approach via SQUARE_DISSECTION_NONEDGE *)
-  (* Construct a 2D cube_dissection from the face cubes *)
-  ABBREV_TAC
-    `E = IMAGE (\m:real^3->bool.
-       interval[vector[(interval_lowerbound m)$2;
-                       (interval_lowerbound m)$3]:real^2,
-                vector[(interval_upperbound m)$2;
-                       (interval_upperbound m)$3]])
-       {m | m IN D /\
-            interval_lowerbound m $ 1 = (cv:real^3)$1 + sv /\
-            (?z:real^3. z IN m /\
-                 cv$2 < z$2 /\ z$2 < cv$2 + sv /\
-                 cv$3 < z$3 /\ z$3 < cv$3 + sv)}` THEN ABBREV_TAC
-    `face_sq = interval[vector[(cv:real^3)$2; cv$3]:real^2,
-                         vector[cv$2 + sv; cv$3 + sv]]` THEN ABBREV_TAC
-    `proj_k = interval[vector[(ck:real^3)$2; ck$3]:real^2,
-                        vector[ck$2 + sk; ck$3 + sk]]` THEN
-  (* Key claim: E is a cube_dissection with UNIONS E = face_sq,
-     proj_k IN E, and proj_k is smallest *)
-  SUBGOAL_THEN `cube_dissection (E:(real^2->bool)->bool) /\
-     UNIONS E = (face_sq:real^2->bool) /\
-     (proj_k:real^2->bool) IN E /\
-     (!e:real^2->bool. e IN E /\ ~(e = proj_k)
-          ==> interval_length proj_k < interval_length e)`
-    STRIP_ASSUME_TAC THENL [(* Prove the 4-conjunct claim about E *)
-    (* First, rewrite z-hypothesis into cv/sv form *)
-    SUBGOAL_THEN `?z:real^3. z IN k /\ (cv:real^3)$2 < z$2 /\ z$2 < cv$2 + sv /\
-                  cv$3 < z$3 /\ z$3 < cv$3 + sv` (LABEL_TAC "zk_cv") THENL
-     [EXISTS_TAC `z:real^3` THEN ASM_REWRITE_TAC[] THEN MAP_EVERY UNDISCH_TAC
-       [`interval_lowerbound(v:real^3->bool) $ 2 < (z:real^3)$2`;
-        `(z:real^3)$2 < interval_upperbound(v:real^3->bool) $ 2`;
-        `interval_lowerbound(v:real^3->bool) $ 3 < (z:real^3)$3`;
-        `(z:real^3)$3 < interval_upperbound(v:real^3->bool) $ 3`] THEN
-      ASM_REWRITE_TAC[VECTOR_ADD_COMPONENT; VECTOR_MUL_COMPONENT;
-                       VEC_COMPONENT; REAL_MUL_RID] THEN
-      REAL_ARITH_TAC; ALL_TAC] THEN
-    (* Conjunct 3: proj_k IN E *)
-    SUBGOAL_THEN `(proj_k:real^2->bool) IN E` ASSUME_TAC THENL
-     [EXPAND_TAC "E" THEN EXPAND_TAC "proj_k" THEN
-      REWRITE_TAC[IN_IMAGE; IN_ELIM_THM] THEN EXISTS_TAC `k:real^3->bool` THEN
-      ASM_REWRITE_TAC[VECTOR_ADD_COMPONENT; VECTOR_MUL_COMPONENT;
-                       VEC_COMPONENT; REAL_MUL_RID]; ALL_TAC] THEN
-    (* FINITE E *)
-    SUBGOAL_THEN `FINITE(E:(real^2->bool)->bool)` ASSUME_TAC THENL
-     [EXPAND_TAC "E" THEN MATCH_MP_TAC FINITE_IMAGE THEN
-      MATCH_MP_TAC FINITE_SUBSET THEN EXISTS_TAC `D:(real^3->bool)->bool` THEN
-      ASM_REWRITE_TAC[] THEN SET_TAC[]; ALL_TAC] THEN
-    (* Conjunct 1: cube_dissection E *)
-    (* Step A: All elements of E are cube *)
-    SUBGOAL_THEN `!e:real^2->bool. e IN E ==> cube e`
-      (LABEL_TAC "ecub") THENL [X_GEN_TAC `ea:real^2->bool` THEN
-      EXPAND_TAC "E" THEN REWRITE_TAC[IN_IMAGE; IN_ELIM_THM] THEN
-      DISCH_THEN(X_CHOOSE_THEN `ma:real^3->bool` STRIP_ASSUME_TAC) THEN
-      SUBGOAL_THEN `?cma:real^3 sma. &0 < sma /\ ma = interval[cma, cma + sma % vec 1]`
-        STRIP_ASSUME_TAC THENL
-       [ASM_MESON_TAC[cube_dissection; cube]; ALL_TAC] THEN
-      SUBGOAL_THEN `interval_lowerbound(ma:real^3->bool) = cma /\
-         interval_upperbound ma = cma + sma % vec 1:real^3` STRIP_ASSUME_TAC THENL
-       [CUBE_BOUNDS_TAC; ALL_TAC] THEN
-      ASM_REWRITE_TAC[VECTOR_ADD_COMPONENT; VECTOR_MUL_COMPONENT;
-                       VEC_COMPONENT; REAL_MUL_RID; cube] THEN
-      EXISTS_TAC `vector[(cma:real^3)$2; cma$3]:real^2` THEN
-      EXISTS_TAC `sma:real` THEN ASM_REWRITE_TAC[VECTOR2_CUBE]; ALL_TAC] THEN
-    (* Step B: Disjoint interiors *)
-    SUBGOAL_THEN `!e1 e2:real^2->bool. e1 IN E /\ e2 IN E /\ ~(e1 = e2)
-       ==> interior e1 INTER interior e2 = {}` (LABEL_TAC "edisj") THENL
-     [MAP_EVERY X_GEN_TAC [`e1:real^2->bool`; `e2:real^2->bool`] THEN
-      STRIP_TAC THEN E_PAIR_PREIMAGE_TAC THEN
-      MESON_ASSUME_TAC [] `(c1:real^3)$1 = (c2:real^3)$1` THEN
-      MESON_ASSUME_TAC [cube_dissection; division_of]
-        `interior(m1:real^3->bool) INTER interior m2 = {}` THEN
-      MATCH_MP_TAC(TAUT `(~p ==> F) ==> p`) THEN DISCH_TAC THEN
-      FIRST_X_ASSUM(MP_TAC o
-        GEN_REWRITE_RULE I [GSYM MEMBER_NOT_EMPTY]) THEN
-      REWRITE_TAC[IN_INTER] THEN
-      DISCH_THEN(X_CHOOSE_THEN `y:real^2` STRIP_ASSUME_TAC) THEN
-      SUBGOAL_THEN `vector[(c1:real^3)$1 + min s1 s2 / &2;
-                (y:real^2)$1; y$2]:real^3 IN interior m1 /\
-         vector[(c1:real^3)$1 + min s1 s2 / &2;
-                (y:real^2)$1; y$2]:real^3 IN interior m2`
-        STRIP_ASSUME_TAC THENL
-       [ASM_REWRITE_TAC[INTERIOR_CLOSED_INTERVAL; IN_INTERVAL;
-          DIMINDEX_3; FORALL_3; VECTOR_3;
-          VECTOR_ADD_COMPONENT; VECTOR_MUL_COMPONENT;
-          VEC_COMPONENT; REAL_MUL_RID] THEN
-        UNDISCH_TAC `(y:real^2) IN interior(e1:real^2->bool)` THEN
-        UNDISCH_TAC `(y:real^2) IN interior(e2:real^2->bool)` THEN
-        ASM_REWRITE_TAC[INTERIOR_CLOSED_INTERVAL; IN_INTERVAL;
-          DIMINDEX_2; FORALL_2; VECTOR_2;
-          VECTOR_ADD_COMPONENT; VECTOR_MUL_COMPONENT;
-          VEC_COMPONENT; REAL_MUL_RID] THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-      UNDISCH_TAC `interior(m1:real^3->bool) INTER interior m2 = {}` THEN
-      ASM SET_TAC[]; ALL_TAC] THEN
-    (* Step C: Pairwise distinct interval_lengths *)
-    SUBGOAL_THEN `pairwise (\k k':real^2->bool.
-         ~(interval_length k = interval_length k')) E` (LABEL_TAC "epw") THENL
-     [REWRITE_TAC[pairwise] THEN
-      MAP_EVERY X_GEN_TAC [`e1:real^2->bool`; `e2:real^2->bool`] THEN
-      STRIP_TAC THEN E_PAIR_PREIMAGE_TAC THEN
-      SUBGOAL_THEN `interval_length(e1:real^2->bool) = s1 /\
-         interval_length(e2:real^2->bool) = s2` STRIP_ASSUME_TAC THENL
-       [CONJ_TAC THEN
-        ASM_REWRITE_TAC[VECTOR_ADD_COMPONENT; VECTOR_MUL_COMPONENT;
-                         VEC_COMPONENT; REAL_MUL_RID; VECTOR2_CUBE] THEN
-        ASM_SIMP_TAC[INTERVAL_LENGTH_CUBE_POS]; ALL_TAC] THEN
-      SUBGOAL_THEN `~(interval_length(m1:real^3->bool) = interval_length(m2:real^3->bool))`
-        MP_TAC THENL [ASM_MESON_TAC[cube_dissection; pairwise]; ALL_TAC] THEN
-      ASM_SIMP_TAC[INTERVAL_LENGTH_CUBE_POS]; ALL_TAC] THEN
-    (* Assemble cube_dissection *)
-    SUBGOAL_THEN `cube_dissection(E:(real^2->bool)->bool)` ASSUME_TAC THENL
-     [REWRITE_TAC[cube_dissection; division_of] THEN
-      REPEAT CONJ_TAC THENL [FIRST_ASSUM ACCEPT_TAC;
-        X_GEN_TAC `ef:real^2->bool` THEN DISCH_TAC THEN
-        REPEAT CONJ_TAC THENL [ASM SET_TAC[];
-          ASM_MESON_TAC[CUBE_IMP_NONEMPTY];
-          ASM_MESON_TAC[cube]];
-        USE_THEN "edisj" ACCEPT_TAC;
-        USE_THEN "ecub" ACCEPT_TAC;
-        USE_THEN "epw" ACCEPT_TAC]; ALL_TAC] THEN
-    (* Conjunct 2: UNIONS E = face_sq *)
-    SUBGOAL_THEN
-      `UNIONS(E:(real^2->bool)->bool) = (face_sq:real^2->bool)` ASSUME_TAC THENL
-     [MATCH_MP_TAC SUBSET_ANTISYM THEN CONJ_TAC THENL
-       [(* UNIONS E ⊆ face_sq *)
-        REWRITE_TAC[SUBSET; IN_UNIONS] THEN X_GEN_TAC `p:real^2` THEN
-        DISCH_THEN(X_CHOOSE_THEN `ep:real^2->bool` STRIP_ASSUME_TAC) THEN
-        UNDISCH_TAC `(ep:real^2->bool) IN E` THEN
-        EXPAND_TAC "E" THEN REWRITE_TAC[IN_IMAGE; IN_ELIM_THM] THEN
-        DISCH_THEN(X_CHOOSE_THEN `mp:real^3->bool` STRIP_ASSUME_TAC) THEN
-        (* Valley containment for mp *)
-        SUBGOAL_THEN `(cv:real^3)$2 <= interval_lowerbound(mp:real^3->bool)$2 /\
-           interval_upperbound(mp:real^3->bool)$2 <= cv$2 + sv /\
-           cv$3 <= interval_lowerbound(mp:real^3->bool)$3 /\
-           interval_upperbound(mp:real^3->bool)$3 <= cv$3 + sv` STRIP_ASSUME_TAC THENL
-         [USE_THEN "vcont" (MP_TAC o SPEC `mp:real^3->bool`) THEN
-          ANTS_TAC THENL
-           [ASM_REWRITE_TAC[VECTOR_ADD_COMPONENT; VECTOR_MUL_COMPONENT;
-                           VEC_COMPONENT; REAL_MUL_RID] THEN
-            ASM_MESON_TAC[]; ALL_TAC] THEN
-          ASM_REWRITE_TAC[VECTOR_ADD_COMPONENT; VECTOR_MUL_COMPONENT;
-                          VEC_COMPONENT; REAL_MUL_RID]; ALL_TAC] THEN
-        UNDISCH_TAC `(p:real^2) IN ep` THEN ASM_REWRITE_TAC[] THEN
-        EXPAND_TAC "face_sq" THEN
-        REWRITE_TAC[IN_INTERVAL; DIMINDEX_2; FORALL_2; VECTOR_2] THEN
-        REPEAT STRIP_TAC THEN ASM_REAL_ARITH_TAC;
-        (* face_sq ⊆ UNIONS E via closure argument *)
-        SUBGOAL_THEN `closed(UNIONS(E:(real^2->bool)->bool))` ASSUME_TAC THENL
-         [MATCH_MP_TAC CLOSED_UNIONS THEN ASM_REWRITE_TAC[] THEN
-          X_GEN_TAC `ef:real^2->bool` THEN DISCH_TAC THEN
-          ASM_MESON_TAC[cube_dissection; cube; CLOSED_INTERVAL];
-          ALL_TAC] THEN
-        SUBGOAL_THEN `interval(vector[(cv:real^3)$2;cv$3]:real^2,
-                    vector[cv$2 + sv;cv$3 + sv]) SUBSET
-           UNIONS(E:(real^2->bool)->bool)`
-          ASSUME_TAC THENL
-         [REWRITE_TAC[SUBSET; IN_INTERVAL; DIMINDEX_2; FORALL_2;
-                       VECTOR_2] THEN X_GEN_TAC `y:real^2` THEN STRIP_TAC THEN
-          SUBGOAL_THEN `?mp2:real^3->bool. mp2 IN D /\
-              vector[(cv:real^3)$1 + sv;(y:real^2)$1;y$2]:real^3 IN mp2 /\
-              interval_lowerbound mp2$1 = interval_upperbound(v:real^3->bool)$1`
-            (X_CHOOSE_THEN `mp2:real^3->bool` STRIP_ASSUME_TAC) THENL
-           [USE_THEN "vcov"
-              (MATCH_MP_TAC o SPEC
-                `vector[(cv:real^3)$1 + sv;(y:real^2)$1;y$2]:real^3`) THEN
-            ASM_REWRITE_TAC[VECTOR_3; VECTOR_ADD_COMPONENT;
-              VECTOR_MUL_COMPONENT; VEC_COMPONENT; REAL_MUL_RID]; ALL_TAC] THEN
-          REWRITE_TAC[IN_UNIONS] THEN EXISTS_TAC
-            `interval[vector[(interval_lowerbound(mp2:real^3->bool))$2;
-                              (interval_lowerbound mp2)$3]:real^2,
-                      vector[(interval_upperbound mp2)$2;
-                              (interval_upperbound mp2)$3]]` THEN
-          CONJ_TAC THENL
-           [EXPAND_TAC "E" THEN REWRITE_TAC[IN_IMAGE; IN_ELIM_THM] THEN
-            EXISTS_TAC `mp2:real^3->bool` THEN
-            ASM_REWRITE_TAC[VECTOR_ADD_COMPONENT; VECTOR_MUL_COMPONENT;
-              VEC_COMPONENT; REAL_MUL_RID] THEN EXISTS_TAC
-              `vector[(cv:real^3)$1+sv;(y:real^2)$1;y$2]:real^3` THEN
-            ASM_REWRITE_TAC[VECTOR_3]; ALL_TAC] THEN
-          (* y IN proj(mp2) via cube form *)
-          SUBGOAL_THEN `?cmp2:real^3 smp2.
-               &0 < smp2 /\ mp2 = interval[cmp2, cmp2 + smp2 % vec 1]`
-            STRIP_ASSUME_TAC THENL
-           [ASM_MESON_TAC[cube_dissection; cube]; ALL_TAC] THEN
-          SUBGOAL_THEN `interval_lowerbound mp2 = cmp2:real^3 /\
-             interval_upperbound mp2 = cmp2 + smp2 % vec 1:real^3`
-            STRIP_ASSUME_TAC THENL [CUBE_BOUNDS_TAC; ALL_TAC] THEN
-          UNDISCH_TAC
-            `vector[(cv:real^3)$1+sv;(y:real^2)$1;y$2]:real^3 IN mp2` THEN
-          ASM_REWRITE_TAC[IN_INTERVAL; DIMINDEX_3; FORALL_3; DIMINDEX_2;
-            FORALL_2; VECTOR_3; VECTOR_2;
-            VECTOR_ADD_COMPONENT; VECTOR_MUL_COMPONENT;
-            VEC_COMPONENT; REAL_MUL_RID] THEN MESON_TAC[]; ALL_TAC] THEN
-        (* Now: closed(UNIONS E), open interval ⊆ UNIONS E *)
-        EXPAND_TAC "face_sq" THEN
-        SUBGOAL_THEN `~(interval(vector[(cv:real^3)$2;cv$3]:real^2,
-                       vector[cv$2 + sv;cv$3 + sv]) = {})`
-          ASSUME_TAC THENL
-         [REWRITE_TAC[INTERVAL_NE_EMPTY; DIMINDEX_2; FORALL_2; VECTOR_2] THEN
-          UNDISCH_TAC `&0 < sv` THEN REAL_ARITH_TAC; ALL_TAC] THEN
-        SUBGOAL_THEN `interval[vector[(cv:real^3)$2;cv$3]:real^2,
-                     vector[cv$2 + sv;cv$3 + sv]] =
-           closure(interval(vector[(cv:real^3)$2;cv$3]:real^2,
-                             vector[cv$2 + sv;cv$3 + sv]))`
-          SUBST1_TAC THENL
-         [MATCH_MP_TAC(GSYM CLOSURE_OPEN_INTERVAL) THEN ASM_REWRITE_TAC[];
-          ALL_TAC] THEN
-        MATCH_MP_TAC CLOSURE_MINIMAL THEN ASM_REWRITE_TAC[]]; ALL_TAC] THEN
-    (* Conjunct 4: minimality *)
-    SUBGOAL_THEN `!e:real^2->bool. e IN E /\ ~(e = proj_k)
-          ==> interval_length proj_k < interval_length e` ASSUME_TAC THENL
-     [X_GEN_TAC `e0:real^2->bool` THEN STRIP_TAC THEN
-      (* Unfold e0 IN E to get preimage m1 *)
-      UNDISCH_TAC `(e0:real^2->bool) IN E` THEN EXPAND_TAC "E" THEN
-      REWRITE_TAC[IN_IMAGE; IN_ELIM_THM] THEN
-      DISCH_THEN(X_CHOOSE_THEN `m1:real^3->bool` STRIP_ASSUME_TAC) THEN
-      (* m1 is cube, get m1 = interval[cm1, cm1 + sm1 % vec 1] *)
-      SUBGOAL_THEN `?cm1:real^3 sm1. &0 < sm1 /\ m1 = interval[cm1, cm1 + sm1 % vec 1]`
-        STRIP_ASSUME_TAC THENL
-       [ASM_MESON_TAC[cube_dissection; cube]; ALL_TAC] THEN
-      (* m1 != k: if m1 = k then e0 = proj_k, contradiction *)
-      SUBGOAL_THEN `~(m1:real^3->bool = k)` ASSUME_TAC THENL
-       [DISCH_THEN SUBST_ALL_TAC THEN
-        UNDISCH_TAC `~(e0:real^2->bool = proj_k)` THEN
-        ASM_REWRITE_TAC[VECTOR_ADD_COMPONENT; VECTOR_MUL_COMPONENT;
-                        VEC_COMPONENT; REAL_MUL_RID]; ALL_TAC] THEN
-      SUBGOAL_THEN `interval_length(k:real^3->bool) < interval_length(m1:real^3->bool)`
-        ASSUME_TAC THENL [FIRST_ASSUM(fun th ->
-          if is_forall(concl th) then
-            let v,_ = dest_forall(concl th) in
-            if fst(dest_var v) = "j'" then
-              MP_TAC(SPEC `m1:real^3->bool` th)
-            else failwith ""
-          else failwith "") THEN
-        ANTS_TAC THENL
-         [ASM_REWRITE_TAC[VECTOR_ADD_COMPONENT; VECTOR_MUL_COMPONENT;
-                          VEC_COMPONENT; REAL_MUL_RID] THEN ASM_MESON_TAC[];
-          REWRITE_TAC[]]; ALL_TAC] THEN
-      (* interval_length k = sk, interval_length m1 = sm1 *)
-      SUBGOAL_THEN `interval_length(k:real^3->bool) = sk /\
-                    interval_length(m1:real^3->bool) = sm1`
-        STRIP_ASSUME_TAC THENL
-       [CONJ_TAC THEN ASM_SIMP_TAC[INTERVAL_LENGTH_CUBE_POS]; ALL_TAC] THEN
-      (* interval_length proj_k = sk *)
-      SUBGOAL_THEN `interval_length(proj_k:real^2->bool) = sk`
-        ASSUME_TAC THENL
-       [EXPAND_TAC "proj_k" THEN REWRITE_TAC[VECTOR2_CUBE] THEN
-        ASM_SIMP_TAC[INTERVAL_LENGTH_CUBE_POS]; ALL_TAC] THEN
-      (* interval_length e0 = sm1 *)
-      SUBGOAL_THEN `interval_length(e0:real^2->bool) = sm1`
-        ASSUME_TAC THENL
-       [SUBGOAL_THEN `interval_lowerbound(m1:real^3->bool) = cm1 /\
-           interval_upperbound m1 = cm1 + sm1 % vec 1:real^3` STRIP_ASSUME_TAC THENL
-         [CUBE_BOUNDS_TAC; ALL_TAC] THEN
-        ASM_REWRITE_TAC[VECTOR_ADD_COMPONENT; VECTOR_MUL_COMPONENT;
-                         VEC_COMPONENT; REAL_MUL_RID; VECTOR2_CUBE] THEN
-        ASM_SIMP_TAC[INTERVAL_LENGTH_CUBE_POS]; ALL_TAC] THEN
-      ASM_REAL_ARITH_TAC; ALL_TAC] THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
-  MP_TAC(ISPECL [`E:(real^2->bool)->bool`;
-                  `vector[(cv:real^3)$2; cv$3]:real^2`;
-                  `vector[(cv:real^3)$2 + sv; cv$3 + sv]:real^2`;
-                  `proj_k:real^2->bool`]
-    SQUARE_DISSECTION_NONEDGE) THEN
-  ANTS_TAC THENL [EXPAND_TAC "face_sq" THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
-  DISCH_THEN DISJ_CASES_TAC THENL
-   [(* proj_k = face_sq: contradiction since sk < sv *)
-    (* First establish nonemptiness for EQ_INTERVAL simplification *)
-    SUBGOAL_THEN `~(interval[vector[(ck:real^3)$2;ck$3]:real^2,
-                  vector[ck$2 + sk;ck$3 + sk]] = {}) /\
-       ~(interval[vector[(cv:real^3)$2;cv$3]:real^2,
-                  vector[cv$2 + sv;cv$3 + sv]] = {})` STRIP_ASSUME_TAC THENL
-     [REWRITE_TAC[INTERVAL_NE_EMPTY; DIMINDEX_2; FORALL_2; VECTOR_2] THEN
-      ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-    (* Derive the concrete interval equality by transitivity *)
-    SUBGOAL_THEN `interval[vector[(ck:real^3)$2;ck$3]:real^2,
-                vector[ck$2 + sk;ck$3 + sk]] =
-       interval[vector[(cv:real^3)$2;cv$3]:real^2,
-                vector[cv$2 + sv;cv$3 + sv]]` MP_TAC THENL
-     [ASM_MESON_TAC[]; ALL_TAC] THEN
-    (* EQ_INTERVAL + nonemptiness gives endpoint equality,
-       CART_EQ decomposes to components, yielding sk = sv *)
-    ASM_REWRITE_TAC[EQ_INTERVAL; CART_EQ; DIMINDEX_2; FORALL_2;
-                    VECTOR_2] THEN ASM_REAL_ARITH_TAC;
-    (* proj_k SUBSET interior(face_sq) *)
-    FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [SUBSET]) THEN
-    EXPAND_TAC "proj_k" THEN EXPAND_TAC "face_sq" THEN
-    REWRITE_TAC[INTERIOR_INTERVAL; IN_INTERVAL; DIMINDEX_2; FORALL_2;
-                VECTOR_2; VECTOR_ADD_COMPONENT; VECTOR_MUL_COMPONENT;
-                VEC_COMPONENT; REAL_MUL_RID; INTERVAL_NE_EMPTY] THEN
-    DISCH_THEN(fun th ->
-      MP_TAC(SPEC `vector[(ck:real^3)$2; ck$3]:real^2` th) THEN
-      MP_TAC(SPEC `vector[(ck:real^3)$2 + sk; ck$3 + sk]:real^2` th)) THEN
-    REWRITE_TAC[VECTOR_2] THEN ASM_REAL_ARITH_TAC]);;
+  ("@binding:100/cubedissection.ml:592:4:VALLEY_FACE_INTERIOR:0", {miz|!D a d v k.
+    real_lt (real_of_num 0) d /\
+    cube_dissection D /\
+    UNIONS D = closed_interval [a,vector_add a (d % vec 1)] /\
+    valley D v /\
+    k IN D /\
+    interval_lowerbound k$1 = interval_upperbound v$1 /\
+    (?z.
+         z IN k /\
+         real_lt (interval_lowerbound v$2) (z$2) /\
+         real_lt (z$2) (interval_upperbound v$2) /\
+         real_lt (interval_lowerbound v$3) (z$3) /\
+         real_lt (z$3) (interval_upperbound v$3)) /\
+    (!j'.
+         j' IN D /\
+         ~(j' = k) /\
+         interval_lowerbound j'$1 = interval_upperbound v$1 /\
+         (?z.
+              z IN j' /\
+              real_lt (interval_lowerbound v$2) (z$2) /\
+              real_lt (z$2) (interval_upperbound v$2) /\
+              real_lt (interval_lowerbound v$3) (z$3) /\
+              real_lt (z$3) (interval_upperbound v$3))
+         ==> real_lt (interval_length k) (interval_length j'))
+    ==> real_lt (interval_lowerbound v$2) (interval_lowerbound k$2) /\
+        real_lt (interval_upperbound k$2) (interval_upperbound v$2) /\
+        real_lt (interval_lowerbound v$3) (interval_lowerbound k$3) /\
+        real_lt (interval_upperbound k$3) (interval_upperbound v$3) [1]
+proof
+  !a d D k v.
+      real_lt (real_of_num 0) d /\
+      cube_dissection D /\
+      UNIONS D = closed_interval [a,vector_add a (d % vec 1)] /\
+      valley D v /\
+      k IN D /\
+      interval_lowerbound k$1 = interval_upperbound v$1 /\
+      (?z.
+           z IN k /\
+           real_lt (interval_lowerbound v$2) (z$2) /\
+           real_lt (z$2) (interval_upperbound v$2) /\
+           real_lt (interval_lowerbound v$3) (z$3) /\
+           real_lt (z$3) (interval_upperbound v$3)) /\
+      (!j'.
+           j' IN D /\
+           ~(j' = k) /\
+           interval_lowerbound j'$1 = interval_upperbound v$1 /\
+           (?z.
+                z IN j' /\
+                real_lt (interval_lowerbound v$2) (z$2) /\
+                real_lt (z$2) (interval_upperbound v$2) /\
+                real_lt (interval_lowerbound v$3) (z$3) /\
+                real_lt (z$3) (interval_upperbound v$3))
+           ==> real_lt (interval_length k) (interval_length j'))
+      ==> real_lt (interval_lowerbound v$2) (interval_lowerbound k$2) /\
+          real_lt (interval_upperbound k$2) (interval_upperbound v$2) /\
+          real_lt (interval_lowerbound v$3) (interval_lowerbound k$3) /\
+          real_lt (interval_upperbound k$3) (interval_upperbound v$3) [2]
+  proof
+    let a be real^3;
+    let d be real;
+    let D be (real^3->bool)->bool;
+    let k v be real^3->bool;
+    !z.
+    (!j'.
+    j' IN D /\
+    ~(j' = k) /\
+    interval_lowerbound j'$1 = interval_upperbound v$1 /\
+    (?z.
+        z IN j' /\
+        real_lt (interval_lowerbound v$2) (z$2) /\
+        real_lt (z$2) (interval_upperbound v$2) /\
+        real_lt (interval_lowerbound v$3) (z$3) /\
+        real_lt (z$3) (interval_upperbound v$3))
+    ==> real_lt (interval_length k) (interval_length j'))
+    ==> real_lt (z$3) (interval_upperbound v$3)
+    ==> real_lt (interval_lowerbound v$3) (z$3)
+    ==> real_lt (z$2) (interval_upperbound v$2)
+    ==> real_lt (interval_lowerbound v$2) (z$2)
+    ==> z IN k
+    ==> interval_lowerbound k$1 = interval_upperbound v$1
+    ==> k IN D
+    ==> valley D v
+    ==> UNIONS D = closed_interval [a,vector_add a (d % vec 1)]
+    ==> cube_dissection D
+    ==> real_lt (real_of_num 0) d
+    ==> real_lt (interval_lowerbound v$2) (interval_lowerbound k$2) /\
+    real_lt (interval_upperbound k$2) (interval_upperbound v$2) /\
+    real_lt (interval_lowerbound v$3) (interval_lowerbound k$3) /\
+    real_lt (interval_upperbound k$3) (interval_upperbound v$3) [3]
+    proof
+      let z be real^3;
+      assume !j'.
+                 j' IN D /\
+                 ~(j' = k) /\
+                 interval_lowerbound j'$1 = interval_upperbound v$1 /\
+                 (?z.
+                      z IN j' /\
+                      real_lt (interval_lowerbound v$2) (z$2) /\
+                      real_lt (z$2) (interval_upperbound v$2) /\
+                      real_lt (interval_lowerbound v$3) (z$3) /\
+                      real_lt (z$3) (interval_upperbound v$3))
+                 ==> real_lt (interval_length k) (interval_length j') [4];
+      assume real_lt (z$3) (interval_upperbound v$3) [5];
+      assume real_lt (interval_lowerbound v$3) (z$3) [6];
+      assume real_lt (z$2) (interval_upperbound v$2) [7];
+      assume real_lt (interval_lowerbound v$2) (z$2) [8];
+      assume z IN k [9];
+      assume interval_lowerbound k$1 = interval_upperbound v$1 [10];
+      assume k IN D [11];
+      assume valley D v [12];
+      assume (UNIONS D = closed_interval [a,vector_add a (d % vec 1)]) [13];
+      assume cube_dissection D [14];
+      assume real_lt (real_of_num 0) d [15];
+      (!k.
+           k IN D /\
+           interval_lowerbound k$1 = interval_upperbound v$1 /\
+           (?z.
+                z IN k /\
+                real_lt (interval_lowerbound v$2) (z$2) /\
+                real_lt (z$2) (interval_upperbound v$2) /\
+                real_lt (interval_lowerbound v$3) (z$3) /\
+                real_lt (z$3) (interval_upperbound v$3))
+           ==> real_lt (interval_length k) (interval_length v))
+      ==> (!k.
+               k IN D /\
+               interval_lowerbound k$1 = interval_upperbound v$1 /\
+               (?z.
+                    z IN k /\
+                    real_lt (interval_lowerbound v$2) (z$2) /\
+                    real_lt (z$2) (interval_upperbound v$2) /\
+                    real_lt (interval_lowerbound v$3) (z$3) /\
+                    real_lt (z$3) (interval_upperbound v$3))
+               ==> real_le (interval_lowerbound v$2)
+                   (interval_lowerbound k$2) /\
+                   real_le (interval_upperbound k$2)
+                   (interval_upperbound v$2) /\
+                   real_le (interval_lowerbound v$3)
+                   (interval_lowerbound k$3) /\
+                   real_le (interval_upperbound k$3)
+                   (interval_upperbound v$3))
+      ==> (!z.
+               z$1 = interval_upperbound v$1 /\
+               real_lt (interval_lowerbound v$2) (z$2) /\
+               real_lt (z$2) (interval_upperbound v$2) /\
+               real_lt (interval_lowerbound v$3) (z$3) /\
+               real_lt (z$3) (interval_upperbound v$3)
+               ==> (?k.
+                        k IN D /\
+                        z IN k /\
+                        interval_lowerbound k$1 =
+                        interval_upperbound v$1))
+      ==> cube v
+      ==> real_lt (interval_lowerbound v$2) (interval_lowerbound k$2) /\
+          real_lt (interval_upperbound k$2) (interval_upperbound v$2) /\
+          real_lt (interval_lowerbound v$3) (interval_lowerbound k$3) /\
+          real_lt (interval_upperbound k$3) (interval_upperbound v$3) [16]
+      proof
+        assume !k.
+                   k IN D /\
+                   interval_lowerbound k$1 = interval_upperbound v$1 /\
+                   (?z.
+                        z IN k /\
+                        real_lt (interval_lowerbound v$2) (z$2) /\
+                        real_lt (z$2) (interval_upperbound v$2) /\
+                        real_lt (interval_lowerbound v$3) (z$3) /\
+                        real_lt (z$3) (interval_upperbound v$3))
+                   ==> real_lt (interval_length k) (interval_length v) [17];
+        assume !k.
+                   k IN D /\
+                   interval_lowerbound k$1 = interval_upperbound v$1 /\
+                   (?z.
+                        z IN k /\
+                        real_lt (interval_lowerbound v$2) (z$2) /\
+                        real_lt (z$2) (interval_upperbound v$2) /\
+                        real_lt (interval_lowerbound v$3) (z$3) /\
+                        real_lt (z$3) (interval_upperbound v$3))
+                   ==> real_le (interval_lowerbound v$2)
+                       (interval_lowerbound k$2) /\
+                       real_le (interval_upperbound k$2)
+                       (interval_upperbound v$2) /\
+                       real_le (interval_lowerbound v$3)
+                       (interval_lowerbound k$3) /\
+                       real_le (interval_upperbound k$3)
+                       (interval_upperbound v$3) [18];
+        assume !z.
+                   z$1 = interval_upperbound v$1 /\
+                   real_lt (interval_lowerbound v$2) (z$2) /\
+                   real_lt (z$2) (interval_upperbound v$2) /\
+                   real_lt (interval_lowerbound v$3) (z$3) /\
+                   real_lt (z$3) (interval_upperbound v$3)
+                   ==> (?k.
+                            k IN D /\
+                            z IN k /\
+                            interval_lowerbound k$1 =
+                            interval_upperbound v$1) [19];
+        assume cube v [20];
+        D division_of UNIONS D
+        ==> real_lt (interval_lowerbound v$2) (interval_lowerbound k$2) /\
+            real_lt (interval_upperbound k$2) (interval_upperbound v$2) /\
+            real_lt (interval_lowerbound v$3) (interval_lowerbound k$3) /\
+            real_lt (interval_upperbound k$3) (interval_upperbound v$3) [21]
+        proof
+          assume D division_of UNIONS D [22];
+          FINITE D
+          ==> real_lt (interval_lowerbound v$2)
+              (interval_lowerbound k$2) /\
+              real_lt (interval_upperbound k$2)
+              (interval_upperbound v$2) /\
+              real_lt (interval_lowerbound v$3)
+              (interval_lowerbound k$3) /\
+              real_lt (interval_upperbound k$3)
+              (interval_upperbound v$3) [23]
+          proof
+            assume FINITE D [24];
+            cube k
+            ==> real_lt (interval_lowerbound v$2)
+                (interval_lowerbound k$2) /\
+                real_lt (interval_upperbound k$2)
+                (interval_upperbound v$2) /\
+                real_lt (interval_lowerbound v$3)
+                (interval_lowerbound k$3) /\
+                real_lt (interval_upperbound k$3)
+                (interval_upperbound v$3) [25]
+            proof
+              assume cube k [26];
+              (?cv sv.
+                  real_lt (real_of_num 0) sv /\
+                  v = closed_interval [cv,vector_add cv (sv % vec 1)]) [27]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""] (ASM_MESON_TAC [valley; cube]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26;
+              !cv sv.
+                  v = closed_interval [cv,vector_add cv (sv % vec 1)]
+                  ==> real_lt (real_of_num 0) sv
+                  ==> real_lt (interval_lowerbound v$2)
+                      (interval_lowerbound k$2) /\
+                      real_lt (interval_upperbound k$2)
+                      (interval_upperbound v$2) /\
+                      real_lt (interval_lowerbound v$3)
+                      (interval_lowerbound k$3) /\
+                      real_lt (interval_upperbound k$3)
+                      (interval_upperbound v$3) [28]
+              proof
+                let cv be real^3;
+                let sv be real;
+                assume (v =
+                       closed_interval [cv,vector_add cv (sv % vec 1)]) [29];
+                assume real_lt (real_of_num 0) sv [30];
+                (?ck sk.
+                    real_lt (real_of_num 0) sk /\
+                    k = closed_interval [ck,vector_add ck (sk % vec 1)]) [31]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""] (ASM_MESON_TAC [cube]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29;
+                !ck sk.
+                    k = closed_interval [ck,vector_add ck (sk % vec 1)]
+                    ==> real_lt (real_of_num 0) sk
+                    ==> real_lt (interval_lowerbound v$2)
+                        (interval_lowerbound k$2) /\
+                        real_lt (interval_upperbound k$2)
+                        (interval_upperbound v$2) /\
+                        real_lt (interval_lowerbound v$3)
+                        (interval_lowerbound k$3) /\
+                        real_lt (interval_upperbound k$3)
+                        (interval_upperbound v$3) [32]
+                proof
+                  let ck be real^3;
+                  let sk be real;
+                  assume (k =
+                         closed_interval
+                         [ck,vector_add ck (sk % vec 1)]) [33];
+                  assume real_lt (real_of_num 0) sk [34];
+                  interval_lowerbound v = cv /\
+                  interval_upperbound v = vector_add cv (sv % vec 1) [35]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""] (CUBE_BOUNDS_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33;
+                  interval_lowerbound k = ck /\
+                  interval_upperbound k = vector_add ck (sk % vec 1) [36]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""] (CUBE_BOUNDS_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33;
+                  (interval_lowerbound v = cv /\
+                   interval_upperbound v = vector_add cv (sv % vec 1)) /\
+                  interval_lowerbound k = ck /\
+                  interval_upperbound k = vector_add ck (sk % vec 1) [37]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,35,36;
+                  interval_upperbound k = vector_add ck (sk % vec 1)
+                  ==> interval_lowerbound k = ck
+                  ==> interval_upperbound v =
+                      vector_add cv (sv % vec 1)
+                  ==> interval_lowerbound v = cv
+                  ==> real_lt (interval_lowerbound v$2)
+                      (interval_lowerbound k$2) /\
+                      real_lt (interval_upperbound k$2)
+                      (interval_upperbound v$2) /\
+                      real_lt (interval_lowerbound v$3)
+                      (interval_lowerbound k$3) /\
+                      real_lt (interval_upperbound k$3)
+                      (interval_upperbound v$3) [38]
+                  proof
+                    assume interval_upperbound k =
+                           vector_add ck (sk % vec 1) [39];
+                    assume interval_lowerbound k = ck [40];
+                    assume interval_upperbound v =
+                           vector_add cv (sv % vec 1) [41];
+                    assume interval_lowerbound v = cv [42];
+                    interval_lowerbound k$1 = interval_upperbound v$1
+                    ==> ck$1 = real_add (cv$1) sv [43]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC
+  [VECTOR_ADD_COMPONENT; VECTOR_MUL_COMPONENT; VEC_COMPONENT; REAL_MUL_RID]),15,14,13,12,11,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39;
+                    ck$1 = real_add (cv$1) sv [44]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC
+  (parse_term
+     "interval_lowerbound(k:real^3->bool) $ 1 =\n                 interval_upperbound(v:real^3->bool) $ 1")),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,43;
+                    ck$1 = real_add (cv$1) sv
+                    ==> real_lt (cv$2) (ck$2) /\
+                        real_lt (real_add (ck$2) sk)
+                        (real_add (cv$2) sv) /\
+                        real_lt (cv$3) (ck$3) /\
+                        real_lt (real_add (ck$3) sk)
+                        (real_add (cv$3) sv) [45]
+                    proof
+                      assume ck$1 = real_add (cv$1) sv [46];
+                      ?z.
+                          z IN
+                          closed_interval
+                          [ck,vector_add ck (sk % vec 1)] /\
+                          real_lt (cv$2) (z$2) /\
+                          real_lt (z$2) (vector_add cv (sv % vec 1)$2) /\
+                          real_lt (cv$3) (z$3) /\
+                          real_lt (z$3) (vector_add cv (sv % vec 1)$3) [47]
+                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46;
+                      k IN D /\
+                      interval_lowerbound k$1 = interval_upperbound v$1 /\
+                      (?z.
+                           z IN k /\
+                           real_lt (interval_lowerbound v$2) (z$2) /\
+                           real_lt (z$2) (interval_upperbound v$2) /\
+                           real_lt (interval_lowerbound v$3) (z$3) /\
+                           real_lt (z$3) (interval_upperbound v$3)) [48]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,47;
+                      real_le (interval_lowerbound v$2)
+                      (interval_lowerbound k$2) /\
+                      real_le (interval_upperbound k$2)
+                      (interval_upperbound v$2) /\
+                      real_le (interval_lowerbound v$3)
+                      (interval_lowerbound k$3) /\
+                      real_le (interval_upperbound k$3)
+                      (interval_upperbound v$3)
+                      ==> real_le (cv$2) (ck$2) /\
+                          real_le (real_add (ck$2) sk)
+                          (real_add (cv$2) sv) /\
+                          real_le (cv$3) (ck$3) /\
+                          real_le (real_add (ck$3) sk)
+                          (real_add (cv$3) sv) [49]
+                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC
+  [VECTOR_ADD_COMPONENT; VECTOR_MUL_COMPONENT; VEC_COMPONENT; REAL_MUL_RID]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46;
+                      (k IN D /\
+                       interval_lowerbound k$1 =
+                       interval_upperbound v$1 /\
+                       (?z.
+                            z IN k /\
+                            real_lt (interval_lowerbound v$2) (z$2) /\
+                            real_lt (z$2) (interval_upperbound v$2) /\
+                            real_lt (interval_lowerbound v$3) (z$3) /\
+                            real_lt (z$3) (interval_upperbound v$3))
+                       ==> real_le (interval_lowerbound v$2)
+                           (interval_lowerbound k$2) /\
+                           real_le (interval_upperbound k$2)
+                           (interval_upperbound v$2) /\
+                           real_le (interval_lowerbound v$3)
+                           (interval_lowerbound k$3) /\
+                           real_le (interval_upperbound k$3)
+                           (interval_upperbound v$3))
+                      ==> real_le (cv$2) (ck$2) /\
+                          real_le (real_add (ck$2) sk)
+                          (real_add (cv$2) sv) /\
+                          real_le (cv$3) (ck$3) /\
+                          real_le (real_add (ck$3) sk)
+                          (real_add (cv$3) sv) [50]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,48,49;
+                      real_le (cv$2) (ck$2) /\
+                      real_le (real_add (ck$2) sk) (real_add (cv$2) sv) /\
+                      real_le (cv$3) (ck$3) /\
+                      real_le (real_add (ck$3) sk) (real_add (cv$3) sv) [51]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (USE_THEN "vcont" ((o) MP_TAC (SPEC (parse_term "k:real^3->bool")))),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,50;
+                      real_le (real_add (ck$3) sk) (real_add (cv$3) sv)
+                      ==> real_le (cv$3) (ck$3)
+                      ==> real_le (real_add (ck$2) sk)
+                          (real_add (cv$2) sv)
+                      ==> real_le (cv$2) (ck$2)
+                      ==> real_lt (cv$2) (ck$2) /\
+                          real_lt (real_add (ck$2) sk)
+                          (real_add (cv$2) sv) /\
+                          real_lt (cv$3) (ck$3) /\
+                          real_lt (real_add (ck$3) sk)
+                          (real_add (cv$3) sv) [52]
+                      proof
+                        assume real_le (real_add (ck$3) sk)
+                               (real_add (cv$3) sv) [53];
+                        assume real_le (cv$3) (ck$3) [54];
+                        assume real_le (real_add (ck$2) sk)
+                               (real_add (cv$2) sv) [55];
+                        assume real_le (cv$2) (ck$2) [56];
+                        real_lt (interval_length k) (interval_length v)
+                        ==> real_lt sk sv [57]
+                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [INTERVAL_LENGTH_CUBE_POS]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53;
+                        (k IN D /\
+                         interval_lowerbound k$1 =
+                         interval_upperbound v$1 /\
+                         (?z.
+                              z IN k /\
+                              real_lt (interval_lowerbound v$2) (z$2) /\
+                              real_lt (z$2) (interval_upperbound v$2) /\
+                              real_lt (interval_lowerbound v$3) (z$3) /\
+                              real_lt (z$3) (interval_upperbound v$3))
+                         ==> real_lt (interval_length k)
+                             (interval_length v))
+                        ==> real_lt sk sv [58]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,48,57;
+                        real_lt sk sv [59]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (USE_THEN "vsz" ((o) MP_TAC (SPEC (parse_term "k:real^3->bool")))),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,58;
+                        real_lt sk sv
+                        ==> real_lt (cv$2) (ck$2) /\
+                            real_lt (real_add (ck$2) sk)
+                            (real_add (cv$2) sv) /\
+                            real_lt (cv$3) (ck$3) /\
+                            real_lt (real_add (ck$3) sk)
+                            (real_add (cv$3) sv) [60]
+                        proof
+                          assume real_lt sk sv [61];
+                          !(E :(real^2->bool)->bool).
+                              IMAGE
+                              (\m.
+                                   closed_interval
+                                   [vector
+                                    [interval_lowerbound m$2;
+                                     interval_lowerbound m$3],
+                                    vector
+                                    [interval_upperbound m$2;
+                                     interval_upperbound m$3]])
+                              {m | m IN D /\
+                                   interval_lowerbound m$1 =
+                                   real_add (cv$1) sv /\
+                                   (?z.
+                                        z IN m /\
+                                        real_lt (cv$2) (z$2) /\
+                                        real_lt (z$2)
+                                        (real_add (cv$2) sv) /\
+                                        real_lt (cv$3) (z$3) /\
+                                        real_lt (z$3)
+                                        (real_add (cv$3) sv))} =
+                              (E :(real^2->bool)->bool)
+                              ==> real_lt (cv$2) (ck$2) /\
+                                  real_lt (real_add (ck$2) sk)
+                                  (real_add (cv$2) sv) /\
+                                  real_lt (cv$3) (ck$3) /\
+                                  real_lt (real_add (ck$3) sk)
+                                  (real_add (cv$3) sv) [62]
+                          proof
+                            let E be (real^2->bool)->bool;
+                            assume IMAGE
+                                   (\m.
+                                        closed_interval
+                                        [vector
+                                         [interval_lowerbound m$2;
+                                          interval_lowerbound m$3],
+                                         vector
+                                         [interval_upperbound m$2;
+                                          interval_upperbound m$3]])
+                                   {m | m IN D /\
+                                        interval_lowerbound m$1 =
+                                        real_add (cv$1) sv /\
+                                        (?z.
+                                             z IN m /\
+                                             real_lt (cv$2) (z$2) /\
+                                             real_lt (z$2)
+                                             (real_add (cv$2) sv) /\
+                                             real_lt (cv$3) (z$3) /\
+                                             real_lt (z$3)
+                                             (real_add (cv$3) sv))} =
+                                   E [63];
+                            !face_sq.
+                                (closed_interval :(real^2#real^2)list->real^2->bool)
+                                [vector [cv$2; cv$3],
+                                 vector
+                                 [real_add (cv$2) sv;
+                                  real_add (cv$3) sv]] =
+                                face_sq
+                                ==> real_lt (cv$2) (ck$2) /\
+                                    real_lt (real_add (ck$2) sk)
+                                    (real_add (cv$2) sv) /\
+                                    real_lt (cv$3) (ck$3) /\
+                                    real_lt (real_add (ck$3) sk)
+                                    (real_add (cv$3) sv) [64]
+                            proof
+                              let face_sq be real^2->bool;
+                              assume closed_interval
+                                     [vector [cv$2; cv$3],
+                                      vector
+                                      [real_add (cv$2) sv;
+                                       real_add (cv$3) sv]] =
+                                     face_sq [65];
+                              !proj_k.
+                                  (closed_interval :(real^2#real^2)list->real^2->bool)
+                                  [vector [ck$2; ck$3],
+                                   vector
+                                   [real_add (ck$2) sk;
+                                    real_add (ck$3) sk]] =
+                                  proj_k
+                                  ==> real_lt (cv$2) (ck$2) /\
+                                      real_lt (real_add (ck$2) sk)
+                                      (real_add (cv$2) sv) /\
+                                      real_lt (cv$3) (ck$3) /\
+                                      real_lt (real_add (ck$3) sk)
+                                      (real_add (cv$3) sv) [66]
+                              proof
+                                let proj_k be real^2->bool;
+                                assume closed_interval
+                                       [vector [ck$2; ck$3],
+                                        vector
+                                        [real_add (ck$2) sk;
+                                         real_add (ck$3) sk]] =
+                                       proj_k [67];
+                                real_lt (z$3) (real_add (cv$3) sv)
+                                ==> real_lt (cv$3) (z$3)
+                                ==> real_lt (z$2) (real_add (cv$2) sv)
+                                ==> real_lt (cv$2) (z$2)
+                                ==> real_lt (cv$2) (z$2) /\
+                                    real_lt (z$2) (real_add (cv$2) sv) /\
+                                    real_lt (cv$3) (z$3) /\
+                                    real_lt (z$3) (real_add (cv$3) sv) [68]
+                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (REAL_ARITH_TAC),15,14,13,12,11,10,9,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67;
+                                real_lt (z$3) (interval_upperbound v$3)
+                                ==> real_lt (interval_lowerbound v$3)
+                                    (z$3)
+                                ==> real_lt (z$2)
+                                    (interval_upperbound v$2)
+                                ==> real_lt (interval_lowerbound v$2)
+                                    (z$2)
+                                ==> real_lt (cv$2) (z$2) /\
+                                    real_lt (z$2) (real_add (cv$2) sv) /\
+                                    real_lt (cv$3) (z$3) /\
+                                    real_lt (z$3) (real_add (cv$3) sv) [69]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC
+  [VECTOR_ADD_COMPONENT; VECTOR_MUL_COMPONENT; VEC_COMPONENT; REAL_MUL_RID]),15,14,13,12,11,10,9,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,68;
+                                real_lt (cv$2) (z$2) /\
+                                real_lt (z$2) (real_add (cv$2) sv) /\
+                                real_lt (cv$3) (z$3) /\
+                                real_lt (z$3) (real_add (cv$3) sv) [70]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY UNDISCH_TAC
+  [parse_term "interval_lowerbound(v:real^3->bool) $ 2 < (z:real^3)$2";
+  parse_term "(z:real^3)$2 < interval_upperbound(v:real^3->bool) $ 2";
+  parse_term "interval_lowerbound(v:real^3->bool) $ 3 < (z:real^3)$3";
+  parse_term "(z:real^3)$3 < interval_upperbound(v:real^3->bool) $ 3"]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,69;
+                                z IN k /\
+                                real_lt (cv$2) (z$2) /\
+                                real_lt (z$2) (real_add (cv$2) sv) /\
+                                real_lt (cv$3) (z$3) /\
+                                real_lt (z$3) (real_add (cv$3) sv) [71]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,70;
+                                ?z.
+                                    z IN k /\
+                                    real_lt (cv$2) (z$2) /\
+                                    real_lt (z$2) (real_add (cv$2) sv) /\
+                                    real_lt (cv$3) (z$3) /\
+                                    real_lt (z$3) (real_add (cv$3) sv) [72]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "z:real^3")),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,71;
+                                (?z.
+                                     z IN k /\
+                                     real_lt (cv$2) (z$2) /\
+                                     real_lt (z$2) (real_add (cv$2) sv) /\
+                                     real_lt (cv$3) (z$3) /\
+                                     real_lt (z$3) (real_add (cv$3) sv))
+                                ==> cube_dissection E /\
+                                    UNIONS E = face_sq /\
+                                    proj_k IN E /\
+                                    (!e.
+                                         e IN E /\ ~(e = proj_k)
+                                         ==> real_lt
+                                             (interval_length proj_k)
+                                             (interval_length e)) [73]
+                                proof
+                                  assume ?z.
+                                             z IN k /\
+                                             real_lt (cv$2) (z$2) /\
+                                             real_lt (z$2)
+                                             (real_add (cv$2) sv) /\
+                                             real_lt (cv$3) (z$3) /\
+                                             real_lt (z$3)
+                                             (real_add (cv$3) sv) [74];
+                                  closed_interval
+                                  [(vector :(real)list->real^2)
+                                   [ck$2; ck$3],
+                                   (vector :(real)list->real^2)
+                                   [real_add (ck$2) sk;
+                                    real_add (ck$3) sk]] =
+                                  closed_interval
+                                  [(vector :(real)list->real^2)
+                                   [interval_lowerbound k$2;
+                                    interval_lowerbound k$3],
+                                   (vector :(real)list->real^2)
+                                   [interval_upperbound k$2;
+                                    interval_upperbound k$3]] /\
+                                  k IN D /\
+                                  interval_lowerbound k$1 =
+                                  real_add (cv$1) sv /\
+                                  (?z.
+                                       z IN k /\
+                                       real_lt (cv$2) (z$2) /\
+                                       real_lt (z$2)
+                                       (real_add (cv$2) sv) /\
+                                       real_lt (cv$3) (z$3) /\
+                                       real_lt (z$3)
+                                       (real_add (cv$3) sv)) [75]
+                                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"] (ASM_REWRITE_TAC
+  [VECTOR_ADD_COMPONENT; VECTOR_MUL_COMPONENT; VEC_COMPONENT; REAL_MUL_RID]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74;
+                                  ?x.
+                                      closed_interval
+                                      [(vector :(real)list->real^2)
+                                       [ck$2; ck$3],
+                                       (vector :(real)list->real^2)
+                                       [real_add (ck$2) sk;
+                                        real_add (ck$3) sk]] =
+                                      closed_interval
+                                      [(vector :(real)list->real^2)
+                                       [interval_lowerbound x$2;
+                                        interval_lowerbound x$3],
+                                       (vector :(real)list->real^2)
+                                       [interval_upperbound x$2;
+                                        interval_upperbound x$3]] /\
+                                      x IN D /\
+                                      interval_lowerbound x$1 =
+                                      real_add (cv$1) sv /\
+                                      (?z.
+                                           z IN x /\
+                                           real_lt (cv$2) (z$2) /\
+                                           real_lt (z$2)
+                                           (real_add (cv$2) sv) /\
+                                           real_lt (cv$3) (z$3) /\
+                                           real_lt (z$3)
+                                           (real_add (cv$3) sv)) [76]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"] 1 (EXISTS_TAC (parse_term "k:real^3->bool")),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,75;
+                                  closed_interval
+                                  [(vector :(real)list->real^2)
+                                   [ck$2; ck$3],
+                                   (vector :(real)list->real^2)
+                                   [real_add (ck$2) sk;
+                                    real_add (ck$3) sk]] IN
+                                  IMAGE
+                                  (\m.
+                                       closed_interval
+                                       [(vector :(real)list->real^2)
+                                        [interval_lowerbound m$2;
+                                         interval_lowerbound m$3],
+                                        (vector :(real)list->real^2)
+                                        [interval_upperbound m$2;
+                                         interval_upperbound m$3]])
+                                  {m | m IN D /\
+                                       interval_lowerbound m$1 =
+                                       real_add (cv$1) sv /\
+                                       (?z.
+                                            z IN m /\
+                                            real_lt (cv$2) (z$2) /\
+                                            real_lt (z$2)
+                                            (real_add (cv$2) sv) /\
+                                            real_lt (cv$3) (z$3) /\
+                                            real_lt (z$3)
+                                            (real_add (cv$3) sv))} [77]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"] 1 (REWRITE_TAC [IN_IMAGE; IN_ELIM_THM]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,76;
+                                  proj_k IN
+                                  IMAGE
+                                  (\m.
+                                       closed_interval
+                                       [vector
+                                        [interval_lowerbound m$2;
+                                         interval_lowerbound m$3],
+                                        vector
+                                        [interval_upperbound m$2;
+                                         interval_upperbound m$3]])
+                                  {m | m IN D /\
+                                       interval_lowerbound m$1 =
+                                       real_add (cv$1) sv /\
+                                       (?z.
+                                            z IN m /\
+                                            real_lt (cv$2) (z$2) /\
+                                            real_lt (z$2)
+                                            (real_add (cv$2) sv) /\
+                                            real_lt (cv$3) (z$3) /\
+                                            real_lt (z$3)
+                                            (real_add (cv$3) sv))} [78]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"] 1 (EXPAND_TAC "proj_k"),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,77;
+                                  proj_k IN E [79]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"] 1 (EXPAND_TAC "E"),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,78;
+                                  proj_k IN E
+                                  ==> cube_dissection E /\
+                                      UNIONS E = face_sq /\
+                                      proj_k IN E /\
+                                      (!e.
+                                           e IN E /\ ~(e = proj_k)
+                                           ==> real_lt
+                                               (interval_length proj_k)
+                                               (interval_length e)) [80]
+                                  proof
+                                    assume proj_k IN E [81];
+                                    {m | m IN D /\
+                                         interval_lowerbound m$1 =
+                                         real_add (cv$1) sv /\
+                                         (?z.
+                                              z IN m /\
+                                              real_lt (cv$2) (z$2) /\
+                                              real_lt (z$2)
+                                              (real_add (cv$2) sv) /\
+                                              real_lt (cv$3) (z$3) /\
+                                              real_lt (z$3)
+                                              (real_add (cv$3) sv))} SUBSET
+                                    D [82]
+                                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""] (SET_TAC []),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81;
+                                    FINITE D /\
+                                    {m | m IN D /\
+                                         interval_lowerbound m$1 =
+                                         real_add (cv$1) sv /\
+                                         (?z.
+                                              z IN m /\
+                                              real_lt (cv$2) (z$2) /\
+                                              real_lt (z$2)
+                                              (real_add (cv$2) sv) /\
+                                              real_lt (cv$3) (z$3) /\
+                                              real_lt (z$3)
+                                              (real_add (cv$3) sv))} SUBSET
+                                    D [83]
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""] 1 (ASM_REWRITE_TAC []),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,82;
+                                    ?t.
+                                        FINITE t /\
+                                        {m | m IN D /\
+                                             interval_lowerbound m$1 =
+                                             real_add (cv$1) sv /\
+                                             (?z.
+                                                  z IN m /\
+                                                  real_lt (cv$2) (z$2) /\
+                                                  real_lt (z$2)
+                                                  (real_add (cv$2) sv) /\
+                                                  real_lt (cv$3) (z$3) /\
+                                                  real_lt (z$3)
+                                                  (real_add (cv$3) sv))} SUBSET
+                                        t [84]
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""] 1 (EXISTS_TAC (parse_term "D:(real^3->bool)->bool")),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,83;
+                                    FINITE
+                                    {m | m IN D /\
+                                         interval_lowerbound m$1 =
+                                         real_add (cv$1) sv /\
+                                         (?z.
+                                              z IN m /\
+                                              real_lt (cv$2) (z$2) /\
+                                              real_lt (z$2)
+                                              (real_add (cv$2) sv) /\
+                                              real_lt (cv$3) (z$3) /\
+                                              real_lt (z$3)
+                                              (real_add (cv$3) sv))} [85]
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""] 1 (MATCH_MP_TAC FINITE_SUBSET),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,84;
+                                    FINITE
+                                    (IMAGE
+                                     (\m.
+                                          closed_interval
+                                          [(vector :(real)list->real^2)
+                                           [interval_lowerbound m$2;
+                                            interval_lowerbound m$3],
+                                           (vector :(real)list->real^2)
+                                           [interval_upperbound m$2;
+                                            interval_upperbound m$3]])
+                                    {m | m IN D /\
+                                         interval_lowerbound m$1 =
+                                         real_add (cv$1) sv /\
+                                         (?z.
+                                              z IN m /\
+                                              real_lt (cv$2) (z$2) /\
+                                              real_lt (z$2)
+                                              (real_add (cv$2) sv) /\
+                                              real_lt (cv$3) (z$3) /\
+                                              real_lt (z$3)
+                                              (real_add (cv$3) sv))}) [86]
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""] 1 (MATCH_MP_TAC FINITE_IMAGE),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,85;
+                                    FINITE E [87]
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""] 1 (EXPAND_TAC "E"),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,86;
+                                    FINITE E
+                                    ==> cube_dissection E /\
+                                        UNIONS E = face_sq /\
+                                        proj_k IN E /\
+                                        (!e.
+                                             e IN E /\ ~(e = proj_k)
+                                             ==> real_lt
+                                                 (interval_length
+                                                 proj_k)
+                                                 (interval_length e)) [88]
+                                    proof
+                                      assume FINITE E [89];
+                                      !ea. ea IN E ==> cube ea [90]
+                                      proof
+                                        let ea be real^2->bool;
+                                        !z' ma.
+                                            real_lt (z'$3)
+                                            (real_add (cv$3) sv)
+                                            ==> real_lt (cv$3) (z'$3)
+                                            ==> real_lt (z'$2)
+                                                (real_add (cv$2) sv)
+                                            ==> real_lt (cv$2) (z'$2)
+                                            ==> z' IN ma
+                                            ==> interval_lowerbound ma$
+                                                1 =
+                                                real_add (cv$1) sv
+                                            ==> ma IN D
+                                            ==> ea =
+                                                closed_interval
+                                                [vector
+                                                 [interval_lowerbound
+                                                  ma$
+                                                  2;
+                                                  interval_lowerbound
+                                                  ma$
+                                                  3],
+                                                 vector
+                                                 [interval_upperbound
+                                                  ma$
+                                                  2;
+                                                  interval_upperbound
+                                                  ma$
+                                                  3]]
+                                            ==> cube ea [91]
+                                        proof
+                                          let z' be real^3;
+                                          let ma be real^3->bool;
+                                          assume real_lt (z'$3)
+                                                 (real_add (cv$3) sv) [92];
+                                          assume real_lt (cv$3) (z'$3) [93];
+                                          assume real_lt (z'$2)
+                                                 (real_add (cv$2) sv) [94];
+                                          assume real_lt (cv$2) (z'$2) [95];
+                                          assume z' IN ma [96];
+                                          assume interval_lowerbound ma$
+                                                 1 =
+                                                 real_add (cv$1) sv [97];
+                                          assume ma IN D [98];
+                                          assume (ea =
+                                                 closed_interval
+                                                 [vector
+                                                  [interval_lowerbound
+                                                   ma$
+                                                   2;
+                                                   interval_lowerbound
+                                                   ma$
+                                                   3],
+                                                  vector
+                                                  [interval_upperbound
+                                                   ma$
+                                                   2;
+                                                   interval_upperbound
+                                                   ma$
+                                                   3]]) [99];
+                                          (?cma sma.
+                                              real_lt (real_of_num 0)
+                                              sma /\
+                                              ma =
+                                              closed_interval
+                                              [cma,
+                                               vector_add cma
+                                               (sma % vec 1)]) [100]
+                                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [cube_dissection; cube]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,99,98,97,96,95,94,93,92;
+                                          !cma sma.
+                                              ma =
+                                              closed_interval
+                                              [cma,
+                                               vector_add cma
+                                               (sma % vec 1)]
+                                              ==> real_lt
+                                                  (real_of_num 0)
+                                                  sma
+                                              ==> cube ea [101]
+                                          proof
+                                            let cma be real^3;
+                                            let sma be real;
+                                            assume (ma =
+                                                   closed_interval
+                                                   [cma,
+                                                    vector_add cma
+                                                    (sma % vec 1)]) [102];
+                                            assume real_lt
+                                                   (real_of_num 0)
+                                                   sma [103];
+                                            interval_lowerbound ma =
+                                            cma /\
+                                            interval_upperbound ma =
+                                            vector_add cma
+                                            (sma % vec 1) [104]
+                                              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CUBE_BOUNDS_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,99,98,97,96,95,94,93,92,103,102;
+                                            interval_upperbound ma =
+                                            vector_add cma
+                                            (sma % vec 1)
+                                            ==> interval_lowerbound ma =
+                                                cma
+                                            ==> cube ea [105]
+                                            proof
+                                              assume interval_upperbound
+                                                     ma =
+                                                     vector_add cma
+                                                     (sma % vec 1) [106];
+                                              assume interval_lowerbound
+                                                     ma =
+                                                     cma [107];
+                                              (real_lt (real_of_num 0)
+                                              sma /\
+                                              closed_interval
+                                              [vector [cma$2; cma$3],
+                                               vector
+                                               [real_add (cma$2) sma;
+                                                real_add (cma$3) sma]] =
+                                              closed_interval
+                                              [vector [cma$2; cma$3],
+                                               vector_add
+                                               (vector [cma$2; cma$3])
+                                               (sma % (vec 1 :real^2))]) [108]
+                                                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [VECTOR2_CUBE]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,99,98,97,96,95,94,93,92,103,102,107,106;
+                                              (?d.
+                                                  real_lt
+                                                  (real_of_num 0)
+                                                  d /\
+                                                  closed_interval
+                                                  [vector
+                                                   [cma$2; cma$3],
+                                                   vector
+                                                   [real_add (cma$2)
+                                                    sma;
+                                                    real_add (cma$3)
+                                                    sma]] =
+                                                  closed_interval
+                                                  [vector
+                                                   [cma$2; cma$3],
+                                                   vector_add
+                                                   (vector
+                                                   [cma$2; cma$3])
+                                                   (d %
+                                                    (vec 1 :real^2))]) [109]
+                                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "sma:real")),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,99,98,97,96,95,94,93,92,103,102,107,106,108;
+                                              (?(a :real^2) d.
+                                                  real_lt
+                                                  (real_of_num 0)
+                                                  d /\
+                                                  closed_interval
+                                                  [vector
+                                                   [cma$2; cma$3],
+                                                   vector
+                                                   [real_add (cma$2)
+                                                    sma;
+                                                    real_add (cma$3)
+                                                    sma]] =
+                                                  closed_interval
+                                                  [(a :real^2),
+                                                   vector_add
+                                                   (a :real^2)
+                                                   (d % vec 1)]) [110]
+                                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "vector[(cma:real^3)$2; cma$3]:real^2")),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,99,98,97,96,95,94,93,92,103,102,107,106,109;
+                                            qed
+                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC
+  [VECTOR_ADD_COMPONENT;
+  VECTOR_MUL_COMPONENT;
+  VEC_COMPONENT;
+  REAL_MUL_RID;
+  cube]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,99,98,97,96,95,94,93,92,103,102,107,106,110;
+                                          qed
+                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "interval_lowerbound(ma:real^3->bool) = cma /\\\n         interval_upperbound ma = cma + sma % vec 1:real^3")
+  STRIP_ASSUME_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,99,98,97,96,95,94,93,92,103,102,104,105;
+                                        qed
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "?cma:real^3 sma. &0 < sma /\\ ma = interval[cma, cma + sma % vec 1]")
+  STRIP_ASSUME_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,99,98,97,96,95,94,93,92,100,101;
+                                        (?x.
+                                             ea =
+                                             closed_interval
+                                             [vector
+                                              [interval_lowerbound x$2;
+                                               interval_lowerbound x$3],
+                                              vector
+                                              [interval_upperbound x$2;
+                                               interval_upperbound x$3]] /\
+                                             x IN D /\
+                                             interval_lowerbound x$1 =
+                                             real_add (cv$1) sv /\
+                                             (?z.
+                                                  z IN x /\
+                                                  real_lt (cv$2) (z$2) /\
+                                                  real_lt (z$2)
+                                                  (real_add (cv$2) sv) /\
+                                                  real_lt (cv$3) (z$3) /\
+                                                  real_lt (z$3)
+                                                  (real_add (cv$3) sv)))
+                                        ==> cube ea [111]
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "ma:real^3->bool") STRIP_ASSUME_TAC)),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,91;
+                                        ea IN
+                                        IMAGE
+                                        (\m.
+                                             closed_interval
+                                             [vector
+                                              [interval_lowerbound m$2;
+                                               interval_lowerbound m$3],
+                                              vector
+                                              [interval_upperbound m$2;
+                                               interval_upperbound m$3]])
+                                        {m | m IN D /\
+                                             interval_lowerbound m$1 =
+                                             real_add (cv$1) sv /\
+                                             (?z.
+                                                  z IN m /\
+                                                  real_lt (cv$2) (z$2) /\
+                                                  real_lt (z$2)
+                                                  (real_add (cv$2) sv) /\
+                                                  real_lt (cv$3) (z$3) /\
+                                                  real_lt (z$3)
+                                                  (real_add (cv$3) sv))}
+                                        ==> cube ea [112]
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""] 1 (REWRITE_TAC [IN_IMAGE; IN_ELIM_THM]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,111;
+                                      qed
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""] 1 (EXPAND_TAC "E"),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,112;
+                                      !e. e IN E ==> cube e [113]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""] 1 (X_GEN_TAC (parse_term "ea:real^2->bool")),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,90;
+                                      (!e. e IN E ==> cube e)
+                                      ==> cube_dissection E /\
+                                          UNIONS E = face_sq /\
+                                          proj_k IN E /\
+                                          (!e.
+                                               e IN E /\ ~(e = proj_k)
+                                               ==> real_lt
+                                                   (interval_length
+                                                   proj_k)
+                                                   (interval_length e)) [114]
+                                      proof
+                                        assume !e. e IN E ==> cube e [115];
+                                        !e1 e2.
+                                            e1 IN E /\
+                                            e2 IN E /\
+                                            ~(e1 = e2)
+                                            ==> interior e1 INTER
+                                                interior e2 =
+                                                {} [116]
+                                        proof
+                                          let e1 e2 be real^2->bool;
+                                          ~(e1 = e2)
+                                          ==> e2 IN E
+                                          ==> e1 IN E
+                                          ==> interior e1 INTER
+                                              interior e2 =
+                                              {} [117]
+                                          proof
+                                            assume ~(e1 = e2) [118];
+                                            assume e2 IN E [119];
+                                            assume e1 IN E [120];
+                                            !c2 c1 z'' z' s2 s1 m2 m1.
+                                                interval_upperbound m2 =
+                                                vector_add c2
+                                                (s2 % vec 1)
+                                                ==> interval_lowerbound
+                                                    m2 =
+                                                    c2
+                                                ==> interval_upperbound
+                                                    m1 =
+                                                    vector_add c1
+                                                    (s1 % vec 1)
+                                                ==> interval_lowerbound
+                                                    m1 =
+                                                    c1
+                                                ==> m2 =
+                                                    closed_interval
+                                                    [c2,
+                                                     vector_add c2
+                                                     (s2 % vec 1)]
+                                                ==> real_lt
+                                                    (real_of_num 0)
+                                                    s2
+                                                ==> m1 =
+                                                    closed_interval
+                                                    [c1,
+                                                     vector_add c1
+                                                     (s1 % vec 1)]
+                                                ==> real_lt
+                                                    (real_of_num 0)
+                                                    s1
+                                                ==> ~(m1 = m2)
+                                                ==> real_lt (z''$3)
+                                                    (real_add (cv$3)
+                                                    sv)
+                                                ==> real_lt (cv$3)
+                                                    (z''$3)
+                                                ==> real_lt (z''$2)
+                                                    (real_add (cv$2)
+                                                    sv)
+                                                ==> real_lt (cv$2)
+                                                    (z''$2)
+                                                ==> z'' IN m2
+                                                ==> interval_lowerbound
+                                                    m2$
+                                                    1 =
+                                                    real_add (cv$1) sv
+                                                ==> m2 IN D
+                                                ==> e2 =
+                                                    closed_interval
+                                                    [vector
+                                                     [interval_lowerbound
+                                                      m2$
+                                                      2;
+                                                      interval_lowerbound
+                                                      m2$
+                                                      3],
+                                                     vector
+                                                     [interval_upperbound
+                                                      m2$
+                                                      2;
+                                                      interval_upperbound
+                                                      m2$
+                                                      3]]
+                                                ==> real_lt (z'$3)
+                                                    (real_add (cv$3)
+                                                    sv)
+                                                ==> real_lt (cv$3)
+                                                    (z'$3)
+                                                ==> real_lt (z'$2)
+                                                    (real_add (cv$2)
+                                                    sv)
+                                                ==> real_lt (cv$2)
+                                                    (z'$2)
+                                                ==> z' IN m1
+                                                ==> interval_lowerbound
+                                                    m1$
+                                                    1 =
+                                                    real_add (cv$1) sv
+                                                ==> m1 IN D
+                                                ==> e1 =
+                                                    closed_interval
+                                                    [vector
+                                                     [interval_lowerbound
+                                                      m1$
+                                                      2;
+                                                      interval_lowerbound
+                                                      m1$
+                                                      3],
+                                                     vector
+                                                     [interval_upperbound
+                                                      m1$
+                                                      2;
+                                                      interval_upperbound
+                                                      m1$
+                                                      3]]
+                                                ==> interior e1 INTER
+                                                    interior e2 =
+                                                    {} [121]
+                                            proof
+                                              let c2 c1 z'' z' be real^3;
+                                              let s2 s1 be real;
+                                              let m2 m1 be real^3->bool;
+                                              assume interval_upperbound
+                                                     m2 =
+                                                     vector_add c2
+                                                     (s2 % vec 1) [122];
+                                              assume interval_lowerbound
+                                                     m2 =
+                                                     c2 [123];
+                                              assume interval_upperbound
+                                                     m1 =
+                                                     vector_add c1
+                                                     (s1 % vec 1) [124];
+                                              assume interval_lowerbound
+                                                     m1 =
+                                                     c1 [125];
+                                              assume (m2 =
+                                                     closed_interval
+                                                     [c2,
+                                                      vector_add c2
+                                                      (s2 % vec 1)]) [126];
+                                              assume real_lt
+                                                     (real_of_num 0)
+                                                     s2 [127];
+                                              assume (m1 =
+                                                     closed_interval
+                                                     [c1,
+                                                      vector_add c1
+                                                      (s1 % vec 1)]) [128];
+                                              assume real_lt
+                                                     (real_of_num 0)
+                                                     s1 [129];
+                                              assume ~(m1 = m2) [130];
+                                              assume real_lt (z''$3)
+                                                     (real_add (cv$3)
+                                                     sv) [131];
+                                              assume real_lt (cv$3)
+                                                     (z''$3) [132];
+                                              assume real_lt (z''$2)
+                                                     (real_add (cv$2)
+                                                     sv) [133];
+                                              assume real_lt (cv$2)
+                                                     (z''$2) [134];
+                                              assume z'' IN m2 [135];
+                                              assume interval_lowerbound
+                                                     m2$
+                                                     1 =
+                                                     real_add (cv$1) sv [136];
+                                              assume m2 IN D [137];
+                                              assume (e2 =
+                                                     closed_interval
+                                                     [vector
+                                                      [interval_lowerbound
+                                                       m2$
+                                                       2;
+                                                       interval_lowerbound
+                                                       m2$
+                                                       3],
+                                                      vector
+                                                      [interval_upperbound
+                                                       m2$
+                                                       2;
+                                                       interval_upperbound
+                                                       m2$
+                                                       3]]) [138];
+                                              assume real_lt (z'$3)
+                                                     (real_add (cv$3)
+                                                     sv) [139];
+                                              assume real_lt (cv$3)
+                                                     (z'$3) [140];
+                                              assume real_lt (z'$2)
+                                                     (real_add (cv$2)
+                                                     sv) [141];
+                                              assume real_lt (cv$2)
+                                                     (z'$2) [142];
+                                              assume z' IN m1 [143];
+                                              assume interval_lowerbound
+                                                     m1$
+                                                     1 =
+                                                     real_add (cv$1) sv [144];
+                                              assume m1 IN D [145];
+                                              assume (e1 =
+                                                     closed_interval
+                                                     [vector
+                                                      [interval_lowerbound
+                                                       m1$
+                                                       2;
+                                                       interval_lowerbound
+                                                       m1$
+                                                       3],
+                                                      vector
+                                                      [interval_upperbound
+                                                       m1$
+                                                       2;
+                                                       interval_upperbound
+                                                       m1$
+                                                       3]]) [146];
+                                              c1$1 = c2$1
+                                              ==> interior e1 INTER
+                                                  interior e2 =
+                                                  {} [147]
+                                              proof
+                                                assume c1$1 = c2$1 [148];
+                                                interior m1 INTER
+                                                interior m2 =
+                                                {}
+                                                ==> interior e1 INTER
+                                                    interior e2 =
+                                                    {} [149]
+                                                proof
+                                                  assume interior m1 INTER
+                                                         interior m2 =
+                                                         {} [150];
+                                                  ~(interior e1 INTER
+                                                    interior e2 =
+                                                    {})
+                                                  ==> F [151]
+                                                  proof
+                                                    assume ~(interior
+                                                             e1 INTER
+                                                             interior
+                                                             e2 =
+                                                             {}) [152];
+                                                    !y.
+                                                        y IN
+                                                        interior e2
+                                                        ==> y IN
+                                                            interior e1
+                                                        ==> F [153]
+                                                    proof
+                                                      let y be real^2;
+                                                      assume y IN
+                                                             interior
+                                                             e2 [154];
+                                                      assume y IN
+                                                             interior
+                                                             e1 [155];
+                                                      (real_lt (c2$2)
+                                                       (y$1) /\
+                                                       real_lt (y$1)
+                                                       (real_add (c2$2)
+                                                       s2)) /\
+                                                      real_lt (c2$3)
+                                                      (y$2) /\
+                                                      real_lt (y$2)
+                                                      (real_add (c2$3)
+                                                      s2)
+                                                      ==> (real_lt
+                                                           (c1$2)
+                                                           (y$1) /\
+                                                           real_lt
+                                                           (y$1)
+                                                           (real_add
+                                                            (c1$2)
+                                                           s1)) /\
+                                                          real_lt
+                                                          (c1$3)
+                                                          (y$2) /\
+                                                          real_lt (y$2)
+                                                          (real_add
+                                                           (c1$3)
+                                                          s1)
+                                                      ==> ((real_lt
+                                                            (c2$1)
+                                                            (real_add
+                                                             (c2$1)
+                                                            (real_div
+                                                             (real_min
+                                                              s1
+                                                             s2)
+                                                            (real_of_num 2))) /\
+                                                            real_lt
+                                                            (real_add
+                                                             (c2$1)
+                                                            (real_div
+                                                             (real_min
+                                                              s1
+                                                             s2)
+                                                            (real_of_num 2)))
+                                                            (real_add
+                                                             (c2$1)
+                                                            s1)) /\
+                                                           (real_lt
+                                                            (c1$2)
+                                                            (y$1) /\
+                                                            real_lt
+                                                            (y$1)
+                                                            (real_add
+                                                             (c1$2)
+                                                            s1)) /\
+                                                           real_lt
+                                                           (c1$3)
+                                                           (y$2) /\
+                                                           real_lt
+                                                           (y$2)
+                                                           (real_add
+                                                            (c1$3)
+                                                           s1)) /\
+                                                          (real_lt
+                                                           (c2$1)
+                                                           (real_add
+                                                            (c2$1)
+                                                           (real_div
+                                                            (real_min
+                                                             s1
+                                                            s2)
+                                                           (real_of_num 2))) /\
+                                                           real_lt
+                                                           (real_add
+                                                            (c2$1)
+                                                           (real_div
+                                                            (real_min
+                                                             s1
+                                                            s2)
+                                                           (real_of_num 2)))
+                                                           (real_add
+                                                            (c2$1)
+                                                           s2)) /\
+                                                          (real_lt
+                                                           (c2$2)
+                                                           (y$1) /\
+                                                           real_lt
+                                                           (y$1)
+                                                           (real_add
+                                                            (c2$2)
+                                                           s2)) /\
+                                                          real_lt
+                                                          (c2$3)
+                                                          (y$2) /\
+                                                          real_lt (y$2)
+                                                          (real_add
+                                                           (c2$3)
+                                                          s2) [156]
+                                                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,118,146,145,144,143,142,141,140,139,138,137,136,135,134,133,132,131,130,129,128,127,126,125,124,123,122,148,150;
+                                                      y IN interior e2
+                                                      ==> y IN
+                                                          interior e1
+                                                      ==> ((real_lt
+                                                            (c2$1)
+                                                            (real_add
+                                                             (c2$1)
+                                                            (real_div
+                                                             (real_min
+                                                              s1
+                                                             s2)
+                                                            (real_of_num 2))) /\
+                                                            real_lt
+                                                            (real_add
+                                                             (c2$1)
+                                                            (real_div
+                                                             (real_min
+                                                              s1
+                                                             s2)
+                                                            (real_of_num 2)))
+                                                            (real_add
+                                                             (c2$1)
+                                                            s1)) /\
+                                                           (real_lt
+                                                            (c1$2)
+                                                            (y$1) /\
+                                                            real_lt
+                                                            (y$1)
+                                                            (real_add
+                                                             (c1$2)
+                                                            s1)) /\
+                                                           real_lt
+                                                           (c1$3)
+                                                           (y$2) /\
+                                                           real_lt
+                                                           (y$2)
+                                                           (real_add
+                                                            (c1$3)
+                                                           s1)) /\
+                                                          (real_lt
+                                                           (c2$1)
+                                                           (real_add
+                                                            (c2$1)
+                                                           (real_div
+                                                            (real_min
+                                                             s1
+                                                            s2)
+                                                           (real_of_num 2))) /\
+                                                           real_lt
+                                                           (real_add
+                                                            (c2$1)
+                                                           (real_div
+                                                            (real_min
+                                                             s1
+                                                            s2)
+                                                           (real_of_num 2)))
+                                                           (real_add
+                                                            (c2$1)
+                                                           s2)) /\
+                                                          (real_lt
+                                                           (c2$2)
+                                                           (y$1) /\
+                                                           real_lt
+                                                           (y$1)
+                                                           (real_add
+                                                            (c2$2)
+                                                           s2)) /\
+                                                          real_lt
+                                                          (c2$3)
+                                                          (y$2) /\
+                                                          real_lt (y$2)
+                                                          (real_add
+                                                           (c2$3)
+                                                          s2) [157]
+                                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC
+  [INTERIOR_CLOSED_INTERVAL;
+  IN_INTERVAL;
+  DIMINDEX_2;
+  FORALL_2;
+  VECTOR_2;
+  VECTOR_ADD_COMPONENT;
+  VECTOR_MUL_COMPONENT;
+  VEC_COMPONENT;
+  REAL_MUL_RID]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,118,146,145,144,143,142,141,140,139,138,137,136,135,134,133,132,131,130,129,128,127,126,125,124,123,122,148,150,156;
+                                                      y IN interior e1
+                                                      ==> ((real_lt
+                                                            (c2$1)
+                                                            (real_add
+                                                             (c2$1)
+                                                            (real_div
+                                                             (real_min
+                                                              s1
+                                                             s2)
+                                                            (real_of_num 2))) /\
+                                                            real_lt
+                                                            (real_add
+                                                             (c2$1)
+                                                            (real_div
+                                                             (real_min
+                                                              s1
+                                                             s2)
+                                                            (real_of_num 2)))
+                                                            (real_add
+                                                             (c2$1)
+                                                            s1)) /\
+                                                           (real_lt
+                                                            (c1$2)
+                                                            (y$1) /\
+                                                            real_lt
+                                                            (y$1)
+                                                            (real_add
+                                                             (c1$2)
+                                                            s1)) /\
+                                                           real_lt
+                                                           (c1$3)
+                                                           (y$2) /\
+                                                           real_lt
+                                                           (y$2)
+                                                           (real_add
+                                                            (c1$3)
+                                                           s1)) /\
+                                                          (real_lt
+                                                           (c2$1)
+                                                           (real_add
+                                                            (c2$1)
+                                                           (real_div
+                                                            (real_min
+                                                             s1
+                                                            s2)
+                                                           (real_of_num 2))) /\
+                                                           real_lt
+                                                           (real_add
+                                                            (c2$1)
+                                                           (real_div
+                                                            (real_min
+                                                             s1
+                                                            s2)
+                                                           (real_of_num 2)))
+                                                           (real_add
+                                                            (c2$1)
+                                                           s2)) /\
+                                                          (real_lt
+                                                           (c2$2)
+                                                           (y$1) /\
+                                                           real_lt
+                                                           (y$1)
+                                                           (real_add
+                                                            (c2$2)
+                                                           s2)) /\
+                                                          real_lt
+                                                          (c2$3)
+                                                          (y$2) /\
+                                                          real_lt (y$2)
+                                                          (real_add
+                                                           (c2$3)
+                                                          s2) [158]
+                                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "(y:real^2) IN interior(e2:real^2->bool)")),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,118,146,145,144,143,142,141,140,139,138,137,136,135,134,133,132,131,130,129,128,127,126,125,124,123,122,148,150,154,157;
+                                                      ((real_lt (c2$1)
+                                                        (real_add
+                                                         (c2$1)
+                                                        (real_div
+                                                         (real_min s1
+                                                         s2)
+                                                        (real_of_num 2))) /\
+                                                        real_lt
+                                                        (real_add
+                                                         (c2$1)
+                                                        (real_div
+                                                         (real_min s1
+                                                         s2)
+                                                        (real_of_num 2)))
+                                                        (real_add
+                                                         (c2$1)
+                                                        s1)) /\
+                                                       (real_lt (c1$2)
+                                                        (y$1) /\
+                                                        real_lt (y$1)
+                                                        (real_add
+                                                         (c1$2)
+                                                        s1)) /\
+                                                       real_lt (c1$3)
+                                                       (y$2) /\
+                                                       real_lt (y$2)
+                                                       (real_add (c1$3)
+                                                       s1)) /\
+                                                      (real_lt (c2$1)
+                                                       (real_add (c2$1)
+                                                       (real_div
+                                                        (real_min s1
+                                                        s2)
+                                                       (real_of_num 2))) /\
+                                                       real_lt
+                                                       (real_add (c2$1)
+                                                       (real_div
+                                                        (real_min s1
+                                                        s2)
+                                                       (real_of_num 2)))
+                                                       (real_add (c2$1)
+                                                       s2)) /\
+                                                      (real_lt (c2$2)
+                                                       (y$1) /\
+                                                       real_lt (y$1)
+                                                       (real_add (c2$2)
+                                                       s2)) /\
+                                                      real_lt (c2$3)
+                                                      (y$2) /\
+                                                      real_lt (y$2)
+                                                      (real_add (c2$3)
+                                                      s2) [159]
+                                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "(y:real^2) IN interior(e1:real^2->bool)")),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,118,146,145,144,143,142,141,140,139,138,137,136,135,134,133,132,131,130,129,128,127,126,125,124,123,122,148,150,155,154,158;
+                                                      vector
+                                                      [real_add (c1$1)
+                                                       (real_div
+                                                        (real_min s1
+                                                        s2)
+                                                       (real_of_num 2));
+                                                       y$1; y$2] IN
+                                                      interior m1 /\
+                                                      vector
+                                                      [real_add (c1$1)
+                                                       (real_div
+                                                        (real_min s1
+                                                        s2)
+                                                       (real_of_num 2));
+                                                       y$1; y$2] IN
+                                                      interior m2 [160]
+                                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC
+  [INTERIOR_CLOSED_INTERVAL;
+  IN_INTERVAL;
+  DIMINDEX_3;
+  FORALL_3;
+  VECTOR_3;
+  VECTOR_ADD_COMPONENT;
+  VECTOR_MUL_COMPONENT;
+  VEC_COMPONENT;
+  REAL_MUL_RID]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,118,146,145,144,143,142,141,140,139,138,137,136,135,134,133,132,131,130,129,128,127,126,125,124,123,122,148,150,155,154,159;
+                                                      vector
+                                                      [real_add (c1$1)
+                                                       (real_div
+                                                        (real_min s1
+                                                        s2)
+                                                       (real_of_num 2));
+                                                       y$1; y$2] IN
+                                                      interior m2
+                                                      ==> vector
+                                                          [real_add
+                                                           (c1$1)
+                                                           (real_div
+                                                            (real_min
+                                                             s1
+                                                            s2)
+                                                           (real_of_num 2));
+                                                           y$1; 
+                                                           y$2] IN
+                                                          interior m1
+                                                      ==> F [161]
+                                                      proof
+                                                        assume vector
+                                                               [real_add
+                                                                (c1$1)
+                                                                (real_div
+                                                                 (real_min
+                                                                  s1
+                                                                 s2)
+                                                                (real_of_num 2));
+                                                                y$1;
+                                                                y$2] IN
+                                                               interior
+                                                               m2 [162];
+                                                        assume vector
+                                                               [real_add
+                                                                (c1$1)
+                                                                (real_div
+                                                                 (real_min
+                                                                  s1
+                                                                 s2)
+                                                                (real_of_num 2));
+                                                                y$1;
+                                                                y$2] IN
+                                                               interior
+                                                               m1 [163];
+                                                        interior m1 INTER
+                                                        interior m2 =
+                                                        {}
+                                                        ==> F [164]
+                                                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,118,146,145,144,143,142,141,140,139,138,137,136,135,134,133,132,131,130,129,128,127,126,125,124,123,122,148,155,154,163,162;
+                                                      qed
+                                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "interior(m1:real^3->bool) INTER interior m2 = {}")),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,118,146,145,144,143,142,141,140,139,138,137,136,135,134,133,132,131,130,129,128,127,126,125,124,123,122,148,150,155,154,163,162,164;
+                                                    qed
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "vector[(c1:real^3)$1 + min s1 s2 / &2;\n                (y:real^2)$1; y$2]:real^3 IN interior m1 /\\\n         vector[(c1:real^3)$1 + min s1 s2 / &2;\n                (y:real^2)$1; y$2]:real^3 IN interior m2")
+  STRIP_ASSUME_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,118,146,145,144,143,142,141,140,139,138,137,136,135,134,133,132,131,130,129,128,127,126,125,124,123,122,148,150,155,154,160,161;
+                                                    ~(?x.
+                                                          x IN
+                                                          interior e1 /\
+                                                          x IN
+                                                          interior e2) [165]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "y:real^2") STRIP_ASSUME_TAC)),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,118,146,145,144,143,142,141,140,139,138,137,136,135,134,133,132,131,130,129,128,127,126,125,124,123,122,148,150,153;
+                                                    (?x.
+                                                         x IN
+                                                         interior e1 INTER
+                                                         interior e2)
+                                                    ==> F [166]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_INTER]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,118,146,145,144,143,142,141,140,139,138,137,136,135,134,133,132,131,130,129,128,127,126,125,124,123,122,148,150,165;
+                                                  qed
+                                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [GSYM MEMBER_NOT_EMPTY]))),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,118,146,145,144,143,142,141,140,139,138,137,136,135,134,133,132,131,130,129,128,127,126,125,124,123,122,148,150,152,166;
+                                                qed
+                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (TAUT (parse_term "(~p ==> F) ==> p"))),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,118,146,145,144,143,142,141,140,139,138,137,136,135,134,133,132,131,130,129,128,127,126,125,124,123,122,148,150,151;
+                                              qed
+                                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MESON_ASSUME_TAC [cube_dissection; division_of]
+  (parse_term "interior(m1:real^3->bool) INTER interior m2 = {}")),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,118,146,145,144,143,142,141,140,139,138,137,136,135,134,133,132,131,130,129,128,127,126,125,124,123,122,148,149;
+                                            qed
+                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MESON_ASSUME_TAC [] (parse_term "(c1:real^3)$1 = (c2:real^3)$1")),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,118,146,145,144,143,142,141,140,139,138,137,136,135,134,133,132,131,130,129,128,127,126,125,124,123,122,147;
+                                          qed
+                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; ""; ""; ""] 1 (E_PAIR_PREIMAGE_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,120,119,118,121;
+                                        qed
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"] 1 (STRIP_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,117;
+                                        (!e1 e2.
+                                             e1 IN E /\
+                                             e2 IN E /\
+                                             ~(e1 = e2)
+                                             ==> interior e1 INTER
+                                                 interior e2 =
+                                                 {})
+                                        ==> cube_dissection E /\
+                                            UNIONS E = face_sq /\
+                                            proj_k IN E /\
+                                            (!e.
+                                                 e IN E /\
+                                                 ~(e = proj_k)
+                                                 ==> real_lt
+                                                     (interval_length
+                                                     proj_k)
+                                                     (interval_length
+                                                     e)) [167]
+                                        proof
+                                          assume !e1 e2.
+                                                     e1 IN E /\
+                                                     e2 IN E /\
+                                                     ~(e1 = e2)
+                                                     ==> interior e1 INTER
+                                                         interior e2 =
+                                                         {} [168];
+                                          !e1 e2.
+                                              e1 IN E /\
+                                              e2 IN E /\
+                                              ~(e1 = e2)
+                                              ==> ~(interval_length e1 =
+                                                    interval_length e2) [169]
+                                          proof
+                                            let e1 e2 be real^2->bool;
+                                            ~(e1 = e2)
+                                            ==> e2 IN E
+                                            ==> e1 IN E
+                                            ==> ~(interval_length e1 =
+                                                  interval_length e2) [170]
+                                            proof
+                                              assume ~(e1 = e2) [171];
+                                              assume e2 IN E [172];
+                                              assume e1 IN E [173];
+                                              !c2 c1 z'' z' s2 s1 m2 m1.
+                                                  interval_upperbound
+                                                  m2 =
+                                                  vector_add c2
+                                                  (s2 % vec 1)
+                                                  ==> interval_lowerbound
+                                                      m2 =
+                                                      c2
+                                                  ==> interval_upperbound
+                                                      m1 =
+                                                      vector_add c1
+                                                      (s1 % vec 1)
+                                                  ==> interval_lowerbound
+                                                      m1 =
+                                                      c1
+                                                  ==> m2 =
+                                                      closed_interval
+                                                      [c2,
+                                                       vector_add c2
+                                                       (s2 % vec 1)]
+                                                  ==> real_lt
+                                                      (real_of_num 0)
+                                                      s2
+                                                  ==> m1 =
+                                                      closed_interval
+                                                      [c1,
+                                                       vector_add c1
+                                                       (s1 % vec 1)]
+                                                  ==> real_lt
+                                                      (real_of_num 0)
+                                                      s1
+                                                  ==> ~(m1 = m2)
+                                                  ==> real_lt (z''$3)
+                                                      (real_add (cv$3)
+                                                      sv)
+                                                  ==> real_lt (cv$3)
+                                                      (z''$3)
+                                                  ==> real_lt (z''$2)
+                                                      (real_add (cv$2)
+                                                      sv)
+                                                  ==> real_lt (cv$2)
+                                                      (z''$2)
+                                                  ==> z'' IN m2
+                                                  ==> interval_lowerbound
+                                                      m2$
+                                                      1 =
+                                                      real_add (cv$1)
+                                                      sv
+                                                  ==> m2 IN D
+                                                  ==> e2 =
+                                                      closed_interval
+                                                      [vector
+                                                       [interval_lowerbound
+                                                        m2$
+                                                        2;
+                                                        interval_lowerbound
+                                                        m2$
+                                                        3],
+                                                       vector
+                                                       [interval_upperbound
+                                                        m2$
+                                                        2;
+                                                        interval_upperbound
+                                                        m2$
+                                                        3]]
+                                                  ==> real_lt (z'$3)
+                                                      (real_add (cv$3)
+                                                      sv)
+                                                  ==> real_lt (cv$3)
+                                                      (z'$3)
+                                                  ==> real_lt (z'$2)
+                                                      (real_add (cv$2)
+                                                      sv)
+                                                  ==> real_lt (cv$2)
+                                                      (z'$2)
+                                                  ==> z' IN m1
+                                                  ==> interval_lowerbound
+                                                      m1$
+                                                      1 =
+                                                      real_add (cv$1)
+                                                      sv
+                                                  ==> m1 IN D
+                                                  ==> e1 =
+                                                      closed_interval
+                                                      [vector
+                                                       [interval_lowerbound
+                                                        m1$
+                                                        2;
+                                                        interval_lowerbound
+                                                        m1$
+                                                        3],
+                                                       vector
+                                                       [interval_upperbound
+                                                        m1$
+                                                        2;
+                                                        interval_upperbound
+                                                        m1$
+                                                        3]]
+                                                  ==> ~(interval_length
+                                                        e1 =
+                                                        interval_length
+                                                        e2) [174]
+                                              proof
+                                                let c2 c1 z'' z' be real^3;
+                                                let s2 s1 be real;
+                                                let m2 m1 be real^3->bool;
+                                                assume interval_upperbound
+                                                       m2 =
+                                                       vector_add c2
+                                                       (s2 % vec 1) [175];
+                                                assume interval_lowerbound
+                                                       m2 =
+                                                       c2 [176];
+                                                assume interval_upperbound
+                                                       m1 =
+                                                       vector_add c1
+                                                       (s1 % vec 1) [177];
+                                                assume interval_lowerbound
+                                                       m1 =
+                                                       c1 [178];
+                                                assume (m2 =
+                                                       closed_interval
+                                                       [c2,
+                                                        vector_add c2
+                                                        (s2 % vec 1)]) [179];
+                                                assume real_lt
+                                                       (real_of_num 0)
+                                                       s2 [180];
+                                                assume (m1 =
+                                                       closed_interval
+                                                       [c1,
+                                                        vector_add c1
+                                                        (s1 % vec 1)]) [181];
+                                                assume real_lt
+                                                       (real_of_num 0)
+                                                       s1 [182];
+                                                assume ~(m1 = m2) [183];
+                                                assume real_lt (z''$3)
+                                                       (real_add (cv$3)
+                                                       sv) [184];
+                                                assume real_lt (cv$3)
+                                                       (z''$3) [185];
+                                                assume real_lt (z''$2)
+                                                       (real_add (cv$2)
+                                                       sv) [186];
+                                                assume real_lt (cv$2)
+                                                       (z''$2) [187];
+                                                assume z'' IN m2 [188];
+                                                assume interval_lowerbound
+                                                       m2$
+                                                       1 =
+                                                       real_add (cv$1)
+                                                       sv [189];
+                                                assume m2 IN D [190];
+                                                assume (e2 =
+                                                       closed_interval
+                                                       [vector
+                                                        [interval_lowerbound
+                                                         m2$
+                                                         2;
+                                                         interval_lowerbound
+                                                         m2$
+                                                         3],
+                                                        vector
+                                                        [interval_upperbound
+                                                         m2$
+                                                         2;
+                                                         interval_upperbound
+                                                         m2$
+                                                         3]]) [191];
+                                                assume real_lt (z'$3)
+                                                       (real_add (cv$3)
+                                                       sv) [192];
+                                                assume real_lt (cv$3)
+                                                       (z'$3) [193];
+                                                assume real_lt (z'$2)
+                                                       (real_add (cv$2)
+                                                       sv) [194];
+                                                assume real_lt (cv$2)
+                                                       (z'$2) [195];
+                                                assume z' IN m1 [196];
+                                                assume interval_lowerbound
+                                                       m1$
+                                                       1 =
+                                                       real_add (cv$1)
+                                                       sv [197];
+                                                assume m1 IN D [198];
+                                                assume (e1 =
+                                                       closed_interval
+                                                       [vector
+                                                        [interval_lowerbound
+                                                         m1$
+                                                         2;
+                                                         interval_lowerbound
+                                                         m1$
+                                                         3],
+                                                        vector
+                                                        [interval_upperbound
+                                                         m1$
+                                                         2;
+                                                         interval_upperbound
+                                                         m1$
+                                                         3]]) [199];
+                                                interval_length
+                                                (closed_interval
+                                                [vector [c1$2; c1$3],
+                                                 vector_add
+                                                 (vector [c1$2; c1$3])
+                                                 (s1 % (vec 1 :real^2))]) =
+                                                s1 [200]
+                                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [INTERVAL_LENGTH_CUBE_POS]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,171,199,198,197,196,195,194,193,192,191,190,189,188,187,186,185,184,183,182,181,180,179,178,177,176,175;
+                                                interval_length e1 = s1 [201]
+                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC
+  [VECTOR_ADD_COMPONENT;
+  VECTOR_MUL_COMPONENT;
+  VEC_COMPONENT;
+  REAL_MUL_RID;
+  VECTOR2_CUBE]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,171,199,198,197,196,195,194,193,192,191,190,189,188,187,186,185,184,183,182,181,180,179,178,177,176,175,200;
+                                                interval_length
+                                                (closed_interval
+                                                [vector [c2$2; c2$3],
+                                                 vector_add
+                                                 (vector [c2$2; c2$3])
+                                                 (s2 % (vec 1 :real^2))]) =
+                                                s2 [202]
+                                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [INTERVAL_LENGTH_CUBE_POS]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,171,199,198,197,196,195,194,193,192,191,190,189,188,187,186,185,184,183,182,181,180,179,178,177,176,175;
+                                                interval_length e2 = s2 [203]
+                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC
+  [VECTOR_ADD_COMPONENT;
+  VECTOR_MUL_COMPONENT;
+  VEC_COMPONENT;
+  REAL_MUL_RID;
+  VECTOR2_CUBE]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,171,199,198,197,196,195,194,193,192,191,190,189,188,187,186,185,184,183,182,181,180,179,178,177,176,175,202;
+                                                interval_length e1 = s1 /\
+                                                interval_length e2 = s2 [204]
+                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,171,199,198,197,196,195,194,193,192,191,190,189,188,187,186,185,184,183,182,181,180,179,178,177,176,175,201,203;
+                                                interval_length e2 = s2
+                                                ==> interval_length e1 =
+                                                    s1
+                                                ==> ~(interval_length
+                                                      e1 =
+                                                      interval_length
+                                                      e2) [205]
+                                                proof
+                                                  assume interval_length
+                                                         e2 =
+                                                         s2 [206];
+                                                  assume interval_length
+                                                         e1 =
+                                                         s1 [207];
+                                                  ~(interval_length m1 =
+                                                    interval_length m2) [208]
+                                                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [cube_dissection; pairwise]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,171,199,198,197,196,195,194,193,192,191,190,189,188,187,186,185,184,183,182,181,180,179,178,177,176,175,207,206;
+                                                  ~(interval_length m1 =
+                                                    interval_length m2)
+                                                  ==> ~(interval_length
+                                                        e1 =
+                                                        interval_length
+                                                        e2) [209]
+                                                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [INTERVAL_LENGTH_CUBE_POS]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,171,199,198,197,196,195,194,193,192,191,190,189,188,187,186,185,184,183,182,181,180,179,178,177,176,175,207,206;
+                                                qed
+                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "~(interval_length(m1:real^3->bool) = interval_length(m2:real^3->bool))")
+  MP_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,171,199,198,197,196,195,194,193,192,191,190,189,188,187,186,185,184,183,182,181,180,179,178,177,176,175,207,206,208,209;
+                                              qed
+                                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "interval_length(e1:real^2->bool) = s1 /\\\n         interval_length(e2:real^2->bool) = s2")
+  STRIP_ASSUME_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,171,199,198,197,196,195,194,193,192,191,190,189,188,187,186,185,184,183,182,181,180,179,178,177,176,175,204,205;
+                                            qed
+                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; ""; ""; ""] 1 (E_PAIR_PREIMAGE_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,173,172,171,174;
+                                          qed
+                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"] 1 (STRIP_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,170;
+                                          !x y.
+                                              x IN E /\
+                                              y IN E /\
+                                              ~(x = y)
+                                              ==> ~(interval_length x =
+                                                    interval_length y) [210]
+                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"] 1 (MAP_EVERY X_GEN_TAC
+  [parse_term "e1:real^2->bool"; parse_term "e2:real^2->bool"]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,169;
+                                          pairwise
+                                          (\k k'.
+                                               ~(interval_length k =
+                                                 interval_length k'))
+                                          E [211]
+                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"] 1 (REWRITE_TAC [pairwise]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,210;
+                                          pairwise
+                                          (\k k'.
+                                               ~(interval_length k =
+                                                 interval_length k'))
+                                          E
+                                          ==> cube_dissection E /\
+                                              UNIONS E = face_sq /\
+                                              proj_k IN E /\
+                                              (!e.
+                                                   e IN E /\
+                                                   ~(e = proj_k)
+                                                   ==> real_lt
+                                                       (interval_length
+                                                       proj_k)
+                                                       (interval_length
+                                                       e)) [212]
+                                          proof
+                                            assume pairwise
+                                                   (\k k'.
+                                                        ~(interval_length
+                                                          k =
+                                                          interval_length
+                                                          k'))
+                                                   E [213];
+                                            !ef.
+                                                ef IN E
+                                                ==> ef SUBSET UNIONS E /\
+                                                    ~(ef = {}) /\
+                                                    (?a b.
+                                                         ef =
+                                                         closed_interval
+                                                         [a,b]) [214]
+                                            proof
+                                              let ef be real^2->bool;
+                                              ef IN E
+                                              ==> ef SUBSET UNIONS E /\
+                                                  ~(ef = {}) /\
+                                                  (?a b.
+                                                       ef =
+                                                       closed_interval
+                                                       [a,b]) [215]
+                                              proof
+                                                assume ef IN E [216];
+                                                ef SUBSET UNIONS E [217]
+                                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""] (ASM SET_TAC []),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,216;
+                                                ~(ef = {}) [218]
+                                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""] (ASM_MESON_TAC [CUBE_IMP_NONEMPTY]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,216;
+                                                (?a b.
+                                                    ef =
+                                                    closed_interval
+                                                    [a,b]) [219]
+                                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""] (ASM_MESON_TAC [cube]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,216;
+                                              qed
+                                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""] 3 (REPEAT CONJ_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,216,217,218,219;
+                                            qed
+                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"] 1 (DISCH_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,215;
+                                            !k.
+                                                k IN E
+                                                ==> k SUBSET UNIONS E /\
+                                                    ~(k = {}) /\
+                                                    (?a b.
+                                                         k =
+                                                         closed_interval
+                                                         [a,b]) [220]
+                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"] 1 (X_GEN_TAC (parse_term "ef:real^2->bool")),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,214;
+                                            !k1 k2.
+                                                k1 IN E /\
+                                                k2 IN E /\
+                                                ~(k1 = k2)
+                                                ==> interior k1 INTER
+                                                    interior k2 =
+                                                    {} [221]
+                                              by ACCEPT_TAC,168;
+                                            !k. k IN E ==> cube k [222]
+                                              by ACCEPT_TAC,115;
+                                            (FINITE E /\
+                                             (!k.
+                                                  k IN E
+                                                  ==> k SUBSET UNIONS E /\
+                                                      ~(k = {}) /\
+                                                      (?a b.
+                                                           k =
+                                                           closed_interval
+                                                           [a,b])) /\
+                                             (!k1 k2.
+                                                  k1 IN E /\
+                                                  k2 IN E /\
+                                                  ~(k1 = k2)
+                                                  ==> interior k1 INTER
+                                                      interior k2 =
+                                                      {})) /\
+                                            (!k. k IN E ==> cube k) /\
+                                            pairwise
+                                            (\k k'.
+                                                 ~(interval_length k =
+                                                   interval_length k'))
+                                            E [223]
+                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"] 5 (REPEAT CONJ_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,89,220,221,222,213;
+                                            cube_dissection E [224]
+                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"] 1 (REWRITE_TAC [cube_dissection; division_of]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,223;
+                                            cube_dissection E
+                                            ==> cube_dissection E /\
+                                                UNIONS E = face_sq /\
+                                                proj_k IN E /\
+                                                (!e.
+                                                     e IN E /\
+                                                     ~(e = proj_k)
+                                                     ==> real_lt
+                                                         (interval_length
+                                                         proj_k)
+                                                         (interval_length
+                                                         e)) [225]
+                                            proof
+                                              assume cube_dissection E [226];
+                                              !p.
+                                                  (?t.
+                                                       t IN E /\ p IN t)
+                                                  ==> p IN face_sq [227]
+                                              proof
+                                                let p be real^2;
+                                                !ep.
+                                                    p IN ep
+                                                    ==> ep IN E
+                                                    ==> p IN face_sq [228]
+                                                proof
+                                                  let ep be real^2->bool;
+                                                  assume p IN ep [229];
+                                                  assume ep IN E [230];
+                                                  !z' mp.
+                                                      real_lt (z'$3)
+                                                      (real_add (cv$3)
+                                                      sv)
+                                                      ==> real_lt
+                                                          (cv$3)
+                                                          (z'$3)
+                                                      ==> real_lt
+                                                          (z'$2)
+                                                          (real_add
+                                                           (cv$2)
+                                                          sv)
+                                                      ==> real_lt
+                                                          (cv$2)
+                                                          (z'$2)
+                                                      ==> z' IN mp
+                                                      ==> interval_lowerbound
+                                                          mp$
+                                                          1 =
+                                                          real_add
+                                                          (cv$1)
+                                                          sv
+                                                      ==> mp IN D
+                                                      ==> ep =
+                                                          closed_interval
+                                                          [vector
+                                                           [interval_lowerbound
+                                                            mp$
+                                                            2;
+                                                            interval_lowerbound
+                                                            mp$
+                                                            3],
+                                                           vector
+                                                           [interval_upperbound
+                                                            mp$
+                                                            2;
+                                                            interval_upperbound
+                                                            mp$
+                                                            3]]
+                                                      ==> p IN face_sq [231]
+                                                  proof
+                                                    let z' be real^3;
+                                                    let mp be real^3->bool;
+                                                    assume real_lt
+                                                           (z'$3)
+                                                           (real_add
+                                                            (cv$3)
+                                                           sv) [232];
+                                                    assume real_lt
+                                                           (cv$3)
+                                                           (z'$3) [233];
+                                                    assume real_lt
+                                                           (z'$2)
+                                                           (real_add
+                                                            (cv$2)
+                                                           sv) [234];
+                                                    assume real_lt
+                                                           (cv$2)
+                                                           (z'$2) [235];
+                                                    assume z' IN mp [236];
+                                                    assume interval_lowerbound
+                                                           mp$
+                                                           1 =
+                                                           real_add
+                                                           (cv$1)
+                                                           sv [237];
+                                                    assume mp IN D [238];
+                                                    assume (ep =
+                                                           closed_interval
+                                                           [vector
+                                                            [interval_lowerbound
+                                                             mp$
+                                                             2;
+                                                             interval_lowerbound
+                                                             mp$
+                                                             3],
+                                                            vector
+                                                            [interval_upperbound
+                                                             mp$
+                                                             2;
+                                                             interval_upperbound
+                                                             mp$
+                                                             3]]) [239];
+                                                    ?z.
+                                                        z IN mp /\
+                                                        real_lt (cv$2)
+                                                        (z$2) /\
+                                                        real_lt (z$2)
+                                                        (real_add
+                                                         (cv$2)
+                                                        sv) /\
+                                                        real_lt (cv$3)
+                                                        (z$3) /\
+                                                        real_lt (z$3)
+                                                        (real_add
+                                                         (cv$3)
+                                                        sv) [240]
+                                                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,229,239,238,237,236,235,234,233,232;
+                                                    mp IN D /\
+                                                    interval_lowerbound
+                                                    mp$
+                                                    1 =
+                                                    interval_upperbound
+                                                    v$
+                                                    1 /\
+                                                    (?z.
+                                                         z IN mp /\
+                                                         real_lt
+                                                         (interval_lowerbound
+                                                          v$
+                                                          2)
+                                                         (z$2) /\
+                                                         real_lt (z$2)
+                                                         (interval_upperbound
+                                                          v$
+                                                          2) /\
+                                                         real_lt
+                                                         (interval_lowerbound
+                                                          v$
+                                                          3)
+                                                         (z$3) /\
+                                                         real_lt (z$3)
+                                                         (interval_upperbound
+                                                          v$
+                                                          3)) [241]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC
+  [VECTOR_ADD_COMPONENT; VECTOR_MUL_COMPONENT; VEC_COMPONENT; REAL_MUL_RID]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,229,239,238,237,236,235,234,233,232,240;
+                                                    real_le
+                                                    (interval_lowerbound
+                                                     v$
+                                                     2)
+                                                    (interval_lowerbound
+                                                     mp$
+                                                     2) /\
+                                                    real_le
+                                                    (interval_upperbound
+                                                     mp$
+                                                     2)
+                                                    (interval_upperbound
+                                                     v$
+                                                     2) /\
+                                                    real_le
+                                                    (interval_lowerbound
+                                                     v$
+                                                     3)
+                                                    (interval_lowerbound
+                                                     mp$
+                                                     3) /\
+                                                    real_le
+                                                    (interval_upperbound
+                                                     mp$
+                                                     3)
+                                                    (interval_upperbound
+                                                     v$
+                                                     3)
+                                                    ==> real_le (cv$2)
+                                                        (interval_lowerbound
+                                                         mp$
+                                                         2) /\
+                                                        real_le
+                                                        (interval_upperbound
+                                                         mp$
+                                                         2)
+                                                        (real_add
+                                                         (cv$2)
+                                                        sv) /\
+                                                        real_le (cv$3)
+                                                        (interval_lowerbound
+                                                         mp$
+                                                         3) /\
+                                                        real_le
+                                                        (interval_upperbound
+                                                         mp$
+                                                         3)
+                                                        (real_add
+                                                         (cv$3)
+                                                        sv) [242]
+                                                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC
+  [VECTOR_ADD_COMPONENT; VECTOR_MUL_COMPONENT; VEC_COMPONENT; REAL_MUL_RID]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,229,239,238,237,236,235,234,233,232;
+                                                    (mp IN D /\
+                                                     interval_lowerbound
+                                                     mp$
+                                                     1 =
+                                                     interval_upperbound
+                                                     v$
+                                                     1 /\
+                                                     (?z.
+                                                          z IN mp /\
+                                                          real_lt
+                                                          (interval_lowerbound
+                                                           v$
+                                                           2)
+                                                          (z$2) /\
+                                                          real_lt (z$2)
+                                                          (interval_upperbound
+                                                           v$
+                                                           2) /\
+                                                          real_lt
+                                                          (interval_lowerbound
+                                                           v$
+                                                           3)
+                                                          (z$3) /\
+                                                          real_lt (z$3)
+                                                          (interval_upperbound
+                                                           v$
+                                                           3))
+                                                     ==> real_le
+                                                         (interval_lowerbound
+                                                          v$
+                                                          2)
+                                                         (interval_lowerbound
+                                                          mp$
+                                                          2) /\
+                                                         real_le
+                                                         (interval_upperbound
+                                                          mp$
+                                                          2)
+                                                         (interval_upperbound
+                                                          v$
+                                                          2) /\
+                                                         real_le
+                                                         (interval_lowerbound
+                                                          v$
+                                                          3)
+                                                         (interval_lowerbound
+                                                          mp$
+                                                          3) /\
+                                                         real_le
+                                                         (interval_upperbound
+                                                          mp$
+                                                          3)
+                                                         (interval_upperbound
+                                                          v$
+                                                          3))
+                                                    ==> real_le (cv$2)
+                                                        (interval_lowerbound
+                                                         mp$
+                                                         2) /\
+                                                        real_le
+                                                        (interval_upperbound
+                                                         mp$
+                                                         2)
+                                                        (real_add
+                                                         (cv$2)
+                                                        sv) /\
+                                                        real_le (cv$3)
+                                                        (interval_lowerbound
+                                                         mp$
+                                                         3) /\
+                                                        real_le
+                                                        (interval_upperbound
+                                                         mp$
+                                                         3)
+                                                        (real_add
+                                                         (cv$3)
+                                                        sv) [243]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,229,239,238,237,236,235,234,233,232,241,242;
+                                                    real_le (cv$2)
+                                                    (interval_lowerbound
+                                                     mp$
+                                                     2) /\
+                                                    real_le
+                                                    (interval_upperbound
+                                                     mp$
+                                                     2)
+                                                    (real_add (cv$2)
+                                                    sv) /\
+                                                    real_le (cv$3)
+                                                    (interval_lowerbound
+                                                     mp$
+                                                     3) /\
+                                                    real_le
+                                                    (interval_upperbound
+                                                     mp$
+                                                     3)
+                                                    (real_add (cv$3)
+                                                    sv) [244]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (USE_THEN "vcont" ((o) MP_TAC (SPEC (parse_term "mp:real^3->bool")))),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,229,239,238,237,236,235,234,233,232,243;
+                                                    real_le
+                                                    (interval_upperbound
+                                                     mp$
+                                                     3)
+                                                    (real_add (cv$3)
+                                                    sv)
+                                                    ==> real_le (cv$3)
+                                                        (interval_lowerbound
+                                                         mp$
+                                                         3)
+                                                    ==> real_le
+                                                        (interval_upperbound
+                                                         mp$
+                                                         2)
+                                                        (real_add
+                                                         (cv$2)
+                                                        sv)
+                                                    ==> real_le (cv$2)
+                                                        (interval_lowerbound
+                                                         mp$
+                                                         2)
+                                                    ==> p IN face_sq [245]
+                                                    proof
+                                                      assume real_le
+                                                             (interval_upperbound
+                                                              mp$
+                                                              3)
+                                                             (real_add
+                                                              (cv$3)
+                                                             sv) [246];
+                                                      assume real_le
+                                                             (cv$3)
+                                                             (interval_lowerbound
+                                                              mp$
+                                                              3) [247];
+                                                      assume real_le
+                                                             (interval_upperbound
+                                                              mp$
+                                                              2)
+                                                             (real_add
+                                                              (cv$2)
+                                                             sv) [248];
+                                                      assume real_le
+                                                             (cv$2)
+                                                             (interval_lowerbound
+                                                              mp$
+                                                              2) [249];
+                                                      real_le (p$2)
+                                                      (interval_upperbound
+                                                       mp$
+                                                       3)
+                                                      ==> real_le
+                                                          (interval_lowerbound
+                                                           mp$
+                                                           3)
+                                                          (p$2)
+                                                      ==> real_le (p$1)
+                                                          (interval_upperbound
+                                                           mp$
+                                                           2)
+                                                      ==> real_le
+                                                          (interval_lowerbound
+                                                           mp$
+                                                           2)
+                                                          (p$1)
+                                                      ==> real_le
+                                                          (cv$2)
+                                                          (p$1) [250]
+                                                      proof
+                                                        assume real_le
+                                                               (p$2)
+                                                               (interval_upperbound
+                                                                mp$
+                                                                3) [251];
+                                                        assume real_le
+                                                               (interval_lowerbound
+                                                                mp$
+                                                                3)
+                                                               (p$2) [252];
+                                                        assume real_le
+                                                               (p$1)
+                                                               (interval_upperbound
+                                                                mp$
+                                                                2) [253];
+                                                        assume real_le
+                                                               (interval_lowerbound
+                                                                mp$
+                                                                2)
+                                                               (p$1) [254];
+                                                      qed
+                                                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,239,238,237,236,235,234,233,232,249,248,247,246,254,253,252,251;
+                                                      real_le (p$2)
+                                                      (interval_upperbound
+                                                       mp$
+                                                       3)
+                                                      ==> real_le
+                                                          (interval_lowerbound
+                                                           mp$
+                                                           3)
+                                                          (p$2)
+                                                      ==> real_le (p$1)
+                                                          (interval_upperbound
+                                                           mp$
+                                                           2)
+                                                      ==> real_le
+                                                          (interval_lowerbound
+                                                           mp$
+                                                           2)
+                                                          (p$1)
+                                                      ==> real_le (p$1)
+                                                          (real_add
+                                                           (cv$2)
+                                                          sv) [255]
+                                                      proof
+                                                        assume real_le
+                                                               (p$2)
+                                                               (interval_upperbound
+                                                                mp$
+                                                                3) [256];
+                                                        assume real_le
+                                                               (interval_lowerbound
+                                                                mp$
+                                                                3)
+                                                               (p$2) [257];
+                                                        assume real_le
+                                                               (p$1)
+                                                               (interval_upperbound
+                                                                mp$
+                                                                2) [258];
+                                                        assume real_le
+                                                               (interval_lowerbound
+                                                                mp$
+                                                                2)
+                                                               (p$1) [259];
+                                                      qed
+                                                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,239,238,237,236,235,234,233,232,249,248,247,246,259,258,257,256;
+                                                      real_le (p$2)
+                                                      (interval_upperbound
+                                                       mp$
+                                                       3)
+                                                      ==> real_le
+                                                          (interval_lowerbound
+                                                           mp$
+                                                           3)
+                                                          (p$2)
+                                                      ==> real_le (p$1)
+                                                          (interval_upperbound
+                                                           mp$
+                                                           2)
+                                                      ==> real_le
+                                                          (interval_lowerbound
+                                                           mp$
+                                                           2)
+                                                          (p$1)
+                                                      ==> real_le
+                                                          (cv$3)
+                                                          (p$2) [260]
+                                                      proof
+                                                        assume real_le
+                                                               (p$2)
+                                                               (interval_upperbound
+                                                                mp$
+                                                                3) [261];
+                                                        assume real_le
+                                                               (interval_lowerbound
+                                                                mp$
+                                                                3)
+                                                               (p$2) [262];
+                                                        assume real_le
+                                                               (p$1)
+                                                               (interval_upperbound
+                                                                mp$
+                                                                2) [263];
+                                                        assume real_le
+                                                               (interval_lowerbound
+                                                                mp$
+                                                                2)
+                                                               (p$1) [264];
+                                                      qed
+                                                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,239,238,237,236,235,234,233,232,249,248,247,246,264,263,262,261;
+                                                      real_le (p$2)
+                                                      (interval_upperbound
+                                                       mp$
+                                                       3)
+                                                      ==> real_le
+                                                          (interval_lowerbound
+                                                           mp$
+                                                           3)
+                                                          (p$2)
+                                                      ==> real_le (p$1)
+                                                          (interval_upperbound
+                                                           mp$
+                                                           2)
+                                                      ==> real_le
+                                                          (interval_lowerbound
+                                                           mp$
+                                                           2)
+                                                          (p$1)
+                                                      ==> real_le (p$2)
+                                                          (real_add
+                                                           (cv$3)
+                                                          sv) [265]
+                                                      proof
+                                                        assume real_le
+                                                               (p$2)
+                                                               (interval_upperbound
+                                                                mp$
+                                                                3) [266];
+                                                        assume real_le
+                                                               (interval_lowerbound
+                                                                mp$
+                                                                3)
+                                                               (p$2) [267];
+                                                        assume real_le
+                                                               (p$1)
+                                                               (interval_upperbound
+                                                                mp$
+                                                                2) [268];
+                                                        assume real_le
+                                                               (interval_lowerbound
+                                                                mp$
+                                                                2)
+                                                               (p$1) [269];
+                                                      qed
+                                                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,239,238,237,236,235,234,233,232,249,248,247,246,269,268,267,266;
+                                                      (real_le
+                                                       (interval_lowerbound
+                                                        mp$
+                                                        2)
+                                                       (p$1) /\
+                                                       real_le (p$1)
+                                                       (interval_upperbound
+                                                        mp$
+                                                        2)) /\
+                                                      real_le
+                                                      (interval_lowerbound
+                                                       mp$
+                                                       3)
+                                                      (p$2) /\
+                                                      real_le (p$2)
+                                                      (interval_upperbound
+                                                       mp$
+                                                       3)
+                                                      ==> (real_le
+                                                           (cv$2)
+                                                           (p$1) /\
+                                                           real_le
+                                                           (p$1)
+                                                           (real_add
+                                                            (cv$2)
+                                                           sv)) /\
+                                                          real_le
+                                                          (cv$3)
+                                                          (p$2) /\
+                                                          real_le (p$2)
+                                                          (real_add
+                                                           (cv$3)
+                                                          sv) [270]
+                                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 4 (REPEAT STRIP_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,239,238,237,236,235,234,233,232,249,248,247,246,250,255,260,265;
+                                                      (p IN
+                                                      closed_interval
+                                                      [vector
+                                                       [interval_lowerbound
+                                                        mp$
+                                                        2;
+                                                        interval_lowerbound
+                                                        mp$
+                                                        3],
+                                                       vector
+                                                       [interval_upperbound
+                                                        mp$
+                                                        2;
+                                                        interval_upperbound
+                                                        mp$
+                                                        3]]
+                                                      ==> p IN
+                                                          closed_interval
+                                                          [vector
+                                                           [cv$2; cv$3],
+                                                           vector
+                                                           [real_add
+                                                            (cv$2)
+                                                            sv;
+                                                            real_add
+                                                            (cv$3)
+                                                            sv]]) [271]
+                                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_INTERVAL; DIMINDEX_2; FORALL_2; VECTOR_2]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,239,238,237,236,235,234,233,232,249,248,247,246,270;
+                                                      p IN
+                                                      closed_interval
+                                                      [vector
+                                                       [interval_lowerbound
+                                                        mp$
+                                                        2;
+                                                        interval_lowerbound
+                                                        mp$
+                                                        3],
+                                                       vector
+                                                       [interval_upperbound
+                                                        mp$
+                                                        2;
+                                                        interval_upperbound
+                                                        mp$
+                                                        3]]
+                                                      ==> p IN face_sq [272]
+                                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "face_sq"),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,239,238,237,236,235,234,233,232,249,248,247,246,271;
+                                                      p IN ep
+                                                      ==> p IN face_sq [273]
+                                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,239,238,237,236,235,234,233,232,249,248,247,246,272;
+                                                    qed
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "(p:real^2) IN ep")),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,229,239,238,237,236,235,234,233,232,249,248,247,246,273;
+                                                  qed
+                                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "(cv:real^3)$2 <= interval_lowerbound(mp:real^3->bool)$2 /\\\n           interval_upperbound(mp:real^3->bool)$2 <= cv$2 + sv /\\\n           cv$3 <= interval_lowerbound(mp:real^3->bool)$3 /\\\n           interval_upperbound(mp:real^3->bool)$3 <= cv$3 + sv")
+  STRIP_ASSUME_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,229,239,238,237,236,235,234,233,232,244,245;
+                                                  (?x.
+                                                       ep =
+                                                       closed_interval
+                                                       [vector
+                                                        [interval_lowerbound
+                                                         x$
+                                                         2;
+                                                         interval_lowerbound
+                                                         x$
+                                                         3],
+                                                        vector
+                                                        [interval_upperbound
+                                                         x$
+                                                         2;
+                                                         interval_upperbound
+                                                         x$
+                                                         3]] /\
+                                                       x IN D /\
+                                                       interval_lowerbound
+                                                       x$
+                                                       1 =
+                                                       real_add (cv$1)
+                                                       sv /\
+                                                       (?z.
+                                                            z IN x /\
+                                                            real_lt
+                                                            (cv$2)
+                                                            (z$2) /\
+                                                            real_lt
+                                                            (z$2)
+                                                            (real_add
+                                                             (cv$2)
+                                                            sv) /\
+                                                            real_lt
+                                                            (cv$3)
+                                                            (z$3) /\
+                                                            real_lt
+                                                            (z$3)
+                                                            (real_add
+                                                             (cv$3)
+                                                            sv)))
+                                                  ==> p IN face_sq [274]
+                                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "mp:real^3->bool") STRIP_ASSUME_TAC)),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,229,231;
+                                                  ep IN
+                                                  IMAGE
+                                                  (\m.
+                                                       closed_interval
+                                                       [vector
+                                                        [interval_lowerbound
+                                                         m$
+                                                         2;
+                                                         interval_lowerbound
+                                                         m$
+                                                         3],
+                                                        vector
+                                                        [interval_upperbound
+                                                         m$
+                                                         2;
+                                                         interval_upperbound
+                                                         m$
+                                                         3]])
+                                                  {m | m IN D /\
+                                                       interval_lowerbound
+                                                       m$
+                                                       1 =
+                                                       real_add (cv$1)
+                                                       sv /\
+                                                       (?z.
+                                                            z IN m /\
+                                                            real_lt
+                                                            (cv$2)
+                                                            (z$2) /\
+                                                            real_lt
+                                                            (z$2)
+                                                            (real_add
+                                                             (cv$2)
+                                                            sv) /\
+                                                            real_lt
+                                                            (cv$3)
+                                                            (z$3) /\
+                                                            real_lt
+                                                            (z$3)
+                                                            (real_add
+                                                             (cv$3)
+                                                            sv))}
+                                                  ==> p IN face_sq [275]
+                                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""] 1 (REWRITE_TAC [IN_IMAGE; IN_ELIM_THM]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,229,274;
+                                                  ep IN E
+                                                  ==> p IN face_sq [276]
+                                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""] 1 (EXPAND_TAC "E"),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,229,275;
+                                                qed
+                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "(ep:real^2->bool) IN E")),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,230,229,276;
+                                              qed
+                                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "ep:real^2->bool") STRIP_ASSUME_TAC)),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,228;
+                                              !x.
+                                                  (?t.
+                                                       t IN E /\ x IN t)
+                                                  ==> x IN face_sq [277]
+                                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""] 1 (X_GEN_TAC (parse_term "p:real^2")),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,227;
+                                              UNIONS E SUBSET face_sq [278]
+                                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""] 1 (REWRITE_TAC [SUBSET; IN_UNIONS]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,277;
+                                              !ef.
+                                                  ef IN E ==> closed ef [279]
+                                              proof
+                                                let ef be real^2->bool;
+                                                ef IN E ==> closed ef [280]
+                                                proof
+                                                  assume ef IN E [281];
+                                                qed
+                                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""] (ASM_MESON_TAC [cube_dissection; cube; CLOSED_INTERVAL]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,281;
+                                              qed
+                                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""] 1 (DISCH_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,280;
+                                              !t. t IN E ==> closed t [282]
+                                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""] 1 (X_GEN_TAC (parse_term "ef:real^2->bool")),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,279;
+                                              FINITE E /\
+                                              (!t. t IN E ==> closed t) [283]
+                                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""] 1 (ASM_REWRITE_TAC []),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,282;
+                                              closed (UNIONS E) [284]
+                                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""] 1 (MATCH_MP_TAC CLOSED_UNIONS),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,283;
+                                              closed (UNIONS E)
+                                              ==> face_sq SUBSET
+                                                  UNIONS E [285]
+                                              proof
+                                                assume closed
+                                                       (UNIONS E) [286];
+                                                !y.
+                                                    (real_lt (cv$2)
+                                                     (y$1) /\
+                                                     real_lt (y$1)
+                                                     (real_add (cv$2)
+                                                     sv)) /\
+                                                    real_lt (cv$3)
+                                                    (y$2) /\
+                                                    real_lt (y$2)
+                                                    (real_add (cv$3)
+                                                    sv)
+                                                    ==> y IN UNIONS E [287]
+                                                proof
+                                                  let y be real^2;
+                                                  real_lt (y$2)
+                                                  (real_add (cv$3) sv)
+                                                  ==> real_lt (cv$3)
+                                                      (y$2)
+                                                  ==> real_lt (y$1)
+                                                      (real_add (cv$2)
+                                                      sv)
+                                                  ==> real_lt (cv$2)
+                                                      (y$1)
+                                                  ==> y IN UNIONS E [288]
+                                                  proof
+                                                    assume real_lt
+                                                           (y$2)
+                                                           (real_add
+                                                            (cv$3)
+                                                           sv) [289];
+                                                    assume real_lt
+                                                           (cv$3)
+                                                           (y$2) [290];
+                                                    assume real_lt
+                                                           (y$1)
+                                                           (real_add
+                                                            (cv$2)
+                                                           sv) [291];
+                                                    assume real_lt
+                                                           (cv$2)
+                                                           (y$1) [292];
+                                                    (vector :(real)list->real^3)
+                                                    [real_add (cv$1) sv;
+                                                     y$1; y$2]$
+                                                    1 =
+                                                    interval_upperbound
+                                                    v$
+                                                    1 /\
+                                                    real_lt
+                                                    (interval_lowerbound
+                                                     v$
+                                                     2)
+                                                    ((vector :(real)list->real^3)
+                                                     [real_add (cv$1)
+                                                      sv; y$1; 
+                                                      y$2]$
+                                                     2) /\
+                                                    real_lt
+                                                    ((vector :(real)list->real^3)
+                                                     [real_add (cv$1)
+                                                      sv; y$1; 
+                                                      y$2]$
+                                                     2)
+                                                    (interval_upperbound
+                                                     v$
+                                                     2) /\
+                                                    real_lt
+                                                    (interval_lowerbound
+                                                     v$
+                                                     3)
+                                                    ((vector :(real)list->real^3)
+                                                     [real_add (cv$1)
+                                                      sv; y$1; 
+                                                      y$2]$
+                                                     3) /\
+                                                    real_lt
+                                                    ((vector :(real)list->real^3)
+                                                     [real_add (cv$1)
+                                                      sv; y$1; 
+                                                      y$2]$
+                                                     3)
+                                                    (interval_upperbound
+                                                     v$
+                                                     3) [293]
+                                                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC
+  [VECTOR_3;
+  VECTOR_ADD_COMPONENT;
+  VECTOR_MUL_COMPONENT;
+  VEC_COMPONENT;
+  REAL_MUL_RID]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,286,292,291,290,289;
+                                                    ?mp2.
+                                                        mp2 IN D /\
+                                                        vector
+                                                        [real_add
+                                                         (cv$1)
+                                                         sv; y$1; 
+                                                         y$2] IN
+                                                        mp2 /\
+                                                        interval_lowerbound
+                                                        mp2$
+                                                        1 =
+                                                        interval_upperbound
+                                                        v$
+                                                        1 [294]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""] 1 (USE_THEN "vcov"
+  ((o) MATCH_MP_TAC
+     (SPEC (parse_term "vector[(cv:real^3)$1 + sv;(y:real^2)$1;y$2]:real^3")))),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,286,292,291,290,289,293;
+                                                    !mp2.
+                                                        interval_lowerbound
+                                                        mp2$
+                                                        1 =
+                                                        interval_upperbound
+                                                        v$
+                                                        1
+                                                        ==> vector
+                                                            [real_add
+                                                             (cv$1)
+                                                             sv; 
+                                                             y$1; 
+                                                             y$2] IN
+                                                            mp2
+                                                        ==> mp2 IN D
+                                                        ==> y IN
+                                                            UNIONS E [295]
+                                                    proof
+                                                      let mp2 be real^3->bool;
+                                                      assume interval_lowerbound
+                                                             mp2$
+                                                             1 =
+                                                             interval_upperbound
+                                                             v$
+                                                             1 [296];
+                                                      assume vector
+                                                             [real_add
+                                                              (cv$1)
+                                                              sv; y$1;
+                                                              y$2] IN
+                                                             mp2 [297];
+                                                      assume mp2 IN D [298];
+                                                      (vector :(real)list->real^3)
+                                                      [real_add (cv$1)
+                                                       sv; y$1; 
+                                                       y$2] IN
+                                                      mp2 /\
+                                                      real_lt (cv$2)
+                                                      ((vector :(real)list->real^3)
+                                                       [real_add (cv$1)
+                                                        sv; y$1; 
+                                                        y$2]$
+                                                       2) /\
+                                                      real_lt
+                                                      ((vector :(real)list->real^3)
+                                                       [real_add (cv$1)
+                                                        sv; y$1; 
+                                                        y$2]$
+                                                       2)
+                                                      (real_add (cv$2)
+                                                      sv) /\
+                                                      real_lt (cv$3)
+                                                      ((vector :(real)list->real^3)
+                                                       [real_add (cv$1)
+                                                        sv; y$1; 
+                                                        y$2]$
+                                                       3) /\
+                                                      real_lt
+                                                      ((vector :(real)list->real^3)
+                                                       [real_add (cv$1)
+                                                        sv; y$1; 
+                                                        y$2]$
+                                                       3)
+                                                      (real_add (cv$3)
+                                                      sv) [299]
+                                                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [VECTOR_3]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,286,292,291,290,289,298,297,296;
+                                                      ?z.
+                                                          z IN mp2 /\
+                                                          real_lt
+                                                          (cv$2)
+                                                          (z$2) /\
+                                                          real_lt (z$2)
+                                                          (real_add
+                                                           (cv$2)
+                                                          sv) /\
+                                                          real_lt
+                                                          (cv$3)
+                                                          (z$3) /\
+                                                          real_lt (z$3)
+                                                          (real_add
+                                                           (cv$3)
+                                                          sv) [300]
+                                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "vector[(cv:real^3)$1+sv;(y:real^2)$1;y$2]:real^3")),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,286,292,291,290,289,298,297,296,299;
+                                                      closed_interval
+                                                      [(vector :(real)list->real^2)
+                                                       [interval_lowerbound
+                                                        mp2$
+                                                        2;
+                                                        interval_lowerbound
+                                                        mp2$
+                                                        3],
+                                                       (vector :(real)list->real^2)
+                                                       [interval_upperbound
+                                                        mp2$
+                                                        2;
+                                                        interval_upperbound
+                                                        mp2$
+                                                        3]] =
+                                                      closed_interval
+                                                      [(vector :(real)list->real^2)
+                                                       [interval_lowerbound
+                                                        mp2$
+                                                        2;
+                                                        interval_lowerbound
+                                                        mp2$
+                                                        3],
+                                                       (vector :(real)list->real^2)
+                                                       [interval_upperbound
+                                                        mp2$
+                                                        2;
+                                                        interval_upperbound
+                                                        mp2$
+                                                        3]] /\
+                                                      mp2 IN D /\
+                                                      interval_lowerbound
+                                                      mp2$
+                                                      1 =
+                                                      real_add (cv$1)
+                                                      sv /\
+                                                      (?z.
+                                                           z IN mp2 /\
+                                                           real_lt
+                                                           (cv$2)
+                                                           (z$2) /\
+                                                           real_lt
+                                                           (z$2)
+                                                           (real_add
+                                                            (cv$2)
+                                                           sv) /\
+                                                           real_lt
+                                                           (cv$3)
+                                                           (z$3) /\
+                                                           real_lt
+                                                           (z$3)
+                                                           (real_add
+                                                            (cv$3)
+                                                           sv)) [301]
+                                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC
+  [VECTOR_ADD_COMPONENT; VECTOR_MUL_COMPONENT; VEC_COMPONENT; REAL_MUL_RID]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,286,292,291,290,289,298,297,296,300;
+                                                      ?x.
+                                                          closed_interval
+                                                          [(vector :(real)list->real^2)
+                                                           [interval_lowerbound
+                                                            mp2$
+                                                            2;
+                                                            interval_lowerbound
+                                                            mp2$
+                                                            3],
+                                                           (vector :(real)list->real^2)
+                                                           [interval_upperbound
+                                                            mp2$
+                                                            2;
+                                                            interval_upperbound
+                                                            mp2$
+                                                            3]] =
+                                                          closed_interval
+                                                          [(vector :(real)list->real^2)
+                                                           [interval_lowerbound
+                                                            x$
+                                                            2;
+                                                            interval_lowerbound
+                                                            x$
+                                                            3],
+                                                           (vector :(real)list->real^2)
+                                                           [interval_upperbound
+                                                            x$
+                                                            2;
+                                                            interval_upperbound
+                                                            x$
+                                                            3]] /\
+                                                          x IN D /\
+                                                          interval_lowerbound
+                                                          x$
+                                                          1 =
+                                                          real_add
+                                                          (cv$1)
+                                                          sv /\
+                                                          (?z.
+                                                               z IN x /\
+                                                               real_lt
+                                                               (cv$2)
+                                                               (z$2) /\
+                                                               real_lt
+                                                               (z$2)
+                                                               (
+                                                               real_add
+                                                               (cv$2)
+                                                               sv) /\
+                                                               real_lt
+                                                               (cv$3)
+                                                               (z$3) /\
+                                                               real_lt
+                                                               (z$3)
+                                                               (
+                                                               real_add
+                                                               (cv$3)
+                                                               sv)) [302]
+                                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "mp2:real^3->bool")),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,286,292,291,290,289,298,297,296,301;
+                                                      closed_interval
+                                                      [(vector :(real)list->real^2)
+                                                       [interval_lowerbound
+                                                        mp2$
+                                                        2;
+                                                        interval_lowerbound
+                                                        mp2$
+                                                        3],
+                                                       (vector :(real)list->real^2)
+                                                       [interval_upperbound
+                                                        mp2$
+                                                        2;
+                                                        interval_upperbound
+                                                        mp2$
+                                                        3]] IN
+                                                      IMAGE
+                                                      (\m.
+                                                           closed_interval
+                                                           [(vector :(real)list->real^2)
+                                                            [interval_lowerbound
+                                                             m$
+                                                             2;
+                                                             interval_lowerbound
+                                                             m$
+                                                             3],
+                                                            (vector :(real)list->real^2)
+                                                            [interval_upperbound
+                                                             m$
+                                                             2;
+                                                             interval_upperbound
+                                                             m$
+                                                             3]])
+                                                      {m | m IN D /\
+                                                           interval_lowerbound
+                                                           m$
+                                                           1 =
+                                                           real_add
+                                                           (cv$1)
+                                                           sv /\
+                                                           (?z.
+                                                               z IN m /\
+                                                               real_lt
+                                                               (cv$2)
+                                                               (z$2) /\
+                                                               real_lt
+                                                               (z$2)
+                                                               (
+                                                               real_add
+                                                               (cv$2)
+                                                               sv) /\
+                                                               real_lt
+                                                               (cv$3)
+                                                               (z$3) /\
+                                                               real_lt
+                                                               (z$3)
+                                                               (
+                                                               real_add
+                                                               (cv$3)
+                                                               sv))} [303]
+                                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_IMAGE; IN_ELIM_THM]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,286,292,291,290,289,298,297,296,302;
+                                                      closed_interval
+                                                      [vector
+                                                       [interval_lowerbound
+                                                        mp2$
+                                                        2;
+                                                        interval_lowerbound
+                                                        mp2$
+                                                        3],
+                                                       vector
+                                                       [interval_upperbound
+                                                        mp2$
+                                                        2;
+                                                        interval_upperbound
+                                                        mp2$
+                                                        3]] IN
+                                                      E [304]
+                                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "E"),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,286,292,291,290,289,298,297,296,303;
+                                                      (?cmp2 smp2.
+                                                          real_lt
+                                                          (real_of_num 0)
+                                                          smp2 /\
+                                                          mp2 =
+                                                          closed_interval
+                                                          [cmp2,
+                                                           vector_add
+                                                           cmp2
+                                                           (smp2 %
+                                                            vec 1)]) [305]
+                                                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [cube_dissection; cube]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,286,292,291,290,289,298,297,296;
+                                                      (!cmp2 smp2.
+                                                          mp2 =
+                                                          closed_interval
+                                                          [cmp2,
+                                                           vector_add
+                                                           cmp2
+                                                           (smp2 %
+                                                            vec 1)]
+                                                          ==> real_lt
+                                                              (real_of_num 0)
+                                                              smp2
+                                                          ==> y IN
+                                                              closed_interval
+                                                              [vector
+                                                               [
+                                                               interval_lowerbound
+                                                               mp2$
+                                                               2;
+                                                               interval_lowerbound
+                                                               mp2$
+                                                               3],
+                                                               vector
+                                                               [
+                                                               interval_upperbound
+                                                               mp2$
+                                                               2;
+                                                               interval_upperbound
+                                                               mp2$
+                                                               3]]) [306]
+                                                      proof
+                                                        let cmp2 be real^3;
+                                                        let smp2 be real;
+                                                        assume (mp2 =
+                                                               closed_interval
+                                                               [cmp2,
+                                                                vector_add
+                                                                cmp2
+                                                                (smp2 %
+                                                                 vec 1)]) [307];
+                                                        assume real_lt
+                                                               (real_of_num 0)
+                                                               smp2 [308];
+                                                        interval_lowerbound
+                                                        mp2 =
+                                                        cmp2 /\
+                                                        interval_upperbound
+                                                        mp2 =
+                                                        vector_add cmp2
+                                                        (smp2 % vec 1) [309]
+                                                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CUBE_BOUNDS_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,286,292,291,290,289,298,297,296,308,307;
+                                                        (interval_upperbound
+                                                        mp2 =
+                                                        vector_add cmp2
+                                                        (smp2 % vec 1)
+                                                        ==> interval_lowerbound
+                                                            mp2 =
+                                                            cmp2
+                                                        ==> y IN
+                                                            closed_interval
+                                                            [vector
+                                                             [interval_lowerbound
+                                                              mp2$
+                                                              2;
+                                                              interval_lowerbound
+                                                              mp2$
+                                                              3],
+                                                             vector
+                                                             [interval_upperbound
+                                                              mp2$
+                                                              2;
+                                                              interval_upperbound
+                                                              mp2$
+                                                              3]]) [310]
+                                                        proof
+                                                          assume interval_upperbound
+                                                                 mp2 =
+                                                                 vector_add
+                                                                 cmp2
+                                                                 (smp2 %
+                                                                  vec 1) [311];
+                                                          assume interval_lowerbound
+                                                                 mp2 =
+                                                                 cmp2 [312];
+                                                          (real_le
+                                                           (cmp2$1)
+                                                           (real_add
+                                                            (cv$1)
+                                                           sv) /\
+                                                           real_le
+                                                           (real_add
+                                                            (cv$1)
+                                                           sv)
+                                                           (real_add
+                                                            (cmp2$1)
+                                                           smp2)) /\
+                                                          (real_le
+                                                           (cmp2$2)
+                                                           (y$1) /\
+                                                           real_le
+                                                           (y$1)
+                                                           (real_add
+                                                            (cmp2$2)
+                                                           smp2)) /\
+                                                          real_le
+                                                          (cmp2$3)
+                                                          (y$2) /\
+                                                          real_le (y$2)
+                                                          (real_add
+                                                           (cmp2$3)
+                                                          smp2)
+                                                          ==> (real_le
+                                                               (cmp2$2)
+                                                               (y$1) /\
+                                                               real_le
+                                                               (y$1)
+                                                               (real_add
+                                                                (cmp2$
+                                                                 2)
+                                                               smp2)) /\
+                                                              real_le
+                                                              (cmp2$3)
+                                                              (y$2) /\
+                                                              real_le
+                                                              (y$2)
+                                                              (real_add
+                                                               (cmp2$3)
+                                                              smp2) [313]
+                                                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (MESON_TAC []),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,286,292,291,290,289,298,296,308,307,312,311;
+                                                          (vector
+                                                          [real_add
+                                                           (cv$1)
+                                                           sv; y$1; 
+                                                           y$2] IN
+                                                          mp2
+                                                          ==> y IN
+                                                              closed_interval
+                                                              [vector
+                                                               [interval_lowerbound
+                                                                mp2$
+                                                                2;
+                                                                interval_lowerbound
+                                                                mp2$
+                                                                3],
+                                                               vector
+                                                               [interval_upperbound
+                                                                mp2$
+                                                                2;
+                                                                interval_upperbound
+                                                                mp2$
+                                                                3]]) [314]
+                                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC
+  [IN_INTERVAL;
+  DIMINDEX_3;
+  FORALL_3;
+  DIMINDEX_2;
+  FORALL_2;
+  VECTOR_3;
+  VECTOR_2;
+  VECTOR_ADD_COMPONENT;
+  VECTOR_MUL_COMPONENT;
+  VEC_COMPONENT;
+  REAL_MUL_RID]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,286,292,291,290,289,298,296,308,307,312,311,313;
+                                                        qed
+                                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC
+  (parse_term "vector[(cv:real^3)$1+sv;(y:real^2)$1;y$2]:real^3 IN mp2")),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,286,292,291,290,289,298,297,296,308,307,312,311,314;
+                                                      qed
+                                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "interval_lowerbound mp2 = cmp2:real^3 /\\\n             interval_upperbound mp2 = cmp2 + smp2 % vec 1:real^3")
+  STRIP_ASSUME_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,286,292,291,290,289,298,297,296,308,307,309,310;
+                                                      (y IN
+                                                      closed_interval
+                                                      [vector
+                                                       [interval_lowerbound
+                                                        mp2$
+                                                        2;
+                                                        interval_lowerbound
+                                                        mp2$
+                                                        3],
+                                                       vector
+                                                       [interval_upperbound
+                                                        mp2$
+                                                        2;
+                                                        interval_upperbound
+                                                        mp2$
+                                                        3]]) [315]
+                                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "?cmp2:real^3 smp2.\n               &0 < smp2 /\\ mp2 = interval[cmp2, cmp2 + smp2 % vec 1]")
+  STRIP_ASSUME_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,286,292,291,290,289,298,297,296,305,306;
+                                                      (closed_interval
+                                                      [vector
+                                                       [interval_lowerbound
+                                                        mp2$
+                                                        2;
+                                                        interval_lowerbound
+                                                        mp2$
+                                                        3],
+                                                       vector
+                                                       [interval_upperbound
+                                                        mp2$
+                                                        2;
+                                                        interval_upperbound
+                                                        mp2$
+                                                        3]] IN
+                                                      E /\
+                                                      y IN
+                                                      closed_interval
+                                                      [vector
+                                                       [interval_lowerbound
+                                                        mp2$
+                                                        2;
+                                                        interval_lowerbound
+                                                        mp2$
+                                                        3],
+                                                       vector
+                                                       [interval_upperbound
+                                                        mp2$
+                                                        2;
+                                                        interval_upperbound
+                                                        mp2$
+                                                        3]]) [316]
+                                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,286,292,291,290,289,298,297,296,304,315;
+                                                      ?t.
+                                                          t IN E /\
+                                                          y IN t [317]
+                                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC
+  (parse_term
+     "interval[vector[(interval_lowerbound(mp2:real^3->bool))$2;\n                              (interval_lowerbound mp2)$3]:real^2,\n                      vector[(interval_upperbound mp2)$2;\n                              (interval_upperbound mp2)$3]]")),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,286,292,291,290,289,298,297,296,316;
+                                                    qed
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_UNIONS]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,286,292,291,290,289,298,297,296,317;
+                                                  qed
+                                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "?mp2:real^3->bool. mp2 IN D /\\\n              vector[(cv:real^3)$1 + sv;(y:real^2)$1;y$2]:real^3 IN mp2 /\\\n              interval_lowerbound mp2$1 = interval_upperbound(v:real^3->bool)$1")
+  (X_CHOOSE_THEN (parse_term "mp2:real^3->bool") STRIP_ASSUME_TAC)),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,286,292,291,290,289,294,295;
+                                                qed
+                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""] 1 (STRIP_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,286,288;
+                                                !x.
+                                                    (real_lt (cv$2)
+                                                     (x$1) /\
+                                                     real_lt (x$1)
+                                                     (real_add (cv$2)
+                                                     sv)) /\
+                                                    real_lt (cv$3)
+                                                    (x$2) /\
+                                                    real_lt (x$2)
+                                                    (real_add (cv$3)
+                                                    sv)
+                                                    ==> x IN UNIONS E [318]
+                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""] 1 (X_GEN_TAC (parse_term "y:real^2")),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,286,287;
+                                                open_interval
+                                                (vector [cv$2; cv$3],
+                                                 vector
+                                                 [real_add (cv$2) sv;
+                                                  real_add (cv$3) sv]) SUBSET
+                                                UNIONS E [319]
+                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""] 1 (REWRITE_TAC [SUBSET; IN_INTERVAL; DIMINDEX_2; FORALL_2; VECTOR_2]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,286,318;
+                                                open_interval
+                                                (vector [cv$2; cv$3],
+                                                 vector
+                                                 [real_add (cv$2) sv;
+                                                  real_add (cv$3) sv]) SUBSET
+                                                UNIONS E
+                                                ==> face_sq SUBSET
+                                                    UNIONS E [320]
+                                                proof
+                                                  assume open_interval
+                                                         (vector
+                                                          [cv$2; cv$3],
+                                                          vector
+                                                          [real_add
+                                                           (cv$2)
+                                                           sv;
+                                                           real_add
+                                                           (cv$3)
+                                                           sv]) SUBSET
+                                                         UNIONS E [321];
+                                                  real_lt
+                                                  (real_of_num 0)
+                                                  sv
+                                                  ==> real_lt (cv$2)
+                                                      (real_add (cv$2)
+                                                      sv) /\
+                                                      real_lt (cv$3)
+                                                      (real_add (cv$3)
+                                                      sv) [322]
+                                                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""] (REAL_ARITH_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,286,321;
+                                                  real_lt (cv$2)
+                                                  (real_add (cv$2) sv) /\
+                                                  real_lt (cv$3)
+                                                  (real_add (cv$3) sv) [323]
+                                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "&0 < sv")),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,286,321,322;
+                                                  ~((open_interval :real^2#real^2->real^2->bool)
+                                                    (vector
+                                                     [cv$2; cv$3],
+                                                     vector
+                                                     [real_add (cv$2)
+                                                      sv;
+                                                      real_add (cv$3)
+                                                      sv]) =
+                                                    {}) [324]
+                                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""] 1 (REWRITE_TAC [INTERVAL_NE_EMPTY; DIMINDEX_2; FORALL_2; VECTOR_2]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,286,321,323;
+                                                  ~(open_interval
+                                                    (vector
+                                                     [cv$2; cv$3],
+                                                     vector
+                                                     [real_add (cv$2)
+                                                      sv;
+                                                      real_add (cv$3)
+                                                      sv]) =
+                                                    ({} :real^2->bool))
+                                                  ==> closed_interval
+                                                      [vector
+                                                       [cv$2; cv$3],
+                                                       vector
+                                                       [real_add (cv$2)
+                                                        sv;
+                                                        real_add (cv$3)
+                                                        sv]] SUBSET
+                                                      UNIONS E [325]
+                                                  proof
+                                                    assume ~((open_interval :real^2#real^2->real^2->bool)
+                                                             (vector
+                                                              [cv$2;
+                                                               cv$3],
+                                                              vector
+                                                              [real_add
+                                                               (cv$2)
+                                                               sv;
+                                                               real_add
+                                                               (cv$3)
+                                                               sv]) =
+                                                             {}) [326];
+                                                    ~(({} :real^2->bool) =
+                                                      open_interval
+                                                      (vector
+                                                       [cv$2; cv$3],
+                                                       vector
+                                                       [real_add (cv$2)
+                                                        sv;
+                                                        real_add (cv$3)
+                                                        sv])) [327]
+                                                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""] (ASM_REWRITE_TAC []),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,286,321,326;
+                                                    (closed_interval :(real^2#real^2)list->real^2->bool)
+                                                    [vector
+                                                     [cv$2; cv$3],
+                                                     vector
+                                                     [real_add (cv$2)
+                                                      sv;
+                                                      real_add (cv$3)
+                                                      sv]] =
+                                                    closure
+                                                    (open_interval
+                                                    (vector
+                                                     [cv$2; cv$3],
+                                                     vector
+                                                     [real_add (cv$2)
+                                                      sv;
+                                                      real_add (cv$3)
+                                                      sv])) [328]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""] 1 (MATCH_MP_TAC (GSYM CLOSURE_OPEN_INTERVAL)),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,286,321,326,327;
+                                                    open_interval
+                                                    (vector
+                                                     [cv$2; cv$3],
+                                                     vector
+                                                     [real_add (cv$2)
+                                                      sv;
+                                                      real_add (cv$3)
+                                                      sv]) SUBSET
+                                                    UNIONS E /\
+                                                    closed (UNIONS E) [329]
+                                                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""] (ASM_REWRITE_TAC []),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,286,321,326;
+                                                    closure
+                                                    (open_interval
+                                                    (vector
+                                                     [cv$2; cv$3],
+                                                     vector
+                                                     [real_add (cv$2)
+                                                      sv;
+                                                      real_add (cv$3)
+                                                      sv])) SUBSET
+                                                    UNIONS E [330]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""] 1 (MATCH_MP_TAC CLOSURE_MINIMAL),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,286,321,326,329;
+                                                  qed
+                                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "interval[vector[(cv:real^3)$2;cv$3]:real^2,\n                     vector[cv$2 + sv;cv$3 + sv]] =\n           closure(interval(vector[(cv:real^3)$2;cv$3]:real^2,\n                             vector[cv$2 + sv;cv$3 + sv]))")
+  SUBST1_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,286,321,326,328,330;
+                                                  closed_interval
+                                                  [vector [cv$2; cv$3],
+                                                   vector
+                                                   [real_add (cv$2) sv;
+                                                    real_add (cv$3) sv]] SUBSET
+                                                  UNIONS E [331]
+                                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "~(interval(vector[(cv:real^3)$2;cv$3]:real^2,\n                       vector[cv$2 + sv;cv$3 + sv]) = {})")
+  ASSUME_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,286,321,324,325;
+                                                qed
+                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""] 1 (EXPAND_TAC "face_sq"),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,286,321,331;
+                                              qed
+                                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "interval(vector[(cv:real^3)$2;cv$3]:real^2,\n                    vector[cv$2 + sv;cv$3 + sv]) SUBSET\n           UNIONS(E:(real^2->bool)->bool)")
+  ASSUME_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,286,319,320;
+                                              face_sq SUBSET UNIONS E [332]
+                                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""] 2 (SUBGOAL_THEN (parse_term "closed(UNIONS(E:(real^2->bool)->bool))") ASSUME_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,284,285;
+                                              UNIONS E SUBSET face_sq /\
+                                              face_sq SUBSET UNIONS E [333]
+                                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""] 2 (CONJ_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,278,332;
+                                              UNIONS E = face_sq [334]
+                                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""] 1 (MATCH_MP_TAC SUBSET_ANTISYM),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,333;
+                                              UNIONS E = face_sq
+                                              ==> cube_dissection E /\
+                                                  UNIONS E = face_sq /\
+                                                  proj_k IN E /\
+                                                  (!e.
+                                                       e IN E /\
+                                                       ~(e = proj_k)
+                                                       ==> real_lt
+                                                           (interval_length
+                                                           proj_k)
+                                                           (interval_length
+                                                           e)) [335]
+                                              proof
+                                                assume UNIONS E =
+                                                       face_sq [336];
+                                                !e0.
+                                                    e0 IN E /\
+                                                    ~(e0 = proj_k)
+                                                    ==> real_lt
+                                                        (interval_length
+                                                        proj_k)
+                                                        (interval_length
+                                                        e0) [337]
+                                                proof
+                                                  let e0 be real^2->bool;
+                                                  ~(e0 = proj_k)
+                                                  ==> e0 IN E
+                                                  ==> real_lt
+                                                      (interval_length
+                                                      proj_k)
+                                                      (interval_length
+                                                      e0) [338]
+                                                  proof
+                                                    assume ~(e0 =
+                                                             proj_k) [339];
+                                                    assume e0 IN E [340];
+                                                    !z' m1.
+                                                        real_lt (z'$3)
+                                                        (real_add
+                                                         (cv$3)
+                                                        sv)
+                                                        ==> real_lt
+                                                            (cv$3)
+                                                            (z'$3)
+                                                        ==> real_lt
+                                                            (z'$2)
+                                                            (real_add
+                                                             (cv$2)
+                                                            sv)
+                                                        ==> real_lt
+                                                            (cv$2)
+                                                            (z'$2)
+                                                        ==> z' IN m1
+                                                        ==> interval_lowerbound
+                                                            m1$
+                                                            1 =
+                                                            real_add
+                                                            (cv$1)
+                                                            sv
+                                                        ==> m1 IN D
+                                                        ==> e0 =
+                                                            closed_interval
+                                                            [vector
+                                                             [interval_lowerbound
+                                                              m1$
+                                                              2;
+                                                              interval_lowerbound
+                                                              m1$
+                                                              3],
+                                                             vector
+                                                             [interval_upperbound
+                                                              m1$
+                                                              2;
+                                                              interval_upperbound
+                                                              m1$
+                                                              3]]
+                                                        ==> real_lt
+                                                            (interval_length
+                                                            proj_k)
+                                                            (interval_length
+                                                            e0) [341]
+                                                    proof
+                                                      let z' be real^3;
+                                                      let m1 be real^3->bool;
+                                                      assume real_lt
+                                                             (z'$3)
+                                                             (real_add
+                                                              (cv$3)
+                                                             sv) [342];
+                                                      assume real_lt
+                                                             (cv$3)
+                                                             (z'$3) [343];
+                                                      assume real_lt
+                                                             (z'$2)
+                                                             (real_add
+                                                              (cv$2)
+                                                             sv) [344];
+                                                      assume real_lt
+                                                             (cv$2)
+                                                             (z'$2) [345];
+                                                      assume z' IN m1 [346];
+                                                      assume interval_lowerbound
+                                                             m1$
+                                                             1 =
+                                                             real_add
+                                                             (cv$1)
+                                                             sv [347];
+                                                      assume m1 IN D [348];
+                                                      assume (e0 =
+                                                             closed_interval
+                                                             [vector
+                                                              [interval_lowerbound
+                                                               m1$
+                                                               2;
+                                                               interval_lowerbound
+                                                               m1$
+                                                               3],
+                                                              vector
+                                                              [interval_upperbound
+                                                               m1$
+                                                               2;
+                                                               interval_upperbound
+                                                               m1$
+                                                               3]]) [349];
+                                                      (?cm1 sm1.
+                                                          real_lt
+                                                          (real_of_num 0)
+                                                          sm1 /\
+                                                          m1 =
+                                                          closed_interval
+                                                          [cm1,
+                                                           vector_add
+                                                           cm1
+                                                           (sm1 %
+                                                            vec 1)]) [350]
+                                                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [cube_dissection; cube]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,336,339,349,348,347,346,345,344,343,342;
+                                                      !cm1 sm1.
+                                                          m1 =
+                                                          closed_interval
+                                                          [cm1,
+                                                           vector_add
+                                                           cm1
+                                                           (sm1 %
+                                                            vec 1)]
+                                                          ==> real_lt
+                                                              (real_of_num 0)
+                                                              sm1
+                                                          ==> real_lt
+                                                              (interval_length
+                                                              proj_k)
+                                                              (interval_length
+                                                              e0) [351]
+                                                      proof
+                                                        let cm1 be real^3;
+                                                        let sm1 be real;
+                                                        assume (m1 =
+                                                               closed_interval
+                                                               [cm1,
+                                                                vector_add
+                                                                cm1
+                                                                (sm1 %
+                                                                 vec 1)]) [352];
+                                                        assume real_lt
+                                                               (real_of_num 0)
+                                                               sm1 [353];
+                                                        k =
+                                                        closed_interval
+                                                        [cm1,
+                                                         vector_add cm1
+                                                         (sm1 % vec 1)]
+                                                        ==> real_lt
+                                                            (real_of_num 0)
+                                                            sm1
+                                                        ==> real_lt
+                                                            (z'$3)
+                                                            (real_add
+                                                             (cv$3)
+                                                            sv)
+                                                        ==> real_lt
+                                                            (cv$3)
+                                                            (z'$3)
+                                                        ==> real_lt
+                                                            (z'$2)
+                                                            (real_add
+                                                             (cv$2)
+                                                            sv)
+                                                        ==> real_lt
+                                                            (cv$2)
+                                                            (z'$2)
+                                                        ==> z' IN k
+                                                        ==> interval_lowerbound
+                                                            k$
+                                                            1 =
+                                                            real_add
+                                                            (cv$1)
+                                                            sv
+                                                        ==> k IN D
+                                                        ==> e0 =
+                                                            closed_interval
+                                                            [vector
+                                                             [interval_lowerbound
+                                                              k$
+                                                              2;
+                                                              interval_lowerbound
+                                                              k$
+                                                              3],
+                                                             vector
+                                                             [interval_upperbound
+                                                              k$
+                                                              2;
+                                                              interval_upperbound
+                                                              k$
+                                                              3]]
+                                                        ==> F [354]
+                                                        proof
+                                                          assume (k =
+                                                                 closed_interval
+                                                                 [cm1,
+                                                                  vector_add
+                                                                  cm1
+                                                                  (sm1 %
+                                                                   vec
+                                                                   1)]) [355];
+                                                          assume real_lt
+                                                                 (real_of_num 0)
+                                                                 sm1 [356];
+                                                          assume real_lt
+                                                                 (z'$3)
+                                                                 (real_add
+                                                                  (cv$
+                                                                   3)
+                                                                 sv) [357];
+                                                          assume real_lt
+                                                                 (cv$3)
+                                                                 (z'$3) [358];
+                                                          assume real_lt
+                                                                 (z'$2)
+                                                                 (real_add
+                                                                  (cv$
+                                                                   2)
+                                                                 sv) [359];
+                                                          assume real_lt
+                                                                 (cv$2)
+                                                                 (z'$2) [360];
+                                                          assume z' IN
+                                                                 k [361];
+                                                          assume interval_lowerbound
+                                                                 k$
+                                                                 1 =
+                                                                 real_add
+                                                                 (cv$1)
+                                                                 sv [362];
+                                                          assume k IN D [363];
+                                                          assume (e0 =
+                                                                 closed_interval
+                                                                 [vector
+                                                                  [interval_lowerbound
+                                                                   k$
+                                                                   2;
+                                                                   interval_lowerbound
+                                                                   k$
+                                                                   3],
+                                                                  vector
+                                                                  [interval_upperbound
+                                                                   k$
+                                                                   2;
+                                                                   interval_upperbound
+                                                                   k$
+                                                                   3]]) [364];
+                                                          ~(e0 =
+                                                            proj_k)
+                                                          ==> F [365]
+                                                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC
+  [VECTOR_ADD_COMPONENT; VECTOR_MUL_COMPONENT; VEC_COMPONENT; REAL_MUL_RID]),15,14,13,12,363,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,336,364,363,362,361,360,359,358,357,356,355;
+                                                        qed
+                                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "~(e0:real^2->bool = proj_k)")),15,14,13,12,363,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,336,339,364,363,362,361,360,359,358,357,356,355,365;
+                                                        ~(m1 = k) [366]
+                                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN SUBST_ALL_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,336,339,349,348,347,346,345,344,343,342,353,352,354;
+                                                        ~(m1 = k)
+                                                        ==> real_lt
+                                                            (interval_length
+                                                            proj_k)
+                                                            (interval_length
+                                                            e0) [367]
+                                                        proof
+                                                          assume ~(m1 =
+                                                                   k) [368];
+                                                          ?z.
+                                                              z IN
+                                                              closed_interval
+                                                              [cm1,
+                                                               vector_add
+                                                               cm1
+                                                               (sm1 %
+                                                                vec 1)] /\
+                                                              real_lt
+                                                              (cv$2)
+                                                              (z$2) /\
+                                                              real_lt
+                                                              (z$2)
+                                                              (real_add
+                                                               (cv$2)
+                                                              sv) /\
+                                                              real_lt
+                                                              (cv$3)
+                                                              (z$3) /\
+                                                              real_lt
+                                                              (z$3)
+                                                              (real_add
+                                                               (cv$3)
+                                                              sv) [369]
+                                                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,336,339,349,348,347,346,345,344,343,342,353,352,368;
+                                                          m1 IN D /\
+                                                          ~(m1 = k) /\
+                                                          interval_lowerbound
+                                                          m1$
+                                                          1 =
+                                                          interval_upperbound
+                                                          v$
+                                                          1 /\
+                                                          (?z.
+                                                               z IN m1 /\
+                                                               real_lt
+                                                               (interval_lowerbound
+                                                                v$
+                                                                2)
+                                                               (z$2) /\
+                                                               real_lt
+                                                               (z$2)
+                                                               (interval_upperbound
+                                                                v$
+                                                                2) /\
+                                                               real_lt
+                                                               (interval_lowerbound
+                                                                v$
+                                                                3)
+                                                               (z$3) /\
+                                                               real_lt
+                                                               (z$3)
+                                                               (interval_upperbound
+                                                                v$
+                                                                3)) [370]
+                                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC
+  [VECTOR_ADD_COMPONENT; VECTOR_MUL_COMPONENT; VEC_COMPONENT; REAL_MUL_RID]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,336,339,349,348,347,346,345,344,343,342,353,352,368,369;
+                                                          real_lt
+                                                          (interval_length
+                                                          k)
+                                                          (interval_length
+                                                          m1)
+                                                          ==> real_lt
+                                                              (interval_length
+                                                              k)
+                                                              (interval_length
+                                                              m1) [371]
+                                                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC []),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,336,339,349,348,347,346,345,344,343,342,353,352,368;
+                                                          (m1 IN D /\
+                                                           ~(m1 = k) /\
+                                                           interval_lowerbound
+                                                           m1$
+                                                           1 =
+                                                           interval_upperbound
+                                                           v$
+                                                           1 /\
+                                                           (?z.
+                                                                z IN m1 /\
+                                                                real_lt
+                                                                (interval_lowerbound
+                                                                 v$
+                                                                 2)
+                                                                (z$2) /\
+                                                                real_lt
+                                                                (z$2)
+                                                                (interval_upperbound
+                                                                 v$
+                                                                 2) /\
+                                                                real_lt
+                                                                (interval_lowerbound
+                                                                 v$
+                                                                 3)
+                                                                (z$3) /\
+                                                                real_lt
+                                                                (z$3)
+                                                                (interval_upperbound
+                                                                 v$
+                                                                 3))
+                                                           ==> real_lt
+                                                               (interval_length
+                                                               k)
+                                                               (interval_length
+                                                               m1))
+                                                          ==> real_lt
+                                                              (interval_length
+                                                              k)
+                                                              (interval_length
+                                                              m1) [372]
+                                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,336,339,349,348,347,346,345,344,343,342,353,352,368,370,371;
+                                                          real_lt
+                                                          (interval_length
+                                                          k)
+                                                          (interval_length
+                                                          m1) [373]
+                                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "FIRST_ASSUM\n  (fun th ->\n     if is_forall (concl th)\n     then\n       let (v, _) = dest_forall (concl th) in\n       (if (fst (dest_var v)) = \"j'\"\n        then MP_TAC (SPEC (parse_term \"m1:real^3->bool\") th)\n        else failwith \"\")\n     else failwith \"\")"),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,336,339,349,348,347,346,345,344,343,342,353,352,368,372;
+                                                          real_lt
+                                                          (interval_length
+                                                          k)
+                                                          (interval_length
+                                                          m1)
+                                                          ==> real_lt
+                                                              (interval_length
+                                                              proj_k)
+                                                              (interval_length
+                                                              e0) [374]
+                                                          proof
+                                                            assume real_lt
+                                                                   (interval_length
+                                                                   k)
+                                                                   (interval_length
+                                                                   m1) [375];
+                                                            interval_length
+                                                            k =
+                                                            sk [376]
+                                                              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [INTERVAL_LENGTH_CUBE_POS]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,336,339,349,348,347,346,345,344,343,342,353,352,368,375;
+                                                            interval_length
+                                                            m1 =
+                                                            sm1 [377]
+                                                              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [INTERVAL_LENGTH_CUBE_POS]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,336,339,349,348,347,346,345,344,343,342,353,352,368,375;
+                                                            interval_length
+                                                            k =
+                                                            sk /\
+                                                            interval_length
+                                                            m1 =
+                                                            sm1 [378]
+                                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,336,339,349,348,347,346,345,344,343,342,353,352,368,375,376,377;
+                                                            interval_length
+                                                            m1 =
+                                                            sm1
+                                                            ==> interval_length
+                                                                k =
+                                                                sk
+                                                            ==> real_lt
+                                                                (interval_length
+                                                                proj_k)
+                                                                (interval_length
+                                                                e0) [379]
+                                                            proof
+                                                              assume interval_length m1 = sm1 [380];
+                                                              assume interval_length k = sk [381];
+                                                              interval_length
+                                                              (closed_interval
+                                                              [vector
+                                                               [ck$2;
+                                                                ck$3],
+                                                               vector_add
+                                                               (vector
+                                                               [ck$2;
+                                                                ck$3])
+                                                               (sk %
+                                                                (vec 1 :real^2))]) =
+                                                              sk [382]
+                                                                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [INTERVAL_LENGTH_CUBE_POS]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,336,339,349,348,347,346,345,344,343,342,353,352,368,375,381,380;
+                                                              (interval_length :(real^2->bool)->real)
+                                                              (closed_interval
+                                                              [vector
+                                                               [ck$2;
+                                                                ck$3],
+                                                               vector
+                                                               [real_add
+                                                                (ck$2)
+                                                                sk;
+                                                                real_add
+                                                                (ck$3)
+                                                                sk]]) =
+                                                              sk [383]
+                                                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [VECTOR2_CUBE]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,336,339,349,348,347,346,345,344,343,342,353,352,368,375,381,380,382;
+                                                              interval_length
+                                                              proj_k =
+                                                              sk [384]
+                                                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "proj_k"),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,336,339,349,348,347,346,345,344,343,342,353,352,368,375,381,380,383;
+                                                              interval_length
+                                                              proj_k =
+                                                              sk
+                                                              ==> real_lt
+                                                                  (interval_length
+                                                                  proj_k)
+                                                                  (interval_length
+                                                                  e0) [385]
+                                                              proof
+                                                                assume interval_length proj_k = sk [386];
+                                                                interval_lowerbound
+                                                                m1 =
+                                                                cm1 /\
+                                                                interval_upperbound
+                                                                m1 =
+                                                                vector_add
+                                                                cm1
+                                                                (sm1 %
+                                                                 vec 1) [387]
+                                                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CUBE_BOUNDS_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,336,339,349,348,347,346,345,344,343,342,353,352,368,375,381,380,386;
+                                                                interval_upperbound
+                                                                m1 =
+                                                                vector_add
+                                                                cm1
+                                                                (sm1 %
+                                                                 vec 1)
+                                                                ==> interval_lowerbound
+                                                                    m1 =
+                                                                    cm1
+                                                                ==> interval_length
+                                                                    e0 =
+                                                                    sm1 [388]
+                                                                proof
+                                                                  assume interval_upperbound m1 = vector_add cm1 (sm1 % vec 1) [389];
+                                                                  assume interval_lowerbound m1 = cm1 [390];
+                                                                  interval_length
+                                                                  (closed_interval
+                                                                  [vector
+                                                                   [cm1$
+                                                                    2;
+                                                                    cm1$
+                                                                    3],
+                                                                   vector_add
+                                                                   (vector
+                                                                   [cm1$
+                                                                    2;
+                                                                    cm1$
+                                                                    3])
+                                                                   (sm1 %
+                                                                    (vec
+                                                                     1 :real^2))]) =
+                                                                  sm1 [391]
+                                                                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [INTERVAL_LENGTH_CUBE_POS]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,336,339,349,348,347,346,345,344,343,342,353,352,368,375,381,380,386,390,389;
+                                                                qed
+                                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC
+  [VECTOR_ADD_COMPONENT;
+  VECTOR_MUL_COMPONENT;
+  VEC_COMPONENT;
+  REAL_MUL_RID;
+  VECTOR2_CUBE]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,336,339,349,348,347,346,345,344,343,342,353,352,368,375,381,380,386,390,389,391;
+                                                                interval_length
+                                                                e0 =
+                                                                sm1 [392]
+                                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "interval_lowerbound(m1:real^3->bool) = cm1 /\\\n           interval_upperbound m1 = cm1 + sm1 % vec 1:real^3")
+  STRIP_ASSUME_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,336,339,349,348,347,346,345,344,343,342,353,352,368,375,381,380,386,387,388;
+                                                                interval_length
+                                                                e0 =
+                                                                sm1
+                                                                ==> real_lt
+                                                                    (interval_length
+                                                                    proj_k)
+                                                                    (interval_length
+                                                                    e0) [393]
+                                                                proof
+                                                                  assume interval_length e0 = sm1 [394];
+                                                                qed
+                                                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,336,339,349,348,347,346,345,344,343,342,353,352,368,375,381,380,386,394;
+                                                              qed
+                                                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "interval_length(e0:real^2->bool) = sm1") ASSUME_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,336,339,349,348,347,346,345,344,343,342,353,352,368,375,381,380,386,392,393;
+                                                            qed
+                                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "interval_length(proj_k:real^2->bool) = sk")
+  ASSUME_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,336,339,349,348,347,346,345,344,343,342,353,352,368,375,381,380,384,385;
+                                                          qed
+                                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "interval_length(k:real^3->bool) = sk /\\\n                    interval_length(m1:real^3->bool) = sm1")
+  STRIP_ASSUME_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,336,339,349,348,347,346,345,344,343,342,353,352,368,375,378,379;
+                                                        qed
+                                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "interval_length(k:real^3->bool) < interval_length(m1:real^3->bool)")
+  ASSUME_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,336,339,349,348,347,346,345,344,343,342,353,352,368,373,374;
+                                                      qed
+                                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "~(m1:real^3->bool = k)") ASSUME_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,336,339,349,348,347,346,345,344,343,342,353,352,366,367;
+                                                    qed
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "?cm1:real^3 sm1. &0 < sm1 /\\ m1 = interval[cm1, cm1 + sm1 % vec 1]")
+  STRIP_ASSUME_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,336,339,349,348,347,346,345,344,343,342,350,351;
+                                                    (?x.
+                                                         e0 =
+                                                         closed_interval
+                                                         [vector
+                                                          [interval_lowerbound
+                                                           x$
+                                                           2;
+                                                           interval_lowerbound
+                                                           x$
+                                                           3],
+                                                          vector
+                                                          [interval_upperbound
+                                                           x$
+                                                           2;
+                                                           interval_upperbound
+                                                           x$
+                                                           3]] /\
+                                                         x IN D /\
+                                                         interval_lowerbound
+                                                         x$
+                                                         1 =
+                                                         real_add
+                                                         (cv$1)
+                                                         sv /\
+                                                         (?z.
+                                                              z IN x /\
+                                                              real_lt
+                                                              (cv$2)
+                                                              (z$2) /\
+                                                              real_lt
+                                                              (z$2)
+                                                              (
+                                                              real_add
+                                                              (cv$2)
+                                                              sv) /\
+                                                              real_lt
+                                                              (cv$3)
+                                                              (z$3) /\
+                                                              real_lt
+                                                              (z$3)
+                                                              (
+                                                              real_add
+                                                              (cv$3)
+                                                              sv)))
+                                                    ==> real_lt
+                                                        (interval_length
+                                                        proj_k)
+                                                        (interval_length
+                                                        e0) [395]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "m1:real^3->bool") STRIP_ASSUME_TAC)),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,336,339,341;
+                                                    e0 IN
+                                                    IMAGE
+                                                    (\m.
+                                                         closed_interval
+                                                         [vector
+                                                          [interval_lowerbound
+                                                           m$
+                                                           2;
+                                                           interval_lowerbound
+                                                           m$
+                                                           3],
+                                                          vector
+                                                          [interval_upperbound
+                                                           m$
+                                                           2;
+                                                           interval_upperbound
+                                                           m$
+                                                           3]])
+                                                    {m | m IN D /\
+                                                         interval_lowerbound
+                                                         m$
+                                                         1 =
+                                                         real_add
+                                                         (cv$1)
+                                                         sv /\
+                                                         (?z.
+                                                              z IN m /\
+                                                              real_lt
+                                                              (cv$2)
+                                                              (z$2) /\
+                                                              real_lt
+                                                              (z$2)
+                                                              (
+                                                              real_add
+                                                              (cv$2)
+                                                              sv) /\
+                                                              real_lt
+                                                              (cv$3)
+                                                              (z$3) /\
+                                                              real_lt
+                                                              (z$3)
+                                                              (
+                                                              real_add
+                                                              (cv$3)
+                                                              sv))}
+                                                    ==> real_lt
+                                                        (interval_length
+                                                        proj_k)
+                                                        (interval_length
+                                                        e0) [396]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""] 1 (REWRITE_TAC [IN_IMAGE; IN_ELIM_THM]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,336,339,395;
+                                                    e0 IN E
+                                                    ==> real_lt
+                                                        (interval_length
+                                                        proj_k)
+                                                        (interval_length
+                                                        e0) [397]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""] 1 (EXPAND_TAC "E"),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,336,339,396;
+                                                  qed
+                                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "(e0:real^2->bool) IN E")),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,336,340,339,397;
+                                                qed
+                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""] 1 (STRIP_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,336,338;
+                                                !e.
+                                                    e IN E /\
+                                                    ~(e = proj_k)
+                                                    ==> real_lt
+                                                        (interval_length
+                                                        proj_k)
+                                                        (interval_length
+                                                        e) [398]
+                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""] 1 (X_GEN_TAC (parse_term "e0:real^2->bool")),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,336,337;
+                                                (!e.
+                                                     e IN E /\
+                                                     ~(e = proj_k)
+                                                     ==> real_lt
+                                                         (interval_length
+                                                         proj_k)
+                                                         (interval_length
+                                                         e))
+                                                ==> cube_dissection E /\
+                                                    UNIONS E = face_sq /\
+                                                    proj_k IN E /\
+                                                    (!e.
+                                                         e IN E /\
+                                                         ~(e = proj_k)
+                                                         ==> real_lt
+                                                             (interval_length
+                                                             proj_k)
+                                                             (interval_length
+                                                             e)) [399]
+                                                proof
+                                                  assume !e.
+                                                             e IN E /\
+                                                             ~(e =
+                                                               proj_k)
+                                                             ==> 
+                                                             real_lt
+                                                             (interval_length
+                                                             proj_k)
+                                                             (interval_length
+                                                             e) [400];
+                                                qed
+                                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""; ""] (ASM_REWRITE_TAC []),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,336,400;
+                                              qed
+                                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "!e:real^2->bool. e IN E /\\ ~(e = proj_k)\n          ==> interval_length proj_k < interval_length e")
+  ASSUME_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,336,398,399;
+                                            qed
+                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"; ""] 2 (SUBGOAL_THEN
+  (parse_term "UNIONS(E:(real^2->bool)->bool) = (face_sq:real^2->bool)")
+  ASSUME_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,226,334,335;
+                                          qed
+                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"; "epw"] 2 (SUBGOAL_THEN (parse_term "cube_dissection(E:(real^2->bool)->bool)")
+  ASSUME_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,213,224,225;
+                                        qed
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"; "edisj"] 2 (SUBGOAL_THEN
+  (parse_term
+     "pairwise (\\k k':real^2->bool.\n         ~(interval_length k = interval_length k')) E")
+  (LABEL_TAC "epw")),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,168,211,212;
+                                      qed
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""; "ecub"] 2 (SUBGOAL_THEN
+  (parse_term
+     "!e1 e2:real^2->bool. e1 IN E /\\ e2 IN E /\\ ~(e1 = e2)\n       ==> interior e1 INTER interior e2 = {}")
+  (LABEL_TAC "edisj")),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,115,116,167;
+                                    qed
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""; ""] 2 (SUBGOAL_THEN (parse_term "!e:real^2->bool. e IN E ==> cube e")
+  (LABEL_TAC "ecub")),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,89,113,114;
+                                  qed
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"; ""] 2 (SUBGOAL_THEN (parse_term "FINITE(E:(real^2->bool)->bool)") ASSUME_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,81,87,88;
+                                qed
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "zk_cv"] 2 (SUBGOAL_THEN (parse_term "(proj_k:real^2->bool) IN E") ASSUME_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,74,79,80;
+                                cube_dissection E /\
+                                UNIONS E = face_sq /\
+                                proj_k IN E /\
+                                (!e.
+                                     e IN E /\ ~(e = proj_k)
+                                     ==> real_lt
+                                         (interval_length proj_k)
+                                         (interval_length e)) [401]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "?z:real^3. z IN k /\\ (cv:real^3)$2 < z$2 /\\ z$2 < cv$2 + sv /\\\n                  cv$3 < z$3 /\\ z$3 < cv$3 + sv")
+  (LABEL_TAC "zk_cv")),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,72,73;
+                                (!e.
+                                     e IN E /\ ~(e = proj_k)
+                                     ==> real_lt
+                                         (interval_length proj_k)
+                                         (interval_length e))
+                                ==> proj_k IN E
+                                ==> UNIONS E = face_sq
+                                ==> cube_dissection E
+                                ==> real_lt (cv$2) (ck$2) /\
+                                    real_lt (real_add (ck$2) sk)
+                                    (real_add (cv$2) sv) /\
+                                    real_lt (cv$3) (ck$3) /\
+                                    real_lt (real_add (ck$3) sk)
+                                    (real_add (cv$3) sv) [402]
+                                proof
+                                  assume !e.
+                                             e IN E /\ ~(e = proj_k)
+                                             ==> real_lt
+                                                 (interval_length
+                                                 proj_k)
+                                                 (interval_length e) [403];
+                                  assume proj_k IN E [404];
+                                  assume UNIONS E = face_sq [405];
+                                  assume cube_dissection E [406];
+                                  cube_dissection E /\
+                                  UNIONS E =
+                                  closed_interval
+                                  [vector [cv$2; cv$3],
+                                   vector
+                                   [real_add (cv$2) sv;
+                                    real_add (cv$3) sv]] /\
+                                  proj_k IN E /\
+                                  (!j'.
+                                       j' IN E /\ ~(j' = proj_k)
+                                       ==> real_lt
+                                           (interval_length proj_k)
+                                           (interval_length j')) [407]
+                                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,406,405,404,403;
+                                  proj_k =
+                                  closed_interval
+                                  [vector [cv$2; cv$3],
+                                   vector
+                                   [real_add (cv$2) sv;
+                                    real_add (cv$3) sv]]
+                                  ==> real_lt (cv$2) (ck$2) /\
+                                      real_lt (real_add (ck$2) sk)
+                                      (real_add (cv$2) sv) /\
+                                      real_lt (cv$3) (ck$3) /\
+                                      real_lt (real_add (ck$3) sk)
+                                      (real_add (cv$3) sv) [408]
+                                  proof
+                                    assume (proj_k =
+                                           closed_interval
+                                           [vector [cv$2; cv$3],
+                                            vector
+                                            [real_add (cv$2) sv;
+                                             real_add (cv$3) sv]]) [409];
+                                    (real_le (ck$2)
+                                     (real_add (ck$2) sk) /\
+                                     real_le (ck$3)
+                                     (real_add (ck$3) sk)) /\
+                                    real_le (cv$2) (real_add (cv$2) sv) /\
+                                    real_le (cv$3) (real_add (cv$3) sv) [410]
+                                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,406,405,404,403,409;
+                                    ~((closed_interval :(real^2#real^2)list->real^2->bool)
+                                      [vector [ck$2; ck$3],
+                                       vector
+                                       [real_add (ck$2) sk;
+                                        real_add (ck$3) sk]] =
+                                      {}) /\
+                                    ~((closed_interval :(real^2#real^2)list->real^2->bool)
+                                      [vector [cv$2; cv$3],
+                                       vector
+                                       [real_add (cv$2) sv;
+                                        real_add (cv$3) sv]] =
+                                      {}) [411]
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [INTERVAL_NE_EMPTY; DIMINDEX_2; FORALL_2; VECTOR_2]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,406,405,404,403,409,410;
+                                    ~((closed_interval :(real^2#real^2)list->real^2->bool)
+                                      [vector [cv$2; cv$3],
+                                       vector
+                                       [real_add (cv$2) sv;
+                                        real_add (cv$3) sv]] =
+                                      {})
+                                    ==> ~((closed_interval :(real^2#real^2)list->real^2->bool)
+                                          [vector [ck$2; ck$3],
+                                           vector
+                                           [real_add (ck$2) sk;
+                                            real_add (ck$3) sk]] =
+                                          {})
+                                    ==> real_lt (cv$2) (ck$2) /\
+                                        real_lt (real_add (ck$2) sk)
+                                        (real_add (cv$2) sv) /\
+                                        real_lt (cv$3) (ck$3) /\
+                                        real_lt (real_add (ck$3) sk)
+                                        (real_add (cv$3) sv) [412]
+                                    proof
+                                      assume ~((closed_interval :(real^2#real^2)list->real^2->bool)
+                                               [vector [cv$2; cv$3],
+                                                vector
+                                                [real_add (cv$2) sv;
+                                                 real_add (cv$3) sv]] =
+                                               {}) [413];
+                                      assume ~((closed_interval :(real^2#real^2)list->real^2->bool)
+                                               [vector [ck$2; ck$3],
+                                                vector
+                                                [real_add (ck$2) sk;
+                                                 real_add (ck$3) sk]] =
+                                               {}) [414];
+                                      ((closed_interval :(real^2#real^2)list->real^2->bool)
+                                      [vector [ck$2; ck$3],
+                                       vector
+                                       [real_add (ck$2) sk;
+                                        real_add (ck$3) sk]] =
+                                      (closed_interval :(real^2#real^2)list->real^2->bool)
+                                      [vector [cv$2; cv$3],
+                                       vector
+                                       [real_add (cv$2) sv;
+                                        real_add (cv$3) sv]]) [415]
+                                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,406,405,404,403,409,414,413;
+                                      (ck$2 = cv$2 /\ ck$3 = cv$3) /\
+                                      real_add (ck$2) sk =
+                                      real_add (cv$2) sv /\
+                                      real_add (ck$3) sk =
+                                      real_add (cv$3) sv
+                                      ==> real_lt (cv$2) (ck$2) /\
+                                          real_lt (real_add (ck$2) sk)
+                                          (real_add (cv$2) sv) /\
+                                          real_lt (cv$3) (ck$3) /\
+                                          real_lt (real_add (ck$3) sk)
+                                          (real_add (cv$3) sv) [416]
+                                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,406,405,404,403,409,414,413;
+                                      (closed_interval :(real^2#real^2)list->real^2->bool)
+                                      [vector [ck$2; ck$3],
+                                       vector
+                                       [real_add (ck$2) sk;
+                                        real_add (ck$3) sk]] =
+                                      (closed_interval :(real^2#real^2)list->real^2->bool)
+                                      [vector [cv$2; cv$3],
+                                       vector
+                                       [real_add (cv$2) sv;
+                                        real_add (cv$3) sv]]
+                                      ==> real_lt (cv$2) (ck$2) /\
+                                          real_lt (real_add (ck$2) sk)
+                                          (real_add (cv$2) sv) /\
+                                          real_lt (cv$3) (ck$3) /\
+                                          real_lt (real_add (ck$3) sk)
+                                          (real_add (cv$3) sv) [417]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [EQ_INTERVAL; CART_EQ; DIMINDEX_2; FORALL_2; VECTOR_2]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,406,405,404,403,409,414,413,416;
+                                    qed
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "interval[vector[(ck:real^3)$2;ck$3]:real^2,\n                vector[ck$2 + sk;ck$3 + sk]] =\n       interval[vector[(cv:real^3)$2;cv$3]:real^2,\n                vector[cv$2 + sv;cv$3 + sv]]")
+  MP_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,406,405,404,403,409,414,413,415,417;
+                                  qed
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "~(interval[vector[(ck:real^3)$2;ck$3]:real^2,\n                  vector[ck$2 + sk;ck$3 + sk]] = {}) /\\\n       ~(interval[vector[(cv:real^3)$2;cv$3]:real^2,\n                  vector[cv$2 + sv;cv$3 + sv]] = {})")
+  STRIP_ASSUME_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,406,405,404,403,409,411,412;
+                                  proj_k SUBSET
+                                  open_interval
+                                  (vector [cv$2; cv$3],
+                                   vector
+                                   [real_add (cv$2) sv;
+                                    real_add (cv$3) sv])
+                                  ==> real_lt (cv$2) (ck$2) /\
+                                      real_lt (real_add (ck$2) sk)
+                                      (real_add (cv$2) sv) /\
+                                      real_lt (cv$3) (ck$3) /\
+                                      real_lt (real_add (ck$3) sk)
+                                      (real_add (cv$3) sv) [418]
+                                  proof
+                                    assume proj_k SUBSET
+                                           open_interval
+                                           (vector [cv$2; cv$3],
+                                            vector
+                                            [real_add (cv$2) sv;
+                                             real_add (cv$3) sv]) [419];
+                                    ((real_le (ck$2)
+                                      (real_add (ck$2) sk) /\
+                                      real_le (real_add (ck$2) sk)
+                                      (real_add (ck$2) sk)) /\
+                                     real_le (ck$3)
+                                     (real_add (ck$3) sk) /\
+                                     real_le (real_add (ck$3) sk)
+                                     (real_add (ck$3) sk)
+                                     ==> (real_lt (cv$2)
+                                          (real_add (ck$2) sk) /\
+                                          real_lt (real_add (ck$2) sk)
+                                          (real_add (cv$2) sv)) /\
+                                         real_lt (cv$3)
+                                         (real_add (ck$3) sk) /\
+                                         real_lt (real_add (ck$3) sk)
+                                         (real_add (cv$3) sv))
+                                    ==> ((real_le (ck$2) (ck$2) /\
+                                          real_le (ck$2)
+                                          (real_add (ck$2) sk)) /\
+                                         real_le (ck$3) (ck$3) /\
+                                         real_le (ck$3)
+                                         (real_add (ck$3) sk)
+                                         ==> (real_lt (cv$2) (ck$2) /\
+                                              real_lt (ck$2)
+                                              (real_add (cv$2) sv)) /\
+                                             real_lt (cv$3) (ck$3) /\
+                                             real_lt (ck$3)
+                                             (real_add (cv$3) sv))
+                                    ==> real_lt (cv$2) (ck$2) /\
+                                        real_lt (real_add (ck$2) sk)
+                                        (real_add (cv$2) sv) /\
+                                        real_lt (cv$3) (ck$3) /\
+                                        real_lt (real_add (ck$3) sk)
+                                        (real_add (cv$3) sv) [420]
+                                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,406,405,404,403;
+                                    ((real_le (ck$2)
+                                      ((vector :(real)list->real^2)
+                                       [real_add (ck$2) sk;
+                                        real_add (ck$3) sk]$
+                                       1) /\
+                                      real_le
+                                      ((vector :(real)list->real^2)
+                                       [real_add (ck$2) sk;
+                                        real_add (ck$3) sk]$
+                                       1)
+                                      (real_add (ck$2) sk)) /\
+                                     real_le (ck$3)
+                                     ((vector :(real)list->real^2)
+                                      [real_add (ck$2) sk;
+                                       real_add (ck$3) sk]$
+                                      2) /\
+                                     real_le
+                                     ((vector :(real)list->real^2)
+                                      [real_add (ck$2) sk;
+                                       real_add (ck$3) sk]$
+                                      2)
+                                     (real_add (ck$3) sk)
+                                     ==> (real_lt (cv$2)
+                                          ((vector :(real)list->real^2)
+                                           [real_add (ck$2) sk;
+                                            real_add (ck$3) sk]$
+                                           1) /\
+                                          real_lt
+                                          ((vector :(real)list->real^2)
+                                           [real_add (ck$2) sk;
+                                            real_add (ck$3) sk]$
+                                           1)
+                                          (real_add (cv$2) sv)) /\
+                                         real_lt (cv$3)
+                                         ((vector :(real)list->real^2)
+                                          [real_add (ck$2) sk;
+                                           real_add (ck$3) sk]$
+                                          2) /\
+                                         real_lt
+                                         ((vector :(real)list->real^2)
+                                          [real_add (ck$2) sk;
+                                           real_add (ck$3) sk]$
+                                          2)
+                                         (real_add (cv$3) sv))
+                                    ==> ((real_le (ck$2)
+                                          ((vector :(real)list->real^2)
+                                           [ck$2; ck$3]$
+                                           1) /\
+                                          real_le
+                                          ((vector :(real)list->real^2)
+                                           [ck$2; ck$3]$
+                                           1)
+                                          (real_add (ck$2) sk)) /\
+                                         real_le (ck$3)
+                                         ((vector :(real)list->real^2)
+                                          [ck$2; ck$3]$
+                                          2) /\
+                                         real_le
+                                         ((vector :(real)list->real^2)
+                                          [ck$2; ck$3]$
+                                          2)
+                                         (real_add (ck$3) sk)
+                                         ==> (real_lt (cv$2)
+                                              ((vector :(real)list->real^2)
+                                               [ck$2; ck$3]$
+                                               1) /\
+                                              real_lt
+                                              ((vector :(real)list->real^2)
+                                               [ck$2; ck$3]$
+                                               1)
+                                              (real_add (cv$2) sv)) /\
+                                             real_lt (cv$3)
+                                             ((vector :(real)list->real^2)
+                                              [ck$2; ck$3]$
+                                              2) /\
+                                             real_lt
+                                             ((vector :(real)list->real^2)
+                                              [ck$2; ck$3]$
+                                              2)
+                                             (real_add (cv$3) sv))
+                                    ==> real_lt (cv$2) (ck$2) /\
+                                        real_lt (real_add (ck$2) sk)
+                                        (real_add (cv$2) sv) /\
+                                        real_lt (cv$3) (ck$3) /\
+                                        real_lt (real_add (ck$3) sk)
+                                        (real_add (cv$3) sv) [421]
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [VECTOR_2]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,406,405,404,403,420;
+                                    (!(x :real^2).
+                                         (real_le (ck$2)
+                                          ((x :real^2)$1) /\
+                                          real_le ((x :real^2)$1)
+                                          (real_add (ck$2) sk)) /\
+                                         real_le (ck$3) ((x :real^2)$2) /\
+                                         real_le ((x :real^2)$2)
+                                         (real_add (ck$3) sk)
+                                         ==> (real_lt (cv$2)
+                                              ((x :real^2)$1) /\
+                                              real_lt ((x :real^2)$1)
+                                              (real_add (cv$2) sv)) /\
+                                             real_lt (cv$3)
+                                             ((x :real^2)$2) /\
+                                             real_lt ((x :real^2)$2)
+                                             (real_add (cv$3) sv))
+                                    ==> real_lt (cv$2) (ck$2) /\
+                                        real_lt (real_add (ck$2) sk)
+                                        (real_add (cv$2) sv) /\
+                                        real_lt (cv$3) (ck$3) /\
+                                        real_lt (real_add (ck$3) sk)
+                                        (real_add (cv$3) sv) [422]
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN
+  (fun th ->
+     then_
+       (MP_TAC (SPEC (parse_term "vector[(ck:real^3)$2; ck$3]:real^2") th))
+       (MP_TAC
+          (SPEC (parse_term "vector[(ck:real^3)$2 + sk; ck$3 + sk]:real^2")
+             th)))),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,406,405,404,403,421;
+                                    (!x.
+                                         x IN
+                                         (closed_interval :(real^2#real^2)list->real^2->bool)
+                                         [vector [ck$2; ck$3],
+                                          vector
+                                          [real_add (ck$2) sk;
+                                           real_add (ck$3) sk]]
+                                         ==> x IN
+                                             open_interval
+                                             (vector [cv$2; cv$3],
+                                              vector
+                                              [real_add (cv$2) sv;
+                                               real_add (cv$3) sv]))
+                                    ==> real_lt (cv$2) (ck$2) /\
+                                        real_lt (real_add (ck$2) sk)
+                                        (real_add (cv$2) sv) /\
+                                        real_lt (cv$3) (ck$3) /\
+                                        real_lt (real_add (ck$3) sk)
+                                        (real_add (cv$3) sv) [423]
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC
+  [INTERIOR_INTERVAL;
+  IN_INTERVAL;
+  DIMINDEX_2;
+  FORALL_2;
+  VECTOR_2;
+  VECTOR_ADD_COMPONENT;
+  VECTOR_MUL_COMPONENT;
+  VEC_COMPONENT;
+  REAL_MUL_RID;
+  INTERVAL_NE_EMPTY]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,406,405,404,403,422;
+                                    (!x.
+                                         x IN proj_k
+                                         ==> x IN
+                                             open_interval
+                                             (vector [cv$2; cv$3],
+                                              vector
+                                              [real_add (cv$2) sv;
+                                               real_add (cv$3) sv]))
+                                    ==> real_lt (cv$2) (ck$2) /\
+                                        real_lt (real_add (ck$2) sk)
+                                        (real_add (cv$2) sv) /\
+                                        real_lt (cv$3) (ck$3) /\
+                                        real_lt (real_add (ck$3) sk)
+                                        (real_add (cv$3) sv) [424]
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "proj_k"),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,406,405,404,403,423;
+                                  qed
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [SUBSET]))),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,406,405,404,403,419,424;
+                                  proj_k =
+                                  closed_interval
+                                  [vector [cv$2; cv$3],
+                                   vector
+                                   [real_add (cv$2) sv;
+                                    real_add (cv$3) sv]] \/
+                                  proj_k SUBSET
+                                  open_interval
+                                  (vector [cv$2; cv$3],
+                                   vector
+                                   [real_add (cv$2) sv;
+                                    real_add (cv$3) sv])
+                                  ==> real_lt (cv$2) (ck$2) /\
+                                      real_lt (real_add (ck$2) sk)
+                                      (real_add (cv$2) sv) /\
+                                      real_lt (cv$3) (ck$3) /\
+                                      real_lt (real_add (ck$3) sk)
+                                      (real_add (cv$3) sv) [425]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (DISCH_THEN DISJ_CASES_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,406,405,404,403,408,418;
+                                  (cube_dissection E /\
+                                   UNIONS E =
+                                   closed_interval
+                                   [vector [cv$2; cv$3],
+                                    vector
+                                    [real_add (cv$2) sv;
+                                     real_add (cv$3) sv]] /\
+                                   proj_k IN E /\
+                                   (!j'.
+                                        j' IN E /\ ~(j' = proj_k)
+                                        ==> real_lt
+                                            (interval_length proj_k)
+                                            (interval_length j'))
+                                   ==> proj_k =
+                                       closed_interval
+                                       [vector [cv$2; cv$3],
+                                        vector
+                                        [real_add (cv$2) sv;
+                                         real_add (cv$3) sv]] \/
+                                       proj_k SUBSET
+                                       open_interval
+                                       (vector [cv$2; cv$3],
+                                        vector
+                                        [real_add (cv$2) sv;
+                                         real_add (cv$3) sv]))
+                                  ==> real_lt (cv$2) (ck$2) /\
+                                      real_lt (real_add (ck$2) sk)
+                                      (real_add (cv$2) sv) /\
+                                      real_lt (cv$3) (ck$3) /\
+                                      real_lt (real_add (ck$3) sk)
+                                      (real_add (cv$3) sv) [426]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,406,405,404,403,407,425;
+                                qed
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "E:(real^2->bool)->bool";
+     parse_term "vector[(cv:real^3)$2; cv$3]:real^2";
+     parse_term "vector[(cv:real^3)$2 + sv; cv$3 + sv]:real^2";
+     parse_term "proj_k:real^2->bool"] SQUARE_DISSECTION_NONEDGE)),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,406,405,404,403,426;
+                              qed
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "cube_dissection (E:(real^2->bool)->bool) /\\\n     UNIONS E = (face_sq:real^2->bool) /\\\n     (proj_k:real^2->bool) IN E /\\\n     (!e:real^2->bool. e IN E /\\ ~(e = proj_k)\n          ==> interval_length proj_k < interval_length e)")
+  STRIP_ASSUME_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,67,401,402;
+                            qed
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ABBREV_TAC
+  (parse_term
+     "proj_k = interval[vector[(ck:real^3)$2; ck$3]:real^2,\n                        vector[ck$2 + sk; ck$3 + sk]]")),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,65,66;
+                          qed
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ABBREV_TAC
+  (parse_term
+     "face_sq = interval[vector[(cv:real^3)$2; cv$3]:real^2,\n                         vector[cv$2 + sv; cv$3 + sv]]")),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,63,64;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ABBREV_TAC
+  (parse_term
+     "E = IMAGE (\\m:real^3->bool.\n       interval[vector[(interval_lowerbound m)$2;\n                       (interval_lowerbound m)$3]:real^2,\n                vector[(interval_upperbound m)$2;\n                       (interval_upperbound m)$3]])\n       {m | m IN D /\\\n            interval_lowerbound m $ 1 = (cv:real^3)$1 + sv /\\\n            (?z:real^3. z IN m /\\\n                 cv$2 < z$2 /\\ z$2 < cv$2 + sv /\\\n                 cv$3 < z$3 /\\ z$3 < cv$3 + sv)}")),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,61,62;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "sk < sv") ASSUME_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,56,55,54,53,59,60;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "(cv:real^3)$2 <= (ck:real^3)$2 /\\ ck$2 + sk <= cv$2 + sv /\\\n     cv$3 <= ck$3 /\\ ck$3 + sk <= cv$3 + sv")
+  STRIP_ASSUME_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,46,51,52;
+                    real_lt (cv$2) (ck$2) /\
+                    real_lt (real_add (ck$2) sk) (real_add (cv$2) sv) /\
+                    real_lt (cv$3) (ck$3) /\
+                    real_lt (real_add (ck$3) sk) (real_add (cv$3) sv) [427]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "(ck:real^3)$1 = (cv:real^3)$1 + sv") ASSUME_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,44,45;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC
+  [VECTOR_ADD_COMPONENT; VECTOR_MUL_COMPONENT; VEC_COMPONENT; REAL_MUL_RID]),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,42,41,40,39,427;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "(interval_lowerbound(v:real^3->bool) = cv /\\\n      interval_upperbound v = cv + sv % vec 1:real^3) /\\\n     (interval_lowerbound(k:real^3->bool) = ck /\\\n      interval_upperbound k = ck + sk % vec 1:real^3)")
+  STRIP_ASSUME_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,34,33,37,38;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term "?ck:real^3 sk. &0 < sk /\\ k = interval[ck, ck + sk % vec 1]")
+  STRIP_ASSUME_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,30,29,31,32;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term "?cv:real^3 sv. &0 < sv /\\ v = interval[cv, cv + sv % vec 1]")
+  STRIP_ASSUME_TAC),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,26,27,28;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""; ""] 1 (MESON_ASSUME_TAC [cube_dissection] (parse_term "cube(k:real^3->bool)")),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,24,25;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"; ""] 1 (MESON_ASSUME_TAC [division_of] (parse_term "FINITE(D:(real^3->bool)->bool)")),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,22,23;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; "vcub"; "vcov"; "vcont"; "vsz"] 1 (MESON_ASSUME_TAC [cube_dissection]
+  (parse_term "(D:(real^3->bool)->bool) division_of UNIONS D")),15,14,13,12,11,10,9,8,7,6,5,4,20,19,18,17,21;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "FIRST_ASSUM\n  (fun th ->\n     let th' = GEN_REWRITE_RULE I [valley] th in\n     then_\n       (then_\n          (then_ (LABEL_TAC \"vcub\" (CONJUNCT1 th'))\n             (LABEL_TAC \"vcov\" (CONJUNCT1 (CONJUNCT2 th'))))\n          (LABEL_TAC \"vcont\" (CONJUNCT1 (CONJUNCT2 (CONJUNCT2 th')))))\n       (LABEL_TAC \"vsz\" (CONJUNCT2 (CONJUNCT2 (CONJUNCT2 th')))))"),15,14,13,12,11,10,9,8,7,6,5,4,16;
+  qed by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),3;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+|miz}));;
 
 (* Helper: a nonempty open real interval minus a finite set is nonempty *)
 let REAL_OPEN_INTERVAL_AVOID_FINITE = Miz3_inline.prove

@@ -1587,6 +1587,13 @@ file	selector	symbol	count
 100/cubedissection.ml	@binding:100/cubedissection.ml:526:4:DIVISION_FACE_LOWERBOUND:0	u	1
 100/cubedissection.ml	@binding:100/cubedissection.ml:526:4:DIVISION_FACE_LOWERBOUND:0	v	1
 100/cubedissection.ml	@binding:100/cubedissection.ml:55:4:INTERVAL_LENGTH_CUBE_COMPONENT:0	k	15
+100/cubedissection.ml	@binding:100/cubedissection.ml:592:4:VALLEY_FACE_INTERIOR:0	vector	52
+100/cubedissection.ml	@binding:100/cubedissection.ml:592:4:VALLEY_FACE_INTERIOR:0	closed_interval	14
+100/cubedissection.ml	@binding:100/cubedissection.ml:592:4:VALLEY_FACE_INTERIOR:0	x	9
+100/cubedissection.ml	@binding:100/cubedissection.ml:592:4:VALLEY_FACE_INTERIOR:0	a	3
+100/cubedissection.ml	@binding:100/cubedissection.ml:592:4:VALLEY_FACE_INTERIOR:0	E	2
+100/cubedissection.ml	@binding:100/cubedissection.ml:592:4:VALLEY_FACE_INTERIOR:0	open_interval	2
+100/cubedissection.ml	@binding:100/cubedissection.ml:592:4:VALLEY_FACE_INTERIOR:0	interval_length	1
 100/cubedissection.ml	@binding:100/cubedissection.ml:66:4:INTERVAL_LENGTH_CUBE_POS:0	a	1
 100/cubedissection.ml	@binding:100/cubedissection.ml:70:4:VECTOR2_CUBE:0	vector	2
 100/cubedissection.ml	@binding:100/cubedissection.ml:70:4:VECTOR2_CUBE:0	c	1

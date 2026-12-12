@@ -1,5 +1,5 @@
 symbol	count
-x	506936
+x	506945
 real_of_num	201430
 n	183844
 s	157594
@@ -7,7 +7,7 @@ y	154828
 f	154271
 p	151573
 i	146925
-a	139934
+a	139937
 t	105414
 k	97986
 r	97390
@@ -41,7 +41,7 @@ SUC	26647
 top	25835
 _0	25477
 NUMERAL	25193
-closed_interval	24716
+closed_interval	24730
 /\	22442
 fmt	22080
 G	21889
@@ -177,8 +177,8 @@ prime	3765
 env	3717
 TL	3692
 tops	3691
+E	3683
 mtopology	3682
-E	3681
 H	3676
 at	3622
 greatest_e	3601
@@ -302,7 +302,7 @@ W	1803
 ring_1	1788
 y2	1785
 Z	1778
-open_interval	1770
+open_interval	1772
 bounded	1767
 K	1764
 \/	1754
@@ -361,6 +361,7 @@ convex	1450
 sndcart	1449
 nJ	1433
 product_topology	1410
+vector	1400
 interval_upperbound	1395
 jordan'point	1394
 ring_coset	1384
@@ -373,7 +374,6 @@ functions_term	1368
 %	1356
 matrix_mul	1353
 flp	1349
-vector	1348
 real_integral	1339
 Fun	1336
 I	1333
@@ -3363,6 +3363,7 @@ gz	1
 hn	1
 holomorphic_on	1
 in_jscript	1
+interval_length	1
 is_midpoint	1
 is_nadd	1
 is_set_linear_cop	1

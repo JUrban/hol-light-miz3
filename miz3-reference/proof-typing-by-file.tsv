@@ -307,6 +307,7 @@ nums.ml	12	283	23
 EC/xzprojective.ml	8	276	1
 RichterHilbertAxiomGeometry/UniversalPropCartProd.ml	15	271	26
 EC/secp256k1.ml	17	252	25
+100/cubedissection.ml	22	247	22
 EC/edmont.ml	16	242	2
 100/triangular.ml	4	239	16
 Boyer_Moore/terms_and_clauses.ml	11	233	10
@@ -325,7 +326,6 @@ Formal_ineqs/taylor/m_taylor.hl	32	178	23
 Jordan/tactics_ext2.ml	105	174	10
 Tutorial/Abstractions_and_quantifiers.ml	6	172	11
 100/pythagoras.ml	2	166	11
-100/cubedissection.ml	21	164	18
 RichterHilbertAxiomGeometry/readable.ml	7	160	13
 Multivariate/tarski.ml	11	159	12
 Formal_ineqs/trig/exp_eval.hl	9	154	9
