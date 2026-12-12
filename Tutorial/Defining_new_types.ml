@@ -567,7 +567,8 @@ let LINE_AXIOM_4 = (Miz3_inline.theorem "@binding:Tutorial/Defining_new_types.ml
 |miz});;
 
 let point_tybij = new_type_definition "point" ("mk_point","dest_point")
- (prove(`?x:line. T`,REWRITE_TAC[]));;
+ (Miz3_inline.prove(`?x:line. T`,("@binding:Tutorial/Defining_new_types.ml:93:1:__miz3_local_3655:0", {miz|exists (x :line). true by REWRITE_TAC [];
+|miz})));;
 
 parse_as_infix("on",(11,"right"));;
 

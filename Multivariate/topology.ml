@@ -195947,10 +195947,12 @@ let FSIGMA_REDUCTION = Miz3_inline.prove
 
 let BAIRE_INDICATOR_SUC,BAIRE_INDICATOR_DELTA,FGSIGMA_BAIRE_PREIMAGE_OPEN_ALT,
     FSIGMA_REDUCTION_GEN,GDELTA_SEPARATION_GEN =
-  let clemma = MESON[BAIRE_INDICATOR_COMPLEMENT; o_THM]
-     `(baire k (:real^N) o indicator) ((:real^N) DIFF s) =
-      (baire k (:real^N) o indicator) s` in
-  let slemma = prove
+  let clemma = (Miz3_inline.theorem "@binding:Multivariate/topology.ml:32319:15:__miz3_local_1511703:0" {miz|parameter k be num;
+parameter s be real^N->bool;
+(baire k (:real^N) o indicator) ((:real^N) DIFF s) <=>
+(baire k (:real^N) o indicator) s by MESON [BAIRE_INDICATOR_COMPLEMENT; o_THM];
+|miz}) in
+  let slemma = Miz3_inline.prove
    (`!s t k.
       (COUNTABLE INTERSECTION_OF baire k (:real^N) o indicator) s /\
       (COUNTABLE INTERSECTION_OF baire k (:real^N) o indicator) t /\
@@ -195958,29 +195960,196 @@ let BAIRE_INDICATOR_SUC,BAIRE_INDICATOR_DELTA,FGSIGMA_BAIRE_PREIMAGE_OPEN_ALT,
       ==> ?u. (COUNTABLE UNION_OF baire k (:real^N) o indicator) u /\
               (COUNTABLE INTERSECTION_OF baire k (:real^N) o indicator) u /\
               s SUBSET u /\ DISJOINT u t`,
-    GEN_REWRITE_TAC (funpow 3 BINDER_CONV o LAND_CONV o ONCE_DEPTH_CONV)
-     [COUNTABLE_INTERSECTION_OF_COMPLEMENT] THEN
-    REWRITE_TAC[clemma] THEN
-    REWRITE_TAC[SET_RULE
-     `DISJOINT s t <=> (UNIV DIFF s) UNION (UNIV DIFF t) = UNIV`] THEN
-    ONCE_REWRITE_TAC[SET_RULE
-     `s SUBSET t <=> UNIV DIFF t SUBSET UNIV DIFF s`] THEN
-    REWRITE_TAC[MESON[SET_RULE `UNIV DIFF (UNIV DIFF s) = s`]
-     `((!s. P(UNIV DIFF s)) <=> (!s. P s)) /\
-      ((?s. P(UNIV DIFF s)) <=> (?s. P s))`] THEN
-    REPEAT GEN_TAC THEN REWRITE_TAC[ETA_AX; CONJ_ASSOC] THEN
-    DISCH_THEN(CONJUNCTS_THEN2 MP_TAC ASSUME_TAC) THEN
-    DISCH_THEN(MP_TAC o MATCH_MP FSIGMA_REDUCTION_GEN_2) THEN
-    ASM_REWRITE_TAC[SET_RULE
-      `DISJOINT s t /\ s UNION t = UNIV <=> s = UNIV DIFF t`] THEN
-    ONCE_REWRITE_TAC[SWAP_EXISTS_THM] THEN MATCH_MP_TAC MONO_EXISTS THEN
-    X_GEN_TAC `u:real^N->bool` THEN
-    DISCH_THEN(X_CHOOSE_THEN `v:real^N->bool`
-     (STRIP_ASSUME_TAC o GSYM)) THEN
-    ASM_REWRITE_TAC[GSYM CONJ_ASSOC] THEN
-    CONJ_TAC THENL [ALL_TAC; ASM SET_TAC[]] THEN
-    ONCE_REWRITE_TAC[COUNTABLE_INTERSECTION_OF_COMPLEMENT] THEN
-    ASM_REWRITE_TAC[clemma; ETA_AX]) in
+    ("@binding:Multivariate/topology.ml:32322:15:__miz3_local_1511862:0", {miz|!s t k. ((COUNTABLE INTERSECTION_OF baire k (:real^N) o indicator) s /\
+(COUNTABLE INTERSECTION_OF baire k (:real^N) o indicator) t /\
+DISJOINT s t
+==> (exists u.
+         (COUNTABLE UNION_OF baire k (:real^N) o indicator) u /\
+         (COUNTABLE INTERSECTION_OF baire k (:real^N) o indicator) u /\
+         s SUBSET u /\
+         DISJOINT u t))
+proof
+  forall s t k.
+      (COUNTABLE UNION_OF (\s. (baire k (:real^N) o indicator) s)) s /\
+      (COUNTABLE UNION_OF (\s. (baire k (:real^N) o indicator) s)) t /\
+      s UNION t = (:real^N)
+      ==> (exists u.
+               (COUNTABLE UNION_OF baire k (:real^N) o indicator) u /\
+               (COUNTABLE INTERSECTION_OF baire k (:real^N) o indicator)
+               u /\
+               (:real^N) DIFF u SUBSET s /\
+               (:real^N) DIFF u UNION t = (:real^N)) [sufficient5]
+  proof
+    let s t be real^N->bool;
+    let k be num;
+    now [sufficient7]
+      assume s UNION t = (:real^N) [hyp];
+      thus (COUNTABLE UNION_OF baire k (:real^N) o indicator) s /\
+      (COUNTABLE UNION_OF baire k (:real^N) o indicator) t
+      ==> (exists u.
+               (((COUNTABLE UNION_OF baire k (:real^N) o indicator) u /\
+                 (COUNTABLE INTERSECTION_OF baire k (:real^N) o indicator) u) /\
+                (:real^N) DIFF u SUBSET s) /\
+               (:real^N) DIFF u UNION t = (:real^N))
+      proof
+        now [sufficient12]
+          let u be real^N->bool;
+          thus (exists s'.
+               (COUNTABLE UNION_OF baire k (:real^N) o indicator) s' /\
+               (COUNTABLE UNION_OF baire k (:real^N) o indicator) u /\
+               s' SUBSET s /\
+               u SUBSET t /\
+               s' = (:real^N) DIFF u)
+          ==> (((COUNTABLE UNION_OF baire k (:real^N) o indicator) u /\
+                (COUNTABLE INTERSECTION_OF baire k (:real^N) o indicator) u) /\
+               (:real^N) DIFF u SUBSET s) /\
+              (:real^N) DIFF u UNION t = (:real^N)
+          proof
+            now [sufficient13]
+              let v be real^N->bool;
+              assume (COUNTABLE UNION_OF baire k (:real^N) o indicator) v [hyp2];
+              assume (COUNTABLE UNION_OF baire k (:real^N) o indicator) u [hyp3];
+              assume v SUBSET s [hyp4];
+              assume u SUBSET t [hyp5];
+              assume (:real^N) DIFF u = v [hyp6];
+              thus (((COUNTABLE UNION_OF baire k (:real^N) o indicator) u /\
+                (COUNTABLE INTERSECTION_OF baire k (:real^N) o indicator) u) /\
+               (:real^N) DIFF u SUBSET s) /\
+              (:real^N) DIFF u UNION t = (:real^N)
+              proof
+                (COUNTABLE INTERSECTION_OF baire k (:real^N) o indicator) u /\
+                v UNION t = (:real^N) [sufficient14]
+                proof
+                  thus (COUNTABLE INTERSECTION_OF baire k (:real^N) o indicator) u
+                  proof
+                    (COUNTABLE UNION_OF
+                     (\s. (baire k (:real^N) o indicator) ((:real^N) DIFF s)))
+                    ((:real^N) DIFF u) [sufficient15] by exec_tactic "let clemma =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/topology.ml:32319:15:__miz3_local_1511703:0\" in\nASM_REWRITE_TAC [clemma; ETA_AX]", hyp, hyp2, hyp3, hyp4, hyp5, hyp6;
+                  qed by ONCE_REWRITE_TAC [COUNTABLE_INTERSECTION_OF_COMPLEMENT], sufficient15;
+                  thus v UNION t = (:real^N) by ASM SET_TAC [], hyp, hyp2, hyp3, hyp4, hyp5, hyp6;
+                end;
+              qed by ASM_REWRITE_TAC [GSYM CONJ_ASSOC], hyp, hyp2, hyp3, hyp4, hyp5, hyp6, sufficient14;
+            end;
+          qed by DISCH_THEN
+            (X_CHOOSE_THEN `v:real^N->bool` ((o) STRIP_ASSUME_TAC GSYM)), hyp, sufficient13;
+        end;
+        forall t'.
+            (exists s'.
+                 (COUNTABLE UNION_OF baire k (:real^N) o indicator) s' /\
+                 (COUNTABLE UNION_OF baire k (:real^N) o indicator) t' /\
+                 s' SUBSET s /\
+                 t' SUBSET t /\
+                 s' = (:real^N) DIFF t')
+            ==> (((COUNTABLE UNION_OF baire k (:real^N) o indicator) t' /\
+                  (COUNTABLE INTERSECTION_OF baire k (:real^N) o indicator) t') /\
+                 (:real^N) DIFF t' SUBSET s) /\
+                (:real^N) DIFF t' UNION t = (:real^N) [sufficient11] by X_GEN_TAC `u:real^N->bool`, hyp, sufficient12;
+        (exists t' s'.
+             (COUNTABLE UNION_OF baire k (:real^N) o indicator) s' /\
+             (COUNTABLE UNION_OF baire k (:real^N) o indicator) t' /\
+             s' SUBSET s /\
+             t' SUBSET t /\
+             s' = (:real^N) DIFF t')
+        ==> (exists u.
+                 (((COUNTABLE UNION_OF baire k (:real^N) o indicator) u /\
+                   (COUNTABLE INTERSECTION_OF baire k (:real^N) o indicator) u) /\
+                  (:real^N) DIFF u SUBSET s) /\
+                 (:real^N) DIFF u UNION t = (:real^N)) [sufficient10] by MATCH_MP_TAC MONO_EXISTS, sufficient11;
+        (exists s' t'.
+             (COUNTABLE UNION_OF baire k (:real^N) o indicator) s' /\
+             (COUNTABLE UNION_OF baire k (:real^N) o indicator) t' /\
+             s' SUBSET s /\
+             t' SUBSET t /\
+             s' = (:real^N) DIFF t')
+        ==> (exists u.
+                 (((COUNTABLE UNION_OF baire k (:real^N) o indicator) u /\
+                   (COUNTABLE INTERSECTION_OF baire k (:real^N) o indicator) u) /\
+                  (:real^N) DIFF u SUBSET s) /\
+                 (:real^N) DIFF u UNION t = (:real^N)) [sufficient9] by ONCE_REWRITE_TAC [SWAP_EXISTS_THM], sufficient10;
+        (exists s' t'.
+             (COUNTABLE UNION_OF baire k (:real^N) o indicator) s' /\
+             (COUNTABLE UNION_OF baire k (:real^N) o indicator) t' /\
+             s' SUBSET s /\
+             t' SUBSET t /\
+             DISJOINT s' t' /\
+             s' UNION t' = s UNION t)
+        ==> (exists u.
+                 (((COUNTABLE UNION_OF baire k (:real^N) o indicator) u /\
+                   (COUNTABLE INTERSECTION_OF baire k (:real^N) o indicator) u) /\
+                  (:real^N) DIFF u SUBSET s) /\
+                 (:real^N) DIFF u UNION t = (:real^N)) [sufficient8] by ASM_REWRITE_TAC
+          [SET_RULE
+             `DISJOINT s t /\ s UNION t = UNIV <=> s = UNIV DIFF t`], hyp, sufficient9;
+      qed by DISCH_THEN ((o) MP_TAC (MATCH_MP FSIGMA_REDUCTION_GEN_2)), hyp, sufficient8;
+    end;
+    ((COUNTABLE UNION_OF baire k (:real^N) o indicator) s /\
+     (COUNTABLE UNION_OF baire k (:real^N) o indicator) t) /\
+    s UNION t = (:real^N)
+    ==> (exists u.
+             (((COUNTABLE UNION_OF baire k (:real^N) o indicator) u /\
+               (COUNTABLE INTERSECTION_OF baire k (:real^N) o indicator) u) /\
+              (:real^N) DIFF u SUBSET s) /\
+             (:real^N) DIFF u UNION t = (:real^N)) [sufficient6] by DISCH_THEN (CONJUNCTS_THEN2 MP_TAC ASSUME_TAC), sufficient7;
+  qed by REWRITE_TAC [ETA_AX; CONJ_ASSOC], sufficient6;
+  forall s t k.
+      (COUNTABLE UNION_OF (\s. (baire k (:real^N) o indicator) s))
+      ((:real^N) DIFF s) /\
+      (COUNTABLE UNION_OF (\s. (baire k (:real^N) o indicator) s))
+      ((:real^N) DIFF t) /\
+      (:real^N) DIFF s UNION (:real^N) DIFF t = (:real^N)
+      ==> (exists u.
+               (COUNTABLE UNION_OF baire k (:real^N) o indicator) u /\
+               (COUNTABLE INTERSECTION_OF baire k (:real^N) o indicator)
+               u /\
+               (:real^N) DIFF u SUBSET (:real^N) DIFF s /\
+               (:real^N) DIFF u UNION (:real^N) DIFF t = (:real^N)) [sufficient4] by REWRITE_TAC
+    [MESON [SET_RULE `UNIV DIFF (UNIV DIFF s) = s`]
+       `((!s. P(UNIV DIFF s)) <=> (!s. P s)) /\
+        ((?s. P(UNIV DIFF s)) <=> (?s. P s))`], sufficient5;
+  forall s t k.
+      (COUNTABLE UNION_OF (\s. (baire k (:real^N) o indicator) s))
+      ((:real^N) DIFF s) /\
+      (COUNTABLE UNION_OF (\s. (baire k (:real^N) o indicator) s))
+      ((:real^N) DIFF t) /\
+      (:real^N) DIFF s UNION (:real^N) DIFF t = (:real^N)
+      ==> (exists u.
+               (COUNTABLE UNION_OF baire k (:real^N) o indicator) u /\
+               (COUNTABLE INTERSECTION_OF baire k (:real^N) o indicator)
+               u /\
+               s SUBSET u /\
+               (:real^N) DIFF u UNION (:real^N) DIFF t = (:real^N)) [sufficient3] by ONCE_REWRITE_TAC
+    [SET_RULE `s SUBSET t <=> UNIV DIFF t SUBSET UNIV DIFF s`], sufficient4;
+  forall s t k.
+      (COUNTABLE UNION_OF (\s. (baire k (:real^N) o indicator) s))
+      ((:real^N) DIFF s) /\
+      (COUNTABLE UNION_OF (\s. (baire k (:real^N) o indicator) s))
+      ((:real^N) DIFF t) /\
+      DISJOINT s t
+      ==> (exists u.
+               (COUNTABLE UNION_OF baire k (:real^N) o indicator) u /\
+               (COUNTABLE INTERSECTION_OF baire k (:real^N) o indicator)
+               u /\
+               s SUBSET u /\
+               DISJOINT u t) [sufficient2] by REWRITE_TAC
+    [SET_RULE
+       `DISJOINT s t <=> (UNIV DIFF s) UNION (UNIV DIFF t) = UNIV`], sufficient3;
+  forall s t k.
+      (COUNTABLE UNION_OF
+       (\s. (baire k (:real^N) o indicator) ((:real^N) DIFF s)))
+      ((:real^N) DIFF s) /\
+      (COUNTABLE UNION_OF
+       (\s. (baire k (:real^N) o indicator) ((:real^N) DIFF s)))
+      ((:real^N) DIFF t) /\
+      DISJOINT s t
+      ==> (exists u.
+               (COUNTABLE UNION_OF baire k (:real^N) o indicator) u /\
+               (COUNTABLE INTERSECTION_OF baire k (:real^N) o indicator)
+               u /\
+               s SUBSET u /\
+               DISJOINT u t) [sufficient] by exec_tactic "let clemma =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/topology.ml:32319:15:__miz3_local_1511703:0\" in\nREWRITE_TAC [clemma]", sufficient2;
+qed by GEN_REWRITE_TAC ((o) ((o) (funpow 3 BINDER_CONV) LAND_CONV) ONCE_DEPTH_CONV)
+  [COUNTABLE_INTERSECTION_OF_COMPLEMENT], sufficient;
+|miz})) in
   let [BAIRE_INDICATOR_SUC; BAIRE_INDICATOR_DELTA;
        FGSIGMA_BAIRE_PREIMAGE_OPEN_ALT] = [(Miz3_inline.theorem "@binding:Multivariate/topology.ml:32317:4:BAIRE_INDICATOR_SUC:0" {miz|!s n.
     1 <= n

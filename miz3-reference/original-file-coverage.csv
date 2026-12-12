@@ -287,7 +287,7 @@ GL/make.ml,928,0,0,0,parsed,0,0,,e3551a81ba094b859d070f6df2f2608798d2966bb490a2f
 GL/misc.ml,10834,6939,24,1,parsed,24,24,1,3eac1280b8d96ff70b755110b6d307e845797cd9d7468bae819825c481ee11ed
 GL/modal.ml,14294,7846,20,1,parsed,18,17,0,a4d1ea47ae8590825cdc9dac4c880d9ab151d3505016a13d0211e597f98b114f
 GL/tests.ml,7180,0,0,0,parsed,1,0,0,7f60e1537acdb9974f88a03d804f3bd7b6524230455f4b49e71577fcc0aaf863
-Geometric_Algebra/geometricalgebra.ml,135560,92077,216,1,parsed,164,153,0,27701e92204be18dab829c527a94011ca663c8408eb852cdd9048d0f329073df
+Geometric_Algebra/geometricalgebra.ml,135560,92296,217,1,parsed,164,154,0,27701e92204be18dab829c527a94011ca663c8408eb852cdd9048d0f329073df
 Geometric_Algebra/make.ml,572,0,0,0,parsed,0,0,,1edfaa1d76ebdccb796fce674c84502999d834a4cdfeea48d5835641fdc6c436
 Geometric_Algebra/quaternions.ml,9026,7299,41,1,parsed,9,9,1,c9f2a0eccbb33b76a4ca44195e3d12b3d470ae5c3875d6714beebb469bf91e0b
 IEEE/common.hl,35800,32447,23,1,parsed,24,24,1,36cd9aad99cd4dc50fe7297b7ff2f59f454acd35e98fe64bf1953d9cba91b487
@@ -430,7 +430,7 @@ Multivariate/polytope.ml,436749,412361,352,1,parsed,366,366,1,d5a677be35ff4bf2ae
 Multivariate/realanalysis.ml,825559,723922,1351,1,parsed,1362,1359,0,5aaf80ec83038d29072ed399f02af50cc5def0de3c41b18b3cff1b1da2ae47ac
 Multivariate/specialtopologies.ml,28622,25208,45,1,parsed,45,45,1,6d49615f35658b58f72c86422a1c85b379246fdbc51d34835ddb23d319e51dba
 Multivariate/tarski.ml,13789,10466,11,1,parsed,12,12,1,b64c2168dcf8ba44f3532701d8ff92808c50d98da5dd3c41be8ac1ad0ed2e5d5
-Multivariate/topology.ml,1709111,1537397,2445,1,parsed,2429,2425,0,f27aa7b6330983867b6d4e2f5d3c505a1e67fb49b70a5bde8d526dd57c734204
+Multivariate/topology.ml,1709111,1539053,2447,1,parsed,2429,2426,0,f27aa7b6330983867b6d4e2f5d3c505a1e67fb49b70a5bde8d526dd57c734204
 Multivariate/transcendentals.ml,348002,309045,718,1,parsed,713,713,1,ef255eb24d0cede2db8f0a05554c2374860f23b78e841f4ddf9eb80ac5c24b86
 Multivariate/vectors.ml,467394,375475,1166,1,parsed,1126,1124,0,2696d0ed9fd2baf73dd82d46768aff0e1b02268b2c9f89ad2eb870ed027a4408
 Multivariate/wlog.ml,18532,11361,19,1,parsed,20,20,1,b7f3c90059241cc05b49075254086fb97f8025206f691e87764e38c65f6d35f4
@@ -539,7 +539,7 @@ Tutorial/Abstractions_and_quantifiers.ml,820,769,6,1,parsed,0,0,,03782917a386b8e
 Tutorial/Changing_proof_style.ml,1851,855,1,1,parsed,1,1,1,9823e93cf41de20a9438f9b2bcf5d92a58f899f399bfaaaa598aae4573f5d1ae
 Tutorial/Custom_inference_rules.ml,6090,0,0,0,parsed,0,0,,575104abcf545e4508a1d9d8321258686dd385edac647fe5d18063b230029a89
 Tutorial/Custom_tactics.ml,5261,900,3,1,parsed,6,3,0,4f17d805de192876b01a20ce30232f70a4ff6220c4725abb391bebc913616408
-Tutorial/Defining_new_types.ml,4585,3111,21,1,parsed,14,13,0,1352ada3bc10b9e86b24e7decc727e9db15ebbbebde38deeff658eaea4197cd2
+Tutorial/Defining_new_types.ml,4585,3143,22,1,parsed,14,14,1,1352ada3bc10b9e86b24e7decc727e9db15ebbbebde38deeff658eaea4197cd2
 Tutorial/Embedding_of_logics_deep.ml,4454,2047,12,1,parsed,7,6,0,9550e7b259641a78a9ba34ec094c1781692815ca207fb705ab0050d29b5a6ab5
 Tutorial/Embedding_of_logics_shallow.ml,860,0,0,0,parsed,0,0,,328411076d9413b9080ef81470aa98aa81b4580b7f3e932d7ac2f4174dffb510
 Tutorial/HOL_as_a_functional_programming_language.ml,6671,3817,11,1,parsed,9,9,1,c904bc8bf0ae81d4f74c0643cda9872404252f40350011444cbd4490f57318e4

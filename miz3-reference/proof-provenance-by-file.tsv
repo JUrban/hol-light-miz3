@@ -287,7 +287,7 @@ GL/make.ml	0	0	0	0	0	0	0	0
 GL/misc.ml	24	0	0	0	0	0	24	0
 GL/modal.ml	20	1	0	0	0	0	19	0
 GL/tests.ml	0	0	0	0	0	0	0	0
-Geometric_Algebra/geometricalgebra.ml	216	0	216	0	0	0	0	0
+Geometric_Algebra/geometricalgebra.ml	217	1	216	0	0	0	0	0
 Geometric_Algebra/make.ml	0	0	0	0	0	0	0	0
 Geometric_Algebra/quaternions.ml	41	0	0	0	0	0	41	0
 IEEE/common.hl	23	0	0	0	0	0	23	0
@@ -343,7 +343,7 @@ Library/matroids.ml	156	1	0	0	0	0	155	0
 Library/modmul_group.ml	13	0	0	0	0	0	13	0
 Library/multiplicative.ml	33	0	0	0	0	0	33	0
 Library/permutations.ml	140	140	0	0	0	0	0	0
-Library/pocklington.ml	201	1	0	0	0	0	200	0
+Library/pocklington.ml	201	201	0	0	0	0	0	0
 Library/poly.ml	118	0	94	0	0	0	24	0
 Library/pratt.ml	43	2	0	0	0	0	41	0
 Library/prime.ml	286	0	234	0	0	0	52	0
@@ -430,7 +430,7 @@ Multivariate/polytope.ml	352	0	347	4	0	0	1	0
 Multivariate/realanalysis.ml	1351	0	1351	0	0	0	0	0
 Multivariate/specialtopologies.ml	45	0	45	0	0	0	0	0
 Multivariate/tarski.ml	11	0	11	0	0	0	0	0
-Multivariate/topology.ml	2445	9	2410	2	0	0	24	0
+Multivariate/topology.ml	2447	11	2410	2	0	0	24	0
 Multivariate/transcendentals.ml	718	0	718	0	0	0	0	0
 Multivariate/vectors.ml	1166	1166	0	0	0	0	0	0
 Multivariate/wlog.ml	19	0	19	0	0	0	0	0
@@ -539,7 +539,7 @@ Tutorial/Abstractions_and_quantifiers.ml	6	0	0	0	0	0	6	0
 Tutorial/Changing_proof_style.ml	1	0	0	0	0	0	1	0
 Tutorial/Custom_inference_rules.ml	0	0	0	0	0	0	0	0
 Tutorial/Custom_tactics.ml	3	0	0	0	0	0	3	0
-Tutorial/Defining_new_types.ml	21	0	0	0	0	0	21	0
+Tutorial/Defining_new_types.ml	22	1	0	0	0	0	21	0
 Tutorial/Embedding_of_logics_deep.ml	12	0	0	0	0	0	12	0
 Tutorial/Embedding_of_logics_shallow.ml	0	0	0	0	0	0	0	0
 Tutorial/HOL_as_a_functional_programming_language.ml	11	0	0	0	0	0	11	0

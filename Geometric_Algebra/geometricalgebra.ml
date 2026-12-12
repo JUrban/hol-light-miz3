@@ -238,10 +238,19 @@ let PDIMINDEX_4 = (Miz3_inline.theorem "@binding:Geometric_Algebra/geometricalge
 (* ------------------------------------------------------------------------- *)
 
 let trip_fin_sum_tybij =
-  let th = prove
+  let th = Miz3_inline.prove
    (`?x. x IN 1..(if 1 <= pdimindex(:P) + pdimindex(:Q) + pdimindex(:R)
                   then pdimindex(:P) + pdimindex(:Q) + pdimindex(:R) else 1)`,
-     EXISTS_TAC `1` THEN REWRITE_TAC[IN_NUMSEG] THEN ARITH_TAC) in
+     ("@binding:Geometric_Algebra/geometricalgebra.ml:186:11:__miz3_local_9889:0", {miz|exists x.
+    x IN
+    1..
+    (if 1 <= pdimindex (:P) + pdimindex (:Q) + pdimindex (:R)
+     then pdimindex (:P) + pdimindex (:Q) + pdimindex (:R)
+     else 1)
+proof
+  take 1;
+qed by (REWRITE_TAC [IN_NUMSEG] THEN ARITH_TAC);
+|miz})) in
   new_type_definition "trip_fin_sum" ("mk_trip_fin_sum","dest_trip_fin_sum") th;;
 
 let TRIPLE_FINITE_SUM_IMAGE = Miz3_inline.prove

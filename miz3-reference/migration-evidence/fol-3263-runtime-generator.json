@@ -1,0 +1,31 @@
+{
+  "archive": "sets-and-first-order-logic-generator-evidence/archives/fol.zip",
+  "archive_sha256": "949a984c240a468cf62f40481f0f5c3fefc1ed10b8f112588c84b9718b7f7708",
+  "corpus_transcript": "runs/sets-and-first-order-logic-generator-evidence/fol/original.log",
+  "enclosing_binding": "new_nested_recursive_definition/eth",
+  "file": "Logic/fol.ml",
+  "literal_call": "prove(tm',\n                  REWRITE_TAC[GSYM SKOLEM_THM] THEN\n                  REPEAT GEN_TAC THEN\n                  W(ACCEPT_TAC o rawprover o snd o dest_exists o snd))",
+  "ordinary_signature": "MIZ3_GENERATOR_TYPE\tLogic/fol.ml\tnew_nested_recursive_definition\t3001\t3494\tthm -> term -> thm",
+  "original_range": [
+    3263,
+    3434
+  ],
+  "original_sha256": "e00178e2f5b4b3090f648499e098a2ee3503ee9b57075d1b950772ec21dc01c5",
+  "reason": "The rule constructs the existence proposition from the supplied nested recursive equation and recursion theorem.",
+  "reproduction_phrases": [
+    "loadt \"stock-position-observer.ml\";;",
+    "let restore = Miz3_probe_generator_types.install \"Logic/fol.ml\" [\"new_nested_recursive_definition\"];;",
+    "loadt \"Logic/fol.ml\";;",
+    "restore ();;"
+  ],
+  "reproduction_source": "runs/sets-and-first-order-logic-generator-evidence/fol/stock-position-observer.ml",
+  "reproduction_source_sha256": "ccab7e588d130bf791c9769495b3f13a5a58c9cc75b39e8139904792fa7bf834",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 80,
+  "transcript_member": "original.log",
+  "transcript_sha256": "5b0402a9caf1ae0542f4b60ca558509df0cfbcc9ad7911ec11c5a48435f816cc",
+  "typed_binding_range": [
+    3001,
+    3494
+  ]
+}

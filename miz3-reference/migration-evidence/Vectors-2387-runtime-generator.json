@@ -1,0 +1,31 @@
+{
+  "archive": "standalone-original-vector-generator/archives/Vectors.zip",
+  "archive_sha256": "97ce373f5ce854e42b0467de3c9c5061265423fb2337007f3aa7b69d8be6d962",
+  "corpus_transcript": "runs/standalone-original-vector-generator/Vectors/original.log",
+  "enclosing_binding": "VEC3_RULE",
+  "file": "Tutorial/Vectors.ml",
+  "literal_call": "prove(tm,VEC3_TAC)",
+  "ordinary_signature": "MIZ3_GENERATOR_TYPE\tTutorial/Vectors.ml\tVEC3_RULE\t2382\t2405\tterm -> thm",
+  "original_range": [
+    2387,
+    2405
+  ],
+  "original_sha256": "54d8b98587dc256f371206ebc1ecf0351c2c42a0ba6a6dbde03743073e070e54",
+  "reason": "The vector rule takes the target term from the caller.",
+  "reproduction_phrases": [
+    "loadt \"stock-position-observer.ml\";;",
+    "let restore = Miz3_probe_generator_types.install \"Tutorial/Vectors.ml\" [\"VEC3_RULE\"];;",
+    "loadt \"Tutorial/Vectors.ml\";;",
+    "restore ();;"
+  ],
+  "reproduction_source": "runs/standalone-original-vector-generator/Vectors/stock-position-observer.ml",
+  "reproduction_source_sha256": "ccab7e588d130bf791c9769495b3f13a5a58c9cc75b39e8139904792fa7bf834",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 25641,
+  "transcript_member": "original.log",
+  "transcript_sha256": "f871ac09aac895e6556d4548d990516227b11383cf00394cc05884bfafcd6b99",
+  "typed_binding_range": [
+    2382,
+    2405
+  ]
+}

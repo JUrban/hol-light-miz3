@@ -213,7 +213,7 @@ GL/gl.ml	140	49	17	397	226	39507
 GL/k4lr.ml	130	41	9	282	230	7683
 GL/misc.ml	24	17	10	80	763	25343
 GL/modal.ml	20	14	4	100	1822	67346
-Geometric_Algebra/geometricalgebra.ml	216	19	17	391	315	154418
+Geometric_Algebra/geometricalgebra.ml	217	19	17	391	315	154418
 Geometric_Algebra/quaternions.ml	41	1	1	35	180	20156
 IEEE/common.hl	23	14	10	287	2556	44849
 IEEE/fixed.hl	1	0	0	0	117	117
@@ -255,7 +255,7 @@ Library/matroids.ml	156	91	61	641	1118	61847
 Library/modmul_group.ml	13	2	2	29	1758	11927
 Library/multiplicative.ml	33	28	20	261	1848	72090
 Library/permutations.ml	140	31	31	374	417	196403
-Library/pocklington.ml	201	145	110	1540	1729	38896
+Library/pocklington.ml	201	26	24	581	482	21265
 Library/poly.ml	118	21	19	207	996	45333
 Library/pratt.ml	43	28	21	524	1850	109001
 Library/prime.ml	286	42	38	558	349	38239
@@ -321,7 +321,7 @@ Multivariate/polytope.ml	352	34	34	1994	1072	780638
 Multivariate/realanalysis.ml	1351	59	56	2056	630	634517
 Multivariate/specialtopologies.ml	45	2	2	47	798	42736
 Multivariate/tarski.ml	11	3	3	107	1588	40539
-Multivariate/topology.ml	2445	190	166	5892	836	231959
+Multivariate/topology.ml	2447	190	166	5892	836	231959
 Multivariate/transcendentals.ml	718	46	35	921	384	67620
 Multivariate/vectors.ml	1166	99	96	1555	228	59746
 Multivariate/wlog.ml	19	0	0	0	972	16279
@@ -386,7 +386,7 @@ TacticTrace/examples/tactic.ml	1	0	0	0	23	23
 Tutorial/Abstractions_and_quantifiers.ml	6	0	0	0	650	1250
 Tutorial/Changing_proof_style.ml	1	1	1	11	4665	4665
 Tutorial/Custom_tactics.ml	3	0	0	0	140	7317
-Tutorial/Defining_new_types.ml	21	7	1	19	184	5090
+Tutorial/Defining_new_types.ml	22	7	1	19	175	5090
 Tutorial/Embedding_of_logics_deep.ml	12	2	1	19	150	17187
 Tutorial/HOL_as_a_functional_programming_language.ml	11	0	0	0	1045	12458
 Tutorial/HOL_basics.ml	1	0	0	0	661	661

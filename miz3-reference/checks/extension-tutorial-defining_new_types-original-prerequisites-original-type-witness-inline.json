@@ -1,0 +1,13 @@
+{
+  "files": {
+    "Tutorial/Defining_new_types.ml": "a95d14a434234fc4cee9babdb82b87575f451f0a3706120c481273db8fe606ef"
+  },
+  "loads": [
+    "Tutorial/Defining_new_types.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Tutorial/Vectors.ml"
+  ],
+  "original_source_sha256": "1352ada3bc10b9e86b24e7decc727e9db15ebbbebde38deeff658eaea4197cd2"
+}

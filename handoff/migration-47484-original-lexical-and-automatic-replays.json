@@ -1,0 +1,50 @@
+{
+  "tag": "miz3-migration-47484-original-lexical-and-automatic-replays",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_files": 677,
+  "source_positions": 47484,
+  "files_with_proofs": 459,
+  "complete_file_receipts": 448,
+  "positions_with_original_inventory": 47147,
+  "original_call_digests": 41537,
+  "positions_with_source_window_checks": 198,
+  "proof_provenance": {
+    "proofs": 47484,
+    "exporter_recorded": 6757,
+    "archived_automatic": 30724,
+    "hand_edited": 13,
+    "upstream_miz3": 210,
+    "changed_after_export": 0,
+    "unknown": 9780,
+    "repaired_source_context": 408
+  },
+  "importer_runtime_commit": "1d1dbd1610b4d24bded0df361bfe2a8ce6a76a29",
+  "ocaml": "4.14.1",
+  "camlp5": "8.02.01",
+  "zarith": "1.14",
+  "native_import_regression": "passed",
+  "updated_sources": {
+    "Multivariate/topology.ml": 2447,
+    "Library/pocklington.ml": 201,
+    "Tutorial/Defining_new_types.ml": 22,
+    "Geometric_Algebra/geometricalgebra.ml": 217
+  },
+  "assets": {
+    "hol-light-miz3-source-release.zip": {
+      "bytes": 75613354,
+      "sha256": "3a9ed0c36770acee1f7bc121828477162d32bfce967976509a0283c73e750618"
+    },
+    "hol-light-miz3-checked-corpus.zip": {
+      "bytes": 234977305,
+      "sha256": "33bf1c801156e4f5c41ae8ff1cb6ef5acb1bf716a62bf60b0a759877e741d71a"
+    },
+    "hol-light-miz3-original-file-coverage-47484.csv": {
+      "bytes": 79411,
+      "sha256": "b734b2c1ffcce291b6e2c2d860e8b00ca849d26e10da917c073ae003978bf894"
+    },
+    "hol-light-miz3-file-evidence-47484.jsonl.gz": {
+      "bytes": 3322555,
+      "sha256": "18fc0c422635c0e3a0f66d39e5c1f58a441bee5ec02bba27256aac29885b0854"
+    }
+  }
+}
