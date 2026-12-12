@@ -416,7 +416,7 @@ def run(args):
     source_evidence = {}
     for folder in dict.fromkeys([*args.input, export.parent]):
         evidence = {name: digest(folder / name) for name in (
-            "borrowed-checkpoint.json", "replay.ml", "export.ml", "source-failed", "source-first-error.txt",
+            "borrowed-checkpoint.json", "replay.ml", "export.ml", "read.ml", "source-failed", "source-first-error.txt",
             "source-returned", "resource-stop.json", "source-compatibility.json")
                     if (folder / name).is_file()}
         if evidence:
