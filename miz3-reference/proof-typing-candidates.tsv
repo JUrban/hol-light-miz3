@@ -1941,8 +1941,12 @@ Tutorial/all.ml	@binding:Tutorial/all.ml:1743:4:KOCHEN_SPECKER_LEMMA:0	0	361
 EC/montwe.ml	@binding:EC/montwe.ml:130:4:WEIERSTRASS_OF_MONTGOMERY_ADD:0	0	343	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:19753:4:DET_OPEN_MAP:0	0	313	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:9239:4:DISJOINT_INTERVAL:0	0	303	
+Library/ringtheory.ml	@binding:Library/ringtheory.ml:10489:5:RING_LOCALIZATION:0	0	254	
 100/feuerbach.ml	@binding:100/feuerbach.ml:111:4:FEUERBACH:0	0	240	
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:1295:4:DISJOINT_HALFSPACES_IMP_COLLINEAR:0	0	224	
+Library/ringtheory.ml	@binding:Library/ringtheory.ml:10489:47:RING_LOCALIZATION_ADD:0	0	220	
+Library/ringtheory.ml	@binding:Library/ringtheory.ml:10490:4:RING_LOCALIZATION_MUL:0	0	218	
+Library/ringtheory.ml	@binding:Library/ringtheory.ml:10489:24:RING_LOCALIZATION_NEG:0	0	215	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:20658:4:SUBRING_POWSER_INTO_SUBRING:0	0	190	
 EC/jacobian.ml	@binding:EC/jacobian.ml:257:4:JACOBIAN_CURVE_ADD:0	0	181	
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:32317:46:FGSIGMA_BAIRE_PREIMAGE_OPEN_ALT:0	0	178	
@@ -1967,10 +1971,12 @@ Library/ringtheory.ml	@binding:Library/ringtheory.ml:18678:4:POLY_RING:0	0	120
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:4660:4:HOMOLOGY_EXACTNESS_AXIOM_1:0	0	119	
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:1335:4:BORSUK_ODD_MAPPING_GEN:0	0	118	
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:3623:4:EXTEND_MAP_SPHERE_TO_SPHERE_COFINITE_GEN:0	0	110	
+Library/grouptheory.ml	@binding:Library/grouptheory.ml:10750:4:FINITELY_GENERATED_ABELIAN_SUBGROUP_EXPLICIT:0	0	106	
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:2367:4:CHAIN_HOMOTOPIC_SIMPLICIAL_SUBDIVISION:0	0	104	
 EC/edwards.ml	@binding:EC/edwards.ml:169:4:EDWARDS_CURVE_ADD:0	0	103	
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:6840:4:POLYHEDRON_RIDGE_TWO_FACETS:0	0	102	
 Multivariate/wlog_examples.ml	@binding:Multivariate/wlog_examples.ml:513:4:LEMMA:0	0	102	
+Library/grouptheory.ml	@binding:Library/grouptheory.ml:14537:4:FINITELY_GENERATED_ABELIAN_SUBGROUP_STRUCTURE_ISOMORPHISM:0	0	99	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:7315:4:RING_HOMOMORPHISM_PAIRWISE:0	0	99	
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:1898:4:HAM_SANDWICH_THEOREM:0	0	97	
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:19376:4:SIMPLY_CONNECTED_PCROSS:0	0	97	
@@ -1998,6 +2004,7 @@ Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:1982:4:EXTEND_MAP_CELL_
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:1983:4:EXTEND_MAP_CELL_COMPLEX_TO_SPHERE_COFINITE:0	0	75	
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:28627:4:FUBINI_TONELLI_MEASURE_ALT:0	0	74	
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:28857:4:LEBESGUE_MEASURABLE_FUNCTION_ORDINATE_SET_LE:0	0	74	
+Library/grouptheory.ml	@binding:Library/grouptheory.ml:17218:4:EXACT_SEQUENCE_HEXAGON_LEMMA:0	0	73	
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:12935:4:LOCALLY_PATH_CONNECTED_SPHERE:0	0	73	
 EC/edwards.ml	@binding:EC/edwards.ml:380:4:EDWARDS_GROUP_ELEMENT_ORDER_EQ_8_EQUIV:0	0	71	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:4837:4:INTEGRAL_DOMAIN_DIVIDES_ASSOCIATES_MUL_SELF:0	0	71	
@@ -2164,6 +2171,7 @@ RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometr
 sets.ml	@binding:sets.ml:2684:4:FINITE_PRODUCT_DEPENDENT:0	0	35	
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:1298:4:KRONECKER_SIMPLE_FIELD_EXTENSION:0	0	34	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:16757:4:SHORT_EXACT_SEQUENCE_TRIVIAL_GROUPS:0	0	34	
+Library/ringtheory.ml	@binding:Library/ringtheory.ml:20129:4:RING_ISOMORPHISMS_POWSER_RINGS:0	0	34	
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:2191:4:CONVEX_ON_COMPOSE_LINEAR:0	0	34	
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:5913:4:HOMEOMORPHIC_MAPS_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISMS:0	0	34	
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:6017:4:TRIVIAL_HOMOMORPHISM_HOM_BOUNDARY_INCLUSION:0	0	34	
@@ -2359,6 +2367,7 @@ Library/rabin_test.ml	@binding:Library/rabin_test.ml:366:4:IRREDUCIBLE_DIVIDES_X
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:11952:4:MAXIMAL_IDEAL_0:0	0	21	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:18928:4:IN_POLY_RING_SUBRING_GENERATED_FINITARY:0	0	21	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:1915:4:RING_PRODUCT_NSUM:0	0	21	
+Library/ringtheory.ml	@binding:Library/ringtheory.ml:20402:4:RING_ISOMORPHISMS_POWSER_POWSER_RING:0	0	21	
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:14888:4:FRONTIER_STRIP_COMPONENT_LT:0	0	21	
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:6237:4:HOMOLOGY_EXACTNESS_TRIPLE_1:0	0	21	
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:1421:4:PARTIAL_DIVISION_OF_TAGGED_DIVISION:0	0	21	

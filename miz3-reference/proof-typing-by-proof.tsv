@@ -18,7 +18,6 @@ Rqe/work_thms.ml	@binding:Rqe/work_thms.ml:7379:4:INFERPSIGN_POS_ODD_POS_LEM:0	1
 Rqe/work_thms.ml	@binding:Rqe/work_thms.ml:7680:4:INFERPSIGN_NEG_ODD_POS_LEM:0	18338	47
 Rqe/work_thms.ml	@binding:Rqe/work_thms.ml:7981:4:INFERPSIGN_ZERO_ODD_POS_LEM:0	18114	46
 Logic/fole.ml	@binding:Logic/fole.ml:284:4:NORMAL_THM:0	18106	108
-Library/ringtheory.ml	@binding:Library/ringtheory.ml:20402:4:RING_ISOMORPHISMS_POWSER_POWSER_RING:0	17746	51
 Examples/polylog.ml	@binding:Examples/polylog.ml:427:4:POLYLOG_THM:0	16773	34
 Logic/skolem.ml	@binding:Logic/skolem.ml:336:4:HOLDS_SKOLEMS_INDUCTION:0	16419	69
 100/polyhedron.ml	@binding:100/polyhedron.ml:876:4:EULER_POLYHEDRAL_CONE:0	16236	88
@@ -41,10 +40,6 @@ Rqe/work_thms.ml	@binding:Rqe/work_thms.ml:3678:4:INFERISIGN_ZERO_NEG_NEG:0	1465
 Rqe/work_thms.ml	@binding:Rqe/work_thms.ml:3816:4:INFERISIGN_NEG_ZERO_NEG:0	14657	41
 Logic/unif.ml	@binding:Logic/unif.ml:1404:4:UNIFY_WORKS_RAW:0	14479	82
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:21012:4:WEAK_LEBESGUE_POINTS_IMP_IVT:0	14168	79
-Library/ringtheory.ml	@binding:Library/ringtheory.ml:10489:5:RING_LOCALIZATION:0	13665	33
-Library/ringtheory.ml	@binding:Library/ringtheory.ml:10489:47:RING_LOCALIZATION_ADD:0	13534	33
-Library/ringtheory.ml	@binding:Library/ringtheory.ml:10490:4:RING_LOCALIZATION_MUL:0	13528	33
-Library/ringtheory.ml	@binding:Library/ringtheory.ml:10489:24:RING_LOCALIZATION_NEG:0	13512	33
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:10288:4:MEASURABLE_ON_SIMPLE_FUNCTION_LIMIT_INCREASING:0	13489	54
 IEEE/float_thms.hl	@binding:IEEE/float_thms.hl:1725:4:FLOAT_RD_NEAREST_CLOSEST:0	13307	40
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:22827:4:ABSOLUTE_INTEGRATION_BY_PARTS:0	13162	56
@@ -52,16 +47,13 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:34229:4:LOCALLY_FCCOVERAB
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:8592:4:LOCALLY_FCCOVERABLE_ALT:0	12613	64
 Library/permutations.ml	@binding:Library/permutations.ml:631:4:THREE_CYCLE_AS_COMMUTATOR:0	12567	7
 Logic/given.ml	@binding:Logic/given.ml:158:4:ISARESOLVENT_SYM:0	12501	74
-Library/grouptheory.ml	@binding:Library/grouptheory.ml:14537:4:FINITELY_GENERATED_ABELIAN_SUBGROUP_STRUCTURE_ISOMORPHISM:0	12270	67
 Rqe/work_thms.ml	@binding:Rqe/work_thms.ml:5990:4:INFERPSIGN_POS:0	11877	44
 Rqe/work_thms.ml	@binding:Rqe/work_thms.ml:6189:4:INFERPSIGN_NEG:0	11877	43
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:6405:4:INTEGRABLE_CCONTINUOUS_EXPLICIT_SYMMETRIC:0	11813	75
 Logic/linear.ml	@binding:Logic/linear.ml:272:4:LINEARIZATION:0	11562	41
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:23498:4:ABSOLUTELY_CONTINUOUS_ON_INTERIOR:0	11515	55
-Library/ringtheory.ml	@binding:Library/ringtheory.ml:20129:4:RING_ISOMORPHISMS_POWSER_RINGS:0	11484	49
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:8145:4:LOCALLY_FCCOVERABLE:0	11320	57
 Library/transc.ml	@binding:Library/transc.ml:4597:4:DEFINT_COMBINE:0	11163	50
-Library/grouptheory.ml	@binding:Library/grouptheory.ml:17218:4:EXACT_SEQUENCE_HEXAGON_LEMMA:0	11094	42
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:37632:5:METRIZABLE_SPACE_PRODUCT_TOPOLOGY:0	11072	78
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:37633:5:COMPLETELY_METRIZABLE_SPACE_PRODUCT_TOPOLOGY:0	11072	78
 Divstep/hull_light.ml	@binding:Divstep/hull_light.ml:21062:4:w_transition0:0	11070	25
@@ -111,7 +103,6 @@ Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:6360:4:ALGEBRAIC_CLOSURE_
 Arithmetic/godel.ml	@binding:Arithmetic/godel.ml:37:4:SIGMAPI_PROP:0	7349	40
 Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:578:4:FORMSUBST_TWICE_GENERAL:0	7306	49
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:3976:4:HAS_MEASURE_LINEAR_SUFFICIENT:0	7250	65
-Library/grouptheory.ml	@binding:Library/grouptheory.ml:10750:4:FINITELY_GENERATED_ABELIAN_SUBGROUP_EXPLICIT:0	7231	40
 Logic/unif.ml	@binding:Logic/unif.ml:1051:4:UNIFY_EXISTS_RAW:0	7135	65
 Library/transc.ml	@binding:Library/transc.ml:5458:4:MCLAURIN:0	7074	37
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:17615:35:VECTOR_VARIATION_UNION_LE:0	6957	47
@@ -203,7 +194,6 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:49826:4:SEPARATION_BY_CLO
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:7219:4:MEASURABLE_ON_COMPOSE_CONTINUOUS_OPEN_INTERVAL:0	4793	54
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:22862:4:ABSOLUTELY_SETCONTINUOUS_ON_IMP_HAS_BOUNDED_SETVARIATION_ON:0	4776	59
 Multivariate/misc.ml	@binding:Multivariate/misc.ml:1883:4:BACK_AND_FORTH:0	4746	26
-Library/grouptheory.ml	@binding:Library/grouptheory.ml:16216:4:SOLVABLE_GROUP_SOLVABLE_QUOTIENT:0	4728	31
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:9789:4:squc_union_lemma3:0	4727	25
 Library/wo.ml	@binding:Library/wo.ml:347:19:WQOSET_NOBAD_SUBSEQ:0	4689	36
 Library/wo.ml	@binding:Library/wo.ml:347:5:WQOSET_NOBAD:0	4678	36
@@ -216,7 +206,6 @@ Multivariate/measure.ml	@binding:Multivariate/measure.ml:5845:4:AUSTIN_LEMMA:0	4
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:9067:33:QUOTIENT_RING:0	4568	27
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:41558:4:METRIC_COVER_SIGMA_LOCALLY_FINITE:0	4544	43
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:9653:4:DUGUNDJI:0	4515	47
-Library/grouptheory.ml	@binding:Library/grouptheory.ml:6561:4:SCHREIER_TRANSVERSAL_LEMMA:0	4505	26
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:9067:4:RING_HOMOMORPHISM_RING_COSET:0	4496	27
 IEEE/float_thms.hl	@binding:IEEE/float_thms.hl:4218:4:FLOAT_RD_PINF_EXISTS:0	4486	33
 Multivariate/misc.ml	@binding:Multivariate/misc.ml:1654:4:GENERAL_REDUCTION_THEOREM:0	4483	59
@@ -262,7 +251,6 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:23082:4:EMBEDDING_MAP_INT
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:32352:4:CONVERGENT_EQ_ZERO_OSCILLATION_GEN:0	4049	36
 Library/products.ml	@binding:Library/products.ml:269:4:HAS_SIZE_CART:0	4047	45
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:14603:4:NOETHERIAN_PRODUCT_RING:0	4037	35
-Library/grouptheory.ml	@binding:Library/grouptheory.ml:1311:4:GROUP_PRODUCT_UNION:0	4027	23
 Library/transc.ml	@binding:Library/transc.ml:3870:4:DIVISION_APPEND_EXPLICIT:0	4025	30
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:6039:4:HAS_LIMINF_AT_REALLIM_INF:0	4023	34
 100/lagrange.ml	@binding:100/lagrange.ml:31:4:GROUP_LAGRANGE_COSETS:0	4020	46
@@ -3722,6 +3710,7 @@ Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:2996:4:LEADSTO_thm34a:0	256	13
 Complex/cpoly.ml	@binding:Complex/cpoly.ml:95:4:POLY_ADD:0	255	18
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:2610:5:CFUN_SERIES_FINITE:0	255	18
 Library/analysis.ml	@binding:Library/analysis.ml:3372:4:MAX_LEMMA:0	255	11
+Library/ringtheory.ml	@binding:Library/ringtheory.ml:10489:5:RING_LOCALIZATION:0	255	1
 Library/words.ml	@binding:Library/words.ml:1038:4:IVAL_BOUND:0	255	13
 Logic/positive.ml	@binding:Logic/positive.ml:571:4:PSEMRESPROOF_REFUTATION_COMPLETE:0	255	14
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:21746:4:LOCALLY_COMPACT_HOMEOMORPHIC_CLOSED:0	255	23
@@ -4015,6 +4004,7 @@ Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:529:4:ARITH_PROV:0	221	
 Examples/forster.ml	@binding:Examples/forster.ml:59:4:FORSTER_PUZZLE:0	221	4
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:1170:4:dot_scale_euclidean:0	221	10
 Library/card.ml	@binding:Library/card.ml:2967:4:CARD_EQ_FINITE_SUBSETS:0	221	13
+Library/ringtheory.ml	@binding:Library/ringtheory.ml:10489:47:RING_LOCALIZATION_ADD:0	221	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:14467:4:FINITE_SEGMENT:0	221	25
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:86:4:SIGMA1_COMPLETE_MUL:0	220	22
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:50698:4:CX_THETA_WOUTER_MEASURABLE:0	220	24
@@ -4029,6 +4019,7 @@ Library/words.ml	@binding:Library/words.ml:9153:4:SIMD2:0	220	12
 Complex/cpoly.ml	@binding:Complex/cpoly.ml:271:4:POLY_ROOTS_FINITE:0	219	21
 Formal_ineqs/arith/float_pow.hl	@binding:Formal_ineqs/arith/float_pow.hl:87:4:Float_pow.float_pow_pos_double_hi_th:0	219	13
 Library/card.ml	@binding:Library/card.ml:1360:4:CARD_LE_UNIONS2:0	219	15
+Library/ringtheory.ml	@binding:Library/ringtheory.ml:10490:4:RING_LOCALIZATION_MUL:0	219	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:3655:4:AFFINE_EQ_SUBSPACE:0	219	14
 Rqe/work_thms.ml	@binding:Rqe/work_thms.ml:1854:4:ALL2_INTERPSIGN_SUBSET:0	219	11
 grobner.ml	@binding:grobner.ml:716:21:__miz3_local_32931:0	219	6
@@ -4068,6 +4059,7 @@ GL/decid.ml	@binding:GL/decid.ml:11:4:HOLDS_NNFC_UNFOLD:0	216	11
 Library/card.ml	@binding:Library/card.ml:1966:4:COUNTABLE_FLD:0	216	12
 Library/card.ml	@binding:Library/card.ml:2997:4:CARD_LE_SUBPOWERSET:0	216	12
 Library/permutations.ml	@binding:Library/permutations.ml:1266:4:SUM_PERMUTATIONS_INVERSE:0	216	21
+Library/ringtheory.ml	@binding:Library/ringtheory.ml:10489:24:RING_LOCALIZATION_NEG:0	216	1
 Library/wo.ml	@binding:Library/wo.ml:40:4:FINITE_FLD:0	216	12
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:3408:4:MATRIX_VECTOR_MUL_LINEAR:0	216	25
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:2523:4:CONVERGENT_IMP_CAUCHY:0	216	12
@@ -5507,6 +5499,7 @@ calc_rat.ml	@binding:calc_rat.ml:74:4:RAT_LEMMA5:0	114	9
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:39466:4:SHUF2C:0	113	11
 Examples/doomsday.ml	@binding:Examples/doomsday.ml:460:4:YEAR_DOOMSDAY_EQ_DOOMSDAY:0	113	5
 Formal_ineqs/lib/ssrnat.hl	@binding:Formal_ineqs/lib/ssrnat.hl:1649:4:Ssrnat.odd_mul:0	113	6
+Library/grouptheory.ml	@binding:Library/grouptheory.ml:10750:4:FINITELY_GENERATED_ABELIAN_SUBGROUP_EXPLICIT:0	113	7
 Library/pocklington.ml	@binding:Library/pocklington.ml:2216:4:PRIMEFACT_VARIANT:0	113	12
 Library/pocklington.ml	@binding:Library/pocklington.ml:772:4:INVERSE_MOD_INVERSE_MOD_CONG:0	113	6
 Library/pratt.ml	@binding:Library/pratt.ml:668:4:PRIMEFACT_VARIANT:0	113	12
@@ -5695,6 +5688,7 @@ Formal_ineqs/lib/ssrnat.hl	@binding:Formal_ineqs/lib/ssrnat.hl:1225:4:Ssrnat.eqn
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:2935:4:Multivariate_taylor.m_lin_approx_neg:0	104	13
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1365:4:MVBASIS_SPLIT:0	104	32
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1591:4:OUTERGA_ACI:0	104	5
+Library/grouptheory.ml	@binding:Library/grouptheory.ml:14537:4:FINITELY_GENERATED_ABELIAN_SUBGROUP_STRUCTURE_ISOMORPHISM:0	104	4
 Logic/given.ml	@binding:Logic/given.ml:1974:4:INCORPORATE_FROMNEW:0	104	10
 Multivariate/clifford.ml	@binding:Multivariate/clifford.ml:803:4:OUTER_ACI:0	104	5
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:20532:4:VECTOR_VARIATION_CONTINUOUS:0	104	9
@@ -6213,6 +6207,7 @@ Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:490:4:COMPLEX_NORM_
 Examples/cooper.ml	@binding:Examples/cooper.ml:1007:12:__miz3_local_41428:0	83	5
 Examples/prover9.ml	@binding:Examples/prover9.ml:507:4:CONWAY_1:0	83	4
 IEEE/common.hl	@binding:IEEE/common.hl:682:4:SUP_INT_BOUNDED:0	83	7
+Library/grouptheory.ml	@binding:Library/grouptheory.ml:17218:4:EXACT_SEQUENCE_HEXAGON_LEMMA:0	83	8
 Library/integer.ml	@binding:Library/integer.ml:919:4:INT_PRIME_2:0	83	7
 Library/pocklington.ml	@binding:Library/pocklington.ml:1640:4:ORDER_CONG:0	83	8
 Library/prime.ml	@binding:Library/prime.ml:1360:4:INDEX_FACT_UNBOUNDED:0	83	21
@@ -7879,6 +7874,7 @@ Library/card.ml	@binding:Library/card.ml:2698:4:CARD_LE_EXP:0	39	4
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:231:4:SUBFIELD_GENERATED:0	39	1
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:15290:4:GROUP_ISOMORPHISM_FREE_ABELIAN_GROUP_SUM:0	39	22
 Library/multiplicative.ml	@binding:Library/multiplicative.ml:134:4:MULTIPLICATIVE_CONST:0	39	5
+Library/ringtheory.ml	@binding:Library/ringtheory.ml:20129:4:RING_ISOMORPHISMS_POWSER_RINGS:0	39	5
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:7882:4:RING_SUM_PRODUCT_RING:0	39	3
 Library/words.ml	@binding:Library/words.ml:202:4:DIGITSUM_UNIQUE:0	39	7
 Library/words.ml	@binding:Library/words.ml:2680:4:CONG_WORD_SHL:0	39	6
@@ -9049,6 +9045,7 @@ Library/ringtheory.ml	@binding:Library/ringtheory.ml:18768:4:POWSER_CLAUSES:0	24
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:18797:4:POLY_CLAUSES:0	24	1
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:19085:4:RING_HOMOMORPHISM_POLY_CONST:0	24	3
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:19098:4:RING_HOMOMORPHISM_POWSER_CONST:0	24	3
+Library/ringtheory.ml	@binding:Library/ringtheory.ml:20402:4:RING_ISOMORPHISMS_POWSER_POWSER_RING:0	24	3
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:3254:4:SUBRING_GENERATED_INSERT_ZERO:0	24	2
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:6453:4:ISOMORPHIC_TO_TRIVIAL_RING:0	24	2
 Library/words.ml	@binding:Library/words.ml:397:4:BINARY_DIGITSUM_MOD:0	24	7
@@ -11479,12 +11476,14 @@ Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:3473:4:RING_AUTOMORPHISM_
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:4596:4:ALGEBRAICALLY_DEPENDENT_MONOMORPHIC_IMAGE:0	12	3
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:5667:4:ALGEBRAICALLY_CLOSED_FIELD_ISOMORPHIC_IMAGE:0	12	4
 Library/frag.ml	@binding:Library/frag.ml:6:11:__miz3_local_269:0	12	4
+Library/grouptheory.ml	@binding:Library/grouptheory.ml:1311:4:GROUP_PRODUCT_UNION:0	12	1
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:13810:4:GROUP_MONOMORPHISM_GROUP_SUM_EQ:0	12	3
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:3064:4:GROUP_EPIMORPHISM_EQ:0	12	3
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:3106:4:GROUP_HOMOMORPHISMS_EQ_ON_GENERATORS:0	12	3
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:3636:4:CARD_EQ_GROUP_ISOMORPHIC_IMAGE:0	12	2
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:4914:4:GROUP_SETINV_SUBGROUP:0	12	2
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:620:4:GROUP_COMMUTES_ZPOW:0	12	2
+Library/grouptheory.ml	@binding:Library/grouptheory.ml:6561:4:SCHREIER_TRANSVERSAL_LEMMA:0	12	2
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:8332:4:FIRST_GROUP_EPIMORPHISM_THEOREM:0	12	2
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:8800:4:GROUP_EPIMORPHISM_TRIVIAL:0	12	2
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:9090:4:ISOMORPHIC_GROUP_TORSION:0	12	2
@@ -13188,6 +13187,7 @@ Library/grouptheory.ml	@binding:Library/grouptheory.ml:13208:4:GROUP_MONOMORPHIS
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:13223:4:GROUP_ISOMORPHISM_GROUP_MUL_ALT:0	8	2
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:13690:4:GROUP_MONOMORPHISM_GROUP_SUM_GEN:0	8	4
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:14338:4:SUBGROUP_GENERATED_UNIONS_PRIME_TORSION_FULL:0	8	1
+Library/grouptheory.ml	@binding:Library/grouptheory.ml:16216:4:SOLVABLE_GROUP_SOLVABLE_QUOTIENT:0	8	1
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:4826:4:GROUP_SETMUL_INC_GEN:0	8	1
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:5656:4:GROUP_ACTION_SUBGROUP_TRANSLATION:0	8	2
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:5847:4:IN_RIGHT_COSET:0	8	2
