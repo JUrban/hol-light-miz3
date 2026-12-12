@@ -7,12 +7,13 @@ import csv
 import json
 import os
 from pathlib import Path
+import re
 import sys
 from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'miz3'))
 from miz3_proof_provenance import ORIGINS, PROOF_COLUMNS, PROOF_MEMBER
-from miz3_typing_stats import REPORTS
+from miz3_typing_stats import BLOCK_DELIMITER, REPORTS, SYNTAX
 from release_miz3_sources import collect_typing_stats, proof_text, typing_candidate, typing_report
 
 
@@ -73,6 +74,47 @@ def compare_with_provenance(current, baseline, read, read_baseline):
     return '\n'.join(output) + '\n'
 
 
+PROOF_LAYOUT = re.compile(SYNTAX.pattern + rb'|(?P<proof_block>^[ \t]*proof[ \t\r]*$)', re.M)
+
+
+def has_proof_block(body):
+    """Find a saved Miz3 proof line outside strings and comments."""
+    position = 0
+    while match := PROOF_LAYOUT.search(body, position):
+        if match.lastgroup == 'proof_block':
+            return True
+        position = match.end()
+        if match.lastgroup != 'block_comment':
+            continue
+        depth = 1
+        for delimiter in BLOCK_DELIMITER.finditer(body, position):
+            depth += 1 if delimiter[0] == b'(*' else -1
+            if depth == 0:
+                position = delimiter.end()
+                break
+        else:
+            return False
+    return False
+
+
+def proof_layouts(read, groups, files):
+    result = {}
+    for file in sorted(files):
+        source = read(file)
+        for row in groups[file]:
+            result[file, row['selector']] = 'proof-block' if has_proof_block(proof_text(source, row)) else 'direct'
+    return result
+
+
+def compare_with_structure(report, current, baseline):
+    header, *rows = report.splitlines()
+    output = [header + '\tbaseline_layout\tcurrent_layout']
+    for row in rows:
+        file, selector, _ = row.split('\t', 2)
+        output.append('\t'.join((row, baseline[file, selector], current[file, selector])))
+    return '\n'.join(output) + '\n'
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     choices = parser.add_mutually_exclusive_group(required=True)
@@ -85,11 +127,15 @@ if __name__ == '__main__':
     parser.add_argument('--baseline', type=Path, help='compare shared proof selectors with this source ZIP')
     parser.add_argument('--with-provenance', action='store_true',
                         help='include the recorded origin before and after each shared proof in a baseline comparison')
+    parser.add_argument('--with-structure', action='store_true',
+                        help='include whether each saved proof uses a proof block before and after the change')
     args = parser.parse_args()
     if args.baseline and args.format != 'candidates':
         parser.error('--baseline emits a per-proof comparison and cannot be combined with --format')
     if args.with_provenance and not args.baseline:
         parser.error('--with-provenance requires --baseline')
+    if args.with_structure and not args.baseline:
+        parser.error('--with-structure requires --baseline')
     try:
         with ExitStack() as stack:
             if args.tree:
@@ -121,6 +167,10 @@ if __name__ == '__main__':
                     report = compare_with_provenance(current, baseline, read, read_baseline)
                 else:
                     report = current.compare(baseline)
+                if args.with_structure:
+                    layouts = proof_layouts(read, groups, shared_files)
+                    old_layouts = proof_layouts(read_baseline, old_groups, shared_files)
+                    report = compare_with_structure(report, layouts, old_layouts)
             elif args.format == 'candidates':
                 report = scan_candidates(read, groups, files)
             else:

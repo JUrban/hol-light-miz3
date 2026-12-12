@@ -953,12 +953,13 @@ Each source edition includes `miz3-reference/proof-typing-history.tsv` with per-
 Track how often published proofs require human corrections with `miz3-reference/proof-provenance-by-proof.tsv`, `proof-provenance-by-file.tsv`, and `proof-provenance-history.tsv`. The reports retain direct exporter receipts, earlier automated batch evidence, explicit hand edits, changed output, upstream Miz3, and unknown origins. The evidence ledger includes the per-file counts. When fixing a source proof, try the automated exporter in its original context first. Compare the number of automatically generated and hand-edited proofs over the same source selectors, together with the annotation count and whole-file check results.
 
 When both editions include a provenance report, add `--with-provenance` to the baseline comparison. It prints each shared selector's recorded origin beside the before and after type counts. The comparison verifies the proof digests against the corresponding source bodies.
+Add `--with-structure` to see which saved proofs gain or lose an explicit proof block. Review those changes alongside the typing and provenance totals.
 
 ```bash
 python3 handoff/index_proof_typing.py --source "$CURRENT" \
   --file Multivariate/topology.ml --format proof-symbols
 python3 handoff/index_proof_typing.py --source "$CURRENT" \
-  --file Multivariate/topology.ml --baseline "$EARLIER"
+  --file Multivariate/topology.ml --baseline "$EARLIER" --with-provenance --with-structure
 ```
 
 The [geometric algebra spans](handoff/evidence/geometric-algebra-local-spans.tsv) identify two eager local proofs in `define_pseudo_finite_type`. Append those rows to the pinned spans before building the Clifford and geometric algebra candidates from `$STATE/geometric-algebra`. Check both rewritten files through `Geometric_Algebra/geometricalgebra.ml` and pass their shared receipt to `--update` for both files.
