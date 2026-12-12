@@ -1,0 +1,188 @@
+{
+  "checkpoint": "native-161.zip",
+  "files": [
+    {
+      "archive": "multivariate-topology-original-prerequisites-original-final-two-exact-call-positions/archives/5e378dda6395b0559dd0.zip",
+      "exact_whole_file_sequents": 2448,
+      "file": "Multivariate/topology.ml",
+      "new_independent_proof_targets": [
+        "@binding:Multivariate/topology.ml:32851:15:__miz3_local_1538800:0"
+      ],
+      "original_replay": {
+        "files": {
+          "Multivariate/topology.ml": "321c06203ac14ea11a679d337109f3f76df3ba2dfb48fd06126f0cd8bfc7fc7c"
+        },
+        "loads": [
+          "Multivariate/topology.ml"
+        ],
+        "original_source_sha256": "f27aa7b6330983867b6d4e2f5d3c505a1e67fb49b70a5bde8d526dd57c734204",
+        "shared_needs_in_order": [
+          "Library/card.ml",
+          "Library/iter.ml",
+          "Multivariate/metric.ml",
+          "Multivariate/determinants.ml"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "original_target_offsets": [
+        [
+          "Multivariate/topology.ml",
+          1538800
+        ]
+      ],
+      "other_independent_attempts": [
+        [
+          "@binding:Multivariate/topology.ml:32318:4:FSIGMA_REDUCTION_GEN:0",
+          "timeout",
+          "600s"
+        ]
+      ]
+    },
+    {
+      "archive": "multivariate-convex-original-prerequisites-original-exact-retained-call-offsets/archives/542d85497fe8f8117fc2.zip",
+      "exact_whole_file_sequents": 921,
+      "file": "Multivariate/convex.ml",
+      "new_independent_proof_targets": [
+        "@binding:Multivariate/convex.ml:15599:15:__miz3_local_753756:0",
+        "@binding:Multivariate/convex.ml:15606:15:__miz3_local_754068:0",
+        "@binding:Multivariate/convex.ml:15622:15:__miz3_local_754917:0",
+        "@binding:Multivariate/convex.ml:15657:21:__miz3_local_756759:0",
+        "@binding:Multivariate/convex.ml:6122:15:__miz3_local_289144:0",
+        "@binding:Multivariate/convex.ml:6162:15:__miz3_local_291404:0",
+        "@binding:Multivariate/convex.ml:9014:15:__miz3_local_431650:0",
+        "@binding:Multivariate/convex.ml:9367:15:__miz3_local_450375:0"
+      ],
+      "original_replay": {
+        "files": {
+          "Multivariate/convex.ml": "33f8afbb90f1ae0bd1b2a4be942f8d72e68400150bf9b588b5a06398b3b78984"
+        },
+        "loads": [
+          "Multivariate/convex.ml"
+        ],
+        "original_source_sha256": "7b0c9481a8273787dc7cb9910074c11bd228d8025697b96d797f53eb066c5f6e",
+        "shared_needs_in_order": [
+          "Multivariate/topology.ml"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "original_target_offsets": [
+        [
+          "Multivariate/convex.ml",
+          289144
+        ],
+        [
+          "Multivariate/convex.ml",
+          291404
+        ],
+        [
+          "Multivariate/convex.ml",
+          431650
+        ],
+        [
+          "Multivariate/convex.ml",
+          450375
+        ],
+        [
+          "Multivariate/convex.ml",
+          753756
+        ],
+        [
+          "Multivariate/convex.ml",
+          754068
+        ],
+        [
+          "Multivariate/convex.ml",
+          754917
+        ],
+        [
+          "Multivariate/convex.ml",
+          756759
+        ],
+        [
+          "Multivariate/convex.ml",
+          757568
+        ]
+      ],
+      "other_independent_attempts": [
+        [
+          "@binding:Multivariate/convex.ml:15673:18:__miz3_local_757568:0",
+          "worker_failed",
+          "worker received OCaml signal -10"
+        ]
+      ]
+    },
+    {
+      "archive": "moretop-original-exact-retained-call-offsets/archives/b11bcbbc9902fa9d06e9.zip",
+      "exact_whole_file_sequents": 144,
+      "file": "Multivariate/moretop.ml",
+      "new_independent_proof_targets": [
+        "@binding:Multivariate/moretop.ml:2844:15:__miz3_local_145122:0",
+        "@binding:Multivariate/moretop.ml:2850:15:__miz3_local_145429:0",
+        "@binding:Multivariate/moretop.ml:2866:15:__miz3_local_146163:0",
+        "@binding:Multivariate/moretop.ml:3267:15:__miz3_local_166556:0"
+      ],
+      "original_replay": {
+        "files": {
+          "Multivariate/moretop.ml": "a393f802a4e80bc4a975ce0bf5785b0d82125c2017dc1cc6dbecf70c4a9b2c2f"
+        },
+        "loads": [
+          "Multivariate/moretop.ml"
+        ],
+        "original_source_sha256": "a531feef83a1166211ea46842f6f9296351b174ba9d828602a0685fa24e2c023",
+        "shared_needs_in_order": [
+          "Multivariate/realanalysis.ml"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "original_target_offsets": [
+        [
+          "Multivariate/moretop.ml",
+          145122
+        ],
+        [
+          "Multivariate/moretop.ml",
+          145429
+        ],
+        [
+          "Multivariate/moretop.ml",
+          146163
+        ],
+        [
+          "Multivariate/moretop.ml",
+          166556
+        ]
+      ],
+      "other_independent_attempts": []
+    },
+    {
+      "archive": "examples-misiurewicz-original-prerequisites-original-exact-retained-call-offsets/archives/1707c27c9dfb8bd706ef.zip",
+      "exact_whole_file_sequents": 13,
+      "file": "Examples/misiurewicz.ml",
+      "new_independent_proof_targets": [
+        "@binding:Examples/misiurewicz.ml:726:14:__miz3_local_36354:0"
+      ],
+      "original_replay": {
+        "files": {
+          "Examples/misiurewicz.ml": "7a3ceb2ba9fc501bf2f286dcd7c1d3c3d2c41d3604f2f0019e0ff81fc895243a"
+        },
+        "loads": [
+          "Examples/misiurewicz.ml"
+        ],
+        "original_source_sha256": "92a514a129fa21a62725be7d5f90a913e9bead7c64068efa3e8f67c7384d0938",
+        "shared_needs_in_order": [
+          "Multivariate/cauchy.ml"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "original_target_offsets": [
+        [
+          "Examples/misiurewicz.ml",
+          36354
+        ]
+      ],
+      "other_independent_attempts": []
+    }
+  ],
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47589",
+  "runtime_generator": "apery-163499-runtime-generator.json"
+}
