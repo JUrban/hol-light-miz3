@@ -170,7 +170,7 @@ cart.ml	92	2120	57
 EC/edwards448.ml	20	2067	52
 Examples/ste.ml	11	2064	36
 Multivariate/lpspaces.ml	59	2017	65
-100/pnt.ml	87	1945	79
+100/pnt.ml	89	1945	79
 Quaternions/qanal.hl	58	1880	32
 Multivariate/moretop.ml	144	1848	45
 Permutation/permuted.ml	24	1846	45
@@ -183,7 +183,7 @@ Ntrie/ntrie.ml	13	1548	24
 100/fourier.ml	158	1526	69
 GL/decid.ml	9	1513	20
 Examples/cong.ml	20	1470	24
-Multivariate/gamma.ml	98	1435	92
+Multivariate/gamma.ml	100	1435	92
 int.ml	501	1421	45
 Examples/vitali.ml	1	1404	36
 Multivariate/polytope.ml	352	1384	43

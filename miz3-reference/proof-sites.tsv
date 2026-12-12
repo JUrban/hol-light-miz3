@@ -1276,7 +1276,7 @@ file	original_start	original_end	enclosing_bindings	placement	selectors	original
 100/pnt.ml	36429	37149	EULER_PRODUCT	checked call	@binding:100/pnt.ml:737:4:EULER_PRODUCT:0	113073764428a18b8f0cfc4edeb4e364c2b8024c11e2bd649818a5a1811a309d
 100/pnt.ml	37411	38259	SUMS_GAMMA	checked call	@binding:100/pnt.ml:757:4:SUMS_GAMMA:0	a5d11bf72db62eb2add18632b3f9fe502a34036d856c05cd95203e6266884540
 100/pnt.ml	38279	39898	ZETA_1_NZ	checked call	@binding:100/pnt.ml:772:4:ZETA_1_NZ:0	8bef38e24d31720ab0830af68c5869ca22fdc0bc4908f3fda60ba9f48e680d93
-100/pnt.ml	40169	47661	ZETA_MULTIPLE_BOUND	overlaps a checked replacement	@binding:100/pnt.ml:813:15:__miz3_local_40371:0|@binding:100/pnt.ml:825:15:__miz3_local_40932:0	10d7e356183bcf082099b4fe41a8ae73d09ff0369e7e43481d79ae014c32345b
+100/pnt.ml	40169	47661	ZETA_MULTIPLE_BOUND	checked call	@binding:100/pnt.ml:808:4:ZETA_MULTIPLE_BOUND:0	10d7e356183bcf082099b4fe41a8ae73d09ff0369e7e43481d79ae014c32345b
 100/pnt.ml	40371	40916	ZETA_MULTIPLE_BOUND/lemma1	checked call	@binding:100/pnt.ml:813:15:__miz3_local_40371:0	a51efe406e08bb8810d646b52b77e7da3663546ff6b9f34cca4caf169105c474
 100/pnt.ml	40932	41264	ZETA_MULTIPLE_BOUND/lemma2	checked call	@binding:100/pnt.ml:825:15:__miz3_local_40932:0	14e0f3e7979d7f8d9bdb3671de77b63f7368a0fcde198a5ba4ae70b47f212da7
 100/pnt.ml	47684	52436	ZETA_NONZERO	checked call	@binding:100/pnt.ml:952:4:ZETA_NONZERO:0	284f73485f86992e028f42341fe975b942b43a62faaf9f25c70d9d004e794382
@@ -1319,7 +1319,7 @@ file	original_start	original_end	enclosing_bindings	placement	selectors	original
 100/pnt.ml	159578	160116	NEWMAN_CONVERGES/lemma	within a checked replacement	@binding:100/pnt.ml:3198:4:NEWMAN_CONVERGES:0	247f9939bf262006bb527edd5e5ab125b34b27dcff239806e59dae8f28e4390b
 100/pnt.ml	165522	167923	MAIN_RESULT	checked call	@binding:100/pnt.ml:3317:4:MAIN_RESULT:0	fbc7568e7009bbc625a96e82123b722e1c41fb5af97bfdda28b6060972063104
 100/pnt.ml	168195	172403	SUM_GOESTOZERO_LEMMA	checked call	@binding:100/pnt.ml:3373:4:SUM_GOESTOZERO_LEMMA:0	28f0a7fc61d4d9e016397ba8081753575b1570a9182b6c3f7f10ee9e3d4b7687
-100/pnt.ml	172436	177043	SUM_GOESTOZERO_THEOREM	overlaps a checked replacement	@binding:100/pnt.ml:3456:14:__miz3_local_172604:0	eb237ab3bb0bef9a3bf22cc4d9ae1a42a50f313ea95e1426a96f9e7cbf9fb707
+100/pnt.ml	172436	177043	SUM_GOESTOZERO_THEOREM	checked call	@binding:100/pnt.ml:3452:4:SUM_GOESTOZERO_THEOREM:0	eb237ab3bb0bef9a3bf22cc4d9ae1a42a50f313ea95e1426a96f9e7cbf9fb707
 100/pnt.ml	172604	172898	SUM_GOESTOZERO_THEOREM/lemma	checked call	@binding:100/pnt.ml:3456:14:__miz3_local_172604:0	02455c1c16d81a4d29d2acd2172ffe3a904a8c4594744a739d5d2fa262a0451c
 100/pnt.ml	177308	178917	MERTENS_LIMIT	checked call	@binding:100/pnt.ml:3548:4:MERTENS_LIMIT:0	f8eb880f70b7839c6ecd3616fbec1242e7144bd24c2c3d8bfe2a7d1ebff5f93d
 100/pnt.ml	179190	180264	PNT_PARTIAL_SUMMATION	checked call	@binding:100/pnt.ml:3582:4:PNT_PARTIAL_SUMMATION:0	073943a0989784df213ea62d3e18b08e2982c3071b8cb607048a7e144dbd6441
@@ -22556,7 +22556,7 @@ Multivariate/flyspeck.ml	330797	330942	EDGES_TRANSLATION	checked call	@binding:M
 Multivariate/flyspeck.ml	330971	331990	EDGES_LINEAR_IMAGE	checked call	@binding:Multivariate/flyspeck.ml:6903:4:EDGES_LINEAR_IMAGE:0	7abdc60673c74d8dcd071dfc0e4d35673e0dc5512fc78879bcb6df57c84bedeb
 Multivariate/gamma.ml	667	3876	EULER_MASCHERONI	checked call	@binding:Multivariate/gamma.ml:15:4:EULER_MASCHERONI:0	6965f71925717ce5e15054cab3835701574ac455f95ce4a8bf08fc627ca81940
 Multivariate/gamma.ml	4142	4811	LOG2_APPROX_40	checked call	@binding:Multivariate/gamma.ml:79:4:LOG2_APPROX_40:0	8e2ff83b5894de87c4014d296ef46cd6a6afe77c1443f29a21315c7ce39c760e
-Multivariate/gamma.ml	4848	14093	EULER_MASCHERONI_APPROX_32	overlaps a checked replacement	@binding:Multivariate/gamma.ml:94:15:__miz3_local_4942:0|@binding:Multivariate/gamma.ml:221:15:__miz3_local_11386:0	8fa6db38fcf5b13bea1477979749bba3e7909f933553835163c610c5db6c5a20
+Multivariate/gamma.ml	4848	14093	EULER_MASCHERONI_APPROX_32	checked call	@binding:Multivariate/gamma.ml:92:4:EULER_MASCHERONI_APPROX_32:0	8fa6db38fcf5b13bea1477979749bba3e7909f933553835163c610c5db6c5a20
 Multivariate/gamma.ml	4942	11370	EULER_MASCHERONI_APPROX_32/lemma1	checked call	@binding:Multivariate/gamma.ml:94:15:__miz3_local_4942:0	0c40d56a337daff14d971a68a4d712e2e55ea387c4a6a79c885df90d31efabe5
 Multivariate/gamma.ml	11386	12237	EULER_MASCHERONI_APPROX_32/lemma2	checked call	@binding:Multivariate/gamma.ml:221:15:__miz3_local_11386:0	c6ba63bca8d314325f10fd1825a4239a013a19825bcf48cdb410e983da1437cf
 Multivariate/gamma.ml	29396	30500	LGAMMA_ALT	checked call	@binding:Multivariate/gamma.ml:571:4:LGAMMA_ALT:0	d3731f858ddbe6f89b5fd82cfe74994d5af624311ee34be4b913ea7660dfe9b1
@@ -22621,7 +22621,7 @@ Multivariate/gamma.ml	95810	95958	GAMMA_LEGENDRE	checked call	@binding:Multivari
 Multivariate/gamma.ml	95986	96492	GAMMA_WEIERSTRASS	checked call	@binding:Multivariate/gamma.ml:1884:4:GAMMA_WEIERSTRASS:0	2ce8f19c62ee557e2ffa7ddb6558fd9891172dd3ad1d39487da473ecf63a21d7
 Multivariate/gamma.ml	96765	98420	REAL_LOG_CONVEX_GAMMA	checked call	@binding:Multivariate/gamma.ml:1899:4:REAL_LOG_CONVEX_GAMMA:0	6b0750c2de59eb76db6c156fe97f4c2bb9d91e799495d8bf189a79c64d4b083c
 Multivariate/gamma.ml	98459	106739	GAMMA_REAL_LOG_CONVEX_UNIQUE	checked call	@binding:Multivariate/gamma.ml:1930:4:GAMMA_REAL_LOG_CONVEX_UNIQUE:0	a800045a89791405f5eef708ec586522670fd5c4f07746aaa8fa8c4d9e8b6ae4
-Multivariate/gamma.ml	107016	122476	EULER_HAS_INTEGRAL_CGAMMA	overlaps a checked replacement	@binding:Multivariate/gamma.ml:2107:15:__miz3_local_107189:0|@binding:Multivariate/gamma.ml:2153:15:__miz3_local_109666:0|@binding:Multivariate/gamma.ml:2230:15:__miz3_local_113846:0|@binding:Multivariate/gamma.ml:2274:15:__miz3_local_116473:0	bfd14ac975430ffd24246cd04484075191ae3cce7168df57548c47024148d860
+Multivariate/gamma.ml	107016	122476	EULER_HAS_INTEGRAL_CGAMMA	checked call	@binding:Multivariate/gamma.ml:2102:4:EULER_HAS_INTEGRAL_CGAMMA:0	bfd14ac975430ffd24246cd04484075191ae3cce7168df57548c47024148d860
 Multivariate/gamma.ml	107189	109647	EULER_HAS_INTEGRAL_CGAMMA/lemma0	checked call	@binding:Multivariate/gamma.ml:2107:15:__miz3_local_107189:0	e669268b475493d74f16142060c7d6180694f2a75cc317e57fe3cca5fe933334
 Multivariate/gamma.ml	109666	113827	EULER_HAS_INTEGRAL_CGAMMA/lemma1	checked call	@binding:Multivariate/gamma.ml:2153:15:__miz3_local_109666:0	2dc4c10a87652eafcc64615441ee4ab481fdf6292d1437f246959511ad6320a9
 Multivariate/gamma.ml	113846	116454	EULER_HAS_INTEGRAL_CGAMMA/lemma2	checked call	@binding:Multivariate/gamma.ml:2230:15:__miz3_local_113846:0	06e608e08b0ca4b849057e9586d2ce782792519ae7ada351f836a5427a2b0e2e

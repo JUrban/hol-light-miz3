@@ -48,7 +48,7 @@ file	proofs	exporter_recorded	archived_automatic	hand_edited	upstream_miz3	chang
 100/pick.ml	43	7	36	0	0	0	0	0
 100/piseries.ml	85	84	0	1	0	0	0	0
 100/platonic.ml	70	12	58	0	0	0	0	0
-100/pnt.ml	87	18	68	0	0	0	1	0
+100/pnt.ml	89	20	68	0	0	0	1	0
 100/polyhedron.ml	53	0	53	0	0	0	0	0
 100/primerecip.ml	7	0	0	0	0	0	7	0
 100/ptolemy.ml	3	0	3	0	0	0	0	0
@@ -411,7 +411,7 @@ Multivariate/degree.ml	381	6	375	0	0	0	0	0
 Multivariate/derivatives.ml	201	0	201	0	0	0	0	0
 Multivariate/determinants.ml	321	2	319	0	0	0	0	0
 Multivariate/flyspeck.ml	293	10	283	0	0	0	0	0
-Multivariate/gamma.ml	98	24	72	0	0	0	2	0
+Multivariate/gamma.ml	100	26	72	0	0	0	2	0
 Multivariate/geom.ml	104	7	0	0	0	0	97	0
 Multivariate/homology.ml	329	7	321	1	0	0	0	0
 Multivariate/integration.ml	892	29	863	0	0	0	0	0
