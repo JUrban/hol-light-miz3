@@ -4,6 +4,7 @@ import argparse
 from collections import Counter, defaultdict
 import csv
 from functools import cache
+import gzip
 from hashlib import md5, sha256
 from io import StringIO
 import json
@@ -62,6 +63,32 @@ class ProofProvenance:
             checked = set(corpus.read(disk).decode().splitlines()) if disk in names else set()
             return profile, flags, checked
 
+        @cache
+        def historical_producer(prefix):
+            profile, _, _ = run(prefix)
+            forks = profile.get('ordinary_forks_parent_and_child_pid', {})
+            if not all(forks.get(role) for role in ('producer', 'reader')):
+                return set(), {}
+            paths = [prefix + name for name in ('proofs/results.tsv', 'proofs/checked.tsv', 'inventory.tsv',
+                                                'original-loaded.ok', 'independent-loaded.ok')]
+            if not all(path in names for path in paths):
+                return set(), {}
+            log = prefix + 'original.log'
+            if log in names:
+                transcript = corpus.read(log)
+            elif log + '.gz' in names:
+                transcript = gzip.decompress(corpus.read(log + '.gz'))
+            else:
+                return set(), {}
+            markers = transcript.splitlines()
+            if b'MIZ3_BATCH_COMPLETE' not in markers or not any(
+                    re.fullmatch(rb'MIZ3_BATCH_BEGIN [0-9]+ source bindings', line) for line in markers):
+                return set(), {}
+            results = set(corpus.read(paths[0]).decode().splitlines())
+            checks = results.intersection(corpus.read(paths[1]).decode().splitlines())
+            inventory = dict(line.split('\t', 1) for line in corpus.read(paths[2]).decode().splitlines())
+            return {line.split('\t', 1)[0] for line in checks}, inventory
+
         seen = set()
         for row in table(corpus, 'source-proofs.tsv'):
             selector, member = row['selector'], row['proof']
@@ -97,6 +124,15 @@ class ProofProvenance:
                 evidence = prefix + '/profile.json'
             else:
                 origin, evidence = 'unknown', ''
+                if 'recovered-written-proof' not in flags and 'proof_typing_before_and_after' not in profile:
+                    produced, inventory = historical_producer(prefix + '/')
+                    if selector in produced and selector in inventory:
+                        sequent = corpus.read(member.removesuffix('.miz') + '.sequent')
+                        if (md5(sequent).hexdigest() == inventory[selector] and
+                                sha256(sequent).hexdigest() == row['sequent_sha256'] and
+                                sha256(corpus.read(member)).hexdigest() == row['proof_sha256']):
+                            origin = 'archived_automatic'
+                            evidence = prefix + '/proofs/results.tsv'
             counts = self.by_file[file]
             counts['proofs'] += 1
             counts[origin] += 1

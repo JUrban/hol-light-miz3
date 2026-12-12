@@ -10,7 +10,7 @@ from miz3_proof_provenance import ProofProvenance
 
 
 class ProofProvenanceTest(unittest.TestCase):
-    def report(self, variants, corrupt_sequent=False):
+    def report(self, variants, corrupt_sequent=False, history=None):
         storage = BytesIO()
         rows = ['selector\tproof\tsequent_sha256\tproof_sha256\tpresentation\n']
         with ZipFile(storage, 'w') as archive:
@@ -22,8 +22,18 @@ class ProofProvenanceTest(unittest.TestCase):
                 archive.writestr(stem + '.miz', proof)
                 archive.writestr(stem + '.sequent', sequent)
                 archive.writestr(prefix + 'disk.tsv', selector + '\tchecked\n')
-                archive.writestr(prefix + 'proofs/checked.tsv', f'{selector}\tchecked\t{flags}\t\n')
+                checked = f'{selector}\tchecked\t{flags}\t\n'
+                archive.writestr(prefix + 'proofs/checked.tsv', checked)
                 profile = {'source_compatibility': {'edits': ['source repair']} if repaired else None}
+                if history:
+                    profile['ordinary_forks_parent_and_child_pid'] = {'producer': [10, 11], 'reader': [10, 12]}
+                    for marker in ('original-loaded.ok', 'independent-loaded.ok'):
+                        archive.writestr(prefix + marker, '')
+                    inventory = md5(sequent if history != 'wrong-sequent' else b'other sequent').hexdigest()
+                    archive.writestr(prefix + 'inventory.tsv', f'{selector}\t{inventory}\n')
+                    archive.writestr(prefix + 'proofs/results.tsv', checked if history != 'wrong-result' else '')
+                    completed = 'MIZ3_BATCH_COMPLETE\n' if history != 'interrupted' else ''
+                    archive.writestr(prefix + 'original.log', 'MIZ3_BATCH_BEGIN 1 source bindings\n' + completed)
                 if legacy:
                     profile['presentation_renderer'] = 'archived fingerprint'
                     archive.writestr(prefix + 'toolchain-runtime.tsv', '')
@@ -57,6 +67,17 @@ class ProofProvenanceTest(unittest.TestCase):
     def test_different_sequent_rejected(self):
         with self.assertRaisesRegex(ValueError, 'different original proof or sequent'):
             self.report([('readable-structured', b'checked proof', False, False)], corrupt_sequent=True)
+
+    def test_completed_producer_history(self):
+        proof = ('readable-structured', None, False, False)
+        recovered = ('readable-structured,recovered-written-proof', None, False, False)
+        report = self.report([proof, recovered], history='complete')
+        self.assertEqual([row[3] for row in report.proofs], ['archived_automatic', 'unknown'])
+        self.assertTrue(report.proofs[0][-1].endswith('/proofs/results.tsv'))
+        for history in ('wrong-sequent', 'wrong-result', 'interrupted'):
+            with self.subTest(history=history):
+                report = self.report([proof], history=history)
+                self.assertEqual(report.proofs[0][3], 'unknown')
 
 
 if __name__ == '__main__':
