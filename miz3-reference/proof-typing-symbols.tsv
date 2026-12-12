@@ -1,11 +1,11 @@
 symbol	count
-x	561993
+x	562001
 real_of_num	217782
 n	201571
 y	179402
 s	174237
 i	173664
-f	165846
+f	165851
 p	157663
 a	152229
 t	113666
@@ -44,7 +44,7 @@ top	25368
 closed_interval	24834
 /\	23591
 dimindex	23582
-P	23459
+P	23461
 real_abs	23105
 vector_sub	22457
 A	22195
@@ -292,6 +292,7 @@ ITLIST	1989
 EL	1975
 matrix_vector_mul	1965
 phi	1937
+l2	1929
 resolve	1928
 robinson	1925
 ring_add	1914
@@ -300,7 +301,6 @@ greatest_m	1913
 ff	1906
 jordan'pointI	1906
 y2	1906
-l2	1902
 connected	1885
 x3	1873
 real_ordered_list	1867
@@ -356,6 +356,7 @@ language	1535
 pairwise	1535
 suminf	1535
 group_id	1532
+vector	1532
 pathstart	1530
 sndcart	1524
 linear	1513
@@ -372,7 +373,6 @@ affine	1481
 interval_lowerbound	1478
 orthogonal	1477
 subring_generated	1475
-vector	1475
 rational	1472
 ring_pow	1467
 sup	1460
@@ -398,8 +398,8 @@ d1	1332
 fround	1331
 p2'	1330
 ENSURES	1329
+l1	1321
 pathfinish	1321
-l1	1315
 EXP	1305
 interval_arith	1299
 euclideanreal	1298
@@ -424,7 +424,7 @@ dyho	1220
 diameter	1219
 group_mul	1215
 integer	1215
-domain	1195
+domain	1210
 e1	1194
 carleson_phi	1188
 bitval	1174
@@ -1557,6 +1557,7 @@ Skolem1	91
 TRANSNT	91
 covering_space	91
 jordan'reflCf	91
+m_cell_domain	91
 suslin	91
 vector_angle	91
 DECIMAL	90
@@ -1575,7 +1576,6 @@ _MATCH	88
 cancel	88
 fy	88
 m2'	88
-m_cell_domain	88
 rep	88
 scaled_pow_newton_rightside	88
 sf	88

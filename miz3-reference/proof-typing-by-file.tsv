@@ -331,6 +331,7 @@ Multivariate/tarski.ml	11	159	12
 Formal_ineqs/trig/exp_eval.hl	9	154	9
 calc_int.ml	24	152	15
 Examples/solovay.ml	19	147	20
+Formal_ineqs/taylor/m_taylor.hl	24	144	18
 IEEE/ieee_thms.hl	32	132	22
 EC/montgomery.ml	15	122	4
 Tutorial/Changing_proof_style.ml	1	121	4
@@ -376,7 +377,6 @@ EC/wei25519.ml	14	28	9
 trivia.ml	13	27	5
 100/isoperimetric.ml	7	26	2
 Formal_ineqs/trig/exp_log.hl	10	24	15
-Formal_ineqs/taylor/m_taylor.hl	1	21	11
 Examples/sylvester_gallai.ml	3	20	3
 Quaternions/misc.hl	7	20	3
 Examples/misiurewicz.ml	12	14	2

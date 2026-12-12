@@ -88,7 +88,9 @@ Checkpoint part `native-070.zip` preserves 165 independently checked elliptic-cu
 
 Checkpoint part `native-065.zip` preserves 68 independently checked proofs from the first `Tutorial/all.ml` session, one previously checked core prerequisite, and 92 additional measure proofs. It also retains the original load transcript for the later Tutorial notation conflict. The checkpoint manifest records the archive size and SHA-256.
 
-The latest source edition embeds 47,161 independently checked proofs across 457 original files and has 438 complete-file receipts. It adds 15 proofs. The original loading contexts returned the rewritten files after checking 78 embedded sequents in `Multivariate/gamma.ml`, 74 embedded sequents in `100/pnt.ml`, 9 embedded sequents in `Quaternions/qcalc.hl`. [Download the 47,161-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47161).
+The latest source edition embeds 47,184 independently checked proofs across 457 original files and has 438 complete-file receipts. It adds 23 proofs. The original loading contexts returned the rewritten files after checking 24 embedded sequents in `Formal_ineqs/taylor/m_taylor.hl`. [Download the 47,184-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47184).
+
+The prior source edition embeds 47,161 independently checked proofs across 457 original files and has 438 complete-file receipts. It adds 15 proofs. The original loading contexts returned the rewritten files after checking 78 embedded sequents in `Multivariate/gamma.ml`, 74 embedded sequents in `100/pnt.ml`, 9 embedded sequents in `Quaternions/qcalc.hl`. [Download the 47,161-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47161).
 
 The prior source edition embeds 47,146 independently checked proofs across 457 original files and has 438 complete-file receipts. It adds 3 proofs. Original fresh HOL sessions returned the rewritten ranges with 47 sequents matched in `Examples/apery.ml`. [Download the 47,146-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47146).
 

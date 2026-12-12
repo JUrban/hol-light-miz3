@@ -2538,6 +2538,7 @@ EC/edmont.ml	@binding:EC/edmont.ml:311:4:GROUP_ISOMORPHISMS_EDWARDS_MONTGOMERY_G
 EC/edwards.ml	@binding:EC/edwards.ml:161:4:EDWARDS_CURVE_NEG:0	0	27	
 EC/jacobian.ml	@binding:EC/jacobian.ml:105:4:JACOBIAN_OF_WEIERSTRASS_EQ:0	0	27	
 EC/projective.ml	@binding:EC/projective.ml:103:4:PROJECTIVE_OF_WEIERSTRASS_EQ:0	0	27	
+Formal_ineqs/taylor/m_taylor.hl	@binding:Formal_ineqs/taylor/m_taylor.hl:915:4:M_taylor.M_TAYLOR_ERROR_ITLIST2:0	0	27	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:13296:4:GROUP_INTER_IM_KER:0	0	27	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:5383:4:RING_EPIMORPHISM_EQ:0	0	27	
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:1365:4:CONVEX_CONIC_HULL:0	0	27	
@@ -2842,6 +2843,7 @@ RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometr
 100/pick.ml	@binding:100/pick.ml:172:4:LINEAR_INTEGRAL_VECTOR:0	0	17	
 100/transcendence.ml	@binding:100/transcendence.ml:18960:4:elementary_sympoly_range_in_poly_ring:0	0	17	
 EC/montgomery.ml	@binding:EC/montgomery.ml:174:4:MONTGOMERY_POINT_ADD:0	0	17	
+Formal_ineqs/taylor/m_taylor.hl	@binding:Formal_ineqs/taylor/m_taylor.hl:1078:4:M_taylor.M_TAYLOR_BOUND':0	0	17	
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:16895:4:preimage_compact:0	0	17	
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:28066:4:finite_augment1:0	0	17	
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:3377:4:metric_continuous_continuous:0	0	17	

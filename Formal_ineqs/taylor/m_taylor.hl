@@ -163,31 +163,221 @@ let comp_thms_array = Array.init (max_dim + 1)
 (************************************)
 (* m_cell_domain *)
 
-let ALL2_ALL_ZIP = prove(`!(P:A->B->bool) l1 l2. LENGTH l1 = LENGTH l2 ==> 
+let ALL2_ALL_ZIP = Miz3_inline.prove(`!(P:A->B->bool) l1 l2. LENGTH l1 = LENGTH l2 ==> 
     (ALL2 P l1 l2 <=> ALL (\p. P (FST p) (SND p)) (ZIP l1 l2))`,
-  GEN_TAC THEN LIST_INDUCT_TAC THENL
-    [
-      GEN_TAC THEN REWRITE_TAC[LENGTH; EQ_SYM_EQ; LENGTH_EQ_NIL] THEN 
-	DISCH_THEN (fun th -> REWRITE_TAC[th]) THEN
-	REWRITE_TAC[ZIP; ALL2; ALL];
-      ALL_TAC
-    ] THEN
+  ("@binding:Formal_ineqs/taylor/m_taylor.hl:145:4:M_taylor.ALL2_ALL_ZIP:0", {miz|!P (l1 :(A)list) (l2 :(B)list).
+    LENGTH (l1 :(A)list) = LENGTH (l2 :(B)list)
+    ==> ALL2 P (l1 :(A)list) (l2 :(B)list) =
+        ALL (\p. P (FST p) (SND p)) (ZIP (l1 :(A)list) (l2 :(B)list)) [1]
+proof
+  let P be A->B->bool;
+  !l2.
+      LENGTH ([] :(A)list) = LENGTH l2
+      ==> ALL2 P ([] :(A)list) l2 =
+          ALL (\p. P (FST p) (SND p)) (ZIP ([] :(A)list) l2) [2]
+  proof
+    let l2 be (B)list;
+    (ALL (\p. P (FST p) (SND p)) (ZIP [] []) = ALL2 P [] []) [3]
+      by REWRITE_TAC [ZIP; ALL2; ALL];
+    l2 = [] ==> ALL (\p. P (FST p) (SND p)) (ZIP [] l2) = ALL2 P [] l2 [4]
+      by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (fun th -> REWRITE_TAC [th])),3;
+  qed
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [LENGTH; EQ_SYM_EQ; LENGTH_EQ_NIL]),4;
+  !h t.
+      (!l2.
+           LENGTH t = LENGTH l2
+           ==> ALL2 P t l2 = ALL (\p. P (FST p) (SND p)) (ZIP t l2))
+      ==> (!l2.
+               LENGTH (CONS h t) = LENGTH l2
+               ==> ALL2 P (CONS h t) l2 =
+                   ALL (\p. P (FST p) (SND p)) (ZIP (CONS h t) l2)) [5]
+  proof
+    let h be A;
+    let t be (A)list;
+    assume !l2.
+               LENGTH t = LENGTH l2
+               ==> ALL2 P t l2 = ALL (\p. P (FST p) (SND p)) (ZIP t l2) [6];
+    SUC (LENGTH t) = 0
+    ==> ALL2 P (CONS h t) [] = ALL (\p. P (FST p) (SND p)) (ZIP (CONS h t) []) [7]
+      by MIZ3_HOL_CONTEXT [""] (ARITH_TAC),6;
+    LENGTH (CONS h t) = LENGTH ([] :(B)list)
+    ==> ALL2 P (CONS h t) ([] :(B)list) =
+    ALL (\p. P (FST p) (SND p)) (ZIP (CONS h t) ([] :(B)list)) [8]
+      by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [LENGTH]),6,7;
+    !h' t'.
+    (LENGTH (CONS h t) = LENGTH t'
+    ==> ALL2 P (CONS h t) t' =
+    ALL (\p. P (FST p) (SND p)) (ZIP (CONS h t) t'))
+    ==> LENGTH (CONS h t) = LENGTH (CONS h' t')
+    ==> ALL2 P (CONS h t) (CONS h' t') =
+    ALL (\p. P (FST p) (SND p)) (ZIP (CONS h t) (CONS h' t')) [9]
+    proof
+      let h' be B;
+      let t' be (B)list;
+      assume LENGTH (CONS h t) = LENGTH t'
+             ==> ALL2 P (CONS h t) t' =
+                 ALL (\p. P (FST p) (SND p)) (ZIP (CONS h t) t') [10];
+      LENGTH t = LENGTH t'
+      ==> ALL2 P (CONS h t) (CONS h' t') =
+          ALL (\p. P (FST p) (SND p)) (ZIP (CONS h t) (CONS h' t')) [11]
+      proof
+        assume LENGTH t = LENGTH t' [12];
+        (P h h' /\ ALL (\p. P (FST p) (SND p)) (ZIP t t')) =
+        (P h h' /\ ALL (\p. P (FST p) (SND p)) (ZIP t t')) [13]
+          by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC []),10,12;
+        (P h h' /\ ALL2 P t t') =
+        (P h h' /\ ALL (\p. P (FST p) (SND p)) (ZIP t t')) [14]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (FIRST_X_ASSUM (Ssreflect.new_rewrite [] [])),6,10,12,12,13;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [ALL2; ZIP; ALL]),6,10,12,14;
+      SUC (LENGTH t) = SUC (LENGTH t')
+      ==> ALL2 P (CONS h t) (CONS h' t') =
+          ALL (\p. P (FST p) (SND p)) (ZIP (CONS h t) (CONS h' t')) [15]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [Ssrnat.eqSS]),6,10,11;
+    qed by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [LENGTH]),6,10,15;
+  qed by MIZ3_HOL_BRANCHES [""] 2 (LIST_INDUCT_TAC),6,8,9;
+qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,5;
+|miz}));;
 
-    LIST_INDUCT_TAC THEN REWRITE_TAC[LENGTH] THENL [ARITH_TAC; ALL_TAC] THEN
-    REWRITE_TAC[eqSS] THEN DISCH_TAC THEN
-    REWRITE_TAC[ALL2; ZIP; ALL] THEN
-    FIRST_X_ASSUM (new_rewrite [] []) THEN ASM_REWRITE_TAC[]);;
-
-let EL_ZIP = prove(`!(l1:(A)list) (l2:(B)list) i. LENGTH l1 = LENGTH l2 /\ i < LENGTH l1 ==> 
+let EL_ZIP = Miz3_inline.prove(`!(l1:(A)list) (l2:(B)list) i. LENGTH l1 = LENGTH l2 /\ i < LENGTH l1 ==> 
     EL i (ZIP l1 l2) = (EL i l1, EL i l2)`,
-  LIST_INDUCT_TAC THEN LIST_INDUCT_TAC THEN REWRITE_TAC[ZIP; LENGTH] THEN TRY ARITH_TAC THEN
-    case THEN REWRITE_TAC[EL; HD; TL] THEN GEN_TAC THEN
-    REWRITE_TAC[eqSS; ARITH_RULE `SUC n < SUC x <=> n < x`] THEN STRIP_TAC THEN
-    FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[]);;
+  ("@binding:Formal_ineqs/taylor/m_taylor.hl:160:4:M_taylor.EL_ZIP:0", {miz|!(l1:(A)list) (l2:(B)list) i. (LENGTH l1 = LENGTH l2 /\ i < LENGTH l1
+==> EL i (ZIP l1 l2) = EL i l1,EL i l2)
+proof
+  forall (l2 :(B)list) i.
+      LENGTH ([] :(A)list) = LENGTH (l2 :(B)list) /\
+      i < LENGTH ([] :(A)list)
+      ==> EL i (ZIP ([] :(A)list) (l2 :(B)list)) =
+          EL i ([] :(A)list),EL i (l2 :(B)list) [base]
+  proof
+    forall i.
+        LENGTH ([] :(A)list) = LENGTH ([] :(B)list) /\
+        i < LENGTH ([] :(A)list)
+        ==> EL i (ZIP ([] :(A)list) ([] :(B)list)) =
+            EL i ([] :(A)list),EL i ([] :(B)list) [base2] by (REWRITE_TAC [ZIP; LENGTH] THEN TRY ARITH_TAC);
+    now [step]
+      let h be B;
+      let t be (B)list;
+      assume forall i.
+          LENGTH ([] :(A)list) = LENGTH t /\ i < LENGTH ([] :(A)list)
+          ==> EL i (ZIP ([] :(A)list) t) = EL i ([] :(A)list),EL i t [hyp];
+      thus forall i.
+          LENGTH ([] :(A)list) = LENGTH (CONS h t) /\
+          i < LENGTH ([] :(A)list)
+          ==> EL i (ZIP ([] :(A)list) (CONS h t)) =
+              EL i ([] :(A)list),EL i (CONS h t) by (REWRITE_TAC [ZIP; LENGTH] THEN TRY ARITH_TAC), hyp;
+    end;
+  qed by LIST_INDUCT_TAC, base2, step;
+  now [step2]
+    let h be A;
+    let t be (A)list;
+    assume forall (l2 :(B)list) i.
+        LENGTH t = LENGTH (l2 :(B)list) /\ i < LENGTH t
+        ==> EL i (ZIP t (l2 :(B)list)) = EL i t,EL i (l2 :(B)list) [hyp2];
+    thus forall (l2 :(B)list) i.
+        LENGTH (CONS h t) = LENGTH (l2 :(B)list) /\ i < LENGTH (CONS h t)
+        ==> EL i (ZIP (CONS h t) (l2 :(B)list)) =
+            EL i (CONS h t),EL i (l2 :(B)list)
+    proof
+      forall i.
+          LENGTH (CONS h t) = LENGTH ([] :(B)list) /\ i < LENGTH (CONS h t)
+          ==> EL i (ZIP (CONS h t) ([] :(B)list)) =
+              EL i (CONS h t),EL i ([] :(B)list) [base3] by (REWRITE_TAC [ZIP; LENGTH] THEN TRY ARITH_TAC), hyp2;
+      now [step3]
+        let h' be B;
+        let t' be (B)list;
+        assume forall i.
+            LENGTH (CONS h t) = LENGTH t' /\ i < LENGTH (CONS h t)
+            ==> EL i (ZIP (CONS h t) t') = EL i (CONS h t),EL i t' [hyp3];
+        thus forall i.
+            LENGTH (CONS h t) = LENGTH (CONS h' t') /\ i < LENGTH (CONS h t)
+            ==> EL i (ZIP (CONS h t) (CONS h' t')) =
+                EL i (CONS h t),EL i (CONS h' t')
+        proof
+          SUC (LENGTH t) = SUC (LENGTH t') /\ 0 < SUC (LENGTH t)
+          ==> EL 0 (CONS (h,h') (ZIP t t')) = EL 0 (CONS h t),EL 0 (CONS h' t') [first] by REWRITE_TAC [EL; HD; TL];
+          forall n.
+              SUC (LENGTH t) = SUC (LENGTH t') /\ SUC n < SUC (LENGTH t)
+              ==> EL (SUC n) (CONS (h,h') (ZIP t t')) =
+                  EL (SUC n) (CONS h t),EL (SUC n) (CONS h' t') [second]
+          proof
+            forall n.
+                SUC (LENGTH t) = SUC (LENGTH t') /\ SUC n < SUC (LENGTH t)
+                ==> EL n (ZIP t t') = EL n t,EL n t' [sufficient2]
+            proof
+              let n be num;
+              LENGTH t = LENGTH t' /\ n < LENGTH t
+              ==> EL n (ZIP t t') = EL n t,EL n t' [sufficient3]
+              proof
+                assume LENGTH t = LENGTH t' /\ n < LENGTH t [hyp4];
+              qed by FIRST_X_ASSUM MATCH_MP_TAC, hyp2, hyp3, hyp4;
+            qed by REWRITE_TAC [Ssrnat.eqSS; ARITH_RULE `SUC n < SUC x <=> n < x`], sufficient3;
+          qed by REWRITE_TAC [EL; HD; TL], sufficient2;
+          forall i.
+              SUC (LENGTH t) = SUC (LENGTH t') /\ i < SUC (LENGTH t)
+              ==> EL i (CONS (h,h') (ZIP t t')) =
+                  EL i (CONS h t),EL i (CONS h' t') [sufficient] by exec_tactic "Ssreflect.case", hyp2, hyp3, first, second;
+        qed by REWRITE_TAC [ZIP; LENGTH], sufficient;
+      end;
+    qed by LIST_INDUCT_TAC, base3, step3;
+  end;
+qed by LIST_INDUCT_TAC, base, step2;
+|miz}));;
 
-let LENGTH_ZIP = prove(`!l1 l2. LENGTH l1 = LENGTH l2 ==> LENGTH (ZIP l1 l2) = LENGTH l1`,
-  LIST_INDUCT_TAC THEN LIST_INDUCT_TAC THEN REWRITE_TAC[ZIP; LENGTH] THEN TRY ARITH_TAC THEN
-    REWRITE_TAC[eqSS] THEN DISCH_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[]);;
+let LENGTH_ZIP = Miz3_inline.prove(`!l1 l2. LENGTH l1 = LENGTH l2 ==> LENGTH (ZIP l1 l2) = LENGTH l1`,
+  ("@binding:Formal_ineqs/taylor/m_taylor.hl:167:4:M_taylor.LENGTH_ZIP:0", {miz|!(l1:(?1995767)list) (l2:(?1995769)list). (LENGTH l1 = LENGTH l2 ==> LENGTH (ZIP l1 l2) = LENGTH l1)
+proof
+  forall (l2 :(?1995769)list).
+      LENGTH ([] :(?1995767)list) = LENGTH (l2 :(?1995769)list)
+      ==> LENGTH (ZIP ([] :(?1995767)list) (l2 :(?1995769)list)) =
+          LENGTH ([] :(?1995767)list) [base]
+  proof
+    LENGTH ([] :(?1995767)list) = LENGTH ([] :(?1995769)list)
+    ==> LENGTH (ZIP ([] :(?1995767)list) ([] :(?1995769)list)) =
+        LENGTH ([] :(?1995767)list) [base2] by REWRITE_TAC [ZIP; LENGTH];
+    now [step]
+      let h be ?1995769;
+      let t be (?1995769)list;
+      assume LENGTH ([] :(?1995767)list) = LENGTH t
+      ==> LENGTH (ZIP ([] :(?1995767)list) t) = LENGTH ([] :(?1995767)list) [hyp];
+      thus LENGTH ([] :(?1995767)list) = LENGTH (CONS h t)
+      ==> LENGTH (ZIP ([] :(?1995767)list) (CONS h t)) =
+          LENGTH ([] :(?1995767)list) by (REWRITE_TAC [ZIP; LENGTH] THEN TRY ARITH_TAC), hyp;
+    end;
+  qed by LIST_INDUCT_TAC, base2, step;
+  now [step2]
+    let h be ?1995767;
+    let t be (?1995767)list;
+    assume forall (l2 :(?1995769)list).
+        LENGTH t = LENGTH (l2 :(?1995769)list)
+        ==> LENGTH (ZIP t (l2 :(?1995769)list)) = LENGTH t [hyp2];
+    thus forall (l2 :(?1995769)list).
+        LENGTH (CONS h t) = LENGTH (l2 :(?1995769)list)
+        ==> LENGTH (ZIP (CONS h t) (l2 :(?1995769)list)) =
+            LENGTH (CONS h t)
+    proof
+      LENGTH (CONS h t) = LENGTH ([] :(?1995769)list)
+      ==> LENGTH (ZIP (CONS h t) ([] :(?1995769)list)) = LENGTH (CONS h t) [base3] by (REWRITE_TAC [ZIP; LENGTH] THEN TRY ARITH_TAC), hyp2;
+      now [step3]
+        let h' be ?1995769;
+        let t' be (?1995769)list;
+        assume LENGTH (CONS h t) = LENGTH t'
+        ==> LENGTH (ZIP (CONS h t) t') = LENGTH (CONS h t) [hyp3];
+        thus LENGTH (CONS h t) = LENGTH (CONS h' t')
+        ==> LENGTH (ZIP (CONS h t) (CONS h' t')) = LENGTH (CONS h t)
+        proof
+          LENGTH t = LENGTH t' ==> LENGTH (ZIP t t') = LENGTH t [sufficient2]
+          proof
+            assume LENGTH t = LENGTH t' [hyp4];
+          qed by FIRST_X_ASSUM MATCH_MP_TAC, hyp2, hyp3, hyp4, hyp4;
+          SUC (LENGTH t) = SUC (LENGTH t')
+          ==> SUC (LENGTH (ZIP t t')) = SUC (LENGTH t) [sufficient] by REWRITE_TAC [Ssrnat.eqSS], sufficient2;
+        qed by REWRITE_TAC [ZIP; LENGTH], sufficient;
+      end;
+    qed by LIST_INDUCT_TAC, base3, step3;
+  end;
+qed by LIST_INDUCT_TAC, base, step2;
+|miz}));;
 
     
 
@@ -196,34 +386,184 @@ let test_domain_xi = new_definition
   FST yw - FST xz <= SND yw /\ SND xz - FST yw <= SND yw`;;
 
 
-let MK_CELL_DOMAIN = prove(`!xz (yw:(real#real)list) x z y w.
+let MK_CELL_DOMAIN = Miz3_inline.prove ~facts:["M_taylor.ALL2_ALL_ZIP",ALL2_ALL_ZIP; "M_taylor.EL_ZIP",EL_ZIP; "M_taylor.LENGTH_ZIP",LENGTH_ZIP; "M_taylor.VECTOR_COMPONENT",VECTOR_COMPONENT; "M_taylor.test_domain_xi",test_domain_xi](`!xz (yw:(real#real)list) x z y w.
     LENGTH x = dimindex (:N) /\ LENGTH z = dimindex (:N) /\
     LENGTH y = dimindex (:N) /\ LENGTH w = dimindex (:N) /\
     ZIP y w = yw /\ ZIP x z = xz /\
     ALL2 test_domain_xi xz yw ==>
     m_cell_domain (vector x, vector z:real^N) (vector y) (vector w)`,
-  REPEAT GEN_TAC THEN STRIP_TAC THEN POP_ASSUM MP_TAC THEN
-    SUBGOAL_THEN `LENGTH (xz:(real#real)list) = dimindex (:N) /\ LENGTH (yw:(real#real)list) = dimindex (:N)` ASSUME_TAC THENL
-    [
-      EXPAND_TAC "yw" THEN EXPAND_TAC "xz" THEN
-	REPEAT (new_rewrite [] [] LENGTH_ZIP) THEN ASM_REWRITE_TAC[];
-      ALL_TAC
-    ] THEN
-    rewrite [] [] ALL2_ALL_ZIP THEN ASM_REWRITE_TAC[m_cell_domain; GSYM ALL_EL] THEN DISCH_TAC THEN
-    REWRITE_TAC[m_cell_domain] THEN GEN_TAC THEN DISCH_TAC THEN
-    REPEAT (new_rewrite [] [] VECTOR_COMPONENT) THEN ASM_REWRITE_TAC[] THEN
-    ABBREV_TAC `j = i - 1` THEN
-    SUBGOAL_THEN `j < dimindex (:N)` ASSUME_TAC THENL
-    [
-      POP_ASSUM MP_TAC THEN POP_ASSUM MP_TAC THEN REWRITE_TAC[IN_NUMSEG] THEN ARITH_TAC;
-      ALL_TAC
-    ] THEN
-    FIRST_X_ASSUM (MP_TAC o SPEC `j:num`) THEN REWRITE_TAC[test_domain_xi] THEN
-    rewrite [] [] LENGTH_ZIP THEN ASM_REWRITE_TAC[] THEN
-    rewrite [] [] EL_ZIP THEN ASM_REWRITE_TAC[] THEN
-    EXPAND_TAC "xz" THEN EXPAND_TAC "yw" THEN
-    REPEAT (new_rewrite [] [] EL_ZIP) THEN ASM_REWRITE_TAC[] THEN
-    ARITH_TAC);;
+  ("@binding:Formal_ineqs/taylor/m_taylor.hl:178:4:M_taylor.MK_CELL_DOMAIN:0", {miz|!xz yw x z y w. (LENGTH x = dimindex (:N) /\
+LENGTH z = dimindex (:N) /\
+LENGTH y = dimindex (:N) /\
+LENGTH w = dimindex (:N) /\
+ZIP y w = yw /\
+ZIP x z = xz /\
+ALL2 test_domain_xi xz yw
+==> (m_cell_domain :real^N#real^N->real^N->real^N->bool)
+    (vector x,vector z)
+    (vector y)
+    (vector w))
+proof
+  let xz yw be (real#real)list;
+  let x z y w be (real)list;
+  assume LENGTH x = dimindex (:N) /\
+  LENGTH z = dimindex (:N) /\
+  LENGTH y = dimindex (:N) /\
+  LENGTH w = dimindex (:N) /\
+  ZIP y w = yw /\
+  ZIP x z = xz /\
+  ALL2 test_domain_xi xz yw [hyp];
+  LENGTH x = dimindex (:N) [part] by MESON_TAC, hyp;
+  LENGTH z = dimindex (:N) [part2] by MESON_TAC, hyp;
+  LENGTH y = dimindex (:N) [part3] by MESON_TAC, hyp;
+  LENGTH w = dimindex (:N) [part4] by MESON_TAC, hyp;
+  ZIP y w = yw [part5] by MESON_TAC, hyp;
+  ZIP x z = xz [part6] by MESON_TAC, hyp;
+  ALL2 test_domain_xi xz yw [part7] by MESON_TAC, hyp;
+  LENGTH xz = dimindex (:N) /\ LENGTH yw = dimindex (:N) [fact]
+  proof
+    LENGTH x = LENGTH z [branch5] by ASM_REWRITE_TAC [], part, part2, part3, part4, part5, part6;
+    LENGTH y = LENGTH w [branch6] by ASM_REWRITE_TAC [], part, part2, part3, part4, part5, part6;
+    LENGTH x = dimindex (:N) /\ LENGTH y = dimindex (:N) [branch7] by ASM_REWRITE_TAC [], part, part2, part3, part4, part5, part6;
+    LENGTH (ZIP x z) = dimindex (:N) /\ LENGTH (ZIP y w) = dimindex (:N) [sufficient12] by REPEAT (Ssreflect.new_rewrite [] [] M_taylor.LENGTH_ZIP), part, part2, part3, part4, part5, part6, branch5, branch6, branch7;
+    LENGTH xz = dimindex (:N) /\ LENGTH (ZIP y w) = dimindex (:N) [sufficient11] by EXPAND_TAC "xz", part, part2, part3, part4, part5, part6, sufficient12;
+  qed by EXPAND_TAC "yw", part, part2, part3, part4, part5, part6, sufficient11;
+  LENGTH xz = LENGTH yw [first] by ASM_REWRITE_TAC [Multivariate_taylor.m_cell_domain; GSYM ALL_EL], part, part2, part3, part4, part5, part6, fact;
+  ALL (\p. test_domain_xi (FST p) (SND p)) (ZIP xz yw)
+  ==> (m_cell_domain :real^N#real^N->real^N->real^N->bool)
+      (vector x,vector z)
+      (vector y)
+      (vector w) [second]
+  proof
+    (forall i.
+         i < LENGTH (ZIP xz yw)
+         ==> test_domain_xi (FST (EL i (ZIP xz yw)))
+             (SND (EL i (ZIP xz yw))))
+    ==> (forall i.
+             i IN 1..dimindex (:N)
+             ==> (vector :(real)list->real^N) x$i <=
+                 (vector :(real)list->real^N) y$i /\
+                 (vector :(real)list->real^N) y$i <=
+                 (vector :(real)list->real^N) z$i /\
+                 max
+                 ((vector :(real)list->real^N) y$i -
+                  (vector :(real)list->real^N) x$i)
+                 ((vector :(real)list->real^N) z$i -
+                  (vector :(real)list->real^N) y$i) <=
+                 (vector :(real)list->real^N) w$i) [sufficient2]
+    proof
+      assume forall i.
+          i < LENGTH (ZIP xz yw)
+          ==> test_domain_xi (FST (EL i (ZIP xz yw)))
+              (SND (EL i (ZIP xz yw))) [hyp2];
+      let i be num;
+      assume i IN 1..dimindex (:N) [hyp3];
+      EL (i - 1) x <= EL (i - 1) y /\
+      EL (i - 1) y <= EL (i - 1) z /\
+      max (EL (i - 1) y - EL (i - 1) x) (EL (i - 1) z - EL (i - 1) y) <=
+      EL (i - 1) w [branch]
+      proof
+        set j = i - 1 [definition];
+        i - 1 = j [fold] by SYM, definition;
+        j < dimindex (:N) [fact2]
+        proof
+          i IN 1..dimindex (:N) ==> i - 1 = j ==> j < dimindex (:N) [sufficient10] by (REWRITE_TAC [IN_NUMSEG] THEN ARITH_TAC), part, part2, part3, part4, part5, part6, fact, hyp2;
+          i - 1 = j ==> j < dimindex (:N) [sufficient9] by MATCH_MP_TAC, sufficient10, hyp3;
+        qed by MATCH_MP_TAC, sufficient9, fold;
+        j < LENGTH (ZIP xz yw)
+        ==> test_domain_xi (FST (EL j (ZIP xz yw))) (SND (EL j (ZIP xz yw))) [fact3] by SPEC `j:num`, hyp2;
+        LENGTH xz = LENGTH yw [first2] by ASM_REWRITE_TAC [], part, part2, part3, part4, part5, part6, fact, hyp3, fold, fact2;
+        (j < LENGTH xz
+         ==> FST (FST (EL j (ZIP xz yw))) <= FST (SND (EL j (ZIP xz yw))) /\
+             FST (SND (EL j (ZIP xz yw))) <= SND (FST (EL j (ZIP xz yw))) /\
+             FST (SND (EL j (ZIP xz yw))) - FST (FST (EL j (ZIP xz yw))) <=
+             SND (SND (EL j (ZIP xz yw))) /\
+             SND (FST (EL j (ZIP xz yw))) - FST (SND (EL j (ZIP xz yw))) <=
+             SND (SND (EL j (ZIP xz yw))))
+        ==> EL j x <= EL j y /\
+            EL j y <= EL j z /\
+            max (EL j y - EL j x) (EL j z - EL j y) <= EL j w [second2]
+        proof
+          LENGTH xz = LENGTH yw /\ j < LENGTH xz [first3] by ASM_REWRITE_TAC [], part, part2, part3, part4, part5, part6, fact, hyp3, fold, fact2;
+          FST (FST (EL j xz,EL j yw)) <= FST (SND (EL j xz,EL j yw)) /\
+          FST (SND (EL j xz,EL j yw)) <= SND (FST (EL j xz,EL j yw)) /\
+          FST (SND (EL j xz,EL j yw)) - FST (FST (EL j xz,EL j yw)) <=
+          SND (SND (EL j xz,EL j yw)) /\
+          SND (FST (EL j xz,EL j yw)) - FST (SND (EL j xz,EL j yw)) <=
+          SND (SND (EL j xz,EL j yw))
+          ==> EL j x <= EL j y /\
+              EL j y <= EL j z /\
+              max (EL j y - EL j x) (EL j z - EL j y) <= EL j w [second3]
+          proof
+            LENGTH x = LENGTH z /\ j < LENGTH x [branch2] by ASM_REWRITE_TAC [], part, part2, part3, part4, part5, part6, fact, hyp3, fold, fact2;
+            LENGTH y = LENGTH w /\ j < LENGTH y [branch3] by ASM_REWRITE_TAC [], part, part2, part3, part4, part5, part6, fact, hyp3, fold, fact2;
+            FST (EL j x,EL j z) <= FST (EL j y,EL j w) /\
+            FST (EL j y,EL j w) <= SND (EL j x,EL j z) /\
+            FST (EL j y,EL j w) - FST (EL j x,EL j z) <= SND (EL j y,EL j w) /\
+            SND (EL j x,EL j z) - FST (EL j y,EL j w) <= SND (EL j y,EL j w)
+            ==> EL j x <= EL j y /\
+                EL j y <= EL j z /\
+                max (EL j y - EL j x) (EL j z - EL j y) <= EL j w [branch4] by (ASM_REWRITE_TAC [] THEN ARITH_TAC), part, part2, part3, part4, part5, part6, fact, hyp3, fold, fact2;
+            FST (EL j (ZIP x z)) <= FST (EL j (ZIP y w)) /\
+            FST (EL j (ZIP y w)) <= SND (EL j (ZIP x z)) /\
+            FST (EL j (ZIP y w)) - FST (EL j (ZIP x z)) <= SND (EL j (ZIP y w)) /\
+            SND (EL j (ZIP x z)) - FST (EL j (ZIP y w)) <= SND (EL j (ZIP y w))
+            ==> EL j x <= EL j y /\
+                EL j y <= EL j z /\
+                max (EL j y - EL j x) (EL j z - EL j y) <= EL j w [sufficient8] by REPEAT (Ssreflect.new_rewrite [] [] M_taylor.EL_ZIP), part, part2, part3, part4, part5, part6, fact, hyp3, fold, fact2, branch2, branch3, branch4;
+            FST (EL j (ZIP x z)) <= FST (EL j yw) /\
+            FST (EL j yw) <= SND (EL j (ZIP x z)) /\
+            FST (EL j yw) - FST (EL j (ZIP x z)) <= SND (EL j yw) /\
+            SND (EL j (ZIP x z)) - FST (EL j yw) <= SND (EL j yw)
+            ==> EL j x <= EL j y /\
+                EL j y <= EL j z /\
+                max (EL j y - EL j x) (EL j z - EL j y) <= EL j w [sufficient7] by EXPAND_TAC "yw", part, part2, part3, part4, part5, part6, fact, hyp3, fold, fact2, sufficient8;
+            FST (EL j xz) <= FST (EL j yw) /\
+            FST (EL j yw) <= SND (EL j xz) /\
+            FST (EL j yw) - FST (EL j xz) <= SND (EL j yw) /\
+            SND (EL j xz) - FST (EL j yw) <= SND (EL j yw)
+            ==> EL j x <= EL j y /\
+                EL j y <= EL j z /\
+                max (EL j y - EL j x) (EL j z - EL j y) <= EL j w [sufficient6] by EXPAND_TAC "xz", part, part2, part3, part4, part5, part6, fact, hyp3, fold, fact2, sufficient7;
+          qed by ASM_REWRITE_TAC [], part, part2, part3, part4, part5, part6, fact, hyp3, fold, fact2, sufficient6;
+          FST (FST (EL j (ZIP xz yw))) <= FST (SND (EL j (ZIP xz yw))) /\
+          FST (SND (EL j (ZIP xz yw))) <= SND (FST (EL j (ZIP xz yw))) /\
+          FST (SND (EL j (ZIP xz yw))) - FST (FST (EL j (ZIP xz yw))) <=
+          SND (SND (EL j (ZIP xz yw))) /\
+          SND (FST (EL j (ZIP xz yw))) - FST (SND (EL j (ZIP xz yw))) <=
+          SND (SND (EL j (ZIP xz yw)))
+          ==> EL j x <= EL j y /\
+              EL j y <= EL j z /\
+              max (EL j y - EL j x) (EL j z - EL j y) <= EL j w [sufficient5] by Ssreflect.rewrite [] [] M_taylor.EL_ZIP, part, part2, part3, part4, part5, part6, fact, hyp3, fold, fact2, first3, second3;
+        qed by ASM_REWRITE_TAC [], part, part2, part3, part4, part5, part6, fact, hyp3, fold, fact2, sufficient5;
+        (j < LENGTH (ZIP xz yw)
+         ==> FST (FST (EL j (ZIP xz yw))) <= FST (SND (EL j (ZIP xz yw))) /\
+             FST (SND (EL j (ZIP xz yw))) <= SND (FST (EL j (ZIP xz yw))) /\
+             FST (SND (EL j (ZIP xz yw))) - FST (FST (EL j (ZIP xz yw))) <=
+             SND (SND (EL j (ZIP xz yw))) /\
+             SND (FST (EL j (ZIP xz yw))) - FST (SND (EL j (ZIP xz yw))) <=
+             SND (SND (EL j (ZIP xz yw))))
+        ==> EL j x <= EL j y /\
+            EL j y <= EL j z /\
+            max (EL j y - EL j x) (EL j z - EL j y) <= EL j w [sufficient4] by Ssreflect.rewrite [] [] M_taylor.LENGTH_ZIP, part, part2, part3, part4, part5, part6, fact, hyp3, fold, fact2, first2, second2;
+        (j < LENGTH (ZIP xz yw)
+         ==> test_domain_xi (FST (EL j (ZIP xz yw))) (SND (EL j (ZIP xz yw))))
+        ==> EL j x <= EL j y /\
+            EL j y <= EL j z /\
+            max (EL j y - EL j x) (EL j z - EL j y) <= EL j w [sufficient3] by REWRITE_TAC [M_taylor.test_domain_xi], sufficient4;
+        EL j x <= EL j y /\
+        EL j y <= EL j z /\
+        max (EL j y - EL j x) (EL j z - EL j y) <= EL j w [result] by MATCH_MP_TAC, sufficient3, fact3;
+      qed by SUBS, definition, result;
+    qed by REPEAT (Ssreflect.new_rewrite [] [] M_taylor.VECTOR_COMPONENT), part, part2, part3, part4, part5, part6, fact, hyp2, hyp3, hyp3, hyp3, hyp3, hyp3, branch;
+  qed by ASM_REWRITE_TAC [Multivariate_taylor.m_cell_domain; GSYM ALL_EL], part, part2, part3, part4, part5, part6, fact, sufficient2;
+  ALL2 test_domain_xi xz yw
+  ==> (m_cell_domain :real^N#real^N->real^N->real^N->bool)
+      (vector x,vector z)
+      (vector y)
+      (vector w) [sufficient] by Ssreflect.rewrite [] [] M_taylor.ALL2_ALL_ZIP, part, part2, part3, part4, part5, part6, fact, first, second;
+qed by MATCH_MP_TAC, sufficient, part7;
+|miz}));;
 
 
 
@@ -238,9 +578,29 @@ let mk_m_domain_array =
     Array.init (max_dim + 1) (fun i -> if i < 1 then TRUTH else mk_m_domain i);;
 
 
-let TEST_DOMAIN_XI' = (EQT_INTRO o RULE o prove)(`xz = (x,z) /\ yw = (y,w) /\
-    x <= y /\ y <= z /\ y - x <= w1 /\ z - y <= w2 /\ w1 <= w /\ w2 <= w ==> test_domain_xi xz yw`,
-  SIMP_TAC[test_domain_xi] THEN REAL_ARITH_TAC);;
+let TEST_DOMAIN_XI' = (Miz3_inline.open_theorem 8 ~facts:["M_taylor.test_domain_xi",test_domain_xi] "@binding:Formal_ineqs/taylor/m_taylor.hl:220:4:M_taylor.TEST_DOMAIN_XI':0" {miz|parameter w2 w1 y w x z be real;
+parameter xz yw be real#real;
+z - y <= w2
+==> y - x <= w1
+==> y <= z
+==> x <= y
+==> w2 <= w
+==> w1 <= w
+==> yw = y,w
+==> xz = x,z
+==> (test_domain_xi xz yw <=> true)
+proof
+  xz = x,z /\
+  yw = y,w /\
+  x <= y /\
+  y <= z /\
+  y - x <= w1 /\
+  z - y <= w2 /\
+  w1 <= w /\
+  w2 <= w
+  ==> test_domain_xi xz yw [sufficient] by (SIMP_TAC [M_taylor.test_domain_xi] THEN REAL_ARITH_TAC);
+qed by MIZ3_HOL_POST_RULE 8 (EQT_INTRO o More_float.RULE), sufficient;
+|miz});;
 
 
 let eval_test_domain_xi pp test_domain_tm =
@@ -339,73 +699,177 @@ let get_dim = Num.int_of_num o dest_finty o hd o tl o snd o dest_type o type_of;
 (**********************)
 (* eval_m_taylor_poly *)
 
-let partial_pow = prove(`!i f n (y:real^N). lift o f differentiable at y ==>
+let partial_pow = Miz3_inline.prove(`!i f n (y:real^N). lift o f differentiable at y ==>
 			  partial i (\x. f x pow n) y = &n * f y pow (n - 1) * partial i f y`,
-  REPEAT STRIP_TAC THEN
-    SUBGOAL_THEN `(\x:real^N. f x pow n) = (\t. t pow n) o f` (fun th -> REWRITE_TAC[th]) THENL
-    [
-      ONCE_REWRITE_TAC[GSYM eq_ext] THEN REWRITE_TAC[o_THM];
-      ALL_TAC
-    ] THEN
-    new_rewrite [] [] partial_uni_compose THENL
-    [
-      ASM_REWRITE_TAC[] THEN
-	new_rewrite [] [] REAL_DIFFERENTIABLE_POW_ATREAL THEN REWRITE_TAC[REAL_DIFFERENTIABLE_ID];
-      ALL_TAC
-    ] THEN
-    new_rewrite [] [] derivative_pow THEN REWRITE_TAC[REAL_DIFFERENTIABLE_ID; derivative_x] THEN
-    REAL_ARITH_TAC);;
+  ("@binding:Formal_ineqs/taylor/m_taylor.hl:321:4:M_taylor.partial_pow:0", {miz|!i (f:real^N->real) n y. (lift o f differentiable at y
+==> partial i (\x. f x pow n) y = &n * f y pow (n - 1) * partial i f y)
+proof
+  let i be num;
+  let f be real^N->real;
+  let n be num;
+  let y be real^N;
+  assume lift o f differentiable at y [hyp];
+  (\x. f x pow n) = (\t. t pow n) o f [first] by (ONCE_REWRITE_TAC [GSYM Ssrfun.eq_ext] THEN REWRITE_TAC [o_THM]), hyp;
+  partial i ((\t. t pow n) o f) y = &n * f y pow (n - 1) * partial i f y [second]
+  proof
+    lift o f differentiable at y /\
+    (\t. t pow n) real_differentiable atreal (f y) [first2]
+    proof
+      (\t. t) real_differentiable atreal (f y) [sufficient2] by REWRITE_TAC [REAL_DIFFERENTIABLE_ID];
+      (\t. t pow n) real_differentiable atreal (f y) [sufficient] by Ssreflect.new_rewrite [] [] REAL_DIFFERENTIABLE_POW_ATREAL, hyp, sufficient2;
+    qed by ASM_REWRITE_TAC [], hyp, sufficient;
+    derivative (\t. t pow n) (f y) * partial i f y =
+    &n * f y pow (n - 1) * partial i f y [second2]
+    proof
+      (\t. t) real_differentiable atreal (f y) [first3] by REWRITE_TAC [REAL_DIFFERENTIABLE_ID; Taylor_interval.derivative_x];
+      (&n * f y pow (n - 1) * derivative (\t. t) (f y)) * partial i f y =
+      &n * f y pow (n - 1) * partial i f y [second3] by (REWRITE_TAC [REAL_DIFFERENTIABLE_ID; Taylor_interval.derivative_x] THEN REAL_ARITH_TAC), hyp;
+    qed by Ssreflect.new_rewrite [] [] Taylor_interval.derivative_pow, hyp, first3, second3;
+  qed by Ssreflect.new_rewrite [] [] Multivariate_taylor.partial_uni_compose, hyp, first2, second2;
+qed by SUBGOAL_THEN `(\x:real^N. f x pow n) = (\t. t pow n) o f`
+  (fun th -> REWRITE_TAC [th]), hyp, first, second;
+|miz}));;
 
 
-let nth_diff2_pow = prove(`!n y. nth_diff_strong 2 (\x. x pow n) y`,
-  REWRITE_TAC[nth_diff_strong2_eq] THEN REPEAT GEN_TAC THEN
-    EXISTS_TAC `(:real)` THEN REWRITE_TAC[REAL_OPEN_UNIV; IN_UNIV] THEN GEN_TAC THEN
-    new_rewrite [] [] REAL_DIFFERENTIABLE_POW_ATREAL THEN REWRITE_TAC[REAL_DIFFERENTIABLE_ID] THEN
-    MATCH_MP_TAC differentiable_local THEN
-    EXISTS_TAC `\x. &n * x pow (n - 1)` THEN EXISTS_TAC `(:real)` THEN
-    REWRITE_TAC[REAL_OPEN_UNIV; IN_UNIV] THEN
-    new_rewrite [] [] REAL_DIFFERENTIABLE_MUL_ATREAL THEN REWRITE_TAC[REAL_DIFFERENTIABLE_CONST] THENL
-    [
-      new_rewrite [] [] REAL_DIFFERENTIABLE_POW_ATREAL THEN REWRITE_TAC[REAL_DIFFERENTIABLE_ID];
-      ALL_TAC
-    ] THEN
-    GEN_TAC THEN new_rewrite [] [] derivative_pow THEN REWRITE_TAC[REAL_DIFFERENTIABLE_ID] THEN
-    REWRITE_TAC[derivative_x; REAL_MUL_RID]);;
+let nth_diff2_pow = Miz3_inline.prove(`!n y. nth_diff_strong 2 (\x. x pow n) y`,
+  ("@binding:Formal_ineqs/taylor/m_taylor.hl:339:4:M_taylor.nth_diff2_pow:0", {miz|forall n y. nth_diff_strong 2 (\x. x pow n) y
+proof
+  forall n y.
+      exists s.
+          real_open s /\
+          y IN s /\
+          (forall y.
+               y IN s
+               ==> (\x. x pow n) real_differentiable atreal y /\
+                   derivative (\x. x pow n) real_differentiable atreal y) [sufficient]
+  proof
+    let n be num;
+    let y be real;
+    take (:real);
+    forall y.
+        (\x. x pow n) real_differentiable atreal y /\
+        derivative (\x. x pow n) real_differentiable atreal y [sufficient2]
+    proof
+      let y be real;
+      (\x. x) real_differentiable atreal y [first] by REWRITE_TAC [REAL_DIFFERENTIABLE_ID];
+      true /\ derivative (\x. x pow n) real_differentiable atreal y [second]
+      proof
+        exists g s.
+            g real_differentiable atreal y /\
+            real_open s /\
+            y IN s /\
+            (forall y. y IN s ==> derivative (\x. x pow n) y = g y) [sufficient4]
+        proof
+          take \x. &n * x pow (n - 1);
+          take (:real);
+          (\x. &n) real_differentiable atreal y /\
+          (\x. x pow (n - 1)) real_differentiable atreal y [first2]
+          proof
+            (\x. x) real_differentiable atreal y [sufficient7] by REWRITE_TAC [REAL_DIFFERENTIABLE_ID];
+            (\x. x pow (n - 1)) real_differentiable atreal y [sufficient6] by Ssreflect.new_rewrite [] [] REAL_DIFFERENTIABLE_POW_ATREAL, sufficient7;
+          qed by REWRITE_TAC [REAL_DIFFERENTIABLE_CONST], sufficient6;
+          true /\ (forall y. derivative (\x. x pow n) y = &n * y pow (n - 1)) [second2]
+          proof
+            forall y. derivative (\x. x pow n) y = &n * y pow (n - 1) [sufficient8]
+            proof
+              let y be real;
+              (\x. x) real_differentiable atreal y [first3] by REWRITE_TAC [REAL_DIFFERENTIABLE_ID];
+              &n * y pow (n - 1) * derivative (\x. x) y = &n * y pow (n - 1) [second3] by REWRITE_TAC [Taylor_interval.derivative_x; REAL_MUL_RID];
+            qed by Ssreflect.new_rewrite [] [] Taylor_interval.derivative_pow, first3, second3;
+          qed by REWRITE_TAC [REAL_DIFFERENTIABLE_CONST], sufficient8;
+          (\x. &n * x pow (n - 1)) real_differentiable atreal y /\
+          (forall y. derivative (\x. x pow n) y = &n * y pow (n - 1)) [sufficient5] by Ssreflect.new_rewrite [] [] REAL_DIFFERENTIABLE_MUL_ATREAL, first2, second2;
+        qed by REWRITE_TAC [REAL_OPEN_UNIV; IN_UNIV], sufficient5;
+        derivative (\x. x pow n) real_differentiable atreal y [sufficient3] by MATCH_MP_TAC Taylor_interval.differentiable_local, sufficient4;
+      qed by REWRITE_TAC [REAL_DIFFERENTIABLE_ID], sufficient3;
+    qed by Ssreflect.new_rewrite [] [] REAL_DIFFERENTIABLE_POW_ATREAL, first, second;
+  qed by REWRITE_TAC [REAL_OPEN_UNIV; IN_UNIV], sufficient2;
+qed by REWRITE_TAC [Taylor_interval.nth_diff_strong2_eq], sufficient;
+|miz}));;
 
 
-let diff2c_pow = prove(`!f n (x:real^N). diff2c f x ==> diff2c (\x. f x pow n) x`,
-  REPEAT STRIP_TAC THEN
-    SUBGOAL_THEN `(\x:real^N. f x pow n) = (\t. t pow n) o f` (fun th -> REWRITE_TAC[th]) THENL
-    [
-      ONCE_REWRITE_TAC[GSYM eq_ext] THEN REWRITE_TAC[o_THM];
-      ALL_TAC
-    ] THEN
-    apply_tac diff2c_uni_compose THEN ASM_REWRITE_TAC[nth_diff2_pow] THEN
-    REWRITE_TAC[nth_derivative2] THEN
-    SUBGOAL_THEN `!n. derivative (\t. t pow n) = (\t. &n * t pow (n - 1))` ASSUME_TAC THENL
-    [
-      GEN_TAC THEN REWRITE_TAC[FUN_EQ_THM] THEN GEN_TAC THEN
-	new_rewrite [] [] derivative_pow THEN REWRITE_TAC[REAL_DIFFERENTIABLE_ID] THEN
-	REWRITE_TAC[derivative_x; REAL_MUL_RID];
-      ALL_TAC
-    ] THEN
-    ASM_REWRITE_TAC[] THEN
-    SUBGOAL_THEN `!n. derivative (\t. &n * t pow (n - 1)) = (\t. &n * derivative (\t. t pow (n - 1)) t)` ASSUME_TAC THENL
-    [
-      GEN_TAC THEN REWRITE_TAC[FUN_EQ_THM] THEN GEN_TAC THEN
-	new_rewrite [] [] derivative_scale THEN REWRITE_TAC[] THEN
-	MATCH_MP_TAC REAL_DIFFERENTIABLE_POW_ATREAL THEN REWRITE_TAC[REAL_DIFFERENTIABLE_ID];
-      ALL_TAC
-    ] THEN
-    ASM_REWRITE_TAC[] THEN
-    REPEAT (MATCH_MP_TAC REAL_CONTINUOUS_LMUL) THEN
-    MATCH_MP_TAC REAL_CONTINUOUS_POW THEN
-    REWRITE_TAC[REAL_CONTINUOUS_AT_ID]);;
+let diff2c_pow = Miz3_inline.prove ~facts:["M_taylor.nth_diff2_pow",nth_diff2_pow](`!f n (x:real^N). diff2c f x ==> diff2c (\x. f x pow n) x`,
+  ("@binding:Formal_ineqs/taylor/m_taylor.hl:355:4:M_taylor.diff2c_pow:0", {miz|!(f:real^N->real) n x. (diff2c f x ==> diff2c (\x. f x pow n) x)
+proof
+  let f be real^N->real;
+  let n be num;
+  let x be real^N;
+  assume diff2c f x [hyp];
+  (\x. f x pow n) = (\t. t pow n) o f [first] by (ONCE_REWRITE_TAC [GSYM Ssrfun.eq_ext] THEN REWRITE_TAC [o_THM]), hyp;
+  diff2c ((\t. t pow n) o f) x [second]
+  proof
+    forall n. derivative (\t. t pow n) = (\t. &n * t pow (n - 1)) [fact]
+    proof
+      let n be num;
+      now [sufficient12]
+        let x' be real;
+        thus derivative (\t. t pow n) x' = &n * x' pow (n - 1)
+        proof
+          (\t. t) real_differentiable atreal x' [first3] by REWRITE_TAC [REAL_DIFFERENTIABLE_ID];
+          &n * x' pow (n - 1) * derivative (\t. t) x' = &n * x' pow (n - 1) [second3] by REWRITE_TAC [Taylor_interval.derivative_x; REAL_MUL_RID];
+        qed by Ssreflect.new_rewrite [] [] Taylor_interval.derivative_pow, hyp, first3, second3;
+      end;
+      forall x. derivative (\t. t pow n) x = &n * x pow (n - 1) [sufficient11] by GEN_TAC, hyp, sufficient12;
+    qed by REWRITE_TAC [FUN_EQ_THM], sufficient11;
+    forall n.
+        derivative (\t. &n * t pow (n - 1)) =
+        (\t. &n * derivative (\t. t pow (n - 1)) t) [fact2]
+    proof
+      let n be num;
+      now [sufficient9]
+        let x' be real;
+        thus derivative (\t. &n * t pow (n - 1)) x' =
+        &n * derivative (\t. t pow (n - 1)) x'
+        proof
+          (\t. t pow (n - 1)) real_differentiable atreal x' [first2]
+          proof
+            (\t. t) real_differentiable atreal x' [sufficient10] by REWRITE_TAC [REAL_DIFFERENTIABLE_ID];
+          qed by MATCH_MP_TAC REAL_DIFFERENTIABLE_POW_ATREAL, sufficient10;
+          &n * derivative (\t. t pow (n - 1)) x' =
+          &n * derivative (\t. t pow (n - 1)) x' [second2] by REWRITE_TAC [];
+        qed by Ssreflect.new_rewrite [] [] Taylor_interval.derivative_scale, hyp, fact, first2, second2;
+      end;
+      forall x.
+          derivative (\t. &n * t pow (n - 1)) x =
+          &n * derivative (\t. t pow (n - 1)) x [sufficient8] by GEN_TAC, hyp, fact, sufficient9;
+    qed by REWRITE_TAC [FUN_EQ_THM], sufficient8;
+    (\t. t) real_continuous atreal (f x) [sufficient7] by REWRITE_TAC [REAL_CONTINUOUS_AT_ID];
+    (\t. t pow (n - 1 - 1)) real_continuous atreal (f x) [sufficient6] by MATCH_MP_TAC REAL_CONTINUOUS_POW, sufficient7;
+    (\t. &n * &(n - 1) * t pow (n - 1 - 1)) real_continuous atreal (f x) [sufficient5] by REPEAT (MATCH_MP_TAC REAL_CONTINUOUS_LMUL), hyp, fact, fact2, sufficient6;
+    derivative (\t. &n * t pow (n - 1)) real_continuous atreal (f x) [sufficient4] by ASM_REWRITE_TAC [], hyp, fact, fact2, sufficient5;
+    derivative (derivative (\t. t pow n)) real_continuous atreal (f x) [sufficient3] by ASM_REWRITE_TAC [], hyp, fact, sufficient4;
+    nth_derivative 2 (\t. t pow n) real_continuous atreal (f x) [sufficient2] by REWRITE_TAC [Taylor_interval.nth_derivative2], sufficient3;
+    (diff2c f x /\ nth_diff_strong 2 (\t. t pow n) (f x)) /\
+    nth_derivative 2 (\t. t pow n) real_continuous atreal (f x) [sufficient] by ASM_REWRITE_TAC [M_taylor.nth_diff2_pow], hyp, sufficient2;
+  qed by Ssreflect.apply_tac Multivariate_taylor.diff2c_uni_compose, hyp, sufficient;
+qed by SUBGOAL_THEN `(\x:real^N. f x pow n) = (\t. t pow n) o f`
+  (fun th -> REWRITE_TAC [th]), hyp, first, second;
+|miz}));;
 
 
-let diff2c_domain_pow = prove(`!f n domain. diff2c_domain domain f ==> 
+let diff2c_domain_pow = Miz3_inline.prove ~facts:["M_taylor.diff2c_pow",diff2c_pow](`!f n domain. diff2c_domain domain f ==> 
 			       diff2c_domain domain (\x. f x pow n)`,
-  REWRITE_TAC[diff2c_domain] THEN REPEAT STRIP_TAC THEN ASM_SIMP_TAC[diff2c_pow]);;
+  ("@binding:Formal_ineqs/taylor/m_taylor.hl:385:4:M_taylor.diff2c_domain_pow:0", {miz|!(f:real^?1996300->real) n domain. (diff2c_domain domain f ==> diff2c_domain domain (\x. f x pow n))
+proof
+  forall f n domain.
+      (forall (x :real^?1996300).
+           (x :real^?1996300) IN interval [domain]
+           ==> diff2c f (x :real^?1996300))
+      ==> (forall (x :real^?1996300).
+               (x :real^?1996300) IN interval [domain]
+               ==> diff2c
+                   (\(x :real^?1996300). f (x :real^?1996300) pow n)
+                   (x :real^?1996300)) [sufficient]
+  proof
+    let f be real^?1996300->real;
+    let n be num;
+    let domain be real^?1996300#real^?1996300;
+    assume forall x. x IN interval [domain] ==> diff2c f x [hyp];
+    let x be real^?1996300;
+    assume (x IN interval [domain]) [hyp2];
+  qed by ASM_SIMP_TAC [M_taylor.diff2c_pow], hyp, hyp2;
+qed by REWRITE_TAC [Multivariate_taylor.diff2c_domain], sufficient;
+|miz}));;
 
 
 let diff2c_domain_tm = `diff2c_domain domain`;;
@@ -547,7 +1011,9 @@ let eval_diff2_poly diff2_domain_th =
 (*****************************)
 (* m_lin_approx *)
 
-let CONST_INTERVAL' = RULE CONST_INTERVAL;;
+let CONST_INTERVAL' = (Miz3_inline.theorem "@binding:Formal_ineqs/taylor/m_taylor.hl:529:4:M_taylor.CONST_INTERVAL':0" {miz|parameter x be real;
+interval_arith x (x,x) by More_float.RULE Interval_arith.CONST_INTERVAL;
+|miz});;
 
 let dest_lin_approx approx_tm =
   let lhs, df_bounds = dest_comb approx_tm in
@@ -860,80 +1326,398 @@ let mk_eval_function pp0 expr_tm = mk_eval_function_eq pp0 (REFL expr_tm);;
 (* m_taylor_error *)
 
 (* Sum of the list elements *)
-let ITLIST2_EQ_SUM = prove(`!(f:A->B->real) l1 l2. LENGTH l1 <= LENGTH l2 ==>
+let ITLIST2_EQ_SUM = Miz3_inline.prove(`!(f:A->B->real) l1 l2. LENGTH l1 <= LENGTH l2 ==>
 			       ITLIST2 (\x y z. f x y + z) l1 l2 (&0) =
 			       sum (1..(LENGTH l1)) (\i. f (EL (i - 1) l1) (EL (i - 1) l2))`,
-   GEN_TAC THEN
-     LIST_INDUCT_TAC THEN LIST_INDUCT_TAC THEN REWRITE_TAC[LENGTH; ITLIST2_DEF] THEN TRY ARITH_TAC THENL
-     [
-       REWRITE_TAC[SUM_CLAUSES_NUMSEG; ARITH];
-       REWRITE_TAC[SUM_CLAUSES_NUMSEG; ARITH];
-       ALL_TAC
-     ] THEN
-     REWRITE_TAC[leqSS] THEN DISCH_TAC THEN
-     FIRST_X_ASSUM (MP_TAC o SPEC `t':(B)list`) THEN ASM_REWRITE_TAC[] THEN
-     DISCH_THEN (fun th -> REWRITE_TAC[TL; th]) THEN
-     REWRITE_TAC[GSYM add1n] THEN
-     new_rewrite [] [] SUM_ADD_SPLIT THEN REWRITE_TAC[ARITH] THEN
-     REWRITE_TAC[TWO; add1n; SUM_SING_NUMSEG; subnn; EL; HD] THEN
-     REWRITE_TAC[GSYM addn1; SUM_OFFSET; REAL_EQ_ADD_LCANCEL] THEN
-     MATCH_MP_TAC SUM_EQ THEN move ["i"] THEN REWRITE_TAC[IN_NUMSEG] THEN DISCH_TAC THEN
-     ASM_SIMP_TAC[ARITH_RULE `1 <= i ==> (i + 1) - 1 = SUC (i - 1)`; EL; TL]);;
+   ("@binding:Formal_ineqs/taylor/m_taylor.hl:842:4:M_taylor.ITLIST2_EQ_SUM:0", {miz|!(f:A->B->real) l1 l2. (LENGTH l1 <= LENGTH l2
+==> ITLIST2 (\x y z. f x y + z) l1 l2 (&0) =
+    sum (1..LENGTH l1) (\i. f (EL (i - 1) l1) (EL (i - 1) l2)))
+proof
+  let f be A->B->real;
+  forall l2.
+      LENGTH ([] :(A)list) <= LENGTH l2
+      ==> ITLIST2 (\x y z. f x y + z) ([] :(A)list) l2 (&0) =
+          sum (1..LENGTH ([] :(A)list))
+          (\i. f (EL (i - 1) ([] :(A)list)) (EL (i - 1) l2)) [base]
+  proof
+    LENGTH ([] :(A)list) <= LENGTH ([] :(B)list)
+    ==> ITLIST2 (\x y z. f x y + z) ([] :(A)list) ([] :(B)list) (&0) =
+        sum (1..LENGTH ([] :(A)list))
+        (\i. f (EL (i - 1) ([] :(A)list)) (EL (i - 1) ([] :(B)list))) [base2]
+    proof
+      0 <= 0 ==> &0 = sum (1..0) (\i. f (EL (i - 1) []) (EL (i - 1) [])) [sufficient] by REWRITE_TAC [SUM_CLAUSES_NUMSEG; ARITH];
+    qed by REWRITE_TAC [LENGTH; ITLIST2_DEF], sufficient;
+    now [step]
+      let h be B;
+      let t be (B)list;
+      thus LENGTH ([] :(A)list) <= LENGTH (CONS h t)
+      ==> ITLIST2 (\x y z. f x y + z) ([] :(A)list) (CONS h t) (&0) =
+          sum (1..LENGTH ([] :(A)list))
+          (\i. f (EL (i - 1) ([] :(A)list)) (EL (i - 1) (CONS h t)))
+      proof
+        0 <= SUC (LENGTH t)
+        ==> &0 = sum (1..0) (\i. f (EL (i - 1) []) (EL (i - 1) (CONS h t))) [sufficient2] by REWRITE_TAC [SUM_CLAUSES_NUMSEG; ARITH];
+      qed by REWRITE_TAC [LENGTH; ITLIST2_DEF], sufficient2;
+    end;
+  qed by LIST_INDUCT_TAC, base2, step;
+  now [step2]
+    let h be A;
+    let t be (A)list;
+    assume forall l2.
+        LENGTH t <= LENGTH l2
+        ==> ITLIST2 (\x y z. f x y + z) t l2 (&0) =
+            sum (1..LENGTH t) (\i. f (EL (i - 1) t) (EL (i - 1) l2)) [hyp2];
+    thus forall l2.
+        LENGTH (CONS h t) <= LENGTH l2
+        ==> ITLIST2 (\x y z. f x y + z) (CONS h t) l2 (&0) =
+            sum (1..LENGTH (CONS h t))
+            (\i. f (EL (i - 1) (CONS h t)) (EL (i - 1) l2))
+    proof
+      LENGTH (CONS h t) <= LENGTH ([] :(B)list)
+      ==> ITLIST2 (\x y z. f x y + z) (CONS h t) ([] :(B)list) (&0) =
+          sum (1..LENGTH (CONS h t))
+          (\i. f (EL (i - 1) (CONS h t)) (EL (i - 1) ([] :(B)list))) [base3] by (REWRITE_TAC [LENGTH; ITLIST2_DEF] THEN TRY ARITH_TAC), hyp2;
+      now [step3]
+        let h' be B;
+        let t' be (B)list;
+        assume LENGTH (CONS h t) <= LENGTH t'
+        ==> ITLIST2 (\x y z. f x y + z) (CONS h t) t' (&0) =
+            sum (1..LENGTH (CONS h t))
+            (\i. f (EL (i - 1) (CONS h t)) (EL (i - 1) t')) [hyp3];
+        thus LENGTH (CONS h t) <= LENGTH (CONS h' t')
+        ==> ITLIST2 (\x y z. f x y + z) (CONS h t) (CONS h' t') (&0) =
+            sum (1..LENGTH (CONS h t))
+            (\i. f (EL (i - 1) (CONS h t)) (EL (i - 1) (CONS h' t')))
+        proof
+          LENGTH t <= LENGTH t'
+          ==> f h (HD (CONS h' t')) +
+              ITLIST2 (\x y z. f x y + z) t (TL (CONS h' t')) (&0) =
+              sum (1..SUC (LENGTH t))
+              (\i. f (EL (i - 1) (CONS h t)) (EL (i - 1) (CONS h' t'))) [sufficient4]
+          proof
+            assume LENGTH t <= LENGTH t' [hyp4];
+            LENGTH t <= LENGTH t'
+            ==> ITLIST2 (\x y z. f x y + z) t t' (&0) =
+                sum (1..LENGTH t) (\i. f (EL (i - 1) t) (EL (i - 1) t')) [fact] by SPEC `t':(B)list`, hyp2;
+            1 <= 1 + 1 [first] by REWRITE_TAC [ARITH];
+            f h (HD (CONS h' t')) +
+            sum (1..LENGTH t) (\i. f (EL (i - 1) t) (EL (i - 1) t')) =
+            sum (1..1) (\i. f (EL (i - 1) (CONS h t)) (EL (i - 1) (CONS h' t'))) +
+            sum (1 + 1..1 + LENGTH t)
+            (\i. f (EL (i - 1) (CONS h t)) (EL (i - 1) (CONS h' t'))) [second]
+            proof
+              now [sufficient13]
+                let i be num;
+                thus i IN 1..LENGTH t
+                ==> (\i. f (EL (i - 1) t) (EL (i - 1) t')) i =
+                    (\i.
+                         f (EL ((i + 1) - 1) (CONS h t))
+                         (EL ((i + 1) - 1) (CONS h' t')))
+                    i
+                proof
+                  1 <= i /\ i <= LENGTH t
+                  ==> f (EL (i - 1) t) (EL (i - 1) t') =
+                      f (EL ((i + 1) - 1) (CONS h t)) (EL ((i + 1) - 1) (CONS h' t')) [sufficient14]
+                  proof
+                    assume 1 <= i /\ i <= LENGTH t [hyp5];
+                  qed by ASM_SIMP_TAC
+                    [ARITH_RULE `1 <= i ==> (i + 1) - 1 = SUC (i - 1)`; EL; TL], hyp5;
+                qed by REWRITE_TAC [IN_NUMSEG], sufficient14;
+              end;
+              forall x.
+                  x IN 1..LENGTH t
+                  ==> (\i. f (EL (i - 1) t) (EL (i - 1) t')) x =
+                      (\i.
+                           f (EL ((i + 1) - 1) (CONS h t))
+                           (EL ((i + 1) - 1) (CONS h' t')))
+                      x [sufficient12] by Ssreflect.move ["i"], hyp3, hyp4, sufficient13;
+              sum (1..LENGTH t) (\i. f (EL (i - 1) t) (EL (i - 1) t')) =
+              sum (1..LENGTH t)
+              (\i. f (EL ((i + 1) - 1) (CONS h t)) (EL ((i + 1) - 1) (CONS h' t'))) [sufficient11] by MATCH_MP_TAC SUM_EQ, sufficient12;
+              f h h' + sum (1..LENGTH t) (\i. f (EL (i - 1) t) (EL (i - 1) t')) =
+              f h h' +
+              sum (SUC 1..SUC (LENGTH t))
+              (\i. f (EL (i - 1) (CONS h t)) (EL (i - 1) (CONS h' t'))) [sufficient10] by REWRITE_TAC [GSYM Ssrnat.addn1; SUM_OFFSET; REAL_EQ_ADD_LCANCEL], sufficient11;
+              f h (HD (CONS h' t')) +
+              sum (1..LENGTH t) (\i. f (EL (i - 1) t) (EL (i - 1) t')) =
+              sum (1..1) (\i. f (EL (i - 1) (CONS h t)) (EL (i - 1) (CONS h' t'))) +
+              sum (2..1 + LENGTH t)
+              (\i. f (EL (i - 1) (CONS h t)) (EL (i - 1) (CONS h' t'))) [sufficient9] by REWRITE_TAC [TWO; Ssrnat.add1n; SUM_SING_NUMSEG; Ssrnat.subnn; EL; HD], sufficient10;
+            qed by REWRITE_TAC [ARITH], sufficient9;
+            f h (HD (CONS h' t')) +
+            sum (1..LENGTH t) (\i. f (EL (i - 1) t) (EL (i - 1) t')) =
+            sum (1..1 + LENGTH t)
+            (\i. f (EL (i - 1) (CONS h t)) (EL (i - 1) (CONS h' t'))) [sufficient8] by Ssreflect.new_rewrite [] [] SUM_ADD_SPLIT, hyp3, hyp4, first, second;
+            f h (HD (CONS h' t')) +
+            sum (1..LENGTH t) (\i. f (EL (i - 1) t) (EL (i - 1) t')) =
+            sum (1..SUC (LENGTH t))
+            (\i. f (EL (i - 1) (CONS h t)) (EL (i - 1) (CONS h' t'))) [sufficient7] by REWRITE_TAC [GSYM Ssrnat.add1n], sufficient8;
+            ITLIST2 (\x y z. f x y + z) t t' (&0) =
+            sum (1..LENGTH t) (\i. f (EL (i - 1) t) (EL (i - 1) t'))
+            ==> f h (HD (CONS h' t')) +
+                ITLIST2 (\x y z. f x y + z) t (TL (CONS h' t')) (&0) =
+                sum (1..SUC (LENGTH t))
+                (\i. f (EL (i - 1) (CONS h t)) (EL (i - 1) (CONS h' t'))) [sufficient6] by DISCH_THEN (fun th -> REWRITE_TAC [TL; th]), hyp3, hyp4, sufficient7;
+            (LENGTH t <= LENGTH t'
+             ==> ITLIST2 (\x y z. f x y + z) t t' (&0) =
+                 sum (1..LENGTH t) (\i. f (EL (i - 1) t) (EL (i - 1) t')))
+            ==> f h (HD (CONS h' t')) +
+                ITLIST2 (\x y z. f x y + z) t (TL (CONS h' t')) (&0) =
+                sum (1..SUC (LENGTH t))
+                (\i. f (EL (i - 1) (CONS h t)) (EL (i - 1) (CONS h' t'))) [sufficient5] by ASM_REWRITE_TAC [], hyp3, hyp4, sufficient6;
+          qed by MATCH_MP_TAC, sufficient5, fact;
+          SUC (LENGTH t) <= SUC (LENGTH t')
+          ==> f h (HD (CONS h' t')) +
+              ITLIST2 (\x y z. f x y + z) t (TL (CONS h' t')) (&0) =
+              sum (1..SUC (LENGTH t))
+              (\i. f (EL (i - 1) (CONS h t)) (EL (i - 1) (CONS h' t'))) [sufficient3] by REWRITE_TAC [Ssrnat.leqSS], sufficient4;
+        qed by REWRITE_TAC [LENGTH; ITLIST2_DEF], sufficient3;
+      end;
+    qed by LIST_INDUCT_TAC, base3, step3;
+  end;
+qed by LIST_INDUCT_TAC, base, step2;
+|miz}));;
 
 
-let interval_arith_abs_le = prove(`!x int y. interval_arith x int ==> iabs int <= y ==> abs x <= y`,
-   GEN_TAC THEN case THEN REWRITE_TAC[interval_arith; IABS'] THEN REAL_ARITH_TAC);;
+let interval_arith_abs_le = Miz3_inline.prove(`!x int y. interval_arith x int ==> iabs int <= y ==> abs x <= y`,
+   ("@binding:Formal_ineqs/taylor/m_taylor.hl:863:4:M_taylor.interval_arith_abs_le:0", {miz|forall x int y. interval_arith x int ==> iabs int <= y ==> abs x <= y
+proof
+  let x be real;
+  forall x' y y'.
+      interval_arith x (x',y) ==> iabs (x',y) <= y' ==> abs x <= y' [sufficient] by (REWRITE_TAC [Interval_arith.interval_arith; More_float.IABS'] THEN REAL_ARITH_TAC);
+qed by exec_tactic "Ssreflect.case", sufficient;
+|miz}));;
 
 
-let ALL_N_ALL2 = prove(`!P (l:(A)list) i0.
+let ALL_N_ALL2 = Miz3_inline.prove(`!P (l:(A)list) i0.
 			 (all_n i0 l P <=> if l = [] then T else ALL2 P (l_seq i0 ((i0 + LENGTH l) - 1)) l)`,
-  GEN_TAC THEN LIST_INDUCT_TAC THEN GEN_TAC THEN REWRITE_TAC[all_n; NOT_CONS_NIL] THEN
-    new_rewrite [] [] L_SEQ_CONS THEN REWRITE_TAC[LENGTH; ALL2] THEN TRY ARITH_TAC THEN
-    FIRST_X_ASSUM (new_rewrite [] []) THEN TRY ARITH_TAC THEN
-    REWRITE_TAC[addSn; addnS; addn1] THEN
-    SPEC_TAC (`t:(A)list`, `t:(A)list`) THEN case THEN SIMP_TAC[NOT_CONS_NIL] THEN
-    REWRITE_TAC[LENGTH; addn0] THEN
-    MP_TAC (SPECL [`SUC i0`; `SUC i0 - 1`] L_SEQ_NIL) THEN
-    REWRITE_TAC[ARITH_RULE `SUC i0 - 1 < SUC i0`] THEN DISCH_THEN (fun th -> REWRITE_TAC[th; ALL2]));;
+  ("@binding:Formal_ineqs/taylor/m_taylor.hl:867:4:M_taylor.ALL_N_ALL2:0", {miz|!(P:num->A->bool) l i0. (all_n i0 l P <=>
+(if l = [] then true else ALL2 P (l_seq i0 ((i0 + LENGTH l) - 1)) l))
+proof
+  let P be num->A->bool;
+  forall i0.
+      all_n i0 ([] :(A)list) P <=>
+      (if ([] :(A)list) = ([] :(A)list)
+       then true
+       else ALL2 P (l_seq i0 ((i0 + LENGTH ([] :(A)list)) - 1))
+            ([] :(A)list)) [base]
+  proof
+    let i0 be num;
+  qed by REWRITE_TAC [Multivariate_taylor.all_n; NOT_CONS_NIL];
+  now [step]
+    let h be A;
+    let t be (A)list;
+    assume forall i0.
+        all_n i0 t P <=>
+        (if t = [] then true else ALL2 P (l_seq i0 ((i0 + LENGTH t) - 1)) t) [hyp];
+    thus forall i0.
+        all_n i0 (CONS h t) P <=>
+        (if CONS h t = []
+         then true
+         else ALL2 P (l_seq i0 ((i0 + LENGTH (CONS h t)) - 1)) (CONS h t))
+    proof
+      let i0 be num;
+      i0 <= (i0 + LENGTH (CONS h t)) - 1 [first]
+      proof
+        i0 <= (i0 + SUC (LENGTH t)) - 1 [sufficient2] by TRY ARITH_TAC, hyp;
+      qed by REWRITE_TAC [LENGTH; ALL2], sufficient2;
+      P i0 h /\ all_n (SUC i0) t P <=>
+      ALL2 P (CONS i0 (l_seq (i0 + 1) ((i0 + LENGTH (CONS h t)) - 1)))
+      (CONS h t) [second]
+      proof
+        P i0 h /\
+        (if ([] :(A)list) = ([] :(A)list)
+         then true
+         else ALL2 P (l_seq (SUC i0) (SUC (i0 + LENGTH ([] :(A)list)) - 1))
+              ([] :(A)list)) <=>
+        P i0 h /\
+        ALL2 P (l_seq (SUC i0) (SUC (i0 + LENGTH ([] :(A)list)) - 1))
+        ([] :(A)list) [first2]
+        proof
+          (l_seq (SUC i0) (SUC i0 - 1) = [] <=> SUC i0 - 1 < SUC i0)
+          ==> (P i0 h <=> P i0 h /\ ALL2 P (l_seq (SUC i0) (SUC i0 - 1)) []) [sufficient9] by (REWRITE_TAC [ARITH_RULE `SUC i0 - 1 < SUC i0`] THEN DISCH_THEN (fun th -> REWRITE_TAC [th; ALL2]));
+          (P i0 h <=> P i0 h /\ ALL2 P (l_seq (SUC i0) (SUC i0 - 1)) []) [sufficient8] by MP_TAC
+            (SPECL [`SUC i0`; `SUC i0 - 1`] More_list.L_SEQ_NIL), sufficient9;
+          P i0 h <=>
+          P i0 h /\
+          ALL2 P (l_seq (SUC i0) (SUC (i0 + LENGTH ([] :(A)list)) - 1))
+          ([] :(A)list) [sufficient7] by REWRITE_TAC [LENGTH; Ssrnat.addn0], sufficient8;
+        qed by SIMP_TAC [NOT_CONS_NIL], sufficient7;
+        forall h' t.
+            P i0 h /\
+            (if CONS h' t = []
+             then true
+             else ALL2 P (l_seq (SUC i0) (SUC (i0 + LENGTH (CONS h' t)) - 1))
+                  (CONS h' t)) <=>
+            P i0 h /\
+            ALL2 P (l_seq (SUC i0) (SUC (i0 + LENGTH (CONS h' t)) - 1))
+            (CONS h' t) [second2] by SIMP_TAC [NOT_CONS_NIL];
+        forall t.
+            P i0 h /\
+            (if t = []
+             then true
+             else ALL2 P (l_seq (SUC i0) (SUC (i0 + LENGTH t) - 1)) t) <=>
+            P i0 h /\ ALL2 P (l_seq (SUC i0) (SUC (i0 + LENGTH t) - 1)) t [sufficient6] by exec_tactic "Ssreflect.case", first2, second2;
+        P i0 h /\
+        (if t = []
+         then true
+         else ALL2 P (l_seq (SUC i0) (SUC (i0 + LENGTH t) - 1)) t) <=>
+        P i0 h /\ ALL2 P (l_seq (SUC i0) (SUC (i0 + LENGTH t) - 1)) t [sufficient5] by SPEC_TAC (`t:(A)list`, `t:(A)list`), sufficient6;
+        P i0 h /\
+        (if t = []
+         then true
+         else ALL2 P (l_seq (SUC i0) ((SUC i0 + LENGTH t) - 1)) t) <=>
+        P i0 h /\ ALL2 P (l_seq (i0 + 1) ((i0 + SUC (LENGTH t)) - 1)) t [sufficient4] by REWRITE_TAC [Ssrnat.addSn; Ssrnat.addnS; Ssrnat.addn1], sufficient5;
+        P i0 h /\ all_n (SUC i0) t P <=>
+        P i0 h /\ ALL2 P (l_seq (i0 + 1) ((i0 + SUC (LENGTH t)) - 1)) t [sufficient3] by FIRST_X_ASSUM (Ssreflect.new_rewrite [] []), hyp, sufficient4;
+      qed by REWRITE_TAC [LENGTH; ALL2], sufficient3;
+      P i0 h /\ all_n (SUC i0) t P <=>
+      ALL2 P (l_seq i0 ((i0 + LENGTH (CONS h t)) - 1)) (CONS h t) [sufficient] by Ssreflect.new_rewrite [] [] More_list.L_SEQ_CONS, hyp, first, second;
+    qed by REWRITE_TAC [Multivariate_taylor.all_n; NOT_CONS_NIL], sufficient;
+  end;
+qed by LIST_INDUCT_TAC, base, step;
+|miz}));;
     
 
-let ALL_N_EL = prove(`!P (l:(A)list) i0. all_n i0 l P <=> (!i. i < LENGTH l ==> P (i0 + i) (EL i l))`,
-   REPEAT GEN_TAC THEN REWRITE_TAC[ALL_N_ALL2] THEN
-     SPEC_TAC (`l:(A)list`, `l:(A)list`) THEN case THEN SIMP_TAC[NOT_CONS_NIL; LENGTH; ltn0] THEN
-     REPEAT GEN_TAC THEN
-     new_rewrite [] [] ALL2_ALL_ZIP THENL
-     [
-       REWRITE_TAC[LENGTH_L_SEQ; LENGTH] THEN ARITH_TAC;
-       ALL_TAC
-     ] THEN
-     REWRITE_TAC[GSYM ALL_EL] THEN
-     new_rewrite [] [] LENGTH_ZIP THENL
-     [
-       REWRITE_TAC[LENGTH_L_SEQ; LENGTH] THEN ARITH_TAC;
-       ALL_TAC
-     ] THEN
-     REWRITE_TAC[LENGTH_L_SEQ; ARITH_RULE `((i0 + SUC a) - 1 + 1) - i0 = SUC a`] THEN
-     EQ_TAC THEN REPEAT STRIP_TAC THENL
-     [
-       FIRST_X_ASSUM (MP_TAC o SPEC `i:num`) THEN ASM_REWRITE_TAC[] THEN
-	 new_rewrite [] [] EL_ZIP THENL
-	 [
-	   REWRITE_TAC[LENGTH_L_SEQ; LENGTH] THEN ASM_ARITH_TAC;
-	   ALL_TAC
-	 ] THEN
-	 REWRITE_TAC[] THEN new_rewrite [] [] EL_L_SEQ THEN ASM_ARITH_TAC;
-       ALL_TAC
-     ] THEN
-     new_rewrite [] [] EL_ZIP THENL
-     [
-       REWRITE_TAC[LENGTH_L_SEQ; LENGTH] THEN ASM_ARITH_TAC;
-       ALL_TAC
-     ] THEN
-     REWRITE_TAC[] THEN new_rewrite [] [] EL_L_SEQ THEN TRY ASM_ARITH_TAC THEN
-     FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[]);;
+let ALL_N_EL = Miz3_inline.prove ~facts:["M_taylor.ALL2_ALL_ZIP",ALL2_ALL_ZIP; "M_taylor.ALL_N_ALL2",ALL_N_ALL2; "M_taylor.EL_ZIP",EL_ZIP; "M_taylor.LENGTH_ZIP",LENGTH_ZIP](`!P (l:(A)list) i0. all_n i0 l P <=> (!i. i < LENGTH l ==> P (i0 + i) (EL i l))`,
+   ("@binding:Formal_ineqs/taylor/m_taylor.hl:879:4:M_taylor.ALL_N_EL:0", {miz|!(P:num->A->bool) l i0. (all_n i0 l P <=> (forall i. i < LENGTH l ==> P (i0 + i) (EL i l)))
+proof
+  let P be num->A->bool;
+  let l be (A)list;
+  let i0 be num;
+  (if ([] :(A)list) = ([] :(A)list)
+   then true
+   else ALL2 P (l_seq i0 ((i0 + LENGTH ([] :(A)list)) - 1)) ([] :(A)list)) <=>
+  (forall i.
+       i < LENGTH ([] :(A)list) ==> P (i0 + i) (EL i ([] :(A)list))) [first] by SIMP_TAC [NOT_CONS_NIL; LENGTH; Ssrnat.ltn0];
+  forall h t.
+      (if CONS h t = []
+       then true
+       else ALL2 P (l_seq i0 ((i0 + LENGTH (CONS h t)) - 1)) (CONS h t)) <=>
+      (forall i. i < LENGTH (CONS h t) ==> P (i0 + i) (EL i (CONS h t))) [second]
+  proof
+    forall h t.
+        ALL2 P (l_seq i0 ((i0 + SUC (LENGTH t)) - 1)) (CONS h t) <=>
+        (forall i. i < SUC (LENGTH t) ==> P (i0 + i) (EL i (CONS h t))) [sufficient3]
+    proof
+      let h be A;
+      let t be (A)list;
+      LENGTH (l_seq i0 ((i0 + SUC (LENGTH t)) - 1)) = LENGTH (CONS h t) [first2]
+      proof
+        ((i0 + SUC (LENGTH t)) - 1 + 1) - i0 = SUC (LENGTH t) [sufficient4] by ARITH_TAC;
+      qed by REWRITE_TAC [More_list.LENGTH_L_SEQ; LENGTH], sufficient4;
+      ALL (\p. P (FST p) (SND p))
+      (ZIP (l_seq i0 ((i0 + SUC (LENGTH t)) - 1)) (CONS h t)) <=>
+      (forall i. i < SUC (LENGTH t) ==> P (i0 + i) (EL i (CONS h t))) [second2]
+      proof
+        LENGTH (l_seq i0 ((i0 + SUC (LENGTH t)) - 1)) = LENGTH (CONS h t) [first3]
+        proof
+          ((i0 + SUC (LENGTH t)) - 1 + 1) - i0 = SUC (LENGTH t) [sufficient6] by ARITH_TAC;
+        qed by REWRITE_TAC [More_list.LENGTH_L_SEQ; LENGTH], sufficient6;
+        (forall i.
+             i < LENGTH (l_seq i0 ((i0 + SUC (LENGTH t)) - 1))
+             ==> P
+                 (FST
+                 (EL i (ZIP (l_seq i0 ((i0 + SUC (LENGTH t)) - 1)) (CONS h t))))
+                 (SND
+                 (EL i (ZIP (l_seq i0 ((i0 + SUC (LENGTH t)) - 1)) (CONS h t))))) <=>
+        (forall i. i < SUC (LENGTH t) ==> P (i0 + i) (EL i (CONS h t))) [second3]
+        proof
+          now [forward]
+            assume forall i.
+                i < SUC (LENGTH t)
+                ==> P
+                    (FST
+                    (EL i (ZIP (l_seq i0 ((i0 + SUC (LENGTH t)) - 1)) (CONS h t))))
+                    (SND
+                    (EL i (ZIP (l_seq i0 ((i0 + SUC (LENGTH t)) - 1)) (CONS h t)))) [hyp];
+            let i be num;
+            assume i < SUC (LENGTH t) [hyp2];
+            thus P (i0 + i) (EL i (CONS h t))
+            proof
+              i < SUC (LENGTH t)
+              ==> P
+                  (FST
+                  (EL i (ZIP (l_seq i0 ((i0 + SUC (LENGTH t)) - 1)) (CONS h t))))
+                  (SND
+                  (EL i (ZIP (l_seq i0 ((i0 + SUC (LENGTH t)) - 1)) (CONS h t)))) [fact] by SPEC `i:num`, hyp;
+              LENGTH (l_seq i0 ((i0 + SUC (LENGTH t)) - 1)) = LENGTH (CONS h t) /\
+              i < LENGTH (l_seq i0 ((i0 + SUC (LENGTH t)) - 1)) [first4]
+              proof
+                ((i0 + SUC (LENGTH t)) - 1 + 1) - i0 = SUC (LENGTH t) /\
+                i < ((i0 + SUC (LENGTH t)) - 1 + 1) - i0 [sufficient10] by ASM_ARITH_TAC, hyp2;
+              qed by REWRITE_TAC [More_list.LENGTH_L_SEQ; LENGTH], sufficient10;
+              P (FST (EL i (l_seq i0 ((i0 + SUC (LENGTH t)) - 1)),EL i (CONS h t)))
+              (SND (EL i (l_seq i0 ((i0 + SUC (LENGTH t)) - 1)),EL i (CONS h t)))
+              ==> P (i0 + i) (EL i (CONS h t)) [second4]
+              proof
+                i < ((i0 + SUC (LENGTH t)) - 1 + 1) - i0 [first5] by ASM_ARITH_TAC, hyp2;
+                P (i0 + i) (EL i (CONS h t)) ==> P (i0 + i) (EL i (CONS h t)) [second5] by ASM_ARITH_TAC;
+                P (EL i (l_seq i0 ((i0 + SUC (LENGTH t)) - 1))) (EL i (CONS h t))
+                ==> P (i0 + i) (EL i (CONS h t)) [sufficient11] by Ssreflect.new_rewrite [] [] More_list.EL_L_SEQ, hyp2, first5, second5;
+              qed by REWRITE_TAC [], sufficient11;
+              P (FST (EL i (ZIP (l_seq i0 ((i0 + SUC (LENGTH t)) - 1)) (CONS h t))))
+              (SND (EL i (ZIP (l_seq i0 ((i0 + SUC (LENGTH t)) - 1)) (CONS h t))))
+              ==> P (i0 + i) (EL i (CONS h t)) [sufficient9] by Ssreflect.new_rewrite [] [] M_taylor.EL_ZIP, hyp2, first4, second4;
+              (i < SUC (LENGTH t)
+               ==> P
+                   (FST
+                   (EL i (ZIP (l_seq i0 ((i0 + SUC (LENGTH t)) - 1)) (CONS h t))))
+                   (SND
+                   (EL i (ZIP (l_seq i0 ((i0 + SUC (LENGTH t)) - 1)) (CONS h t)))))
+              ==> P (i0 + i) (EL i (CONS h t)) [sufficient8] by ASM_REWRITE_TAC [], hyp2, sufficient9;
+            qed by MATCH_MP_TAC, sufficient8, fact;
+          end;
+          now [backward]
+            assume forall i. i < SUC (LENGTH t) ==> P (i0 + i) (EL i (CONS h t)) [hyp3];
+            let i be num;
+            assume i < SUC (LENGTH t) [hyp4];
+            thus P (FST (EL i (ZIP (l_seq i0 ((i0 + SUC (LENGTH t)) - 1)) (CONS h t))))
+            (SND (EL i (ZIP (l_seq i0 ((i0 + SUC (LENGTH t)) - 1)) (CONS h t))))
+            proof
+              LENGTH (l_seq i0 ((i0 + SUC (LENGTH t)) - 1)) = LENGTH (CONS h t) /\
+              i < LENGTH (l_seq i0 ((i0 + SUC (LENGTH t)) - 1)) [first6] by (REWRITE_TAC [More_list.LENGTH_L_SEQ; LENGTH] THEN ASM_ARITH_TAC), hyp3, hyp4;
+              P (FST (EL i (l_seq i0 ((i0 + SUC (LENGTH t)) - 1)),EL i (CONS h t)))
+              (SND (EL i (l_seq i0 ((i0 + SUC (LENGTH t)) - 1)),EL i (CONS h t))) [second6]
+              proof
+                i < ((i0 + SUC (LENGTH t)) - 1 + 1) - i0 [first7] by TRY ASM_ARITH_TAC, hyp3, hyp4;
+                P (i0 + i) (EL i (CONS h t)) [second7] by FIRST_X_ASSUM MATCH_MP_TAC, hyp3, hyp4, hyp4;
+                P (EL i (l_seq i0 ((i0 + SUC (LENGTH t)) - 1))) (EL i (CONS h t)) [sufficient12] by Ssreflect.new_rewrite [] [] More_list.EL_L_SEQ, hyp3, hyp4, first7, second7;
+              qed by REWRITE_TAC [], sufficient12;
+            qed by Ssreflect.new_rewrite [] [] M_taylor.EL_ZIP, hyp3, hyp4, first6, second6;
+          end;
+          (forall i.
+               i < SUC (LENGTH t)
+               ==> P
+                   (FST
+                   (EL i (ZIP (l_seq i0 ((i0 + SUC (LENGTH t)) - 1)) (CONS h t))))
+                   (SND
+                   (EL i (ZIP (l_seq i0 ((i0 + SUC (LENGTH t)) - 1)) (CONS h t))))) <=>
+          (forall i. i < SUC (LENGTH t) ==> P (i0 + i) (EL i (CONS h t))) [sufficient7] by EQ_TAC, forward, backward;
+        qed by REWRITE_TAC
+          [More_list.LENGTH_L_SEQ;
+          ARITH_RULE `((i0 + SUC a) - 1 + 1) - i0 = SUC a`], sufficient7;
+        (forall i.
+             i < LENGTH (ZIP (l_seq i0 ((i0 + SUC (LENGTH t)) - 1)) (CONS h t))
+             ==> P
+                 (FST
+                 (EL i (ZIP (l_seq i0 ((i0 + SUC (LENGTH t)) - 1)) (CONS h t))))
+                 (SND
+                 (EL i (ZIP (l_seq i0 ((i0 + SUC (LENGTH t)) - 1)) (CONS h t))))) <=>
+        (forall i. i < SUC (LENGTH t) ==> P (i0 + i) (EL i (CONS h t))) [sufficient5] by Ssreflect.new_rewrite [] [] M_taylor.LENGTH_ZIP, first3, second3;
+      qed by REWRITE_TAC [GSYM ALL_EL], sufficient5;
+    qed by Ssreflect.new_rewrite [] [] M_taylor.ALL2_ALL_ZIP, first2, second2;
+  qed by SIMP_TAC [NOT_CONS_NIL; LENGTH; Ssrnat.ltn0], sufficient3;
+  forall l.
+      (if l = [] then true else ALL2 P (l_seq i0 ((i0 + LENGTH l) - 1)) l) <=>
+      (forall i. i < LENGTH l ==> P (i0 + i) (EL i l)) [sufficient2] by exec_tactic "Ssreflect.case", first, second;
+  (if l = [] then true else ALL2 P (l_seq i0 ((i0 + LENGTH l) - 1)) l) <=>
+  (forall i. i < LENGTH l ==> P (i0 + i) (EL i l)) [sufficient] by SPEC_TAC (`l:(A)list`, `l:(A)list`), sufficient2;
+qed by REWRITE_TAC [M_taylor.ALL_N_ALL2], sufficient;
+|miz}));;
      
 
-let M_TAYLOR_ERROR_ITLIST2 = prove(`!f domain y w dd_bounds_list error. 
+let M_TAYLOR_ERROR_ITLIST2 = Miz3_inline.prove ~facts:["M_taylor.ALL_N_EL",ALL_N_EL; "M_taylor.ITLIST2_EQ_SUM",ITLIST2_EQ_SUM; "M_taylor.VECTOR_COMPONENT",VECTOR_COMPONENT; "M_taylor.interval_arith_abs_le",interval_arith_abs_le](`!f domain y w dd_bounds_list error. 
 	     m_cell_domain domain y (vector w) ==>
 	     diff2c_domain domain f ==>
 	     second_bounded (f:real^N->real) domain dd_bounds_list ==>
@@ -944,115 +1728,1057 @@ let M_TAYLOR_ERROR_ITLIST2 = prove(`!f domain y w dd_bounds_list error.
 					  + &2 * ITLIST2 (\a b c. b * iabs a + c) (BUTLAST list) w (&0)) + z)
 		 dd_bounds_list w (&0) <= error ==>
 		 m_taylor_error f domain (vector w) error`,
-   REPEAT GEN_TAC THEN REWRITE_TAC[second_bounded] THEN
-     set_tac "s" `ITLIST2 _1 _2 _3 _4` THEN
-     move ["domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"] THEN
-     ASM_SIMP_TAC[m_taylor_error_eq] THEN move ["x"; "x_in"] THEN
-     SUBGOAL_THEN `!i. i IN 1..dimindex (:N) ==> &0 <= EL (i - 1) w` (LABEL_TAC "w_ge0") THENL
-     [
-       GEN_TAC THEN DISCH_TAC THEN REMOVE_THEN "domain" MP_TAC THEN new_rewrite [] [] pair_eq THEN
-	 REWRITE_TAC[m_cell_domain] THEN
-	 DISCH_THEN (MP_TAC o SPEC `i:num`) THEN ASM_REWRITE_TAC[] THEN
-	 ASM_SIMP_TAC[VECTOR_COMPONENT] THEN REAL_ARITH_TAC;
-       ALL_TAC
-     ] THEN
-     MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `s:real` THEN ASM_REWRITE_TAC[] THEN
-     EXPAND_TAC "s" THEN
-     new_rewrite [] [] ITLIST2_EQ_SUM THEN ASM_REWRITE_TAC[LE_REFL] THEN
-     MATCH_MP_TAC SUM_LE THEN REWRITE_TAC[FINITE_NUMSEG] THEN
-     move ["i"; "i_in"] THEN ASM_SIMP_TAC[VECTOR_COMPONENT] THEN
-     USE_THEN "i_in" (ASSUME_TAC o REWRITE_RULE[IN_NUMSEG]) THEN
-     MATCH_MP_TAC REAL_LE_LMUL THEN ASM_SIMP_TAC[] THEN
-     SUBGOAL_THEN `LENGTH (EL (i - 1) dd_bounds_list:(real#real)list) = i` (LABEL_TAC "len_i") THENL
-     [
-       REMOVE_THEN "ldd_all" MP_TAC THEN
-	 REWRITE_TAC[ALL_N_EL] THEN DISCH_THEN (MP_TAC o SPEC `i - 1`) THEN
-	 ANTS_TAC THENL
-	 [
-	   ASM_REWRITE_TAC[] THEN POP_ASSUM MP_TAC THEN ARITH_TAC;
-	   ALL_TAC
-	 ] THEN
-	 DISCH_THEN (fun th -> REWRITE_TAC[th]) THEN POP_ASSUM MP_TAC THEN ARITH_TAC;
-       ALL_TAC
-     ] THEN
-     new_rewrite [] [] ITLIST2_EQ_SUM THEN ASM_REWRITE_TAC[] THENL
-     [
-       REWRITE_TAC[LENGTH_BUTLAST] THEN POP_ASSUM MP_TAC THEN POP_ASSUM MP_TAC THEN ARITH_TAC;
-       ALL_TAC
-     ] THEN
-     MATCH_MP_TAC REAL_LE_ADD2 THEN CONJ_TAC THENL
-     [
-       new_rewrite [] [] LAST_EL THENL
-	 [
-	   ASM_REWRITE_TAC[GSYM LENGTH_EQ_NIL] THEN 
-	     REMOVE_THEN "i_in" MP_TAC THEN REWRITE_TAC[IN_NUMSEG] THEN ARITH_TAC;
-	   ALL_TAC
-	 ] THEN
-	 MATCH_MP_TAC REAL_LE_LMUL THEN ASM_SIMP_TAC[] THEN
-	 FIRST_X_ASSUM (MP_TAC o SPEC `x:real^N`) THEN ASM_REWRITE_TAC[ALL_N_EL] THEN
-	 DISCH_THEN (MP_TAC o SPEC `i - 1`) THEN
-	 ANTS_TAC THENL
-	 [
-	   REMOVE_THEN "i_in" MP_TAC THEN REWRITE_TAC[IN_NUMSEG] THEN ARITH_TAC;
-	   ALL_TAC
-	 ] THEN
-	 DISCH_THEN (MP_TAC o SPEC `i - 1`) THEN ANTS_TAC THENL
-	 [
-	   UNDISCH_TAC `1 <= i /\ i <= dimindex (:N)` THEN ASM_REWRITE_TAC[] THEN ARITH_TAC;
-	   ALL_TAC
-	 ] THEN
-	 SUBGOAL_THEN `1 + i - 1 = i /\ 1 + i - 1 = i` (fun th -> REWRITE_TAC[th]) THENL
-	 [
-	   REPLICATE_TAC 3 (POP_ASSUM MP_TAC) THEN ARITH_TAC;
-	   ALL_TAC
-	 ] THEN
-	 REWRITE_TAC[partial2] THEN
-	 DISCH_THEN (MP_TAC o MATCH_MP interval_arith_abs_le) THEN
-	 DISCH_THEN MATCH_MP_TAC THEN REWRITE_TAC[REAL_LE_REFL];
-       ALL_TAC
-     ] THEN
-     MATCH_MP_TAC REAL_LE_LMUL THEN CONJ_TAC THENL [ REAL_ARITH_TAC; ALL_TAC ] THEN
-     ASM_REWRITE_TAC[LENGTH_BUTLAST] THEN
-     MATCH_MP_TAC SUM_LE THEN REWRITE_TAC[FINITE_NUMSEG] THEN
-     move ["j"; "j_in"] THEN
-     SUBGOAL_THEN `j IN 1..dimindex (:N)` (LABEL_TAC "j_in2") THENL
-     [
-       REMOVE_THEN "i_in" MP_TAC THEN REMOVE_THEN "j_in" MP_TAC THEN
-	 REWRITE_TAC[IN_NUMSEG] THEN ARITH_TAC;
-       ALL_TAC
-     ] THEN
-     ASM_SIMP_TAC[VECTOR_COMPONENT] THEN
-     USE_THEN "j_in" (ASSUME_TAC o REWRITE_RULE[IN_NUMSEG]) THEN
-     MATCH_MP_TAC REAL_LE_LMUL THEN ASM_SIMP_TAC[] THEN
-     FIRST_X_ASSUM (MP_TAC o SPEC `x:real^N`) THEN ASM_REWRITE_TAC[ALL_N_EL] THEN
-     DISCH_THEN (MP_TAC o SPEC `i - 1`) THEN ANTS_TAC THENL
-     [
-       REMOVE_THEN "i_in" MP_TAC THEN REWRITE_TAC[IN_NUMSEG] THEN ARITH_TAC;
-       ALL_TAC
-     ] THEN
-     DISCH_THEN (MP_TAC o SPEC `j - 1`) THEN ANTS_TAC THENL
-     [
-       ASM_REWRITE_TAC[] THEN POP_ASSUM MP_TAC THEN ARITH_TAC;
-       ALL_TAC
-     ] THEN
-     SUBGOAL_THEN `1 + j - 1 = j /\ 1 + i - 1 = i` (fun th -> REWRITE_TAC[th]) THENL
-     [
-       REPLICATE_TAC 3 (POP_ASSUM MP_TAC) THEN ARITH_TAC;
-       ALL_TAC
-     ] THEN
-     REWRITE_TAC[partial2] THEN
-     DISCH_THEN (MP_TAC o MATCH_MP interval_arith_abs_le) THEN
-     DISCH_THEN MATCH_MP_TAC THEN
-     new_rewrite [] [] EL_BUTLAST THENL
-     [
-       ASM_REWRITE_TAC[] THEN REMOVE_THEN "j_in" MP_TAC THEN REMOVE_THEN "i_in" MP_TAC THEN
-	 REWRITE_TAC[IN_NUMSEG] THEN ARITH_TAC;
-       ALL_TAC
-     ] THEN
-     REWRITE_TAC[REAL_LE_REFL]);;
+   ("@binding:Formal_ineqs/taylor/m_taylor.hl:915:4:M_taylor.M_TAYLOR_ERROR_ITLIST2:0", {miz|!f (domain :real^N#real^N) y w dd_bounds_list error.
+    m_cell_domain (domain :real^N#real^N) y (vector w)
+    ==> diff2c_domain (domain :real^N#real^N) f
+    ==> second_bounded f (domain :real^N#real^N) dd_bounds_list
+    ==> LENGTH w = dimindex (:N)
+    ==> LENGTH dd_bounds_list = dimindex (:N)
+    ==> all_n 1 dd_bounds_list (\i list. LENGTH list = i)
+    ==> real_le
+        (ITLIST2
+         (\list x z.
+              real_add
+              (real_mul x
+              (real_add (real_mul x (iabs (LAST list)))
+              (real_mul (real_of_num 2)
+              (ITLIST2 (\a b c. real_add (real_mul b (iabs a)) c)
+               (BUTLAST list)
+               w
+              (real_of_num 0)))))
+              z)
+         dd_bounds_list
+         w
+        (real_of_num 0))
+        error
+    ==> m_taylor_error f (domain :real^N#real^N) (vector w) error [1]
+proof
+  !y dd_bounds_list f (domain :real^N#real^N) w error.
+      m_cell_domain (domain :real^N#real^N) y (vector w)
+      ==> diff2c_domain (domain :real^N#real^N) f
+      ==> second_bounded f (domain :real^N#real^N) dd_bounds_list
+      ==> LENGTH w = dimindex (:N)
+      ==> LENGTH dd_bounds_list = dimindex (:N)
+      ==> all_n 1 dd_bounds_list (\i list. LENGTH list = i)
+      ==> real_le
+          (ITLIST2
+           (\list x z.
+                real_add
+                (real_mul x
+                (real_add (real_mul x (iabs (LAST list)))
+                (real_mul (real_of_num 2)
+                (ITLIST2 (\a b c. real_add (real_mul b (iabs a)) c)
+                 (BUTLAST list)
+                 w
+                (real_of_num 0)))))
+                z)
+           dd_bounds_list
+           w
+          (real_of_num 0))
+          error
+      ==> m_taylor_error f (domain :real^N#real^N) (vector w) error [2]
+  proof
+    let y be real^N;
+    let dd_bounds_list be ((real#real)list)list;
+    let f be real^N->real;
+    let domain be real^N#real^N;
+    let w be (real)list;
+    let error be real;
+    !s.
+    ITLIST2
+    (\list x z.
+    real_add
+    (real_mul x
+    (real_add (real_mul x (iabs (LAST list)))
+    (real_mul (real_of_num 2)
+    (ITLIST2 (\a b c. real_add (real_mul b (iabs a)) c) (BUTLAST list) w
+    (real_of_num 0)))))
+    z)
+    dd_bounds_list
+    w
+    (real_of_num 0) =
+    s
+    ==> m_cell_domain domain y (vector w)
+    ==> diff2c_domain domain f
+    ==> (!x.
+       x IN closed_interval [domain]
+       ==> all_n 1 dd_bounds_list
+           (\i list_i.
+                all_n 1 list_i
+                (\j int. interval_arith (partial2 j i f x) int)))
+    ==> LENGTH w = dimindex (:N)
+    ==> LENGTH dd_bounds_list = dimindex (:N)
+    ==> all_n 1 dd_bounds_list (\i list. LENGTH list = i)
+    ==> real_le s error
+    ==> m_taylor_error f domain (vector w) error [3]
+    proof
+      let s be real;
+      assume ITLIST2
+             (\list x z.
+                  real_add
+                  (real_mul x
+                  (real_add (real_mul x (iabs (LAST list)))
+                  (real_mul (real_of_num 2)
+                  (ITLIST2 (\a b c. real_add (real_mul b (iabs a)) c)
+                   (BUTLAST list)
+                   w
+                  (real_of_num 0)))))
+                  z)
+             dd_bounds_list
+             w
+             (real_of_num 0) =
+             s [4];
+      real_le s error
+      ==> all_n 1 dd_bounds_list (\i list. LENGTH list = i)
+      ==> LENGTH dd_bounds_list = dimindex (:N)
+      ==> LENGTH w = dimindex (:N)
+      ==> (!x.
+               x IN closed_interval [domain]
+               ==> all_n 1 dd_bounds_list
+                   (\i list_i.
+                        all_n 1 list_i
+                        (\j int. interval_arith (partial2 j i f x) int)))
+      ==> diff2c_domain domain f
+      ==> m_cell_domain domain y (vector w)
+      ==> m_taylor_error f domain (vector w) error [5]
+      proof
+        assume real_le s error [6];
+        assume all_n 1 dd_bounds_list (\i list. LENGTH list = i) [7];
+        assume LENGTH dd_bounds_list = dimindex (:N) [8];
+        assume LENGTH w = dimindex (:N) [9];
+        assume !x.
+                   x IN closed_interval [domain]
+                   ==> all_n 1 dd_bounds_list
+                       (\i list_i.
+                            all_n 1 list_i
+                            (\j int.
+                                 interval_arith (partial2 j i f x) int)) [10];
+        assume diff2c_domain domain f [11];
+        assume m_cell_domain domain y (vector w) [12];
+        !x.
+            x IN closed_interval [domain]
+            ==> real_le
+                (sum (1..dimindex (:N))
+                (\i.
+                     real_mul ((vector w :real^N)$i)
+                     (real_add
+                      (real_mul ((vector w :real^N)$i)
+                      (real_abs (partial2 i i f x)))
+                     (real_mul (real_of_num 2)
+                     (sum (1..i - 1)
+                     (\j.
+                          real_mul ((vector w :real^N)$j)
+                          (real_abs (partial2 j i f x))))))))
+                error [13]
+        proof
+          let x be real^N;
+          assume (x IN closed_interval [domain]) [14];
+          !i.
+              i IN 1..dimindex (:N)
+              ==> real_le (real_of_num 0) (EL (i - 1) w) [15]
+          proof
+            let i be num;
+            i IN 1..dimindex (:N)
+            ==> real_le (real_of_num 0) (EL (i - 1) w) [16]
+            proof
+              assume i IN 1..dimindex (:N) [17];
+              real_le (FST domain$i) (y$i) /\
+              real_le (y$i) (SND domain$i) /\
+              real_le
+              (real_max (real_sub (y$i) (FST domain$i))
+              (real_sub (SND domain$i) (y$i)))
+              (EL (i - 1) w)
+              ==> real_le (real_of_num 0) (EL (i - 1) w) [18]
+                by MIZ3_HOL_CONTEXT ["s_def"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; ""] (REAL_ARITH_TAC),4,11,10,9,8,7,6,14,17;
+              real_le (FST domain$i) (y$i) /\
+              real_le (y$i) (SND domain$i) /\
+              real_le
+              (real_max (real_sub (y$i) (FST domain$i))
+              (real_sub (SND domain$i) (y$i)))
+              ((vector :(real)list->real^N) w$i)
+              ==> real_le (real_of_num 0) (EL (i - 1) w) [19]
+                by MIZ3_HOL_BRANCHES ["s_def"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; ""] 1 (ASM_SIMP_TAC [M_taylor.VECTOR_COMPONENT]),4,11,10,9,8,7,6,14,17,18;
+              (i IN 1..dimindex (:N)
+               ==> real_le (FST domain$i) (y$i) /\
+                   real_le (y$i) (SND domain$i) /\
+                   real_le
+                   (real_max (real_sub (y$i) (FST domain$i))
+                   (real_sub (SND domain$i) (y$i)))
+                   ((vector :(real)list->real^N) w$i))
+              ==> real_le (real_of_num 0) (EL (i - 1) w) [20]
+                by MIZ3_HOL_BRANCHES ["s_def"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; ""] 1 (ASM_REWRITE_TAC []),4,11,10,9,8,7,6,14,17,19;
+              (!i.
+                   i IN 1..dimindex (:N)
+                   ==> real_le (FST domain$i) (y$i) /\
+                       real_le (y$i) (SND domain$i) /\
+                       real_le
+                       (real_max (real_sub (y$i) (FST domain$i))
+                       (real_sub (SND domain$i) (y$i)))
+                       ((vector :(real)list->real^N) w$i))
+              ==> real_le (real_of_num 0) (EL (i - 1) w) [21]
+                by MIZ3_HOL_BRANCHES ["s_def"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "i:num")))),4,11,10,9,8,7,6,14,17,20;
+              m_cell_domain (FST domain,SND domain) y (vector w)
+              ==> real_le (real_of_num 0) (EL (i - 1) w) [22]
+                by MIZ3_HOL_BRANCHES ["s_def"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; ""] 1 (REWRITE_TAC [Multivariate_taylor.m_cell_domain]),4,11,10,9,8,7,6,14,17,21;
+              m_cell_domain domain y (vector w)
+              ==> real_le (real_of_num 0) (EL (i - 1) w) [23]
+                by MIZ3_HOL_BRANCHES ["s_def"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; ""] 1 (Ssreflect.new_rewrite [] [] Taylor_interval.pair_eq),4,11,10,9,8,7,6,14,17,22;
+            qed
+              by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; ""] 1 (REMOVE_THEN "domain" MP_TAC),4,12,11,10,9,8,7,6,14,17,23;
+          qed
+            by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"] 1 (DISCH_TAC),4,12,11,10,9,8,7,6,14,16;
+          (!i.
+               i IN 1..dimindex (:N)
+               ==> real_le (real_of_num 0) (EL (i - 1) w))
+          ==> real_le
+              (sum (1..dimindex (:N))
+              (\i.
+                   real_mul ((vector w :real^N)$i)
+                   (real_add
+                    (real_mul ((vector w :real^N)$i)
+                    (real_abs (partial2 i i f x)))
+                   (real_mul (real_of_num 2)
+                   (sum (1..i - 1)
+                   (\j.
+                        real_mul ((vector w :real^N)$j)
+                        (real_abs (partial2 j i f x))))))))
+              error [24]
+          proof
+            assume !i.
+                       i IN 1..dimindex (:N)
+                       ==> real_le (real_of_num 0) (EL (i - 1) w) [25];
+            LENGTH dd_bounds_list <= LENGTH w [26]
+              by MIZ3_HOL_CONTEXT ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"] (ASM_REWRITE_TAC [LE_REFL]),4,12,11,10,9,8,7,6,14,25;
+            !i.
+                i IN 1..dimindex (:N)
+                ==> real_le
+                    (real_mul ((vector w :real^N)$i)
+                    (real_add
+                     (real_mul ((vector w :real^N)$i)
+                     (real_abs (partial2 i i f x)))
+                    (real_mul (real_of_num 2)
+                    (sum (1..i - 1)
+                    (\j.
+                         real_mul ((vector w :real^N)$j)
+                         (real_abs (partial2 j i f x)))))))
+                    (real_mul (EL (i - 1) w)
+                    (real_add
+                     (real_mul (EL (i - 1) w)
+                     (iabs (LAST (EL (i - 1) dd_bounds_list))))
+                    (real_mul (real_of_num 2)
+                    (ITLIST2 (\a b c. real_add (real_mul b (iabs a)) c)
+                     (BUTLAST (EL (i - 1) dd_bounds_list))
+                     w
+                    (real_of_num 0))))) [27]
+            proof
+              let i be num;
+              assume i IN 1..dimindex (:N) [28];
+              1 <= i /\ i <= dimindex (:N)
+              ==> real_le
+                  (real_mul (EL (i - 1) w)
+                  (real_add
+                   (real_mul (EL (i - 1) w)
+                   (real_abs (partial2 i i f x)))
+                  (real_mul (real_of_num 2)
+                  (sum (1..i - 1)
+                  (\j.
+                       real_mul ((vector w :real^N)$j)
+                       (real_abs (partial2 j i f x)))))))
+                  (real_mul (EL (i - 1) w)
+                  (real_add
+                   (real_mul (EL (i - 1) w)
+                   (iabs (LAST (EL (i - 1) dd_bounds_list))))
+                  (real_mul (real_of_num 2)
+                  (ITLIST2 (\a b c. real_add (real_mul b (iabs a)) c)
+                   (BUTLAST (EL (i - 1) dd_bounds_list))
+                   w
+                  (real_of_num 0))))) [29]
+              proof
+                assume 1 <= i /\ i <= dimindex (:N) [30];
+                1 <= i /\ i <= dimindex (:N) ==> i - 1 < dimindex (:N) [31]
+                  by MIZ3_HOL_CONTEXT ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "s_le"; "x_in"; "w_ge0"; "i_in"] (ARITH_TAC),4,12,11,10,9,8,6,14,25,28;
+                i - 1 < dimindex (:N) [32]
+                  by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""] 1 (POP_ASSUM MP_TAC),4,12,11,10,9,8,6,14,25,28,30,31;
+                i - 1 < LENGTH dd_bounds_list [33]
+                  by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""] 1 (ASM_REWRITE_TAC []),4,12,11,10,9,8,6,14,25,28,30,32;
+                1 <= i /\ i <= dimindex (:N) ==> 1 + i - 1 = i [34]
+                  by MIZ3_HOL_CONTEXT ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "s_le"; "x_in"; "w_ge0"; "i_in"] (ARITH_TAC),4,12,11,10,9,8,6,14,25,28;
+                1 + i - 1 = i [35]
+                  by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""] 1 (POP_ASSUM MP_TAC),4,12,11,10,9,8,6,14,25,28,30,34;
+                LENGTH (EL (i - 1) dd_bounds_list) = 1 + i - 1
+                ==> LENGTH (EL (i - 1) dd_bounds_list) = i [36]
+                  by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""] 1 (DISCH_THEN (fun th -> REWRITE_TAC [th])),4,12,11,10,9,8,6,14,25,28,30,35;
+                (i - 1 < LENGTH dd_bounds_list
+                 ==> LENGTH (EL (i - 1) dd_bounds_list) = 1 + i - 1)
+                ==> LENGTH (EL (i - 1) dd_bounds_list) = i [37]
+                  by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""] 2 (ANTS_TAC),4,12,11,10,9,8,6,14,25,28,30,33,36;
+                (!i.
+                     i < LENGTH dd_bounds_list
+                     ==> LENGTH (EL i dd_bounds_list) = 1 + i)
+                ==> LENGTH (EL (i - 1) dd_bounds_list) = i [38]
+                  by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "i - 1")))),4,12,11,10,9,8,6,14,25,28,30,37;
+                all_n 1 dd_bounds_list (\i list. LENGTH list = i)
+                ==> LENGTH (EL (i - 1) dd_bounds_list) = i [39]
+                  by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""] 1 (REWRITE_TAC [M_taylor.ALL_N_EL]),4,12,11,10,9,8,6,14,25,28,30,38;
+                LENGTH (EL (i - 1) dd_bounds_list) = i [40]
+                  by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""] 1 (REMOVE_THEN "ldd_all" MP_TAC),4,12,11,10,9,8,7,6,14,25,28,30,39;
+                LENGTH (EL (i - 1) dd_bounds_list) = i
+                ==> real_le
+                    (real_add
+                     (real_mul (EL (i - 1) w)
+                     (real_abs (partial2 i i f x)))
+                    (real_mul (real_of_num 2)
+                    (sum (1..i - 1)
+                    (\j.
+                         real_mul ((vector w :real^N)$j)
+                         (real_abs (partial2 j i f x))))))
+                    (real_add
+                     (real_mul (EL (i - 1) w)
+                     (iabs (LAST (EL (i - 1) dd_bounds_list))))
+                    (real_mul (real_of_num 2)
+                    (ITLIST2 (\a b c. real_add (real_mul b (iabs a)) c)
+                     (BUTLAST (EL (i - 1) dd_bounds_list))
+                     w
+                    (real_of_num 0)))) [41]
+                proof
+                  assume LENGTH (EL (i - 1) dd_bounds_list) = i [42];
+                  1 <= i /\ i <= dimindex (:N)
+                  ==> LENGTH (EL (i - 1) dd_bounds_list) = i
+                  ==> LENGTH (EL (i - 1) dd_bounds_list) - 1 <=
+                      dimindex (:N) [43]
+                    by MIZ3_HOL_CONTEXT ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"] (ARITH_TAC),4,12,11,10,9,8,7,6,14,25,28;
+                  LENGTH (EL (i - 1) dd_bounds_list) = i
+                  ==> LENGTH (EL (i - 1) dd_bounds_list) - 1 <=
+                      dimindex (:N) [44]
+                    by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""] 1 (POP_ASSUM MP_TAC),4,12,11,10,9,8,7,6,14,25,28,30,43;
+                  LENGTH (EL (i - 1) dd_bounds_list) - 1 <=
+                  dimindex (:N) [45]
+                    by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"] 1 (POP_ASSUM MP_TAC),4,12,11,10,9,8,7,6,14,25,28,30,42,44;
+                  LENGTH (BUTLAST (EL (i - 1) dd_bounds_list)) <=
+                  dimindex (:N) [46]
+                    by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"] 1 (REWRITE_TAC [More_list.LENGTH_BUTLAST]),4,12,11,10,9,8,7,6,14,25,28,30,42,45;
+                  LENGTH (BUTLAST (EL (i - 1) dd_bounds_list)) <=
+                  LENGTH w [47]
+                    by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"] 1 (ASM_REWRITE_TAC []),4,12,11,10,9,8,7,6,14,25,28,30,42,46;
+                  1 <= i /\ i <= dimindex (:N) ==> ~(i = 0) [48]
+                    by MIZ3_HOL_CONTEXT ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; ""; "len_i"] (ARITH_TAC),4,12,11,10,9,8,7,6,14,25,30,42;
+                  i IN 1..dimindex (:N) ==> ~(i = 0) [49]
+                    by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; ""; "len_i"] 1 (REWRITE_TAC [IN_NUMSEG]),4,12,11,10,9,8,7,6,14,25,30,42,48;
+                  ~(i = 0) [50]
+                    by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"] 1 (REMOVE_THEN "i_in" MP_TAC),4,12,11,10,9,8,7,6,14,25,28,30,42,49;
+                  ~(EL (i - 1) dd_bounds_list = []) [51]
+                    by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"] 1 (ASM_REWRITE_TAC [GSYM LENGTH_EQ_NIL]),4,12,11,10,9,8,7,6,14,25,28,30,42,50;
+                  1 <= i /\ i <= dimindex (:N) ==> i - 1 < i [52]
+                    by MIZ3_HOL_CONTEXT ["s_def"; "domain"; "d2f"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; "len_i"] (ARITH_TAC),4,12,11,9,8,7,6,14,25,28,42;
+                  1 <= i /\ i <= dimindex (:N)
+                  ==> i - 1 < LENGTH (EL (i - 1) dd_bounds_list) [53]
+                    by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; "len_i"] 1 (ASM_REWRITE_TAC []),4,12,11,9,8,7,6,14,25,28,42,52;
+                  i - 1 < LENGTH (EL (i - 1) dd_bounds_list) [54]
+                    by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"] 1 (UNDISCH_TAC (parse_term "1 <= i /\\ i <= dimindex (:N)")),4,12,11,9,8,7,6,14,25,28,30,42,53;
+                  i IN 1..dimindex (:N)
+                  ==> 1 <= i /\ i <= dimindex (:N)
+                  ==> LENGTH (EL (i - 1) dd_bounds_list) = i
+                  ==> 1 + i - 1 = i /\ 1 + i - 1 = i [55]
+                    by MIZ3_HOL_CONTEXT ["s_def"; "domain"; "d2f"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"] (ARITH_TAC),4,12,11,9,8,7,6,14,25;
+                  1 + i - 1 = i /\ 1 + i - 1 = i [56]
+                    by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"] 1 (REPLICATE_TAC 3 (POP_ASSUM MP_TAC)),4,12,11,9,8,7,6,14,25,28,30,42,55;
+                  real_le
+                  (iabs (EL (i - 1) (EL (i - 1) dd_bounds_list)))
+                  (iabs (EL (i - 1) (EL (i - 1) dd_bounds_list))) [57]
+                    by MIZ3_HOL_CONTEXT ["s_def"; "domain"; "d2f"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"] (REWRITE_TAC [REAL_LE_REFL]),4,12,11,9,8,7,6,14,25,28,30,42;
+                  (!y.
+                       real_le
+                       (iabs (EL (i - 1) (EL (i - 1) dd_bounds_list)))
+                       y
+                       ==> real_le
+                           (real_abs (partial i (partial i f) x))
+                           y)
+                  ==> real_le (real_abs (partial i (partial i f) x))
+                      (iabs (EL (i - 1) (EL (i - 1) dd_bounds_list))) [58]
+                    by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"] 1 (DISCH_THEN MATCH_MP_TAC),4,12,11,9,8,7,6,14,25,28,30,42,57;
+                  interval_arith (partial i (partial i f) x)
+                  (EL (i - 1) (EL (i - 1) dd_bounds_list))
+                  ==> real_le (real_abs (partial i (partial i f) x))
+                      (iabs (EL (i - 1) (EL (i - 1) dd_bounds_list))) [59]
+                    by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"] 1 (DISCH_THEN ((o) MP_TAC (MATCH_MP M_taylor.interval_arith_abs_le))),4,12,11,9,8,7,6,14,25,28,30,42,58;
+                  interval_arith (partial2 i i f x)
+                  (EL (i - 1) (EL (i - 1) dd_bounds_list))
+                  ==> real_le (real_abs (partial2 i i f x))
+                      (iabs (EL (i - 1) (EL (i - 1) dd_bounds_list))) [60]
+                    by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"] 1 (REWRITE_TAC [Multivariate_taylor.partial2]),4,12,11,9,8,7,6,14,25,28,30,42,59;
+                  interval_arith (partial2 (1 + i - 1) (1 + i - 1) f x)
+                  (EL (i - 1) (EL (i - 1) dd_bounds_list))
+                  ==> real_le (real_abs (partial2 i i f x))
+                      (iabs (EL (i - 1) (EL (i - 1) dd_bounds_list))) [61] by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"] 2 (SUBGOAL_THEN (parse_term "1 + i - 1 = i /\\ 1 + i - 1 = i")
+  (fun th -> REWRITE_TAC [th])),4,12,11,9,8,7,6,14,25,28,30,42,56,60;
+                  (i - 1 < LENGTH (EL (i - 1) dd_bounds_list)
+                   ==> interval_arith
+                       (partial2 (1 + i - 1) (1 + i - 1) f x)
+                       (EL (i - 1) (EL (i - 1) dd_bounds_list)))
+                  ==> real_le (real_abs (partial2 i i f x))
+                      (iabs (EL (i - 1) (EL (i - 1) dd_bounds_list))) [62]
+                    by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"] 2 (ANTS_TAC),4,12,11,9,8,7,6,14,25,28,30,42,54,61;
+                  (!i'.
+                       i' < LENGTH (EL (i - 1) dd_bounds_list)
+                       ==> interval_arith
+                           (partial2 (1 + i') (1 + i - 1) f x)
+                           (EL i' (EL (i - 1) dd_bounds_list)))
+                  ==> real_le (real_abs (partial2 i i f x))
+                      (iabs (EL (i - 1) (EL (i - 1) dd_bounds_list))) [63]
+                    by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "i - 1")))),4,12,11,9,8,7,6,14,25,28,30,42,62;
+                  (i - 1 < dimindex (:N)
+                   ==> (!i'.
+                            i' < LENGTH (EL (i - 1) dd_bounds_list)
+                            ==> interval_arith
+                                (partial2 (1 + i') (1 + i - 1) f x)
+                                (EL i' (EL (i - 1) dd_bounds_list))))
+                  ==> real_le (real_abs (partial2 i i f x))
+                      (iabs (EL (i - 1) (EL (i - 1) dd_bounds_list))) [64]
+                    by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"] 2 (ANTS_TAC),4,12,11,9,8,7,6,14,25,28,30,42,32,63;
+                  (!i.
+                       i < dimindex (:N)
+                       ==> (!i'.
+                                i' < LENGTH (EL i dd_bounds_list)
+                                ==> interval_arith
+                                    (partial2 (1 + i') (1 + i) f x)
+                                    (EL i' (EL i dd_bounds_list))))
+                  ==> real_le (real_abs (partial2 i i f x))
+                      (iabs (EL (i - 1) (EL (i - 1) dd_bounds_list))) [65]
+                    by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "i - 1")))),4,12,11,9,8,7,6,14,25,28,30,42,64;
+                  (x IN closed_interval [domain]
+                   ==> all_n 1 dd_bounds_list
+                       (\i list_i.
+                            all_n 1 list_i
+                            (\j int.
+                                 interval_arith (partial2 j i f x) int)))
+                  ==> real_le (real_abs (partial2 i i f x))
+                      (iabs (EL (i - 1) (EL (i - 1) dd_bounds_list))) [66]
+                    by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"] 1 (ASM_REWRITE_TAC [M_taylor.ALL_N_EL]),4,12,11,9,8,7,6,14,25,28,30,42,65;
+                  real_le (real_abs (partial2 i i f x))
+                  (iabs (EL (i - 1) (EL (i - 1) dd_bounds_list))) [67]
+                    by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "x:real^N")))),4,12,11,10,9,8,7,6,14,25,28,30,42,66;
+                  real_le (real_of_num 0) (EL (i - 1) w) /\
+                  real_le (real_abs (partial2 i i f x))
+                  (iabs
+                  (EL (LENGTH (EL (i - 1) dd_bounds_list) - 1)
+                  (EL (i - 1) dd_bounds_list))) [68]
+                    by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"] 1 (ASM_SIMP_TAC []),4,12,11,10,9,8,7,6,14,25,28,30,42,67;
+                  real_le
+                  (real_mul (EL (i - 1) w)
+                  (real_abs (partial2 i i f x)))
+                  (real_mul (EL (i - 1) w)
+                  (iabs
+                  (EL (LENGTH (EL (i - 1) dd_bounds_list) - 1)
+                  (EL (i - 1) dd_bounds_list)))) [69]
+                    by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"] 1 (MATCH_MP_TAC REAL_LE_LMUL),4,12,11,10,9,8,7,6,14,25,28,30,42,68;
+                  real_le
+                  (real_mul (EL (i - 1) w)
+                  (real_abs (partial2 i i f x)))
+                  (real_mul (EL (i - 1) w)
+                  (iabs (LAST (EL (i - 1) dd_bounds_list)))) [70]
+                    by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"] 2 (Ssreflect.new_rewrite [] [] LAST_EL),4,12,11,10,9,8,7,6,14,25,28,30,42,51,69;
+                  real_le (real_of_num 0) (real_of_num 2) [71]
+                    by MIZ3_HOL_CONTEXT ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"] (REAL_ARITH_TAC),4,12,11,10,9,8,7,6,14,25,28,30,42;
+                  !j.
+                      j IN 1..i - 1
+                      ==> real_le
+                          (real_mul ((vector :(real)list->real^N) w$j)
+                          (real_abs (partial2 j i f x)))
+                          (real_mul (EL (j - 1) w)
+                          (iabs
+                          (EL (j - 1)
+                          (BUTLAST (EL (i - 1) dd_bounds_list))))) [72]
+                  proof
+                    let j be num;
+                    assume j IN 1..i - 1 [73];
+                    1 <= j /\ j <= i - 1
+                    ==> 1 <= i /\ i <= dimindex (:N)
+                    ==> 1 <= j /\ j <= dimindex (:N) [74]
+                      by MIZ3_HOL_CONTEXT ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; ""; "len_i"] (ARITH_TAC),4,12,11,10,9,8,7,6,14,25,30,42;
+                    j IN 1..i - 1
+                    ==> i IN 1..dimindex (:N)
+                    ==> j IN 1..dimindex (:N) [75]
+                      by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; ""; "len_i"] 1 (REWRITE_TAC [IN_NUMSEG]),4,12,11,10,9,8,7,6,14,25,30,42,74;
+                    i IN 1..dimindex (:N) ==> j IN 1..dimindex (:N) [76]
+                      by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; ""; "len_i"; "j_in"] 1 (REMOVE_THEN "j_in" MP_TAC),4,12,11,10,9,8,7,6,14,25,30,42,73,75;
+                    j IN 1..dimindex (:N) [77]
+                      by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"; "j_in"] 1 (REMOVE_THEN "i_in" MP_TAC),4,12,11,10,9,8,7,6,14,25,28,30,42,73,76;
+                    j IN 1..dimindex (:N)
+                    ==> real_le
+                        (real_mul ((vector :(real)list->real^N) w$j)
+                        (real_abs (partial2 j i f x)))
+                        (real_mul (EL (j - 1) w)
+                        (iabs
+                        (EL (j - 1)
+                        (BUTLAST (EL (i - 1) dd_bounds_list))))) [78]
+                    proof
+                      assume j IN 1..dimindex (:N) [79];
+                      1 <= j /\ j <= i - 1
+                      ==> real_le
+                          (real_mul (EL (j - 1) w)
+                          (real_abs (partial2 j i f x)))
+                          (real_mul (EL (j - 1) w)
+                          (iabs
+                          (EL (j - 1)
+                          (BUTLAST (EL (i - 1) dd_bounds_list))))) [80]
+                      proof
+                        assume 1 <= j /\ j <= i - 1 [81];
+                        1 <= j /\ j <= i - 1 ==> j - 1 < i [82]
+                          by MIZ3_HOL_CONTEXT ["s_def"; "domain"; "d2f"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"; "j_in"; "j_in2"] (ARITH_TAC),4,12,11,9,8,7,6,14,25,28,30,42,73,79;
+                        j - 1 < i [83]
+                          by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"; "j_in"; "j_in2"; ""] 1 (POP_ASSUM MP_TAC),4,12,11,9,8,7,6,14,25,28,30,42,73,79,81,82;
+                        j - 1 < LENGTH (EL (i - 1) dd_bounds_list) [84]
+                          by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"; "j_in"; "j_in2"; ""] 1 (ASM_REWRITE_TAC []),4,12,11,9,8,7,6,14,25,28,30,42,73,79,81,83;
+                        j IN 1..i - 1
+                        ==> j IN 1..dimindex (:N)
+                        ==> 1 <= j /\ j <= i - 1
+                        ==> 1 + j - 1 = j /\ 1 + i - 1 = i [85]
+                          by MIZ3_HOL_CONTEXT ["s_def"; "domain"; "d2f"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"] (ARITH_TAC),4,12,11,9,8,7,6,14,25,28,30,42;
+                        1 + j - 1 = j /\ 1 + i - 1 = i [86]
+                          by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"; "j_in"; "j_in2"; ""] 1 (REPLICATE_TAC 3 (POP_ASSUM MP_TAC)),4,12,11,9,8,7,6,14,25,28,30,42,73,79,81,85;
+                        1 <= i /\ i <= dimindex (:N)
+                        ==> 1 <= j /\ j <= i - 1
+                        ==> j - 1 < i - 1 [87]
+                          by MIZ3_HOL_CONTEXT ["s_def"; "domain"; "d2f"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; ""; "len_i"; "j_in2"; ""] (ARITH_TAC),4,12,11,9,8,7,6,14,25,30,42,79,81;
+                        i IN 1..dimindex (:N)
+                        ==> j IN 1..i - 1
+                        ==> j - 1 < i - 1 [88]
+                          by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; ""; "len_i"; "j_in2"; ""] 1 (REWRITE_TAC [IN_NUMSEG]),4,12,11,9,8,7,6,14,25,30,42,79,81,87;
+                        j IN 1..i - 1 ==> j - 1 < i - 1 [89]
+                          by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"; "j_in2"; ""] 1 (REMOVE_THEN "i_in" MP_TAC),4,12,11,9,8,7,6,14,25,28,30,42,79,81,88;
+                        j - 1 < i - 1 [90]
+                          by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"; "j_in"; "j_in2"; ""] 1 (REMOVE_THEN "j_in" MP_TAC),4,12,11,9,8,7,6,14,25,28,30,42,73,79,81,89;
+                        j - 1 < LENGTH (EL (i - 1) dd_bounds_list) - 1 [91]
+                          by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"; "j_in"; "j_in2"; ""] 1 (ASM_REWRITE_TAC []),4,12,11,9,8,7,6,14,25,28,30,42,73,79,81,90;
+                        real_le
+                        (iabs (EL (j - 1) (EL (i - 1) dd_bounds_list)))
+                        (iabs (EL (j - 1) (EL (i - 1) dd_bounds_list))) [92]
+                          by MIZ3_HOL_CONTEXT ["s_def"; "domain"; "d2f"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"; "j_in"; "j_in2"; ""] (REWRITE_TAC [REAL_LE_REFL]),4,12,11,9,8,7,6,14,25,28,30,42,73,79,81;
+                        real_le
+                        (iabs (EL (j - 1) (EL (i - 1) dd_bounds_list)))
+                        (iabs
+                        (EL (j - 1)
+                        (BUTLAST (EL (i - 1) dd_bounds_list)))) [93]
+                          by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"; "j_in"; "j_in2"; ""] 2 (Ssreflect.new_rewrite [] [] More_list.EL_BUTLAST),4,12,11,9,8,7,6,14,25,28,30,42,73,79,81,91,92;
+                        (!y.
+                             real_le
+                             (iabs
+                             (EL (j - 1) (EL (i - 1) dd_bounds_list)))
+                             y
+                             ==> real_le
+                                 (real_abs (partial j (partial i f) x))
+                                 y)
+                        ==> real_le
+                            (real_abs (partial j (partial i f) x))
+                            (iabs
+                            (EL (j - 1)
+                            (BUTLAST (EL (i - 1) dd_bounds_list)))) [94]
+                          by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"; "j_in"; "j_in2"; ""] 1 (DISCH_THEN MATCH_MP_TAC),4,12,11,9,8,7,6,14,25,28,30,42,73,79,81,93;
+                        interval_arith (partial j (partial i f) x)
+                        (EL (j - 1) (EL (i - 1) dd_bounds_list))
+                        ==> real_le
+                            (real_abs (partial j (partial i f) x))
+                            (iabs
+                            (EL (j - 1)
+                            (BUTLAST (EL (i - 1) dd_bounds_list)))) [95]
+                          by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"; "j_in"; "j_in2"; ""] 1 (DISCH_THEN ((o) MP_TAC (MATCH_MP M_taylor.interval_arith_abs_le))),4,12,11,9,8,7,6,14,25,28,30,42,73,79,81,94;
+                        interval_arith (partial2 j i f x)
+                        (EL (j - 1) (EL (i - 1) dd_bounds_list))
+                        ==> real_le (real_abs (partial2 j i f x))
+                            (iabs
+                            (EL (j - 1)
+                            (BUTLAST (EL (i - 1) dd_bounds_list)))) [96]
+                          by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"; "j_in"; "j_in2"; ""] 1 (REWRITE_TAC [Multivariate_taylor.partial2]),4,12,11,9,8,7,6,14,25,28,30,42,73,79,81,95;
+                        interval_arith
+                        (partial2 (1 + j - 1) (1 + i - 1) f x)
+                        (EL (j - 1) (EL (i - 1) dd_bounds_list))
+                        ==> real_le (real_abs (partial2 j i f x))
+                            (iabs
+                            (EL (j - 1)
+                            (BUTLAST (EL (i - 1) dd_bounds_list)))) [97]
+                          by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"; "j_in"; "j_in2"; ""] 2 (SUBGOAL_THEN (parse_term "1 + j - 1 = j /\\ 1 + i - 1 = i")
+  (fun th -> REWRITE_TAC [th])),4,12,11,9,8,7,6,14,25,28,30,42,73,79,81,86,96;
+                        (j - 1 < LENGTH (EL (i - 1) dd_bounds_list)
+                         ==> interval_arith
+                             (partial2 (1 + j - 1) (1 + i - 1) f x)
+                             (EL (j - 1) (EL (i - 1) dd_bounds_list)))
+                        ==> real_le (real_abs (partial2 j i f x))
+                            (iabs
+                            (EL (j - 1)
+                            (BUTLAST (EL (i - 1) dd_bounds_list)))) [98]
+                          by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"; "j_in"; "j_in2"; ""] 2 (ANTS_TAC),4,12,11,9,8,7,6,14,25,28,30,42,73,79,81,84,97;
+                        (!i'.
+                             i' < LENGTH (EL (i - 1) dd_bounds_list)
+                             ==> interval_arith
+                                 (partial2 (1 + i') (1 + i - 1) f x)
+                                 (EL i' (EL (i - 1) dd_bounds_list)))
+                        ==> real_le (real_abs (partial2 j i f x))
+                            (iabs
+                            (EL (j - 1)
+                            (BUTLAST (EL (i - 1) dd_bounds_list)))) [99]
+                          by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"; "j_in"; "j_in2"; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "j - 1")))),4,12,11,9,8,7,6,14,25,28,30,42,73,79,81,98;
+                        (i - 1 < dimindex (:N)
+                         ==> (!i'.
+                                  i' <
+                                  LENGTH (EL (i - 1) dd_bounds_list)
+                                  ==> interval_arith
+                                      (partial2 (1 + i') (1 + i - 1) f
+                                      x)
+                                      (EL i'
+                                      (EL (i - 1) dd_bounds_list))))
+                        ==> real_le (real_abs (partial2 j i f x))
+                            (iabs
+                            (EL (j - 1)
+                            (BUTLAST (EL (i - 1) dd_bounds_list)))) [100]
+                          by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"; "j_in"; "j_in2"; ""] 2 (ANTS_TAC),4,12,11,9,8,7,6,14,25,28,30,42,73,79,81,32,99;
+                        (!i.
+                             i < dimindex (:N)
+                             ==> (!i'.
+                                      i' < LENGTH (EL i dd_bounds_list)
+                                      ==> interval_arith
+                                          (partial2 (1 + i') (1 + i) f
+                                          x)
+                                          (EL i' (EL i dd_bounds_list))))
+                        ==> real_le (real_abs (partial2 j i f x))
+                            (iabs
+                            (EL (j - 1)
+                            (BUTLAST (EL (i - 1) dd_bounds_list)))) [101]
+                          by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"; "j_in"; "j_in2"; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "i - 1")))),4,12,11,9,8,7,6,14,25,28,30,42,73,79,81,100;
+                        (x IN closed_interval [domain]
+                         ==> all_n 1 dd_bounds_list
+                             (\i list_i.
+                                  all_n 1 list_i
+                                  (\j int.
+                                       interval_arith
+                                       (partial2 j i f x)
+                                       int)))
+                        ==> real_le (real_abs (partial2 j i f x))
+                            (iabs
+                            (EL (j - 1)
+                            (BUTLAST (EL (i - 1) dd_bounds_list)))) [102]
+                          by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"; "j_in"; "j_in2"; ""] 1 (ASM_REWRITE_TAC [M_taylor.ALL_N_EL]),4,12,11,9,8,7,6,14,25,28,30,42,73,79,81,101;
+                        real_le (real_abs (partial2 j i f x))
+                        (iabs
+                        (EL (j - 1)
+                        (BUTLAST (EL (i - 1) dd_bounds_list)))) [103]
+                          by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"; "j_in"; "j_in2"; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "x:real^N")))),4,12,11,10,9,8,7,6,14,25,28,30,42,73,79,81,102;
+                        real_le (real_of_num 0) (EL (j - 1) w) /\
+                        real_le (real_abs (partial2 j i f x))
+                        (iabs
+                        (EL (j - 1)
+                        (BUTLAST (EL (i - 1) dd_bounds_list)))) [104]
+                          by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"; "j_in"; "j_in2"; ""] 1 (ASM_SIMP_TAC []),4,12,11,10,9,8,7,6,14,25,28,30,42,73,79,81,103;
+                      qed
+                        by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"; "j_in"; "j_in2"; ""] 1 (MATCH_MP_TAC REAL_LE_LMUL),4,12,11,10,9,8,7,6,14,25,28,30,42,73,79,81,104;
+                      real_le
+                      (real_mul (EL (j - 1) w)
+                      (real_abs (partial2 j i f x)))
+                      (real_mul (EL (j - 1) w)
+                      (iabs
+                      (EL (j - 1)
+                      (BUTLAST (EL (i - 1) dd_bounds_list))))) [105]
+                        by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"; "j_in"; "j_in2"] 1 (USE_THEN "j_in" ((o) ASSUME_TAC (REWRITE_RULE [IN_NUMSEG]))),4,12,11,10,9,8,7,6,14,25,28,30,42,73,79,80;
+                    qed
+                      by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"; "j_in"; "j_in2"] 1 (ASM_SIMP_TAC [M_taylor.VECTOR_COMPONENT]),4,12,11,10,9,8,7,6,14,25,28,30,42,73,79,105;
+                  qed
+                    by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"; "j_in"] 2 (SUBGOAL_THEN (parse_term "j IN 1..dimindex (:N)") (LABEL_TAC "j_in2")),4,12,11,10,9,8,7,6,14,25,28,30,42,73,77,78;
+                  !x'.
+                      x' IN 1..i - 1
+                      ==> real_le
+                          (real_mul ((vector :(real)list->real^N) w$x')
+                          (real_abs (partial2 x' i f x)))
+                          (real_mul (EL (x' - 1) w)
+                          (iabs
+                          (EL (x' - 1)
+                          (BUTLAST (EL (i - 1) dd_bounds_list))))) [106]
+                    by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"] 1 (Ssreflect.move ["j"; "j_in"]),4,12,11,10,9,8,7,6,14,25,28,30,42,72;
+                  FINITE (1..i - 1) /\
+                  (!x'.
+                       x' IN 1..i - 1
+                       ==> real_le
+                           ((\j.
+                                 real_mul
+                                 ((vector :(real)list->real^N) w$j)
+                                 (real_abs (partial2 j i f x)))
+                           x')
+                           ((\i'.
+                                 real_mul (EL (i' - 1) w)
+                                 (iabs
+                                 (EL (i' - 1)
+                                 (BUTLAST (EL (i - 1) dd_bounds_list)))))
+                           x')) [107]
+                    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"] 1 (REWRITE_TAC [FINITE_NUMSEG])),4,12,11,10,9,8,7,6,14,25,28,30,42,106;
+                  real_le
+                  (sum (1..i - 1)
+                  (\j.
+                       real_mul ((vector :(real)list->real^N) w$j)
+                       (real_abs (partial2 j i f x))))
+                  (sum (1..i - 1)
+                  (\i'.
+                       real_mul (EL (i' - 1) w)
+                       (iabs
+                       (EL (i' - 1)
+                       (BUTLAST (EL (i - 1) dd_bounds_list)))))) [108]
+                    by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"] 1 (MATCH_MP_TAC SUM_LE),4,12,11,10,9,8,7,6,14,25,28,30,42,107;
+                  real_le
+                  (sum (1..i - 1)
+                  (\j.
+                       real_mul ((vector :(real)list->real^N) w$j)
+                       (real_abs (partial2 j i f x))))
+                  (sum
+                   (1..LENGTH (BUTLAST (EL (i - 1) dd_bounds_list)))
+                  (\i'.
+                       real_mul (EL (i' - 1) w)
+                       (iabs
+                       (EL (i' - 1)
+                       (BUTLAST (EL (i - 1) dd_bounds_list)))))) [109]
+                    by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"] 1 (ASM_REWRITE_TAC [More_list.LENGTH_BUTLAST]),4,12,11,10,9,8,7,6,14,25,28,30,42,108;
+                  real_le (real_of_num 0) (real_of_num 2) /\
+                  real_le
+                  (sum (1..i - 1)
+                  (\j.
+                       real_mul ((vector w :real^N)$j)
+                       (real_abs (partial2 j i f x))))
+                  (sum
+                   (1..LENGTH (BUTLAST (EL (i - 1) dd_bounds_list)))
+                  (\i'.
+                       real_mul (EL (i' - 1) w)
+                       (iabs
+                       (EL (i' - 1)
+                       (BUTLAST (EL (i - 1) dd_bounds_list)))))) [110]
+                    by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"] 2 (CONJ_TAC),4,12,11,10,9,8,7,6,14,25,28,30,42,71,109;
+                  real_le
+                  (real_mul (real_of_num 2)
+                  (sum (1..i - 1)
+                  (\j.
+                       real_mul ((vector :(real)list->real^N) w$j)
+                       (real_abs (partial2 j i f x)))))
+                  (real_mul (real_of_num 2)
+                  (sum
+                   (1..LENGTH (BUTLAST (EL (i - 1) dd_bounds_list)))
+                  (\i'.
+                       real_mul (EL (i' - 1) w)
+                       (iabs
+                       (EL (i' - 1)
+                       (BUTLAST (EL (i - 1) dd_bounds_list))))))) [111]
+                    by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"] 1 (MATCH_MP_TAC REAL_LE_LMUL),4,12,11,10,9,8,7,6,14,25,28,30,42,110;
+                  real_le
+                  (real_mul (EL (i - 1) w)
+                  (real_abs (partial2 i i f x)))
+                  (real_mul (EL (i - 1) w)
+                  (iabs (LAST (EL (i - 1) dd_bounds_list)))) /\
+                  real_le
+                  (real_mul (real_of_num 2)
+                  (sum (1..i - 1)
+                  (\j.
+                       real_mul ((vector w :real^N)$j)
+                       (real_abs (partial2 j i f x)))))
+                  (real_mul (real_of_num 2)
+                  (sum
+                   (1..LENGTH (BUTLAST (EL (i - 1) dd_bounds_list)))
+                  (\i'.
+                       real_mul (EL (i' - 1) w)
+                       (iabs
+                       (EL (i' - 1)
+                       (BUTLAST (EL (i - 1) dd_bounds_list))))))) [112]
+                    by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"] 2 (CONJ_TAC),4,12,11,10,9,8,7,6,14,25,28,30,42,70,111;
+                  real_le
+                  (real_add
+                   (real_mul (EL (i - 1) w)
+                   (real_abs (partial2 i i f x)))
+                  (real_mul (real_of_num 2)
+                  (sum (1..i - 1)
+                  (\j.
+                       real_mul ((vector w :real^N)$j)
+                       (real_abs (partial2 j i f x))))))
+                  (real_add
+                   (real_mul (EL (i - 1) w)
+                   (iabs (LAST (EL (i - 1) dd_bounds_list))))
+                  (real_mul (real_of_num 2)
+                  (sum
+                   (1..LENGTH (BUTLAST (EL (i - 1) dd_bounds_list)))
+                  (\i'.
+                       real_mul (EL (i' - 1) w)
+                       (iabs
+                       (EL (i' - 1)
+                       (BUTLAST (EL (i - 1) dd_bounds_list)))))))) [113]
+                    by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"] 1 (MATCH_MP_TAC REAL_LE_ADD2),4,12,11,10,9,8,7,6,14,25,28,30,42,112;
+                qed
+                  by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""; "len_i"] 2 (Ssreflect.new_rewrite [] [] M_taylor.ITLIST2_EQ_SUM),4,12,11,10,9,8,7,6,14,25,28,30,42,47,113;
+                real_le
+                (real_add
+                 (real_mul (EL (i - 1) w)
+                 (real_abs (partial2 i i f x)))
+                (real_mul (real_of_num 2)
+                (sum (1..i - 1)
+                (\j.
+                     real_mul ((vector w :real^N)$j)
+                     (real_abs (partial2 j i f x))))))
+                (real_add
+                 (real_mul (EL (i - 1) w)
+                 (iabs (LAST (EL (i - 1) dd_bounds_list))))
+                (real_mul (real_of_num 2)
+                (ITLIST2 (\a b c. real_add (real_mul b (iabs a)) c)
+                 (BUTLAST (EL (i - 1) dd_bounds_list))
+                 w
+                (real_of_num 0)))) [114] by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""] 2 (SUBGOAL_THEN
+  (parse_term "LENGTH (EL (i - 1) dd_bounds_list:(real#real)list) = i")
+  (LABEL_TAC "len_i")),4,12,11,10,9,8,7,6,14,25,28,30,40,41;
+                real_le (real_of_num 0) (EL (i - 1) w) /\
+                real_le
+                (real_add
+                 (real_mul (EL (i - 1) w)
+                 (real_abs (partial2 i i f x)))
+                (real_mul (real_of_num 2)
+                (sum (1..i - 1)
+                (\j.
+                     real_mul ((vector w :real^N)$j)
+                     (real_abs (partial2 j i f x))))))
+                (real_add
+                 (real_mul (EL (i - 1) w)
+                 (iabs (LAST (EL (i - 1) dd_bounds_list))))
+                (real_mul (real_of_num 2)
+                (ITLIST2 (\a b c. real_add (real_mul b (iabs a)) c)
+                 (BUTLAST (EL (i - 1) dd_bounds_list))
+                 w
+                (real_of_num 0)))) [115]
+                  by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""] 1 (ASM_SIMP_TAC []),4,12,11,10,9,8,7,6,14,25,28,30,114;
+              qed
+                by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"; ""] 1 (MATCH_MP_TAC REAL_LE_LMUL),4,12,11,10,9,8,7,6,14,25,28,30,115;
+              real_le
+              (real_mul (EL (i - 1) w)
+              (real_add
+               (real_mul (EL (i - 1) w) (real_abs (partial2 i i f x)))
+              (real_mul (real_of_num 2)
+              (sum (1..i - 1)
+              (\j.
+                   real_mul ((vector w :real^N)$j)
+                   (real_abs (partial2 j i f x)))))))
+              (real_mul (EL (i - 1) w)
+              (real_add
+               (real_mul (EL (i - 1) w)
+               (iabs (LAST (EL (i - 1) dd_bounds_list))))
+              (real_mul (real_of_num 2)
+              (ITLIST2 (\a b c. real_add (real_mul b (iabs a)) c)
+               (BUTLAST (EL (i - 1) dd_bounds_list))
+               w
+              (real_of_num 0))))) [116]
+                by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"] 1 (USE_THEN "i_in" ((o) ASSUME_TAC (REWRITE_RULE [IN_NUMSEG]))),4,12,11,10,9,8,7,6,14,25,28,29;
+            qed
+              by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"; "i_in"] 1 (ASM_SIMP_TAC [M_taylor.VECTOR_COMPONENT]),4,12,11,10,9,8,7,6,14,25,28,116;
+            !x'.
+                x' IN 1..dimindex (:N)
+                ==> real_le
+                    (real_mul ((vector w :real^N)$x')
+                    (real_add
+                     (real_mul ((vector w :real^N)$x')
+                     (real_abs (partial2 x' x' f x)))
+                    (real_mul (real_of_num 2)
+                    (sum (1..x' - 1)
+                    (\j.
+                         real_mul ((vector w :real^N)$j)
+                         (real_abs (partial2 j x' f x)))))))
+                    (real_mul (EL (x' - 1) w)
+                    (real_add
+                     (real_mul (EL (x' - 1) w)
+                     (iabs (LAST (EL (x' - 1) dd_bounds_list))))
+                    (real_mul (real_of_num 2)
+                    (ITLIST2 (\a b c. real_add (real_mul b (iabs a)) c)
+                     (BUTLAST (EL (x' - 1) dd_bounds_list))
+                     w
+                    (real_of_num 0))))) [117]
+              by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"] 1 (Ssreflect.move ["i"; "i_in"]),4,12,11,10,9,8,7,6,14,25,27;
+            FINITE (1..dimindex (:N)) /\
+            (!x'.
+                 x' IN 1..dimindex (:N)
+                 ==> real_le
+                     ((\i.
+                           real_mul ((vector w :real^N)$i)
+                           (real_add
+                            (real_mul ((vector w :real^N)$i)
+                            (real_abs (partial2 i i f x)))
+                           (real_mul (real_of_num 2)
+                           (sum (1..i - 1)
+                           (\j.
+                                real_mul ((vector w :real^N)$j)
+                                (real_abs (partial2 j i f x)))))))
+                     x')
+                     ((\i.
+                           real_mul (EL (i - 1) w)
+                           (real_add
+                            (real_mul (EL (i - 1) w)
+                            (iabs (LAST (EL (i - 1) dd_bounds_list))))
+                           (real_mul (real_of_num 2)
+                           (ITLIST2
+                            (\a b c. real_add (real_mul b (iabs a)) c)
+                            (BUTLAST (EL (i - 1) dd_bounds_list))
+                            w
+                           (real_of_num 0)))))
+                     x')) [118]
+              by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"] 1 (REWRITE_TAC [FINITE_NUMSEG])),4,12,11,10,9,8,7,6,14,25,117;
+            real_le
+            (sum (1..dimindex (:N))
+            (\i.
+                 real_mul ((vector w :real^N)$i)
+                 (real_add
+                  (real_mul ((vector w :real^N)$i)
+                  (real_abs (partial2 i i f x)))
+                 (real_mul (real_of_num 2)
+                 (sum (1..i - 1)
+                 (\j.
+                      real_mul ((vector w :real^N)$j)
+                      (real_abs (partial2 j i f x))))))))
+            (sum (1..dimindex (:N))
+            (\i.
+                 real_mul (EL (i - 1) w)
+                 (real_add
+                  (real_mul (EL (i - 1) w)
+                  (iabs (LAST (EL (i - 1) dd_bounds_list))))
+                 (real_mul (real_of_num 2)
+                 (ITLIST2 (\a b c. real_add (real_mul b (iabs a)) c)
+                  (BUTLAST (EL (i - 1) dd_bounds_list))
+                  w
+                 (real_of_num 0)))))) [119]
+              by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"] 1 (MATCH_MP_TAC SUM_LE),4,12,11,10,9,8,7,6,14,25,118;
+            real_le
+            (sum (1..dimindex (:N))
+            (\i.
+                 real_mul ((vector w :real^N)$i)
+                 (real_add
+                  (real_mul ((vector w :real^N)$i)
+                  (real_abs (partial2 i i f x)))
+                 (real_mul (real_of_num 2)
+                 (sum (1..i - 1)
+                 (\j.
+                      real_mul ((vector w :real^N)$j)
+                      (real_abs (partial2 j i f x))))))))
+            (sum (1..LENGTH dd_bounds_list)
+            (\i.
+                 real_mul (EL (i - 1) w)
+                 (real_add
+                  (real_mul (EL (i - 1) w)
+                  (iabs (LAST (EL (i - 1) dd_bounds_list))))
+                 (real_mul (real_of_num 2)
+                 (ITLIST2 (\a b c. real_add (real_mul b (iabs a)) c)
+                  (BUTLAST (EL (i - 1) dd_bounds_list))
+                  w
+                 (real_of_num 0)))))) [120]
+              by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"] 1 (ASM_REWRITE_TAC [LE_REFL]),4,12,11,10,9,8,7,6,14,25,119;
+            real_le
+            (sum (1..dimindex (:N))
+            (\i.
+                 real_mul ((vector w :real^N)$i)
+                 (real_add
+                  (real_mul ((vector w :real^N)$i)
+                  (real_abs (partial2 i i f x)))
+                 (real_mul (real_of_num 2)
+                 (sum (1..i - 1)
+                 (\j.
+                      real_mul ((vector w :real^N)$j)
+                      (real_abs (partial2 j i f x))))))))
+            (ITLIST2
+             (\list x z.
+                  real_add
+                  (real_mul x
+                  (real_add (real_mul x (iabs (LAST list)))
+                  (real_mul (real_of_num 2)
+                  (ITLIST2 (\a b c. real_add (real_mul b (iabs a)) c)
+                   (BUTLAST list)
+                   w
+                  (real_of_num 0)))))
+                  z)
+             dd_bounds_list
+             w
+            (real_of_num 0)) [121]
+              by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"] 2 (Ssreflect.new_rewrite [] [] M_taylor.ITLIST2_EQ_SUM),4,12,11,10,9,8,7,6,14,25,26,120;
+            real_le
+            (sum (1..dimindex (:N))
+            (\i.
+                 real_mul ((vector :(real)list->real^N) w$i)
+                 (real_add
+                  (real_mul ((vector :(real)list->real^N) w$i)
+                  (real_abs (partial2 i i f x)))
+                 (real_mul (real_of_num 2)
+                 (sum (1..i - 1)
+                 (\j.
+                      real_mul ((vector :(real)list->real^N) w$j)
+                      (real_abs (partial2 j i f x))))))))
+            s [122]
+              by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"] 1 (EXPAND_TAC "s"),4,12,11,10,9,8,7,6,14,25,121;
+            real_le
+            (sum (1..dimindex (:N))
+            (\i.
+                 real_mul ((vector :(real)list->real^N) w$i)
+                 (real_add
+                  (real_mul ((vector :(real)list->real^N) w$i)
+                  (real_abs (partial2 i i f x)))
+                 (real_mul (real_of_num 2)
+                 (sum (1..i - 1)
+                 (\j.
+                      real_mul ((vector :(real)list->real^N) w$j)
+                      (real_abs (partial2 j i f x))))))))
+            s /\
+            real_le s error [123]
+              by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"] 1 (ASM_REWRITE_TAC []),4,12,11,10,9,8,7,6,14,25,122;
+            ?y.
+                real_le
+                (sum (1..dimindex (:N))
+                (\i.
+                     real_mul ((vector :(real)list->real^N) w$i)
+                     (real_add
+                      (real_mul ((vector :(real)list->real^N) w$i)
+                      (real_abs (partial2 i i f x)))
+                     (real_mul (real_of_num 2)
+                     (sum (1..i - 1)
+                     (\j.
+                          real_mul ((vector :(real)list->real^N) w$j)
+                          (real_abs (partial2 j i f x))))))))
+                y /\
+                real_le y error [124]
+              by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"] 1 (EXISTS_TAC (parse_term "s:real")),4,12,11,10,9,8,7,6,14,25,123;
+          qed
+            by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"; "w_ge0"] 1 (MATCH_MP_TAC REAL_LE_TRANS),4,12,11,10,9,8,7,6,14,25,124;
+        qed by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"; "x_in"] 2 (SUBGOAL_THEN (parse_term "!i. i IN 1..dimindex (:N) ==> &0 <= EL (i - 1) w")
+  (LABEL_TAC "w_ge0")),4,12,11,10,9,8,7,6,14,15,24;
+      qed
+        by MIZ3_HOL_BRANCHES ["s_def"; "domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"] 1 (ASM_SIMP_TAC [Multivariate_taylor.m_taylor_error_eq]),4,12,11,10,9,8,7,6,13;
+    qed
+      by MIZ3_HOL_BRANCHES ["s_def"] 1 (Ssreflect.move ["domain"; "d2f"; "second"; "lw"; "ldd"; "ldd_all"; "s_le"]),4,5;
+    m_cell_domain domain y (vector w)
+    ==> diff2c_domain domain f
+    ==> (!x.
+    x IN closed_interval [domain]
+    ==> all_n 1 dd_bounds_list
+       (\i list_i.
+            all_n 1 list_i
+            (\j int. interval_arith (partial2 j i f x) int)))
+    ==> LENGTH w = dimindex (:N)
+    ==> LENGTH dd_bounds_list = dimindex (:N)
+    ==> all_n 1 dd_bounds_list (\i list. LENGTH list = i)
+    ==> real_le
+    (ITLIST2
+    (\list x z.
+    real_add
+    (real_mul x
+    (real_add (real_mul x (iabs (LAST list)))
+    (real_mul (real_of_num 2)
+    (ITLIST2 (\a b c. real_add (real_mul b (iabs a)) c) (BUTLAST list)
+     w
+    (real_of_num 0)))))
+    z)
+    dd_bounds_list
+    w
+    (real_of_num 0))
+    error
+    ==> m_taylor_error f domain (vector w) error [125]
+      by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.set_tac "s" (parse_term "ITLIST2 _1 _2 _3 _4")),3;
+  qed
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [Multivariate_taylor.second_bounded]),125;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+|miz}));;
 
 
-let M_TAYLOR_ERROR_ITLIST2_ALT = prove(`!f domain y w f_lo f_hi d_bounds_list dd_bounds_list error. 
+let M_TAYLOR_ERROR_ITLIST2_ALT = Miz3_inline.prove ~facts:["M_taylor.M_TAYLOR_ERROR_ITLIST2",M_TAYLOR_ERROR_ITLIST2](`!f domain y w f_lo f_hi d_bounds_list dd_bounds_list error. 
 	 m_taylor_interval f domain y (vector w:real^N) (f_lo, f_hi) d_bounds_list dd_bounds_list ==>
 	 LENGTH w = dimindex (:N) ==>
 	     LENGTH dd_bounds_list = dimindex (:N) ==>
@@ -1061,14 +2787,89 @@ let M_TAYLOR_ERROR_ITLIST2_ALT = prove(`!f domain y w f_lo f_hi d_bounds_list dd
 				      + &2 * ITLIST2 (\a b c. b * iabs a + c) (BUTLAST list) w (&0)) + z)
 	     dd_bounds_list w (&0) <= error ==>
 	     m_taylor_error f domain (vector w) error`,
-   REWRITE_TAC[m_taylor_interval] THEN REPEAT STRIP_TAC THEN
-     MP_TAC (SPEC_ALL M_TAYLOR_ERROR_ITLIST2) THEN ASM_REWRITE_TAC[]);;
+   ("@binding:Formal_ineqs/taylor/m_taylor.hl:1034:4:M_taylor.M_TAYLOR_ERROR_ITLIST2_ALT:0", {miz|!(f:real^N->real) domain y w f_lo f_hi d_bounds_list dd_bounds_list error. (m_taylor_interval f domain y (vector w) (f_lo,f_hi) d_bounds_list
+dd_bounds_list
+==> LENGTH w = dimindex (:N)
+==> LENGTH dd_bounds_list = dimindex (:N)
+==> all_n 1 dd_bounds_list (\i list. LENGTH list = i)
+==> ITLIST2
+    (\list x z.
+         x *
+         (x * iabs (LAST list) +
+          &2 * ITLIST2 (\a b c. b * iabs a + c) (BUTLAST list) w (&0)) +
+         z)
+    dd_bounds_list
+    w
+    (&0) <=
+    error
+==> m_taylor_error f domain (vector w) error)
+proof
+  forall f (domain :real^N#real^N) y w f_lo f_hi d_bounds_list dd_bounds_list error.
+      m_cell_domain (domain :real^N#real^N) y (vector w) /\
+      diff2c_domain (domain :real^N#real^N) f /\
+      m_lin_approx f y (f_lo,f_hi) d_bounds_list /\
+      second_bounded f (domain :real^N#real^N) dd_bounds_list
+      ==> LENGTH w = dimindex (:N)
+      ==> LENGTH dd_bounds_list = dimindex (:N)
+      ==> all_n 1 dd_bounds_list (\i list. LENGTH list = i)
+      ==> ITLIST2
+          (\list x z.
+               x *
+               (x * iabs (LAST list) +
+                &2 *
+                ITLIST2 (\a b c. b * iabs a + c) (BUTLAST list) w (&0)) +
+               z)
+          dd_bounds_list
+          w
+          (&0) <=
+          error
+      ==> m_taylor_error f (domain :real^N#real^N) (vector w) error [sufficient]
+  proof
+    let f be real^N->real;
+    let domain be real^N#real^N;
+    let y be real^N;
+    let w be (real)list;
+    let f_lo f_hi be real;
+    let d_bounds_list be (real#real)list;
+    let dd_bounds_list be ((real#real)list)list;
+    let error be real;
+    assume m_cell_domain domain y (vector w) /\
+    diff2c_domain domain f /\
+    m_lin_approx f y (f_lo,f_hi) d_bounds_list /\
+    second_bounded f domain dd_bounds_list [hyp];
+    assume LENGTH w = dimindex (:N) [hyp2];
+    assume LENGTH dd_bounds_list = dimindex (:N) [hyp3];
+    assume all_n 1 dd_bounds_list (\i list. LENGTH list = i) [hyp4];
+    assume ITLIST2
+    (\list x z.
+         x *
+         (x * iabs (LAST list) +
+          &2 * ITLIST2 (\a b c. b * iabs a + c) (BUTLAST list) w (&0)) +
+         z)
+    dd_bounds_list
+    w
+    (&0) <=
+    error [hyp5];
+  qed by (MP_TAC (SPEC_ALL M_taylor.M_TAYLOR_ERROR_ITLIST2) THEN ASM_REWRITE_TAC []), hyp, hyp2, hyp3, hyp4, hyp5;
+qed by REWRITE_TAC [Multivariate_taylor.m_taylor_interval], sufficient;
+|miz}));;
 
 
 
 (****************************)
 
-let M_TAYLOR_INTERVAL' = MY_RULE m_taylor_interval;;
+let M_TAYLOR_INTERVAL' = (Miz3_inline.theorem ~rules:["M_taylor.MY_RULE",MY_RULE] "@binding:Formal_ineqs/taylor/m_taylor.hl:1050:4:M_taylor.M_TAYLOR_INTERVAL':0" {miz|parameter w y be real^?1993603;
+parameter f_bounds be real#real;
+parameter d_bounds_list be (real#real)list;
+parameter f be real^?1993603->real;
+parameter domain be real^?1993603#real^?1993603;
+parameter dd_bounds_list be ((real#real)list)list;
+m_taylor_interval f domain y w f_bounds d_bounds_list dd_bounds_list <=>
+m_cell_domain domain y w /\
+diff2c_domain domain f /\
+m_lin_approx f y f_bounds d_bounds_list /\
+second_bounded f domain dd_bounds_list by M_taylor.MY_RULE Multivariate_taylor.m_taylor_interval;
+|miz});;
 
 let dest_m_taylor m_taylor_tm =
   let ltm1, dd_bounds_list = dest_comb m_taylor_tm in
@@ -1097,7 +2898,7 @@ let dest_m_taylor_thms n =
 
 (* bound *)
 let M_TAYLOR_BOUND' = 
-  prove(`m_taylor_interval f domain y (vector w:real^N) (f_lo, f_hi) d_bounds_list dd_bounds_list /\
+  Miz3_inline.prove ~facts:["M_taylor.ALL_N_EL",ALL_N_EL; "M_taylor.ITLIST2_EQ_SUM",ITLIST2_EQ_SUM; "M_taylor.VECTOR_COMPONENT",VECTOR_COMPONENT; "M_taylor.interval_arith_abs_le",interval_arith_abs_le](`m_taylor_interval f domain y (vector w:real^N) (f_lo, f_hi) d_bounds_list dd_bounds_list /\
 	  m_taylor_error f domain (vector w) error /\
 	  ITLIST2 (\a b c. b * iabs a + c) d_bounds_list w (&0) <= b /\
 	  b + inv(&2) * error <= a /\
@@ -1105,49 +2906,261 @@ let M_TAYLOR_BOUND' =
 	  f_hi + a <= hi /\
 	  LENGTH w = dimindex (:N) /\ LENGTH d_bounds_list = dimindex (:N) ==>
 	      (!x. x IN interval [domain] ==> interval_arith (f x) (lo, hi))`,
-   REWRITE_TAC[GSYM m_bounded_on_int; m_taylor_interval; m_lin_approx; ALL_N_EL] THEN
-     set_tac "s" `ITLIST2 _1 _2 _3 _4` THEN STRIP_TAC THEN
-     SUBGOAL_THEN `diff2_domain domain (f:real^N->real)` ASSUME_TAC THENL
-     [
-       UNDISCH_TAC `diff2c_domain domain (f:real^N->real)` THEN
-	 SIMP_TAC[diff2_domain; diff2c_domain; diff2c];
-       ALL_TAC
-     ] THEN
-     apply_tac m_taylor_bounds THEN
-     MAP_EVERY EXISTS_TAC [`y:real^N`; `vector w:real^N`; `error:real`; `f_lo:real`; `f_hi:real`; `a:real`] THEN
-     ASM_REWRITE_TAC[] THEN
-     MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `b + inv (&2) * error` THEN ASM_REWRITE_TAC[] THEN
-     REWRITE_TAC[real_div; REAL_MUL_AC] THEN
-     MATCH_MP_TAC REAL_LE_ADD2 THEN REWRITE_TAC[REAL_LE_REFL] THEN
-     MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `s:real` THEN ASM_REWRITE_TAC[] THEN
-     EXPAND_TAC "s" THEN new_rewrite [] [] ITLIST2_EQ_SUM THEN ASM_REWRITE_TAC[LE_REFL] THEN
-     MATCH_MP_TAC SUM_LE THEN REWRITE_TAC[FINITE_NUMSEG] THEN REPEAT STRIP_TAC THEN
-     MATCH_MP_TAC REAL_LE_MUL2 THEN ASM_SIMP_TAC[VECTOR_COMPONENT; REAL_LE_REFL; REAL_ABS_POS] THEN
-     CONJ_TAC THENL
-     [
-       UNDISCH_TAC `m_cell_domain domain (y:real^N) (vector w)` THEN
-	 new_rewrite [] [] pair_eq THEN REWRITE_TAC[m_cell_domain] THEN
-	 DISCH_THEN (MP_TAC o SPEC `x:num`) THEN ASM_REWRITE_TAC[] THEN
-	 ASM_SIMP_TAC[VECTOR_COMPONENT] THEN REAL_ARITH_TAC;
-       ALL_TAC
-     ] THEN
-     FIRST_X_ASSUM (MP_TAC o SPEC `x - 1`) THEN
-     ANTS_TAC THENL
-     [
-       POP_ASSUM MP_TAC THEN ASM_REWRITE_TAC[IN_NUMSEG] THEN ARITH_TAC;
-       ALL_TAC
-     ] THEN
-     DISCH_THEN (MP_TAC o MATCH_MP interval_arith_abs_le) THEN
-     SUBGOAL_THEN `1 + x - 1 = x` (fun th -> REWRITE_TAC[th]) THENL
-     [
-       POP_ASSUM MP_TAC THEN REWRITE_TAC[IN_NUMSEG] THEN ARITH_TAC;
-       ALL_TAC
-     ] THEN
-     DISCH_THEN MATCH_MP_TAC THEN REWRITE_TAC[REAL_LE_REFL]);;
+   ("@binding:Formal_ineqs/taylor/m_taylor.hl:1078:4:M_taylor.M_TAYLOR_BOUND':0", {miz|parameter y be real^N;
+parameter dd_bounds_list be ((real#real)list)list;
+parameter b error f_lo f_hi a lo hi be real;
+parameter w be (real)list;
+parameter d_bounds_list be (real#real)list;
+parameter domain be real^N#real^N;
+parameter f be real^N->real;
+m_taylor_interval f domain y (vector w) (f_lo,f_hi) d_bounds_list
+dd_bounds_list /\
+m_taylor_error f domain (vector w) error /\
+ITLIST2 (\a b c. b * iabs a + c) d_bounds_list w (&0) <= b /\
+b + inv (&2) * error <= a /\
+lo <= f_lo - a /\
+f_hi + a <= hi /\
+LENGTH w = dimindex (:N) /\
+LENGTH d_bounds_list = dimindex (:N)
+==> (forall x. x IN interval [domain] ==> interval_arith (f x) (lo,hi))
+proof
+  now [sufficient2]
+    let s be real;
+    assume ITLIST2 (\a b c. b * iabs a + c) d_bounds_list w (&0) = s [hyp];
+    thus (m_cell_domain domain y (vector w) /\
+     diff2c_domain domain f /\
+     (lift o f differentiable at y /\
+      interval_arith (f y) (f_lo,f_hi) /\
+      (forall i.
+           i < LENGTH d_bounds_list
+           ==> interval_arith (partial (1 + i) f y) (EL i d_bounds_list))) /\
+     second_bounded f domain dd_bounds_list) /\
+    m_taylor_error f domain (vector w) error /\
+    s <= b /\
+    b + inv (&2) * error <= a /\
+    lo <= f_lo - a /\
+    f_hi + a <= hi /\
+    LENGTH w = dimindex (:N) /\
+    LENGTH d_bounds_list = dimindex (:N)
+    ==> m_bounded_on_int f domain (lo,hi)
+    proof
+      assume (m_cell_domain domain y (vector w) /\
+       diff2c_domain domain f /\
+       (lift o f differentiable at y /\
+        interval_arith (f y) (f_lo,f_hi) /\
+        (forall i.
+             i < LENGTH d_bounds_list
+             ==> interval_arith (partial (1 + i) f y) (EL i d_bounds_list))) /\
+       second_bounded f domain dd_bounds_list) /\
+      m_taylor_error f domain (vector w) error /\
+      s <= b /\
+      b + inv (&2) * error <= a /\
+      lo <= f_lo - a /\
+      f_hi + a <= hi /\
+      LENGTH w = dimindex (:N) /\
+      LENGTH d_bounds_list = dimindex (:N) [hyp2];
+      m_cell_domain domain y (vector w) [part] by MESON_TAC, hyp2;
+      diff2c_domain domain f [part2] by MESON_TAC, hyp2;
+      lift o f differentiable at y [part3] by MESON_TAC, hyp2;
+      interval_arith (f y) (f_lo,f_hi) [part4] by MESON_TAC, hyp2;
+      forall i.
+          i < LENGTH d_bounds_list
+          ==> interval_arith (partial (1 + i) f y) (EL i d_bounds_list) [part5] by MESON_TAC, hyp2;
+      second_bounded f domain dd_bounds_list [part6] by MESON_TAC, hyp2;
+      m_taylor_error f domain (vector w) error [part7] by MESON_TAC, hyp2;
+      s <= b [part8] by MESON_TAC, hyp2;
+      b + inv (&2) * error <= a [part9] by MESON_TAC, hyp2;
+      lo <= f_lo - a [part10] by MESON_TAC, hyp2;
+      f_hi + a <= hi [part11] by MESON_TAC, hyp2;
+      LENGTH w = dimindex (:N) [part12] by MESON_TAC, hyp2;
+      LENGTH d_bounds_list = dimindex (:N) [part13] by MESON_TAC, hyp2;
+      diff2_domain domain f [fact]
+      proof
+        diff2c_domain domain f ==> diff2_domain domain f [sufficient28] by SIMP_TAC
+          [Multivariate_taylor.diff2_domain;
+          Multivariate_taylor.diff2c_domain;
+          Multivariate_taylor.diff2c];
+      qed by MATCH_MP_TAC, sufficient28, part2;
+      exists y'.
+          sum (1..dimindex (:N))
+          (\i. (vector :(real)list->real^N) w$i * abs (partial i f y)) +
+          error / &2 <=
+          y' /\
+          y' <= a [sufficient6]
+      proof
+        take b + inv (&2) * error;
+        exists y'.
+            sum (1..dimindex (:N))
+            (\i. (vector :(real)list->real^N) w$i * abs (partial i f y)) <=
+            y' /\
+            y' <= b [sufficient11]
+        proof
+          take s;
+          LENGTH d_bounds_list <= LENGTH w [first] by ASM_REWRITE_TAC [LE_REFL], hyp, part, part2, part3, part4, part5, part6, part7, part8, part9, part10, part11, part12, part13, fact;
+          sum (1..dimindex (:N))
+          (\i. (vector :(real)list->real^N) w$i * abs (partial i f y)) <=
+          sum (1..LENGTH d_bounds_list)
+          (\i. EL (i - 1) w * iabs (EL (i - 1) d_bounds_list)) [second]
+          proof
+            forall x.
+                x IN 1..dimindex (:N)
+                ==> (vector :(real)list->real^N) w$x * abs (partial x f y) <=
+                    EL (x - 1) w * iabs (EL (x - 1) d_bounds_list) [sufficient16]
+            proof
+              let x be num;
+              assume x IN 1..dimindex (:N) [hyp3];
+              &0 <= EL (x - 1) w /\
+              abs (partial x f y) <= iabs (EL (x - 1) d_bounds_list) [sufficient18]
+              proof
+                thus &0 <= EL (x - 1) w
+                proof
+                  FST domain$x <= y$x /\
+                  y$x <= SND domain$x /\
+                  max (y$x - FST domain$x) (SND domain$x - y$x) <=
+                  (vector :(real)list->real^N) w$x
+                  ==> &0 <= EL (x - 1) w [sufficient27] by (ASM_SIMP_TAC [M_taylor.VECTOR_COMPONENT] THEN REAL_ARITH_TAC), hyp, part2, part3, part4, part5, part6, part7, part8, part9, part10, part11, part12, part13, fact, hyp3;
+                  (x IN 1..dimindex (:N)
+                   ==> FST domain$x <= y$x /\
+                       y$x <= SND domain$x /\
+                       max (y$x - FST domain$x) (SND domain$x - y$x) <=
+                       (vector :(real)list->real^N) w$x)
+                  ==> &0 <= EL (x - 1) w [sufficient26] by ASM_REWRITE_TAC [], hyp, part2, part3, part4, part5, part6, part7, part8, part9, part10, part11, part12, part13, fact, hyp3, sufficient27;
+                  (forall i.
+                       i IN 1..dimindex (:N)
+                       ==> FST domain$i <= y$i /\
+                           y$i <= SND domain$i /\
+                           max (y$i - FST domain$i) (SND domain$i - y$i) <=
+                           (vector :(real)list->real^N) w$i)
+                  ==> &0 <= EL (x - 1) w [sufficient25] by DISCH_THEN ((o) MP_TAC (SPEC `x:num`)), hyp, part2, part3, part4, part5, part6, part7, part8, part9, part10, part11, part12, part13, fact, hyp3, sufficient26;
+                  m_cell_domain (FST domain,SND domain) y (vector w)
+                  ==> &0 <= EL (x - 1) w [sufficient24] by REWRITE_TAC [Multivariate_taylor.m_cell_domain], sufficient25;
+                  m_cell_domain domain y (vector w) ==> &0 <= EL (x - 1) w [sufficient23] by Ssreflect.new_rewrite [] [] Taylor_interval.pair_eq, hyp, part2, part3, part4, part5, part6, part7, part8, part9, part10, part11, part12, part13, fact, hyp3, sufficient24;
+                qed by MATCH_MP_TAC, sufficient23, part;
+                thus abs (partial x f y) <= iabs (EL (x - 1) d_bounds_list)
+                proof
+                  x - 1 < LENGTH d_bounds_list
+                  ==> interval_arith (partial (1 + x - 1) f y) (EL (x - 1) d_bounds_list) [fact2] by SPEC `x - 1`, part5;
+                  x - 1 < LENGTH d_bounds_list [first2]
+                  proof
+                    x IN 1..dimindex (:N) ==> x - 1 < LENGTH d_bounds_list [sufficient20] by (ASM_REWRITE_TAC [IN_NUMSEG] THEN ARITH_TAC), hyp, part, part2, part3, part4, part6, part7, part8, part9, part10, part11, part12, part13, fact;
+                  qed by MATCH_MP_TAC, sufficient20, hyp3;
+                  interval_arith (partial (1 + x - 1) f y) (EL (x - 1) d_bounds_list)
+                  ==> abs (partial x f y) <= iabs (EL (x - 1) d_bounds_list) [second2]
+                  proof
+                    1 + x - 1 = x [first3]
+                    proof
+                      x IN 1..dimindex (:N) ==> 1 + x - 1 = x [sufficient22] by (REWRITE_TAC [IN_NUMSEG] THEN ARITH_TAC), hyp, part, part2, part3, part4, part6, part7, part8, part9, part10, part11, part12, part13, fact;
+                    qed by MATCH_MP_TAC, sufficient22, hyp3;
+                    (forall y'.
+                         iabs (EL (x - 1) d_bounds_list) <= y'
+                         ==> abs (partial x f y) <= y')
+                    ==> abs (partial x f y) <= iabs (EL (x - 1) d_bounds_list) [second3] by (DISCH_THEN MATCH_MP_TAC THEN REWRITE_TAC [REAL_LE_REFL]), hyp, part, part2, part3, part4, part6, part7, part8, part9, part10, part11, part12, part13, fact, hyp3;
+                    (forall y'.
+                         iabs (EL (x - 1) d_bounds_list) <= y'
+                         ==> abs (partial (1 + x - 1) f y) <= y')
+                    ==> abs (partial x f y) <= iabs (EL (x - 1) d_bounds_list) [sufficient21] by SUBGOAL_THEN `1 + x - 1 = x` (fun th -> REWRITE_TAC [th]), hyp, part, part2, part3, part4, part6, part7, part8, part9, part10, part11, part12, part13, fact, hyp3, first3, second3;
+                  qed by DISCH_THEN ((o) MP_TAC (MATCH_MP M_taylor.interval_arith_abs_le)), hyp, part, part2, part3, part4, part6, part7, part8, part9, part10, part11, part12, part13, fact, hyp3, sufficient21;
+                  (x - 1 < LENGTH d_bounds_list
+                   ==> interval_arith (partial (1 + x - 1) f y)
+                       (EL (x - 1) d_bounds_list))
+                  ==> abs (partial x f y) <= iabs (EL (x - 1) d_bounds_list) [sufficient19] by ANTS_TAC, hyp, part, part2, part3, part4, part6, part7, part8, part9, part10, part11, part12, part13, fact, hyp3, first2, second2;
+                qed by MATCH_MP_TAC, sufficient19, fact2;
+              end;
+              &0 <= (vector :(real)list->real^N) w$x /\
+              (vector :(real)list->real^N) w$x <= EL (x - 1) w /\
+              &0 <= abs (partial x f y) /\
+              abs (partial x f y) <= iabs (EL (x - 1) d_bounds_list) [sufficient17] by ASM_SIMP_TAC [M_taylor.VECTOR_COMPONENT; REAL_LE_REFL; REAL_ABS_POS], hyp, part, part2, part3, part4, part5, part6, part7, part8, part9, part10, part11, part12, part13, fact, hyp3, sufficient18;
+            qed by MATCH_MP_TAC REAL_LE_MUL2, sufficient17;
+            FINITE (1..dimindex (:N)) /\
+            (forall x.
+                 x IN 1..dimindex (:N)
+                 ==> (\i. (vector :(real)list->real^N) w$i * abs (partial i f y)) x <=
+                     (\i. EL (i - 1) w * iabs (EL (i - 1) d_bounds_list)) x) [sufficient15] by REWRITE_TAC [FINITE_NUMSEG], sufficient16;
+            sum (1..dimindex (:N))
+            (\i. (vector :(real)list->real^N) w$i * abs (partial i f y)) <=
+            sum (1..dimindex (:N))
+            (\i. EL (i - 1) w * iabs (EL (i - 1) d_bounds_list)) [sufficient14] by MATCH_MP_TAC SUM_LE, sufficient15;
+          qed by ASM_REWRITE_TAC [LE_REFL], hyp, part, part2, part3, part4, part5, part6, part7, part8, part9, part10, part11, part12, part13, fact, sufficient14;
+          sum (1..dimindex (:N))
+          (\i. (vector :(real)list->real^N) w$i * abs (partial i f y)) <=
+          ITLIST2 (\a b c. b * iabs a + c) d_bounds_list w (&0) [sufficient13] by Ssreflect.new_rewrite [] [] M_taylor.ITLIST2_EQ_SUM, hyp, part, part2, part3, part4, part5, part6, part7, part8, part9, part10, part11, part12, part13, fact, first, second;
+          sum (1..dimindex (:N))
+          (\i. (vector :(real)list->real^N) w$i * abs (partial i f y)) <=
+          s [sufficient12] by EXPAND_TAC "s", hyp, part, part2, part3, part4, part5, part6, part7, part8, part9, part10, part11, part12, part13, fact, sufficient13;
+        qed by ASM_REWRITE_TAC [], hyp, part, part2, part3, part4, part5, part6, part7, part8, part9, part10, part11, part12, part13, fact, sufficient12;
+        sum (1..dimindex (:N))
+        (\i. (vector :(real)list->real^N) w$i * abs (partial i f y)) <=
+        b [sufficient10] by MATCH_MP_TAC REAL_LE_TRANS, sufficient11;
+        sum (1..dimindex (:N))
+        (\i. (vector :(real)list->real^N) w$i * abs (partial i f y)) <=
+        b /\
+        error * inv (&2) <= error * inv (&2) [sufficient9] by REWRITE_TAC [REAL_LE_REFL], sufficient10;
+        sum (1..dimindex (:N))
+        (\i. (vector :(real)list->real^N) w$i * abs (partial i f y)) +
+        error * inv (&2) <=
+        b + error * inv (&2) [sufficient8] by MATCH_MP_TAC REAL_LE_ADD2, sufficient9;
+        sum (1..dimindex (:N))
+        (\i. (vector :(real)list->real^N) w$i * abs (partial i f y)) +
+        error / &2 <=
+        b + inv (&2) * error [sufficient7] by REWRITE_TAC [real_div; REAL_MUL_AC], sufficient8;
+      qed by ASM_REWRITE_TAC [], hyp, part, part2, part3, part4, part5, part6, part7, part8, part9, part10, part11, part12, part13, fact, sufficient7;
+      sum (1..dimindex (:N))
+      (\i. (vector :(real)list->real^N) w$i * abs (partial i f y)) +
+      error / &2 <=
+      a [sufficient5] by MATCH_MP_TAC REAL_LE_TRANS, sufficient6;
+      (((((m_cell_domain domain y (vector w :real^N) /\
+           diff2_domain domain f) /\
+          m_taylor_error f domain (vector w :real^N) error) /\
+         interval_arith (f y) (f_lo,f_hi)) /\
+        sum (1..dimindex (:N))
+        (\i. (vector w :real^N)$i * abs (partial i f y)) +
+        error / &2 <=
+        a) /\
+       lo <= f_lo - a) /\
+      f_hi + a <= hi [sufficient4] by ASM_REWRITE_TAC [], hyp, part, part2, part3, part4, part5, part6, part7, part8, part9, part10, part11, part12, part13, fact, sufficient5;
+      exists y w dd_bound lo' hi' err_bound.
+          (((((m_cell_domain domain y w /\ diff2_domain domain f) /\
+              m_taylor_error f domain w dd_bound) /\
+             interval_arith (f y) (lo',hi')) /\
+            sum (1..dimindex (:N)) (\i. w$i * abs (partial i f y)) +
+            dd_bound / &2 <=
+            err_bound) /\
+           lo <= lo' - err_bound) /\
+          hi' + err_bound <= hi [sufficient3] by MAP_EVERY EXISTS_TAC
+        [`y:real^N`;
+        `vector w:real^N`;
+        `error:real`;
+        `f_lo:real`;
+        `f_hi:real`;
+        `a:real`], hyp, part, part2, part3, part4, part5, part6, part7, part8, part9, part10, part11, part12, part13, fact, sufficient4;
+    qed by Ssreflect.apply_tac Multivariate_taylor.m_taylor_bounds, hyp, part, part2, part3, part4, part5, part6, part7, part8, part9, part10, part11, part12, part13, fact, sufficient3;
+  end;
+  (m_cell_domain domain y (vector w) /\
+   diff2c_domain domain f /\
+   (lift o f differentiable at y /\
+    interval_arith (f y) (f_lo,f_hi) /\
+    (forall i.
+         i < LENGTH d_bounds_list
+         ==> interval_arith (partial (1 + i) f y) (EL i d_bounds_list))) /\
+   second_bounded f domain dd_bounds_list) /\
+  m_taylor_error f domain (vector w) error /\
+  ITLIST2 (\a b c. b * iabs a + c) d_bounds_list w (&0) <= b /\
+  b + inv (&2) * error <= a /\
+  lo <= f_lo - a /\
+  f_hi + a <= hi /\
+  LENGTH w = dimindex (:N) /\
+  LENGTH d_bounds_list = dimindex (:N)
+  ==> m_bounded_on_int f domain (lo,hi) [sufficient] by Ssreflect.set_tac "s" `ITLIST2 _1 _2 _3 _4`, sufficient2;
+qed by REWRITE_TAC
+  [GSYM Multivariate_taylor.m_bounded_on_int;
+  Multivariate_taylor.m_taylor_interval;
+  Multivariate_taylor.m_lin_approx;
+  M_taylor.ALL_N_EL], sufficient;
+|miz}));;
 
 
 (* upper *)
-let M_TAYLOR_UPPER_BOUND' = prove(`m_taylor_interval f domain y (vector w) (f_lo, f_hi) 
+let M_TAYLOR_UPPER_BOUND' = Miz3_inline.prove ~facts:["M_taylor.M_TAYLOR_BOUND'",M_TAYLOR_BOUND'](`m_taylor_interval f domain y (vector w) (f_lo, f_hi) 
 				    d_bounds_list dd_bounds_list /\
 				    m_taylor_error f domain (vector w:real^N) error /\
 				    ITLIST2 (\a b c. b * iabs a + c) d_bounds_list w (&0) <= b /\
@@ -1155,13 +3168,51 @@ let M_TAYLOR_UPPER_BOUND' = prove(`m_taylor_interval f domain y (vector w) (f_lo
 				    f_hi + a <= hi /\
 				    LENGTH w = dimindex (:N) /\ LENGTH d_bounds_list = dimindex (:N) ==>
 					(!p. p IN interval [domain] ==> f p <= hi)`,
-   STRIP_TAC THEN
-     MP_TAC (INST[`f_lo - a:real`, `lo:real`] M_TAYLOR_BOUND') THEN
-     ASM_SIMP_TAC[interval_arith; REAL_LE_REFL]);;
+   ("@binding:Formal_ineqs/taylor/m_taylor.hl:1129:4:M_taylor.M_TAYLOR_UPPER_BOUND':0", {miz|parameter y be real^N;
+parameter f_lo b error f_hi a hi be real;
+parameter dd_bounds_list be ((real#real)list)list;
+parameter w be (real)list;
+parameter d_bounds_list be (real#real)list;
+parameter domain be real^N#real^N;
+parameter f be real^N->real;
+m_taylor_interval f domain y (vector w) (f_lo,f_hi) d_bounds_list
+dd_bounds_list /\
+m_taylor_error f domain (vector w) error /\
+ITLIST2 (\a b c. b * iabs a + c) d_bounds_list w (&0) <= b /\
+b + inv (&2) * error <= a /\
+f_hi + a <= hi /\
+LENGTH w = dimindex (:N) /\
+LENGTH d_bounds_list = dimindex (:N)
+==> (forall p. p IN interval [domain] ==> f p <= hi)
+proof
+  assume m_taylor_interval f domain y (vector w) (f_lo,f_hi) d_bounds_list
+  dd_bounds_list /\
+  m_taylor_error f domain (vector w) error /\
+  ITLIST2 (\a b c. b * iabs a + c) d_bounds_list w (&0) <= b /\
+  b + inv (&2) * error <= a /\
+  f_hi + a <= hi /\
+  LENGTH w = dimindex (:N) /\
+  LENGTH d_bounds_list = dimindex (:N) [hyp];
+  (m_taylor_interval f domain y (vector w) (f_lo,f_hi) d_bounds_list
+   dd_bounds_list /\
+   m_taylor_error f domain (vector w) error /\
+   ITLIST2 (\a b c. b * iabs a + c) d_bounds_list w (&0) <= b /\
+   b + inv (&2) * error <= a /\
+   f_lo - a <= f_lo - a /\
+   f_hi + a <= hi /\
+   LENGTH w = dimindex (:N) /\
+   LENGTH d_bounds_list = dimindex (:N)
+   ==> (forall x.
+            x IN interval [domain] ==> interval_arith (f x) (f_lo - a,hi)))
+  ==> (forall p. p IN interval [domain] ==> f p <= hi) [sufficient] by ASM_SIMP_TAC [Interval_arith.interval_arith; REAL_LE_REFL], hyp;
+qed by MP_TAC
+  (INST [(`f_lo - a:real`, `lo:real`)]
+     M_taylor.M_TAYLOR_BOUND'), hyp, sufficient;
+|miz}));;
 
 
 (* lower *)
-let M_TAYLOR_LOWER_BOUND' = prove(`m_taylor_interval f domain y (vector w:real^N) (f_lo, f_hi) 
+let M_TAYLOR_LOWER_BOUND' = Miz3_inline.prove ~facts:["M_taylor.M_TAYLOR_BOUND'",M_TAYLOR_BOUND'](`m_taylor_interval f domain y (vector w:real^N) (f_lo, f_hi) 
 				    d_bounds_list dd_bounds_list /\
 				    m_taylor_error f domain (vector w) error /\
 				    ITLIST2 (\a b c. b * iabs a + c) d_bounds_list w (&0) <= b /\
@@ -1169,9 +3220,47 @@ let M_TAYLOR_LOWER_BOUND' = prove(`m_taylor_interval f domain y (vector w:real^N
 				    lo <= f_lo - a /\
 				    LENGTH w = dimindex (:N) /\ LENGTH d_bounds_list = dimindex (:N) ==>
 				    (!p. p IN interval [domain] ==> lo <= f p)`,
-   STRIP_TAC THEN
-     MP_TAC (INST[`f_hi + a:real`, `hi:real`] M_TAYLOR_BOUND') THEN
-     ASM_SIMP_TAC[interval_arith; REAL_LE_REFL]);;
+   ("@binding:Formal_ineqs/taylor/m_taylor.hl:1143:4:M_taylor.M_TAYLOR_LOWER_BOUND':0", {miz|parameter y be real^N;
+parameter f_hi b error f_lo a lo be real;
+parameter dd_bounds_list be ((real#real)list)list;
+parameter w be (real)list;
+parameter d_bounds_list be (real#real)list;
+parameter domain be real^N#real^N;
+parameter f be real^N->real;
+m_taylor_interval f domain y (vector w) (f_lo,f_hi) d_bounds_list
+dd_bounds_list /\
+m_taylor_error f domain (vector w) error /\
+ITLIST2 (\a b c. b * iabs a + c) d_bounds_list w (&0) <= b /\
+b + inv (&2) * error <= a /\
+lo <= f_lo - a /\
+LENGTH w = dimindex (:N) /\
+LENGTH d_bounds_list = dimindex (:N)
+==> (forall p. p IN interval [domain] ==> lo <= f p)
+proof
+  assume m_taylor_interval f domain y (vector w) (f_lo,f_hi) d_bounds_list
+  dd_bounds_list /\
+  m_taylor_error f domain (vector w) error /\
+  ITLIST2 (\a b c. b * iabs a + c) d_bounds_list w (&0) <= b /\
+  b + inv (&2) * error <= a /\
+  lo <= f_lo - a /\
+  LENGTH w = dimindex (:N) /\
+  LENGTH d_bounds_list = dimindex (:N) [hyp];
+  (m_taylor_interval f domain y (vector w) (f_lo,f_hi) d_bounds_list
+   dd_bounds_list /\
+   m_taylor_error f domain (vector w) error /\
+   ITLIST2 (\a b c. b * iabs a + c) d_bounds_list w (&0) <= b /\
+   b + inv (&2) * error <= a /\
+   lo <= f_lo - a /\
+   f_hi + a <= f_hi + a /\
+   LENGTH w = dimindex (:N) /\
+   LENGTH d_bounds_list = dimindex (:N)
+   ==> (forall x.
+            x IN interval [domain] ==> interval_arith (f x) (lo,f_hi + a)))
+  ==> (forall p. p IN interval [domain] ==> lo <= f p) [sufficient] by ASM_SIMP_TAC [Interval_arith.interval_arith; REAL_LE_REFL], hyp;
+qed by MP_TAC
+  (INST [(`f_hi + a:real`, `hi:real`)]
+     M_taylor.M_TAYLOR_BOUND'), hyp, sufficient;
+|miz}));;
 
 
 
@@ -1297,7 +3386,7 @@ let eval_m_taylor_bound = eval_m_taylor_bounds0 "bound";;
 
 (* bound *)
 let M_TAYLOR_PARTIAL_BOUND' = 
-  prove(`m_taylor_interval f domain (y:real^N) (vector w) f_bounds d_bounds_list dd_bounds_list /\
+  Miz3_inline.prove ~facts:["M_taylor.ALL_N_EL",ALL_N_EL; "M_taylor.ITLIST2_EQ_SUM",ITLIST2_EQ_SUM; "M_taylor.VECTOR_COMPONENT",VECTOR_COMPONENT; "M_taylor.interval_arith_abs_le",interval_arith_abs_le](`m_taylor_interval f domain (y:real^N) (vector w) f_bounds d_bounds_list dd_bounds_list /\
 	  i IN 1..dimindex (:N) /\
 	  EL (i - 1) d_bounds_list = (df_lo, df_hi) /\
           (!x. x IN interval [domain] ==> all_n 1 dd_list 
@@ -1309,59 +3398,375 @@ let M_TAYLOR_PARTIAL_BOUND' =
 	  df_hi + error <= hi ==>
 	  lo <= df_lo - error ==>
 	  (!x. x IN interval [domain] ==> interval_arith (partial i f x) (lo, hi))`,
-   REWRITE_TAC[m_taylor_interval; m_lin_approx; ALL_N_EL; GSYM m_bounded_on_int] THEN
-     set_tac "s" `ITLIST2 _1 _2 _3 _4` THEN REPEAT STRIP_TAC THEN
-     SUBGOAL_THEN `1 <= i /\ i <= dimindex (:N)` (LABEL_TAC "i_in") THENL
-     [
-       ASM_REWRITE_TAC[GSYM IN_NUMSEG];
-       ALL_TAC
-     ] THEN
-     SUBGOAL_THEN `diff2_domain domain (f:real^N->real)` ASSUME_TAC THENL
-     [
-       UNDISCH_TAC `diff2c_domain domain (f:real^N->real)` THEN
-	 SIMP_TAC[diff2_domain; diff2c_domain; diff2c];
-       ALL_TAC
-     ] THEN
-     REWRITE_TAC[ETA_AX] THEN apply_tac m_taylor_partial_bounds THEN
-     MAP_EVERY EXISTS_TAC [`y:real^N`; `vector w:real^N`; `error:real`; `df_lo:real`; `df_hi:real`] THEN
-     ASM_REWRITE_TAC[] THEN
-     FIRST_X_ASSUM (MP_TAC o SPEC `i - 1`) THEN
-     ASM_SIMP_TAC[ARITH_RULE `1 <= i /\ i <= n ==> i - 1 < n`] THEN
-     ASM_SIMP_TAC[ARITH_RULE `1 <= i ==> 1 + i - 1 = i`; interval_arith] THEN
-     DISCH_THEN (fun th -> ALL_TAC) THEN
-     REWRITE_TAC[m_taylor_partial_error] THEN REPEAT STRIP_TAC THEN
-     MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `s:real` THEN ASM_REWRITE_TAC[] THEN
-     EXPAND_TAC "s" THEN new_rewrite [] [] ITLIST2_EQ_SUM THEN ASM_REWRITE_TAC[LE_REFL] THEN
-     MATCH_MP_TAC SUM_LE THEN REWRITE_TAC[FINITE_NUMSEG] THEN
-     move ["j"; "j_in"] THEN
-     ASM_SIMP_TAC[VECTOR_COMPONENT] THEN
-     MATCH_MP_TAC REAL_LE_LMUL THEN CONJ_TAC THENL
-     [
-       UNDISCH_TAC `m_cell_domain domain (y:real^N) (vector w)` THEN
-	 new_rewrite [] [] pair_eq THEN REWRITE_TAC[m_cell_domain] THEN
-	 DISCH_THEN (MP_TAC o SPEC `j:num`) THEN ASM_REWRITE_TAC[] THEN
-	 ASM_SIMP_TAC[VECTOR_COMPONENT] THEN REAL_ARITH_TAC;
-       ALL_TAC
-     ] THEN
-     FIRST_X_ASSUM (MP_TAC o SPEC `x:real^N`) THEN ASM_REWRITE_TAC[] THEN
-     DISCH_THEN (MP_TAC o SPEC `j - 1`) THEN
-     POP_ASSUM MP_TAC THEN REWRITE_TAC[IN_NUMSEG] THEN DISCH_TAC THEN
-     ASM_SIMP_TAC[ARITH_RULE `1 <= j /\ j <= n ==> j - 1 < n`] THEN
-     ASM_SIMP_TAC[ARITH_RULE `!i. 1 <= i ==> 1 + i - 1 = i`; GSYM partial2] THEN
-     DISCH_THEN (MP_TAC o MATCH_MP interval_arith_abs_le) THEN
-     COND_CASES_TAC THEN TRY (DISCH_THEN MATCH_MP_TAC THEN REWRITE_TAC[REAL_LE_REFL]) THEN
-     new_rewrite [] [] mixed_second_partials THENL
-     [
-       UNDISCH_TAC `diff2c_domain domain (f:real^N->real)` THEN
-	 ASM_SIMP_TAC[diff2c_domain];
-       ALL_TAC
-     ] THEN
-     DISCH_THEN MATCH_MP_TAC THEN REWRITE_TAC[REAL_LE_REFL]);;
+   ("@binding:Formal_ineqs/taylor/m_taylor.hl:1278:4:M_taylor.M_TAYLOR_PARTIAL_BOUND':0", {miz|parameter y be real^N;
+parameter f_bounds be real#real;
+parameter dd_bounds_list be ((real#real)list)list;
+parameter d_bounds_list dd_list be (real#real)list;
+parameter w be (real)list;
+parameter df_hi df_lo error lo hi be real;
+parameter domain be real^N#real^N;
+parameter i be num;
+parameter f be real^N->real;
+m_taylor_interval f domain y (vector w) f_bounds d_bounds_list
+dd_bounds_list /\
+i IN 1..dimindex (:N) /\
+EL (i - 1) d_bounds_list = df_lo,df_hi /\
+(forall x.
+     x IN interval [domain]
+     ==> all_n 1 dd_list
+         (\j int.
+              interval_arith
+              (if j <= i then partial2 j i f x else partial2 i j f x)
+              int)) /\
+LENGTH dd_list = dimindex (:N) /\
+LENGTH d_bounds_list = dimindex (:N) /\
+LENGTH w = dimindex (:N) /\
+ITLIST2 (\a b c. b * iabs a + c) dd_list w (&0) <= error /\
+df_hi + error <= hi
+==> lo <= df_lo - error
+==> (forall x.
+         x IN interval [domain]
+         ==> interval_arith (partial i f x) (lo,hi))
+proof
+  now [sufficient2]
+    let s be real;
+    assume ITLIST2 (\a b c. b * iabs a + c) dd_list w (&0) = s [hyp];
+    thus (m_cell_domain domain y (vector w) /\
+     diff2c_domain domain f /\
+     (lift o f differentiable at y /\
+      interval_arith (f y) f_bounds /\
+      (forall i.
+           i < LENGTH d_bounds_list
+           ==> interval_arith (partial (1 + i) f y) (EL i d_bounds_list))) /\
+     second_bounded f domain dd_bounds_list) /\
+    i IN 1..dimindex (:N) /\
+    EL (i - 1) d_bounds_list = df_lo,df_hi /\
+    (forall x.
+         x IN interval [domain]
+         ==> (forall i'.
+                  i' < LENGTH dd_list
+                  ==> interval_arith
+                      (if 1 + i' <= i
+                       then partial2 (1 + i') i f x
+                       else partial2 i (1 + i') f x)
+                      (EL i' dd_list))) /\
+    LENGTH dd_list = dimindex (:N) /\
+    LENGTH d_bounds_list = dimindex (:N) /\
+    LENGTH w = dimindex (:N) /\
+    s <= error /\
+    df_hi + error <= hi
+    ==> lo <= df_lo - error
+    ==> m_bounded_on_int (\x. partial i f x) domain (lo,hi)
+    proof
+      assume (m_cell_domain domain y (vector w) /\
+       diff2c_domain domain f /\
+       (lift o f differentiable at y /\
+        interval_arith (f y) f_bounds /\
+        (forall i.
+             i < LENGTH d_bounds_list
+             ==> interval_arith (partial (1 + i) f y) (EL i d_bounds_list))) /\
+       second_bounded f domain dd_bounds_list) /\
+      i IN 1..dimindex (:N) /\
+      EL (i - 1) d_bounds_list = df_lo,df_hi /\
+      (forall x.
+           x IN interval [domain]
+           ==> (forall i'.
+                    i' < LENGTH dd_list
+                    ==> interval_arith
+                        (if 1 + i' <= i
+                         then partial2 (1 + i') i f x
+                         else partial2 i (1 + i') f x)
+                        (EL i' dd_list))) /\
+      LENGTH dd_list = dimindex (:N) /\
+      LENGTH d_bounds_list = dimindex (:N) /\
+      LENGTH w = dimindex (:N) /\
+      s <= error /\
+      df_hi + error <= hi [hyp2];
+      m_cell_domain domain y (vector w) [part] by MESON_TAC, hyp2;
+      diff2c_domain domain f [part2] by MESON_TAC, hyp2;
+      lift o f differentiable at y [part3] by MESON_TAC, hyp2;
+      interval_arith (f y) f_bounds [part4] by MESON_TAC, hyp2;
+      forall i.
+          i < LENGTH d_bounds_list
+          ==> interval_arith (partial (1 + i) f y) (EL i d_bounds_list) [part5] by MESON_TAC, hyp2;
+      second_bounded f domain dd_bounds_list [part6] by MESON_TAC, hyp2;
+      i IN 1..dimindex (:N) [part7] by MESON_TAC, hyp2;
+      EL (i - 1) d_bounds_list = df_lo,df_hi [part8] by MESON_TAC, hyp2;
+      forall x.
+          x IN interval [domain]
+          ==> (forall i'.
+                   i' < LENGTH dd_list
+                   ==> interval_arith
+                       (if 1 + i' <= i
+                        then partial2 (1 + i') i f x
+                        else partial2 i (1 + i') f x)
+                       (EL i' dd_list)) [part9] by MESON_TAC, hyp2;
+      LENGTH dd_list = dimindex (:N) [part10] by MESON_TAC, hyp2;
+      LENGTH d_bounds_list = dimindex (:N) [part11] by MESON_TAC, hyp2;
+      LENGTH w = dimindex (:N) [part12] by MESON_TAC, hyp2;
+      s <= error [part13] by MESON_TAC, hyp2;
+      df_hi + error <= hi [part14] by MESON_TAC, hyp2;
+      assume lo <= df_lo - error [hyp3];
+      1 <= i /\ i <= dimindex (:N) [fact] by ASM_REWRITE_TAC [GSYM IN_NUMSEG], hyp, part, part2, part3, part4, part5, part6, part7, part8, part9, part10, part11, part12, part13, part14, hyp3;
+      diff2_domain domain f [fact2]
+      proof
+        diff2c_domain domain f ==> diff2_domain domain f [sufficient35] by SIMP_TAC
+          [Multivariate_taylor.diff2_domain;
+          Multivariate_taylor.diff2c_domain;
+          Multivariate_taylor.diff2c];
+      qed by MATCH_MP_TAC, sufficient35, part2;
+      i - 1 < LENGTH d_bounds_list
+      ==> interval_arith (partial (1 + i - 1) f y) (EL (i - 1) d_bounds_list) [fact3] by SPEC `i - 1`, part5;
+      forall x.
+          x IN interval [domain]
+          ==> sum (1..dimindex (:N))
+              (\j. (vector w :real^N)$j * abs (partial j (partial i f) x)) <=
+              error [sufficient11]
+      proof
+        let x be real^N;
+        assume (x IN interval [domain]) [hyp4];
+        exists y.
+            sum (1..dimindex (:N))
+            (\j.
+                 (vector :(real)list->real^N) w$j *
+                 abs (partial j (partial i f) x)) <=
+            y /\
+            y <= error [sufficient12]
+        proof
+          take s;
+          LENGTH dd_list <= LENGTH w [first] by ASM_REWRITE_TAC [LE_REFL], hyp, part, part2, part3, part4, part6, part7, part8, part9, part10, part11, part12, part13, part14, hyp3, fact, fact2, hyp4;
+          sum (1..dimindex (:N))
+          (\j.
+               (vector :(real)list->real^N) w$j * abs (partial j (partial i f) x)) <=
+          sum (1..LENGTH dd_list) (\i. EL (i - 1) w * iabs (EL (i - 1) dd_list)) [second]
+          proof
+            now [sufficient18]
+              let j be num;
+              assume j IN 1..dimindex (:N) [hyp5];
+              thus (vector :(real)list->real^N) w$j * abs (partial j (partial i f) x) <=
+              EL (j - 1) w * iabs (EL (j - 1) dd_list)
+              proof
+                &0 <= EL (j - 1) w /\
+                abs (partial j (partial i f) x) <= iabs (EL (j - 1) dd_list) [sufficient20]
+                proof
+                  thus &0 <= EL (j - 1) w
+                  proof
+                    FST domain$j <= y$j /\
+                    y$j <= SND domain$j /\
+                    max (y$j - FST domain$j) (SND domain$j - y$j) <=
+                    (vector :(real)list->real^N) w$j
+                    ==> &0 <= EL (j - 1) w [sufficient34] by (ASM_SIMP_TAC [M_taylor.VECTOR_COMPONENT] THEN REAL_ARITH_TAC), hyp, part2, part3, part4, part6, part7, part8, part9, part10, part11, part12, part13, part14, hyp3, fact, fact2, hyp4, hyp5;
+                    (j IN 1..dimindex (:N)
+                     ==> FST domain$j <= y$j /\
+                         y$j <= SND domain$j /\
+                         max (y$j - FST domain$j) (SND domain$j - y$j) <=
+                         (vector :(real)list->real^N) w$j)
+                    ==> &0 <= EL (j - 1) w [sufficient33] by ASM_REWRITE_TAC [], hyp, part2, part3, part4, part6, part7, part8, part9, part10, part11, part12, part13, part14, hyp3, fact, fact2, hyp4, hyp5, sufficient34;
+                    (forall i.
+                         i IN 1..dimindex (:N)
+                         ==> FST domain$i <= y$i /\
+                             y$i <= SND domain$i /\
+                             max (y$i - FST domain$i) (SND domain$i - y$i) <=
+                             (vector :(real)list->real^N) w$i)
+                    ==> &0 <= EL (j - 1) w [sufficient32] by DISCH_THEN ((o) MP_TAC (SPEC `j:num`)), hyp, part2, part3, part4, part6, part7, part8, part9, part10, part11, part12, part13, part14, hyp3, fact, fact2, hyp4, hyp5, sufficient33;
+                    m_cell_domain (FST domain,SND domain) y (vector w)
+                    ==> &0 <= EL (j - 1) w [sufficient31] by REWRITE_TAC [Multivariate_taylor.m_cell_domain], sufficient32;
+                    m_cell_domain domain y (vector w) ==> &0 <= EL (j - 1) w [sufficient30] by Ssreflect.new_rewrite [] [] Taylor_interval.pair_eq, hyp, part2, part3, part4, part6, part7, part8, part9, part10, part11, part12, part13, part14, hyp3, fact, fact2, hyp4, hyp5, sufficient31;
+                  qed by MATCH_MP_TAC, sufficient30, part;
+                  thus abs (partial j (partial i f) x) <= iabs (EL (j - 1) dd_list)
+                  proof
+                    x IN interval [domain]
+                    ==> (forall i'.
+                             i' < LENGTH dd_list
+                             ==> interval_arith
+                                 (if 1 + i' <= i
+                                  then partial2 (1 + i') i f x
+                                  else partial2 i (1 + i') f x)
+                                 (EL i' dd_list)) [fact4] by SPEC `x:real^N`, part9;
+                    1 <= j /\ j <= dimindex (:N)
+                    ==> (j - 1 < dimindex (:N)
+                         ==> interval_arith
+                             (if 1 + j - 1 <= i
+                              then partial2 (1 + j - 1) i f x
+                              else partial2 i (1 + j - 1) f x)
+                             (EL (j - 1) dd_list))
+                    ==> abs (partial j (partial i f) x) <= iabs (EL (j - 1) dd_list) [sufficient25]
+                    proof
+                      assume 1 <= j /\ j <= dimindex (:N) [hyp6];
+                      (forall y.
+                           iabs (EL (j - 1) dd_list) <= y
+                           ==> abs (if j <= i then partial2 j i f x else partial2 i j f x) <=
+                               y)
+                      ==> abs (partial2 j i f x) <= iabs (EL (j - 1) dd_list) [sufficient28]
+                      proof
+                        cases;
+                        suppose j <= i [case_hyp];
+                          (forall y.
+                               iabs (EL (j - 1) dd_list) <= y ==> abs (partial2 j i f x) <= y)
+                          ==> abs (partial2 j i f x) <= iabs (EL (j - 1) dd_list) [reduced] by TRY (then_ (DISCH_THEN MATCH_MP_TAC) (REWRITE_TAC [REAL_LE_REFL])), hyp, part, part2, part3, part4, part6, part7, part8, part10, part11, part12, part13, part14, hyp3, fact, fact2, hyp4, hyp6, case_hyp;
+                        qed by REWRITE_TAC, case_hyp, reduced;
+                        suppose ~(j <= i) [case_hyp2];
+                          diff2c f x [first2]
+                          proof
+                            diff2c_domain domain f ==> diff2c f x [sufficient29] by ASM_SIMP_TAC [Multivariate_taylor.diff2c_domain], hyp, part, part3, part4, part6, part7, part8, part10, part11, part12, part13, part14, hyp3, fact, fact2, hyp4, hyp6, case_hyp2;
+                          qed by MATCH_MP_TAC, sufficient29, part2;
+                          (forall y.
+                               iabs (EL (j - 1) dd_list) <= y ==> abs (partial2 j i f x) <= y)
+                          ==> abs (partial2 j i f x) <= iabs (EL (j - 1) dd_list) [second2] by (DISCH_THEN MATCH_MP_TAC THEN REWRITE_TAC [REAL_LE_REFL]), hyp, part, part2, part3, part4, part6, part7, part8, part10, part11, part12, part13, part14, hyp3, fact, fact2, hyp4, hyp6, case_hyp2;
+                          (forall y.
+                               iabs (EL (j - 1) dd_list) <= y ==> abs (partial2 i j f x) <= y)
+                          ==> abs (partial2 j i f x) <= iabs (EL (j - 1) dd_list) [reduced2] by Ssreflect.new_rewrite [] [] Multivariate_taylor.mixed_second_partials, hyp, part, part2, part3, part4, part6, part7, part8, part10, part11, part12, part13, part14, hyp3, fact, fact2, hyp4, hyp6, case_hyp2, first2, second2;
+                        qed by REWRITE_TAC, case_hyp2, reduced2;
+                      end;
+                      interval_arith (if j <= i then partial2 j i f x else partial2 i j f x)
+                      (EL (j - 1) dd_list)
+                      ==> abs (partial2 j i f x) <= iabs (EL (j - 1) dd_list) [sufficient27] by DISCH_THEN ((o) MP_TAC (MATCH_MP M_taylor.interval_arith_abs_le)), hyp, part, part2, part3, part4, part6, part7, part8, part10, part11, part12, part13, part14, hyp3, fact, fact2, hyp4, hyp6, sufficient28;
+                      interval_arith
+                      (if 1 + j - 1 <= i
+                       then partial2 (1 + j - 1) i f x
+                       else partial2 i (1 + j - 1) f x)
+                      (EL (j - 1) dd_list)
+                      ==> abs (partial j (partial i f) x) <= iabs (EL (j - 1) dd_list) [sufficient26] by ASM_SIMP_TAC
+                        [ARITH_RULE `!i. 1 <= i ==> 1 + i - 1 = i`;
+                        GSYM Multivariate_taylor.partial2], hyp, part, part2, part3, part4, part6, part7, part8, part10, part11, part12, part13, part14, hyp3, fact, fact2, hyp4, hyp6, sufficient27;
+                    qed by ASM_SIMP_TAC [ARITH_RULE `1 <= j /\ j <= n ==> j - 1 < n`], hyp, part, part2, part3, part4, part6, part7, part8, part10, part11, part12, part13, part14, hyp3, fact, fact2, hyp4, hyp6, sufficient26;
+                    j IN 1..dimindex (:N)
+                    ==> (j - 1 < dimindex (:N)
+                         ==> interval_arith
+                             (if 1 + j - 1 <= i
+                              then partial2 (1 + j - 1) i f x
+                              else partial2 i (1 + j - 1) f x)
+                             (EL (j - 1) dd_list))
+                    ==> abs (partial j (partial i f) x) <= iabs (EL (j - 1) dd_list) [sufficient24] by REWRITE_TAC [IN_NUMSEG], sufficient25;
+                    (j - 1 < dimindex (:N)
+                     ==> interval_arith
+                         (if 1 + j - 1 <= i
+                          then partial2 (1 + j - 1) i f x
+                          else partial2 i (1 + j - 1) f x)
+                         (EL (j - 1) dd_list))
+                    ==> abs (partial j (partial i f) x) <= iabs (EL (j - 1) dd_list) [sufficient23] by MATCH_MP_TAC, sufficient24, hyp5;
+                    (forall i'.
+                         i' < dimindex (:N)
+                         ==> interval_arith
+                             (if 1 + i' <= i
+                              then partial2 (1 + i') i f x
+                              else partial2 i (1 + i') f x)
+                             (EL i' dd_list))
+                    ==> abs (partial j (partial i f) x) <= iabs (EL (j - 1) dd_list) [sufficient22] by DISCH_THEN ((o) MP_TAC (SPEC `j - 1`)), hyp, part, part2, part3, part4, part6, part7, part8, part10, part11, part12, part13, part14, hyp3, fact, fact2, hyp4, hyp5, sufficient23;
+                    (x IN interval [domain]
+                     ==> (forall i'.
+                              i' < LENGTH dd_list
+                              ==> interval_arith
+                                  (if 1 + i' <= i
+                                   then partial2 (1 + i') i f x
+                                   else partial2 i (1 + i') f x)
+                                  (EL i' dd_list)))
+                    ==> abs (partial j (partial i f) x) <= iabs (EL (j - 1) dd_list) [sufficient21] by ASM_REWRITE_TAC [], hyp, part, part2, part3, part4, part6, part7, part8, part10, part11, part12, part13, part14, hyp3, fact, fact2, hyp4, hyp5, sufficient22;
+                  qed by MATCH_MP_TAC, sufficient21, fact4;
+                end;
+                EL (j - 1) w * abs (partial j (partial i f) x) <=
+                EL (j - 1) w * iabs (EL (j - 1) dd_list) [sufficient19] by MATCH_MP_TAC REAL_LE_LMUL, sufficient20;
+              qed by ASM_SIMP_TAC [M_taylor.VECTOR_COMPONENT], hyp, part, part2, part3, part4, part6, part7, part8, part9, part10, part11, part12, part13, part14, hyp3, fact, fact2, hyp4, hyp5, sufficient19;
+            end;
+            forall x'.
+                x' IN 1..dimindex (:N)
+                ==> (vector :(real)list->real^N) w$x' *
+                    abs (partial x' (partial i f) x) <=
+                    EL (x' - 1) w * iabs (EL (x' - 1) dd_list) [sufficient17] by Ssreflect.move ["j"; "j_in"], hyp, part, part2, part3, part4, part6, part7, part8, part9, part10, part11, part12, part13, part14, hyp3, fact, fact2, hyp4, sufficient18;
+            FINITE (1..dimindex (:N)) /\
+            (forall x'.
+                 x' IN 1..dimindex (:N)
+                 ==> (\j.
+                          (vector :(real)list->real^N) w$j *
+                          abs (partial j (partial i f) x))
+                     x' <=
+                     (\i. EL (i - 1) w * iabs (EL (i - 1) dd_list)) x') [sufficient16] by REWRITE_TAC [FINITE_NUMSEG], sufficient17;
+            sum (1..dimindex (:N))
+            (\j.
+                 (vector :(real)list->real^N) w$j * abs (partial j (partial i f) x)) <=
+            sum (1..dimindex (:N)) (\i. EL (i - 1) w * iabs (EL (i - 1) dd_list)) [sufficient15] by MATCH_MP_TAC SUM_LE, sufficient16;
+          qed by ASM_REWRITE_TAC [LE_REFL], hyp, part, part2, part3, part4, part6, part7, part8, part9, part10, part11, part12, part13, part14, hyp3, fact, fact2, hyp4, sufficient15;
+          sum (1..dimindex (:N))
+          (\j.
+               (vector :(real)list->real^N) w$j * abs (partial j (partial i f) x)) <=
+          ITLIST2 (\a b c. b * iabs a + c) dd_list w (&0) [sufficient14] by Ssreflect.new_rewrite [] [] M_taylor.ITLIST2_EQ_SUM, hyp, part, part2, part3, part4, part6, part7, part8, part9, part10, part11, part12, part13, part14, hyp3, fact, fact2, hyp4, first, second;
+          sum (1..dimindex (:N))
+          (\j.
+               (vector :(real)list->real^N) w$j * abs (partial j (partial i f) x)) <=
+          s [sufficient13] by EXPAND_TAC "s", hyp, part, part2, part3, part4, part6, part7, part8, part9, part10, part11, part12, part13, part14, hyp3, fact, fact2, hyp4, sufficient14;
+        qed by ASM_REWRITE_TAC [], hyp, part, part2, part3, part4, part6, part7, part8, part9, part10, part11, part12, part13, part14, hyp3, fact, fact2, hyp4, sufficient13;
+      qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient12;
+      m_taylor_partial_error f i domain (vector w) error [sufficient10] by REWRITE_TAC [Multivariate_taylor.m_taylor_partial_error], sufficient11;
+      df_lo <= partial i f y /\ partial i f y <= df_hi
+      ==> m_taylor_partial_error f i domain (vector w) error [sufficient9] by DISCH_THEN (fun th -> ALL_TAC), hyp, part, part2, part3, part4, part6, part7, part8, part9, part10, part11, part12, part13, part14, hyp3, fact, fact2, sufficient10;
+      interval_arith (partial (1 + i - 1) f y) (df_lo,df_hi)
+      ==> m_taylor_partial_error f i domain (vector w) error /\
+          interval_arith (partial i f y) (df_lo,df_hi) [sufficient8] by ASM_SIMP_TAC
+        [ARITH_RULE `1 <= i ==> 1 + i - 1 = i`;
+        Interval_arith.interval_arith], hyp, part, part2, part3, part4, part6, part7, part8, part9, part10, part11, part12, part13, part14, hyp3, fact, fact2, sufficient9;
+      (i - 1 < LENGTH d_bounds_list
+       ==> interval_arith (partial (1 + i - 1) f y)
+           (EL (i - 1) d_bounds_list))
+      ==> m_taylor_partial_error f i domain (vector w) error /\
+          interval_arith (partial i f y) (df_lo,df_hi) [sufficient7] by ASM_SIMP_TAC [ARITH_RULE `1 <= i /\ i <= n ==> i - 1 < n`], hyp, part, part2, part3, part4, part6, part7, part8, part9, part10, part11, part12, part13, part14, hyp3, fact, fact2, sufficient8;
+      m_taylor_partial_error f i domain (vector w) error /\
+      interval_arith (partial i f y) (df_lo,df_hi) [sufficient6] by MATCH_MP_TAC, sufficient7, fact3;
+      ((((m_cell_domain domain y (vector w) /\ diff2_domain domain f) /\
+         m_taylor_partial_error f i domain (vector w) error) /\
+        interval_arith (partial i f y) (df_lo,df_hi)) /\
+       lo <= df_lo - error) /\
+      df_hi + error <= hi [sufficient5] by ASM_REWRITE_TAC [], hyp, part, part2, part3, part4, part5, part6, part7, part8, part9, part10, part11, part12, part13, part14, hyp3, fact, fact2, sufficient6;
+      exists y w dd_bound lo' hi'.
+          ((((m_cell_domain domain y w /\ diff2_domain domain f) /\
+             m_taylor_partial_error f i domain w dd_bound) /\
+            interval_arith (partial i f y) (lo',hi')) /\
+           lo <= lo' - dd_bound) /\
+          hi' + dd_bound <= hi [sufficient4] by MAP_EVERY EXISTS_TAC
+        [`y:real^N`;
+        `vector w:real^N`;
+        `error:real`;
+        `df_lo:real`;
+        `df_hi:real`], hyp, part, part2, part3, part4, part5, part6, part7, part8, part9, part10, part11, part12, part13, part14, hyp3, fact, fact2, sufficient5;
+      m_bounded_on_int (partial i f) domain (lo,hi) [sufficient3] by Ssreflect.apply_tac Multivariate_taylor.m_taylor_partial_bounds, hyp, part, part2, part3, part4, part5, part6, part7, part8, part9, part10, part11, part12, part13, part14, hyp3, fact, fact2, sufficient4;
+    qed by REWRITE_TAC [ETA_AX], sufficient3;
+  end;
+  (m_cell_domain domain y (vector w) /\
+   diff2c_domain domain f /\
+   (lift o f differentiable at y /\
+    interval_arith (f y) f_bounds /\
+    (forall i.
+         i < LENGTH d_bounds_list
+         ==> interval_arith (partial (1 + i) f y) (EL i d_bounds_list))) /\
+   second_bounded f domain dd_bounds_list) /\
+  i IN 1..dimindex (:N) /\
+  EL (i - 1) d_bounds_list = df_lo,df_hi /\
+  (forall x.
+       x IN interval [domain]
+       ==> (forall i'.
+                i' < LENGTH dd_list
+                ==> interval_arith
+                    (if 1 + i' <= i
+                     then partial2 (1 + i') i f x
+                     else partial2 i (1 + i') f x)
+                    (EL i' dd_list))) /\
+  LENGTH dd_list = dimindex (:N) /\
+  LENGTH d_bounds_list = dimindex (:N) /\
+  LENGTH w = dimindex (:N) /\
+  ITLIST2 (\a b c. b * iabs a + c) dd_list w (&0) <= error /\
+  df_hi + error <= hi
+  ==> lo <= df_lo - error
+  ==> m_bounded_on_int (\x. partial i f x) domain (lo,hi) [sufficient] by Ssreflect.set_tac "s" `ITLIST2 _1 _2 _3 _4`, sufficient2;
+qed by REWRITE_TAC
+  [Multivariate_taylor.m_taylor_interval;
+  Multivariate_taylor.m_lin_approx;
+  M_taylor.ALL_N_EL;
+  GSYM Multivariate_taylor.m_bounded_on_int], sufficient;
+|miz}));;
 
 
 (* upper *)
 let M_TAYLOR_PARTIAL_UPPER' = 
-  prove(`m_taylor_interval f domain (y:real^N) (vector w) f_bounds d_bounds_list dd_bounds_list /\
+  Miz3_inline.prove ~facts:["M_taylor.M_TAYLOR_PARTIAL_BOUND'",M_TAYLOR_PARTIAL_BOUND'](`m_taylor_interval f domain (y:real^N) (vector w) f_bounds d_bounds_list dd_bounds_list /\
 	  i IN 1..dimindex (:N) /\
 	  EL (i - 1) d_bounds_list = (df_lo, df_hi) /\
           (!x. x IN interval [domain] ==> all_n 1 dd_list 
@@ -1372,14 +3777,81 @@ let M_TAYLOR_PARTIAL_UPPER' =
           ITLIST2 (\a b c. b * iabs a + c) dd_list w (&0) <= error /\
 	  df_hi + error <= hi ==>
 	  (!x. x IN interval [domain] ==> partial i f x <= hi)`,
-   REPEAT STRIP_TAC THEN
-     MP_TAC (INST[`df_lo - error`, `lo:real`] M_TAYLOR_PARTIAL_BOUND') THEN ASM_REWRITE_TAC[REAL_LE_REFL] THEN
-     ASM_SIMP_TAC[interval_arith]);;
+   ("@binding:Formal_ineqs/taylor/m_taylor.hl:1342:4:M_taylor.M_TAYLOR_PARTIAL_UPPER':0", {miz|parameter y be real^N;
+parameter f_bounds be real#real;
+parameter dd_bounds_list be ((real#real)list)list;
+parameter df_lo df_hi error hi be real;
+parameter d_bounds_list dd_list be (real#real)list;
+parameter w be (real)list;
+parameter domain be real^N#real^N;
+parameter i be num;
+parameter f be real^N->real;
+m_taylor_interval f domain y (vector w) f_bounds d_bounds_list
+dd_bounds_list /\
+i IN 1..dimindex (:N) /\
+EL (i - 1) d_bounds_list = df_lo,df_hi /\
+(forall x.
+     x IN interval [domain]
+     ==> all_n 1 dd_list
+         (\j int.
+              interval_arith
+              (if j <= i then partial2 j i f x else partial2 i j f x)
+              int)) /\
+LENGTH dd_list = dimindex (:N) /\
+LENGTH d_bounds_list = dimindex (:N) /\
+LENGTH w = dimindex (:N) /\
+ITLIST2 (\a b c. b * iabs a + c) dd_list w (&0) <= error /\
+df_hi + error <= hi
+==> (forall x. x IN interval [domain] ==> partial i f x <= hi)
+proof
+  assume m_taylor_interval f domain y (vector w) f_bounds d_bounds_list
+  dd_bounds_list /\
+  i IN 1..dimindex (:N) /\
+  EL (i - 1) d_bounds_list = df_lo,df_hi /\
+  (forall x.
+       x IN interval [domain]
+       ==> all_n 1 dd_list
+           (\j int.
+                interval_arith
+                (if j <= i then partial2 j i f x else partial2 i j f x)
+                int)) /\
+  LENGTH dd_list = dimindex (:N) /\
+  LENGTH d_bounds_list = dimindex (:N) /\
+  LENGTH w = dimindex (:N) /\
+  ITLIST2 (\a b c. b * iabs a + c) dd_list w (&0) <= error /\
+  df_hi + error <= hi [hyp];
+  let x be real^N;
+  assume (x IN interval [domain]) [hyp2];
+  (m_taylor_interval f domain y (vector w) f_bounds d_bounds_list
+   dd_bounds_list /\
+   i IN 1..dimindex (:N) /\
+   EL (i - 1) d_bounds_list = df_lo,df_hi /\
+   (forall x.
+        x IN interval [domain]
+        ==> all_n 1 dd_list
+            (\j int.
+                 interval_arith
+                 (if j <= i then partial2 j i f x else partial2 i j f x)
+                 int)) /\
+   LENGTH dd_list = dimindex (:N) /\
+   LENGTH d_bounds_list = dimindex (:N) /\
+   LENGTH w = dimindex (:N) /\
+   ITLIST2 (\a b c. b * iabs a + c) dd_list w (&0) <= error /\
+   df_hi + error <= hi
+   ==> df_lo - error <= df_lo - error
+   ==> (forall x.
+            x IN interval [domain]
+            ==> interval_arith (partial i f x) (df_lo - error,hi)))
+  ==> partial i f x <= hi [sufficient] by (ASM_REWRITE_TAC [REAL_LE_REFL] THEN ASM_SIMP_TAC [Interval_arith.interval_arith]), hyp, hyp2;
+qed by MP_TAC
+  (INST [(`df_lo - error`, `lo:real`)]
+     M_taylor.M_TAYLOR_PARTIAL_BOUND'), hyp, hyp2, sufficient;
+|miz}));;
 
 
 (* lower *)
 let M_TAYLOR_PARTIAL_LOWER' = 
-  prove(`m_taylor_interval f domain (y:real^N) (vector w) f_bounds d_bounds_list dd_bounds_list /\
+  Miz3_inline.prove ~facts:["M_taylor.M_TAYLOR_PARTIAL_BOUND'",M_TAYLOR_PARTIAL_BOUND'](`m_taylor_interval f domain (y:real^N) (vector w) f_bounds d_bounds_list dd_bounds_list /\
 	  i IN 1..dimindex (:N) /\
 	  EL (i - 1) d_bounds_list = (df_lo, df_hi) /\
           (!x. x IN interval [domain] ==> all_n 1 dd_list 
@@ -1390,9 +3862,76 @@ let M_TAYLOR_PARTIAL_LOWER' =
           ITLIST2 (\a b c. b * iabs a + c) dd_list w (&0) <= error /\
 	  lo <= df_lo - error ==>
 	  (!x. x IN interval [domain] ==> lo <= partial i f x)`,
-   REPEAT STRIP_TAC THEN
-     MP_TAC (INST[`df_hi + error`, `hi:real`] M_TAYLOR_PARTIAL_BOUND') THEN ASM_REWRITE_TAC[REAL_LE_REFL] THEN
-     ASM_SIMP_TAC[interval_arith]);;
+   ("@binding:Formal_ineqs/taylor/m_taylor.hl:1360:4:M_taylor.M_TAYLOR_PARTIAL_LOWER':0", {miz|parameter y be real^N;
+parameter f_bounds be real#real;
+parameter dd_bounds_list be ((real#real)list)list;
+parameter df_hi df_lo error lo be real;
+parameter d_bounds_list dd_list be (real#real)list;
+parameter w be (real)list;
+parameter domain be real^N#real^N;
+parameter i be num;
+parameter f be real^N->real;
+m_taylor_interval f domain y (vector w) f_bounds d_bounds_list
+dd_bounds_list /\
+i IN 1..dimindex (:N) /\
+EL (i - 1) d_bounds_list = df_lo,df_hi /\
+(forall x.
+     x IN interval [domain]
+     ==> all_n 1 dd_list
+         (\j int.
+              interval_arith
+              (if j <= i then partial2 j i f x else partial2 i j f x)
+              int)) /\
+LENGTH dd_list = dimindex (:N) /\
+LENGTH d_bounds_list = dimindex (:N) /\
+LENGTH w = dimindex (:N) /\
+ITLIST2 (\a b c. b * iabs a + c) dd_list w (&0) <= error /\
+lo <= df_lo - error
+==> (forall x. x IN interval [domain] ==> lo <= partial i f x)
+proof
+  assume m_taylor_interval f domain y (vector w) f_bounds d_bounds_list
+  dd_bounds_list /\
+  i IN 1..dimindex (:N) /\
+  EL (i - 1) d_bounds_list = df_lo,df_hi /\
+  (forall x.
+       x IN interval [domain]
+       ==> all_n 1 dd_list
+           (\j int.
+                interval_arith
+                (if j <= i then partial2 j i f x else partial2 i j f x)
+                int)) /\
+  LENGTH dd_list = dimindex (:N) /\
+  LENGTH d_bounds_list = dimindex (:N) /\
+  LENGTH w = dimindex (:N) /\
+  ITLIST2 (\a b c. b * iabs a + c) dd_list w (&0) <= error /\
+  lo <= df_lo - error [hyp];
+  let x be real^N;
+  assume (x IN interval [domain]) [hyp2];
+  (m_taylor_interval f domain y (vector w) f_bounds d_bounds_list
+   dd_bounds_list /\
+   i IN 1..dimindex (:N) /\
+   EL (i - 1) d_bounds_list = df_lo,df_hi /\
+   (forall x.
+        x IN interval [domain]
+        ==> all_n 1 dd_list
+            (\j int.
+                 interval_arith
+                 (if j <= i then partial2 j i f x else partial2 i j f x)
+                 int)) /\
+   LENGTH dd_list = dimindex (:N) /\
+   LENGTH d_bounds_list = dimindex (:N) /\
+   LENGTH w = dimindex (:N) /\
+   ITLIST2 (\a b c. b * iabs a + c) dd_list w (&0) <= error /\
+   df_hi + error <= df_hi + error
+   ==> lo <= df_lo - error
+   ==> (forall x.
+            x IN interval [domain]
+            ==> interval_arith (partial i f x) (lo,df_hi + error)))
+  ==> lo <= partial i f x [sufficient] by (ASM_REWRITE_TAC [REAL_LE_REFL] THEN ASM_SIMP_TAC [Interval_arith.interval_arith]), hyp, hyp2;
+qed by MP_TAC
+  (INST [(`df_hi + error`, `hi:real`)]
+     M_taylor.M_TAYLOR_PARTIAL_BOUND'), hyp, hyp2, sufficient;
+|miz}));;
 
 
 
