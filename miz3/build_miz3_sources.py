@@ -320,7 +320,8 @@ def module_fact_arguments(ident, text, positions, values=()):
                     for label,items in groups.items() if items)
 
 
-def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=(),min_free_bytes=0,source_files=None):
+def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=(),stated_selectors=(),
+             min_free_bytes=0,source_files=None):
     byfile=defaultdict(dict)
     for ident,proof in proofs.items():
         path,line,column,name,occurrence=ident.removeprefix('@binding:').rsplit(':',4)
@@ -456,7 +457,8 @@ def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=(),min_free
                 a,b=tail[:2] if tail is not None else (first[1],first[2]) if direct else (start,stop)
                 if direct and tail is None:
                     head,constructor=proof_constructor(original,start,a)
-                    if constructor==b'prove' and (path in stated_files or '*' in stated_files):
+                    if constructor==b'prove' and (path in stated_files or '*' in stated_files or
+                                                   first[0] in stated_selectors):
                         header=statement_prefix(proofs[first[0]])
                         if header:prefixes[first[0]]=header
                 def body(name):
@@ -579,6 +581,8 @@ if __name__=='__main__':
                    help='stage and report only this original source, retaining archived prerequisites')
     p.add_argument('--stated-goals',action='append',default=[],metavar='FILE',
                    help="use the original HOL quotation as the thesis of generated proof blocks in FILE ('*' for all)")
+    p.add_argument('--stated-selector',action='append',default=[],metavar='SELECTOR',
+                   help='use the original HOL statement as the thesis at this binding')
     p.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[1]);p.add_argument('--out',type=Path,required=True)
     p.add_argument('--spans',type=Path,help='existing HOL parser offsets for this revision');p.add_argument('corpora',nargs='+',type=Path)
     a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
@@ -596,4 +600,5 @@ if __name__=='__main__':
                   +'let () = Miz3_source_spans.write '+ml_string(a.root.resolve())+' '+listing+' '+ml_string(spans)+'; print_endline "MIZ3_SPANS_COMPLETE";;')
             session(a.root.resolve(),code,Path(tmp)/'spans.log','MIZ3_SPANS_COMPLETE')
         generate(a.root.resolve(),a.out.resolve(),spans,proofs,stated_files=set(a.stated_goals),
+                 stated_selectors=set(a.stated_selector),
                  source_files=source_files)

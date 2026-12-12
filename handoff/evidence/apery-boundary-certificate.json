@@ -8,6 +8,15 @@
   "checked_binding": "BDRY_TARGET_ZERO",
   "comparison": "original HOL goal checked up to bound variable names with an empty hypothesis set",
   "manual_source_repair": true,
+  "native_miz3_candidate": {
+    "full_standalone_bytes": 37608,
+    "handwritten": true,
+    "independent_reader_checked": true,
+    "original_sequent_sha256": "575c666e8df1bdebdd8d61bd797e0c4f5f8a3184170c0757325f746443bea278",
+    "production_replay_checked_original_goal": true,
+    "proof_block_bytes": 473,
+    "standalone_proof_sha256": "3810859fbbbec919e1d6792d3dddde9f60701c910a0822e39e21d08d1419d7fa"
+  },
   "native_stack_bytes": 134217728,
   "ocaml_stack_words": 64000000,
   "original_expression_range": [
@@ -20,6 +29,27 @@
   "original_prerequisites": [
     "100/pnt.ml"
   ],
+  "original_suffix_replay": {
+    "certificate_sha256": "6617097a1b61d3d6ab3999ae787ba9ef388e888907fafb573d1c560b2bd621d3",
+    "checked_boundary": true,
+    "elapsed_seconds": 156.168,
+    "exit_code": null,
+    "original_prefix_sha256": "e8a7f0f94f91b0443b37f5c425af2185d46bcba276aab0b2bfc5c6df70d21481",
+    "original_suffix_sha256": "26e6538457840473c67d8e552de10bcaa0d331d9ee86471cfbdc34d3abf235dc",
+    "pinned_source_sha256": "9afba57bc93e77595aae39a3fbb5416b49882d101c1966636ae2990a86740ead",
+    "raised": false,
+    "replacement_range": [
+      230110,
+      230316
+    ],
+    "reproduction": "python3 handoff/replay_apery_boundary.py --root /path/to/original-hol-light --out /project/apery-boundary-probe --suffix",
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+    "source_returned": true,
+    "staged_loader_sha256": "45321e03b63e8019779c7d9d420b67851124458af04b33ba9755399eb914860e",
+    "terminal_binding": "IRRATIONAL_ZETA3",
+    "terminal_binding_printed_sha256": "b0914cbd99b8d7150e2d9c2d31ff5f981913f60cf49822ad49a068c7a29e424e",
+    "transcript_sha256": "76cebef28e88eec22e67c008fd6bf1f7a4d86c12dffe6c37209bee22b22c43cf"
+  },
   "reproduction": "python3 handoff/replay_apery_boundary.py --root /path/to/original-hol-light --out /project/apery-boundary-probe",
   "source": "Examples/apery.ml",
   "source_commit": "433477862bb90b328a593e012e09390e99b2439b",

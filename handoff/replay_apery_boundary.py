@@ -49,10 +49,23 @@ def prepare(root, output):
                          '  if hyp actual <> [] || not (aconv (concl actual) expected) then '
                          'failwith "Different HOL sequent";\n'
                          f'  close_out (open_out {ml_string(marker)});;\n')
+    tail = output / 'original-suffix.ml'
+    if original[BODY_END:BODY_END + 2] != b';;':
+        raise ValueError('The original boundary expression has no toplevel delimiter')
+    tail.write_bytes(original[BODY_END + 2:])
+    (output / 'suffix.ml').write_text(
+        f'let BDRY_TARGET_ZERO = let expected = {GOAL} in\n  let actual = (\n{CERTIFICATE}\n) in\n'
+        '  if hyp actual <> [] || not (aconv (concl actual) expected) then '
+        'failwith "Different HOL sequent"; actual;;\n'
+        f'loadt {ml_string(tail)};;\n'
+        'let () = if hyp IRRATIONAL_ZETA3 <> [] ||\n'
+        '  not (aconv (concl IRRATIONAL_ZETA3) `~rational (ZETA (&3))`) then\n'
+        '    failwith "Different Apéry conclusion";\n'
+        f'  close_out (open_out {ml_string(output / "suffix.checked")});;\n')
     return prefix
 
 
-def run(root, output, prefix):
+def run(root, output, prefix, suffix_only):
     _, hard = resource.getrlimit(resource.RLIMIT_STACK)
     resource.setrlimit(resource.RLIMIT_STACK, (NATIVE_STACK, hard))
     env = dict(os.environ, HOLLIGHT_DIR=str(root), HOLLIGHT_USE_MODULE='0', MIZ3_BATCH='1')
@@ -61,7 +74,7 @@ def run(root, output, prefix):
         args += ['-I', env['OCAML_TOPLEVEL_PATH']]
     args += ['-init', str(root / 'hol.ml')]
     results = {}
-    for label in ('original', 'certificate'):
+    for label in ('suffix',) if suffix_only else ('original', 'certificate'):
         marker = output / (label + '.checked')
         marker.unlink(missing_ok=True)
         commands = f'use_file_raise_failure := true;;\nGc.set {{(Gc.get ()) with Gc.stack_limit = {OCAML_STACK}}};;\n'
@@ -72,16 +85,17 @@ def run(root, output, prefix):
         results[label] = {'exit_code': process.returncode, 'checked': marker.is_file()}
     (output / 'results.json').write_text(json.dumps(results, indent=2) + '\n')
     print(json.dumps(results, indent=2))
-    return results['certificate'] == {'exit_code': 0, 'checked': True}
+    return results['suffix' if suffix_only else 'certificate'] == {'exit_code': 0, 'checked': True}
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', required=True, type=Path, help='built checkout of the pinned original HOL Light')
     parser.add_argument('--out', required=True, type=Path)
+    parser.add_argument('--suffix', action='store_true', help='replay the original suffix with the checked boundary certificate')
     parser.add_argument('--prepare-only', action='store_true', help='write the exact prefix and probes for a saved HOL context')
     arguments = parser.parse_args()
     root, output = arguments.root.resolve(), arguments.out.resolve()
     prefix = prepare(root, output)
-    if not arguments.prepare_only and not run(root, output, prefix):
+    if not arguments.prepare_only and not run(root, output, prefix, arguments.suffix):
         raise SystemExit(1)
