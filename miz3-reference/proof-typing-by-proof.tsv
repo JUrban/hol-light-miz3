@@ -7048,6 +7048,7 @@ Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:6226:4:LINEAR_SURJECTIV
 RichterHilbertAxiomGeometry/TarskiAxiomGeometry_read.ml	@binding:RichterHilbertAxiomGeometry/TarskiAxiomGeometry_read.ml:368:4:FlatNormal_THM:0	51	10
 ind_defs.ml	@binding:ind_defs.ml:37:12:__miz3_local_1838:0	51	5
 100/minkowski.ml	@binding:100/minkowski.ml:246:4:MINKOWSKI_COMPACT:0	50	3
+Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:5324:4:MCM_LEVEL_INTEGRAL_BOUND:0	50	1
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:53255:4:GHHAT_INTERVAL_LIMIT:0	50	25
 Complex/complex_transc.ml	@binding:Complex/complex_transc.ml:314:4:CLOG_MUL:0	50	13
 Examples/combin.ml	@binding:Examples/combin.ml:117:4:Kxy_PREDN:0	50	7
@@ -14899,6 +14900,7 @@ Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:49206:4:AHA
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:50430:4:MNF_FOURIER_BOX:0	4	1
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:507:4:CFOURIER_COEFF_DERIV:0	4	2
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:51537:4:WINDOW_RESTRICT:0	4	2
+Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:5423:4:MCM_MAXIMAL_DOMINATION:0	4	1
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:5453:4:SIGMA_MEAS:0	4	1
 Autoformalization/fourier_transform.ml	@binding:Autoformalization/fourier_transform.ml:2868:4:INTEGRABLE_TENDSTO_POSINFINITY_ZERO:0	4	2
 Autoformalization/fourier_transform.ml	@binding:Autoformalization/fourier_transform.ml:3440:4:SCHWARTZ_ABSINT:0	4	2
@@ -29980,6 +29982,7 @@ Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:45535:4:HAX
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:45612:4:HAX_FT_L2:0	0	0
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:45661:4:HAX_REPS:0	0	0
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:45690:4:LPRODUCT_G_HAX:0	0	0
+Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:45849:4:LPRODUCT_SELF_NORM:0	0	0
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:45858:4:LPRODUCT_POLARIZE:0	0	0
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:46069:4:CARLESON_TILESUM_REGION_PARSEVAL:0	0	0
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:46162:4:SCALED_PHIHAT_SCHWARTZ:0	0	0

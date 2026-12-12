@@ -24965,7 +24965,7 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 (* SUPERLEVEL_INTERVAL); its endpoints straddle [al,be] so the               *)
 (* interval-average hypothesis gives int_S f = int_[inf,sup] f <=            *)
 (* M*(sup-inf) = M*mu S.                                                     *)
-let MCM_LEVEL_INTEGRAL_BOUND = prove
+let MCM_LEVEL_INTEGRAL_BOUND = Miz3_inline.prove
  (`!(f:real->real) (gg:real->real) al be (M:real) u.
      al <= be /\
      (!x y. x <= y /\ y <= al ==> gg x <= gg y) /\
@@ -24977,81 +24977,565 @@ let MCM_LEVEL_INTEGRAL_BOUND = prove
        (b - a)) /\
      &0 < u
      ==> real_integral {x | u <= gg x} f <= M * real_measure {x | u <= gg x}`,
-  REPEAT GEN_TAC THEN
-  DISCH_THEN(CONJUNCTS_THEN2 (LABEL_TAC "albe")
-   (CONJUNCTS_THEN2 (LABEL_TAC "inc")
-    (CONJUNCTS_THEN2 (LABEL_TAC "dec")
-     (CONJUNCTS_THEN2 (LABEL_TAC "flat")
-      (CONJUNCTS_THEN2 (LABEL_TAC "fpos")
-       (CONJUNCTS_THEN2 (LABEL_TAC "fint")
-        (CONJUNCTS_THEN2 (LABEL_TAC "bdd")
-         (CONJUNCTS_THEN2 (LABEL_TAC "avg") (LABEL_TAC "upos"))))))))) THEN
-  ASM_CASES_TAC `{x | u <= gg x} = ({}:real->bool)` THENL
-   [ASM_REWRITE_TAC[REAL_INTEGRAL_EMPTY; REAL_MEASURE_EMPTY] THEN
-     REAL_ARITH_TAC; ALL_TAC] THEN
-  ABBREV_TAC `S = {x:real | u <= gg x}` THEN
-  SUBGOAL_THEN `u <= (gg:real->real) al` (LABEL_TAC "ugal") THENL
-   [FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [GSYM MEMBER_NOT_EMPTY]) THEN
-    EXPAND_TAC "S" THEN REWRITE_TAC[IN_ELIM_THM] THEN
-      DISCH_THEN(X_CHOOSE_TAC `x0:real`) THEN
-    MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `(gg:real->real) x0` THEN
-      ASM_REWRITE_TAC[] THEN
-    MP_TAC(ISPECL [`gg:real->real`; `al:real`; `be:real`;
-      `x0:real`] MCM_GLOBAL_MAX) THEN
-    ASM_REWRITE_TAC[]; ALL_TAC] THEN
-  SUBGOAL_THEN `(gg:real->real) be = gg al` (LABEL_TAC "gbe") THENL
-   [USE_THEN "flat" (MP_TAC o SPEC `be:real`) THEN
-    ANTS_TAC THENL [USE_THEN "albe" MP_TAC THEN
-      REAL_ARITH_TAC; REWRITE_TAC[]]; ALL_TAC] THEN
-  SUBGOAL_THEN `(al:real) IN S /\ (be:real) IN S` STRIP_ASSUME_TAC THENL
-   [EXPAND_TAC "S" THEN REWRITE_TAC[IN_ELIM_THM] THEN CONJ_TAC THENL
-     [USE_THEN "ugal" ACCEPT_TAC;
-      USE_THEN "gbe" (fun th -> REWRITE_TAC[th]) THEN USE_THEN
-        "ugal" ACCEPT_TAC]; ALL_TAC] THEN
-  SUBGOAL_THEN `is_realinterval S` (LABEL_TAC "ri") THENL
-   [EXPAND_TAC "S" THEN
-    MP_TAC(ISPECL [`gg:real->real`; `al:real`; `be:real`;
-      `u:real`] MCM_SUPERLEVEL_INTERVAL) THEN
-    ASM_REWRITE_TAC[]; ALL_TAC] THEN
-  SUBGOAL_THEN `inf S <= al /\ be <= sup S` STRIP_ASSUME_TAC THENL
-   [USE_THEN "bdd" (X_CHOOSE_THEN
-     `B:real` STRIP_ASSUME_TAC o REWRITE_RULE[REAL_BOUNDED_POS_LT]) THEN
-    MP_TAC(SPEC `S:real->bool` INF) THEN MP_TAC(SPEC `S:real->bool` SUP) THEN
-    ANTS_TAC THENL
-      [ASM_MESON_TAC[REAL_ARITH `abs(x) < B ==> x <= B`]; ALL_TAC] THEN
-    STRIP_TAC THEN
-    ANTS_TAC THENL
-      [ASM_MESON_TAC[REAL_ARITH `abs(x) < B ==> --B <= x`]; ALL_TAC] THEN
-    STRIP_TAC THEN ASM_SIMP_TAC[]; ALL_TAC] THEN
-  SUBGOAL_THEN `inf S <= sup S` ASSUME_TAC THENL
-   [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-  MP_TAC(ISPEC `S:real->bool` MCM_LEVEL_MEASURE) THEN ASM_REWRITE_TAC[] THEN
-  STRIP_TAC THEN
-  SUBGOAL_THEN
-   `real_negligible((S DIFF real_interval[inf S,sup S]) UNION
-     (real_interval[inf S,sup S] DIFF S))`
-   ASSUME_TAC THENL
-   [MP_TAC(ISPEC `S:real->bool` BOUNDED_REALINTERVAL_OPEN_SUBSET) THEN
-     ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
-    MP_TAC(ISPEC `S:real->bool` BOUNDED_SUBSET_REALINTERVAL_CLOSED) THEN
-      ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
-    MATCH_MP_TAC REAL_NEGLIGIBLE_SUBSET THEN EXISTS_TAC `{inf S, sup S}` THEN
-    REWRITE_TAC[REAL_NEGLIGIBLE_INSERT; REAL_NEGLIGIBLE_SING] THEN
-    RULE_ASSUM_TAC(REWRITE_RULE[SUBSET; IN_REAL_INTERVAL]) THEN
-    REWRITE_TAC[SUBSET; IN_UNION; IN_DIFF; IN_REAL_INTERVAL; IN_INSERT;
-      NOT_IN_EMPTY] THEN
-    GEN_TAC THEN STRIP_TAC THEN
-      ASM_MESON_TAC[REAL_LE_ANTISYM; REAL_LE_LT; REAL_LT_LE]; ALL_TAC] THEN
-  SUBGOAL_THEN
-    `real_integral S f = real_integral (real_interval[inf S, sup S]) f`
-    SUBST1_TAC THENL
-   [MATCH_MP_TAC REAL_INTEGRAL_SPIKE_SET THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
-  ASM_REWRITE_TAC[] THEN
-  MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `M * (sup S - inf S)` THEN
-    CONJ_TAC THENL
-   [USE_THEN "avg" (MP_TAC o SPECL [`inf S:real`; `sup S:real`]) THEN
-    ANTS_TAC THENL [ASM_REWRITE_TAC[]; REWRITE_TAC[]];
-    REWRITE_TAC[REAL_LE_REFL]]);;
+  ("@binding:Autoformalization/carleson.ml:5324:4:MCM_LEVEL_INTEGRAL_BOUND:0", {miz|!f gg al be' M u.
+    real_le al be' /\
+    (!x y. real_le x y /\ real_le y al ==> real_le (gg x) (gg y)) /\
+    (!x y. real_le be' x /\ real_le x y ==> real_le (gg y) (gg x)) /\
+    (!x. real_le al x /\ real_le x be' ==> gg x = gg al) /\
+    (!x. real_le (real_of_num 0) (f x)) /\
+    f absolutely_real_integrable_on (:real) /\
+    real_bounded {x | real_le u (gg x)} /\
+    (!a b.
+         real_le a al /\ real_le be' b
+         ==> real_le (real_integral (closed_real_interval [a,b]) f)
+             (real_mul M (real_sub b a))) /\
+    real_lt (real_of_num 0) u
+    ==> real_le (real_integral {x | real_le u (gg x)} f)
+        (real_mul M (real_measure {x | real_le u (gg x)})) [1]
+proof
+  !al be' M u f gg.
+      real_le al be' /\
+      (!x y. real_le x y /\ real_le y al ==> real_le (gg x) (gg y)) /\
+      (!x y. real_le be' x /\ real_le x y ==> real_le (gg y) (gg x)) /\
+      (!x. real_le al x /\ real_le x be' ==> gg x = gg al) /\
+      (!x. real_le (real_of_num 0) (f x)) /\
+      f absolutely_real_integrable_on (:real) /\
+      real_bounded {x | real_le u (gg x)} /\
+      (!a b.
+           real_le a al /\ real_le be' b
+           ==> real_le (real_integral (closed_real_interval [a,b]) f)
+               (real_mul M (real_sub b a))) /\
+      real_lt (real_of_num 0) u
+      ==> real_le (real_integral {x | real_le u (gg x)} f)
+          (real_mul M (real_measure {x | real_le u (gg x)})) [2]
+  proof
+    let al (be) M u be real;
+    let f gg be real->real;
+    real_lt (real_of_num 0) u
+    ==> (!a b.
+    real_le a al /\ real_le (be :real) b
+    ==> real_le (real_integral (closed_real_interval [a,b]) f)
+       (real_mul M (real_sub b a)))
+    ==> real_bounded {x | real_le u (gg x)}
+    ==> f absolutely_real_integrable_on (:real)
+    ==> (!x. real_le (real_of_num 0) (f x))
+    ==> (!x. real_le al x /\ real_le x (be :real) ==> gg x = gg al)
+    ==> (!x y. real_le (be :real) x /\ real_le x y ==> real_le (gg y) (gg x))
+    ==> (!x y. real_le x y /\ real_le y al ==> real_le (gg x) (gg y))
+    ==> real_le al (be :real)
+    ==> real_le (real_integral {x | real_le u (gg x)} f)
+    (real_mul M (real_measure {x | real_le u (gg x)})) [3]
+    proof
+      assume real_lt (real_of_num 0) u [4];
+      assume !a b.
+                 real_le a al /\ real_le (be :real) b
+                 ==> real_le
+                     (real_integral (closed_real_interval [a,b]) f)
+                     (real_mul M (real_sub b a)) [5];
+      assume real_bounded {x | real_le u (gg x)} [6];
+      assume f absolutely_real_integrable_on (:real) [7];
+      assume !x. real_le (real_of_num 0) (f x) [8];
+      assume !x. real_le al x /\ real_le x (be :real) ==> gg x = gg al [9];
+      assume !x y.
+                 real_le (be :real) x /\ real_le x y
+                 ==> real_le (gg y) (gg x) [10];
+      assume !x y.
+                 real_le x y /\ real_le y al ==> real_le (gg x) (gg y) [11];
+      assume real_le al (be :real) [12];
+      {x | real_le u (gg x)} = {}
+      ==> real_le (real_integral {x | real_le u (gg x)} f)
+          (real_mul M (real_measure {x | real_le u (gg x)})) [13]
+      proof
+        assume {x | real_le u (gg x)} = {} [14];
+        real_le (real_of_num 0) (real_mul M (real_of_num 0)) [15]
+          by MIZ3_HOL_CONTEXT ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""] (REAL_ARITH_TAC),12,11,10,9,8,7,6,5,4,14;
+      qed
+        by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""] 1 (ASM_REWRITE_TAC [REAL_INTEGRAL_EMPTY; REAL_MEASURE_EMPTY]),12,11,10,9,8,7,6,5,4,14,15;
+      ~({x | real_le u (gg x)} = {})
+      ==> real_le (real_integral {x | real_le u (gg x)} f)
+          (real_mul M (real_measure {x | real_le u (gg x)})) [16]
+      proof
+        assume ~({x | real_le u (gg x)} = {}) [17];
+        !S.
+            {x | real_le u (gg x)} = S
+            ==> ~(S = {})
+            ==> real_lt (real_of_num 0) u
+            ==> (!a b.
+                     real_le a al /\ real_le (be :real) b
+                     ==> real_le
+                         (real_integral (closed_real_interval [a,b]) f)
+                         (real_mul M (real_sub b a)))
+            ==> real_bounded S
+            ==> real_le (real_integral S f)
+                (real_mul M (real_measure S)) [18]
+        proof
+          let S be real->bool;
+          assume {x | real_le u (gg x)} = S [19];
+          assume ~(S = {}) [20];
+          assume real_lt (real_of_num 0) u [21];
+          assume !a b.
+                     real_le a al /\ real_le (be :real) b
+                     ==> real_le
+                         (real_integral (closed_real_interval [a,b]) f)
+                         (real_mul M (real_sub b a)) [22];
+          assume real_bounded S [23];
+          !x0. real_le u (gg x0) ==> real_le u (gg al) [24]
+          proof
+            let x0 be real;
+            assume real_le u (gg x0) [25];
+            (real_le al (be :real) /\
+             (!x y.
+                  real_le x y /\ real_le y al ==> real_le (gg x) (gg y)) /\
+             (!x y.
+                  real_le (be :real) x /\ real_le x y
+                  ==> real_le (gg y) (gg x)) /\
+             (!x.
+                  real_le al x /\ real_le x (be :real) ==> gg x = gg al)
+             ==> real_le (gg x0) (gg al))
+            ==> real_le (gg x0) (gg al) [26]
+              by MIZ3_HOL_CONTEXT ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""] (ASM_REWRITE_TAC []),12,11,10,9,8,7,23,22,21,19,25;
+            real_le (gg x0) (gg al) [27]
+              by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "gg:real->real";
+     parse_term "al:real";
+     parse_term "be:real";
+     parse_term "x0:real"] MCM_GLOBAL_MAX)),12,11,10,9,8,7,23,22,21,19,25,26;
+            real_le u (gg x0) /\ real_le (gg x0) (gg al) [28]
+              by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""] 1 (ASM_REWRITE_TAC []),12,11,10,9,8,7,23,22,21,19,25,27;
+            ?y. real_le u y /\ real_le y (gg al) [29]
+              by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""] 1 (EXISTS_TAC (parse_term "(gg:real->real) x0")),12,11,10,9,8,7,23,22,21,19,25,28;
+          qed
+            by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""] 1 (MATCH_MP_TAC REAL_LE_TRANS),12,11,10,9,8,7,23,22,21,19,25,29;
+          (?x. real_le u (gg x)) ==> real_le u (gg al) [30]
+            by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""] 1 (DISCH_THEN (X_CHOOSE_TAC (parse_term "x0:real"))),12,11,10,9,8,7,23,22,21,19,24;
+          (?x. x IN {x | real_le u (gg x)}) ==> real_le u (gg al) [31]
+            by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""] 1 (REWRITE_TAC [IN_ELIM_THM]),12,11,10,9,8,7,23,22,21,19,30;
+          (?x. x IN S) ==> real_le u (gg al) [32]
+            by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""] 1 (EXPAND_TAC "S"),12,11,10,9,8,7,23,22,21,19,31;
+          real_le u (gg al) [33]
+            by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [GSYM MEMBER_NOT_EMPTY]))),12,11,10,9,8,7,23,22,21,20,19,32;
+          real_le u (gg al)
+          ==> real_le (real_integral S f) (real_mul M (real_measure S)) [34]
+          proof
+            assume real_le u (gg al) [35];
+            real_le al (be :real)
+            ==> real_le al (be :real) /\ real_le (be :real) (be :real) [36]
+              by MIZ3_HOL_CONTEXT ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"] (REAL_ARITH_TAC),12,11,10,9,8,7,23,22,21,20,19,35;
+            real_le al (be :real) /\ real_le (be :real) (be :real) [37]
+              by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"] 1 (USE_THEN "albe" MP_TAC),12,11,10,9,8,7,23,22,21,20,19,35,36;
+            gg (be :real) = gg al ==> gg (be :real) = gg al [38]
+              by MIZ3_HOL_CONTEXT ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"] (REWRITE_TAC []),12,11,10,9,8,7,23,22,21,20,19,35;
+            (real_le al (be :real) /\ real_le (be :real) (be :real)
+             ==> gg (be :real) = gg al)
+            ==> gg (be :real) = gg al [39]
+              by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"] 2 (ANTS_TAC),12,11,10,9,8,7,23,22,21,20,19,35,37,38;
+            gg (be :real) = gg al [40]
+              by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"] 1 (USE_THEN "flat" ((o) MP_TAC (SPEC (parse_term "be:real")))),12,11,10,9,8,7,23,22,21,20,19,35,39;
+            gg (be :real) = gg al
+            ==> real_le (real_integral S f)
+                (real_mul M (real_measure S)) [41]
+            proof
+              assume gg (be :real) = gg al [42];
+              real_le u (gg (be :real)) [43]
+                by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"; "gbe"] 1 (USE_THEN "gbe" (fun th -> REWRITE_TAC [th])),12,11,10,9,8,7,23,22,21,20,19,35,42,35;
+              real_le u (gg al) /\ real_le u (gg (be :real)) [44]
+                by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"; "gbe"] 2 (CONJ_TAC),12,11,10,9,8,7,23,22,21,20,19,35,42,35,43;
+              al IN {x | real_le u (gg x)} /\
+              (be :real) IN {x | real_le u (gg x)} [45]
+                by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"; "gbe"] 1 (REWRITE_TAC [IN_ELIM_THM]),12,11,10,9,8,7,23,22,21,20,19,35,42,44;
+              al IN S /\ (be :real) IN S [46]
+                by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"; "gbe"] 1 (EXPAND_TAC "S"),12,11,10,9,8,7,23,22,21,20,19,35,42,45;
+              (be :real) IN S
+              ==> al IN S
+              ==> real_le (real_integral S f)
+                  (real_mul M (real_measure S)) [47]
+              proof
+                assume (be :real) IN S [48];
+                assume al IN S [49];
+                (real_le al (be :real) /\
+                 (!x y.
+                      real_le x y /\ real_le y al
+                      ==> real_le (gg x) (gg y)) /\
+                 (!x y.
+                      real_le (be :real) x /\ real_le x y
+                      ==> real_le (gg y) (gg x)) /\
+                 (!x.
+                      real_le al x /\ real_le x (be :real)
+                      ==> gg x = gg al)
+                 ==> is_realinterval {x | real_le u (gg x)})
+                ==> is_realinterval {x | real_le u (gg x)} [50]
+                  by MIZ3_HOL_CONTEXT ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"; "gbe"; ""; ""] (ASM_REWRITE_TAC []),12,11,10,9,8,7,23,22,21,20,19,35,42,49,48;
+                is_realinterval {x | real_le u (gg x)} [51]
+                  by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"; "gbe"; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "gg:real->real";
+     parse_term "al:real";
+     parse_term "be:real";
+     parse_term "u:real"] MCM_SUPERLEVEL_INTERVAL)),12,11,10,9,8,7,23,22,21,20,19,35,42,49,48,50;
+                is_realinterval S [52]
+                  by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"; "gbe"; ""; ""] 1 (EXPAND_TAC "S"),12,11,10,9,8,7,23,22,21,20,19,35,42,49,48,51;
+                is_realinterval S
+                ==> real_le (real_integral S f)
+                    (real_mul M (real_measure S)) [53]
+                proof
+                  assume is_realinterval S [54];
+                  !B.
+                      (!x. x IN S ==> real_lt (real_abs x) B)
+                      ==> real_lt (real_of_num 0) B
+                      ==> real_le (inf S) al /\
+                          real_le (be :real) (sup S) [55]
+                  proof
+                    let B be real;
+                    assume !x. x IN S ==> real_lt (real_abs x) B [56];
+                    assume real_lt (real_of_num 0) B [57];
+                    ~(S = {}) /\ (?b. !x. x IN S ==> real_le x b) [58]
+                      by MIZ3_HOL_CONTEXT ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"; "gbe"; ""; ""; "ri"; ""; ""] (ASM_MESON_TAC [REAL_ARITH (parse_term "abs(x) < B ==> x <= B")]),12,11,10,9,8,7,23,22,21,20,19,35,42,49,48,54,57,56;
+                    (!b.
+                         (!x. x IN S ==> real_le x b)
+                         ==> real_le (sup S) b)
+                    ==> (!x. x IN S ==> real_le x (sup S))
+                    ==> (~(S = {}) /\ (?b. !x. x IN S ==> real_le b x)
+                         ==> (!x. x IN S ==> real_le (inf S) x) /\
+                             (!b.
+                                  (!x. x IN S ==> real_le b x)
+                                  ==> real_le b (inf S)))
+                    ==> real_le (inf S) al /\
+                        real_le (be :real) (sup S) [59]
+                    proof
+                      assume !b.
+                                 (!x. x IN S ==> real_le x b)
+                                 ==> real_le (sup S) b [60];
+                      assume !x. x IN S ==> real_le x (sup S) [61];
+                      ~(S = {}) /\ (?b. !x. x IN S ==> real_le b x) [62]
+                        by MIZ3_HOL_CONTEXT ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"; "gbe"; ""; ""; "ri"; ""; ""; ""; ""] (ASM_MESON_TAC [REAL_ARITH (parse_term "abs(x) < B ==> --B <= x")]),12,11,10,9,8,7,23,22,21,20,19,35,42,49,48,54,57,56,61,60;
+                      (!b.
+                           (!x. x IN S ==> real_le b x)
+                           ==> real_le b (inf S))
+                      ==> (!x. x IN S ==> real_le (inf S) x)
+                      ==> real_le (inf S) al /\
+                          real_le (be :real) (sup S) [63]
+                      proof
+                        assume !b.
+                                   (!x. x IN S ==> real_le b x)
+                                   ==> real_le b (inf S) [64];
+                        assume !x. x IN S ==> real_le (inf S) x [65];
+                      qed
+                        by MIZ3_HOL_CONTEXT ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"; "gbe"; ""; ""; "ri"; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC []),12,11,10,9,8,7,23,22,21,20,19,35,42,49,48,54,57,56,61,60,65,64;
+                      (!x. x IN S ==> real_le (inf S) x) /\
+                      (!b.
+                           (!x. x IN S ==> real_le b x)
+                           ==> real_le b (inf S))
+                      ==> real_le (inf S) al /\
+                          real_le (be :real) (sup S) [66]
+                        by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"; "gbe"; ""; ""; "ri"; ""; ""; ""; ""] 1 (STRIP_TAC),12,11,10,9,8,7,23,22,21,20,19,35,42,49,48,54,57,56,61,60,63;
+                    qed
+                      by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"; "gbe"; ""; ""; "ri"; ""; ""; ""; ""] 2 (ANTS_TAC),12,11,10,9,8,7,23,22,21,20,19,35,42,49,48,54,57,56,61,60,62,66;
+                    (!x. x IN S ==> real_le x (sup S)) /\
+                    (!b.
+                         (!x. x IN S ==> real_le x b)
+                         ==> real_le (sup S) b)
+                    ==> (~(S = {}) /\ (?b. !x. x IN S ==> real_le b x)
+                         ==> (!x. x IN S ==> real_le (inf S) x) /\
+                             (!b.
+                                  (!x. x IN S ==> real_le b x)
+                                  ==> real_le b (inf S)))
+                    ==> real_le (inf S) al /\
+                        real_le (be :real) (sup S) [67]
+                      by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"; "gbe"; ""; ""; "ri"; ""; ""] 1 (STRIP_TAC),12,11,10,9,8,7,23,22,21,20,19,35,42,49,48,54,57,56,59;
+                    (~(S = {}) /\ (?b. !x. x IN S ==> real_le x b)
+                     ==> (!x. x IN S ==> real_le x (sup S)) /\
+                         (!b.
+                              (!x. x IN S ==> real_le x b)
+                              ==> real_le (sup S) b))
+                    ==> (~(S = {}) /\ (?b. !x. x IN S ==> real_le b x)
+                         ==> (!x. x IN S ==> real_le (inf S) x) /\
+                             (!b.
+                                  (!x. x IN S ==> real_le b x)
+                                  ==> real_le b (inf S)))
+                    ==> real_le (inf S) al /\
+                        real_le (be :real) (sup S) [68]
+                      by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"; "gbe"; ""; ""; "ri"; ""; ""] 2 (ANTS_TAC),12,11,10,9,8,7,23,22,21,20,19,35,42,49,48,54,57,56,58,67;
+                    (~(S = {}) /\ (?b. !x. x IN S ==> real_le b x)
+                     ==> (!x. x IN S ==> real_le (inf S) x) /\
+                         (!b.
+                              (!x. x IN S ==> real_le b x)
+                              ==> real_le b (inf S)))
+                    ==> real_le (inf S) al /\
+                        real_le (be :real) (sup S) [69]
+                      by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"; "gbe"; ""; ""; "ri"; ""; ""] 1 (MP_TAC (SPEC (parse_term "S:real->bool") SUP)),12,11,10,9,8,7,23,22,21,20,19,35,42,49,48,54,57,56,68;
+                  qed
+                    by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"; "gbe"; ""; ""; "ri"; ""; ""] 1 (MP_TAC (SPEC (parse_term "S:real->bool") INF)),12,11,10,9,8,7,23,22,21,20,19,35,42,49,48,54,57,56,69;
+                  real_le (inf S) al /\ real_le (be :real) (sup S) [70]
+                    by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"; "gbe"; ""; ""; "ri"] 1 (USE_THEN "bdd"
+  ((o) (X_CHOOSE_THEN (parse_term "B:real") STRIP_ASSUME_TAC)
+     (REWRITE_RULE [REAL_BOUNDED_POS_LT]))),12,11,10,9,8,7,23,22,21,20,19,35,42,49,48,54,55;
+                  real_le (be :real) (sup S)
+                  ==> real_le (inf S) al
+                  ==> real_le (real_integral S f)
+                      (real_mul M (real_measure S)) [71]
+                  proof
+                    assume real_le (be :real) (sup S) [72];
+                    assume real_le (inf S) al [73];
+                    real_le (inf S) (sup S) [74]
+                      by MIZ3_HOL_CONTEXT ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"; "gbe"; ""; ""; "ri"; ""; ""] (ASM_REAL_ARITH_TAC),12,11,10,9,8,7,23,22,21,20,19,35,42,49,48,54,73,72;
+                    real_le (inf S) (sup S)
+                    ==> real_le (real_integral S f)
+                        (real_mul M (real_measure S)) [75]
+                    proof
+                      assume real_le (inf S) (sup S) [76];
+                      real_measure S = real_sub (sup S) (inf S)
+                      ==> real_measurable S
+                      ==> real_le (real_integral S f)
+                          (real_mul M (real_measure S)) [77]
+                      proof
+                        assume real_measure S =
+                               real_sub (sup S) (inf S) [78];
+                        assume real_measurable S [79];
+                        open_real_interval (inf S,sup S) SUBSET S
+                        ==> real_negligible
+                            (S DIFF closed_real_interval [inf S,sup S] UNION
+                             closed_real_interval [inf S,sup S] DIFF S) [80]
+                        proof
+                          assume open_real_interval (inf S,sup S) SUBSET
+                                 S [81];
+                          S SUBSET closed_real_interval [inf S,sup S]
+                          ==> real_negligible
+                              (S DIFF
+                               closed_real_interval [inf S,sup S] UNION
+                               closed_real_interval [inf S,sup S] DIFF
+                               S) [82]
+                          proof
+                            assume (S SUBSET
+                                   closed_real_interval [inf S,sup S]) [83];
+                            (!x.
+                                 x IN S
+                                 ==> real_le (inf S) x /\
+                                     real_le x (sup S))
+                            ==> (!x.
+                                     real_lt (inf S) x /\
+                                     real_lt x (sup S)
+                                     ==> x IN S)
+                            ==> S DIFF
+                                closed_real_interval [inf S,sup S] UNION
+                                closed_real_interval [inf S,sup S] DIFF
+                                S SUBSET
+                                {inf S, sup S} [84]
+                            proof
+                              assume !x.
+                                         x IN S
+                                         ==> real_le (inf S) x /\
+                                             real_le x (sup S) [85];
+                              assume !x.
+                                         real_lt (inf S) x /\
+                                         real_lt x (sup S)
+                                         ==> x IN S [86];
+                              !x.
+                                  x IN S /\
+                                  ~(real_le (inf S) x /\
+                                    real_le x (sup S)) \/
+                                  (real_le (inf S) x /\
+                                   real_le x (sup S)) /\
+                                  ~(x IN S)
+                                  ==> x = inf S \/ x = sup S [87]
+                              proof
+                                let x be real;
+                                ~(real_le (inf S) x /\
+                                  real_le x (sup S))
+                                ==> x IN S
+                                ==> x = inf S \/ x = sup S [88]
+                                proof
+                                  assume ~(real_le (inf S) x /\
+                                           real_le x (sup S)) [89];
+                                  assume x IN S [90];
+                                qed
+                                  by MIZ3_HOL_CONTEXT ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"; "gbe"; ""; ""; "ri"; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [REAL_LE_ANTISYM; REAL_LE_LT; REAL_LT_LE]),12,11,10,9,8,7,23,22,21,20,19,35,42,49,48,54,73,72,76,79,78,86,85,90,89;
+                                ~(x IN S)
+                                ==> real_le x (sup S)
+                                ==> real_le (inf S) x
+                                ==> x = inf S \/ x = sup S [91]
+                                proof
+                                  assume ~(x IN S) [92];
+                                  assume real_le x (sup S) [93];
+                                  assume real_le (inf S) x [94];
+                                qed
+                                  by MIZ3_HOL_CONTEXT ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"; "gbe"; ""; ""; "ri"; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [REAL_LE_ANTISYM; REAL_LE_LT; REAL_LT_LE]),12,11,10,9,8,7,23,22,21,20,19,35,42,49,48,54,73,72,76,79,78,86,85,94,93,92;
+                              qed
+                                by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"; "gbe"; ""; ""; "ri"; ""; ""; ""; ""; ""; ""; ""] 2 (STRIP_TAC),12,11,10,9,8,7,23,22,21,20,19,35,42,49,48,54,73,72,76,79,78,86,85,88,91;
+                            qed
+                              by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"; "gbe"; ""; ""; "ri"; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC
+  [SUBSET; IN_UNION; IN_DIFF; IN_REAL_INTERVAL; IN_INSERT; NOT_IN_EMPTY]),12,11,10,9,8,7,23,22,21,20,19,35,42,49,48,54,73,72,76,79,78,86,85,87;
+                            S DIFF closed_real_interval [inf S,sup S] UNION
+                            closed_real_interval [inf S,sup S] DIFF S SUBSET
+                            {inf S, sup S} [95]
+                              by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"; "gbe"; ""; ""; "ri"; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [SUBSET; IN_REAL_INTERVAL])),12,11,10,9,8,7,23,22,21,20,19,35,42,49,48,54,73,72,76,79,78,81,83,84;
+                            real_negligible {inf S, sup S} /\
+                            S DIFF closed_real_interval [inf S,sup S] UNION
+                            closed_real_interval [inf S,sup S] DIFF S SUBSET
+                            {inf S, sup S} [96]
+                              by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"; "gbe"; ""; ""; "ri"; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_NEGLIGIBLE_INSERT; REAL_NEGLIGIBLE_SING]),12,11,10,9,8,7,23,22,21,20,19,35,42,49,48,54,73,72,76,79,78,81,83,95;
+                            ?s.
+                                real_negligible s /\
+                                S DIFF
+                                closed_real_interval [inf S,sup S] UNION
+                                closed_real_interval [inf S,sup S] DIFF
+                                S SUBSET
+                                s [97]
+                              by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"; "gbe"; ""; ""; "ri"; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "{inf S, sup S}")),12,11,10,9,8,7,23,22,21,20,19,35,42,49,48,54,73,72,76,79,78,81,83,96;
+                          qed
+                            by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"; "gbe"; ""; ""; "ri"; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_NEGLIGIBLE_SUBSET),12,11,10,9,8,7,23,22,21,20,19,35,42,49,48,54,73,72,76,79,78,81,83,97;
+                          (~(S = {}) /\ real_bounded S
+                           ==> S SUBSET
+                               closed_real_interval [inf S,sup S])
+                          ==> real_negligible
+                              (S DIFF
+                               closed_real_interval [inf S,sup S] UNION
+                               closed_real_interval [inf S,sup S] DIFF
+                               S) [98]
+                            by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"; "gbe"; ""; ""; "ri"; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),12,11,10,9,8,7,23,22,21,20,19,35,42,49,48,54,73,72,76,79,78,81,82;
+                        qed
+                          by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"; "gbe"; ""; ""; "ri"; ""; ""; ""; ""; ""; ""] 1 (MP_TAC (ISPEC (parse_term "S:real->bool") BOUNDED_SUBSET_REALINTERVAL_CLOSED)),12,11,10,9,8,7,23,22,21,20,19,35,42,49,48,54,73,72,76,79,78,81,98;
+                        (is_realinterval S /\
+                         ~(S = {}) /\
+                         real_bounded S
+                         ==> open_real_interval (inf S,sup S) SUBSET S)
+                        ==> real_negligible
+                            (S DIFF closed_real_interval [inf S,sup S] UNION
+                             closed_real_interval [inf S,sup S] DIFF S) [99]
+                          by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"; "gbe"; ""; ""; "ri"; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),12,11,10,9,8,7,23,22,21,20,19,35,42,49,48,54,73,72,76,79,78,80;
+                        real_negligible
+                        (S DIFF closed_real_interval [inf S,sup S] UNION
+                         closed_real_interval [inf S,sup S] DIFF S) [100]
+                          by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"; "gbe"; ""; ""; "ri"; ""; ""; ""; ""; ""] 1 (MP_TAC (ISPEC (parse_term "S:real->bool") BOUNDED_REALINTERVAL_OPEN_SUBSET)),12,11,10,9,8,7,23,22,21,20,19,35,42,49,48,54,73,72,76,79,78,99;
+                        real_negligible
+                        (S DIFF closed_real_interval [inf S,sup S] UNION
+                         closed_real_interval [inf S,sup S] DIFF S)
+                        ==> real_le (real_integral S f)
+                            (real_mul M (real_measure S)) [101]
+                        proof
+                          assume real_negligible
+                                 (S DIFF
+                                  closed_real_interval [inf S,sup S] UNION
+                                  closed_real_interval [inf S,sup S] DIFF
+                                  S) [102];
+                          real_integral S f =
+                          real_integral
+                          (closed_real_interval [inf S,sup S])
+                          f [103]
+                            by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"; "gbe"; ""; ""; "ri"; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_INTEGRAL_SPIKE_SET),12,11,10,9,8,7,23,22,21,20,19,35,42,49,48,54,73,72,76,79,78,102,102;
+                          real_le
+                          (real_integral
+                           (closed_real_interval [inf S,sup S])
+                          f)
+                          (real_mul M (real_sub (sup S) (inf S)))
+                          ==> real_le
+                              (real_integral
+                               (closed_real_interval [inf S,sup S])
+                              f)
+                              (real_mul M (real_sub (sup S) (inf S))) [104]
+                            by MIZ3_HOL_CONTEXT ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"; "gbe"; ""; ""; "ri"; ""; ""; ""; ""; ""; ""] (REWRITE_TAC []),12,11,10,9,8,7,23,22,21,20,19,35,42,49,48,54,73,72,76,79,78,102;
+                          (real_le (inf S) al /\
+                           real_le (be :real) (sup S)
+                           ==> real_le
+                               (real_integral
+                                (closed_real_interval [inf S,sup S])
+                               f)
+                               (real_mul M (real_sub (sup S) (inf S))))
+                          ==> real_le
+                              (real_integral
+                               (closed_real_interval [inf S,sup S])
+                              f)
+                              (real_mul M (real_sub (sup S) (inf S))) [105]
+                            by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"; "gbe"; ""; ""; "ri"; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),12,11,10,9,8,7,23,22,21,20,19,35,42,49,48,54,73,72,76,79,78,102,70,104;
+                          real_le
+                          (real_integral
+                           (closed_real_interval [inf S,sup S])
+                          f)
+                          (real_mul M (real_sub (sup S) (inf S))) [106]
+                            by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"; "gbe"; ""; ""; "ri"; ""; ""; ""; ""; ""; ""] 1 (USE_THEN "avg"
+  ((o) MP_TAC (SPECL [parse_term "inf S:real"; parse_term "sup S:real"]))),12,11,10,9,8,7,23,22,21,20,19,35,42,49,48,54,73,72,76,79,78,102,105;
+                          real_le
+                          (real_mul M (real_sub (sup S) (inf S)))
+                          (real_mul M (real_sub (sup S) (inf S))) [107]
+                            by MIZ3_HOL_CONTEXT ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"; "gbe"; ""; ""; "ri"; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [REAL_LE_REFL]),12,11,10,9,8,7,23,22,21,20,19,35,42,49,48,54,73,72,76,79,78,102;
+                          real_le
+                          (real_integral
+                           (closed_real_interval [inf S,sup S])
+                          f)
+                          (real_mul M (real_sub (sup S) (inf S))) /\
+                          real_le
+                          (real_mul M (real_sub (sup S) (inf S)))
+                          (real_mul M (real_sub (sup S) (inf S))) [108]
+                            by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"; "gbe"; ""; ""; "ri"; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),12,11,10,9,8,7,23,22,21,20,19,35,42,49,48,54,73,72,76,79,78,102,106,107;
+                          ?y.
+                              real_le
+                              (real_integral
+                               (closed_real_interval [inf S,sup S])
+                              f)
+                              y /\
+                              real_le y
+                              (real_mul M (real_sub (sup S) (inf S))) [109]
+                            by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"; "gbe"; ""; ""; "ri"; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "M * (sup S - inf S)")),12,11,10,9,8,7,23,22,21,20,19,35,42,49,48,54,73,72,76,79,78,102,108;
+                          real_le
+                          (real_integral
+                           (closed_real_interval [inf S,sup S])
+                          f)
+                          (real_mul M (real_measure S)) [110]
+                            by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"; "gbe"; ""; ""; "ri"; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),12,11,10,9,8,7,23,22,21,20,19,35,42,49,48,54,73,72,76,79,78,102,106;
+                        qed
+                          by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"; "gbe"; ""; ""; "ri"; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "real_integral S f = real_integral (real_interval[inf S, sup S]) f")
+  SUBST1_TAC),12,11,10,9,8,7,23,22,21,20,19,35,42,49,48,54,73,72,76,79,78,102,103,110;
+                      qed
+                        by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"; "gbe"; ""; ""; "ri"; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "real_negligible((S DIFF real_interval[inf S,sup S]) UNION\n     (real_interval[inf S,sup S] DIFF S))")
+  ASSUME_TAC),12,11,10,9,8,7,23,22,21,20,19,35,42,49,48,54,73,72,76,79,78,100,101;
+                      real_measurable S /\
+                      real_measure S = real_sub (sup S) (inf S)
+                      ==> real_le (real_integral S f)
+                          (real_mul M (real_measure S)) [111]
+                        by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"; "gbe"; ""; ""; "ri"; ""; ""; ""] 1 (STRIP_TAC),12,11,10,9,8,7,23,22,21,20,19,35,42,49,48,54,73,72,76,77;
+                      (is_realinterval S /\
+                       ~(S = {}) /\
+                       real_bounded S /\
+                       real_le (inf S) (sup S)
+                       ==> real_measurable S /\
+                           real_measure S = real_sub (sup S) (inf S))
+                      ==> real_le (real_integral S f)
+                          (real_mul M (real_measure S)) [112]
+                        by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"; "gbe"; ""; ""; "ri"; ""; ""; ""] 1 (ASM_REWRITE_TAC []),12,11,10,9,8,7,23,22,21,20,19,35,42,49,48,54,73,72,76,111;
+                    qed
+                      by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"; "gbe"; ""; ""; "ri"; ""; ""; ""] 1 (MP_TAC (ISPEC (parse_term "S:real->bool") MCM_LEVEL_MEASURE)),12,11,10,9,8,7,23,22,21,20,19,35,42,49,48,54,73,72,76,112;
+                  qed
+                    by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"; "gbe"; ""; ""; "ri"; ""; ""] 2 (SUBGOAL_THEN (parse_term "inf S <= sup S") ASSUME_TAC),12,11,10,9,8,7,23,22,21,20,19,35,42,49,48,54,73,72,74,75;
+                qed
+                  by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"; "gbe"; ""; ""; "ri"] 2 (SUBGOAL_THEN (parse_term "inf S <= al /\\ be <= sup S") STRIP_ASSUME_TAC),12,11,10,9,8,7,23,22,21,20,19,35,42,49,48,54,70,71;
+              qed
+                by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"; "gbe"; ""; ""] 2 (SUBGOAL_THEN (parse_term "is_realinterval S") (LABEL_TAC "ri")),12,11,10,9,8,7,23,22,21,20,19,35,42,49,48,52,53;
+            qed by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"; "gbe"] 2 (SUBGOAL_THEN (parse_term "(al:real) IN S /\\ (be:real) IN S")
+  STRIP_ASSUME_TAC),12,11,10,9,8,7,23,22,21,20,19,35,42,46,47;
+          qed
+            by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""; "ugal"] 2 (SUBGOAL_THEN (parse_term "(gg:real->real) be = gg al") (LABEL_TAC "gbe")),12,11,10,9,8,7,23,22,21,20,19,35,40,41;
+        qed
+          by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""; ""] 2 (SUBGOAL_THEN (parse_term "u <= (gg:real->real) al") (LABEL_TAC "ugal")),12,11,10,9,8,7,23,22,21,20,19,33,34;
+      qed
+        by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"; ""] 1 (ABBREV_TAC (parse_term "S = {x:real | u <= gg x}")),12,11,10,9,8,7,6,5,4,17,18;
+    qed
+      by MIZ3_HOL_BRANCHES ["albe"; "inc"; "dec"; "flat"; "fpos"; "fint"; "bdd"; "avg"; "upos"] 2 (ASM_CASES_TAC (parse_term "{x | u <= gg x} = ({}:real->bool)")),12,11,10,9,8,7,6,5,4,13,16;
+  qed
+    by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN
+  (CONJUNCTS_THEN2 (LABEL_TAC "albe")
+     (CONJUNCTS_THEN2 (LABEL_TAC "inc")
+        (CONJUNCTS_THEN2 (LABEL_TAC "dec")
+           (CONJUNCTS_THEN2 (LABEL_TAC "flat")
+              (CONJUNCTS_THEN2 (LABEL_TAC "fpos")
+                 (CONJUNCTS_THEN2 (LABEL_TAC "fint")
+                    (CONJUNCTS_THEN2 (LABEL_TAC "bdd")
+                       (CONJUNCTS_THEN2 (LABEL_TAC "avg") (LABEL_TAC "upos")))))))))),3;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+|miz}));;
 
 (* 286B (the monotone-kernel maximal domination lemma, Fremlin): for f>=0    *)
 (* measurable+abs-integrable and gg an MCM kernel (nondecr on (-inf,al],     *)
@@ -25064,7 +25548,7 @@ let MCM_LEVEL_INTEGRAL_BOUND = prove
 (* --                                                                        *)
 (* AVG_LE_HL_MAXIMAL identifies M with the H-L maximal function at the M6    *)
 (* step.                                                                     *)
-let MCM_MAXIMAL_DOMINATION = prove
+let MCM_MAXIMAL_DOMINATION = Miz3_inline.prove
  (`!(f:real->real) (gg:real->real) al be (M:real).
      al <= be /\
      (!x y. x <= y /\ y <= al ==> gg x <= gg y) /\
@@ -25079,11 +25563,74 @@ let MCM_MAXIMAL_DOMINATION = prove
        (b - a))
      ==> real_integral (:real) (\x. f x * gg x) <= M * real_integral (:real)
        gg`,
-  REPEAT STRIP_TAC THEN MATCH_MP_TAC MCM_DOMINATION_FROM_LEVEL THEN
-    ASM_REWRITE_TAC[] THEN
-  X_GEN_TAC `u:real` THEN DISCH_TAC THEN
-  MATCH_MP_TAC MCM_LEVEL_INTEGRAL_BOUND THEN
-  MAP_EVERY EXISTS_TAC [`al:real`; `be:real`] THEN ASM_SIMP_TAC[]);;
+  ("@binding:Autoformalization/carleson.ml:5423:4:MCM_MAXIMAL_DOMINATION:0", {miz|!f gg al be' M. (al <= be' /\
+(forall x y. x <= y /\ y <= al ==> gg x <= gg y) /\
+(forall x y. be' <= x /\ x <= y ==> gg y <= gg x) /\
+(forall x. al <= x /\ x <= be' ==> gg x = gg al) /\
+f real_measurable_on (:real) /\
+f absolutely_real_integrable_on (:real) /\
+(forall x. &0 <= f x) /\
+(forall x. &0 <= gg x) /\
+gg real_continuous_on (:real) /\
+(\x. f x * gg x) real_integrable_on (:real) /\
+gg real_integrable_on (:real) /\
+(forall u. &0 < u ==> real_bounded {x | u <= gg x}) /\
+(forall a b.
+     a <= al /\ be' <= b
+     ==> real_integral (real_interval [a,b]) f <= M * (b - a))
+==> real_integral (:real) (\x. f x * gg x) <=
+    M * real_integral (:real) gg)
+proof
+  let f gg be real->real;
+  let al (be) M be real;
+  assume al <= (be :real) /\
+  (forall x y. x <= y /\ y <= al ==> gg x <= gg y) /\
+  (forall x y. (be :real) <= x /\ x <= y ==> gg y <= gg x) /\
+  (forall x. al <= x /\ x <= (be :real) ==> gg x = gg al) /\
+  f real_measurable_on (:real) /\
+  f absolutely_real_integrable_on (:real) /\
+  (forall x. &0 <= f x) /\
+  (forall x. &0 <= gg x) /\
+  gg real_continuous_on (:real) /\
+  (\x. f x * gg x) real_integrable_on (:real) /\
+  gg real_integrable_on (:real) /\
+  (forall u. &0 < u ==> real_bounded {x | u <= gg x}) /\
+  (forall a b.
+       a <= al /\ (be :real) <= b
+       ==> real_integral (real_interval [a,b]) f <= M * (b - a)) [hyp];
+  forall u.
+      &0 < u
+      ==> real_integral {x | u <= gg x} f <=
+          M * real_measure {x | u <= gg x} [sufficient2]
+  proof
+    let u be real;
+    assume &0 < u [hyp2];
+    exists al be'.
+        al <= be' /\
+        (forall x y. x <= y /\ y <= al ==> gg x <= gg y) /\
+        (forall x y. be' <= x /\ x <= y ==> gg y <= gg x) /\
+        (forall x. al <= x /\ x <= be' ==> gg x = gg al) /\
+        (forall x. &0 <= f x) /\
+        f absolutely_real_integrable_on (:real) /\
+        real_bounded {x | u <= gg x} /\
+        (forall a b.
+             a <= al /\ be' <= b
+             ==> real_integral (real_interval [a,b]) f <= M * (b - a)) /\
+        &0 < u [sufficient3] by (MAP_EVERY EXISTS_TAC [`al:real`; `be:real`] THEN ASM_SIMP_TAC []), hyp, hyp2;
+  qed by MATCH_MP_TAC MCM_LEVEL_INTEGRAL_BOUND, sufficient3;
+  f real_measurable_on (:real) /\
+  f absolutely_real_integrable_on (:real) /\
+  gg real_continuous_on (:real) /\
+  (forall x. &0 <= f x) /\
+  (forall x. &0 <= gg x) /\
+  (\x. f x * gg x) real_integrable_on (:real) /\
+  gg real_integrable_on (:real) /\
+  (forall u.
+       &0 < u
+       ==> real_integral {x | u <= gg x} f <=
+           M * real_measure {x | u <= gg x}) [sufficient] by ASM_REWRITE_TAC [], hyp, sufficient2;
+qed by MATCH_MP_TAC MCM_DOMINATION_FROM_LEVEL, sufficient;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* The MAIN region layer-cake (Fremlin 286A(c) proper): the 2u-weighted      *)
@@ -271308,7 +271855,9 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
 (* norm-square).                                                             *)
 (* ------------------------------------------------------------------------- *)
 
-let LPRODUCT_SELF_NORM = ISPEC `(:real^1)` LPRODUCT_SELF_LNORM;;
+let LPRODUCT_SELF_NORM = (Miz3_inline.theorem "@binding:Autoformalization/carleson.ml:45849:4:LPRODUCT_SELF_NORM:0" {miz|!f. (f IN lspace (:real^1) (&2)
+==> lproduct (:real^1) f f = Cx (lnorm (:real^1) (&2) f pow 2)) by ISPEC `(:real^1)` LPRODUCT_SELF_LNORM;
+|miz});;
 
 (* ------------------------------------------------------------------------- *)
 (* Complex polarization identity for the L^2 inner product:                  *)

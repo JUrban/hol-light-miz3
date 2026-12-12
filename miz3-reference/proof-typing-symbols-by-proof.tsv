@@ -20596,6 +20596,7 @@ Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:53118:4:RHS
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:53118:4:RHS286_OUTER_INTEGRAND:0	h	3
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:53118:4:RHS286_OUTER_INTEGRAND:0	y	1
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:53240:4:GHHAT_SCALED_INTEGRABLE:0	G	1
+Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:5324:4:MCM_LEVEL_INTEGRAL_BOUND:0	be	50
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:53255:4:GHHAT_INTERVAL_LIMIT:0	x	6
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:53255:4:GHHAT_INTERVAL_LIMIT:0	complex_mul	4
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:53255:4:GHHAT_INTERVAL_LIMIT:0	_3799091	3
@@ -20822,6 +20823,7 @@ Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:54170:4:CAR
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:54170:4:CARLESON_286U_C_FULL:0	D	3
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:54170:4:CARLESON_286U_C_FULL:0	_3799378	3
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:54170:4:CARLESON_286U_C_FULL:0	x'	3
+Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:5423:4:MCM_MAXIMAL_DOMINATION:0	be	4
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:54299:4:CARLESON_286U_SINC:0	complex_mul	12
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:54299:4:CARLESON_286U_SINC:0	Cx	9
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:54299:4:CARLESON_286U_SINC:0	x	9

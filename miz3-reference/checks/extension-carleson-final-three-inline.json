@@ -1,0 +1,10 @@
+{
+  "files": {
+    "Autoformalization/carleson.ml": "4f4b88f3ff80549a70eca44114dffad1230a423e1e5086dadc54c337db0d20a5"
+  },
+  "loads": [
+    "Autoformalization/carleson.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_first_need": "Autoformalization/fourier_transform.ml"
+}

@@ -3354,6 +3354,7 @@ Autoformalization/carleson.ml	DISJOINT	101
 Autoformalization/carleson.ml	C3	99
 Autoformalization/carleson.ml	C7	96
 Autoformalization/carleson.ml	Cgm	94
+Autoformalization/carleson.ml	be	94
 Autoformalization/carleson.ml	Pk	89
 Autoformalization/carleson.ml	Rk	87
 Autoformalization/carleson.ml	eventually	86
@@ -3415,7 +3416,6 @@ Autoformalization/carleson.ml	carleson_Sinner	42
 Autoformalization/carleson.ml	B4	41
 Autoformalization/carleson.ml	open_real_interval	41
 Autoformalization/carleson.ml	Kb	40
-Autoformalization/carleson.ml	be	40
 Autoformalization/carleson.ml	hl_maximal_bwd	39
 Autoformalization/carleson.ml	hl_maximal_fwd	39
 Autoformalization/carleson.ml	x0	39
