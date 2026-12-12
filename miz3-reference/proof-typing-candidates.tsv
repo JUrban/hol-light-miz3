@@ -2062,6 +2062,7 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:30361:4:TOTALLY_BOUNDED_I
 EC/montwe.ml	@binding:EC/montwe.ml:113:4:WEIERSTRASS_OF_MONTGOMERY_NEG:0	0	47	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:3596:4:GROUP_ISOMORPHISMS_CONJUGATION:0	0	47	
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:4833:4:HOMOLOGY_EXACTNESS_AXIOM_3:0	0	47	
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:4503:4:INDUCT_LINEAR_ELEMENTARY:0	0	47	
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:19527:4:CARD_EQ_FUNDAMENTAL_GROUPS_BASEPOINTS:0	0	47	
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:3575:4:HAUSDIST_FRONTIERS_CONVEX:0	0	47	
 Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:4427:4:POLYHEDRON_EMPTY:0	0	47	
@@ -2133,6 +2134,7 @@ Library/ringtheory.ml	@binding:Library/ringtheory.ml:19544:4:POLY_EXTEND_NEG:0	0
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:7379:4:RING_HOMOMORPHISM_OF_FST:0	0	36	
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:6033:4:GROUP_EPIMORPHISM_HOM_INDUCED_RELATIVIZATION:0	0	36	
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:1011:4:ELEMENTARY_UNIONS_INTERVALS:0	0	36	
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:13144:4:DIFFERENTIAL_ZERO_MAXMIN_DENSITY:0	0	36	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:27702:4:K_SPACE_AS_QUOTIENT_EXPLICIT:0	0	36	
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:23308:4:DIMENSION_LE_UNION_RELATIVE_GEN:0	0	36	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:16578:4:GROUP_EXACTNESS_EQ_TRIVIALITY:0	0	35	

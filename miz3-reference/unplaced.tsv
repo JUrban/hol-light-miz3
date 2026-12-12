@@ -232,7 +232,6 @@
 @binding:Multivariate/cauchy.ml:878:4:VALID_PATH_SHIFTPATH:0	independently checked proof outside this source update
 @binding:Multivariate/cauchy.ml:908:4:HAS_PATH_INTEGRAL_SHIFTPATH:0	independently checked proof outside this source update
 @binding:Multivariate/cauchy.ml:99:4:PIECEWISE_DIFFERENTIABLE_AFFINE:0	independently checked proof outside this source update
-@binding:Multivariate/measure.ml:4503:4:INDUCT_LINEAR_ELEMENTARY:0	independently checked proof outside this source update
 @binding:Autoformalization/fifteen_theorem.ml:5166:4:NUM_CROSSB122_W1_7:0	independently checked proof outside this source update
 @binding:Autoformalization/fifteen_theorem.ml:5180:4:INT_UNIVERSAL_CROSSB122_NUM:0	independently checked proof outside this source update
 @binding:Autoformalization/fifteen_theorem.ml:5278:4:IQ_UNIVERSAL_CROSSB122_NUM:0	independently checked proof outside this source update
@@ -516,13 +515,6 @@
 @binding:Multivariate/cauchy.ml:9752:4:TAYLOR_CATN:0	independently checked proof outside this source update
 @binding:Multivariate/cauchy.ml:9798:4:CEXP_LIMIT:0	independently checked proof outside this source update
 @binding:Multivariate/cauchy.ml:9863:4:EXP_LIMIT:0	independently checked proof outside this source update
-@binding:Multivariate/measure.ml:13144:4:DIFFERENTIAL_ZERO_MAXMIN_DENSITY:0	independently checked proof outside this source update
-@binding:Multivariate/measure.ml:16532:4:LUZIN_NPROPERTY_IMP_COUNTABLE_PREIMAGES:0	independently checked proof outside this source update
-@binding:Multivariate/measure.ml:18149:4:ABSOLUTELY_INTEGRABLE_ON_IMAGE:0	independently checked proof outside this source update
-@binding:Multivariate/measure.ml:19113:4:HAS_ABSOLUTE_INTEGRAL_CHANGE_OF_VARIABLES:0	independently checked proof outside this source update
-@binding:Multivariate/measure.ml:25964:4:ABSOLUTELY_CONTINUOUS_IMP_BANACH_SPROPERTY:0	independently checked proof outside this source update
-@binding:Multivariate/measure.ml:8449:4:NEGLIGIBLE_LOCALLY_LIPSCHITZ_IMAGE:0	independently checked proof outside this source update
-@binding:Multivariate/measure.ml:8850:4:BABY_SARD:0	independently checked proof outside this source update
 @binding:Autoformalization/fifteen_theorem.ml:10004:4:INT_REPRESENTS_DC123_SMALL_5:0	independently checked proof outside this source update
 @binding:Autoformalization/fifteen_theorem.ml:10013:4:INT_REPRESENTS_DC123_SMALL_6:0	independently checked proof outside this source update
 @binding:Autoformalization/fifteen_theorem.ml:10022:4:INT_REPRESENTS_DC123_SMALL_8:0	independently checked proof outside this source update
