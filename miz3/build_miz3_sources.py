@@ -354,8 +354,12 @@ def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=(),stated_s
                 forwarded[path][enclosing].append((key_span,row))
     maps=[]; included=set()
     repeated={}
+    local_binding = re.compile(r'__miz3_local_([0-9]+)')
     for path,items in byfile.items():
         known=set(items)
+        checked_locals = {int(local[1]) for (_,_,name),ids in items.items()
+                          if (local:=local_binding.fullmatch(name.rsplit('.',1)[-1]))
+                          and any(proofs.get(i) for i in ids)}
         groups_of_declarations={proofs[i][9] for ids in items.values() for i in ids
                                 if proofs.get(i) and len(proofs[i])>9}
         for declarations in groups_of_declarations:known.update(declarations)
@@ -437,13 +441,18 @@ def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=(),stated_s
                     local_sites={}
                     for dep in proofs[first[0]][3]:
                         file,_,_,name,_=dep.removeprefix('@binding:').rsplit(':',4)
-                        local=re.fullmatch(r'__miz3_local_([0-9]+)',name.rsplit('.',1)[-1])
+                        local=local_binding.fullmatch(name.rsplit('.',1)[-1])
                         if local and file==path and first[1]<=int(local[1])<first[2]:
                             local_sites[int(local[1])]=dep
+                    original_tail=tactic_tails.get((path,start,stop))
                     if local_sites:
-                        tail=tactic_tails.get((path,start,stop))
+                        tail=original_tail
                         if tail is None or tail[2]!=local_sites.keys() or not all(proofs.get(d) for d in local_sites.values()):
                             continue
+                    elif original_tail is not None and original_tail[2] & checked_locals:
+                        # A separately checked initializer can be embedded even
+                        # when the saved outer rendering proves its goal independently.
+                        tail=original_tail
                 # Direct prove calls retain their HOL quotation. The inline
                 # checker instantiates the chosen proof to that exact source type.
                 derived_goal=None

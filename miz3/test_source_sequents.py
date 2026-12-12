@@ -1,10 +1,11 @@
 """Regression checks for comparing archived HOL type-variable contexts."""
 import unittest
 from pathlib import Path
+import subprocess
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
-from build_miz3_sources import (accept_scope, derived_statement, invented_type_key, key,
+from build_miz3_sources import (accept_scope, derived_statement, generate, invented_type_key, key,
                                 module_fact_arguments, statement_prefix)
 from run_hol_miz3 import phrase_prefixes, stage_prefixes
 from package_hol_miz3_corpus import scopes
@@ -13,6 +14,43 @@ from verify_miz3_sources import returned_source_files
 
 
 class SourceSequentTests(unittest.TestCase):
+    def test_outer_rendering_preserves_a_separately_checked_initializer(self):
+        original = (b'let OUTER = prove (`T`,\n'
+                    b'  let lemma = prove (`T`, ACCEPT_TAC TRUTH) in\n'
+                    b'  ACCEPT_TAC lemma);;\n')
+        file = 'source.ml'
+        outer_start = original.index(b'prove')
+        outer_stop = original.rindex(b');;') + 1
+        outer_tactic = original.index(b'let lemma')
+        inner_start = original.index(b'prove',outer_tactic)
+        inner_stop = original.index(b') in') + 1
+        inner_tactic = original.index(b'ACCEPT_TAC TRUTH')
+        tail_start = original.index(b'ACCEPT_TAC lemma')
+        tail_stop = outer_stop - 1
+        local = f'__miz3_local_{inner_start}'
+        column = inner_start - original.index(b'\n') - 1
+        outer = '@binding:source.ml:1:4:OUTER:0'
+        inner = f'@binding:source.ml:2:{column}:{local}:0'
+        proof = (b'T by TRUTH;\n',b'T','fixture',(),'',frozenset(),False,'readable-direct')
+        with TemporaryDirectory() as directory:
+            base = Path(directory)
+            stock, tree = base/'stock', base/'rewritten'
+            stock.mkdir()
+            (stock/file).write_bytes(original)
+            subprocess.run(['git','init','-q'],cwd=stock,check=True)
+            subprocess.run(['git','add',file],cwd=stock,check=True)
+            subprocess.run(['git','-c','user.name=Test','-c','user.email=test@example.invalid',
+                            'commit','-qm','Initial fixture'],cwd=stock,check=True)
+            spans = base/'spans.tsv'
+            spans.write_text(f'{file}\t1\t4\tOUTER\t{outer_start}\t{outer_stop}\t{outer_tactic}\t{tail_stop}\tOUTER\n'
+                             f'{file}\t2\t{column}\t{local}\t{inner_start}\t{inner_stop}\t{inner_tactic}\t{inner_stop-1}\t{local}\n'
+                             f'!\ttactic-tail\t{file}\t{outer_start}\t{outer_stop}\t{tail_start}\t{tail_stop}\t{inner_start}\n')
+            rows = generate(stock,tree,spans,{outer:proof,inner:proof})
+            self.assertEqual({row['selector'] for row in rows},{outer,inner})
+            source = (tree/file).read_bytes()
+            self.assertIn(b'let OUTER = prove (`T`,\n  let lemma = Miz3_inline.prove',source)
+            self.assertIn(b'in\n  (Miz3_inline.tactic',source)
+
     def test_repackaging_a_release_preserves_runs_without_proofs(self):
         with TemporaryDirectory() as directory:
             path=Path(directory)/'release.zip'
