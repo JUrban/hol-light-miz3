@@ -4,6 +4,8 @@ Start here on the new machine. The checked tree is for reading the exported proo
 
 ## Migration checkpoint
 
+Checkpoint part `native-097.zip` preserves the last 2 independently checked proofs from the first complete Cauchy pass and 44 more independently checked Fifteen Theorem proofs. The Cauchy pass records outcomes for all 484 original bindings and 465 independently checked proofs.
+
 Checkpoint part `native-096.zip` preserves 47 more independently checked Degree proofs. It also records the original source ranges, loader signatures, and reproduction commands for three proof generators in `Library/records.ml`.
 
 Checkpoint part `native-095.zip` preserves 47 more independently checked Cauchy proofs and 48 more independently checked Degree proofs with their original HOL sequents.
