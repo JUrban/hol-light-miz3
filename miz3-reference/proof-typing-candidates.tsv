@@ -3204,6 +3204,7 @@ EC/formulary_jacobian.ml	@binding:EC/formulary_jacobian.ml:263:4:JA_ADD_2007_BL:
 EC/formulary_jacobian.ml	@binding:EC/formulary_jacobian.ml:329:4:JA_MADD_2007_BL:0	0	12	
 EC/formulary_projective.ml	@binding:EC/formulary_projective.ml:207:4:PR_ADD_1998_CMO_2:0	0	12	
 EC/formulary_projective.ml	@binding:EC/formulary_projective.ml:267:4:PR_MADD_1998_CMO:0	0	12	
+Formal_ineqs/taylor/m_taylor.hl	@binding:Formal_ineqs/taylor/m_taylor.hl:435:15:M_taylor.__miz3_local_17332:0	0	12	
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:2234:4:CFUN_SUM_CLAUSES:0	0	12	
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:22971:4:continuous_range:0	0	12	
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:1525:4:RING_SPAN_EMPTY:0	0	12	

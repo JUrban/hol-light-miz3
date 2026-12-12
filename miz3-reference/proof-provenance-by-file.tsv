@@ -243,7 +243,7 @@ Formal_ineqs/make.ml	0	0	0	0	0	0	0	0
 Formal_ineqs/misc/misc_functions.hl	0	0	0	0	0	0	0	0
 Formal_ineqs/misc/misc_vars.hl	0	0	0	0	0	0	0	0
 Formal_ineqs/misc/report.hl	0	0	0	0	0	0	0	0
-Formal_ineqs/taylor/m_taylor.hl	26	2	23	0	0	0	1	0
+Formal_ineqs/taylor/m_taylor.hl	32	8	23	0	0	0	1	0
 Formal_ineqs/taylor/m_taylor_arith.hl	31	0	0	0	0	0	31	0
 Formal_ineqs/taylor/m_taylor_arith2.hl	0	0	0	0	0	0	0	0
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	447	0	446	0	0	0	1	0

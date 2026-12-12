@@ -927,20 +927,143 @@ let rec gen_diff2c_domain_poly poly_tm =
 
 
 let gen_diff2c_poly =
-  let th_imp = prove(`!f. (!domain. diff2c_domain domain f) ==> !x:real^N. diff2c f x`,
-		     REWRITE_TAC[diff2c_domain] THEN REPEAT STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
-		       EXISTS_TAC `(x:real^N, x:real^N)` THEN
-		       REWRITE_TAC[INTERVAL_SING; IN_SING]) in
+  let th_imp = Miz3_inline.prove(`!f. (!domain. diff2c_domain domain f) ==> !x:real^N. diff2c f x`,
+		     ("@binding:Formal_ineqs/taylor/m_taylor.hl:426:15:M_taylor.__miz3_local_16944:0", {miz|!(f:real^N->real). ((forall domain. diff2c_domain domain f) ==> (forall x. diff2c f x))
+proof
+  forall f.
+      (forall domain (x :real^N).
+           (x :real^N) IN interval [domain] ==> diff2c f (x :real^N))
+      ==> (forall (x :real^N). diff2c f (x :real^N)) [sufficient]
+  proof
+    let f be real^N->real;
+    assume forall domain x. x IN interval [domain] ==> diff2c f x [hyp];
+    let x be real^N;
+    (exists domain. x IN interval [domain]) [sufficient2]
+    proof
+      take x,x;
+    qed by REWRITE_TAC [INTERVAL_SING; IN_SING];
+  qed by FIRST_X_ASSUM MATCH_MP_TAC, hyp, sufficient2;
+qed by REWRITE_TAC [Multivariate_taylor.diff2c_domain], sufficient;
+|miz})) in
     fun poly_tm ->
       (MATCH_MP th_imp o GEN_ALL o gen_diff2c_domain_poly) poly_tm;;
 
 
 let gen_diff_poly =
-  let th_imp = prove(`!f. (!domain. diff2c_domain domain f) ==> !x:real^N. lift o f differentiable at x`,
-		     REWRITE_TAC[diff2c_domain; diff2c; diff2] THEN REPEAT STRIP_TAC THEN
-		       FIRST_X_ASSUM (MP_TAC o SPECL [`x:real^N, x:real^N`; `x:real^N`]) THEN
-		       REWRITE_TAC[INTERVAL_SING; IN_SING] THEN case THEN REPEAT STRIP_TAC THEN
-		       FIRST_X_ASSUM (MP_TAC o SPEC `x:real^N`) THEN ASM_SIMP_TAC[]) in
+  let th_imp = Miz3_inline.prove(`!f. (!domain. diff2c_domain domain f) ==> !x:real^N. lift o f differentiable at x`,
+		     ("@binding:Formal_ineqs/taylor/m_taylor.hl:435:15:M_taylor.__miz3_local_17332:0", {miz|!f.
+    (!(domain :real^N#real^N). diff2c_domain (domain :real^N#real^N) f)
+    ==> (!x. lift o f differentiable at x) [1]
+proof
+  !f (x :real^N).
+      (!domain (x :real^N).
+           (x :real^N) IN closed_interval [domain]
+           ==> (?s.
+                    open s /\
+                    (x :real^N) IN s /\
+                    (!y.
+                         y IN s
+                         ==> lift o f differentiable at y /\
+                             (!i.
+                                  lift o partial i f differentiable
+                                  at y))) /\
+               (!i j. lift o partial2 j i f continuous at (x :real^N)))
+      ==> lift o f differentiable at (x :real^N) [2]
+  proof
+    let f be real^N->real;
+    let x be real^N;
+    assume !domain x.
+               x IN closed_interval [domain]
+               ==> (?s.
+                        open s /\
+                        x IN s /\
+                        (!y.
+                             y IN s
+                             ==> lift o f differentiable at y /\
+                                 (!i.
+                                      lift o partial i f differentiable
+                                      at y))) /\
+                   (!i j. lift o partial2 j i f continuous at x) [3];
+    !s.
+    (!i j. lift o partial2 j i f continuous at x)
+    ==> (!y.
+       y IN s
+       ==> lift o f differentiable at y /\
+           (!i. lift o partial i f differentiable at y))
+    ==> x IN s
+    ==> open s
+    ==> lift o f differentiable at x [4]
+    proof
+      let s be real^N->bool;
+      assume !i j. lift o partial2 j i f continuous at x [5];
+      assume !y.
+                 y IN s
+                 ==> lift o f differentiable at y /\
+                     (!i. lift o partial i f differentiable at y) [6];
+      assume x IN s [7];
+      assume open s [8];
+      (x IN s
+       ==> lift o f differentiable at x /\
+           (!i. lift o partial i f differentiable at x))
+      ==> lift o f differentiable at x [9]
+        by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_SIMP_TAC []),8,7,5;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "x:real^N")))),8,7,6,5,9;
+    (?s.
+    open s /\
+    x IN s /\
+    (!y.
+    y IN s
+    ==> lift o f differentiable at y /\
+        (!i. lift o partial i f differentiable at y)))
+    ==> (!i j. lift o partial2 j i f continuous at x)
+    ==> lift o f differentiable at x [10]
+      by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),4;
+    (?s.
+    open s /\
+    x IN s /\
+    (!y.
+    y IN s
+    ==> lift o f differentiable at y /\
+        (!i. lift o partial i f differentiable at y))) /\
+    (!i j. lift o partial2 j i f continuous at x)
+    ==> lift o f differentiable at x [11]
+      by MIZ3_HOL_BRANCHES [] 1 (exec_tactic "Ssreflect.case"),10;
+    (x IN closed_interval [x,x]
+    ==> (?s.
+    open s /\
+    x IN s /\
+    (!y.
+         y IN s
+         ==> lift o f differentiable at y /\
+             (!i. lift o partial i f differentiable at y))) /\
+    (!i j. lift o partial2 j i f continuous at x))
+    ==> lift o f differentiable at x [12]
+      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [INTERVAL_SING; IN_SING]),11;
+  qed
+    by MIZ3_HOL_BRANCHES [""] 1 (FIRST_X_ASSUM
+  ((o) MP_TAC
+     (SPECL [parse_term "x:real^N, x:real^N"; parse_term "x:real^N"]))),3,12;
+  !f.
+      (!domain (x :real^N).
+           (x :real^N) IN closed_interval [domain]
+           ==> (?s.
+                    open s /\
+                    (x :real^N) IN s /\
+                    (!y.
+                         y IN s
+                         ==> lift o f differentiable at y /\
+                             (!i.
+                                  lift o partial i f differentiable
+                                  at y))) /\
+               (!i j. lift o partial2 j i f continuous at (x :real^N)))
+      ==> (!(x :real^N). lift o f differentiable at (x :real^N)) [13]
+    by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC
+  [Multivariate_taylor.diff2c_domain;
+  Multivariate_taylor.diff2c;
+  Multivariate_taylor.diff2]),13;
+|miz})) in
     fun poly_tm ->
       (MATCH_MP th_imp o GEN_ALL o gen_diff2c_domain_poly) poly_tm;;
 
@@ -1117,8 +1240,12 @@ let eval_lin_approx_poly0 pp0 poly_tm =
 (* 1 <= i /\ i <= n <=> i = 1 \/ i = 2 \/ ... \/ i = n *)
 let i_int_array =
   let i_tm = `i:num` in
-  let i_th0 = prove(`1 <= i /\ i <= SUC n <=> (1 <= i /\ i <= n) \/ i = SUC n`, ARITH_TAC) in
-  let th1 = prove(`1 <= i /\ i <= 1 <=> i = 1`, ARITH_TAC) in
+  let i_th0 = Miz3_inline.prove(`1 <= i /\ i <= SUC n <=> (1 <= i /\ i <= n) \/ i = SUC n`, ("@binding:Formal_ineqs/taylor/m_taylor.hl:614:14:M_taylor.__miz3_local_24130:0", {miz|parameter i n be num;
+1 <= i /\ i <= SUC n <=> 1 <= i /\ i <= n \/ i = SUC n by ARITH_TAC;
+|miz})) in
+  let th1 = Miz3_inline.prove(`1 <= i /\ i <= 1 <=> i = 1`, ("@binding:Formal_ineqs/taylor/m_taylor.hl:615:12:M_taylor.__miz3_local_24222:0", {miz|parameter i be num;
+1 <= i /\ i <= 1 <=> i = 1 by ARITH_TAC;
+|miz})) in
   let array = Array.make (max_dim + 1) th1 in
   let prove_next n =
     let n_tm = mk_small_numeral n in
@@ -1132,8 +1259,14 @@ let i_int_array =
 
 (* (!i. 1 <= i /\ i <= n ==> P i) <=> P 1 /\ P 2 /\ ... /\ P n *)
 let gen_in_interval =
-  let th0 = prove(`(!i:num. (i = k \/ Q i) ==> P i) <=> (P k /\ (!i. Q i ==> P i))`, MESON_TAC[]) in
-  let th1 = prove(`(!i:num. (i = k ==> P i)) <=> P k`, MESON_TAC[]) in
+  let th0 = Miz3_inline.prove(`(!i:num. (i = k \/ Q i) ==> P i) <=> (P k /\ (!i. Q i ==> P i))`, ("@binding:Formal_ineqs/taylor/m_taylor.hl:629:12:M_taylor.__miz3_local_24759:0", {miz|parameter k be num;
+parameter Q P be num->bool;
+(forall i. i = k \/ Q i ==> P i) <=> P k /\ (forall i. Q i ==> P i) by MESON_TAC [];
+|miz})) in
+  let th1 = Miz3_inline.prove(`(!i:num. (i = k ==> P i)) <=> P k`, ("@binding:Formal_ineqs/taylor/m_taylor.hl:630:12:M_taylor.__miz3_local_24860:0", {miz|parameter P be num->bool;
+parameter k be num;
+(forall i. i = k ==> P i) <=> P k by MESON_TAC [];
+|miz})) in
     fun n ->
       let n_tm = mk_small_numeral n and
 	  i_tm = `i:num` in

@@ -35620,6 +35620,10 @@ Formal_ineqs/taylor/m_taylor.hl	@binding:Formal_ineqs/taylor/m_taylor.hl:321:4:M
 Formal_ineqs/taylor/m_taylor.hl	@binding:Formal_ineqs/taylor/m_taylor.hl:355:4:M_taylor.diff2c_pow:0	f	1
 Formal_ineqs/taylor/m_taylor.hl	@binding:Formal_ineqs/taylor/m_taylor.hl:385:4:M_taylor.diff2c_domain_pow:0	x	8
 Formal_ineqs/taylor/m_taylor.hl	@binding:Formal_ineqs/taylor/m_taylor.hl:385:4:M_taylor.diff2c_domain_pow:0	f	1
+Formal_ineqs/taylor/m_taylor.hl	@binding:Formal_ineqs/taylor/m_taylor.hl:426:15:M_taylor.__miz3_local_16944:0	x	5
+Formal_ineqs/taylor/m_taylor.hl	@binding:Formal_ineqs/taylor/m_taylor.hl:426:15:M_taylor.__miz3_local_16944:0	f	1
+Formal_ineqs/taylor/m_taylor.hl	@binding:Formal_ineqs/taylor/m_taylor.hl:435:15:M_taylor.__miz3_local_17332:0	x	12
+Formal_ineqs/taylor/m_taylor.hl	@binding:Formal_ineqs/taylor/m_taylor.hl:435:15:M_taylor.__miz3_local_17332:0	domain	2
 Formal_ineqs/taylor/m_taylor.hl	@binding:Formal_ineqs/taylor/m_taylor.hl:61:4:M_taylor.interval0:0	_0	5
 Formal_ineqs/taylor/m_taylor.hl	@binding:Formal_ineqs/taylor/m_taylor.hl:61:4:M_taylor.interval0:0	D50	2
 Formal_ineqs/taylor/m_taylor.hl	@binding:Formal_ineqs/taylor/m_taylor.hl:61:4:M_taylor.interval0:0	F	2

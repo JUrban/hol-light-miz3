@@ -1,0 +1,14 @@
+{
+  "files": {
+    "Formal_ineqs/taylor/m_taylor.hl": "25b9be155387e4691b505e2cadfa51f2e1cc10c5c0f6a25359e5fb7a63798a7e"
+  },
+  "loads": [
+    "Formal_ineqs/make.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_loading_driver": "Formal_ineqs/make.ml",
+  "original_driver_sha256": "33436ce0ed242c0e0ec1995db0f5b327edcf16b8df0f1dea3704789fa3390efc",
+  "shared_needs_in_order": [
+    "Multivariate/realanalysis.ml"
+  ]
+}

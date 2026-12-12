@@ -1,11 +1,11 @@
 symbol	count
-x	560969
+x	560986
 real_of_num	216938
 n	200308
 y	178799
 s	173661
 i	173231
-f	165447
+f	165448
 p	157645
 a	151947
 t	113570
@@ -423,7 +423,7 @@ dyho	1220
 diameter	1219
 group_mul	1215
 integer	1215
-domain	1210
+domain	1212
 e1	1194
 complex_div	1190
 carleson_phi	1188

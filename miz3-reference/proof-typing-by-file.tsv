@@ -323,12 +323,12 @@ Permutation/nummax.ml	12	210	4
 Jordan/real_ext_geom_series.ml	2	180	14
 QBF/qbf.ml	8	179	7
 100/buffon.ml	32	178	24
+Formal_ineqs/taylor/m_taylor.hl	32	178	23
 Jordan/tactics_ext2.ml	105	174	10
 Tutorial/Abstractions_and_quantifiers.ml	6	172	11
 100/pythagoras.ml	2	166	11
 RichterHilbertAxiomGeometry/readable.ml	7	160	13
 Multivariate/tarski.ml	11	159	12
-Formal_ineqs/taylor/m_taylor.hl	26	158	23
 Formal_ineqs/trig/exp_eval.hl	9	154	9
 calc_int.ml	24	152	15
 Examples/solovay.ml	19	147	20
