@@ -1,0 +1,53 @@
+{
+  "archive_paths": [
+    "100-piseries-original-prerequisites-original-ranked-readable-proofs/archives/fcf18372cba72700ed97.zip"
+  ],
+  "changed_proofs": {
+    "@binding:100/piseries.ml:1200:4:COT_PARTIAL_FRACTIONS:0": {
+      "after": 0,
+      "before": 10880,
+      "original_sequent_sha256": "fec061c217825884b2ce3756a914ab91ed44097467223fb38ade29f3494b81ce",
+      "proof_sha256": "f95b00e6419f4b817c29b8ff2e262afc4ac82083a74c6840574cee78939f9c1a"
+    },
+    "@binding:100/piseries.ml:1656:4:SER_SWAPDOUBLE_POS:0": {
+      "after": 0,
+      "before": 4597,
+      "original_sequent_sha256": "218e9c4b12887c0b681b257585ee261c925f75ef460b1c298cde147b3b2ba2dc",
+      "proof_sha256": "82537bed0fa76f16998d0d264e505fe04d358ea5f43bf2981ace1d16174c4f20"
+    },
+    "@binding:100/piseries.ml:2933:4:TAYLOR_COT_BOUND_GENERAL:0": {
+      "after": 0,
+      "before": 5806,
+      "original_sequent_sha256": "6b3ceedfe93fd4940308f644ea12d40bff1bb2d3624b4c87380f47fe0e29df0b",
+      "proof_sha256": "ed4eb24aaf9b6091225d377496cf42d778f32663506e5137efc074ec9a7e3fc8"
+    },
+    "@binding:100/piseries.ml:464:4:COT_HALF_KNOPP:0": {
+      "after": 0,
+      "before": 5207,
+      "original_sequent_sha256": "4b6d2daf0d7b355bdf5da1b2d5fa64f860acb795dee667e2e20c4bc784df5832",
+      "proof_sha256": "7fc06f03ab05b2197f8e2f347e9e536167969cdb4c378336344708421cead37d"
+    }
+  },
+  "checkpoint": "native-181.zip",
+  "file": "100/piseries.ml",
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47620-100-piseries-original-prerequisites-original-structured-typing",
+  "source_replay": {
+    "files": {
+      "100/piseries.ml": "1afc17857b903bfb8faeceb35edb03607080517ca77c0bb4f977214fd6fc412b"
+    },
+    "loads": [
+      "100/piseries.ml"
+    ],
+    "original_source_sha256": "0518534342e1d53501ad9a7f21ad8dfc8d64e369b90e5c593750bb0a78d5c4a7",
+    "shared_needs_in_order": [
+      "Library/analysis.ml",
+      "Library/transc.ml",
+      "Library/floor.ml",
+      "Library/poly.ml",
+      "Examples/machin.ml",
+      "Library/iter.ml"
+    ],
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+  },
+  "whole_original_sequents": 85
+}
