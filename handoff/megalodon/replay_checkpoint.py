@@ -1,0 +1,217 @@
+#!/usr/bin/env python3
+"""Read an original HOL file after restoring its attested dependency checkpoint."""
+
+import argparse
+import fcntl
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import signal
+import subprocess
+from threading import Event, Thread
+import time
+
+from render_edition import PIN, digest, jsonl, read_lines, revision, write
+from replay_archive import freeze_reader, ml_string
+from run_hol_miz3 import source_simplifier_setup
+from miz3_dmtcp import await_file, original_identity, request_loop, send_file
+from warm_replay import measure
+
+
+def setup(args, record, profile, runtime):
+    reader, _ = runtime
+    source = record["entry"]
+    inputs = args.input / "inputs"
+    rows = [r for r in read_lines(args.input / "inputs.jsonl") if r["file"] == source]
+    if not rows:
+        raise ValueError(f"no checked source positions at {source}")
+    args.out.mkdir(parents=True, exist_ok=True)
+    traces = args.out / "traces"
+    traces.mkdir(exist_ok=True)
+    jsonl(args.out / "inputs.jsonl", rows)
+    selectors = args.out / "selectors.txt"
+    write(selectors, "".join(r["selector"] + "\n" for r in rows).encode())
+    sites = ";".join(f"({ml_string(source)},{r['original'][0]})" for r in rows if r["kind"] == "local proof")
+    scratch = args.out / "scratch"
+    scratch.mkdir(exist_ok=True)
+    statements = [
+        "use_file_raise_failure := true;;",
+        f"temp_path := {ml_string(scratch)};;",
+        f"Unix.putenv \"TMPDIR\" {ml_string(scratch)};;",
+        f"load_path := {ml_string(reader)} :: !load_path;;",
+        'needs "miz3/miz3_binding_log.ml";;',
+        'needs "miz3/miz3_source_scope.ml";;',
+        'needs "miz3/miz3_parse_scope.ml";;',
+        'Miz3_binding_log.install !hol_dir;;',
+        'Miz3_source_scope.install ();;',
+        'Miz3_source_scope.track_syntax (fun () -> let syntax=Miz3_parse_scope.snapshot () in fun () -> Miz3_parse_scope.enter syntax);;',
+        source_simplifier_setup(runtime[1]),
+        f"Miz3_binding_log.local_sites := [{sites}];;",
+        'needs "miz3/miz3_inline.ml";;',
+        f"loadt {ml_string(reader / 'capture.ml')};;",
+        f"Miz3_inline.use_prerequisites {ml_string(args.edition / 'miz3-reference/prerequisites')};;",
+        f"needs {ml_string(source)};;",
+        f"close_out (open_out {ml_string(args.out / 'source-returned')});;",
+        f"Miz3_sketch_capture.register_references {ml_string(inputs)} (Miz3_binding_log.bindings ());;",
+    ]
+    if args.hol2mg:
+        ir = args.out / "hol2mg-source.jsonl"
+        pending = ir.with_suffix(".jsonl.partial")
+        statements += [
+            f"Unix.putenv \"HOL2MG_PROFILE\" {ml_string(profile)};;",
+            f"Unix.putenv \"HOL2MG_HOL_COMMIT\" {ml_string(record['revision'])};;",
+            f"loadt {ml_string(args.hol2mg / 'hol_export/export.ml')};;",
+            f"let () = Hol2mg.export {ml_string(pending)}; Sys.rename {ml_string(pending)} {ml_string(ir)};;",
+        ]
+    statements += [
+        'let sketch_at id f = if Hashtbl.mem Miz3_source_scope.saved id then Miz3_source_scope.at_reader id f\n'
+        '  else failwith ("missing original source scope for " ^ id);;',
+        f"Miz3_sketch_capture.capture ~at:sketch_at ~prepare:(!Miz3_inline.before_proof) "
+        f"~selectors:{ml_string(selectors)} ~input:{ml_string(inputs)} ~output:{ml_string(traces)} "
+        f"~jobs:{args.jobs} ~seconds:{args.proof_seconds} ~read_skeleton:{str(args.skeleton).lower()} ();;",
+    ]
+    script = args.out / "replay.ml"
+    write(script, ("\n".join(statements) + "\n").encode())
+    return script
+
+
+def checkpoint_chain(receipt):
+    seen = set()
+    while True:
+        if receipt in seen:
+            raise ValueError(f"cycle in checkpoint receipts at {receipt}")
+        seen.add(receipt)
+        record = json.loads(receipt.read_text())
+        image = receipt.parent / record["image"]
+        if image.parent != receipt.parent or image.stat().st_size != record["bytes"]:
+            raise ValueError(f"different image for {receipt}")
+        if "identity" in record:
+            return receipt.parent, record["identity"]
+        parent = Path(record["ancestor_receipt"])
+        if digest(parent) != record["ancestor_sha256"]:
+            raise ValueError(f"different ancestor for {receipt}")
+        receipt = parent
+
+
+def run(args):
+    receipt = args.checkpoint / "derived.json"
+    record = json.loads(receipt.read_text())
+    image = args.checkpoint / record["image"]
+    origin, identity = checkpoint_chain(receipt)
+    source = record["entry"]
+    root = Path(record["root"])
+    pin = (args.edition / "miz3-reference/revision.txt").read_text().strip()
+    if record["revision"] != pin or identity["revision"] != pin or revision(root) != pin or not record.get("own_dispatcher"):
+        raise ValueError("checkpoint is outside the pinned edition or has no independent dispatcher")
+    if args.needs != record["needs"]:
+        raise ValueError("checkpoint does not have the requested ordered dependency loads")
+    prefix_file = args.checkpoint / "original-loader-prefix.ml"
+    prefix = prefix_file.read_bytes()
+    original = (root / source).read_bytes()
+    if ((len(prefix), sha256(prefix).hexdigest()) != (record["loader_prefix_bytes"], record["loader_prefix_sha256"])
+            or not original.startswith(prefix) or sha256(original).hexdigest() != record["original_driver_sha256"]):
+        raise ValueError("checkpoint driver prefix differs from the original source")
+    if args.hol2mg and revision(args.hol2mg) != PIN:
+        raise ValueError("typed profile exporter must match its pinned revision")
+    args.out.mkdir(parents=True, exist_ok=True)
+    work = args.out / "dispatcher"
+    work.mkdir(exist_ok=True)
+    (work / "tmp").mkdir(exist_ok=True)
+    runtime = freeze_reader(args.out)
+    script = setup(args, record, Path(source).stem, runtime)
+    write(args.out / "borrowed-checkpoint.json", (json.dumps(dict(
+        path=str(args.checkpoint), receipt_sha256=digest(receipt), driver_sha256=record["original_driver_sha256"],
+        needs=record["needs"], image_bytes=record["bytes"], reader=str(runtime[0])), indent=2) + "\n").encode())
+
+    binary_dir = origin.parent.parent / "tool/bin"
+    if os.environ.get("HOME") != identity["environment"].get("HOME"):
+        raise ValueError("checkpoint was saved under a different home directory")
+    actual = original_identity(root, identity["needs"], identity["environment"], binary_dir / "dmtcp_launch",
+                               identity["preparation"], startup_snapshot=args.startup)
+    actual["bootstrap_version"] = identity["bootstrap_version"]
+    if "tracked_sources_sha256" in identity:
+        sources = subprocess.check_output(["git", "ls-files", "*.ml", "*.hl"], cwd=root)
+        actual["tracked_sources_sha256"] = sha256(sources).hexdigest()
+    if actual != identity:
+        raise ValueError("ordinary checkpoint startup differs from its capture")
+    environment = dict(identity["environment"], DMTCP_TMPDIR=str(work / "tmp"), TMPDIR=str(args.out / "scratch"),
+                       HOLLIGHT_DIR=str(root), HOLLIGHT_USE_MODULE="0", MIZ3_BATCH="1")
+    dmtcp = binary_dir / "dmtcp_restart"
+    ready, failed = (args.out / name for name in ("replay.ok", "replay.failed"))
+    resumed = work / "resumed"
+    for path in (ready, failed, resumed, work / "request.ml"):
+        path.unlink(missing_ok=True)
+    control = work / "request.ml"
+    process = None
+    stopped = Event()
+    sampler = None
+    with (args.out / "replay.log").open("wb") as log:
+        try:
+            with (args.checkpoint / "context.lock").open("a") as lock:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                initial = args.checkpoint / "request.ml"
+                if initial.exists():
+                    raise ValueError("checkpoint has a pending dispatcher request")
+                process = subprocess.Popen([dmtcp, "--new-coordinator", "--coord-port", "0",
+                                            "--ckptdir", work, image], cwd=root, env=environment,
+                                           stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT,
+                                           start_new_session=True)
+                try:
+                    # The saved image watches this one fixed path. Hand it off
+                    # immediately and keep the new coordinator in our directory.
+                    send_file(work / "handoff.ml", request_loop(work, resumed))
+                    (work / "handoff.ml").replace(initial)
+                    await_file(resumed, process, timeout=180)
+                    (args.checkpoint / "active.ml").replace(work / "bootstrap-command.ml")
+                finally:
+                    initial.unlink(missing_ok=True)
+            sampler = Thread(target=measure, args=(process.pid, stopped, args.out / "memory.json"), daemon=True)
+            sampler.start()
+            send_file(control, f'let () = try loadt {ml_string(script)}; flush_all (); close_out (open_out {ml_string(ready)}) '
+                               f'with error -> prerr_endline (Printexc.to_string error); flush_all (); '
+                               f'close_out (open_out {ml_string(failed)});;')
+            limit = time.monotonic() + args.seconds
+            while not ready.exists() and not failed.exists() and process.poll() is None and time.monotonic() < limit:
+                time.sleep(0.25)
+            if not ready.exists():
+                raise RuntimeError(f"restored reader did not complete. See {log.name}")
+        finally:
+            stopped.set()
+            if sampler is not None:
+                sampler.join()
+            if process is not None and process.poll() is None:
+                if ready.exists() or failed.exists():
+                    send_file(control, "Stdlib.exit 0;;")
+                    try:
+                        process.wait(timeout=30)
+                    except subprocess.TimeoutExpired:
+                        pass
+                if process.poll() is None:
+                    os.killpg(process.pid, signal.SIGKILL)
+                    process.wait()
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--checkpoint", type=Path, required=True)
+    p.add_argument("--startup", type=Path, required=True)
+    p.add_argument("--edition", type=Path, required=True)
+    p.add_argument("--input", type=Path, required=True)
+    p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--hol2mg", type=Path)
+    p.add_argument("--needs", action="append", required=True)
+    p.add_argument("--jobs", type=int, default=1)
+    p.add_argument("--proof-seconds", type=int, default=20)
+    p.add_argument("--seconds", type=int, default=5400)
+    p.add_argument("--skeleton", action="store_true")
+    args = p.parse_args()
+    for field in ("checkpoint", "startup", "edition", "input", "out", "hol2mg"):
+        value = getattr(args, field)
+        if value is not None:
+            setattr(args, field, value.resolve())
+    run(args)
+
+
+if __name__ == "__main__":
+    main()

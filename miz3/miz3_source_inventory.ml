@@ -2,7 +2,7 @@
 module Miz3_source_inventory = struct
   (* An exact comparison independent of both term printers. Ignore names of
      bound variables; preserve names and types of free variables and constants. *)
-  let sequent th =
+  let sequent_of_terms conclusion hypotheses =
     let term tm =
       let buf = Buffer.create 256 in
       let tag = Buffer.add_char buf in
@@ -20,7 +20,9 @@ module Miz3_source_inventory = struct
                                walk ((v,List.length scope)::scope) b)
         else let f,x = dest_comb t in tag 'a'; walk scope f; walk scope x in
       walk [] tm; Buffer.contents buf in
-    String.concat "\n" (term (concl th)::List.sort compare (List.map term (hyp th)))
+    String.concat "\n" (term conclusion::List.sort compare (List.map term hypotheses))
+
+  let sequent th = sequent_of_terms (concl th) (hyp th)
 
   let collect ?(selected=[]) captured files =
     let observed = Hashtbl.create 32 in

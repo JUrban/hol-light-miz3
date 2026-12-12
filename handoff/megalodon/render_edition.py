@@ -7,7 +7,7 @@ from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 import csv
 import gzip
-from hashlib import sha256
+from hashlib import md5, sha256
 import json
 import os
 from pathlib import Path
@@ -27,6 +27,7 @@ PUBLIC = {"exact_native", "native_reuse", "transport_required", "generalization_
 NATIVES = ("prelude", "finseq", "order", "logic")
 PIN = "4866a2b15988c1b278cb56b396b83997fe839b7b"
 CHECKER_PIN = "e0fba57e1b7bcfb651536348ce962c3f47d33ec6"
+TYPED_SOURCE = {"checked", "archive_checked"}
 
 
 def read_lines(path):
@@ -103,12 +104,14 @@ def choose_name(selector, key, occupied):
     return proposed
 
 
-def index_inputs(inputs, candidates, allow_fallback, raw_sequents, selectors, allow_variants):
+def index_inputs(inputs, candidates, allow_fallback, raw_sequents, selectors, allow_variants, loaded_source):
     occupied = {r["name"] for r in candidates.values()}
     all_inputs, planned = {}, {}
     for folder in inputs:
         for row in read_lines(folder / "inputs.jsonl"):
             if selectors is not None and row["selector"] not in selectors:
+                continue
+            if not loaded_source(row["file"]):
                 continue
             key = row["key"]
             source = folder / "traces" / (key + ".json")
@@ -129,7 +132,7 @@ def index_inputs(inputs, candidates, allow_fallback, raw_sequents, selectors, al
                     raise ValueError(f"receipt has different selector from {row['selector']}")
                 row["source_replay"] = {"status": status, "diagnostic": message}
             all_inputs[key] = row
-            if source.exists() and row["source_replay"]["status"] == "checked":
+            if source.exists() and row["source_replay"]["status"] in TYPED_SOURCE:
                 typed = json.loads(source.read_text())
                 if sha256(serialize_core(typed)).hexdigest() != row["sequent_sha256"]:
                     raise ValueError(f"typed trace does not match the edition sequent at {row['selector']}")
@@ -153,6 +156,27 @@ def index_inputs(inputs, candidates, allow_fallback, raw_sequents, selectors, al
             if candidate and allow_variants and key in planned:
                 planned[key]["variant_name"] = choose_name(row["selector"], key, occupied)
     return all_inputs, planned
+
+
+def source_filter(host, export, pin):
+    if host is None:
+        return lambda _path: True
+    if revision(host) != pin:
+        raise ValueError(f"original source host must match {pin}")
+    with export.open() as stream:
+        meta = json.loads(stream.readline())
+    if meta.get("hol_light_commit") != pin:
+        raise ValueError(f"typed profile must match {pin}")
+    loaded = {tuple(entry) for entry in meta["loaded_files"]}
+    seen = {}
+
+    def available(name):
+        if name not in seen:
+            path = host / name
+            seen[name] = path.is_file() and (path.name, md5(path.read_bytes()).hexdigest()) in loaded
+        return seen[name]
+
+    return available
 
 
 class Checker:
@@ -229,8 +253,9 @@ def run(args):
     candidates = dict(exact_candidates(args.profile, manifest))
     raw_sequents = args.out / "typed-sequents" if args.probe_statements else None
     selectors = None if args.selectors is None else set(args.selectors.read_text().splitlines())
+    loaded_source = source_filter(args.source_host, export, config["hol_light_commit"])
     rows, planned = index_inputs(args.input, candidates, args.allow_header_fallback, raw_sequents, selectors,
-                                 args.allow_signature_variants)
+                                 args.allow_signature_variants, loaded_source)
     if not rows:
         raise ValueError("no input selectors matched")
     args.out.mkdir(parents=True, exist_ok=True)
@@ -274,9 +299,18 @@ def run(args):
             body = (render_dir / filename).read_bytes()
             drafts[rows[key]["file"]].append((key, body))
     checkable = []
-    for entries in drafts.values():
+    group, names = [], set()
+    for _, entries in sorted(drafts.items()):
         entries.sort(key=lambda member: rows[member[0]]["original"])
-        checkable.extend(entries[i:i + args.check_batch] for i in range(0, len(entries), args.check_batch))
+        for key, body in entries:
+            name = generated[key]["name"]
+            if len(group) == args.check_batch or name in names:
+                checkable.append(group)
+                group, names = [], set()
+            group.append((key, body))
+            names.add(name)
+    if group:
+        checkable.append(group)
     checked = {}
     if not args.plan_only:
         with ThreadPoolExecutor(max_workers=args.check_jobs) as executor:
@@ -293,7 +327,7 @@ def run(args):
             status = "accepted_" + rendered["status"] if result["accepted"] else "target_check_failure"
         elif rendered is not None:
             status = "awaiting_checker" if rendered.get("file") else rendered["status"]
-        elif row["source_replay"]["status"] in {"checked", "pending"}:
+        elif row["source_replay"]["status"] in TYPED_SOURCE | {"pending"}:
             status = "awaiting_trace"
         else:
             status = row["source_replay"]["status"]
@@ -341,6 +375,7 @@ def main():
     p.add_argument("--export", type=Path, help="typed HOL export including profile definitions and type definitions")
     p.add_argument("--input", type=Path, required=True, action="append", help="archive replay output directory")
     p.add_argument("--selectors", type=Path, help="render only the listed source selectors")
+    p.add_argument("--source-host", type=Path, help="require exact source file bytes in the typed export load receipts")
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--check-batch", type=int, default=128)
     p.add_argument("--check-jobs", type=int, default=1)
@@ -351,7 +386,7 @@ def main():
     p.add_argument("--probe-statements", action="store_true", help="translate raw sequents when their proof traces are unavailable")
     p.add_argument("--plan-only", action="store_true", help="write translation results without invoking Megalodon")
     args = p.parse_args()
-    for field in ("hol2mg", "megalodon", "export", "out"):
+    for field in ("hol2mg", "megalodon", "export", "source_host", "out"):
         if getattr(args, field) is not None:
             setattr(args, field, getattr(args, field).resolve())
     args.input = [path.resolve() for path in args.input]

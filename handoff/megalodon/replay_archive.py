@@ -26,6 +26,27 @@ def index(path):
         return {r["selector"]: r for r in csv.DictReader(stream, delimiter="\t")}
 
 
+def freeze_reader(out):
+    runtime = runtime_snapshot(TREE)
+    capture = (HERE / "capture.ml").read_bytes()
+    digests = {name: sha256(value).hexdigest() for name, value in runtime.items()}
+    digests["capture.ml"] = sha256(capture).hexdigest()
+    key = sha256(json.dumps(digests, sort_keys=True).encode()).hexdigest()
+    state = out / "readers" / key
+    library = state / "miz3"
+    library.mkdir(parents=True, exist_ok=True)
+    files = {library / name: value for name, value in runtime.items()}
+    files[state / "capture.ml"] = capture
+    for path, data in files.items():
+        if path.exists():
+            if path.read_bytes() != data:
+                raise ValueError(f"different saved reader bytes at {path}")
+        else:
+            path.write_bytes(data)
+    (state / "sha256.json").write_text(json.dumps(digests, sort_keys=True) + "\n")
+    return state, runtime
+
+
 def prepare(args):
     reference = args.edition / "miz3-reference"
     proofs = index(reference / "source-proofs.tsv")
@@ -95,14 +116,17 @@ def run(args):
 
     outputs = args.out / "traces"
     outputs.mkdir(exist_ok=True)
-    capture = ml_string(HERE / "capture.ml")
-    host = args.out / "hol"
+    reader, runtime = freeze_reader(args.out)
+    capture = ml_string(reader / "capture.ml")
+    files = {r["file"] for r in rows}
+    locals_ = [(r["file"], r["original"][0]) for r in rows if r["kind"] == "local proof"]
+    selected_core = sorted(files.intersection(core_loads(args.host)))
+    scope_hash = sha256(json.dumps([selected_core, sorted(locals_)]).encode()).hexdigest()[:12]
+    host = reader / ("observed-hol-" + scope_hash if args.source_scope else "hol")
     if not host.exists():
         host.mkdir()
-        files = {r["file"] for r in rows}
-        locals_ = [(r["file"], r["original"][0]) for r in rows if r["kind"] == "local proof"]
-        stage_checkout(args.host, host, runtime_snapshot(TREE), observed=args.source_scope,
-                       local_sites=locals_, core_files=files.intersection(core_loads(args.host)))
+        stage_checkout(args.host, host, runtime, observed=args.source_scope,
+                       local_sites=locals_, core_files=selected_core)
     code = ["use_file_raise_failure := true;;", 'needs "miz3/miz3_inline.ml";;', f"loadt {capture};;"]
     prereqs = reference / "prerequisites"
     if (prereqs / "by-binding.tsv").exists():
@@ -111,7 +135,8 @@ def run(args):
     if args.source_scope:
         code.append(f"Miz3_sketch_capture.register_references {ml_string(inputs)} (Miz3_binding_log.bindings ());;")
     scope = " ~at:Miz3_source_scope.at_reader" if args.source_scope else ""
-    code.append(f"let () = Miz3_sketch_capture.capture{scope} ~prepare:(!Miz3_inline.before_proof) "
+    skeleton = " ~read_skeleton:true" if args.skeleton else ""
+    code.append(f"let () = Miz3_sketch_capture.capture{scope}{skeleton} ~prepare:(!Miz3_inline.before_proof) "
                 f"~input:{ml_string(inputs)} ~output:{ml_string(outputs)} "
                 f"~jobs:{args.jobs} ~seconds:{args.seconds} (); print_endline \"MIZ3_SKETCH_COMPLETE\";;")
     text = "\n".join(code) + "\n"
@@ -132,6 +157,7 @@ def main():
     p.add_argument("--jobs", type=int, default=1)
     p.add_argument("--seconds", type=int, default=30)
     p.add_argument("--source-scope", action="store_true", help="restore historical parser and tactic bindings")
+    p.add_argument("--skeleton", action="store_true", help="reuse source check receipts when the native proof skeleton resolves")
     p.add_argument("--prepare-only", action="store_true")
     args = p.parse_args()
     for field in ("edition", "host", "corpus", "out"):

@@ -13,8 +13,8 @@ import time
 from zipfile import ZipFile
 
 from render_edition import digest, jsonl, read_lines, revision, write
-from replay_archive import HERE, TREE
-from run_hol_miz3 import core_loads, ml_string, runtime_snapshot
+from replay_archive import TREE, freeze_reader
+from run_hol_miz3 import core_loads, ml_string
 from hol_miz3_worker import WarmHOL
 
 
@@ -111,7 +111,7 @@ def run(args):
     if len(skipped) == len(seed):
         return
     bootstrap_files = set(core_loads(args.host))
-    runtime = runtime_snapshot(TREE)
+    reader, runtime = freeze_reader(args.out)
     from hashlib import sha256
     contexts = []
     for group, rows in groups:
@@ -124,7 +124,7 @@ def run(args):
           profile_receipt=r["profile_receipt"]) for c in contexts for r in c["rows"]))
 
     prereqs = args.edition / "miz3-reference/prerequisites"
-    capture = ml_string(HERE / "capture.ml")
+    capture = ml_string(reader / "capture.ml")
     setup = [ 'needs "miz3/miz3_inline.ml";;', f"loadt {capture};;" ]
     if (prereqs / "by-binding.tsv").exists():
         setup.append(f"Miz3_inline.use_prerequisites {ml_string(prereqs)};;")
@@ -166,7 +166,8 @@ def run(args):
                                f"Unix.putenv \"HOL2MG_HOL_COMMIT\" {ml_string(source_pin)};;",
                                f"loadt {ml_string(export_source)};;", f"Hol2mg.export {ml_string(export_target)};;"])
         at = " ~at:miz3_sketch_original_at" if not args.final_context else ""
-        statements.append(f"Miz3_sketch_capture.capture{at} ~prepare:(!Miz3_inline.before_proof) "
+        skeleton = " ~read_skeleton:true" if args.skeleton else ""
+        statements.append(f"Miz3_sketch_capture.capture{at}{skeleton} ~prepare:(!Miz3_inline.before_proof) "
                           f"~selectors:{ml_string(selectors)} ~input:{ml_string(inputs)} ~output:{ml_string(outputs)} "
                           f"~jobs:{args.proof_jobs} ~seconds:{args.proof_seconds} ();;")
         stamp = time.monotonic()
@@ -210,6 +211,7 @@ def main():
     p.add_argument("--proof-seconds", type=int, default=15)
     p.add_argument("--load-seconds", type=int, default=900)
     p.add_argument("--final-context", action="store_true", help="read in the context after the ordered load completes")
+    p.add_argument("--skeleton", action="store_true", help="reuse archive checks for resolved native skeletons")
     args = p.parse_args()
     for field in ("edition", "host", "corpus", "out", "hol2mg"):
         value = getattr(args, field)

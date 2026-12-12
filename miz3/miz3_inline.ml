@@ -66,6 +66,16 @@ set_jrh_lexer;;
 module Miz3_inline = struct
   open Miz3_inline_scope
   let on_checked = ref (fun (_:string) (_:thm) -> ())
+  let trace_selected = ref (fun (_:string) -> false)
+  let on_trace = ref (fun (_:string) (_:string) (_:thm) (_:miz3_trace list) -> ())
+  let pending_trace = Hashtbl.create 8
+  let trace_read id text read =
+    if not (!trace_selected id) then read () else begin
+      Hashtbl.remove pending_trace id;
+      let th, trace = miz3_trace_proof read in
+      Hashtbl.replace pending_trace id (text, trace);
+      th
+    end
   let with_parser f =
     let old = !timeout in
     Fun.protect ~finally:(fun () -> timeout := old) (fun () ->
@@ -86,9 +96,15 @@ module Miz3_inline = struct
   let check ?(native=false) ?term_arrays ?fact_arrays ?terms ?conversions ?rules ?indexed_rules ?(facts=[]) id text = with_facts ?term_arrays ?fact_arrays ?terms ?conversions ?rules ?indexed_rules facts (fun () -> with_parser (fun () ->
       !before_proof id;
       by_item_cache := undefined; just_cache := undefined;
-      try (if native then miz3_native_thm_of_string else thm_of_string) text with ex ->
+      try trace_read id text (fun () -> (if native then miz3_native_thm_of_string else thm_of_string) text) with ex ->
         Printf.eprintf "Embedded Miz3 proof failed at %s\n%!" id; raise ex))
-  let save id th = !on_checked id th; Miz3_import_facts.register id th; th
+  let save id th =
+    let trace = Hashtbl.find_opt pending_trace id in
+    Hashtbl.remove pending_trace id;
+    !on_checked id th;
+    Miz3_import_facts.register id th;
+    Option.iter (fun (text, steps) -> !on_trace id text th steps) trace;
+    th
   let theorem ?term_arrays ?fact_arrays ?terms ?conversions ?rules ?indexed_rules ?facts id text = save id (check ?term_arrays ?fact_arrays ?terms ?conversions ?rules ?indexed_rules ?facts id text)
   let native_theorem ?term_arrays ?fact_arrays ?terms ?conversions ?rules ?indexed_rules ?facts id text = save id (check ?term_arrays ?fact_arrays ?terms ?conversions ?rules ?indexed_rules ?facts ~native:true id text)
   let open_theorem ?term_arrays ?fact_arrays ?terms ?conversions ?rules ?indexed_rules ?facts count id text =
@@ -131,8 +147,10 @@ module Miz3_inline = struct
             let status,src,_=parse_step [] (lex2 "T;") in status,src,just in
       (* The source fields supply positions for diagnostics. Have carries
          the original HOL term, which the proof must establish exactly. *)
-      let _,errors,th=miz3_check_proof false [status,src,Have(goal,[],just)] in
-      if errors<>(0,0,0) then failwith "invalid Miz3 proof block";
+      let th = trace_read id text (fun () ->
+        let _,errors,th=miz3_check_proof false [status,src,Have(goal,[],just)] in
+        if errors<>(0,0,0) then failwith "invalid Miz3 proof block";
+        th) in
       restore goal id th
     with ex -> Printf.eprintf "Embedded Miz3 proof failed at %s\n%!" id; raise ex))
   (* Keep the surrounding HOL88 or TAC_PROOF call and its original arguments. *)

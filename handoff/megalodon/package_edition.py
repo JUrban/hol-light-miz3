@@ -8,11 +8,11 @@ import json
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
-from render_edition import digest, read_lines, write
+from render_edition import TYPED_SOURCE, digest, read_lines, write
 from measure_overlap import serialize_core
 
 
-def archive_edition(edition, traces, target):
+def archive_edition(edition, traces, target, typed_export=None):
     summary = json.loads((edition / "summary.json").read_text())
     ledger = read_lines(edition / "ledger.jsonl")
     if len(ledger) != summary["checked_source_positions"] or dict(Counter(r["status"] for r in ledger)) != summary["status"]:
@@ -63,13 +63,18 @@ def archive_edition(edition, traces, target):
             "contains the standalone source proofs and exact sequents.\n")
         add("README.md", instructions.encode())
         add("native-context.mg", (edition / "native-context.mg").read_bytes())
+        if typed_export is not None:
+            data = typed_export.read_bytes()
+            if sha256(data).hexdigest() != summary["translator_input_sha256"]:
+                raise ValueError("packaged profile differs from the translator input")
+            add("profile/hol2mg-source.jsonl", data)
         for path in sorted((edition / "sketches").rglob("*.mg")):
             add(path.relative_to(edition).as_posix(), path.read_bytes())
         for row in sorted(ledger, key=lambda row: row["selector"]):
             translation = row.get("translation") or {}
             if filename := translation.get("file"):
                 add(filename, (edition / "rendered" / Path(filename).name).read_bytes())
-            if traces is not None and row["source_replay"]["status"] == "checked":
+            if traces is not None and row["source_replay"]["status"] in TYPED_SOURCE:
                 path = traces / (row["key"] + ".json")
                 data = path.read_bytes()
                 payload = json.loads(data)
@@ -93,9 +98,10 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--edition", type=Path, required=True)
     p.add_argument("--traces", type=Path)
+    p.add_argument("--typed-export", type=Path, help="include the exact profile statements and definitions")
     p.add_argument("--out", type=Path, required=True)
     args = p.parse_args()
-    archive_edition(args.edition, args.traces, args.out)
+    archive_edition(args.edition, args.traces, args.out, args.typed_export)
 
 
 if __name__ == "__main__":

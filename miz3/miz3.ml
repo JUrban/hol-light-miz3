@@ -1947,6 +1947,22 @@ type miz3_trace = {
 
 let miz3_trace_frame : miz3_trace list ref option ref = ref None;;
 
+(* A previously attested archive can use the native skeleton without
+   discharging opaque justifications again. This mode returns a statement
+   and trace only. Tactics that change the scope still need ordinary replay. *)
+let miz3_skeleton_mode = ref false;;
+
+let miz3_skeleton_by l l' (asl,_ as g) =
+  let valid = function
+    | Label "*" -> true
+    | Label "-" -> List.exists (fun (name,_) -> name <> "=") asl
+    | Label name -> name <> "=" && List.mem_assoc name asl
+    | Hole | Grow _ -> false
+    | Thm _ | Tactic _ -> true in
+  if not (List.for_all valid l && List.for_all valid l') then
+    failwith "unresolved source justification in Miz3 skeleton";
+  FAKE_TAC true [] g;;
+
 let miz3_trace_proof f =
   let prior = !miz3_trace_frame in
   let roots = ref [] in
@@ -2080,6 +2096,7 @@ and tactic_of_step_impl fake step (asl,w as g) =
     | Bracket_proof | Bracket_end | Bracket_case ->
        (3,src,substep),(ALL_TAC g)
     | Exec(_,tac) ->
+       if !miz3_skeleton_mode then failwith "Miz3 skeleton requires replay for exec" else
        (try (0,src,substep),(TIMED_TAC (!timeout) tac THENL [ALL_TAC]) g
         with
         | Timeout as x -> if fake then (2,src,substep),(ALL_TAC g) else raise x
@@ -2120,6 +2137,7 @@ and tactic_of_just_impl fake just g =
         with Grown f ->
           tactic_of_just1 (replacement_steps g f step@l') g) in
   match just with
+  | By(l,l',_) when !miz3_skeleton_mode -> (0,just),miz3_skeleton_by l l' g
   | By(l,l',b) -> let e,gs = tactic_of_by fake l l' b g in (e,just),gs
   | Proof(step1, l, step2) ->
       let l',e,gs = tactic_of_just1 l g in
@@ -2253,7 +2271,7 @@ let ee s =
   if rst <> [] || step1 <> None then failwith "ee" else
   (e o EVERY o map (fun step -> snd o tactic_of_step false step)) proof;;
 
-let miz3_check_proof recover steps =
+let miz3_proof_result recover steps =
   let rec split = function
     | ((_,_,Parameter _) as p)::rest -> let ps,tail = split rest in p::ps,tail
     | rest -> [],rest in
@@ -2279,11 +2297,23 @@ let miz3_check_proof recover steps =
   let a = (concl o snd o hd) asl in
   let steps' = (map (fun (_,src,p) -> 0,src,p) params)@steps' in
   let src' = src_of_steps steps' in
-  steps',count_errors src',j ([],[a,thesis_var],[]) [ASSUME a];;
+  steps',count_errors src',a,(fun () -> j ([],[a,thesis_var],[]) [ASSUME a]);;
+
+let miz3_check_proof recover steps =
+  let steps',errors,_,close = miz3_proof_result recover steps in
+  steps',errors,close ();;
 
 let check_proof steps = miz3_check_proof true steps;;
 
 exception Mizar_error of step list * (int * int * int);;
+
+let miz3_skeleton_statement steps =
+  let prior = !miz3_skeleton_mode in
+  miz3_skeleton_mode := true;
+  Fun.protect ~finally:(fun () -> miz3_skeleton_mode := prior) (fun () ->
+    miz3_native_quotation (fun () ->
+      let checked,errors,statement,_ = miz3_proof_result true steps in
+      if errors = (0,0,0) then statement else raise (Mizar_error(checked,errors))));;
 
 let miz3_checked_theorem steps =
   let steps',(n1,n2,n3 as n),th = check_proof steps in

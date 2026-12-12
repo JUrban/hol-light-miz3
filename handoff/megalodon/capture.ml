@@ -1,5 +1,6 @@
 (* Export the native reader's typed goals and lexical steps after exact replay. *)
 needs "miz3/miz3_hol_recheck.ml";;
+#load "str.cma";;
 
 unset_jrh_lexer;;
 module Miz3_sketch_capture = struct
@@ -82,7 +83,7 @@ module Miz3_sketch_capture = struct
           | Error _ | Error_point -> "error",[] in
         kind,("text",string text)::data
 
-  let encode id th roots =
+  let encode_terms ?quote id conclusion hypotheses roots =
     let facts = Hashtbl.create 32 and fact_entries = ref [] in
     let fact t = match Hashtbl.find_opt facts t with
       | Some i -> i
@@ -93,14 +94,33 @@ module Miz3_sketch_capture = struct
           i in
     let goal (asl,w) = object_ ["goal",tm w; "assumptions",array
       (List.map (fun (label,th) -> array [string label; string_of_int (fact (concl th))]) asl)] in
+    let cursor = ref 0 in
+    let range = function
+      | Trace_step (_,src,_) ->
+          let before,body,after = strings_of_toks (List.concat src) in
+          (match quote with
+           | Some raw when body <> "" ->
+               let fragment = before ^ body ^ after in
+               (try
+                  let offset = Str.search_forward (Str.regexp_string fragment) raw !cursor in
+                  let first = offset + String.length before in
+                  let last = first + String.length body in
+                  cursor := last;
+                  ["quote_range",array [string_of_int first; string_of_int last]]
+                with Not_found -> [])
+           | _ -> [])
+      | Trace_just _ -> [] in
     let rec event path trace =
       let kind,values = source trace.trace_before trace.trace_source in
+      let positions = range trace.trace_source in
       let children = List.mapi (fun i child -> event (path ^ "." ^ string_of_int (i + 1)) child) trace.trace_children in
       object_ (["path",string path; "kind",string kind; "before",goal trace.trace_before;
-        "after",array (List.map goal trace.trace_after); "children",array children] @ values) in
+        "after",array (List.map goal trace.trace_after); "children",array children] @ values @ positions) in
     let steps = List.mapi (fun i trace -> event (string_of_int (i + 1)) trace) roots in
-    object_ ["selector",string id; "concl",tm (concl th); "hyps",terms (hyp th);
+    object_ ["selector",string id; "concl",tm conclusion; "hyps",terms hypotheses;
       "facts",array (List.rev !fact_entries); "trace",array steps]
+
+  let encode ?quote id th roots = encode_terms ?quote id (concl th) (hyp th) roots
 
   let register_references input bindings =
     let path = Filename.concat input "references.txt" in
@@ -114,7 +134,28 @@ module Miz3_sketch_capture = struct
           Miz3_import_facts.register id th) bindings
     end
 
-  let capture ?(at=(fun _ f -> f ())) ?(prepare=ignore) ?selectors ~input ~output ~jobs ~seconds () =
+  let skeleton input id =
+    let stem = Filename.concat input (Miz3_hol_jobs.key id) in
+    by_item_cache := undefined;
+    let quote = Miz3_hol_recheck.read (stem ^ ".miz") in
+    let proof = parse_proof quote in
+    let statement,roots = miz3_trace_proof (fun () -> miz3_skeleton_statement proof) in
+    let rule = stem ^ ".rule" in
+    let count = if Sys.file_exists rule then
+        match String.split_on_char ' ' (String.trim (Miz3_hol_recheck.read rule)) with
+        | ["UNDISCH"] -> 1
+        | ["UNDISCH";count] when int_of_string count > 0 -> int_of_string count
+        | _ -> failwith "invalid open source rule in archive"
+      else 0 in
+    let rec open_hypotheses count hypotheses goal =
+      if count = 0 then hypotheses,goal else
+        let antecedent,body = dest_imp goal in open_hypotheses (count - 1) (antecedent::hypotheses) body in
+    let hypotheses,conclusion = open_hypotheses count [] statement in
+    if Miz3_source_inventory.sequent_of_terms conclusion hypotheses <> Miz3_hol_recheck.read (stem ^ ".sequent") then
+      failwith ("different original skeleton sequent " ^ id);
+    encode_terms ~quote id conclusion hypotheses roots
+
+  let capture ?(at=(fun _ f -> f ())) ?(prepare=ignore) ?selectors ?(read_skeleton=false) ~input ~output ~jobs ~seconds () =
     let list_file = Option.value selectors ~default:(Filename.concat input "selectors.txt") in
     let rows = String.split_on_char '\n' (Miz3_hol_recheck.read list_file) in
     let stem id = Filename.concat output (Miz3_hol_jobs.key id) in
@@ -124,10 +165,24 @@ module Miz3_sketch_capture = struct
     let work id =
       try
         prepare id;
-        let (),roots = miz3_trace_proof (fun () -> at id (fun () -> Miz3_hol_recheck.check input id)) in
-        let th = Miz3_import_facts.get id in
-        Miz3_hol_jobs.write (stem id ^ ".json") (encode id th roots ^ "\n");
-        record id "checked" ""
+        let observed = ref None in
+        let capture () =
+          let provisional = if read_skeleton then
+              (try Some(skeleton input id) with Failure _ | Mizar_error _ | Noparse -> None)
+            else None in
+          match provisional with
+          | Some text -> observed := Some (text,"archive_checked","native skeleton and exact edition sequent")
+          | None ->
+              let (),roots = miz3_trace_proof (fun () -> Miz3_hol_recheck.check input id) in
+              let th = Miz3_import_facts.get id in
+              let quote = Miz3_hol_recheck.read (Filename.concat input (Miz3_hol_jobs.key id ^ ".miz")) in
+              observed := Some (encode ~quote id th roots,"checked","") in
+        at id capture;
+        (match !observed with
+        | Some (text,status,diagnostic) ->
+            Miz3_hol_jobs.write (stem id ^ ".json") (text ^ "\n");
+            record id status diagnostic
+        | None -> failwith "source context did not run the sketch reader")
       with
       | Mizar_error (steps, (a,b,c)) ->
           let first = List.find_opt (fun (error,_) -> error > 0) (src_of_steps steps) in
