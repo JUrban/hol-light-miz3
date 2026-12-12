@@ -47,6 +47,7 @@ Arithmetic/derived.ml	110	30196	96
 Logic/birkhoff.ml	40	28943	137
 100/four_squares.ml	37	27252	92
 Logic/fole.ml	49	27098	132
+Multivariate/cauchy.ml	465	26024	147
 Logic/fol.ml	64	25451	111
 Divstep/hull_light.ml	785	25219	50
 Examples/brunn_minkowski.ml	8	25074	98
@@ -521,7 +522,6 @@ Mizarlight/miz2a.ml	0	0	0
 Mizarlight/pa_f.ml	0	0	0
 Model/make.ml	0	0	0
 Multivariate/canal.ml	0	0	0
-Multivariate/cauchy.ml	0	0	0
 Multivariate/complex_database.ml	0	0	0
 Multivariate/degree.ml	0	0	0
 Multivariate/derivatives.ml	0	0	0

@@ -262,6 +262,7 @@ Mizarlight/duality_holby.ml	17	4	0	4	764	2454
 Model/modelset.ml	63	42	20	241	769	23292
 Model/semantics.ml	30	28	24	800	13698	2587332
 Model/syntax.ml	33	25	11	285	4135	162395
+Multivariate/cauchy.ml	465	75	75	11756	3106	1045529
 Multivariate/clifford.ml	64	2	2	34	523	30997
 Multivariate/complexes.ml	307	6	5	81	110	63059
 Multivariate/convex.ml	913	72	67	3013	1251	540507
