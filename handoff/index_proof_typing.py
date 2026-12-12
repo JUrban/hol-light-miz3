@@ -5,6 +5,7 @@ from collections import defaultdict
 from contextlib import ExitStack
 import csv
 import json
+import os
 from pathlib import Path
 import sys
 from zipfile import ZipFile
@@ -85,4 +86,11 @@ if __name__ == '__main__':
                 report = collect_typing_stats(read, groups, files).report(args.format)
     except ValueError as error:
         parser.error(str(error))
-    sys.stdout.write(report)
+    try:
+        sys.stdout.write(report)
+        sys.stdout.flush()
+    except BrokenPipeError:
+        # A downstream command such as head may finish before the report.
+        # Redirect the buffered stream so interpreter shutdown can flush it.
+        with open(os.devnull, 'wb') as sink:
+            os.dup2(sink.fileno(), sys.stdout.fileno())
