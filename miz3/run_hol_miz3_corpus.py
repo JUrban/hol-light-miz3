@@ -486,8 +486,8 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
             raise ValueError('Each requested profile must include a selected binding')
     for spec in getattr(args,'local_site',[]):
         file,colon,offset=spec.rpartition(':')
-        if not colon or not offset.isdecimal() or file not in root_files:
-            raise ValueError(f'Local site must name an entry file and original byte offset: {spec}')
+        if not colon or not offset.isdecimal() or file not in selectable:
+            raise ValueError(f'Local site must name a selected source file and original byte offset: {spec}')
         local_sites.setdefault(file,set()).add(int(offset))
     (out/'plan.json').write_text(json.dumps(profiles,indent=2)+'\n')
     (out/'tracked-sources.txt').write_text(''.join(f+'\n' for f in tracked))
@@ -607,7 +607,7 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
     def process(item):
         name,roots=item
         selected=sorted({i for f in selection_scope[name] for i in selected_by_file.get(f,())})
-        sites=sorted((file,n) for file in roots for n in local_sites.get(file,()))
+        sites=sorted((file,n) for file in selection_scope[name] for n in local_sites.get(file,()))
         cache_name=name+'\0'+json.dumps(sites) if sites else name
         if tail:cache_name+='\0additional-shared-needs\0'+json.dumps(tail)
         if common_parent:cache_name+='\0ordinary-shared-parent'
@@ -957,7 +957,7 @@ if __name__=='__main__':
     p.add_argument('--core-file',action='append',default=[],metavar='FILE',
                    help='import bindings at their original hol_lib.ml bootstrap positions')
     p.add_argument('--local-site',action='append',default=[],metavar='FILE:BYTE',
-                   help='also capture a named local proof at its original byte offset in an entry file')
+                   help='also capture a local proof at its original byte offset in an entry or included source')
     p.add_argument('--private-module-proofs',action='store_true',
                    help='also observe typed theorem bindings hidden by an entry module signature')
     p.add_argument('--private-module-source',action='append',default=[],metavar='FILE',
