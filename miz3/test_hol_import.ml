@@ -4,6 +4,8 @@ needs "miz3/miz3_hol_recheck.ml";;
 needs "miz3/miz3_binding_log.ml";;
 
 let miz3_numeric_ring_source = NUM_RING `!n:num. (n+1) EXP 2 = n EXP 2 + 2*n + 1`;;
+let miz3_prove_numeral_reflexivity n = REFL (mk_small_numeral n);;
+let miz3_fixed_numeral_fact = miz3_prove_numeral_reflexivity 3;;
 let miz3_specialized_subset = ISPEC `(:num)` SUBSET_REFL;;
 let miz3_test_note tm rules =
   SUBGOAL_THEN tm ASSUME_TAC THENL [MESON_TAC rules; ALL_TAC];;
@@ -109,6 +111,8 @@ let test_miz3_hol_import () =
      "arith.ml","LE_ADD2",["consider ";"take "];
      "sets.ml","LIST_OF_SET_SING",["[empty]";"[singleton]";"SELECT_UNIQUE"]];
   let fixture=Filename.concat !hol_dir "miz3/test_hol_import.ml" in
+  let numeral=miz3_of_hol_text fixture "miz3_fixed_numeral_fact" in
+  exact "theorem rule with a literal integer" miz3_fixed_numeral_fact (thm_of_string numeral);
   let projection=miz3_of_hol_text fixture "miz3_composed_projection" in
   if not(contains projection "by MESON_TAC, miz3_projection_fact;") then
     failwith ("missing named projection premise: " ^ projection);

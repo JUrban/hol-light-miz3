@@ -617,7 +617,7 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
         name,roots=item
         selected=sorted({i for f in selection_scope[name] for i in selected_by_file.get(f,())})
         sites=sorted((file,n) for file in selection_scope[name] for n in local_sites.get(file,()))
-        cache_name=name+'\0'+json.dumps(sites) if sites else name
+        cache_name=name+'\0local-site-observation-coverage\0'+json.dumps(sites) if sites else name
         if tail:cache_name+='\0additional-shared-needs\0'+json.dumps(tail)
         if common_parent:cache_name+='\0ordinary-shared-parent'
         if follow:cache_name+='\0follow-first-needs'
@@ -788,7 +788,6 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
             if sites:
                 local_values=';'.join(f'({ml_string(file)},{n})' for file,n in sites)
                 early+=f'Miz3_binding_log.local_sites := [{local_values}];;\n'
-                traced+='Miz3_binding_log.require_local_sites ();;\n'
             proof_files = ml_list(scope_files) if entry_only else 'miz3_original_files'
             source=('needs "miz3/miz3_source_inventory.ml";;\n'+early+preloaded+traced+
                     'close_out (open_out '+ml_string(loaded)+');;\n'+get_files+
@@ -873,11 +872,22 @@ def run(args, *, workers=None, after_profiles=None, after_profile=None):
                     if interrupted or len(disk)!=len(expected) or witnessed!=expected or any(r.split('\t')[1] not in ('declaration','checked') for r in produced):
                         status='partial'
             inventory_path=directory/'inventory.tsv'
-            if selected and loaded.is_file() and inventory_path.is_file():
+            if (selected or sites) and loaded.is_file() and inventory_path.is_file():
                 observed={line.split('\t',1)[0] for line in inventory_path.read_text().splitlines()}
                 missing=sorted(set(selected)-observed)
+                local_observed=set()
+                if sites:
+                    for ident in observed:
+                        _,file,_,_,binding,_=ident.split(':')
+                        local_name=binding.rsplit('.',1)[-1]
+                        if local_name.startswith('__miz3_local_'):
+                            local_observed.add((file,int(local_name.removeprefix('__miz3_local_'))))
+                missing_sites=sorted(set(sites)-local_observed)
                 if missing:
                     meta['unobserved_selected_positions']=missing
+                if missing_sites:
+                    meta['unobserved_local_sites']=missing_sites
+                if missing or missing_sites:
                     if status=='checked':status='partial'
                     (directory/'profile.json').write_text(json.dumps(meta))
             (directory/'status.txt').write_text(status+'\n')

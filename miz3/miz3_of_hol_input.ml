@@ -1015,6 +1015,22 @@ module Miz3_hol_input = struct
                  [Nolabel,{pexp_desc=Pexp_constant(Pconst_string _);_}]) -> true
     | _ -> false
 
+  (* A named theorem generator applied to a literal integer has a fixed
+     result at this source position. Check its original OCaml signature
+     before using that application as the written proof's justification. *)
+  let literal_integer_rule expr = match expr.pexp_desc with
+    | Pexp_apply(({pexp_desc=Pexp_ident _;_} as fn),
+        [Nolabel,{pexp_desc=Pexp_constant(Pconst_integer(_,None));_}]) ->
+        let env= !Toploop.toplevel_env in
+        let type_named name = Typ.constr (Location.mknoloc (Longident.Lident name)) [] in
+        let signature=Typ.arrow Nolabel (type_named "int") (type_named "thm") in
+        (try
+           let actual=(Typecore.type_expression env fn).Typedtree.exp_type in
+           let expected=(Typetexp.transl_simple_type env true signature).Typedtree.ctyp_type in
+           Ctype.is_equal env false [actual] [expected]
+         with Env.Error _ | Typecore.Error _ | Not_found -> false)
+    | _ -> false
+
   let rec unary_theorem_rule expr = match arguments expr [] with
     | "o",[left;right] -> unary_theorem_rule left && unary_theorem_rule right
     | _,[] when (match expr.pexp_desc with Pexp_ident _ -> true | _ -> false) ->
@@ -1529,6 +1545,8 @@ module Miz3_hol_input = struct
         rule "theorem transformation" rhs
     | _ when b.layout=Single && theorem_transformer b.names rhs ->
         rule "theorem transformation" rhs
+    | _ when single_result && literal_integer_rule rhs ->
+        rule "integer computation" rhs
     | (head,_) -> (match conversion_alias file rhs with
         | Some expression -> rule "conversion alias" expression
         | None -> failwith ("unsupported HOL theorem expression: " ^ head))
