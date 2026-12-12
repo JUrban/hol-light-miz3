@@ -1,0 +1,1197 @@
+{
+  "archives": [
+    "100-pick-original-prerequisites-original-exact-retained-call-offsets/archives/5a8398e71ba9543e2273.zip",
+    "cooper-and-classical-analysis-original-automatic-origins/archives/f503ad700a5b4b13564c.zip"
+  ],
+  "checkpoint": "native-170.zip",
+  "files": [
+    {
+      "exact_whole_file_sequents": 41,
+      "file": "100/pick.ml",
+      "independent_candidates": [
+        {
+          "original_sequent_sha256": "821fa9fe7a0b5c00a7aba0db6638c30184a93975274941d8698690eb8b0a5066",
+          "proof_sha256": "f24d391597b64381653015b17c1ae2e821cceea768bde5cdf27cbe1bcb47ce04",
+          "selector": "@binding:100/pick.ml:1532:22:__miz3_local_76969:0",
+          "typed_symbols": 1
+        }
+      ],
+      "original_replay": {
+        "files": {
+          "100/pick.ml": "f6544850838437bfba106318dab53455c027ed6d58958c7f184446e81d719db6"
+        },
+        "loads": [
+          "100/pick.ml"
+        ],
+        "original_source_sha256": "2b9d45cc0ad88eb7d09c5b70cab39b559089f25d412f4c7bd3d23874cecd6c72",
+        "shared_needs_in_order": [
+          "Multivariate/polytope.ml",
+          "Multivariate/measure.ml",
+          "Multivariate/moretop.ml"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      }
+    },
+    {
+      "exact_whole_file_sequents": 483,
+      "file": "Library/analysis.ml",
+      "independent_candidates": [
+        {
+          "original_sequent_sha256": "6d3b5b3efd6ddc6e99e6034cd719105ac47e49f7e6a97f45604ebc51a1796feb",
+          "proof_sha256": "6f1532c5170bcad94ba21c34615cdc454f505886f7ae19b01bcbd8f657e4dc3f",
+          "selector": "@binding:Library/analysis.ml:100:4:F_IMP:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "a4db503f9f1403d15ab434166094ebdcdad5e95df8f37719c2c3dbc45b8630ea",
+          "proof_sha256": "c49770312146b1f54301d812ac5b478d3e0f6a7f45aa5a75ed96c093248cc0ff",
+          "selector": "@binding:Library/analysis.ml:102:4:LEFT_AND_OVER_OR:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "3ca33276d769bc45ec774ca3c537f8ba5f84911a79915e9931f38cb54343b6b7",
+          "proof_sha256": "ad7cbd6867495e50f20ec66d1eccdf15e78c4dcff5691e241740d45ddefb3381",
+          "selector": "@binding:Library/analysis.ml:105:4:RIGHT_AND_OVER_OR:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "e844959fba9310adeaaf40e4c14e3addff96f5874b28d40ba33506d1688c2423",
+          "proof_sha256": "e2e1479bcdde9109d4780f9b7353505d87e7ad141adf9fec7920d040cb5d16f8",
+          "selector": "@binding:Library/analysis.ml:163:4:LESS_EQUAL_ANTISYM:0",
+          "typed_symbols": 4
+        },
+        {
+          "original_sequent_sha256": "015587d192a56aef771e36e3731b67aa4cff99df38b626dccfc914bfebd2a9e4",
+          "proof_sha256": "6b120fdaf2555fcef0727aa763f94ae250259ea2c840817c1529ed32838fbb99",
+          "selector": "@binding:Library/analysis.ml:164:4:NOT_LESS_0:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "0cba132a69c2cb3914e3d19143d449145f03ce6a404e728c676f9c477ec5d8d4",
+          "proof_sha256": "c4d5a930c393b874e37cfa6595de5059697dc33497eca112b0beacd30e6da223",
+          "selector": "@binding:Library/analysis.ml:165:4:LESS_LEMMA1:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "f02a7021b97c4df3bb8c6e985d19d92eaff2c46e0950cd847b1ce6c934282a15",
+          "proof_sha256": "3fc95c9a9731badb9296d9c1e21eb5dd6c509a54e0dbbe276c520fd16debbbb8",
+          "selector": "@binding:Library/analysis.ml:166:4:LESS_SUC_REFL:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "9b76055c7bd9aa0b1f420c057091ff45c6d74c589bf9d4f151b527206793e3bb",
+          "proof_sha256": "a6557f28fb6b7dd24fb9f8e003f2c67d6caf89d09cd289f68050f3f7815e3a2f",
+          "selector": "@binding:Library/analysis.ml:167:4:LESS_EQ_SUC_REFL:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "fe95ea472bab21792246611ad40e44deaf3300794cd86d7f20fc21fddd024f47",
+          "proof_sha256": "0c2f66f40d96077f3cbd18a817160dc3b85c094b4613d943f8ceee3500fe26b3",
+          "selector": "@binding:Library/analysis.ml:168:4:LESS_EQUAL_ADD:0",
+          "typed_symbols": 2
+        },
+        {
+          "original_sequent_sha256": "56d2e367f64226c70cb4cadff2ac5f5bbf58c385b8ae86847fd058aa109a2020",
+          "proof_sha256": "71b4138ad8094346e227bc947b6a83413fc11c10ecf751a41af1a88b422b90a1",
+          "selector": "@binding:Library/analysis.ml:169:4:LESS_EQ_IMP_LESS_SUC:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "2a3702f06d54ed7371ee5ee9257d968a0ba3584ea139d26f96a8064e8a0013fa",
+          "proof_sha256": "a36b11900ccdfb31f5152be94751dd9410b0c8f676ca398acf13d862759af207",
+          "selector": "@binding:Library/analysis.ml:170:4:LESS_MONO_ADD:0",
+          "typed_symbols": 3
+        },
+        {
+          "original_sequent_sha256": "3f120943ae1f4ec4bc83791a3a35479dd82e08692543e9ef9fd03ccdddf11433",
+          "proof_sha256": "ff2c13e9091bb387e87c083b5ad3f6fd2c403173df9c38fb63823fbb1d377b2c",
+          "selector": "@binding:Library/analysis.ml:171:4:LESS_SUC:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "12b12b13c9b6c22c7c4dab3196af90925bacdb294ee1a53e129fe55707e7399d",
+          "proof_sha256": "a176cb2e67bb2e554a5ea7542a07c174305e19a7a67ae12f9217560b21064b9c",
+          "selector": "@binding:Library/analysis.ml:172:4:LESS_ADD_1:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "c444bbca36efbe0f81deb3ed9fbc96ba43ffe1ca2b177642385dc3df7937697b",
+          "proof_sha256": "9a1f4fd81a799b927ac356afc97acdfd9805af05e6a85d6933bb541c3dffa836",
+          "selector": "@binding:Library/analysis.ml:174:4:SUC_SUB1:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "0ea9150c4c9818be4eca9d2b98880018efe90c01a543a386ae123518e08e21f4",
+          "proof_sha256": "f6ac1af5540660457feaeb7ff1c8d7030669c1fbb88d7016a35930cb1bd4ee03",
+          "selector": "@binding:Library/analysis.ml:175:4:LESS_ADD_SUC:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "5890744f96b2b82a9b51c6ab72b49f8d4a93cfec1ee83fc9918c9fcd27cf56f1",
+          "proof_sha256": "df09a73ac8f7b8abde8324d0af6a2fde8bace25ec6182d2b48b19842c9babe0a",
+          "selector": "@binding:Library/analysis.ml:176:4:OR_LESS:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "cb853945100c3ce9578fe964ef7985994b1940bd24eab4c03ec9c4bddd0ed385",
+          "proof_sha256": "e110bf798836a5deada17e0c43c4f8ebb3c8105b7e0e16323d7ba8348f0c2802",
+          "selector": "@binding:Library/analysis.ml:177:4:NOT_SUC_LESS_EQ:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "8b574501a2f1bd415784f783e0b91712d0a71389f8fc19a9455ea9f88dd5b889",
+          "proof_sha256": "2e5713003c87b435587a50473e7f979ecb1553eebc6856dab5797faae23822e1",
+          "selector": "@binding:Library/analysis.ml:178:4:LESS_LESS_CASES:0",
+          "typed_symbols": 4
+        },
+        {
+          "original_sequent_sha256": "634b2c52edb264afd04a57e3006e8ccc34efde906a84524f4ba92091b8169423",
+          "proof_sha256": "e16cbeed3f40a09f7915797626190ec96cb79ac4d62ef73b7b0ffd5aaa9fc2f7",
+          "selector": "@binding:Library/analysis.ml:182:4:LESS_CASES_IMP:0",
+          "typed_symbols": 4
+        },
+        {
+          "original_sequent_sha256": "a726bd7c6eadb6d69edf5c9264190f9a9d4fb75b08b8d3b36b39144142e4c013",
+          "proof_sha256": "ab9383748c6961fd49be7b80e8d05e3b132294b296e32b01ed80c55ccd25bacc",
+          "selector": "@binding:Library/analysis.ml:183:4:SUB_LESS_EQ:0",
+          "typed_symbols": 2
+        },
+        {
+          "original_sequent_sha256": "47ed032db47d94defa60a4cb80f23e063335bcab20ad7ebbb3e761d2a132be3d",
+          "proof_sha256": "5ae75af366edec4b5cb0f0c56df83c169943484f3b9b283e10eb1c45e2b5270e",
+          "selector": "@binding:Library/analysis.ml:184:4:SUB_EQ_EQ_0:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "b3e811bb6ec95ad032dff84fe3883364aaab439ad7804c7433e778a60202ad29",
+          "proof_sha256": "8c74f3d18d50ea7677076318094fec64678e2f06e1b1cd28f83ae649e04bceb9",
+          "selector": "@binding:Library/analysis.ml:185:4:SUB_LEFT_LESS_EQ:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "4b94794576f154745c764b9972f4b4825e2fb5f4d88e87e9fbb99299248f4259",
+          "proof_sha256": "8edec9b276c5da085792a1093c8eec5f416aecc2827e5796c40fb4098f7ceefc",
+          "selector": "@binding:Library/analysis.ml:187:4:SUB_LEFT_GREATER_EQ:0",
+          "typed_symbols": 3
+        },
+        {
+          "original_sequent_sha256": "b7f79ba8cbc3f658326a4a7bb736f128521e405a4ef300ba7602be079d31a034",
+          "proof_sha256": "4414aad0751dca64aacaf32a90b9623cf2b3fabffbdf2491df204198c8df955e",
+          "selector": "@binding:Library/analysis.ml:188:4:LESS_0_CASES:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "959b07431e11c887511997d3200533acc7648aa47cb2354637f5d50d59a36ec9",
+          "proof_sha256": "9f4ed6b76feaf04f3986c2e286359c0c76973c84c57f888e6f52c01aa7cafeba",
+          "selector": "@binding:Library/analysis.ml:189:4:LESS_OR:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "e2024bf3a910fdc9823c474b5114221fbc8404e6bec0aa1a35243eed98e1a1ff",
+          "proof_sha256": "6c555a072d6492b86f777e5f98af0bc3bba7fc7d391a84f1e77d44b85ff5beb4",
+          "selector": "@binding:Library/analysis.ml:285:4:REAL_10:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "d4055023bc154718e0c961bacf4f6e2fcb0742ed50b6f1d8a6783d0c2f654617",
+          "proof_sha256": "35a218c3d48495394b96d87e26584500de26d4fc2bc9b88e53cd7482d766cffd",
+          "selector": "@binding:Library/analysis.ml:287:4:REAL_LDISTRIB:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "aea16abbc0f21e0b48c896d547f8a2abcd5fdf82ef8e5174205644dcc2378161",
+          "proof_sha256": "26420d09fa4104a9d4fa0ea957200cc6c7f1afbd7b9d3158a6d3222e69e49676",
+          "selector": "@binding:Library/analysis.ml:289:5:REAL_LT_IADD:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "42e573be175dabc2b99230c9a5b8524f2ef0ca021c989bb36337b2962931ef5d",
+          "proof_sha256": "9279a4f135393fe68578ff39153852ec741bde360cf735b932afd1b96bc99297",
+          "selector": "@binding:Library/analysis.ml:430:4:REAL_LT_LE:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "abca1c74235277a9975f867c6c9d29a31c6587994584b2b60b51b6150a874421",
+          "proof_sha256": "1a220041361433b47255b71de55b91399fdeea36ef41166db177f90fc7a3fba2",
+          "selector": "@binding:Library/analysis.ml:497:4:REAL_LE_SQUARE:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "8e9fbcf1a4088fde3044d0b32cee115bed5380b75291eef625be8b35b1a6e153",
+          "proof_sha256": "9c0b5bfc7804133dd7e5d2d7af2710bfe918092754f2e11ce665e4283639372c",
+          "selector": "@binding:Library/analysis.ml:542:4:REAL_LT_ADD1:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "6e7fb92850cf2f790aa6e3e1d22eec8470f0430bb288f0181a368b26bbd9a7d2",
+          "proof_sha256": "776d037a87b8b2837610b200b696a5f431573f854762fd861ada1f433c64b198",
+          "selector": "@binding:Library/analysis.ml:622:4:REAL_EQ_LMUL:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "6d8f1d3631fd7a221a940ac6cba3885e3772f778b27c6a9112372718239a3ca4",
+          "proof_sha256": "2d6b3f71af5a744d304809ab4bc1f04625c92ac2e11c388900f8d518d024506f",
+          "selector": "@binding:Library/analysis.ml:682:4:REAL_INV_POS:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "694cfb6f3bf491c8ef71476380998c32f0b9ee38fb3e345538eb25e60c23f91d",
+          "proof_sha256": "c4d93edb60331bb85b33dd5c47172d921ddfdeb6c83e03105cf051aa7b844d9f",
+          "selector": "@binding:Library/analysis.ml:752:4:REAL_NEG_INV:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "468cc34309e5d260b919fa997cb6fe18d47ff11aaefc88cc17b2e8cf718dce4b",
+          "proof_sha256": "07e721a93905a6c9a485ee6635a0da842b1b9d123c6b4dd8b61d5ffebc7a0fac",
+          "selector": "@binding:Library/analysis.ml:778:4:REAL_LE:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "57cc6279f0bad46162c4642f1f216eeead74a789a50ad94dad9609ee812c7fba",
+          "proof_sha256": "6c626816dfe61368a00b47ed4011f36ff12ac8f66625059f0ed61e180de83dfb",
+          "selector": "@binding:Library/analysis.ml:794:4:REAL_INJ:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "57b8ff5bec2b3cf15f51b71dbb850e87edde036dc9c91d93c4e02568d0f3b7b6",
+          "proof_sha256": "dbfc12b85f9d7267d8544e7890be430332672856f9009d4ae3c54a12dde28680",
+          "selector": "@binding:Library/analysis.ml:802:4:REAL_ADD:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "110de3054bf66c0e7357ad69608101709e3cb23d9b8d89abd13329453ca638df",
+          "proof_sha256": "b16f0b075bfc4051d9fe7dc8459f6c0d5a49c46a1959e2fb3b9509ef80c44530",
+          "selector": "@binding:Library/analysis.ml:871:4:REAL_LT_FRACTION:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "4dc8349845cf3cc6a3985d248eb3ca264b96d89a3153569cbae7ea1bdd393daa",
+          "proof_sha256": "9647b3ce734ac3124f6cf18d015d1d5741ce1acdc377938e8d7bd82ffb27abe6",
+          "selector": "@binding:Library/analysis.ml:1033:4:REAL_SUB_INV2:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "ac3bda80beb1860dc12ddd6508a48cc3c1ada0234246313352e4be6977418e97",
+          "proof_sha256": "02aa942c94ecff5ff87e5b4ff07cefa4a15187403df50f9f76cf0f2149effc06",
+          "selector": "@binding:Library/analysis.ml:1138:4:REAL_INV_LT1:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "e881ae2215b5795e800948837517f4f2bec3aa988e020bd976b04e107b21b4aa",
+          "proof_sha256": "8775988ab2371d2976c36e10b6f90c77444412280965aececf5c164ca2103550",
+          "selector": "@binding:Library/analysis.ml:1258:4:ABS_TRIANGLE:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "418fbac0159f4ed9032ed902f1e2d29cf3764188fa81f8e60cb837b7268f37a4",
+          "proof_sha256": "edcd8cc2a32007dc2ba06459ec186a698ec4fc3f7ed100a073d1156540e072a6",
+          "selector": "@binding:Library/analysis.ml:1279:4:ABS_MUL:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "fece97500a9d9f51eaf974464951a8dedc16c5b46bc869c378cb7d08b90ffac6",
+          "proof_sha256": "89581e1c89234e81291e4bde06f857544bfaaaef717425dc176ae7f5fb86130b",
+          "selector": "@binding:Library/analysis.ml:1426:4:ABS_CIRCLE:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "50a7df98a9bd07b731b3c4a3b85dbde732be71c2d122619e3c2cc34047ebe2fc",
+          "proof_sha256": "8868a1939482d98f6356b5221ddd76ea60e8332446e2166a7b4690856f40d749",
+          "selector": "@binding:Library/analysis.ml:1534:4:pow:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "efe3a8a54b1d471e13eedbc19157e6d35cb765ff604e9f4796f93fa32577b282",
+          "proof_sha256": "d98dfb0d6120b853a74db1de7b372f13bb06d661d817ad2f96f0cb56dd5fc3d2",
+          "selector": "@binding:Library/analysis.ml:1696:4:REAL_SUP_UBOUND:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "9bbb420ff1859a856aa87d8bffaf12cc970b83464a6086b3c835eb6850da8e95",
+          "proof_sha256": "be1cf8b1b3bae3e09ae33cbd7c649d5d26f9f6d24c65ae15ab4502e309789b6e",
+          "selector": "@binding:Library/analysis.ml:1728:4:REAL_ARCH_SIMPLE:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "55034e466a2e116251b51f8eb56d70fc87e910c369e60cd1b79f130717fbf9c9",
+          "proof_sha256": "0dbad368c8c76700368d6234e51f6b23027b05e0032e8889acb31db208f59095",
+          "selector": "@binding:Library/analysis.ml:1735:4:REAL_ARCH:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "e0d0e06c377f9fcd3e17ed7f2bbe6296bb9fe1e25a3fa4d284ad6867b34e9a80",
+          "proof_sha256": "4de3ac84cf870a192f8283271ae158bd0a53d7c4d1e1d9785c4aa6c48461f7fb",
+          "selector": "@binding:Library/analysis.ml:1761:4:REAL_ARCH_LEAST:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "95094dc837782096138f15c268013c200afb07e5b3d934107189fa5bf7a97ce0",
+          "proof_sha256": "f7d9ce6c8ddfd8aae758686acdf4eb4131a04f3435685c19962b38f8b10bf67c",
+          "selector": "@binding:Library/analysis.ml:2222:1:__miz3_local_88075:0",
+          "typed_symbols": 2
+        },
+        {
+          "original_sequent_sha256": "51d50c65b8161ba824212093dedd58a1b863e4caf837936b25d4ce8cdd71efd5",
+          "proof_sha256": "297cdd121aeb3937425ea72eba90aea5ca3176fcde8c7c2efab436ba383be18d",
+          "selector": "@binding:Library/analysis.ml:2323:4:CLOSED_LIMPT:0",
+          "typed_symbols": 1
+        },
+        {
+          "original_sequent_sha256": "539dbd82bdd054a82afae9e1fc8e05fd816fe75e29d251427813cf6801809470",
+          "proof_sha256": "be901422a06a2291011afa2c8d3a4147b59fd3fc8375e7fa24181a0abebbc9e3",
+          "selector": "@binding:Library/analysis.ml:2353:6:__miz3_local_94244:0",
+          "typed_symbols": 9
+        },
+        {
+          "original_sequent_sha256": "3ce2cca7b4b2983b1890b4ea6e561a61f32f1ceee4444bb71cf6a10e323f165e",
+          "proof_sha256": "208b157030da28d7a8e23401a721b71247c62aa5ace5395cf282f98ebc7e97b4",
+          "selector": "@binding:Library/analysis.ml:2425:4:mtop_istopology:0",
+          "typed_symbols": 1
+        },
+        {
+          "original_sequent_sha256": "b225fcdd3859d3918b6f7d1011f49b6418c2b0a88ca30d472a53af9e24807525",
+          "proof_sha256": "f8d4aceecf5290960827377972653ef451724d4962f41f1b1eeef5164ae49069",
+          "selector": "@binding:Library/analysis.ml:2942:4:NET_NULL_MUL:0",
+          "typed_symbols": 1
+        },
+        {
+          "original_sequent_sha256": "5f0766ffcf51864910f45f5ab3c47f0916660a7f50a7f124b10e0a167bd79caa",
+          "proof_sha256": "f3878da080aa98143d4fdfa117281ed54db90e93eac9fda162259529bd8d7131",
+          "selector": "@binding:Library/analysis.ml:2973:4:NET_NULL_CMUL:0",
+          "typed_symbols": 6
+        },
+        {
+          "original_sequent_sha256": "f8da05f97628a2261da5d7f731c216188997f8a002fb23d1b89d7e6ebaa7c8cb",
+          "proof_sha256": "684ee4706d9062e4b558e93b55eb0108011c1c87bd823b84753663231bd2b1a1",
+          "selector": "@binding:Library/analysis.ml:3070:4:NET_INV:0",
+          "typed_symbols": 5
+        },
+        {
+          "original_sequent_sha256": "483dd27b564124c449b46b5f3ff83fd0af284a9dff4b688bd79aa8317515f652",
+          "proof_sha256": "15f3c73509403159fd3de668d4400d0663eefdfbd7308fbbf167b18cafd9405c",
+          "selector": "@binding:Library/analysis.ml:3149:4:NET_ABS:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "3ac26150f2637e83ef140617e72f717bf06ce215ce08def8cf786f9e06b2cf33",
+          "proof_sha256": "d4ee26f9a656a7799e93f7f0e195275f3aa8dafda338421c353ce6044a247d7e",
+          "selector": "@binding:Library/analysis.ml:3163:4:NET_SUM:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "d57928dc81141492127d3e272522328690c3a507a4454e213c0bf19acbd1327d",
+          "proof_sha256": "6eee2908334d3cb134b082882f58b419b534a847f9d7f96d1d47826d418fbd18",
+          "selector": "@binding:Library/analysis.ml:3184:4:NET_LE:0",
+          "typed_symbols": 1
+        },
+        {
+          "original_sequent_sha256": "7473063354887d4db13e9b87fcb722ca24ca12bb159006309eb1433b51f6e93c",
+          "proof_sha256": "6da84efb432a57f15f2bc1257d837c40cabc841adaf3bf4539fe1157abc5b2bc",
+          "selector": "@binding:Library/analysis.ml:3332:4:SUBSEQ_SUC:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "c58131a5a4d57e4d916cb765500ffe9d316c8ebfddb65be2a130ec33161c626f",
+          "proof_sha256": "96a484b36e55e6daac6c3b3929022e6b08d58395b6d3733e82e5dd1879f99bea",
+          "selector": "@binding:Library/analysis.ml:3372:4:MAX_LEMMA:0",
+          "typed_symbols": 3
+        },
+        {
+          "original_sequent_sha256": "8e9beaa5b8649a4dac3744e5b0a36199213e7bde1cf471b9858b05edb787b63f",
+          "proof_sha256": "c07bbe53072196a851b048d6884a03d9ed60a6c450f99559c0264da7aa62efeb",
+          "selector": "@binding:Library/analysis.ml:3443:4:SEQ_ICONV:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "7ce949d7db193408c53945dd7a56fbcf28bacd160f4a5e042572229294743369",
+          "proof_sha256": "e075cec54fbc44f5b6ce2cf6263386ad74d95091257ed08f01a26070690ebb25",
+          "selector": "@binding:Library/analysis.ml:3526:4:SEQ_MONOSUB:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "07469408dbeffb035af19cf28490e1f6fc5de3790e46e10b96415b6b34b1cb35",
+          "proof_sha256": "b0e67eda62eb7f36490b180cb712847055299b247a56f103f9cdea17a4b890e2",
+          "selector": "@binding:Library/analysis.ml:3769:4:SEQ_INV0:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "39ec10eae1e9725c8f9fe8dbc7285a94b4977ccabf2f110b3a618289195e6d32",
+          "proof_sha256": "e3945f0a8455db0943c4ceb23f59eae3e8cf7d4fb0c9b566d0cf06302398b151",
+          "selector": "@binding:Library/analysis.ml:3901:4:NEST_LEMMA:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "d4d9161de7a240017d0835db00b151f6cf5dbe552fd9acaeed7c4b590e98cc60",
+          "proof_sha256": "e57b79958894d29553a44e5065a198bf4f649fde1fdffe0e23af53c1bf49f3b6",
+          "selector": "@binding:Library/analysis.ml:4002:4:BOLZANO_LEMMA:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "bfa56ccb6212457aed2d6d6752eee8848bd84085f413629c7998f7a6aa2da955",
+          "proof_sha256": "1ff5ad70429c98d563a5ee43e73fd2d30912c38642ffa31f7d1207d22a143995",
+          "selector": "@binding:Library/analysis.ml:4475:4:SER_COMPARA:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "ad6545cd1acc46352700c40be05a41c8d70c5095bad9dfce267f5885e9b8c4e8",
+          "proof_sha256": "e22c6ae8f259b59415a305dcdb2e610968d427d40e005a21944712de0ed2670f",
+          "selector": "@binding:Library/analysis.ml:4971:4:IVT:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "bc2132de5269135af60e614e3e9ad69a8cc0cc4bce53c35cec2605f579417c58",
+          "proof_sha256": "d71278ce1e7fbab377966c4f47f6e7b7a123b076af3f1388f29eebda0e1ae58e",
+          "selector": "@binding:Library/analysis.ml:5059:4:IVT2:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "ea1aab26588849eeff9b641fee70130fb8c30836e371722010df6f04ee606ea4",
+          "proof_sha256": "00f74959197f6b3e4166312a3835da8c73649e41e662a51257c1b39218a14823",
+          "selector": "@binding:Library/analysis.ml:5150:4:DIFF_CARAT:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "8a8b0aeb055db96c869ae104788f1598b72344a0e81a3c96dd2d0b757a32eebe",
+          "proof_sha256": "9da25677a051acfa828144aaa84604da00387be15bcb7914e36a41e071abffc2",
+          "selector": "@binding:Library/analysis.ml:5178:4:DIFF_CHAIN:0",
+          "typed_symbols": 1
+        },
+        {
+          "original_sequent_sha256": "4691771c96c005b1aff1bbaa545790dab049326ff6a6c1fd212c81f67ba29b72",
+          "proof_sha256": "9ab7ae28c096e4d83adee7b696cb13509280d659426b8c3c28b422b3340fa87c",
+          "selector": "@binding:Library/analysis.ml:5220:4:DIFF_POW:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "0201ae099f0ac30f793616cb1e40deba174401d2ea3f8ccf6aa75d506b9586c6",
+          "proof_sha256": "0353d8e943474d9f00c9dcae9576f43a24ed26f9ba7146461fed5d1a2ad08ebd",
+          "selector": "@binding:Library/analysis.ml:5348:4:CONT_BOUNDED:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "7553b8d8b506ed51d7a7f6e8cbb64e1df9d025f488b6323860be86f01d7af4dd",
+          "proof_sha256": "f9281417d9c9e7718445a03e859b6f8dd04c37a4b2f6c0d8866c26dba25e642d",
+          "selector": "@binding:Library/analysis.ml:5428:4:CONT_BOUNDED_ABS:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "7fe1bb87efb03a3fa79dc678b92c47a500595984a26d4e7a4e4b99f3f1515f64",
+          "proof_sha256": "e6f03ee1b512c3471101f422d5c0c4d735eb1126949c288c9904d7cde80ac41c",
+          "selector": "@binding:Library/analysis.ml:5448:4:CONT_HASSUP:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "857b9d699cf02f6f60a9c98e16a301a5a0c65c919a4d8f30209302f29ba9a7e8",
+          "proof_sha256": "d02c61be723344dac520a717f12ad33ceca9e6b670aebb60364af84331cdbae4",
+          "selector": "@binding:Library/analysis.ml:5488:4:CONT_ATTAINS:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "c0ad6359f4e04ef9d84e449eece519cc1db9a4c43429e6886c4532a80427144f",
+          "proof_sha256": "da1cc6cfbc035765ec9538b50a3b47174eff58a842a67864017797211615c93d",
+          "selector": "@binding:Library/analysis.ml:5772:4:INTERVAL_LEMMA:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "5b2e72dedad636185f965cf892d10c8bfef22c9c61a11019be4f001dd05946d6",
+          "proof_sha256": "1b480665e0f9a296b3d2eea23db4a0368c8411014529824b203a7fda8f82720d",
+          "selector": "@binding:Library/analysis.ml:5785:4:ROLLE:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "25b2bb4054b816c014b94bb8dd020a0f5be91f5fb253f555677eed8031085156",
+          "proof_sha256": "2a4396e46cc37fdcb10b39f92940ad84d0f60f76663af17a5093b70c0f377bbb",
+          "selector": "@binding:Library/analysis.ml:5870:4:MVT_LEMMA:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "e1faa3708fdeb06836307dd8abc1f1d4f94c9609acc514dc2e6f29684c5ae155",
+          "proof_sha256": "b1c7dac3fbe5ac0e60f49ad3a8be768bf450af76d1f8a36d52591fc7ed77fa08",
+          "selector": "@binding:Library/analysis.ml:5894:4:MVT:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "0d9633d4da11e194f1ebf5f622d9f3b7566d21dd2344cf5917819d934bf52c73",
+          "proof_sha256": "c3f105d8d7db8af6174c0894dac1df9f3665867d2eea75dd6eb7ad5e959b8381",
+          "selector": "@binding:Library/analysis.ml:5969:4:DIFF_ISCONST_END:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "aaf867b479e4ef7741c6e5c88b23e2bf2182ef7c8128e1e5c84f79812ca7bd11",
+          "proof_sha256": "5558d8c12afad34f843b31631c06c33f231c645d08c80c911830b9e9afc0a66f",
+          "selector": "@binding:Library/analysis.ml:6033:4:INTERVAL_ABS:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "79f04bcd9525264600e7eff50b55ab241be4081ea7fcf9da2a19c244ed27f296",
+          "proof_sha256": "3c8413c360bab4aced98a20badd82257984324b800b3860cff07ebc67616e3a7",
+          "selector": "@binding:Library/analysis.ml:6102:4:CONT_INJ_LEMMA2:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "35fd5e6f0d4df8149acdc1e0f8bc4569b6b41580b93f1593d79627bb93aaae1e",
+          "proof_sha256": "d8dcd7db8fc36c89880591eb4a84477d1eb7003650732e7d45837963f323a508",
+          "selector": "@binding:Library/analysis.ml:6119:4:CONT_INJ_RANGE:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "dadf897faa47aa2d9853d3636dc22dd69abf5979cd9b21fcfc5af0216602242a",
+          "proof_sha256": "ea4fce9cb2d1b3699cefd141a910f9b8fe4338cd66092fc1209d6f46f7770e3c",
+          "selector": "@binding:Library/analysis.ml:6211:4:DIFF_INVERSE:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "009cdc7d76e0e145f173236fcc0e265aa17c9c74dd0cd1373622d1a39feaeb44",
+          "proof_sha256": "d04b2b0c4766b3670150ef8086e9007afa54a75d2f94d0329e63e86851487998",
+          "selector": "@binding:Library/analysis.ml:6340:4:IVT_DERIVATIVE_0:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "3cd0e16d739db5d669fe6c7af369090971ebf24d1c845af304af69d23851ad8c",
+          "proof_sha256": "46ad4266200ce8dd60c9c9ba1d23e8d1d09d8bb18153cd6430d86566be5f2f1f",
+          "selector": "@binding:Library/analysis.ml:6398:4:IVT_DERIVATIVE_POS:0",
+          "typed_symbols": 0
+        },
+        {
+          "original_sequent_sha256": "8dc2b5b98b999759010b59c30a59ff5ba558d030edc77610d313a636d3562f5d",
+          "proof_sha256": "81818dbb2de30dbaa9c4fc9b5927097320a55d3b9213e02c2714da5ddf001fef",
+          "selector": "@binding:Library/analysis.ml:6414:4:IVT_DERIVATIVE_NEG:0",
+          "typed_symbols": 0
+        }
+      ],
+      "original_replay": {
+        "files": {
+          "Library/analysis.ml": "2b47222808e1b23a0d0102eee9d233df3f361ad7c02aa8b50c618c726aea5a3a"
+        },
+        "loads": [
+          "Library/analysis.ml",
+          "Library/transc.ml",
+          "Library/calc_real.ml",
+          "Examples/machin.ml",
+          "Examples/polylog.ml",
+          "Library/poly.ml"
+        ],
+        "original_source_sha256": "05f84f09e9df15cc28537786308110f9848f8e806209de89e557fa74a58cff88",
+        "shared_needs_in_order": [],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "selection": {
+        "file": "Library/analysis.ml",
+        "identical": 0,
+        "independent": 87,
+        "replaced": [
+          {
+            "new_annotations": 0,
+            "new_bytes": 38,
+            "prior_annotations": 4,
+            "prior_bytes": 107,
+            "selector": "@binding:Library/analysis.ml:100:4:F_IMP:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 68,
+            "prior_annotations": 10,
+            "prior_bytes": 232,
+            "selector": "@binding:Library/analysis.ml:102:4:LEFT_AND_OVER_OR:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 1286,
+            "prior_annotations": 185,
+            "prior_bytes": 5220,
+            "selector": "@binding:Library/analysis.ml:1033:4:REAL_SUB_INV2:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 68,
+            "prior_annotations": 10,
+            "prior_bytes": 232,
+            "selector": "@binding:Library/analysis.ml:105:4:RIGHT_AND_OVER_OR:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 1594,
+            "prior_annotations": 213,
+            "prior_bytes": 8654,
+            "selector": "@binding:Library/analysis.ml:1138:4:REAL_INV_LT1:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 1203,
+            "prior_annotations": 438,
+            "prior_bytes": 14273,
+            "selector": "@binding:Library/analysis.ml:1258:4:ABS_TRIANGLE:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 1417,
+            "prior_annotations": 279,
+            "prior_bytes": 9507,
+            "selector": "@binding:Library/analysis.ml:1279:4:ABS_MUL:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 485,
+            "prior_annotations": 139,
+            "prior_bytes": 3784,
+            "selector": "@binding:Library/analysis.ml:1426:4:ABS_CIRCLE:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 138,
+            "prior_annotations": 13,
+            "prior_bytes": 292,
+            "selector": "@binding:Library/analysis.ml:1534:4:pow:0"
+          },
+          {
+            "new_annotations": 4,
+            "new_bytes": 132,
+            "prior_annotations": 8,
+            "prior_bytes": 156,
+            "selector": "@binding:Library/analysis.ml:163:4:LESS_EQUAL_ANTISYM:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 79,
+            "prior_annotations": 2,
+            "prior_bytes": 91,
+            "selector": "@binding:Library/analysis.ml:164:4:NOT_LESS_0:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 110,
+            "prior_annotations": 9,
+            "prior_bytes": 177,
+            "selector": "@binding:Library/analysis.ml:165:4:LESS_LEMMA1:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 35,
+            "prior_annotations": 4,
+            "prior_bytes": 104,
+            "selector": "@binding:Library/analysis.ml:166:4:LESS_SUC_REFL:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 36,
+            "prior_annotations": 4,
+            "prior_bytes": 106,
+            "selector": "@binding:Library/analysis.ml:167:4:LESS_EQ_SUC_REFL:0"
+          },
+          {
+            "new_annotations": 2,
+            "new_bytes": 117,
+            "prior_annotations": 8,
+            "prior_bytes": 155,
+            "selector": "@binding:Library/analysis.ml:168:4:LESS_EQUAL_ADD:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 707,
+            "prior_annotations": 120,
+            "prior_bytes": 3637,
+            "selector": "@binding:Library/analysis.ml:1696:4:REAL_SUP_UBOUND:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 97,
+            "prior_annotations": 7,
+            "prior_bytes": 148,
+            "selector": "@binding:Library/analysis.ml:169:4:LESS_EQ_IMP_LESS_SUC:0"
+          },
+          {
+            "new_annotations": 3,
+            "new_bytes": 128,
+            "prior_annotations": 9,
+            "prior_bytes": 165,
+            "selector": "@binding:Library/analysis.ml:170:4:LESS_MONO_ADD:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 47,
+            "prior_annotations": 7,
+            "prior_bytes": 152,
+            "selector": "@binding:Library/analysis.ml:171:4:LESS_SUC:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 942,
+            "prior_annotations": 87,
+            "prior_bytes": 2445,
+            "selector": "@binding:Library/analysis.ml:1728:4:REAL_ARCH_SIMPLE:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 128,
+            "prior_annotations": 8,
+            "prior_bytes": 180,
+            "selector": "@binding:Library/analysis.ml:172:4:LESS_ADD_1:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 6052,
+            "prior_annotations": 576,
+            "prior_bytes": 21792,
+            "selector": "@binding:Library/analysis.ml:1735:4:REAL_ARCH:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 39,
+            "prior_annotations": 4,
+            "prior_bytes": 112,
+            "selector": "@binding:Library/analysis.ml:174:4:SUC_SUB1:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 41,
+            "prior_annotations": 6,
+            "prior_bytes": 128,
+            "selector": "@binding:Library/analysis.ml:175:4:LESS_ADD_SUC:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 1336,
+            "prior_annotations": 390,
+            "prior_bytes": 14003,
+            "selector": "@binding:Library/analysis.ml:1761:4:REAL_ARCH_LEAST:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 97,
+            "prior_annotations": 7,
+            "prior_bytes": 148,
+            "selector": "@binding:Library/analysis.ml:176:4:OR_LESS:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 52,
+            "prior_annotations": 7,
+            "prior_bytes": 160,
+            "selector": "@binding:Library/analysis.ml:177:4:NOT_SUC_LESS_EQ:0"
+          },
+          {
+            "new_annotations": 4,
+            "new_bytes": 192,
+            "prior_annotations": 8,
+            "prior_bytes": 216,
+            "selector": "@binding:Library/analysis.ml:178:4:LESS_LESS_CASES:0"
+          },
+          {
+            "new_annotations": 4,
+            "new_bytes": 210,
+            "prior_annotations": 8,
+            "prior_bytes": 234,
+            "selector": "@binding:Library/analysis.ml:182:4:LESS_CASES_IMP:0"
+          },
+          {
+            "new_annotations": 2,
+            "new_bytes": 125,
+            "prior_annotations": 5,
+            "prior_bytes": 141,
+            "selector": "@binding:Library/analysis.ml:183:4:SUB_LESS_EQ:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 56,
+            "prior_annotations": 7,
+            "prior_bytes": 172,
+            "selector": "@binding:Library/analysis.ml:184:4:SUB_EQ_EQ_0:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 65,
+            "prior_annotations": 10,
+            "prior_bytes": 210,
+            "selector": "@binding:Library/analysis.ml:185:4:SUB_LEFT_LESS_EQ:0"
+          },
+          {
+            "new_annotations": 3,
+            "new_bytes": 206,
+            "prior_annotations": 9,
+            "prior_bytes": 243,
+            "selector": "@binding:Library/analysis.ml:187:4:SUB_LEFT_GREATER_EQ:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 40,
+            "prior_annotations": 3,
+            "prior_bytes": 106,
+            "selector": "@binding:Library/analysis.ml:188:4:LESS_0_CASES:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 48,
+            "prior_annotations": 7,
+            "prior_bytes": 154,
+            "selector": "@binding:Library/analysis.ml:189:4:LESS_OR:0"
+          },
+          {
+            "new_annotations": 2,
+            "new_bytes": 129,
+            "prior_annotations": 3,
+            "prior_bytes": 152,
+            "selector": "@binding:Library/analysis.ml:2222:1:__miz3_local_88075:0"
+          },
+          {
+            "new_annotations": 1,
+            "new_bytes": 3864,
+            "prior_annotations": 373,
+            "prior_bytes": 10381,
+            "selector": "@binding:Library/analysis.ml:2323:4:CLOSED_LIMPT:0"
+          },
+          {
+            "new_annotations": 9,
+            "new_bytes": 2891,
+            "prior_annotations": 16,
+            "prior_bytes": 2927,
+            "selector": "@binding:Library/analysis.ml:2353:6:__miz3_local_94244:0"
+          },
+          {
+            "new_annotations": 1,
+            "new_bytes": 3815,
+            "prior_annotations": 925,
+            "prior_bytes": 31806,
+            "selector": "@binding:Library/analysis.ml:2425:4:mtop_istopology:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 26,
+            "prior_annotations": 2,
+            "prior_bytes": 113,
+            "selector": "@binding:Library/analysis.ml:285:4:REAL_10:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 118,
+            "prior_annotations": 15,
+            "prior_bytes": 299,
+            "selector": "@binding:Library/analysis.ml:287:4:REAL_LDISTRIB:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 53,
+            "prior_annotations": 13,
+            "prior_bytes": 304,
+            "selector": "@binding:Library/analysis.ml:289:5:REAL_LT_IADD:0"
+          },
+          {
+            "new_annotations": 1,
+            "new_bytes": 15539,
+            "prior_annotations": 953,
+            "prior_bytes": 34070,
+            "selector": "@binding:Library/analysis.ml:2942:4:NET_NULL_MUL:0"
+          },
+          {
+            "new_annotations": 6,
+            "new_bytes": 9640,
+            "prior_annotations": 661,
+            "prior_bytes": 21000,
+            "selector": "@binding:Library/analysis.ml:2973:4:NET_NULL_CMUL:0"
+          },
+          {
+            "new_annotations": 5,
+            "new_bytes": 34759,
+            "prior_annotations": 1655,
+            "prior_bytes": 66414,
+            "selector": "@binding:Library/analysis.ml:3070:4:NET_INV:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 3751,
+            "prior_annotations": 293,
+            "prior_bytes": 8948,
+            "selector": "@binding:Library/analysis.ml:3149:4:NET_ABS:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 3001,
+            "prior_annotations": 0,
+            "prior_bytes": 3001,
+            "selector": "@binding:Library/analysis.ml:3163:4:NET_SUM:0"
+          },
+          {
+            "new_annotations": 1,
+            "new_bytes": 7062,
+            "prior_annotations": 832,
+            "prior_bytes": 27443,
+            "selector": "@binding:Library/analysis.ml:3184:4:NET_LE:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 755,
+            "prior_annotations": 163,
+            "prior_bytes": 3849,
+            "selector": "@binding:Library/analysis.ml:3332:4:SUBSEQ_SUC:0"
+          },
+          {
+            "new_annotations": 3,
+            "new_bytes": 1839,
+            "prior_annotations": 255,
+            "prior_bytes": 8151,
+            "selector": "@binding:Library/analysis.ml:3372:4:MAX_LEMMA:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 24941,
+            "prior_annotations": 1548,
+            "prior_bytes": 59934,
+            "selector": "@binding:Library/analysis.ml:3443:4:SEQ_ICONV:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 21193,
+            "prior_annotations": 1664,
+            "prior_bytes": 49910,
+            "selector": "@binding:Library/analysis.ml:3526:4:SEQ_MONOSUB:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 7826,
+            "prior_annotations": 349,
+            "prior_bytes": 15004,
+            "selector": "@binding:Library/analysis.ml:3769:4:SEQ_INV0:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 37081,
+            "prior_annotations": 1968,
+            "prior_bytes": 79945,
+            "selector": "@binding:Library/analysis.ml:3901:4:NEST_LEMMA:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 83151,
+            "prior_annotations": 4421,
+            "prior_bytes": 189418,
+            "selector": "@binding:Library/analysis.ml:4002:4:BOLZANO_LEMMA:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 872,
+            "prior_annotations": 62,
+            "prior_bytes": 1672,
+            "selector": "@binding:Library/analysis.ml:430:4:REAL_LT_LE:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 575,
+            "prior_annotations": 75,
+            "prior_bytes": 2114,
+            "selector": "@binding:Library/analysis.ml:4475:4:SER_COMPARA:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 51124,
+            "prior_annotations": 3184,
+            "prior_bytes": 113684,
+            "selector": "@binding:Library/analysis.ml:4971:4:IVT:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 260,
+            "prior_annotations": 52,
+            "prior_bytes": 1746,
+            "selector": "@binding:Library/analysis.ml:497:4:REAL_LE_SQUARE:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 1758,
+            "prior_annotations": 285,
+            "prior_bytes": 6810,
+            "selector": "@binding:Library/analysis.ml:5059:4:IVT2:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 2343,
+            "prior_annotations": 692,
+            "prior_bytes": 19831,
+            "selector": "@binding:Library/analysis.ml:5150:4:DIFF_CARAT:0"
+          },
+          {
+            "new_annotations": 1,
+            "new_bytes": 3361,
+            "prior_annotations": 1112,
+            "prior_bytes": 32717,
+            "selector": "@binding:Library/analysis.ml:5178:4:DIFF_CHAIN:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 1702,
+            "prior_annotations": 462,
+            "prior_bytes": 12216,
+            "selector": "@binding:Library/analysis.ml:5220:4:DIFF_POW:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 47387,
+            "prior_annotations": 3103,
+            "prior_bytes": 110645,
+            "selector": "@binding:Library/analysis.ml:5348:4:CONT_BOUNDED:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 1180,
+            "prior_annotations": 354,
+            "prior_bytes": 10312,
+            "selector": "@binding:Library/analysis.ml:5428:4:CONT_BOUNDED_ABS:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 416,
+            "prior_annotations": 64,
+            "prior_bytes": 1890,
+            "selector": "@binding:Library/analysis.ml:542:4:REAL_LT_ADD1:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 3322,
+            "prior_annotations": 1201,
+            "prior_bytes": 33798,
+            "selector": "@binding:Library/analysis.ml:5448:4:CONT_HASSUP:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 31053,
+            "prior_annotations": 1361,
+            "prior_bytes": 58897,
+            "selector": "@binding:Library/analysis.ml:5488:4:CONT_ATTAINS:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 724,
+            "prior_annotations": 173,
+            "prior_bytes": 4896,
+            "selector": "@binding:Library/analysis.ml:5772:4:INTERVAL_LEMMA:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 47684,
+            "prior_annotations": 2217,
+            "prior_bytes": 96772,
+            "selector": "@binding:Library/analysis.ml:5785:4:ROLLE:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 2482,
+            "prior_annotations": 621,
+            "prior_bytes": 15130,
+            "selector": "@binding:Library/analysis.ml:5870:4:MVT_LEMMA:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 20865,
+            "prior_annotations": 1537,
+            "prior_bytes": 44698,
+            "selector": "@binding:Library/analysis.ml:5894:4:MVT:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 2109,
+            "prior_annotations": 425,
+            "prior_bytes": 10929,
+            "selector": "@binding:Library/analysis.ml:5969:4:DIFF_ISCONST_END:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 75,
+            "prior_annotations": 19,
+            "prior_bytes": 459,
+            "selector": "@binding:Library/analysis.ml:6033:4:INTERVAL_ABS:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 1861,
+            "prior_annotations": 319,
+            "prior_bytes": 9171,
+            "selector": "@binding:Library/analysis.ml:6102:4:CONT_INJ_LEMMA2:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 25010,
+            "prior_annotations": 1421,
+            "prior_bytes": 55225,
+            "selector": "@binding:Library/analysis.ml:6119:4:CONT_INJ_RANGE:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 58618,
+            "prior_annotations": 3238,
+            "prior_bytes": 124782,
+            "selector": "@binding:Library/analysis.ml:6211:4:DIFF_INVERSE:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 492,
+            "prior_annotations": 123,
+            "prior_bytes": 3014,
+            "selector": "@binding:Library/analysis.ml:622:4:REAL_EQ_LMUL:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 23025,
+            "prior_annotations": 1315,
+            "prior_bytes": 46384,
+            "selector": "@binding:Library/analysis.ml:6340:4:IVT_DERIVATIVE_0:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 2283,
+            "prior_annotations": 383,
+            "prior_bytes": 9169,
+            "selector": "@binding:Library/analysis.ml:6398:4:IVT_DERIVATIVE_POS:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 1112,
+            "prior_annotations": 228,
+            "prior_bytes": 5117,
+            "selector": "@binding:Library/analysis.ml:6414:4:IVT_DERIVATIVE_NEG:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 987,
+            "prior_annotations": 110,
+            "prior_bytes": 3920,
+            "selector": "@binding:Library/analysis.ml:682:4:REAL_INV_POS:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 304,
+            "prior_annotations": 37,
+            "prior_bytes": 1235,
+            "selector": "@binding:Library/analysis.ml:752:4:REAL_NEG_INV:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 524,
+            "prior_annotations": 161,
+            "prior_bytes": 4921,
+            "selector": "@binding:Library/analysis.ml:778:4:REAL_LE:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 343,
+            "prior_annotations": 8,
+            "prior_bytes": 435,
+            "selector": "@binding:Library/analysis.ml:794:4:REAL_INJ:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 231,
+            "prior_annotations": 118,
+            "prior_bytes": 3385,
+            "selector": "@binding:Library/analysis.ml:802:4:REAL_ADD:0"
+          },
+          {
+            "new_annotations": 0,
+            "new_bytes": 1207,
+            "prior_annotations": 146,
+            "prior_bytes": 4956,
+            "selector": "@binding:Library/analysis.ml:871:4:REAL_LT_FRACTION:0"
+          }
+        ]
+      }
+    }
+  ],
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47608"
+}
