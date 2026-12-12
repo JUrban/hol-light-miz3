@@ -164,7 +164,7 @@ Library/binary.ml	18	2307	48
 Probability/random_variables.ml	35	2272	61
 Examples/digit_serial_methods.ml	22	2267	40
 Functionspaces/L2.ml	15	2251	43
-100/dirichlet.ml	67	2167	75
+100/dirichlet.ml	70	2174	77
 Examples/harmonicsum.ml	2	2138	30
 cart.ml	92	2120	57
 EC/edwards448.ml	20	2067	52

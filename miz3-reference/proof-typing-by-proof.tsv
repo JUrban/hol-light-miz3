@@ -12110,6 +12110,7 @@ sets.ml	@binding:sets.ml:4684:4:LE_C:0	5	3
 100/buffon.ml	@binding:100/buffon.ml:306:4:PROB_FINITE_ADDITIVE:0	4	2
 100/cosine.ml	@binding:100/cosine.ml:159:4:TRIANGLE_ANGLE_SUM_LEMMA:0	4	2
 100/cubedissection.ml	@binding:100/cubedissection.ml:310:4:FINITE_PAIRWISE_MINIMUM:0	4	1
+100/dirichlet.ml	@binding:100/dirichlet.ml:660:4:DIRICHLET_CHARACTER_DISCRIMINATOR:0	4	2
 100/four_squares.ml	@binding:100/four_squares.ml:232:4:PIGEONHOLE_LEMMA:0	4	4
 100/green.ml	@binding:100/green.ml:1084:4:CAUCHY_KERNEL_NORM_TRUNC_CONVERGES:0	4	1
 100/green.ml	@binding:100/green.ml:2500:4:POLAR_POINT_NORM_BOUND:0	4	2
@@ -13175,6 +13176,7 @@ wf.ml	@binding:wf.ml:359:4:WF_REC_TAIL_GENERAL:0	4	2
 100/cubedissection.ml	@binding:100/cubedissection.ml:374:4:DIVISION_WHOLE_IS_SINGLETON:0	3	2
 100/cubedissection.ml	@binding:100/cubedissection.ml:70:4:VECTOR2_CUBE:0	3	2
 100/desargues.ml	@binding:100/desargues.ml:118:1:__miz3_local_5036:0	3	3
+100/dirichlet.ml	@binding:100/dirichlet.ml:429:4:CHARACTER_EXTEND_FROM_SUBGROUP:0	3	3
 100/dirichlet.ml	@binding:100/dirichlet.ml:770:4:DIRICHLET_CHARACTER_SUM_OVER_CHARACTERS_INEXPLICIT:0	3	1
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:271:4:Pm_lemma1.NUMSEG_LENGTH_POLYDIFF_LEMMA:0	3	1
 100/e_is_transcendental.ml	@binding:100/e_is_transcendental.ml:952:4:Pm_eqn4_rhs.SEPTEMBER_2009_LEMMA_2:0	3	1
@@ -31352,6 +31354,7 @@ wf.ml	@binding:wf.ml:60:4:WF_DHAIN_TRANSITIVE:0	1	1
 100/dirichlet.ml	@binding:100/dirichlet.ml:231:4:DIRICHLET_CHARACTER_ZEROSUM:0	0	0
 100/dirichlet.ml	@binding:100/dirichlet.ml:265:4:DIRICHLET_CHARACTER_ZEROSUM_MUL:0	0	0
 100/dirichlet.ml	@binding:100/dirichlet.ml:278:4:DIRICHLET_CHARACTER_SUM_MOD:0	0	0
+100/dirichlet.ml	@binding:100/dirichlet.ml:300:4:FINITE_DIRICHLET_CHARACTERS:0	0	0
 100/dirichlet.ml	@binding:100/dirichlet.ml:30:4:REAL_EXP_1_LE_4:0	0	0
 100/dirichlet.ml	@binding:100/dirichlet.ml:332:4:DIRICHLET_CHARACTER_MUL_CNJ:0	0	0
 100/dirichlet.ml	@binding:100/dirichlet.ml:344:4:DIRICHLET_CHARACTER_CNJ:0	0	0

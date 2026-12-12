@@ -10,6 +10,16 @@ When a full original-context replay allocates different numeric names for invent
 
 ## Migration checkpoint
 
+The Jordan file ledger links all 36 rejected embeddings to their original checker transcript, source candidate, independent proofs and serialized HOL sequents. The archived probe evaluated 707 candidate replacements. It matched 671 sequents and executed the original HOL proof at each rejected position.
+
+```sh
+python3 handoff/replay_jordan_source_rejections.py \
+  --stock /path/to/built-stock-hol-light --source hol-light-miz3-source-release.zip \
+  --out jordan-source-rejections
+```
+
+Use `--prepare-only` to write the probe for a saved original Jordan driver prefix. Run `inline/probe.ml` in that session, save the transcript to `native.log` in the output directory, and use `--verify-only` to check the receipts against the archive.
+
 The original `Rqe/examples.ml` load exceeded its two-hour budget. The file ledger links that attempt and a separate 120-second run of the pinned source with the observer absent. The theorem at line 1387 has one exact source-window check. Reproduce the successful check with a built stock checkout and the extracted source ZIP.
 
 ```sh
@@ -161,7 +171,9 @@ Checkpoint part `native-070.zip` preserves 165 independently checked elliptic-cu
 
 Checkpoint part `native-065.zip` preserves 68 independently checked proofs from the first `Tutorial/all.ml` session, one previously checked core prerequisite, and 92 additional measure proofs. It also retains the original load transcript for the later Tutorial notation conflict. The checkpoint manifest records the archive size and SHA-256.
 
-The latest source edition embeds 47,620 independently checked proofs across 463 original files and has 459 complete-file receipts. It adds 0 proofs. The original loading contexts returned the rewritten files after checking 41 embedded sequents in `100/pick.ml`. [Download the 47,620-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47620-100-pick-original-prerequisites-original-structured-typing).
+The latest source edition embeds 47,623 independently checked proofs across 463 original files and has 459 complete-file receipts. It adds 3 proofs. The original loading contexts returned the rewritten files after checking 70 embedded sequents in `100/dirichlet.ml`. [Download the 47,623-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47623).
+
+The prior source edition embeds 47,620 independently checked proofs across 463 original files and has 459 complete-file receipts. It adds 0 proofs. The original loading contexts returned the rewritten files after checking 41 embedded sequents in `100/pick.ml`. [Download the 47,620-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47620-100-pick-original-prerequisites-original-structured-typing).
 
 The prior source edition embeds 47,620 independently checked proofs across 463 original files and has 459 complete-file receipts. It adds 0 proofs. The original loading contexts returned the rewritten files after checking 85 embedded sequents in `100/piseries.ml`. [Download the 47,620-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47620-100-piseries-original-prerequisites-original-structured-typing).
 

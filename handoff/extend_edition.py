@@ -247,6 +247,7 @@ def extend(stock, previous, output, updates, native_inputs, spans, proof_calls, 
                 store_file(tree, relative, data)
             evidence = state / 'migration-evidence'
             replays = [evidence / 'richter-interactive-source-replay.zip',
+                       evidence / 'jordan-original-inline-rejections.zip',
                        *sorted(evidence.glob('*-original-load-limit.zip'))]
             for replay in replays:
                 if replay.is_file():

@@ -1,11 +1,11 @@
 symbol	count
-x	350444
+x	350445
 real_of_num	160462
 n	135549
-f	130303
+f	130304
 s	129843
 i	121368
-a	117620
+a	117621
 y	115835
 p	91978
 k	82779
@@ -31,7 +31,7 @@ real_add	26884
 x'	26556
 real_pow	25777
 real_div	25381
-h	25346
+h	25349
 _0	24124
 NUMERAL	23842
 top	23740
@@ -3008,6 +3008,7 @@ _1000434	1
 absolutely_setcontinuous_on	1
 algebraically_dependent	1
 alo	1
+am	1
 aseq	1
 b_192	1
 b_224	1
