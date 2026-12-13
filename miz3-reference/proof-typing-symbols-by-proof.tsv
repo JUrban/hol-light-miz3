@@ -39876,6 +39876,8 @@ Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebr
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1206:4:MVBASIS_OUTER_GEOM:0	SYMDIFF	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1206:4:MVBASIS_OUTER_GEOM:0	UNION	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1213:4:MVBASIS_INNER_GEOM:0	mbasis	4
+Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1219:4:OUTER_GEOM_MVBASIS_LASSOC:0	mbasis	6
+Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1270:4:OUTER_GEOM_MVBASIS_RASSOC:0	mbasis	6
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1325:4:OUTER_MVBASIS_SKEWSYM:0	pdimindex	144
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1325:4:OUTER_MVBASIS_SKEWSYM:0	i	102
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1325:4:OUTER_MVBASIS_SKEWSYM:0	j	102
@@ -40856,6 +40858,7 @@ Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebr
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:518:4:BILINEAR_EQ_MVBASIS:0	mbasis	2
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:518:4:BILINEAR_EQ_MVBASIS:0	b	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:518:4:BILINEAR_EQ_MVBASIS:0	s	1
+Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:52:4:G_P_Q_R_WITH_G_N:0	e	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:539:4:MVBASIS_EXTENSION:0	P	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:559:4:LINEAR_MULTIVECT:0	i	17
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:559:4:LINEAR_MULTIVECT:0	UNIV	15

@@ -10622,6 +10622,8 @@ GL/completeness.ml	@binding:GL/completeness.ml:211:4:FALSE_IMP_NOT_CONSISTENT:0	
 GL/completeness.ml	@binding:GL/completeness.ml:298:4:SUBFORMULA_IMP_SUBSENTENCE:0	6	2
 GL/completeness.ml	@binding:GL/completeness.ml:302:4:SUBFORMULA_IMP_NEG_SUBSENTENCE:0	6	2
 GL/decid.ml	@binding:GL/decid.ml:346:4:GL_Godel_sentence_equiconsistent_consistency:0	6	3
+Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1219:4:OUTER_GEOM_MVBASIS_LASSOC:0	6	1
+Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1270:4:OUTER_GEOM_MVBASIS_RASSOC:0	6	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1335:4:OUTER_MVBASIS_REFL:0	6	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1697:0:__miz3_expression_1697_0:0	6	4
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1743:4:MV_LEFT_RIGHT_INVERSE:0	6	2
@@ -19113,6 +19115,7 @@ Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebr
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:359:4:MVBASIS_NONZERO:0	1	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:383:4:MVBASIS_BASIS:0	1	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:416:4:DOT_MVBASIS:0	1	1
+Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:52:4:G_P_Q_R_WITH_G_N:0	1	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:539:4:MVBASIS_EXTENSION:0	1	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:565:4:MULTIVECT_ADD:0	1	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:568:4:MULTIVECT_MUL:0	1	1

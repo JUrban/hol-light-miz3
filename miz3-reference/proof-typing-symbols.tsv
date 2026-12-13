@@ -22,7 +22,7 @@ g	40787
 real_lt	40507
 z	35812
 d	34248
-e	31133
+e	31134
 int_of_num	30137
 j	29190
 q	28546
@@ -327,10 +327,10 @@ jordan'squ	903
 p1'	901
 ring_neg	897
 ring_polynomial	891
+mbasis	888
 inf	886
 B'	885
 !!	882
-mbasis	876
 outerga	876
 psum	876
 path	873

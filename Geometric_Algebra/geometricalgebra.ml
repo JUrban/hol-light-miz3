@@ -207,28 +207,26 @@ proof
 qed by GEN_REWRITE_TAC ((o) ((o) LAND_CONV RAND_CONV) ONCE_DEPTH_CONV)
   [GEOM_MBASIS_SKEWSYM], hyp, sufficient;
 |miz})) in
-  REPEAT STRIP_TAC THEN COND_CASES_TAC THENL
-   [ASM_REWRITE_TAC[GEOM_MBASIS_REFL; IN_NUMSEG] THEN ASM_ARITH_TAC; ALL_TAC] THEN
-  COND_CASES_TAC THENL
-   [SUBGOAL_THEN `2  <  3 * i - 2 * p + r  /\  3 * i - 2 * p + r <= dimindex (:N)` ASSUME_TAC THENL
-     [ASM_ARITH_TAC; ALL_TAC] THEN ASM_SIMP_TAC[lemma]; ALL_TAC] THEN
-  ASM_REWRITE_TAC[] THEN COND_CASES_TAC THEN REWRITE_TAC[GEOM_LADD; GEOM_RADD; GEOM_RZERO] THEN
-  ONCE_REWRITE_TAC[VECTOR_ARITH `(a + b) + c + d = (a + d)+(b + c:real^N)`] THEN
-  GEN_REWRITE_TAC (RAND_CONV o ONCE_DEPTH_CONV)[GSYM VECTOR_ADD_LID] THEN
-  BINOP_TAC THEN REWRITE_TAC[VECTOR_ARITH `a + b = vec 0 <=> b = --a`] THENL
-   [REWRITE_TAC[GEOM_MBASIS_REFL; IN_NUMSEG] THEN
-    SUBGOAL_THEN `2 < 4 * i - 3 * p - q  /\ 4 * i - 3 * p - q <= dimindex (:N)` ASSUME_TAC THENL
-     [ASM_ARITH_TAC; ALL_TAC] THEN ASM_SIMP_TAC[lemma] THEN ASM_ARITH_TAC; ALL_TAC] THEN
-  REWRITE_TAC[GSYM GEOM_ASSOC] THEN
-  GEN_REWRITE_TAC (LAND_CONV o ONCE_DEPTH_CONV)[GEOM_MBASIS_SKEWSYM] THEN
-  ASM_SIMP_TAC[ARITH_RULE `p + q + 1<= i ==> ~(4 * i - 3 * p - q = i - q:num)`] THEN
-  REWRITE_TAC[GEOM_RNEG] THEN AP_TERM_TAC THEN REWRITE_TAC[GEOM_ASSOC] THEN
-  AP_THM_TAC THEN AP_TERM_TAC THEN
-  GEN_REWRITE_TAC (RAND_CONV o ONCE_DEPTH_CONV)[GEOM_MBASIS_SKEWSYM] THEN
-  ASM_SIMP_TAC[ARITH_RULE `p + q + 1<= i ==> ~(4 * i - 3 * p - q - 2 = i - q:num)`] THEN
-  REWRITE_TAC[GEOM_LNEG; GSYM GEOM_ASSOC] THEN ONCE_REWRITE_TAC[GSYM GEOM_RNEG] THEN
-  AP_TERM_TAC THEN GEN_REWRITE_TAC (LAND_CONV o ONCE_DEPTH_CONV)[GEOM_MBASIS_SKEWSYM] THEN
-  ASM_SIMP_TAC[ARITH_RULE `p + q + 1<= i ==> ~(4 * i - 3 * p - q - 1 = i - q:num)`]);;
+  (Miz3_inline.tactic ("@binding:Geometric_Algebra/geometricalgebra.ml:52:4:G_P_Q_R_WITH_G_N:0", {miz|!p q r i (e:num->real^(N)multivector). (1 <= p + q + r /\
+p + 3 * q + 4 * r <= dimindex (:N) /\
+e i =
+(if 1 <= i /\ i <= p
+ then mbasis {i}
+ else if p + 1 <= i /\ i <= p + q
+      then mbasis {(3 * i - 2 * p + r) - 2} *
+           mbasis {(3 * i - 2 * p + r) - 1} *
+           mbasis {3 * i - 2 * p + r}
+      else if p + q + 1 <= i /\ i <= p + q + r
+           then mbasis {i - q} +
+                mbasis {4 * i - 3 * p - q - 2} *
+                mbasis {4 * i - 3 * p - q - 1} *
+                mbasis {4 * i - 3 * p - q}
+           else vec 0)
+==> e i * e i =
+    (if 1 <= i /\ i <= p
+     then mbasis {}
+     else if p + 1 <= i /\ i <= p + q then --mbasis {} else vec 0)) by exec_tactic "let lemma = (Miz3_import_facts.get \"@binding:Geometric_Algebra/geometricalgebra.ml:64:14:__miz3_local_3289:0\") in\n  REPEAT STRIP_TAC THEN COND_CASES_TAC THENL\n   [ASM_REWRITE_TAC[GEOM_MBASIS_REFL; IN_NUMSEG] THEN ASM_ARITH_TAC; ALL_TAC] THEN\n  COND_CASES_TAC THENL\n   [SUBGOAL_THEN `2  <  3 * i - 2 * p + r  /\\  3 * i - 2 * p + r <= dimindex (:N)` ASSUME_TAC THENL\n     [ASM_ARITH_TAC; ALL_TAC] THEN ASM_SIMP_TAC[lemma]; ALL_TAC] THEN\n  ASM_REWRITE_TAC[] THEN COND_CASES_TAC THEN REWRITE_TAC[GEOM_LADD; GEOM_RADD; GEOM_RZERO] THEN\n  ONCE_REWRITE_TAC[VECTOR_ARITH `(a + b) + c + d = (a + d)+(b + c:real^N)`] THEN\n  GEN_REWRITE_TAC (RAND_CONV o ONCE_DEPTH_CONV)[GSYM VECTOR_ADD_LID] THEN\n  BINOP_TAC THEN REWRITE_TAC[VECTOR_ARITH `a + b = vec 0 <=> b = --a`] THENL\n   [REWRITE_TAC[GEOM_MBASIS_REFL; IN_NUMSEG] THEN\n    SUBGOAL_THEN `2 < 4 * i - 3 * p - q  /\\ 4 * i - 3 * p - q <= dimindex (:N)` ASSUME_TAC THENL\n     [ASM_ARITH_TAC; ALL_TAC] THEN ASM_SIMP_TAC[lemma] THEN ASM_ARITH_TAC; ALL_TAC] THEN\n  REWRITE_TAC[GSYM GEOM_ASSOC] THEN\n  GEN_REWRITE_TAC (LAND_CONV o ONCE_DEPTH_CONV)[GEOM_MBASIS_SKEWSYM] THEN\n  ASM_SIMP_TAC[ARITH_RULE `p + q + 1<= i ==> ~(4 * i - 3 * p - q = i - q:num)`] THEN\n  REWRITE_TAC[GEOM_RNEG] THEN AP_TERM_TAC THEN REWRITE_TAC[GEOM_ASSOC] THEN\n  AP_THM_TAC THEN AP_TERM_TAC THEN\n  GEN_REWRITE_TAC (RAND_CONV o ONCE_DEPTH_CONV)[GEOM_MBASIS_SKEWSYM] THEN\n  ASM_SIMP_TAC[ARITH_RULE `p + q + 1<= i ==> ~(4 * i - 3 * p - q - 2 = i - q:num)`] THEN\n  REWRITE_TAC[GEOM_LNEG; GSYM GEOM_ASSOC] THEN ONCE_REWRITE_TAC[GSYM GEOM_RNEG] THEN\n  AP_TERM_TAC THEN GEN_REWRITE_TAC (LAND_CONV o ONCE_DEPTH_CONV)[GEOM_MBASIS_SKEWSYM] THEN\n  ASM_SIMP_TAC[ARITH_RULE `p + q + 1<= i ==> ~(4 * i - 3 * p - q - 1 = i - q:num)`]";
+|miz})));;
 
 (* ------------------------------------------------------------------------- *)
 (* Some basic lemmas, mostly set theory.                                     *)
@@ -15436,7 +15434,15 @@ let OUTER_GEOM_MVBASIS_LASSOC = prove
   MATCH_MP_TAC FINITE_SUBSET THEN
   EXISTS_TAC `{i,j | i IN 1..pdimindex (:P) + pdimindex (:Q) + pdimindex (:R) /\
                      j IN 1..pdimindex (:P) + pdimindex (:Q) + pdimindex (:R) /\ i > j}` THEN
-  ASM SET_TAC[FINITE_CART_SUBSET_LEMMA1]);;
+  ASM SET_TAC[FINITE_CART_SUBSET_LEMMA1]
+  |> (fun (_:tactic) -> (Miz3_inline.tactic ("@binding:Geometric_Algebra/geometricalgebra.ml:1219:4:OUTER_GEOM_MVBASIS_LASSOC:0", {miz|!s t u. (s INTER u = {}
+==> (mbasis :(num->bool)->real^(P,Q,R)geomalg) s *
+    ((mbasis :(num->bool)->real^(P,Q,R)geomalg) t outer
+     (mbasis :(num->bool)->real^(P,Q,R)geomalg) u) =
+    ((mbasis :(num->bool)->real^(P,Q,R)geomalg) s *
+     (mbasis :(num->bool)->real^(P,Q,R)geomalg) t) outer
+    (mbasis :(num->bool)->real^(P,Q,R)geomalg) u) by exec_tactic "REPEAT STRIP_TAC THEN MAP_EVERY ASM_CASES_TAC\n   [`s SUBSET 1..pdimindex(:P) + pdimindex(:Q) + pdimindex(:R)`;\n    `t SUBSET 1..pdimindex(:P) + pdimindex(:Q) + pdimindex(:R)`;\n    `u SUBSET 1..pdimindex(:P) + pdimindex(:Q) + pdimindex(:R)`] THEN\n  ASM_CASES_TAC `t:num->bool INTER u = {}` THEN\n  ASM_REWRITE_TAC[OUTER_MVBASIS; GEOM_MVBASIS; OUTERGA_LMUL; GEOMGA_RMUL; UNION_SUBSET] THEN\n  ASSUME_TAC (Miz3_import_facts.get \"@binding:Geometric_Algebra/geometricalgebra.ml:1230:13:__miz3_local_64564:0\") THEN\n  ASM_SIMP_TAC[SYMDIFF_SUBSET; SET_RULE `t INTER u = {} ==> t UNION u = t DIFF u UNION u DIFF t`;\n               GSYM SYMDIFF; SYMDIFF_ASSOC; VECTOR_MUL_ASSOC; VECTOR_MUL_RZERO; GEOMGA_RZERO; OUTERGA_LZERO] THEN\n  AP_THM_TAC THEN AP_TERM_TAC THEN\n  REWRITE_TAC[REAL_ARITH `(a * c * d) * b = a:real * b * c * d`; REAL_MUL_ASSOC; SYMDIFF] THEN\n  BINOP_TAC THENL\n    [BINOP_TAC THENL\n       [ALL_TAC;\n        AP_TERM_TAC THEN AP_TERM_TAC THEN ASM SET_TAC[]\n       ];\n     AP_TERM_TAC THEN AP_TERM_TAC THEN ASM SET_TAC[]] THEN\n  REWRITE_TAC[GSYM REAL_POW_ADD; REAL_POW_NEG; REAL_POW_ONE] THEN\n  AP_THM_TAC THEN AP_THM_TAC THEN AP_TERM_TAC THEN\n  REWRITE_TAC[EVEN_ADD] THEN\n  W(fun (_,w) -> let tu = funpow 2 lhand w in\n                 let su = vsubst[`s:num->bool`,`t:num->bool`] tu in\n                 let st = vsubst[`t:num->bool`,`u:num->bool`] su in\n                 MATCH_MP_TAC EQ_TRANS THEN\n                 EXISTS_TAC(end_itlist (curry mk_eq) [st; su; tu])) THEN\n  CONJ_TAC THENL\n   [MATCH_MP_TAC(TAUT `(x <=> y <=> z) ==> ((a <=> x) <=> (y <=> z <=> a))`);\n    AP_TERM_TAC THEN CONV_TAC SYM_CONV] THEN\n  MATCH_MP_TAC SYMDIFF_PARITY_LEMMA THEN CONJ_TAC THENL\n   [ALL_TAC;\n    CONJ_TAC THENL\n      [ALL_TAC;\n       REWRITE_TAC[EXTENSION; FORALL_PAIR_THM; IN_ELIM_PAIR_THM;\n              IN_UNION; IN_DIFF] THEN CONV_TAC TAUT];\n    ALL_TAC;\n    CONJ_TAC THENL\n      [ALL_TAC;\n       REWRITE_TAC[EXTENSION; FORALL_PAIR_THM; IN_ELIM_PAIR_THM;\n              IN_UNION; IN_DIFF] THEN CONV_TAC TAUT]] THEN\n  MATCH_MP_TAC FINITE_SUBSET THEN\n  EXISTS_TAC `{i,j | i IN 1..pdimindex (:P) + pdimindex (:Q) + pdimindex (:R) /\\\n                     j IN 1..pdimindex (:P) + pdimindex (:Q) + pdimindex (:R) /\\ i > j}` THEN\n  ASM SET_TAC[FINITE_CART_SUBSET_LEMMA1]";
+|miz}))));;
 
 let OUTER_GEOM_MVBASIS_RASSOC = prove
 (`!s t u.
@@ -15492,7 +15498,15 @@ let OUTER_GEOM_MVBASIS_RASSOC = prove
   MATCH_MP_TAC FINITE_SUBSET THEN
   EXISTS_TAC `{i,j | i IN 1..pdimindex (:P) + pdimindex (:Q) + pdimindex (:R) /\
                      j IN 1..pdimindex (:P) + pdimindex (:Q) + pdimindex (:R) /\ i > j}` THEN
-  ASM SET_TAC[FINITE_CART_SUBSET_LEMMA1]);;
+  ASM SET_TAC[FINITE_CART_SUBSET_LEMMA1]
+  |> (fun (_:tactic) -> (Miz3_inline.tactic ("@binding:Geometric_Algebra/geometricalgebra.ml:1270:4:OUTER_GEOM_MVBASIS_RASSOC:0", {miz|!s t u. (s INTER u = {}
+==> ((mbasis :(num->bool)->real^(P,Q,R)geomalg) s outer
+     (mbasis :(num->bool)->real^(P,Q,R)geomalg) t) *
+    (mbasis :(num->bool)->real^(P,Q,R)geomalg) u =
+    (mbasis :(num->bool)->real^(P,Q,R)geomalg) s outer
+    ((mbasis :(num->bool)->real^(P,Q,R)geomalg) t *
+     (mbasis :(num->bool)->real^(P,Q,R)geomalg) u)) by exec_tactic "REPEAT STRIP_TAC THEN MAP_EVERY ASM_CASES_TAC\n   [`s SUBSET 1..pdimindex(:P) + pdimindex(:Q) + pdimindex(:R)`;\n    `t SUBSET 1..pdimindex(:P) + pdimindex(:Q) + pdimindex(:R)`;\n    `u SUBSET 1..pdimindex(:P) + pdimindex(:Q) + pdimindex(:R)`] THEN\n  ASM_CASES_TAC `s:num->bool INTER t = {}` THEN\n  ASM_REWRITE_TAC[OUTER_MVBASIS; GEOM_MVBASIS; OUTERGA_RMUL; GEOMGA_LMUL; UNION_SUBSET] THEN\n  ASSUME_TAC (Miz3_import_facts.get \"@binding:Geometric_Algebra/geometricalgebra.ml:1281:13:__miz3_local_67148:0\") THEN\n  ASM_SIMP_TAC[SYMDIFF_SUBSET; SET_RULE `s INTER t = {} ==> s UNION t = s DIFF t UNION t DIFF s`;\n               GSYM SYMDIFF; SYMDIFF_ASSOC; VECTOR_MUL_ASSOC; VECTOR_MUL_RZERO; GEOMGA_LZERO; OUTERGA_RZERO] THEN\n  AP_THM_TAC THEN AP_TERM_TAC THEN\n  REWRITE_TAC[REAL_ARITH `(a * c * d) * b = a:real * b * c * d`; REAL_MUL_ASSOC; SYMDIFF] THEN\n  BINOP_TAC THENL\n    [BINOP_TAC THENL\n       [ALL_TAC;\n        AP_TERM_TAC THEN AP_TERM_TAC THEN ASM SET_TAC[]\n       ];\n     AP_TERM_TAC THEN AP_TERM_TAC THEN ASM SET_TAC[]] THEN\n  REWRITE_TAC[GSYM REAL_POW_ADD; REAL_POW_NEG; REAL_POW_ONE] THEN\n  AP_THM_TAC THEN AP_THM_TAC THEN AP_TERM_TAC THEN\n  REWRITE_TAC[EVEN_ADD] THEN\n  W(fun (_,w) -> let st = funpow 2 lhand w in\n                 let su = vsubst[`u:num->bool`,`t:num->bool`] st in\n                 let tu = vsubst[`t:num->bool`,`s:num->bool`] su in\n                 MATCH_MP_TAC EQ_TRANS THEN\n                 EXISTS_TAC(end_itlist (curry mk_eq) [tu; su; st])) THEN\n  CONJ_TAC THENL\n   [MATCH_MP_TAC(TAUT `(x <=> y <=> z) ==> ((a <=> x) <=> (y <=> z <=> a))`);\n    AP_TERM_TAC THEN CONV_TAC SYM_CONV] THEN\n  MATCH_MP_TAC SYMDIFF_PARITY_LEMMA THEN CONJ_TAC THENL\n   [ALL_TAC;\n    CONJ_TAC THENL\n      [ALL_TAC;\n       REWRITE_TAC[EXTENSION; FORALL_PAIR_THM; IN_ELIM_PAIR_THM;\n              IN_UNION; IN_DIFF] THEN CONV_TAC TAUT];\n    ALL_TAC;\n    CONJ_TAC THENL\n      [ALL_TAC;\n       REWRITE_TAC[EXTENSION; FORALL_PAIR_THM; IN_ELIM_PAIR_THM;\n              IN_UNION; IN_DIFF] THEN CONV_TAC TAUT]] THEN\n  MATCH_MP_TAC FINITE_SUBSET THEN\n  EXISTS_TAC `{i,j | i IN 1..pdimindex (:P) + pdimindex (:Q) + pdimindex (:R) /\\\n                     j IN 1..pdimindex (:P) + pdimindex (:Q) + pdimindex (:R) /\\ i > j}` THEN\n  ASM SET_TAC[FINITE_CART_SUBSET_LEMMA1]";
+|miz}))));;
 
 (* ------------------------------------------------------------------------- *)
 (* Some simple consequences about outer product.                             *)

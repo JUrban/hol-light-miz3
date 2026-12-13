@@ -7843,7 +7843,7 @@ Geometric_Algebra/geometricalgebra.ml	..	543
 Geometric_Algebra/geometricalgebra.ml	t	530
 Geometric_Algebra/geometricalgebra.ml	f	462
 Geometric_Algebra/geometricalgebra.ml	k	438
-Geometric_Algebra/geometricalgebra.ml	mbasis	387
+Geometric_Algebra/geometricalgebra.ml	mbasis	399
 Geometric_Algebra/geometricalgebra.ml	v	383
 Geometric_Algebra/geometricalgebra.ml	/\	368
 Geometric_Algebra/geometricalgebra.ml	y	366
@@ -7939,6 +7939,7 @@ Geometric_Algebra/geometricalgebra.ml	P	1
 Geometric_Algebra/geometricalgebra.ml	conjugation	1
 Geometric_Algebra/geometricalgebra.ml	dest_geomalg	1
 Geometric_Algebra/geometricalgebra.ml	dimindex	1
+Geometric_Algebra/geometricalgebra.ml	e	1
 Geometric_Algebra/geometricalgebra.ml	f'	1
 Geometric_Algebra/geometricalgebra.ml	is_versor	1
 Geometric_Algebra/geometricalgebra.ml	lambdas	1
