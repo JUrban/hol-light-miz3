@@ -1,0 +1,45 @@
+{
+  "checkpoint": "native-203.zip",
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47676",
+  "original_contexts": {
+    "Multivariate/topology.ml": {
+      "archives": [
+        "multivariate-topology-original-prerequisites-retained-tactics-current-lexer/archives/2f7dd1144f313f4de329.zip"
+      ],
+      "matched": 2450,
+      "original_replay": {
+        "files": {
+          "Multivariate/topology.ml": "3cdc1e74de1bc6b68c390a066b1e0abfda3e473227588845cc6f265ec45043f9"
+        },
+        "loads": [
+          "Multivariate/topology.ml"
+        ],
+        "original_source_sha256": "f27aa7b6330983867b6d4e2f5d3c505a1e67fb49b70a5bde8d526dd57c734204",
+        "shared_needs_in_order": [
+          "Library/card.ml",
+          "Library/iter.ml",
+          "Multivariate/metric.ml",
+          "Multivariate/determinants.ml"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "proofs": {
+        "@binding:Multivariate/topology.ml:32318:4:FSIGMA_REDUCTION_GEN:0": {
+          "archive": "multivariate-topology-original-prerequisites-retained-tactics-current-lexer/archives/2f7dd1144f313f4de329.zip",
+          "original_sequent_sha256": "8d09027454cb2be9ee49170c5ca627b0241a260aa769846bbcdee17f16144df3",
+          "presentation": "readable-direct,source-and-reader-grammar",
+          "proof_sha256": "6008526abe4d22f5fa42738a0245c00284faa3d41e2d16256b93cc51010fc7d6"
+        },
+        "@binding:Multivariate/topology.ml:32844:4:BAIRE_EQ_FSIGMA_PREIMAGE_OPEN_GEN:0": {
+          "archive": "multivariate-topology-original-prerequisites-retained-tactics-current-lexer/archives/2f7dd1144f313f4de329.zip",
+          "original_sequent_sha256": "71641f38e45251781881129626dba4efe189b339a7b2a2b569b99e679707333d",
+          "presentation": "readable-direct,source-and-reader-grammar",
+          "proof_sha256": "0440e44bf6eeaea9588b8a72cc4c41ba708fb437dd5b738c281cc8e5be13c563"
+        }
+      },
+      "selected_outcomes": {
+        "checked": 2
+      }
+    }
+  }
+}
