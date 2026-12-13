@@ -53,6 +53,15 @@ python3 handoff/audit_edition.py --stock /path/to/stock-hol-light \
 
 Pass the supplemental parser spans to `--evidence-spans` when producing the file ledger. They link exact original calls in Divstep, Paths, Convex, Topology, and Apéry to existing original-sequent receipts and archived attempts. The Divstep row for `latticetheorem` identifies the final local proof whose result is returned unchanged by the enclosing binding. Regenerate the spans with the pinned HOL parser using `Miz3_source_spans.write` on the original files listed in the table. [Supplemental parser spans](handoff/evidence/retained-call-exact-spans.tsv)
 
+Run the [original-prefix proof reader](handoff/replay_original_prefix_proofs.py) on a sealed prefix archive to recheck its saved Miz3 texts with the archived reader. It verifies the pinned source bytes and original prefix before loading HOL, then compares each complete sequent. For the first four Cross124 checks, use the archive recorded in the [finite-base proof receipts](handoff/evidence/fifteen-cross124-early-finite-base-checks.json).
+
+```sh
+python3 handoff/replay_original_prefix_proofs.py --stock /path/to/built-stock-hol-light \
+  --state "$STATE" --archive "$ARCHIVE" --out cross124-replay
+```
+
+Use `--prepare-only` to write the driver for a HOL session that has already loaded the recorded prerequisites. Load `native-reproduction.ml`, save the transcript to `native.log` in the output directory, and use `--verify-only` to check the resulting receipts.
+
 Checkpoint part `native-142.zip` preserves the Integration timeout retry, including 22 exact automatic recoveries. [Replay evidence](handoff/evidence/integration-original-timeout-recoveries.json)
 
 Checkpoint part `native-139.zip` preserves the arithmetic bootstrap initializers, the Functionspaces existence witnesses, and the original integer automation replay. [Replay evidence](handoff/evidence/bootstrap-and-specification-witnesses.json)
