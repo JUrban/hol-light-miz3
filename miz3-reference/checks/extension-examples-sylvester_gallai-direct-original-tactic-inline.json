@@ -1,0 +1,13 @@
+{
+  "files": {
+    "Examples/sylvester_gallai.ml": "eaf0b11b09bdec69da686a1fca5093603a895ddb83ee2c23ef13f749a743f61d"
+  },
+  "loads": [
+    "Examples/sylvester_gallai.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_source_sha256": "af5aa1b04b7445560db70aeeca22c0b4b143154145edb1d2f6bc743a7dd5a258",
+  "shared_needs_in_order": [
+    "Multivariate/convex.ml"
+  ]
+}

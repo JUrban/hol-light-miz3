@@ -937,7 +937,7 @@ let projective_conic = new_definition
  `projective_conic con <=>
         ?c. homogeneous_conic c /\ con = {p | (homop p) IN c}`;;
 
-let HOMOGENEOUS_CONIC_BRACKET = prove
+let HOMOGENEOUS_CONIC_BRACKET = Miz3_inline.prove
  (`!con x1 x2 x3 x4 x5 x6.
         homogeneous_conic con /\
         x1 IN con /\ x2 IN con /\ x3 IN con /\
@@ -946,11 +946,15 @@ let HOMOGENEOUS_CONIC_BRACKET = prove
             det(vector[x5;x1;x3]) * det(vector[x5;x2;x4]) =
             det(vector[x6;x1;x3]) * det(vector[x6;x2;x4]) *
             det(vector[x5;x1;x4]) * det(vector[x5;x2;x3])`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[homogeneous_conic; EXTENSION] THEN
-  ONCE_REWRITE_TAC[IMP_CONJ] THEN REWRITE_TAC[LEFT_IMP_EXISTS_THM] THEN
-  REPEAT GEN_TAC THEN DISCH_THEN(CONJUNCTS_THEN2 MP_TAC ASSUME_TAC) THEN
-  ASM_REWRITE_TAC[IN_ELIM_THM; DET_3; VECTOR_3] THEN
-  CONV_TAC REAL_RING);;
+  ("@binding:100/pascal.ml:317:4:HOMOGENEOUS_CONIC_BRACKET:0", {miz|!con x1 x2 x3 x4 x5 x6.
+        homogeneous_conic con /\
+        x1 IN con /\ x2 IN con /\ x3 IN con /\
+        x4 IN con /\ x5 IN con /\ x6 IN con
+        ==> det(vector[x6;x1;x4]) * det(vector[x6;x2;x3]) *
+            det(vector[x5;x1;x3]) * det(vector[x5;x2;x4]) =
+            det(vector[x6;x1;x3]) * det(vector[x6;x2;x4]) *
+            det(vector[x5;x1;x4]) * det(vector[x5;x2;x3]) by exec_tactic "REPEAT GEN_TAC THEN REWRITE_TAC[homogeneous_conic; EXTENSION] THEN\n  ONCE_REWRITE_TAC[IMP_CONJ] THEN REWRITE_TAC[LEFT_IMP_EXISTS_THM] THEN\n  REPEAT GEN_TAC THEN DISCH_THEN(CONJUNCTS_THEN2 MP_TAC ASSUME_TAC) THEN\n  ASM_REWRITE_TAC[IN_ELIM_THM; DET_3; VECTOR_3] THEN\n  CONV_TAC REAL_RING";
+|miz}));;
 
 let PROJECTIVE_CONIC_BRACKET = Miz3_inline.prove
  (`!con p1 p2 p3 p4 p5 p6.

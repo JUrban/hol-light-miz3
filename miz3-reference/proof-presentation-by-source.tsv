@@ -43,7 +43,7 @@ file	proofs	with_branch_helper	with_context_helper	branch_helper_occurrences	med
 100/liouville.ml	19	18	16	279	10353	58918
 100/minkowski.ml	4	1	1	96	14159	168730
 100/morley.ml	18	3	2	133	1020	155682
-100/pascal.ml	45	8	1	78	577	265687
+100/pascal.ml	46	8	1	78	577	265687
 100/perfect.ml	16	14	13	199	3490	43009
 100/pick.ml	44	5	5	455	4748	510206
 100/piseries.ml	85	17	17	1123	3518	325872
@@ -170,7 +170,7 @@ Examples/schnirelmann.ml	32	6	4	202	705	188899
 Examples/solovay.ml	19	3	1	44	562	29215
 Examples/sos.ml	1	0	0	0	217	217
 Examples/ste.ml	11	8	4	22	2608	23079
-Examples/sylvester_gallai.ml	3	0	0	0	4790	49815
+Examples/sylvester_gallai.ml	4	0	0	0	4617	49815
 Examples/vitali.ml	1	1	1	77	66877	66877
 Examples/zolotarev.ml	13	3	3	154	1082	64939
 Formal_ineqs/arith/arith_float.hl	184	9	9	334	462	46469
@@ -219,7 +219,7 @@ Geometric_Algebra/geometricalgebra.ml	227	19	17	391	369	154418
 Geometric_Algebra/quaternions.ml	41	1	1	35	180	20156
 IEEE/common.hl	23	14	10	287	2556	44849
 IEEE/fixed.hl	1	0	0	0	117	117
-IEEE/fixed_thms.hl	84	45	43	1079	3272	132797
+IEEE/fixed_thms.hl	84	45	43	1004	1770	87558
 IEEE/float.hl	1	0	0	0	109	109
 IEEE/float_thms.hl	78	44	44	3001	6451	231800
 IEEE/ieee.hl	1	0	0	0	135	135
@@ -312,7 +312,7 @@ Multivariate/geom.ml	104	13	13	252	432	220357
 Multivariate/homology.ml	329	28	28	3614	1685	1188665
 Multivariate/integration.ml	892	142	127	9307	1680	1467470
 Multivariate/lpspaces.ml	59	11	11	501	1626	212690
-Multivariate/measure.ml	767	118	117	12657	2484	867353
+Multivariate/measure.ml	768	118	117	12657	2484	867353
 Multivariate/metric.ml	2464	232	223	12513	1031	2117213
 Multivariate/misc.ml	180	18	16	819	431	214024
 Multivariate/moretop.ml	144	34	34	2745	3724	1153854

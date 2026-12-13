@@ -43,7 +43,7 @@ file	proofs	exporter_recorded	archived_automatic	hand_edited	upstream_miz3	chang
 100/liouville.ml	19	0	0	0	0	0	19	0
 100/minkowski.ml	4	0	4	0	0	0	0	0
 100/morley.ml	18	18	0	0	0	0	0	0
-100/pascal.ml	45	4	41	0	0	0	0	0
+100/pascal.ml	46	5	41	0	0	0	0	0
 100/perfect.ml	16	0	0	0	0	0	16	0
 100/pick.ml	44	8	36	0	0	0	0	0
 100/piseries.ml	85	84	0	1	0	0	0	0
@@ -197,7 +197,7 @@ Examples/schnirelmann.ml	32	0	0	0	0	0	32	0
 Examples/solovay.ml	19	0	18	0	0	0	1	0
 Examples/sos.ml	1	0	0	0	0	0	1	0
 Examples/ste.ml	11	0	0	0	0	0	11	0
-Examples/sylvester_gallai.ml	3	0	0	0	0	0	3	0
+Examples/sylvester_gallai.ml	4	1	0	0	0	0	3	0
 Examples/update_database.ml	0	0	0	0	0	0	0	0
 Examples/vitali.ml	1	0	0	0	0	0	1	0
 Examples/zolotarev.ml	13	0	0	0	0	0	13	0
@@ -292,7 +292,7 @@ Geometric_Algebra/make.ml	0	0	0	0	0	0	0	0
 Geometric_Algebra/quaternions.ml	41	0	0	0	0	0	41	0
 IEEE/common.hl	23	0	0	0	0	0	23	0
 IEEE/fixed.hl	1	0	0	0	0	0	1	0
-IEEE/fixed_thms.hl	84	0	0	0	0	0	84	0
+IEEE/fixed_thms.hl	84	0	81	0	0	0	3	0
 IEEE/float.hl	1	0	0	0	0	0	1	0
 IEEE/float_thms.hl	78	5	0	0	0	0	73	0
 IEEE/ieee.hl	1	0	0	0	0	0	1	0
@@ -414,11 +414,11 @@ Multivariate/flyspeck.ml	293	10	283	0	0	0	0	0
 Multivariate/gamma.ml	100	26	72	0	0	0	2	0
 Multivariate/geom.ml	104	83	0	0	0	0	21	0
 Multivariate/homology.ml	329	7	321	1	0	0	0	0
-Multivariate/integration.ml	892	29	863	0	0	0	0	0
+Multivariate/integration.ml	892	32	860	0	0	0	0	0
 Multivariate/lpspaces.ml	59	49	9	0	0	0	1	0
 Multivariate/make.ml	0	0	0	0	0	0	0	0
 Multivariate/make_complex.ml	0	0	0	0	0	0	0	0
-Multivariate/measure.ml	767	24	743	0	0	0	0	0
+Multivariate/measure.ml	768	25	743	0	0	0	0	0
 Multivariate/metric.ml	2464	397	2034	0	0	0	33	0
 Multivariate/misc.ml	180	1	175	0	0	0	4	0
 Multivariate/moretop.ml	144	4	140	0	0	0	0	0

@@ -1,0 +1,13 @@
+{
+  "files": {
+    "IEEE/fixed_thms.hl": "3663e697239db805e9530c0004130403146951ce560c30d70c59aadf81aaa35c"
+  },
+  "loads": [
+    "IEEE/fixed_thms.hl"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_loading_driver": "IEEE/make.ml",
+  "original_driver_prefix_sha256": "21b9ffa7dceabe16bbd0aae6c9ceffa11a4f712135008ebd8060fa437e02ce88",
+  "original_driver_prefix_bytes": 293,
+  "original_source_sha256": "0afc6d0a52eb4229687148b0186c11f512816058d644636e74d1285c98fb3e5d"
+}

@@ -1015,7 +1015,7 @@ file	original_start	original_end	enclosing_bindings	placement	selectors	original
 100/pascal.ml	10803	10931	COLLINEAR_TRIPLE	checked call	@binding:100/pascal.ml:270:4:COLLINEAR_TRIPLE:0	faef419615777b25656c6bb96b7216f5d262a56c876a7f0766a010447b1f75db
 100/pascal.ml	10959	12305	COLLINEAR_BRACKET	checked call	@binding:100/pascal.ml:274:4:COLLINEAR_BRACKET:0	02916991bfb92adb1a1ab891b6207fc36e3d95481935c5b42a046326031da301
 100/pascal.ml	11043	11283	COLLINEAR_BRACKET/lemma	within a checked replacement	@binding:100/pascal.ml:274:4:COLLINEAR_BRACKET:0	c6ebda54b6b4b616d2cf870863174d85c9e58e878dd19a8244ac36e94b436409
-100/pascal.ml	13022	13707	HOMOGENEOUS_CONIC_BRACKET	original call retained		3f9ae5295557d6e2927caf9e573a8af33b3c59e939a09583d5069263a0107e65
+100/pascal.ml	13022	13707	HOMOGENEOUS_CONIC_BRACKET	checked call	@binding:100/pascal.ml:317:4:HOMOGENEOUS_CONIC_BRACKET:0	3f9ae5295557d6e2927caf9e573a8af33b3c59e939a09583d5069263a0107e65
 100/pascal.ml	13742	14344	PROJECTIVE_CONIC_BRACKET	checked call	@binding:100/pascal.ml:332:4:PROJECTIVE_CONIC_BRACKET:0	402c0ec8217377c58baa27a47b26d11a65cbff13dc5b1c2f99859ec1dc9fb0e3
 100/pascal.ml	14609	17424	PASCAL_DIRECT	checked call	@binding:100/pascal.ml:350:4:PASCAL_DIRECT:0	feb9801a625def384eb9b4b04fec8e74ba2b8ff4e3818925c4a178e6247f7c28
 100/pascal.ml	17842	19222	PASCAL	checked call	@binding:100/pascal.ml:423:4:PASCAL:0	58d1676ed882221f0a9d3fd89fc25758c646d0f0e290e9ea37983841da6d0406
@@ -8691,7 +8691,7 @@ Examples/ste.ml	7080	7222	DEFTRAJ_DEFSEQ	checked call	@binding:Examples/ste.ml:1
 Examples/ste.ml	7492	7647	TRAJECTORY_DEFTRAJ	checked call	@binding:Examples/ste.ml:163:4:TRAJECTORY_DEFTRAJ:0	62f9ea8bfcbf18b57bfeca2eb4287b0246e806b8c2fd2d4a8a085da7fc101d6b
 Examples/ste.ml	8290	8780	DEFTRAJ_MINIMAL	checked call	@binding:Examples/ste.ml:180:4:DEFTRAJ_MINIMAL:0	53e0b59d30161996c55161f0b00487b9d043fcac43ed0e9b224c226da66c22c1
 Examples/ste.ml	9403	9617	STE_THM	checked call	@binding:Examples/ste.ml:204:4:STE_THM:0	e8f8632144f4bf7b82e05b0fd44783a8d251d1c5e0eaf93e788cd68cb2e7674d
-Examples/sylvester_gallai.ml	545	5071	SYLVESTER_GALLAI_LEMMA	original call retained		f50d1c133b9399026f2a5b2869b443385ddc32e225a5d22aa58f342f7f48d0ae
+Examples/sylvester_gallai.ml	545	5071	SYLVESTER_GALLAI_LEMMA	checked call	@binding:Examples/sylvester_gallai.ml:11:4:SYLVESTER_GALLAI_LEMMA:0	f50d1c133b9399026f2a5b2869b443385ddc32e225a5d22aa58f342f7f48d0ae
 Examples/sylvester_gallai.ml	5334	6233	cases_quick	checked call	@binding:Examples/sylvester_gallai.ml:103:4:cases_quick:0	395a13df17362e06142ae46ad00eaee36692e0d4755168c342be7cbb46000963
 Examples/sylvester_gallai.ml	6255	6933	cases_lemma	checked call	@binding:Examples/sylvester_gallai.ml:123:4:cases_lemma:0	7b4dcf0956ac5115660a93175af482949e207e87b3b9d42ba61fe754b602e283
 Examples/sylvester_gallai.ml	7201	12998	SYLVESTER_GALLAI	checked call	@binding:Examples/sylvester_gallai.ml:143:4:SYLVESTER_GALLAI:0	d7b34e6c5dc758d36c9b8741a3fb7c933df624a5f5499344a28073099a87f0c7
@@ -24291,7 +24291,7 @@ Multivariate/measure.ml	221540	222100	LAMBDA_ADD_GALOIS	checked call	@binding:Mu
 Multivariate/measure.ml	222137	230175	HAS_MEASURE_SHEAR_INTERVAL	overlaps a checked replacement	@binding:Multivariate/measure.ml:4616:14:__miz3_local_222488:0|@binding:Multivariate/measure.ml:4630:15:__miz3_local_223146:0	d60e102b88fa71ee781790b168e5f9a117158b1c0c092e9de3343c65a9c68f2c
 Multivariate/measure.ml	222488	223130	HAS_MEASURE_SHEAR_INTERVAL/lemma	checked call	@binding:Multivariate/measure.ml:4616:14:__miz3_local_222488:0	231025ad05234a3252c5785999d3210c53bb349c0284997f1e7ed409d3d3863e
 Multivariate/measure.ml	223146	223539	HAS_MEASURE_SHEAR_INTERVAL/lemma'	checked call	@binding:Multivariate/measure.ml:4630:15:__miz3_local_223146:0	c5a542b80c687047fa497d01393bc0badc3755c5dec86e28c3dc7f3d60a29622
-Multivariate/measure.ml	230210	237828	HAS_MEASURE_LINEAR_IMAGE	original call retained		bdd2d361b2e40f830a8b15ac5338aed65993f1586d161070bc5ec17e1b3d0d60
+Multivariate/measure.ml	230210	237828	HAS_MEASURE_LINEAR_IMAGE	checked call	@binding:Multivariate/measure.ml:4781:4:HAS_MEASURE_LINEAR_IMAGE:0	bdd2d361b2e40f830a8b15ac5338aed65993f1586d161070bc5ec17e1b3d0d60
 Multivariate/measure.ml	237862	238080	MEASURABLE_LINEAR_IMAGE	checked call	@binding:Multivariate/measure.ml:4934:4:MEASURABLE_LINEAR_IMAGE:0	d6050639ce97f06fb66c296b2d71b68ae09e89062db97942421d1c304f9de2d2
 Multivariate/measure.ml	238111	238367	MEASURE_LINEAR_IMAGE	checked call	@binding:Multivariate/measure.ml:4941:4:MEASURE_LINEAR_IMAGE:0	c4f008c41a587c17b435ccc34429b04dd6ba6876eebda6d1eebc81a366f5569d
 Multivariate/measure.ml	238406	238603	HAS_MEASURE_LINEAR_IMAGE_ALT	checked call	@binding:Multivariate/measure.ml:4949:4:HAS_MEASURE_LINEAR_IMAGE_ALT:0	7f78317229d30310f134c83119787737d7e83e3b35142d03e18b2dde24399b94

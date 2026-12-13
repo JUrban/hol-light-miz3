@@ -1,7 +1,7 @@
 file	proofs	typed_symbols	distinct_symbols
-Multivariate/measure.ml	767	288764	288
+Multivariate/measure.ml	768	288764	288
 Multivariate/metric.ml	2464	274455	388
-Multivariate/integration.ml	892	225419	271
+Multivariate/integration.ml	892	194064	248
 Autoformalization/carleson.ml	1800	185795	481
 Library/ringtheory.ml	2062	179016	302
 Multivariate/paths.ml	1064	172588	256
@@ -24,7 +24,6 @@ Autoformalization/fifteen_theorem.ml	963	36869	65
 Geometric_Algebra/geometricalgebra.ml	227	34456	126
 100/polyhedron.ml	53	31024	139
 Multivariate/cauchy.ml	480	26317	151
-IEEE/fixed_thms.hl	84	23956	95
 Rqe/asym.ml	128	23925	78
 Jordan/metric_spaces.ml	213	20119	129
 Divstep/idivstep.ml	45	18890	51
@@ -239,7 +238,7 @@ Examples/bitblast_generic.ml	43	601	33
 Examples/holby.ml	47	598	28
 Autoformalization/three_squares.ml	89	581	54
 Quaternions/qderivative.hl	6	572	18
-100/pascal.ml	45	571	22
+100/pascal.ml	46	571	22
 Tutorial/Tactics_and_tacticals.ml	9	561	12
 Logic/fole.ml	49	538	43
 Mizarlight/duality_holby.ml	17	531	29
@@ -373,7 +372,7 @@ Boyer_Moore/equalities.ml	1	28	4
 EC/wei25519.ml	14	28	9
 trivia.ml	13	27	5
 Logic/birkhoff.ml	40	24	5
-Examples/sylvester_gallai.ml	3	20	3
+Examples/sylvester_gallai.ml	4	20	3
 Quaternions/misc.hl	7	20	3
 Logic/trs.ml	8	18	2
 Formal_ineqs/lib/ssreflect/ssreflect.hl	10	14	4
@@ -391,6 +390,7 @@ Formal_ineqs/lib/ssrbool.hl	113	7	5
 Rqe/lift_qelim.ml	3	7	4
 Functionspaces/utils.ml	3	6	2
 Rqe/rqe_tactics_ext.ml	1	6	2
+IEEE/fixed_thms.hl	84	5	2
 Library/integer.ml	218	5	4
 EC/excluderoots.ml	9	4	3
 Formal_ineqs/arith/arith_num.hl	68	4	3
