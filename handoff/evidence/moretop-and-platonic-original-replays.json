@@ -1,0 +1,69 @@
+{
+  "archives": [
+    "moretop-affine-extension-direct-original-tactic-complete/archives/302c45af11784b8a8a993feb48f06ebe.zip",
+    "100-platonic-direct-original-tactic-complete/archives/73996ef06c37e5e87a6949f4da7e3a2e.zip"
+  ],
+  "checkpoint": "native-237.zip",
+  "files": [
+    {
+      "file": "Multivariate/moretop.ml",
+      "original_replay": {
+        "files": {
+          "Multivariate/moretop.ml": "be1e33d6adff051b1de4745ec362ed7d3c5169840e8aa581b39b8626499d0913"
+        },
+        "loads": [
+          "Multivariate/moretop.ml"
+        ],
+        "original_source_sha256": "a531feef83a1166211ea46842f6f9296351b174ba9d828602a0685fa24e2c023",
+        "shared_needs_in_order": [
+          "Multivariate/realanalysis.ml"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "selected": {
+        "@binding:Multivariate/moretop.ml:2834:4:EXTEND_MAP_AFFINE_TO_SPHERE_COFINITE_GEN:0": {
+          "original_call_range": [
+            144587,
+            176739
+          ],
+          "original_call_sha256": "63b2cebccfd444b55771ca268cf900e3f7b633216497136d9ea218cae948c862",
+          "proof_sha256": "87462215c33a209991e370c60654be9e47e69dcb3e3341327edb540d0b5acb4a",
+          "sequent_sha256": "d596879b21fb6bb181b5dace6a38697545b06082c47e88dd81094326d15ee23f"
+        }
+      },
+      "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+      "whole_original_sequents": 145
+    },
+    {
+      "file": "100/platonic.ml",
+      "original_replay": {
+        "files": {
+          "100/platonic.ml": "06d3be299d1980acb0d0b8adf7298458659d4492f7ce740af1584e0e026a35c6"
+        },
+        "loads": [
+          "100/platonic.ml"
+        ],
+        "original_source_sha256": "ec208c94ef8069c4085479ce575f4954bede5a00de9e75febae14e6e89c41c36",
+        "shared_needs_in_order": [
+          "100/polyhedron.ml",
+          "Multivariate/cross.ml"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "selected": {
+        "@binding:100/platonic.ml:716:4:DODECAHEDRON_FACETS:0": {
+          "original_call_range": [
+            36998,
+            40885
+          ],
+          "original_call_sha256": "9b8ac5b959f0af8ea918e464700d1a113dcdca992bacae405fb34836b79bdc77",
+          "proof_sha256": "133ebc433c391f2a5131023d95f763d8bf46c03c2f4c0d7296d57d5eeba1200b",
+          "sequent_sha256": "1c6c1fd1e04936c3d822b93128761b59b89947eed0f8522f40e5e3e06064b0ba"
+        }
+      },
+      "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+      "whole_original_sequents": 72
+    }
+  ],
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47942"
+}
