@@ -1910,6 +1910,7 @@ Multivariate/homology.ml	@binding:Multivariate/homology.ml:5989:4:HOMEOMORPHIC_M
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:1525:4:BORSUK_ULAM_NOT_NULLHOMOTOPIC_GEN:0	0	50	
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:5324:4:MCM_LEVEL_INTEGRAL_BOUND:0	0	49	
 EC/jacobian.ml	@binding:EC/jacobian.ml:370:4:WEIERSTRASS_OF_JACOBIAN_ADD_UNEXCEPTIONAL:0	0	49	
+Formal_ineqs/verifier/m_verifier.hl	@binding:Formal_ineqs/verifier/m_verifier.hl:181:4:M_verifier.M_RESTRICT_LEFT_LEMMA:0	0	49	
 Multivariate/derivatives.ml	@binding:Multivariate/derivatives.ml:5650:32:CONVEX_ON_DERIVATIVES:0	0	49	
 Multivariate/derivatives.ml	@binding:Multivariate/derivatives.ml:5650:4:CONVEX_ON_DERIVATIVE_SECANT:0	0	49	
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:2826:4:AZIM_SAME_WITHIN_AFF_GE:0	0	49	
@@ -1941,6 +1942,7 @@ Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:4427:4:POLYHEDRON_EMP
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:3313:4:LINEAR_COMPONENTWISE_EXPANSION:0	0	47	
 EC/jacobian.ml	@binding:EC/jacobian.ml:273:4:WEIERSTRASS_OF_JACOBIAN_ADD:0	0	46	
 EC/projective.ml	@binding:EC/projective.ml:280:4:WEIERSTRASS_OF_PROJECTIVE_ADD:0	0	46	
+Formal_ineqs/verifier/m_verifier.hl	@binding:Formal_ineqs/verifier/m_verifier.hl:151:4:M_verifier.M_RESTRICT_RIGHT_LEMMA:0	0	46	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:17015:4:FOUR_LEMMA_MONO:0	0	46	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:4135:4:RING_IDEAL_QUOTIENT_RMUL:0	0	46	
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:6312:4:HOMOTOPIC_NEIGHBOURHOOD_EXTENSION:0	0	46	
@@ -2030,6 +2032,7 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:16001:4:HOMEOMORPHIC_
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:31557:4:BAIRE_UNIFORM_LIMIT:0	0	38	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:10309:4:SEGMENT_SYM:0	0	38	
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:2606:4:COMPACT_IMP_TOTALLY_BOUNDED:0	0	38	
+Formal_ineqs/verifier/m_verifier.hl	@binding:Formal_ineqs/verifier/m_verifier.hl:407:4:M_verifier.GLUE_LEMMA:0	0	37	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:3159:4:GROUP_ISOMORPHISMS:0	0	37	
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:278:4:HOMOTOPIC_ORTHOGONAL_TRANSFORMATIONS_ALT:0	0	37	
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:3305:4:AR_ANR:0	0	37	

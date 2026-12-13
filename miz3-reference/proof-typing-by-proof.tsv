@@ -4820,6 +4820,7 @@ Arithmetic/fol.ml	@binding:Arithmetic/fol.ml:398:4:TERMSUBST_ASSIGN:0	56	13
 Examples/dlo.ml	@binding:Examples/dlo.ml:276:4:PROFORMA_BOTH:0	56	10
 Examples/prover9.ml	@binding:Examples/prover9.ml:570:4:MOORE_PENROSE_PSEUDOINVERSE_UNIQUE:0	56	7
 Examples/pseudoprime.ml	@binding:Examples/pseudoprime.ml:351:4:WEAK_EULER_IMP_FERMAT_PSEUDOPRIME:0	56	13
+Formal_ineqs/verifier/m_verifier.hl	@binding:Formal_ineqs/verifier/m_verifier.hl:181:4:M_verifier.M_RESTRICT_LEFT_LEMMA:0	56	7
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:30910:4:top_closed_unions:0	56	4
 Library/analysis.ml	@binding:Library/analysis.ml:1837:4:PSUM_SUM:0	56	15
 Library/bitmatch.ml	@binding:Library/bitmatch.ml:73:20:NILPAT_pat_set:0	56	16
@@ -4902,6 +4903,7 @@ realax.ml	@binding:realax.ml:125:32:DIST_TRIANGLE:0	54	5
 100/combinations.ml	@binding:100/combinations.ml:17:4:NUMBER_OF_COMBINATIONS_EXPLICIT:0	53	21
 100/stirling.ml	@binding:100/stirling.ml:14:4:ODDEVEN_INDUCT:0	53	3
 Arithmetic/fol.ml	@binding:Arithmetic/fol.ml:512:4:SAFE_FOR_VALMOD:0	53	13
+Formal_ineqs/verifier/m_verifier.hl	@binding:Formal_ineqs/verifier/m_verifier.hl:151:4:M_verifier.M_RESTRICT_RIGHT_LEMMA:0	53	7
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:1430:21:ring_span_INDUCT:0	53	13
 Library/floor.ml	@binding:Library/floor.ml:15:4:REAL_ABS_INTEGER_LEMMA:0	53	6
 Library/multiplicative.ml	@binding:Library/multiplicative.ml:258:4:REAL_MULTIPLICATIVE_CONST:0	53	7
@@ -5239,6 +5241,7 @@ Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:2789:4:Multivariate_taylor.diff2c_domain_sin_compose:0	42	7
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:2796:4:Multivariate_taylor.diff2c_domain_exp_compose:0	42	7
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:3363:4:Multivariate_taylor.diff2_const:0	42	14
+Formal_ineqs/verifier/m_verifier.hl	@binding:Formal_ineqs/verifier/m_verifier.hl:407:4:M_verifier.GLUE_LEMMA:0	42	5
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:59137:4:JORDAN_CURVE_DEFS:0	42	2
 Library/bitsize.ml	@binding:Library/bitsize.ml:110:4:BITSIZE_UNIQUE_EQ:0	42	3
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:1298:4:KRONECKER_SIMPLE_FIELD_EXTENSION:0	42	2
@@ -7877,6 +7880,7 @@ Examples/prog.ml	@binding:Examples/prog.ml:289:4:CORRECT_ASSIGN:0	13	6
 Examples/reduct.ml	@binding:Examples/reduct.ml:159:4:RTC_CR:0	13	5
 Examples/reduct.ml	@binding:Examples/reduct.ml:386:4:JOINABLE_REFL:0	13	5
 Formal_ineqs/arith/more_float.hl	@binding:Formal_ineqs/arith/more_float.hl:358:4:More_float.float_inv2_th:0	13	11
+Formal_ineqs/verifier/m_verifier.hl	@binding:Formal_ineqs/verifier/m_verifier.hl:744:4:M_verifier.M_CELL_CONVEX_PASS_LEMMA:0	13	2
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:1055:4:ADD_LINCOP:0	13	1
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:1061:4:SUB_LINCOP:0	13	1
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:1067:4:SMUL_LINCOP:0	13	1
@@ -8466,6 +8470,7 @@ Formal_ineqs/list/more_list.hl	@binding:Formal_ineqs/list/more_list.hl:27:4:More
 Formal_ineqs/taylor/m_taylor.hl	@binding:Formal_ineqs/taylor/m_taylor.hl:1278:4:M_taylor.M_TAYLOR_PARTIAL_BOUND':0	11	1
 Formal_ineqs/taylor/m_taylor.hl	@binding:Formal_ineqs/taylor/m_taylor.hl:167:4:M_taylor.LENGTH_ZIP:0	11	2
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:1125:4:Multivariate_taylor.partial_const:0	11	2
+Formal_ineqs/verifier/m_verifier.hl	@binding:Formal_ineqs/verifier/m_verifier.hl:678:4:M_verifier.M_CELL_DECREASING_PASS_LEMMA:0	11	3
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:855:4:COP_SMUL_I_ONE:0	11	2
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:19264:4:simple_arc_end_select:0	11	2
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:31159:4:connected_induced2:0	11	2
@@ -8767,6 +8772,7 @@ Examples/dlo.ml	@binding:Examples/dlo.ml:244:4:REAL_LT_EXISTS:0	10	5
 Examples/dlo.ml	@binding:Examples/dlo.ml:249:4:REAL_GT_EXISTS:0	10	5
 Examples/holby.ml	@binding:Examples/holby.ml:730:4:prop_10:0	10	3
 Examples/holby.ml	@binding:Examples/holby.ml:751:4:prop_17:0	10	4
+Formal_ineqs/verifier/m_verifier.hl	@binding:Formal_ineqs/verifier/m_verifier.hl:611:4:M_verifier.M_CELL_INCREASING_PASS_LEMMA:0	10	3
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:2251:4:CFUN_SUM_IMAGE:0	10	4
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1706:0:__miz3_expression_1706_0:0	10	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1865:4:SEQITERATE_NUMSEG_IMAGE:0	10	1
@@ -14769,6 +14775,7 @@ Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:78:4:Multivariate_taylor.frechet_compose:0	2	2
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:704:4:Series.real_sums_image_odd:0	2	2
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:723:4:Series.real_sums_image_even:0	2	2
+Formal_ineqs/verifier/m_verifier.hl	@binding:Formal_ineqs/verifier/m_verifier.hl:601:4:M_verifier.DIFF2_DOMAIN_IMP_CONTINUOUS_ON:0	2	2
 Functionspaces/L2.ml	@binding:Functionspaces/L2.ml:222:4:RINPROD_CNJ:0	2	1
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:1014:4:LINCOP_MUL_RSMUL:0	2	2
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:101:4:FUN_MAP2_THM:0	2	2
@@ -18830,8 +18837,11 @@ Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:617:4:Series.st
 Formal_ineqs/verifier/m_verifier.hl	@binding:Formal_ineqs/verifier/m_verifier.hl:102:4:M_verifier.SUBSET_INTERVAL_IMP:0	1	1
 Formal_ineqs/verifier/m_verifier.hl	@binding:Formal_ineqs/verifier/m_verifier.hl:442:4:M_verifier.M_CELL_PASS_GLUE_LEMMA:0	1	1
 Formal_ineqs/verifier/m_verifier.hl	@binding:Formal_ineqs/verifier/m_verifier.hl:454:4:M_verifier.ITLIST_DISJ_APPEND:0	1	1
+Formal_ineqs/verifier/m_verifier.hl	@binding:Formal_ineqs/verifier/m_verifier.hl:459:4:M_verifier.M_CELL_LIST_PASS_GLUE_LEMMA:0	1	1
+Formal_ineqs/verifier/m_verifier.hl	@binding:Formal_ineqs/verifier/m_verifier.hl:836:4:M_verifier.ITLIST_DISJ_EXISTS:0	1	1
 Formal_ineqs/verifier/m_verifier.hl	@binding:Formal_ineqs/verifier/m_verifier.hl:846:4:M_verifier.M_CELL_LIST_PASS_ALT:0	1	1
 Formal_ineqs/verifier/m_verifier.hl	@binding:Formal_ineqs/verifier/m_verifier.hl:850:4:M_verifier.M_CELL_LIST_PASS_APPEND:0	1	1
+Formal_ineqs/verifier/m_verifier.hl	@binding:Formal_ineqs/verifier/m_verifier.hl:854:4:M_verifier.ONE_POINT_INTERVAL:0	1	1
 Functionspaces/L2.ml	@binding:Functionspaces/L2.ml:61:0:__miz3_local_3352:0	1	1
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:1002:4:LINCOP_ADD:0	1	1
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:1006:4:LINCOP_SMUL:0	1	1
@@ -37587,6 +37597,8 @@ Formal_ineqs/verifier/m_verifier.hl	@binding:Formal_ineqs/verifier/m_verifier.hl
 Formal_ineqs/verifier/m_verifier.hl	@binding:Formal_ineqs/verifier/m_verifier.hl:266:4:M_verifier.M_CELL_PASS_IMP_LIST_PASS1:0	0	0
 Formal_ineqs/verifier/m_verifier.hl	@binding:Formal_ineqs/verifier/m_verifier.hl:269:4:M_verifier.M_CELL_PASS_LEMMA:0	0	0
 Formal_ineqs/verifier/m_verifier.hl	@binding:Formal_ineqs/verifier/m_verifier.hl:276:4:M_verifier.M_CELL_LIST_PASS1_LEMMA:0	0	0
+Formal_ineqs/verifier/m_verifier.hl	@binding:Formal_ineqs/verifier/m_verifier.hl:282:4:M_verifier.M_CELL_PASS_LEMMA':0	0	0
+Formal_ineqs/verifier/m_verifier.hl	@binding:Formal_ineqs/verifier/m_verifier.hl:283:4:M_verifier.M_CELL_LIST_PASS1_LEMMA':0	0	0
 Formal_ineqs/verifier/m_verifier.hl	@binding:Formal_ineqs/verifier/m_verifier.hl:496:4:M_verifier.CELL_LIST_PASS_ACC_INTRO:0	0	0
 Formal_ineqs/verifier/m_verifier.hl	@binding:Formal_ineqs/verifier/m_verifier.hl:499:4:M_verifier.CELL_LIST_PASS_ACC_ELIM:0	0	0
 Formal_ineqs/verifier/m_verifier.hl	@binding:Formal_ineqs/verifier/m_verifier.hl:501:4:M_verifier.CELL_LIST_PASS_ACC_REV:0	0	0
