@@ -43,12 +43,12 @@ The original parser identifies `Multivariate/make.ml` and `Multivariate/make_com
 
 When extending an edition, keep its audited file evidence ledger beside the source and corpus ZIPs. The next ledger checks the original file and call digests and keeps exact parser positions whose proof or attempt is still in the corpus.
 
-Run the edition audit with the companion file evidence ledger to check the published links from retained calls to the archived proof, compiler, or original loader records. The audit reads the pinned Git tree and the two downloaded archives. Add `--state` with the restored checkpoint directory to check the saved replay commands and runtime files as well.
+Run the edition audit with the companion file evidence ledger to check the published links from retained calls to the archived proof, compiler, or original loader records. Download the source, checked corpus, and ledger from the same edition linked in the [migration report](handoff/REPORT.md). The strict audit checks the complete original sequent inventory and context evidence for all 677 files. Add `--state` with the restored checkpoint directory to check the saved replay commands and runtime files as well.
 
 ```sh
 python3 handoff/audit_edition.py --stock /path/to/stock-hol-light \
   --source hol-light-miz3-source-release.zip --corpus hol-light-miz3-checked-corpus.zip \
-  --ledger hol-light-miz3-file-evidence-47658.jsonl.gz
+  --ledger /path/to/hol-light-miz3-file-evidence-EDITION.jsonl.gz --require-original-inventories
 ```
 
 Pass the supplemental parser spans to `--evidence-spans` when producing the file ledger. They link exact original calls in Divstep, Paths, Convex, Topology, and Apéry to existing original-sequent receipts and archived attempts. The Divstep row for `latticetheorem` identifies the final local proof whose result is returned unchanged by the enclosing binding. Regenerate the spans with the pinned HOL parser using `Miz3_source_spans.write` on the original files listed in the table. [Supplemental parser spans](handoff/evidence/retained-call-exact-spans.tsv)
