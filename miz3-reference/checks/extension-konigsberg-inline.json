@@ -1,0 +1,10 @@
+{
+  "files": {
+    "100/konigsberg.ml": "d708e1ad529bcff493f2e0099b71f35d1ffd9f2e19969ed1c6ade143a4926bfa"
+  },
+  "loads": [
+    "100/konigsberg.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_source_sha256": "8c49c5b56bc64d601fa81fe7a065d4df77fe125d85e70638c4e950aab4a08711"
+}

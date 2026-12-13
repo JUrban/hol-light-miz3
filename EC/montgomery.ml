@@ -2814,46 +2814,16 @@ proof
             ~(x1 = x2))) [sufficient] by (REWRITE_TAC [montgomery_curve; montgomery_neg; option_INJ; PAIR_EQ] THEN FIELD_TAC);
 qed by REWRITE_TAC [montgomery_nonsingular], sufficient;
 |miz})) in
-  REWRITE_TAC[FIELD_CHAR_NOT2] THEN
-  REWRITE_TAC[IMP_CONJ; RIGHT_FORALL_IMP_THM] THEN
-  X_GEN_TAC `f:A ring` THEN REPEAT DISCH_TAC THEN
-  MAP_EVERY X_GEN_TAC [`a:A`; `b:A`] THEN REPEAT DISCH_TAC THEN
-  REWRITE_TAC[IMP_IMP; GSYM CONJ_ASSOC; RIGHT_IMP_FORALL_THM] THEN
-  MATCH_MP_TAC ASSOCIATIVITY_LEMMA THEN
-  MAP_EVERY EXISTS_TAC [`montgomery_neg(f,a:A,b)`; `NONE:(A#A)option`] THEN
-  REWRITE_TAC[FORALL_OPTION_THM; FORALL_PAIR_THM] THEN
-  REWRITE_TAC(CONJUNCT1 montgomery_curve :: CONJUNCT1 montgomery_neg ::
-              fst(chop_list 2 (CONJUNCTS montgomery_add))) THEN
-  REWRITE_TAC[CONJ_ASSOC] THEN CONJ_TAC THEN REWRITE_TAC[GSYM CONJ_ASSOC] THENL
-   [REPEAT CONJ_TAC THEN
-    MAP_EVERY X_GEN_TAC [`x1:A`; `y1:A`] THEN REPEAT CONJ_TAC THEN
-    TRY(MAP_EVERY X_GEN_TAC [`x2:A`; `y2:A`]) THEN REPEAT CONJ_TAC THEN
-    TRY(MAP_EVERY X_GEN_TAC [`x3:A`; `y3:A`]) THEN REPEAT CONJ_TAC;
-    MAP_EVERY X_GEN_TAC [`x1:A`; `y1:A`; `x2:A`; `y2:A`; `x3:A`; `y3:A`] THEN
-    ASM_SIMP_TAC[assoclemma; DE_MORGAN_THM] THEN
-    REWRITE_TAC[option_DISTINCT] THEN
-    REPEAT GEN_TAC THEN REWRITE_TAC[montgomery_curve] THEN
-    STRIP_TAC THEN STRIP_TAC THEN
-    ASM_REWRITE_TAC[montgomery_add]] THEN
-  REWRITE_TAC[montgomery_curve; montgomery_add; montgomery_neg] THEN
-  REPEAT(GEN_TAC ORELSE CONJ_TAC) THEN
-  REPEAT(COND_CASES_TAC THEN ASM_REWRITE_TAC[]) THEN
-  REPEAT LET_TAC THEN
-  REWRITE_TAC[option_DISTINCT; option_INJ; PAIR_EQ] THEN
-  REPEAT STRIP_TAC THEN
-  REWRITE_TAC[montgomery_curve; montgomery_add; montgomery_neg] THEN
-  REPEAT(GEN_TAC ORELSE CONJ_TAC) THEN
-  REPEAT(COND_CASES_TAC THEN ASM_REWRITE_TAC[]) THEN
-  REPEAT LET_TAC THEN
-  REWRITE_TAC[option_DISTINCT; option_INJ; PAIR_EQ] THEN
-  REPEAT STRIP_TAC THEN
-  REPEAT(FIRST_X_ASSUM(CONJUNCTS_THEN ASSUME_TAC)) THEN
-  REPEAT(FIRST_X_ASSUM(SUBST_ALL_TAC o SYM o check
-    (fun th -> is_eq(concl th) && is_var(lhand(concl th)) &&
-               is_var(rand(concl th))))) THEN
-  TRY RING_CARRIER_TAC THEN
-  RULE_ASSUM_TAC(REWRITE_RULE[montgomery_nonsingular]) THEN FIELD_TAC THEN
-  NOT_RING_CHAR_DIVIDES_TAC);;
+  (Miz3_inline.tactic ("@binding:EC/montgomery.ml:257:4:MONTGOMERY_ADD_ASSOC:0", {miz|!f a (b:A) p q r.
+        field f /\ ~(ring_char f = 2) /\
+        montgomery_nonsingular(f,a,b) /\
+        a IN ring_carrier f /\ b IN ring_carrier f /\
+        montgomery_curve(f,a,b) p /\
+        montgomery_curve(f,a,b) q /\
+        montgomery_curve(f,a,b) r
+        ==> montgomery_add (f,a,b) p (montgomery_add (f,a,b) q r) =
+            montgomery_add (f,a,b) (montgomery_add (f,a,b) p q) r by exec_tactic "let assoclemma = (Miz3_import_facts.get \"@binding:EC/montgomery.ml:267:19:__miz3_local_12189:0\") in\n  REWRITE_TAC[FIELD_CHAR_NOT2] THEN\n  REWRITE_TAC[IMP_CONJ; RIGHT_FORALL_IMP_THM] THEN\n  X_GEN_TAC `f:A ring` THEN REPEAT DISCH_TAC THEN\n  MAP_EVERY X_GEN_TAC [`a:A`; `b:A`] THEN REPEAT DISCH_TAC THEN\n  REWRITE_TAC[IMP_IMP; GSYM CONJ_ASSOC; RIGHT_IMP_FORALL_THM] THEN\n  MATCH_MP_TAC ASSOCIATIVITY_LEMMA THEN\n  MAP_EVERY EXISTS_TAC [`montgomery_neg(f,a:A,b)`; `NONE:(A#A)option`] THEN\n  REWRITE_TAC[FORALL_OPTION_THM; FORALL_PAIR_THM] THEN\n  REWRITE_TAC(CONJUNCT1 montgomery_curve :: CONJUNCT1 montgomery_neg ::\n              fst(chop_list 2 (CONJUNCTS montgomery_add))) THEN\n  REWRITE_TAC[CONJ_ASSOC] THEN CONJ_TAC THEN REWRITE_TAC[GSYM CONJ_ASSOC] THENL\n   [REPEAT CONJ_TAC THEN\n    MAP_EVERY X_GEN_TAC [`x1:A`; `y1:A`] THEN REPEAT CONJ_TAC THEN\n    TRY(MAP_EVERY X_GEN_TAC [`x2:A`; `y2:A`]) THEN REPEAT CONJ_TAC THEN\n    TRY(MAP_EVERY X_GEN_TAC [`x3:A`; `y3:A`]) THEN REPEAT CONJ_TAC;\n    MAP_EVERY X_GEN_TAC [`x1:A`; `y1:A`; `x2:A`; `y2:A`; `x3:A`; `y3:A`] THEN\n    ASM_SIMP_TAC[assoclemma; DE_MORGAN_THM] THEN\n    REWRITE_TAC[option_DISTINCT] THEN\n    REPEAT GEN_TAC THEN REWRITE_TAC[montgomery_curve] THEN\n    STRIP_TAC THEN STRIP_TAC THEN\n    ASM_REWRITE_TAC[montgomery_add]] THEN\n  REWRITE_TAC[montgomery_curve; montgomery_add; montgomery_neg] THEN\n  REPEAT(GEN_TAC ORELSE CONJ_TAC) THEN\n  REPEAT(COND_CASES_TAC THEN ASM_REWRITE_TAC[]) THEN\n  REPEAT LET_TAC THEN\n  REWRITE_TAC[option_DISTINCT; option_INJ; PAIR_EQ] THEN\n  REPEAT STRIP_TAC THEN\n  REWRITE_TAC[montgomery_curve; montgomery_add; montgomery_neg] THEN\n  REPEAT(GEN_TAC ORELSE CONJ_TAC) THEN\n  REPEAT(COND_CASES_TAC THEN ASM_REWRITE_TAC[]) THEN\n  REPEAT LET_TAC THEN\n  REWRITE_TAC[option_DISTINCT; option_INJ; PAIR_EQ] THEN\n  REPEAT STRIP_TAC THEN\n  REPEAT(FIRST_X_ASSUM(CONJUNCTS_THEN ASSUME_TAC)) THEN\n  REPEAT(FIRST_X_ASSUM(SUBST_ALL_TAC o SYM o check\n    (fun th -> is_eq(concl th) && is_var(lhand(concl th)) &&\n               is_var(rand(concl th))))) THEN\n  TRY RING_CARRIER_TAC THEN\n  RULE_ASSUM_TAC(REWRITE_RULE[montgomery_nonsingular]) THEN FIELD_TAC THEN\n  NOT_RING_CHAR_DIVIDES_TAC";
+|miz})));;
 
 let MONTGOMERY_GROUP = Miz3_inline.prove
  (`!f a (b:A).

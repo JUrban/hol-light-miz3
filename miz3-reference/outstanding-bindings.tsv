@@ -53,32 +53,12 @@ selector	producer	independent_checker	run	detail
 @binding:Divstep/hull_light.ml:9438:0:__miz3_local_571223:0	timeout		runs/divstep-original-exact-local-call-offsets/6a146200e8292565d1d7/	420s
 @binding:Divstep/hull_light.ml:9438:0:__miz3_local_571223:0	timeout		runs/divstep-retained-proofs-original-driver/fe152e95b91445d84b6b/	420s
 @binding:Divstep/hull_light.ml:9533:4:theorem5:0	timeout		runs/repair-wave-156-Divstep-source-inventory/1353cab8906da1dc7213/	400s
-@binding:EC/edwards25519.ml:109:4:FINITE_GROUP_CARRIER_EDWARDS25519:0	checked	errors=1,0,0	runs/ec-25519-original-ordered-driver-from-saved-prefix/d1e42f2438f81f446b8a/	readable-direct
-@binding:EC/edwards25519.ml:109:4:FINITE_GROUP_CARRIER_EDWARDS25519:0	checked	errors=2,0,0	runs/elliptic-curve-driver/031e4564f7ab73086eb0/	readable-structured
 @binding:EC/edwards25519.ml:120:4:GROUP_ELEMENT_ORDER_EDWARDS25519_E25519:0	timeout		runs/ec-25519-original-ordered-driver-from-saved-prefix/d1e42f2438f81f446b8a/	560s
 @binding:EC/edwards25519.ml:120:4:GROUP_ELEMENT_ORDER_EDWARDS25519_E25519:0	timeout		runs/elliptic-curve-driver/031e4564f7ab73086eb0/	500s
-@binding:EC/edwards25519.ml:133:4:GROUP_ELEMENT_ORDER_EDWARDS25519_EE25519:0	checked	errors=1,0,0	runs/ec-25519-original-ordered-driver-from-saved-prefix/d1e42f2438f81f446b8a/	readable-direct
-@binding:EC/edwards25519.ml:133:4:GROUP_ELEMENT_ORDER_EDWARDS25519_EE25519:0	checked	errors=9,0,0	runs/elliptic-curve-driver/031e4564f7ab73086eb0/	readable-structured
-@binding:EC/edwards25519.ml:170:4:SIZE_EDWARDS25519_GROUP:0	checked	errors=1,0,0	runs/ec-25519-original-ordered-driver-from-saved-prefix/d1e42f2438f81f446b8a/	readable-direct
-@binding:EC/edwards25519.ml:170:4:SIZE_EDWARDS25519_GROUP:0	checked	errors=4,0,0	runs/elliptic-curve-driver/031e4564f7ab73086eb0/	readable-structured
-@binding:EC/edwards25519.ml:38:4:P_25519:0	checked	errors=1,0,0	runs/ec-25519-original-ordered-driver-from-saved-prefix/d1e42f2438f81f446b8a/	readable-direct
-@binding:EC/edwards25519.ml:38:4:P_25519:0	checked	errors=1,0,0	runs/elliptic-curve-driver/031e4564f7ab73086eb0/	readable-structured
-@binding:EC/edwards25519.ml:42:4:N_25519:0	checked	errors=1,0,0	runs/ec-25519-original-ordered-driver-from-saved-prefix/d1e42f2438f81f446b8a/	readable-direct
-@binding:EC/edwards25519.ml:42:4:N_25519:0	checked	errors=1,0,0	runs/elliptic-curve-driver/031e4564f7ab73086eb0/	readable-structured
-@binding:EC/edwards25519.ml:46:4:PRIME_P25519:0	checked	errors=1,0,0	runs/ec-25519-original-ordered-driver-from-saved-prefix/d1e42f2438f81f446b8a/	readable-direct
-@binding:EC/edwards25519.ml:46:4:PRIME_P25519:0	checked	errors=1,0,0	runs/elliptic-curve-driver/031e4564f7ab73086eb0/	readable-structured
-@binding:EC/edwards25519.ml:59:4:PRIME_N25519:0	checked	errors=1,0,0	runs/ec-25519-original-ordered-driver-from-saved-prefix/d1e42f2438f81f446b8a/	readable-direct
-@binding:EC/edwards25519.ml:59:4:PRIME_N25519:0	checked	errors=1,0,0	runs/elliptic-curve-driver/031e4564f7ab73086eb0/	readable-structured
-@binding:EC/edwards25519.ml:81:4:EDWARDS_NONSINGULAR_25519:0	checked	errors=1,0,0	runs/ec-25519-original-ordered-driver-from-saved-prefix/d1e42f2438f81f446b8a/	readable-direct
-@binding:EC/edwards25519.ml:81:4:EDWARDS_NONSINGULAR_25519:0	checked	errors=2,0,0	runs/elliptic-curve-driver/031e4564f7ab73086eb0/	
-@binding:EC/edwards25519.ml:92:4:EDWARDS25519_GROUP:0	checked	errors=1,0,0	runs/ec-25519-original-ordered-driver-from-saved-prefix/d1e42f2438f81f446b8a/	readable-direct
-@binding:EC/edwards25519.ml:92:4:EDWARDS25519_GROUP:0	checked	errors=2,0,0	runs/elliptic-curve-driver/031e4564f7ab73086eb0/	readable-structured
 @binding:EC/edwards448.ml:140:4:GROUP_ELEMENT_ORDER_EDWARDS448_E448:0	candidate	inference time-out	runs/edwards448-group-order-reader-timeout/edwards448-order-witness-timeout/	Miz3 timed out in the ECGROUP_POW_CONV order-witness step with a 900-second inference limit
 @binding:EC/edwards448.ml:140:4:GROUP_ELEMENT_ORDER_EDWARDS448_E448:0	timeout		runs/elliptic-curve-driver/031e4564f7ab73086eb0/	500s
 @binding:EC/edwards448.ml:153:4:GROUP_ELEMENT_ORDER_EDWARDS448_F448:0	timeout		runs/elliptic-curve-driver/031e4564f7ab73086eb0/	500s
 @binding:EC/edwards448.ml:166:4:GROUP_ELEMENT_ORDER_EDWARDS448_H448:0	timeout		runs/elliptic-curve-driver/031e4564f7ab73086eb0/	500s
-@binding:EC/montgomery.ml:257:4:MONTGOMERY_ADD_ASSOC:0	timeout		runs/ec-structural-driver-prefix/3418b702d3329fbfa483/	240s
-@binding:EC/montgomery.ml:257:4:MONTGOMERY_ADD_ASSOC:0	timeout		runs/elliptic-curve-driver/031e4564f7ab73086eb0/	500s
 @binding:EC/nistp384.ml:116:4:NO_ROOTS_P384:0	timeout		runs/elliptic-curve-driver/031e4564f7ab73086eb0/	500s
 @binding:EC/nistp384.ml:124:4:GROUP_ELEMENT_ORDER_G384:0	timeout		runs/elliptic-curve-driver/031e4564f7ab73086eb0/	500s
 @binding:EC/nistp521.ml:114:4:NO_ROOTS_P521:0	timeout		runs/elliptic-curve-driver/031e4564f7ab73086eb0/	500s

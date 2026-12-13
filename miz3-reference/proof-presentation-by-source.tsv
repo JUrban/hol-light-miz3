@@ -4,7 +4,7 @@ file	proofs	with_branch_helper	with_context_helper	branch_helper_occurrences	med
 100/ballot.ml	24	17	10	190	1412	136583
 100/bernoulli.ml	34	3	2	37	1533	22441
 100/bertrand.ml	87	17	17	846	1209	90286
-100/birthday.ml	9	9	7	143	3600	116516
+100/birthday.ml	9	2	2	101	1532	36026
 100/buffon.ml	32	10	10	805	1635	1342778
 100/cantor.ml	10	9	4	37	1096	3757
 100/cayley_hamilton.ml	16	2	2	54	2921	40057
@@ -36,7 +36,7 @@ file	proofs	with_branch_helper	with_context_helper	branch_helper_occurrences	med
 100/independence.ml	40	6	4	97	454	38248
 100/isoperimetric.ml	12	1	1	54	7079	244023
 100/isosceles.ml	9	0	0	0	2136	11708
-100/konigsberg.ml	8	7	4	95	2785	97093
+100/konigsberg.ml	8	2	2	55	605	35376
 100/lagrange.ml	2	2	1	183	1664	217180
 100/leibniz.ml	10	2	2	115	2059	168401
 100/lhopital.ml	3	3	3	123	92714	109041
@@ -102,7 +102,7 @@ EC/computegroup.ml	2	0	0	0	167	188
 EC/curve25519.ml	16	1	0	4	325	4515
 EC/edmont.ml	16	5	5	246	3844	1541615
 EC/edwards.ml	22	1	1	44	2458	102806
-EC/edwards25519.ml	5	0	0	0	107	449
+EC/edwards25519.ml	14	0	0	0	430	5304
 EC/edwards448.ml	20	3	2	98	500	65399
 EC/excluderoots.ml	9	0	0	0	225	6065
 EC/exprojective.ml	17	3	3	40	3144	57585
@@ -112,7 +112,7 @@ EC/formulary_projective.ml	5	2	2	18	6254	28492
 EC/formulary_xzprojective.ml	2	1	1	27	7078	79372
 EC/jacobian.ml	25	3	3	124	1419	262428
 EC/misc.ml	9	2	2	43	2296	38321
-EC/montgomery.ml	16	3	3	46	2195	37022
+EC/montgomery.ml	17	3	3	46	2523	37022
 EC/montwe.ml	12	2	2	35	4099	79489
 EC/nistp192.ml	15	1	0	4	385	14843
 EC/nistp224.ml	15	1	0	4	385	15715

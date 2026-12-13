@@ -10,8 +10,8 @@ RichterHilbertAxiomGeometry/from_topology.ml	1281	105421	228
 IEEE/float_thms.hl	78	89892	120
 Multivariate/realanalysis.ml	1353	89518	248
 Jordan/jordan_curve_theorem.ml	1028	82990	187
-Multivariate/topology.ml	2450	81333	288
 Library/fieldtheory.ml	344	76390	187
+Multivariate/topology.ml	2450	71691	285
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	447	68360	183
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	449	64668	149
 Library/grouptheory.ml	1207	58427	194
@@ -63,7 +63,6 @@ Arithmetic/definability.ml	35	9496	81
 Unity/mk_ensures.ml	36	9085	38
 realax.ml	186	9017	65
 Library/card.ml	286	8969	59
-100/birthday.ml	9	8866	57
 Library/jacobi.ml	57	8769	84
 100/ceva.ml	7	8590	43
 Formal_ineqs/arith/arith_float.hl	184	8587	50
@@ -88,7 +87,6 @@ Functionspaces/cfunspace.ml	412	6095	112
 Multivariate/geom.ml	104	5952	134
 RichterHilbertAxiomGeometry/Topology.ml	407	5952	65
 Jordan/misc_defs_and_lemmas.ml	86	5728	88
-100/konigsberg.ml	8	5563	48
 Examples/zolotarev.ml	13	5549	45
 Multivariate/misc.ml	180	5418	61
 Multivariate/clifford.ml	96	5391	80
@@ -322,10 +320,11 @@ Formal_ineqs/trig/exp_eval.hl	9	154	9
 calc_int.ml	24	152	15
 Examples/solovay.ml	19	147	20
 IEEE/ieee_thms.hl	32	132	22
-EC/montgomery.ml	16	124	4
+EC/montgomery.ml	17	125	5
 Formal_ineqs/arith/more_float.hl	30	124	19
 Tutorial/Changing_proof_style.ml	1	121	4
 Library/rstc.ml	119	119	4
+100/birthday.ml	9	116	6
 UnitTests/basic_tests.ml	9	114	12
 Library/rabin_test.ml	17	110	13
 Examples/hol88.ml	81	108	14
@@ -337,6 +336,7 @@ Logic/fol_prop.ml	16	91	9
 Boyer_Moore/environment.ml	1	90	5
 Examples/bdd_examples.ml	3	90	12
 Tutorial/Recursive_definitions.ml	5	84	4
+100/konigsberg.ml	8	81	5
 Minisat/sat_script.ml	12	72	6
 IsabelleLight/make.ml	6	69	5
 Logic/herbrand.ml	13	68	16
@@ -438,7 +438,7 @@ Cadical/test.ml	0	0	0
 Complex/complex_real.ml	0	0	0
 Complex/make.ml	0	0	0
 Divstep/make.ml	0	0	0
-EC/edwards25519.ml	5	0	0
+EC/edwards25519.ml	14	0	0
 EC/make.ml	0	0	0
 EC/nistp384.ml	13	0	0
 EC/nistp521.ml	13	0	0

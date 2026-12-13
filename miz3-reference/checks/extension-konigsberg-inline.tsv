@@ -1,0 +1,8 @@
+@binding:100/konigsberg.ml:24:4:TERMINI_IN_VERTICES:0	checked
+@binding:100/konigsberg.ml:43:4:DELETE_EDGE_CLAUSES:0	checked
+@binding:100/konigsberg.ml:49:4:GRAPH_DELETE_EDGE:0	checked
+@binding:100/konigsberg.ml:74:4:DEGREE_DELETE_EDGE:0	checked
+@binding:100/konigsberg.ml:127:4:EULERIAN_FINITE:0	checked
+@binding:100/konigsberg.ml:136:4:EULERIAN_ODD_LEMMA:0	checked
+@binding:100/konigsberg.ml:174:4:EULERIAN_ODD:0	checked
+@binding:100/konigsberg.ml:187:4:KOENIGSBERG:0	checked

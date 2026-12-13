@@ -1,0 +1,9 @@
+@binding:100/birthday.ml:21:4:FUNSPACE_EMPTY:0	checked
+@binding:100/birthday.ml:26:4:HAS_SIZE_FUNSPACE:0	checked
+@binding:100/birthday.ml:75:4:FACT_DIVIDES:0	checked
+@binding:100/birthday.ml:83:4:FACT_DIV_MULT:0	checked
+@binding:100/birthday.ml:90:4:HAS_SIZE_FUNSPACE_INJECTIVE:0	checked
+@binding:100/birthday.ml:167:4:HAS_SIZE_DIFF:0	checked
+@binding:100/birthday.ml:181:4:BIRTHDAY_THM:0	checked
+@binding:100/birthday.ml:205:4:FACT_DIV_SIMP:0	checked
+@binding:100/birthday.ml:218:4:BIRTHDAY_THM_EXPLICIT:0	checked

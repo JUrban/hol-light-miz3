@@ -1,0 +1,23 @@
+{
+  "files": {
+    "thecops.ml": "f36d9c534cde50d315b37d640403dbeca63012eade30ec72843204ffaa67bf5b"
+  },
+  "loads": [
+    "thecops.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_bootstrap": {
+    "original_hol_prefix_sha256": "467f0efbaec3deda682838d2ac74ee69b21d690fde0c3e2c7db3c757483a30ff",
+    "saved_hol_lib_prefix_sha256": "1ff1567bfb32b20a2feb22208f22e59fc5cbe69cda03b026eb9acc443329f326",
+    "original_hol_lib_prefix_sha256": "7f25cf1ce73951c50ccef2a1975a62a757a6172b15baca89e6f0944914640200",
+    "following_original_loads": [
+      "canon.ml",
+      "meson.ml",
+      "firstorder.ml",
+      "metis.ml"
+    ],
+    "original_target_sha256": "663e27e3fecaa4993b37a505eeb20bde20627d5dab13155db51373ff80e78a3a",
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+  },
+  "original_source_sha256": "663e27e3fecaa4993b37a505eeb20bde20627d5dab13155db51373ff80e78a3a"
+}

@@ -1,0 +1,18 @@
+{
+  "files": {
+    "EC/montgomery.ml": "915263d4b9d8708f1f540e275e8561a8ea9848516ee8fb6368065620e580d122"
+  },
+  "loads": [
+    "EC/montgomery.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_source_sha256": "d282aefbd7ddd6ebad65a14bad16117ecacf54ff3456987b3177a84725e44844",
+  "original_loading_driver": "EC/make.ml",
+  "original_driver_prefix_sha256": "3a82448c1891ac3f33e713814da2185e296acd12d563e8f8e395cb18dd479fc0",
+  "shared_needs_in_order": [
+    "Library/pocklington.ml",
+    "Library/primitive.ml",
+    "Library/grouptheory.ml",
+    "Library/ringtheory.ml"
+  ]
+}

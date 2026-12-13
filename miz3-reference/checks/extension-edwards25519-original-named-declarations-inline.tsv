@@ -1,0 +1,14 @@
+@binding:EC/edwards25519.ml:38:4:P_25519:0	checked
+@binding:EC/edwards25519.ml:42:4:N_25519:0	checked
+@binding:EC/edwards25519.ml:46:4:PRIME_P25519:0	checked
+@binding:EC/edwards25519.ml:59:4:PRIME_N25519:0	checked
+@binding:EC/edwards25519.ml:81:4:EDWARDS_NONSINGULAR_25519:0	checked
+@binding:EC/edwards25519.ml:92:4:EDWARDS25519_GROUP:0	checked
+@binding:EC/edwards25519.ml:109:4:FINITE_GROUP_CARRIER_EDWARDS25519:0	checked
+@binding:EC/edwards25519.ml:116:4:GENERATOR_IN_GROUP_CARRIER_EDWARDS25519:0	checked
+@binding:EC/edwards25519.ml:129:4:FULLGENERATOR_IN_GROUP_CARRIER_EDWARDS25519:0	checked
+@binding:EC/edwards25519.ml:133:4:GROUP_ELEMENT_ORDER_EDWARDS25519_EE25519:0	checked
+@binding:EC/edwards25519.ml:170:4:SIZE_EDWARDS25519_GROUP:0	checked
+@binding:EC/edwards25519.ml:196:4:GENERATED_EDWARDS25519_GROUP:0	checked
+@binding:EC/edwards25519.ml:204:4:CYCLIC_EDWARDS25519_GROUP:0	checked
+@binding:EC/edwards25519.ml:208:4:ABELIAN_EDWARDS25519_GROUP:0	checked
