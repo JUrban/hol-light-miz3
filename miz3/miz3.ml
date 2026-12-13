@@ -1782,13 +1782,17 @@ let miz3_definition_name th =
   fst(dest_const head);;
 
 (* A source theorem transformation can open hypotheses after its inner proof.
-   Reclose exactly the antecedents of the recorded goal. SUBGOAL_THEN later
-   discharges the temporary assumption representing the proved intermediate. *)
+   Close the transformed hypotheses before aligning invented types. Preserve
+   the recorded antecedent order when it differs from DISCH_ALL. *)
 let MIZ3_HOL_POST_RULE count transform th ((_,w) as g) =
+  let transformed = transform th in
   let rec close n goal =
-    if n = 0 then transform th else
+    if n = 0 then transformed else
     let p,q = dest_imp goal in DISCH p (close (n - 1) q) in
-  MIZ3_HOL_RULE (close count w) g;;
+  if List.length (hyp transformed) = count then
+    try MIZ3_HOL_RULE (DISCH_ALL transformed) g
+    with Failure _ -> MIZ3_HOL_RULE (close count w) g
+  else MIZ3_HOL_RULE (close count w) g;;
 
 let MIZ3_HOL_DEFINITION name g =
   tryfind (fun th ->

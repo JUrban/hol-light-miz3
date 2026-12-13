@@ -596,6 +596,11 @@ let test_miz3_hol_import () =
   let u = dyn "?101" and v = dyn "?202" in
   exact "reconstructed rule with a fresh invented type" (REFL v)
     (prove(mk_eq(v,v),MIZ3_HOL_RULE (REFL u)));
+  let given = mk_eq(u,u) and expected = mk_eq(v,v) in
+  let intermediate = DISCH given (ASSUME given) in
+  let reported = DISCH expected (ASSUME expected) in
+  exact "post-rule closes a hypothesis with a fresh invented type" reported
+    (prove(concl reported,MIZ3_HOL_POST_RULE 1 UNDISCH intermediate));
   let named = dyn "A" in
   if can (miz3_invented_inst (mk_eq(named,named))) (mk_eq(v,v)) then
     failwith "renamed an explicitly named type variable";
