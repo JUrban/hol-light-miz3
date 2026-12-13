@@ -178,6 +178,7 @@ Examples/bondy.ml	1	1605	39
 Ntrie/ntrie.ml	13	1548	24
 100/fourier.ml	158	1526	69
 GL/decid.ml	9	1513	20
+Formal_ineqs/trig/exp_log.hl	16	1484	45
 Examples/cong.ml	20	1470	24
 Multivariate/gamma.ml	100	1435	92
 int.ml	501	1421	45
@@ -372,7 +373,6 @@ EC/formulary_xzprojective.ml	2	29	3
 Boyer_Moore/equalities.ml	1	28	4
 EC/wei25519.ml	14	28	9
 trivia.ml	13	27	5
-Formal_ineqs/trig/exp_log.hl	10	24	15
 Logic/birkhoff.ml	40	24	5
 Examples/sylvester_gallai.ml	3	20	3
 Quaternions/misc.hl	7	20	3

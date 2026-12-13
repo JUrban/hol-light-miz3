@@ -1,0 +1,16 @@
+{
+  "files": {
+    "Formal_ineqs/trig/exp_log.hl": "b00c1158f5d2a36eff4465e489744a22a4603251253d9bf64c16bf5c2a734810"
+  },
+  "loads": [
+    "Formal_ineqs/make.ml",
+    "Formal_ineqs/examples.hl",
+    "Formal_ineqs/examples_poly.hl",
+    "Formal_ineqs/examples_flyspeck.hl"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_source_sha256": "9380092770416c2aea2dc0e1623cab05f54a07cdd94396f6016174de23171e23",
+  "shared_needs_in_order": [
+    "Multivariate/realanalysis.ml"
+  ]
+}

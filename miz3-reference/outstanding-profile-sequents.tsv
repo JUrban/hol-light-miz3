@@ -1358,12 +1358,6 @@ Formal_ineqs/make-ineqs	@binding:Formal_ineqs/taylor/theory/taylor_interval-comp
 Formal_ineqs/make-ineqs	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:3571:4:Taylor_interval.second_derivative_compose_matan_bounds:0	4969f2bcd8d86ca0b62e94ebac4809c7
 Formal_ineqs/make-ineqs	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:3576:4:Taylor_interval.second_derivative_div_bounds:0	523703e9f40944439a3223f076d656ee
 Formal_ineqs/make-ineqs	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:814:4:Taylor_interval.derivative_sum_numseg:0	689aaf9084e073e97bc3d646156f3a78
-Formal_ineqs/make-ineqs	@binding:Formal_ineqs/trig/exp_log.hl:121:4:Exp_log.exp_neg_poly_upper_bound:0	8cc33dcc5d3b79b7e2b8aaf18c83f116
-Formal_ineqs/make-ineqs	@binding:Formal_ineqs/trig/exp_log.hl:154:4:Exp_log.exp_neg_poly_lower_bound:0	410b75dc6914a1ddb172f1fed22970b4
-Formal_ineqs/make-ineqs	@binding:Formal_ineqs/trig/exp_log.hl:236:4:Exp_log.log_poly_upper_bound:0	89b79a191f6cae3885e9a8b5b2487feb
-Formal_ineqs/make-ineqs	@binding:Formal_ineqs/trig/exp_log.hl:25:4:Exp_log.exp_pos_poly_lower_bound:0	3c530bf926860806f797233c8c32ceba
-Formal_ineqs/make-ineqs	@binding:Formal_ineqs/trig/exp_log.hl:275:4:Exp_log.log_poly_lower_bound:0	3109651d8ba5dbb0d57088665f948943
-Formal_ineqs/make-ineqs	@binding:Formal_ineqs/trig/exp_log.hl:55:4:Exp_log.neg_exp_series:0	5c499fbf69f48f242741567dd6f3ae64
 Formal_ineqs/make-ineqs	@binding:Formal_ineqs/verifier/m_verifier.hl:285:4:M_verifier.M_CELL_PASS_INTERVAL_LEMMA':0	e85ea57ca54fbbf3fe8a25ff5e2d66dc
 Formal_ineqs/make-ineqs	@binding:Formal_ineqs/verifier/m_verifier.hl:290:4:M_verifier.M_CELL_LIST_PASS1_INTERVAL_LEMMA':0	f78dc7283e9a9d27d004e5cb5c562d67
 Formal_ineqs/make-ineqs	@binding:Formal_ineqs/verifier/m_verifier.hl:365:4:M_verifier.M_CELL_PASS_SUBDOMAIN':0	009752d8be7e1fd5103f7115e1666930

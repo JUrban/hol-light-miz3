@@ -157,7 +157,7 @@ Formal_ineqs/trig/atn_eval.hl	extension-formal-trig-original-verifier-driver-who
 Formal_ineqs/trig/cos_bounds_eval.hl	extension-formal-trig-original-verifier-driver-whole-articles-inline	Formal_ineqs/make.ml	81583affb8712a304453edeccef8c9cfa9b4fb0db984ba93b993768a28d779d4	completed
 Formal_ineqs/trig/cos_eval.hl	extension-formal-trig-original-verifier-driver-whole-articles-inline	Formal_ineqs/make.ml	eaef620b08b73a905b196970027e407a306362f198b3a53e4f64aad1d1c6eb52	completed
 Formal_ineqs/trig/exp_eval.hl	exp-log-ordinary	Formal_ineqs/trig/log_eval.hl	cceac2a25389c798466e41e6b91d1f7f1db43d90e10ab7762fdeddd2b92517c5	completed
-Formal_ineqs/trig/exp_log.hl	extension-formal-inequalities-original-driver-receipts-inline	Formal_ineqs/make.ml|Formal_ineqs/examples.hl|Formal_ineqs/examples_poly.hl|Formal_ineqs/examples_flyspeck.hl	a71081e7121e49d9049dd98afbb56d5eef553354a02b82e48eb90ed52fc6364f	completed
+Formal_ineqs/trig/exp_log.hl	extension-formal-exp-log-exact-archived-proofs-inline	Formal_ineqs/make.ml|Formal_ineqs/examples.hl|Formal_ineqs/examples_poly.hl|Formal_ineqs/examples_flyspeck.hl	b00c1158f5d2a36eff4465e489744a22a4603251253d9bf64c16bf5c2a734810	completed
 Formal_ineqs/trig/log_eval.hl	exp-log-ordinary	Formal_ineqs/trig/log_eval.hl	91264faac3385bcc575c075d4ca7cc077332fb68d0f8930a33acaebd2dd8d793	completed
 Formal_ineqs/trig/matan.hl	extension-matan-inline	Formal_ineqs/trig/matan.hl	dfab71d1b181042ed2d3174e8a7e3ff905ce00c069bba51ec4f582dcc1c09bb4	completed
 Formal_ineqs/trig/poly.hl	80-checked-d0f1422794e989-stated	Formal_ineqs/trig/poly.hl	991356e396ce190415b202c8f87520971ebcd600bb557dfbd7129566b6350c60	completed

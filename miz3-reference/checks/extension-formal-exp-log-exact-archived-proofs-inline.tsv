@@ -1,0 +1,16 @@
+@binding:Formal_ineqs/trig/exp_log.hl:25:4:Exp_log.exp_pos_poly_lower_bound:0	checked
+@binding:Formal_ineqs/trig/exp_log.hl:45:4:Exp_log.exp_ge1:0	checked
+@binding:Formal_ineqs/trig/exp_log.hl:50:4:Exp_log.neg_exp_le1:0	checked
+@binding:Formal_ineqs/trig/exp_log.hl:55:4:Exp_log.neg_exp_series:0	checked
+@binding:Formal_ineqs/trig/exp_log.hl:65:4:Exp_log.neg_exp_infsum:0	checked
+@binding:Formal_ineqs/trig/exp_log.hl:70:4:Exp_log.n_le_fact:0	checked
+@binding:Formal_ineqs/trig/exp_log.hl:76:4:Exp_log.exp_alt_sign_lemma:0	checked
+@binding:Formal_ineqs/trig/exp_log.hl:121:4:Exp_log.exp_neg_poly_upper_bound:0	checked
+@binding:Formal_ineqs/trig/exp_log.hl:154:4:Exp_log.exp_neg_poly_lower_bound:0	checked
+@binding:Formal_ineqs/trig/exp_log.hl:177:4:Exp_log.exp_reduce:0	checked
+@binding:Formal_ineqs/trig/exp_log.hl:186:4:Exp_log.exp_full_reduce:0	checked
+@binding:Formal_ineqs/trig/exp_log.hl:195:4:Exp_log.log_alt_sign_lemma:0	checked
+@binding:Formal_ineqs/trig/exp_log.hl:236:4:Exp_log.log_poly_upper_bound:0	checked
+@binding:Formal_ineqs/trig/exp_log.hl:275:4:Exp_log.log_poly_lower_bound:0	checked
+@binding:Formal_ineqs/trig/exp_log.hl:313:4:Exp_log.log_reduce_pos_pow:0	checked
+@binding:Formal_ineqs/trig/exp_log.hl:319:4:Exp_log.log_reduce_neg_pow:0	checked

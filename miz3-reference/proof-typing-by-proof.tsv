@@ -1177,6 +1177,7 @@ Formal_ineqs/arith/arith_float.hl	@binding:Formal_ineqs/arith/arith_float.hl:384
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:13314:28:CONNECTED_IN_SEPARATION_ALT:0	818	10
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:5324:4:SUBSET_BALLS:0	817	12
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:2242:4:SUBSET_BALLS:0	817	12
+Formal_ineqs/trig/exp_log.hl	@binding:Formal_ineqs/trig/exp_log.hl:25:4:Exp_log.exp_pos_poly_lower_bound:0	816	33
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:14718:4:CONVEX_LINE_INTERSECTION_UNIQUE_CLOSED:0	816	16
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:13314:4:CONNECTED_IN_SEPARATION:0	816	10
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:1879:4:SUBPATH_TO_FRONTIER:0	816	18
@@ -3074,6 +3075,7 @@ Model/modelset.ml	@binding:Model/modelset.ml:347:4:MK_V_SET:0	192	13
 100/quartic.ml	@binding:100/quartic.ml:120:4:QUARTIC_1:0	191	17
 Examples/inverse_bug_puzzle_tac.ml	@binding:Examples/inverse_bug_puzzle_tac.ml:290:4:FourStepMoveABBAreach:0	191	11
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:1788:4:Taylor_interval.lin_approx_compose_inv:0	191	13
+Formal_ineqs/trig/exp_log.hl	@binding:Formal_ineqs/trig/exp_log.hl:154:4:Exp_log.exp_neg_poly_lower_bound:0	191	29
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:1755:4:VSUM_CONTENT_NULL:0	191	21
 Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:253:4:UNLESS_STMT_thm5:0	191	10
 100/euler.ml	@binding:100/euler.ml:220:4:ODD_OF_DISTINCT_OF_ODD:0	190	14
@@ -3591,6 +3593,7 @@ Examples/prog.ml	@binding:Examples/prog.ml:463:4:VC_SEQ_ASSIGN_LEFT:0	135	9
 Examples/reduct.ml	@binding:Examples/reduct.ml:190:4:CR_NORM:0	135	10
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:2349:4:Multivariate_taylor.diff2_imp_cont:0	135	10
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:151:4:Taylor_interval.nth_differentiable_on_cond:0	135	10
+Formal_ineqs/trig/exp_log.hl	@binding:Formal_ineqs/trig/exp_log.hl:275:4:Exp_log.log_poly_lower_bound:0	135	30
 Model/modelset.ml	@binding:Model/modelset.ml:100:4:I_INFINITE:0	135	21
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:5154:4:HOMEOMORPHIC_MAP_ID:0	135	8
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:4421:33:CARD_EQ_CONDENSATION_POINTS:0	135	12
@@ -3620,6 +3623,7 @@ RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometr
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:37416:4:TBOX_SHUFFLE_LINEAR:0	133	16
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:38777:4:AMDT_SHUFFLE_LINEAR:0	133	16
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:50636:4:SHUF3W_LINEAR:0	133	16
+Formal_ineqs/trig/exp_log.hl	@binding:Formal_ineqs/trig/exp_log.hl:236:4:Exp_log.log_poly_upper_bound:0	133	28
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:1206:4:Series.log_derivative_series:0	133	19
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:354:4:CARD_SING_CONV:0	133	8
 Library/bitmatch.ml	@binding:Library/bitmatch.ml:83:4:CONSPAT_pat_size:0	133	13
@@ -3768,6 +3772,7 @@ Permutation/morelist.ml	@binding:Permutation/morelist.ml:225:4:LIST_UNIQ_APPEND:
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:11899:4:HOMEOMORPHIC_OPEN_INTERVALS:0	120	23
 100/fourier.ml	@binding:100/fourier.ml:2001:4:HAS_REAL_INTEGRAL_PERIODIC_OFFSET_WEAK:0	119	22
 Arithmetic/definability.ml	@binding:Arithmetic/definability.ml:54:4:divides_DELTA:0	119	6
+Formal_ineqs/trig/exp_log.hl	@binding:Formal_ineqs/trig/exp_log.hl:121:4:Exp_log.exp_neg_poly_upper_bound:0	119	18
 Library/frag.ml	@binding:Library/frag.ml:154:4:FRAG_ADD_EQ_0:0	119	11
 100/perfect.ml	@binding:100/perfect.ml:124:4:SIGMA_PRIME:0	118	9
 Autoformalization/three_squares.ml	@binding:Autoformalization/three_squares.ml:653:4:ADJ_PREIMAGE:0	118	16
@@ -4582,6 +4587,7 @@ Examples/combin.ml	@binding:Examples/combin.ml:81:4:RTCredn_ap_monotonic:0	66	4
 Examples/pell.ml	@binding:Examples/pell.ml:2185:4:DIOPH_DISJ:0	66	8
 Examples/pell.ml	@binding:Examples/pell.ml:682:4:Y_INJ:0	66	4
 Formal_ineqs/list/list_conversions.hl	@binding:Formal_ineqs/list/list_conversions.hl:75:4:List_conversions.EL_n':0	66	9
+Formal_ineqs/trig/exp_log.hl	@binding:Formal_ineqs/trig/exp_log.hl:55:4:Exp_log.neg_exp_series:0	66	16
 GL/completeness.ml	@binding:GL/completeness.ml:156:4:CONSISTENT_LEMMA:0	66	7
 Library/prime.ml	@binding:Library/prime.ml:129:4:DIVIDES_EXP_LE:0	66	5
 Library/prime.ml	@binding:Library/prime.ml:1767:4:PRIME_FACTORIZATION:0	66	20

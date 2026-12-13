@@ -215,6 +215,7 @@ Multivariate/cvectors.ml	@binding:Multivariate/cvectors.ml:1384:4:CCROSS_LREAL:0
 Multivariate/cvectors.ml	@binding:Multivariate/cvectors.ml:1396:4:CCROSS_RREAL:0	112	576	60
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:7342:4:RING_HOMOMORPHISM_PAIRED2:0	112	389	4
 100/ballot.ml	@binding:100/ballot.ml:130:4:CARD_NUMSEG_RESTRICT_SUC:0	112	285	3
+Formal_ineqs/trig/exp_log.hl	@binding:Formal_ineqs/trig/exp_log.hl:25:4:Exp_log.exp_pos_poly_lower_bound:0	111	729	7
 Arithmetic/tarski.ml	@binding:Arithmetic/tarski.ml:256:4:FV_DIAGONALIZE:0	111	250	8
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:28:4:num_cases':0	110	848	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:996:4:GEOM_MVBASIS:0	110	563	1
@@ -640,6 +641,7 @@ Multivariate/measure.ml	@binding:Multivariate/measure.ml:26675:4:DIFF_CHAIN_WITH
 Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:676:4:HeJiFeng_lemma:0	30	46	1
 Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:104:4:CONJ_IMPLY_THM:0	30	28	1
 Multivariate/transcendentals.ml	@binding:Multivariate/transcendentals.ml:6916:4:SUMMABLE_ZETA:0	29	157	1
+Formal_ineqs/trig/exp_log.hl	@binding:Formal_ineqs/trig/exp_log.hl:154:4:Exp_log.exp_neg_poly_lower_bound:0	29	149	29
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:47409:4:CARLESON_WSEL_PERK_INNER_LIMIT:0	29	100	232
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:26518:4:ABSOLUTELY_CONTINUOUS_ON_COMPOSE:0	29	74	41
 100/derangements.ml	@binding:100/derangements.ml:590:4:THE_DERANGEMENTS_FORMULA:0	29	71	1
@@ -678,6 +680,8 @@ Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:1169:4:Series.r
 Unity/mk_comp_unity.ml	@binding:Unity/mk_comp_unity.ml:426:4:COMP_UNITY_cor10:0	27	119	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:3515:4:CONNECTED_SUBSET_SEGMENT:0	27	106	68
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:7471:4:MEASURABLE_ON_MAX:0	27	105	1
+Formal_ineqs/trig/exp_log.hl	@binding:Formal_ineqs/trig/exp_log.hl:236:4:Exp_log.log_poly_upper_bound:0	27	95	50
+Formal_ineqs/trig/exp_log.hl	@binding:Formal_ineqs/trig/exp_log.hl:275:4:Exp_log.log_poly_lower_bound:0	27	95	49
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:14423:4:PATH_APPROX_VECTOR_POLYNOMIAL_FUNCTION:0	27	77	183
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:26134:4:HAUSDIST_COMPACT_INTERS_LIMIT:0	27	77	75
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:17207:39:MEASURE_LOCALLY_LIPSCHITZ_IMAGE:0	27	72	3140
@@ -1327,6 +1331,7 @@ Complex/cpoly.ml	@binding:Complex/cpoly.ml:802:4:NORMAL_NORMALIZE:0	7	6	72
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:3442:4:Multivariate_taylor.diff2c_x:0	7	5	6
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:4548:4:AFF_DIM_SUMS_INTER:0	6	57	29
 Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:859:4:impex:0	6	49	1
+Formal_ineqs/trig/exp_log.hl	@binding:Formal_ineqs/trig/exp_log.hl:55:4:Exp_log.neg_exp_series:0	6	48	8
 Probability/distributions.ml	@binding:Probability/distributions.ml:494:4:POISSON_PMF_SUMS:0	6	48	4
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:219:4:ATOM_LT_FALSE:0	6	43	1
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:243:4:ATOM_LT_TRUE:0	6	38	1

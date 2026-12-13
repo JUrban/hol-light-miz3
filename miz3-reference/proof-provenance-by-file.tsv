@@ -259,7 +259,7 @@ Formal_ineqs/trig/atn_eval.hl	2	0	2	0	0	0	0	0
 Formal_ineqs/trig/cos_bounds_eval.hl	2	0	2	0	0	0	0	0
 Formal_ineqs/trig/cos_eval.hl	51	0	51	0	0	0	0	0
 Formal_ineqs/trig/exp_eval.hl	9	0	9	0	0	0	0	0
-Formal_ineqs/trig/exp_log.hl	10	0	0	0	0	0	10	0
+Formal_ineqs/trig/exp_log.hl	16	0	6	0	0	0	10	0
 Formal_ineqs/trig/log_eval.hl	6	0	6	0	0	0	0	0
 Formal_ineqs/trig/matan.hl	17	0	9	0	0	0	8	0
 Formal_ineqs/trig/matan_eval.hl	0	0	0	0	0	0	0	0
