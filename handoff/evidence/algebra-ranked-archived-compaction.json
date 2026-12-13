@@ -1,0 +1,225 @@
+{
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47662-algebra-ranked-archived-compaction",
+  "checkpoint": "native-195.zip",
+  "original_contexts": {
+    "Library/grouptheory.ml": {
+      "original_replay": {
+        "files": {
+          "Library/grouptheory.ml": "a466435bcb4970046008bf4a3ef89edae770fe601d2f3a633743a22b33bd32c1"
+        },
+        "loads": [
+          "Library/grouptheory.ml"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+        "original_source_sha256": "12461784a975326bbb430ad3fb5d82c757a15dea2cb0d000e62222668213ce55",
+        "shared_needs_in_order": [
+          "Library/frag.ml",
+          "Library/card.ml",
+          "Library/prime.ml"
+        ]
+      },
+      "comparison": [
+        {
+          "selector": "@binding:Library/grouptheory.ml:13417:4:GROUP_HOMOMORPHISM_GROUP_SUM_GEN:0",
+          "status": "checked",
+          "before": 3507,
+          "after": 34,
+          "old_bytes": 132816,
+          "new_bytes": 47784,
+          "previous_sha256": "f5944114afa884b922e16434422b6f4f4f2ce6eba48eb82e61abdd99757b075a",
+          "proof_sha256": "8d35b6390d8c11e7c4cd5878f25e98eaccd9559982f3f13a3b83adf75d19c234",
+          "original_sequent_sha256": "e23fd9f38796bdeff6c8aeb37d80d34bbacedceb5286757e486b649cc83bbb40"
+        },
+        {
+          "selector": "@binding:Library/grouptheory.ml:12055:20:__miz3_local_541742:0",
+          "status": "checked",
+          "before": 3424,
+          "after": 2,
+          "old_bytes": 165171,
+          "new_bytes": 55176,
+          "previous_sha256": "103bf150984e2cea79b12af09c2b4aad28105f4df6141b61116050c66f5f4370",
+          "proof_sha256": "52153e7ed4fcc25413e1b439d2cb7d2fcec9d7e834059e275034eabf65873adf",
+          "original_sequent_sha256": "aa9153bfe277e9133702fc7aba2614f6c979ab9336167d635ef23cdeee7eb737"
+        },
+        {
+          "selector": "@binding:Library/grouptheory.ml:17015:4:FOUR_LEMMA_MONO:0",
+          "status": "checked",
+          "before": 3120,
+          "after": 54,
+          "old_bytes": 71020,
+          "new_bytes": 30516,
+          "previous_sha256": "e72ebaa9443492de885d6bcfd0b13dd70c551f29cea060b944e4298d2629e7a3",
+          "proof_sha256": "7af518c5feee18ae23befe1fa05748dce7cdd33086afa38d3f03c5b96087d0e4",
+          "original_sequent_sha256": "80462c97431bd6553510d55c1445da946b3ebb6407a210a6969832cb9a2fde72"
+        },
+        {
+          "selector": "@binding:Library/grouptheory.ml:14134:4:CARRIER_SUBGROUP_GENERATED_ALT:0",
+          "status": "checked",
+          "before": 2537,
+          "after": 7,
+          "old_bytes": 75515,
+          "new_bytes": 27218,
+          "previous_sha256": "4c2f5cb5b20cd1f483f2ee8c6872074665fcdc870c345ffe84f88aef9ac328d6",
+          "proof_sha256": "0a9a582e7dac35bb61c60aab4dbee1c40eb5decc9b82ee70c3a5b9b90722d75b",
+          "original_sequent_sha256": "4af801313e0b79269b395e38e33198a4524646415bbcf000616a55c8b9b849b8"
+        },
+        {
+          "selector": "@binding:Library/grouptheory.ml:4396:40:ISOMORPHIC_SUM_GROUP_BIJECTIONS:0",
+          "status": "checked",
+          "before": 2506,
+          "after": 42,
+          "old_bytes": 80009,
+          "new_bytes": 27880,
+          "previous_sha256": "d0d54db310be995abf97d72e81b3443d5aa9faafeb0068288bfe79a1dec5fe62",
+          "proof_sha256": "365434228183b4032853e2439df01c39087dc18301c14851af0baf3e9e2fb6ff",
+          "original_sequent_sha256": "9e597b6ec2f78d7ae42f377428ffbe3f7260f8ebd3cd733b1d408de63fc8900d"
+        },
+        {
+          "selector": "@binding:Library/grouptheory.ml:4396:4:ISOMORPHIC_PRODUCT_GROUP_BIJECTIONS:0",
+          "status": "checked",
+          "before": 2506,
+          "after": 42,
+          "old_bytes": 80033,
+          "new_bytes": 27888,
+          "previous_sha256": "46b0201a97658b815f86617ce614f9f434bda460577fed9aeacdce5ecd8f2a7f",
+          "proof_sha256": "4c93fbc60c0f8b56b342f545123560b0638ad0a65eed224629c521e7ab12722c",
+          "original_sequent_sha256": "2688f7989cd1f73488efee6a1473d2da6fdaa5bf09f52ff56839fca0861f2c39"
+        },
+        {
+          "selector": "@binding:Library/grouptheory.ml:7645:4:QUOTIENT_GROUP:0",
+          "status": "checked",
+          "before": 2018,
+          "after": 23,
+          "old_bytes": 81745,
+          "new_bytes": 21423,
+          "previous_sha256": "fdb7d216c5c04f5498e0e45b4aa6299f8c01851031b95267a4bd58491a7184b3",
+          "proof_sha256": "027320c7a44a8c030ac04075e36993a460917ca03afb703ca04f8fe61396ba09",
+          "original_sequent_sha256": "60e655d3a0956f976fb6832eb38bb154299c9e538f03d857675961474695ee32"
+        },
+        {
+          "selector": "@binding:Library/grouptheory.ml:7864:4:GROUP_ISOMORPHISM_PRODUCT_QUOTIENT_GROUP:0",
+          "status": "checked",
+          "before": 1957,
+          "after": 4,
+          "old_bytes": 59423,
+          "new_bytes": 19530,
+          "previous_sha256": "62ad4115fec91a8b443e6d28cb763bab91d2cd9b3be6b79f200f3431248b6cda",
+          "proof_sha256": "61e65439ffe6330b06389999e1e274e358f1e6db74c99b3625f633716e49a8ad",
+          "original_sequent_sha256": "f6a90182250072f220e7672700ec4a9312df1dc4b398c60d0f7c4c29761cc839"
+        }
+      ],
+      "matched": 1207,
+      "archive": "library-grouptheory-ranked-archived-compaction/archives/independently-checked-archived-reprints.zip"
+    },
+    "Library/ringtheory.ml": {
+      "original_replay": {
+        "files": {
+          "Library/ringtheory.ml": "8dca867037db16b5b0cd478b200e544b4fa7674e8fc6446f9eb6d533edc883d5"
+        },
+        "loads": [
+          "Library/ringtheory.ml"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+        "original_source_sha256": "6068758e6b8429205bf9a80d62eea612627dda2c665675d564b717db84c06f81",
+        "shared_needs_in_order": [
+          "Library/binomial.ml",
+          "Library/pocklington.ml",
+          "Library/card.ml"
+        ],
+        "original_driver_prefix_sha256": "7aa4eaeaa3c8d4119f5a8ebb84482e35c763ddbc129fb09ae32fbfbf00021e55"
+      },
+      "comparison": [
+        {
+          "selector": "@binding:Library/ringtheory.ml:20918:4:POLY_EXTEND_EXTEND:0",
+          "status": "checked",
+          "before": 10654,
+          "after": 39,
+          "old_bytes": 416801,
+          "new_bytes": 121570,
+          "previous_sha256": "1d00e484fa05722cd33787047b0c5d9a712f088edb653d1886df3a4438ac2e6d",
+          "proof_sha256": "c129d72d315787928b53d9adc3bf787d1bdb2c1f5c518c97e3a9b32123b95099",
+          "original_sequent_sha256": "5edbde61a3779ec624d63cd06b1bb949e5e473c032b6272a536372a19ae02008"
+        },
+        {
+          "selector": "@binding:Library/ringtheory.ml:13516:4:UFD_EQ_UNIQUE_FACTORIZATION:0",
+          "status": "checked",
+          "before": 8543,
+          "after": 1,
+          "old_bytes": 574232,
+          "new_bytes": 145643,
+          "previous_sha256": "509fe0f06cb5030c1c6d68f606f22e7cbb8c0e0ca5bebf280d5cb46afe7b82a3",
+          "proof_sha256": "01322d266e1f8108b8c0ee3764808fbb5f227a53bd072e3dc84c0f8706e481cc",
+          "original_sequent_sha256": "4aac995ee23eaa012a20ef38fa23c0b3fe3637bda62984e8cc98c7b9d93d02d1"
+        },
+        {
+          "selector": "@binding:Library/ringtheory.ml:25542:4:KAPLANSKY_LEMMA:0",
+          "status": "checked",
+          "before": 7788,
+          "after": 11,
+          "old_bytes": 579933,
+          "new_bytes": 130766,
+          "previous_sha256": "1aa7bd6854a0bae33ba27b0d63bd0a2581c7b94b9bd81264ee3c0bc830f6ce8e",
+          "proof_sha256": "3d2efa71166f6a7b57d823d99629d8ee8acee28066c21124098a36a57b3c40aa",
+          "original_sequent_sha256": "92eabd298ec4741a14eda9cee47b6931d3103f7e52a2fb41e9fb852fa84d716a"
+        },
+        {
+          "selector": "@binding:Library/ringtheory.ml:16897:4:INTEGER_MOD_RING:0",
+          "status": "checked",
+          "before": 7584,
+          "after": 6,
+          "old_bytes": 221209,
+          "new_bytes": 49242,
+          "previous_sha256": "45d80146911d68f6ad846163cbc3ccabb24bd5e6ca7a38c75fa8390e282052c9",
+          "proof_sha256": "5237d58ba0f0552f0c5e08e123e17b3e9dce169b926992a6e7d7bf5275fe5c64",
+          "original_sequent_sha256": "88c1ccf22f1955b6bfc8efece8a3b742213d95d0c744bb50ed666d113ba2b12a"
+        },
+        {
+          "selector": "@binding:Library/ringtheory.ml:27991:4:IRREDUCIBLE_PRIMITIVE_POLY_FRACTION_RING:0",
+          "status": "checked",
+          "before": 7455,
+          "after": 8,
+          "old_bytes": 768805,
+          "new_bytes": 198918,
+          "previous_sha256": "9b6109d131dda71accbb143edd14fa457c62414a83f6794bb13cf365b3b4ad06",
+          "proof_sha256": "4fdec604a259f2c51e4bdb809bd65f3aa39258b9a3b8c1d8dceb7b09fb58dcdd",
+          "original_sequent_sha256": "562170f0a4caa6c06469d8d11173100dac1ae73fe2ef4f8cdb34783ef91a225f"
+        },
+        {
+          "selector": "@binding:Library/ringtheory.ml:20770:4:RING_ISOMORPHISMS_POLY_POLY_RING:0",
+          "status": "checked",
+          "before": 6400,
+          "after": 20,
+          "old_bytes": 257770,
+          "new_bytes": 70288,
+          "previous_sha256": "6d0d797e65c1e70cfd5844332d2a52fb5128903f965c82381c6e7c404bef9932",
+          "proof_sha256": "3a4db7bbfd7482bfb0e14153e265bab910204bebde24a16af76d313bd1bedc26",
+          "original_sequent_sha256": "c542ccab2fe8a9a9507579b1137151be490bb72ada2bb2ba960b8b0fef63db20"
+        },
+        {
+          "selector": "@binding:Library/ringtheory.ml:8242:4:RING_DIRECT_LIMIT:0",
+          "status": "checked",
+          "before": 5374,
+          "after": 5,
+          "old_bytes": 159978,
+          "new_bytes": 50029,
+          "previous_sha256": "a745062ba44db5d3f64a3c257a865e26010b380212663ca5c31abd36a8ebfed1",
+          "proof_sha256": "9183be022e7061faea068954ec9f5a5e1edfc9c630b0551ddf45ce32adeda35d",
+          "original_sequent_sha256": "40a5ca1999712dfc4e200aae2e63b40c7a006beb8799a2bc25db4c303f3c4be6"
+        },
+        {
+          "selector": "@binding:Library/ringtheory.ml:9067:33:QUOTIENT_RING:0",
+          "status": "checked",
+          "before": 4568,
+          "after": 14,
+          "old_bytes": 191418,
+          "new_bytes": 48992,
+          "previous_sha256": "596e0ffa68edde3fb251e4df55a49ba5e6c5fff293585f15217797a3509bbb60",
+          "proof_sha256": "f02a686f502dca8c52c9a88d7ea629b478eeffb42871c508972e1b26e2c4d28b",
+          "original_sequent_sha256": "51e43b2c8c7cb5561e35cef0af3c31fb220a4e2aeb338ed18f4b4ab793686e2a"
+        }
+      ],
+      "matched": 2062,
+      "archive": "library-ringtheory-ranked-archived-compaction/archives/independently-checked-archived-reprints.zip"
+    }
+  }
+}
