@@ -881,7 +881,7 @@ file	original_start	original_end	enclosing_bindings	placement	selectors	original
 100/independence.ml	18485	18899	DDIST_KLEINIFY_EQ	checked call	@binding:100/independence.ml:344:4:DDIST_KLEINIFY_EQ:0	89bd30a4b8fd9c9883389e9a9c29d0497aab83c4a8240152fa2abd27b12089b0
 100/independence.ml	18934	19111	NORM_KLEINIFY_MOEBIUS_LT	checked call	@binding:100/independence.ml:353:4:NORM_KLEINIFY_MOEBIUS_LT:0	cc6034112649fa8de3212bae10c9fb99223547ded5fff109ae074a0d23471d20
 100/independence.ml	19144	20961	DDIST_KLEINIFY_MOEBIUS	checked call	@binding:100/independence.ml:358:4:DDIST_KLEINIFY_MOEBIUS:0	d1a7f1bce08e69634b2a284c9df42e935c66a2dda9afa2ab8b74b27bb3a29409
-100/independence.ml	20998	24598	COLLINEAR_KLEINIFY_MOEBIUS	original call retained		9e593041c34cb0595b4f8fddd00161c860511572aef05bf14d2f90be10afa829
+100/independence.ml	20998	24598	COLLINEAR_KLEINIFY_MOEBIUS	checked call	@binding:100/independence.ml:392:4:COLLINEAR_KLEINIFY_MOEBIUS:0	9e593041c34cb0595b4f8fddd00161c860511572aef05bf14d2f90be10afa829
 100/independence.ml	24633	25144	BETWEEN_KLEINIFY_MOEBIUS	checked call	@binding:100/independence.ml:458:4:BETWEEN_KLEINIFY_MOEBIUS:0	3bf9b2883dc6609b2d433f22c6b2a4350fddd123137b6ea14014920567f28a40
 100/independence.ml	25504	26626	HYPERBOLIC_TRANSLATION	checked call	@binding:100/independence.ml:475:4:HYPERBOLIC_TRANSLATION:0	7561d476175b7a872f188beb005325dc0dd9f0ab32e3003bb1321d968f01c468
 100/independence.ml	26900	26986	plane_tybij/th	checked call	@binding:100/independence.ml:500:11:__miz3_local_26900:0	bec0c0e52918279e658a4932db8bb339e302a0e9c2154bc9229ef60a062933df

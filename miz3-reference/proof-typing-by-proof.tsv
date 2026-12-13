@@ -31744,6 +31744,7 @@ wf.ml	@binding:wf.ml:60:4:WF_DHAIN_TRANSITIVE:0	1	1
 100/independence.ml	@binding:100/independence.ml:344:4:DDIST_KLEINIFY_EQ:0	0	0
 100/independence.ml	@binding:100/independence.ml:353:4:NORM_KLEINIFY_MOEBIUS_LT:0	0	0
 100/independence.ml	@binding:100/independence.ml:358:4:DDIST_KLEINIFY_MOEBIUS:0	0	0
+100/independence.ml	@binding:100/independence.ml:392:4:COLLINEAR_KLEINIFY_MOEBIUS:0	0	0
 100/independence.ml	@binding:100/independence.ml:458:4:BETWEEN_KLEINIFY_MOEBIUS:0	0	0
 100/independence.ml	@binding:100/independence.ml:511:4:DEST_PLANE_NORM_LT:0	0	0
 100/independence.ml	@binding:100/independence.ml:515:4:DEST_PLANE_EQ:0	0	0

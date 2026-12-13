@@ -33,7 +33,7 @@ file	proofs	with_branch_helper	with_context_helper	branch_helper_occurrences	med
 100/green.ml	113	4	4	157	2388	63043
 100/heron.ml	1	0	0	0	6445	6445
 100/inclusion_exclusion.ml	15	14	13	208	10442	320428
-100/independence.ml	40	6	4	97	454	38248
+100/independence.ml	41	6	4	97	455	38248
 100/isoperimetric.ml	12	1	1	54	7079	244023
 100/isosceles.ml	9	0	0	0	2136	11708
 100/konigsberg.ml	8	2	2	55	605	35376

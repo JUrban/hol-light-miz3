@@ -2348,71 +2348,18 @@ proof
 qed by MATCH_MP_TAC DDIST_KLEINIFY_EQ, sufficient;
 |miz}));;
 
-let COLLINEAR_KLEINIFY_MOEBIUS = prove
+let COLLINEAR_KLEINIFY_MOEBIUS = Miz3_inline.prove
  (`!w x y z. norm w < &1 /\ norm x < &1 /\ norm y < &1 /\ norm z < &1
              ==> (collinear {kleinify(moebius_function (&0) w x),
                              kleinify(moebius_function (&0) w y),
                              kleinify(moebius_function (&0) w z)} <=>
                   collinear {kleinify x,kleinify y,kleinify z})`,
-  REPEAT STRIP_TAC THEN
-  REWRITE_TAC[COLLINEAR_3_2D; kleinify; GSYM RE_DEF; GSYM IM_DEF] THEN
-  REWRITE_TAC[RE_MUL_CX; IM_MUL_CX] THEN
-  SIMP_TAC[NORM_POS_LE; REAL_POW_LE; REAL_ARITH `&0 <= x ==> ~(&1 + x = &0)`;
-     REAL_FIELD
-     `~(nx = &0) /\ ~(ny = &0) /\ ~(nz = &0)
-      ==> ((&2 / nz * rz - &2 / nx * rx) * (&2 / ny * iy - &2 / nx * ix) =
-           (&2 / ny * ry - &2 / nx * rx) * (&2 / nz * iz - &2 / nx * ix) <=>
-           (nx * rz - nz * rx) * (nx * iy - ny * ix) =
-           (nx * ry - ny * rx) * (nx * iz - nz * ix))`] THEN
-  REWRITE_TAC[COMPLEX_NORM_DIV; MOEBIUS_FUNCTION_SIMPLE] THEN
-  ONCE_REWRITE_TAC[COMPLEX_DIV_CNJ] THEN
-  REWRITE_TAC[RE_DIV_CX; GSYM CX_POW; IM_DIV_CX] THEN
-  SUBGOAL_THEN
-   `~(Cx (&1) - cnj w * x = Cx(&0)) /\ ~(Cx (&1) - cnj w * y = Cx(&0)) /\
-    ~(Cx (&1) - cnj w * z = Cx(&0))`
-  STRIP_ASSUME_TAC THENL
-   [REWRITE_TAC[COMPLEX_SUB_0] THEN REPEAT CONJ_TAC THEN
-    MATCH_MP_TAC(MESON[REAL_LT_REFL] `norm x < norm y ==> ~(y = x)`) THEN
-    REWRITE_TAC[COMPLEX_NORM_MUL; COMPLEX_NORM_CNJ; COMPLEX_NORM_CX] THEN
-    ONCE_REWRITE_TAC[REAL_ARITH `abs(&1) = &1 * &1`] THEN
-    MATCH_MP_TAC REAL_LT_MUL2 THEN ASM_REWRITE_TAC[NORM_POS_LE];
-    ALL_TAC] THEN
-  ASM_SIMP_TAC[COMPLEX_NORM_ZERO; REAL_FIELD
-   `~(nx = &0) /\ ~(ny = &0) /\ ~(nz = &0)
-    ==>(((&1 + (nxw / nx) pow 2) * rz / nz pow 2 -
-         (&1 + (nzw / nz) pow 2) * rx / nx pow 2) *
-        ((&1 + (nxw / nx) pow 2) * iy / ny pow 2 -
-         (&1 + (nyw / ny) pow 2) * ix / nx pow 2) =
-        ((&1 + (nxw / nx) pow 2) * ry / ny pow 2 -
-         (&1 + (nyw / ny) pow 2) * rx / nx pow 2) *
-        ((&1 + (nxw / nx) pow 2) * iz / nz pow 2 -
-         (&1 + (nzw / nz) pow 2) * ix / nx pow 2) <=>
-        ((nx pow 2 + nxw pow 2) * rz - (nz pow 2 + nzw pow 2) * rx) *
-        ((nx pow 2 + nxw pow 2) * iy - (ny pow 2 + nyw pow 2) * ix) =
-        ((nx pow 2 + nxw pow 2) * ry - (ny pow 2 + nyw pow 2) * rx) *
-        ((nx pow 2 + nxw pow 2) * iz - (nz pow 2 + nzw pow 2) * ix))`] THEN
-  REWRITE_TAC[COMPLEX_SQNORM; complex_sub; complex_mul; complex_add;
-              complex_neg; cnj; CX_DEF; RE; IM] THEN
-  ONCE_REWRITE_TAC[GSYM REAL_SUB_0] THEN MATCH_MP_TAC(REAL_RING
-   `!a b. a * lhs = b * rhs /\ ~(a = &0) /\ ~(b = &0)
-          ==> (lhs = &0 <=> rhs = &0)`) THEN
-  EXISTS_TAC `Re x pow 2 + Im x pow 2 + &1` THEN
-  EXISTS_TAC `--(Re w pow 2 + Im w pow 2 - &1) pow 3 *
-              ((&1 - Re(x) pow 2 - Im(x) pow 2) *
-               (&1 - Re(w) pow 2 - Im(w) pow 2) +
-               &2 * (Re w - Re x) pow 2 + &2 * (Im w - Im x) pow 2)` THEN
-  REWRITE_TAC[REAL_ENTIRE; DE_MORGAN_THM; REAL_POW_EQ_0; ARITH_EQ] THEN
-  REPEAT CONJ_TAC THENL
-   [REAL_ARITH_TAC;
-    MATCH_MP_TAC(REAL_ARITH `&0 <= x + y ==> ~(x + y + &1 = &0)`) THEN
-    ASM_SIMP_TAC[GSYM COMPLEX_SQNORM; REAL_LE_POW_2];
-    MATCH_MP_TAC(REAL_ARITH `x + y < &1 ==> ~(--(x + y - &1) = &0)`) THEN
-    ASM_SIMP_TAC[GSYM COMPLEX_SQNORM; REAL_POW_1_LT; NORM_POS_LE; ARITH];
-    MATCH_MP_TAC(REAL_ARITH `&0 < x /\ &0 <= y ==> ~(x + y = &0)`) THEN
-    SIMP_TAC[REAL_LE_ADD; REAL_LE_MUL; REAL_POS; REAL_LE_POW_2] THEN
-    MATCH_MP_TAC REAL_LT_MUL THEN
-    ASM_REWRITE_TAC[REAL_ARITH `&0 < &1 - x - y <=> x + y < &1`] THEN
-    ASM_SIMP_TAC[GSYM COMPLEX_SQNORM; REAL_POW_1_LT; NORM_POS_LE; ARITH]]);;
+  ("@binding:100/independence.ml:392:4:COLLINEAR_KLEINIFY_MOEBIUS:0", {miz|!w x y z. norm w < &1 /\ norm x < &1 /\ norm y < &1 /\ norm z < &1
+             ==> (collinear {kleinify(moebius_function (&0) w x),
+                             kleinify(moebius_function (&0) w y),
+                             kleinify(moebius_function (&0) w z)} <=>
+                  collinear {kleinify x,kleinify y,kleinify z}) by exec_tactic "REPEAT STRIP_TAC THEN\n  REWRITE_TAC[COLLINEAR_3_2D; kleinify; GSYM RE_DEF; GSYM IM_DEF] THEN\n  REWRITE_TAC[RE_MUL_CX; IM_MUL_CX] THEN\n  SIMP_TAC[NORM_POS_LE; REAL_POW_LE; REAL_ARITH `&0 <= x ==> ~(&1 + x = &0)`;\n     REAL_FIELD\n     `~(nx = &0) /\\ ~(ny = &0) /\\ ~(nz = &0)\n      ==> ((&2 / nz * rz - &2 / nx * rx) * (&2 / ny * iy - &2 / nx * ix) =\n           (&2 / ny * ry - &2 / nx * rx) * (&2 / nz * iz - &2 / nx * ix) <=>\n           (nx * rz - nz * rx) * (nx * iy - ny * ix) =\n           (nx * ry - ny * rx) * (nx * iz - nz * ix))`] THEN\n  REWRITE_TAC[COMPLEX_NORM_DIV; MOEBIUS_FUNCTION_SIMPLE] THEN\n  ONCE_REWRITE_TAC[COMPLEX_DIV_CNJ] THEN\n  REWRITE_TAC[RE_DIV_CX; GSYM CX_POW; IM_DIV_CX] THEN\n  SUBGOAL_THEN\n   `~(Cx (&1) - cnj w * x = Cx(&0)) /\\ ~(Cx (&1) - cnj w * y = Cx(&0)) /\\\n    ~(Cx (&1) - cnj w * z = Cx(&0))`\n  STRIP_ASSUME_TAC THENL\n   [REWRITE_TAC[COMPLEX_SUB_0] THEN REPEAT CONJ_TAC THEN\n    MATCH_MP_TAC(MESON[REAL_LT_REFL] `norm x < norm y ==> ~(y = x)`) THEN\n    REWRITE_TAC[COMPLEX_NORM_MUL; COMPLEX_NORM_CNJ; COMPLEX_NORM_CX] THEN\n    ONCE_REWRITE_TAC[REAL_ARITH `abs(&1) = &1 * &1`] THEN\n    MATCH_MP_TAC REAL_LT_MUL2 THEN ASM_REWRITE_TAC[NORM_POS_LE];\n    ALL_TAC] THEN\n  ASM_SIMP_TAC[COMPLEX_NORM_ZERO; REAL_FIELD\n   `~(nx = &0) /\\ ~(ny = &0) /\\ ~(nz = &0)\n    ==>(((&1 + (nxw / nx) pow 2) * rz / nz pow 2 -\n         (&1 + (nzw / nz) pow 2) * rx / nx pow 2) *\n        ((&1 + (nxw / nx) pow 2) * iy / ny pow 2 -\n         (&1 + (nyw / ny) pow 2) * ix / nx pow 2) =\n        ((&1 + (nxw / nx) pow 2) * ry / ny pow 2 -\n         (&1 + (nyw / ny) pow 2) * rx / nx pow 2) *\n        ((&1 + (nxw / nx) pow 2) * iz / nz pow 2 -\n         (&1 + (nzw / nz) pow 2) * ix / nx pow 2) <=>\n        ((nx pow 2 + nxw pow 2) * rz - (nz pow 2 + nzw pow 2) * rx) *\n        ((nx pow 2 + nxw pow 2) * iy - (ny pow 2 + nyw pow 2) * ix) =\n        ((nx pow 2 + nxw pow 2) * ry - (ny pow 2 + nyw pow 2) * rx) *\n        ((nx pow 2 + nxw pow 2) * iz - (nz pow 2 + nzw pow 2) * ix))`] THEN\n  REWRITE_TAC[COMPLEX_SQNORM; complex_sub; complex_mul; complex_add;\n              complex_neg; cnj; CX_DEF; RE; IM] THEN\n  ONCE_REWRITE_TAC[GSYM REAL_SUB_0] THEN MATCH_MP_TAC(REAL_RING\n   `!a b. a * lhs = b * rhs /\\ ~(a = &0) /\\ ~(b = &0)\n          ==> (lhs = &0 <=> rhs = &0)`) THEN\n  EXISTS_TAC `Re x pow 2 + Im x pow 2 + &1` THEN\n  EXISTS_TAC `--(Re w pow 2 + Im w pow 2 - &1) pow 3 *\n              ((&1 - Re(x) pow 2 - Im(x) pow 2) *\n               (&1 - Re(w) pow 2 - Im(w) pow 2) +\n               &2 * (Re w - Re x) pow 2 + &2 * (Im w - Im x) pow 2)` THEN\n  REWRITE_TAC[REAL_ENTIRE; DE_MORGAN_THM; REAL_POW_EQ_0; ARITH_EQ] THEN\n  REPEAT CONJ_TAC THENL\n   [REAL_ARITH_TAC;\n    MATCH_MP_TAC(REAL_ARITH `&0 <= x + y ==> ~(x + y + &1 = &0)`) THEN\n    ASM_SIMP_TAC[GSYM COMPLEX_SQNORM; REAL_LE_POW_2];\n    MATCH_MP_TAC(REAL_ARITH `x + y < &1 ==> ~(--(x + y - &1) = &0)`) THEN\n    ASM_SIMP_TAC[GSYM COMPLEX_SQNORM; REAL_POW_1_LT; NORM_POS_LE; ARITH];\n    MATCH_MP_TAC(REAL_ARITH `&0 < x /\\ &0 <= y ==> ~(x + y = &0)`) THEN\n    SIMP_TAC[REAL_LE_ADD; REAL_LE_MUL; REAL_POS; REAL_LE_POW_2] THEN\n    MATCH_MP_TAC REAL_LT_MUL THEN\n    ASM_REWRITE_TAC[REAL_ARITH `&0 < &1 - x - y <=> x + y < &1`] THEN\n    ASM_SIMP_TAC[GSYM COMPLEX_SQNORM; REAL_POW_1_LT; NORM_POS_LE; ARITH]]";
+|miz}));;
 
 let BETWEEN_KLEINIFY_MOEBIUS = Miz3_inline.prove
  (`!w x y z. norm w < &1 /\ norm x < &1 /\ norm y < &1 /\ norm z < &1
