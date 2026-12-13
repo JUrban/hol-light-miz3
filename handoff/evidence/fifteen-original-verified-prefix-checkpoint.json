@@ -30,5 +30,24 @@
     "processes": 2
   },
   "last_original_position": "@binding:Autoformalization/fifteen_theorem.ml:27113:4:CROSS124_1_NEG1_3_UNIVERSAL:0",
+  "later_native_checkpoint": {
+    "dispatcher_responded": true,
+    "elapsed_seconds": 17.16,
+    "exact_original_matches": 941,
+    "exact_original_prefix_matched": true,
+    "exact_prefix_sha256": "4c4062e0d3d457c23eee34790a1ef63a6f9fd115c4e1e354d8dcb8994d65c1d0",
+    "images": [
+      {
+        "bytes": 3876904960,
+        "name": "ckpt_ocamlrun_d26a4555-40000-3303a4b4a172a.dmtcp"
+      },
+      {
+        "bytes": 9316478976,
+        "name": "ckpt_ocamlrun_d26a4555-41000-38b1da263269d.dmtcp"
+      }
+    ],
+    "isolated_restore_processes": 2,
+    "last_original_position": "@binding:Autoformalization/fifteen_theorem.ml:27270:4:CROSS124_1_NEG1_6_FINITE_SHIFT:0"
+  },
   "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
 }
