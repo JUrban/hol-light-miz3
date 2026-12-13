@@ -1,5 +1,4 @@
 selector	producer	independent_checker	run	detail
-@binding:100/descartes.ml:143:4:ARTHAN_LEMMA:0	timeout		runs/repair-wave-213-shared-realanalysis/138a28988b712f1738fc/	400s
 @binding:100/independence.ml:392:4:COLLINEAR_KLEINIFY_MOEBIUS:0	worker_failed		runs/cauchy-descendants-original-context/a6218768371f04c7beca/	worker received OCaml signal -10
 @binding:100/pascal.ml:317:4:HOMOGENEOUS_CONIC_BRACKET:0	timeout		runs/100-pascal-original-prerequisites-retained-tactics-current-runtime/88b3c4f9dbcfc9dc70ec/	1200s
 @binding:100/pascal.ml:317:4:HOMOGENEOUS_CONIC_BRACKET:0	timeout		runs/cross-archives/c076288c82f78b8db20e/	240s

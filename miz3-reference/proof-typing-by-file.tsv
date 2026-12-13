@@ -38,7 +38,7 @@ GL/completeness.ml	48	16250	106
 100/reciprocity.ml	36	16044	99
 Probability/expectation.ml	479	15756	136
 Library/prime.ml	286	15301	103
-100/descartes.ml	21	15025	59
+100/descartes.ml	22	15025	59
 Complex/fundamental.ml	21	14852	80
 Arithmetic/tarski.ml	24	14656	89
 100/inclusion_exclusion.ml	15	14378	68

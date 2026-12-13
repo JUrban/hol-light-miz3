@@ -31305,6 +31305,7 @@ wf.ml	@binding:wf.ml:60:4:WF_DHAIN_TRANSITIVE:0	1	1
 100/desargues.ml	@binding:100/desargues.ml:94:4:DIRECTION_AXIOM_4:0	0	0
 100/descartes.ml	@binding:100/descartes.ml:109:4:VARIATION_3:0	0	0
 100/descartes.ml	@binding:100/descartes.ml:11:4:OPPOSITE_SIGNS:0	0	0
+100/descartes.ml	@binding:100/descartes.ml:143:4:ARTHAN_LEMMA:0	0	0
 100/descartes.ml	@binding:100/descartes.ml:16:4:VARIATION_SET_FINITE:0	0	0
 100/descartes.ml	@binding:100/descartes.ml:33:4:VARIATION_EQ:0	0	0
 100/descartes.ml	@binding:100/descartes.ml:355:4:REAL_POLYFUN_HAS_POSITIVE_ROOT:0	0	0

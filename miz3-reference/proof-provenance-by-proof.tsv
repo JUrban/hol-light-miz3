@@ -394,6 +394,7 @@ file	selector	proof_sha256	origin	repaired_source_context	evidence
 100/descartes.ml	@binding:100/descartes.ml:109:4:VARIATION_3:0	18dac64f5697a37ae749f172284c03f8b69b7fd50c43bcf9e0b1f8b6a6c7ce52	unknown	0	
 100/descartes.ml	@binding:100/descartes.ml:11:4:OPPOSITE_SIGNS:0	0b1ad0faef97fd4c5bc9c60650ddd0ac2cce26526d5dfbdd0f1b634177840516	unknown	0	
 100/descartes.ml	@binding:100/descartes.ml:122:4:VARIATION_OFFSET:0	812ec17f8b234ce7ca1fc77351aa29ce5279a04c6f483b5337567b48dcaac820	unknown	0	
+100/descartes.ml	@binding:100/descartes.ml:143:4:ARTHAN_LEMMA:0	56695f1787b66ac0fbda4f5cd9947c69e831e79eceaaf261de5abc0ae1d85260	exporter_recorded	1	runs/100-descartes-direct-original-tactic/445a9b849d228faae0dfa11453b8f8a9/proofs/445a9b849d228faae0dfa11453b8f8a9.exported.tsv
 100/descartes.ml	@binding:100/descartes.ml:16:4:VARIATION_SET_FINITE:0	7625a650e0611d2be813c2d9ae06b5b5ec01667dbf5a600a81ab233a750fa808	unknown	0	
 100/descartes.ml	@binding:100/descartes.ml:286:4:VARIATION_OPPOSITE_ENDS:0	417ed06945d24706529510e091109cd97bcc545bc3e4385a482a6cf7f3722de7	unknown	0	
 100/descartes.ml	@binding:100/descartes.ml:319:4:REAL_POLYFUN_SGN_AT_INFINITY:0	ebece87f14b1a628abe7d80c132a64ff4ee9e2acf992e491ad8eca0b431bb94d	unknown	0	

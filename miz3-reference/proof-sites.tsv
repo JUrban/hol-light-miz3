@@ -376,7 +376,7 @@ file	original_start	original_end	enclosing_bindings	placement	selectors	original
 100/descartes.ml	4066	5167	VARIATION_2	checked call	@binding:100/descartes.ml:88:4:VARIATION_2:0	badc9109ae3b529b4b1c34e40c6de3eebed2e473604ee854bc94bdd5ed3d3d9f
 100/descartes.ml	5189	5801	VARIATION_3	checked call	@binding:100/descartes.ml:109:4:VARIATION_3:0	82896c5bb6ec5e17dd1bbf197869905697a11abff5e3bd81591545e2ccc59878
 100/descartes.ml	5828	6666	VARIATION_OFFSET	checked call	@binding:100/descartes.ml:122:4:VARIATION_OFFSET:0	f308b61e7cd33986915ad7c2f3d1f6540f8e0ac59f3fbcf774de0d88e26557a9
-100/descartes.ml	6930	14064	ARTHAN_LEMMA	original call retained		628714282c5d28cba6a5e1bc7dfd52d9dbd7726393c3ad609b2d8f406f3a2ebc
+100/descartes.ml	6930	14064	ARTHAN_LEMMA	checked call	@binding:100/descartes.ml:143:4:ARTHAN_LEMMA:0	628714282c5d28cba6a5e1bc7dfd52d9dbd7726393c3ad609b2d8f406f3a2ebc
 100/descartes.ml	14339	15698	VARIATION_OPPOSITE_ENDS	checked call	@binding:100/descartes.ml:286:4:VARIATION_OPPOSITE_ENDS:0	4a6e83ed55730beb47109b538d00fdd9b7a0c87471712fefab894602e1b0aca3
 100/descartes.ml	16058	17854	REAL_POLYFUN_SGN_AT_INFINITY	checked call	@binding:100/descartes.ml:319:4:REAL_POLYFUN_SGN_AT_INFINITY:0	5f512566226ef5a2460085cf65ecaad2accd3e068bd7ec3a010bf903d03cbaf4
 100/descartes.ml	16276	16384	REAL_POLYFUN_SGN_AT_INFINITY/lemma	within a checked replacement	@binding:100/descartes.ml:319:4:REAL_POLYFUN_SGN_AT_INFINITY:0	476d2c038204c0676b0954679088cee6745cb8d11d26920ec6c3254510f64499

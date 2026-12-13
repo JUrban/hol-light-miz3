@@ -938,7 +938,6 @@ Geometric_Algebra/make	@binding:Geometric_Algebra/geometricalgebra.ml:173:4:HAS_
 100/dirichlet	@binding:100/dirichlet.ml:1372:4:DIVISORSUM_PRIMEPOW:0	84fde93cca9da09f44971f3a4b2d7b00
 100/dirichlet	@binding:100/dirichlet.ml:1383:4:DIVISORVSUM_PRIMEPOW:0	d6e89f7fe0da1edacbe5f8c6a8d46a84
 100/dirichlet	@binding:100/dirichlet.ml:19:4:VSUM_VSUM_DIVISORS:0	436d0eb317229570dfd1b20fb8bb79a9
-100/descartes	@binding:100/descartes.ml:143:4:ARTHAN_LEMMA:0	e55a36c4df9ae13ed86c942ed7a6670f
 Functionspaces/make	@binding:Functionspaces/L2.ml:42:4:FRECHET_REAL_DERIVATIVE_UNIQUE_WITHIN_CLOSED_INTERVAL:0	49548fc118f273a240d49f2b4be8fd27
 Functionspaces/make	@binding:Functionspaces/L2.ml:90:4:RINPROD_ALMOST_ZERO:0	96f5cf8331009d2867cb4eb6cd738f5a
 Functionspaces/make	@binding:Functionspaces/cfunspace.ml:167:14:__miz3_local_6078:0	d74f9da026eefbed8b12ffae109cd8a9
