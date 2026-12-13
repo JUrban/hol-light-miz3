@@ -293,9 +293,9 @@ Minisat/sat_script.ml	12	0	0	0	109	146
 Minisat/sat_tools.ml	3	0	0	0	103	107
 Mizarlight/duality.ml	4	0	0	0	1137	4506
 Mizarlight/duality_holby.ml	17	4	0	4	764	2454
-Model/modelset.ml	64	42	20	241	767	23292
-Model/semantics.ml	30	28	24	800	13698	1192502
-Model/syntax.ml	33	25	11	285	4135	162395
+Model/modelset.ml	64	17	7	90	462	10242
+Model/semantics.ml	30	11	10	631	3510	1192502
+Model/syntax.ml	33	10	7	166	983	46661
 Multivariate/canal.ml	336	16	15	651	283	85739
 Multivariate/cauchy.ml	480	81	81	12438	3221	1045529
 Multivariate/clifford.ml	64	2	2	34	523	30997

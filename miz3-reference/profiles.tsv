@@ -77,7 +77,7 @@ Arithmetic/make	partial	Arithmetic/make.ml	runs/arithmetic-original-axiom-and-ra
 100/lhopital	checked	100/lhopital.ml	runs/corpus-main/d291cdd0ed245801d629/|runs/repair-wave-58-shared-analysis/5c910b7ab60cda016aea/
 RichterHilbertAxiomGeometry/miz3/make	checked	RichterHilbertAxiomGeometry/miz3/make.ml	runs/corpus-main/8cb936dd1f3b275a154f/|runs/repair-wave-56-native-hilbert/82d1def9d568c9a2b46c/|runs/repair-wave-56-native-hilbert/8823da73df0f9a613d6d/|runs/repair-wave-56-native-hilbert/95db4acad481971cf973/|runs/repair-wave-57-stock-native-hilbert/4c1c4aa5f62528687b3d/|runs/repair-wave-57-stock-native-hilbert/628c97c981be5c69ca34/|runs/repair-wave-57-stock-native-hilbert/8c71526882daf50fca67/|runs/repair-wave-57-stock-native-hilbert/a18b869b2e81c0c52955/|runs/repair-wave-62-fixed-native-hilbert/a18b869b2e81c0c52955/
 Unity/make	checked	Unity/make.ml	runs/corpus-main/18c319cf83b14e603bc3/|runs/repair-wave-60-unity-preload/18c319cf83b14e603bc3/|runs/repair-wave-66-unity-tactics/18c319cf83b14e603bc3/|runs/repair-wave-77-unity-resolution/unity-resolution/
-Model/make	checked	Model/make.ml	runs/corpus-main/83617460ce9de2b48b45/|runs/ranked-model-and-logic-proof-typing/model-checked-reprints/|runs/repair-wave-70-frozen-corpus/83617460ce9de2b48b45/
+Model/make	checked	Model/make.ml	runs/corpus-main/83617460ce9de2b48b45/|runs/ranked-model-and-logic-proof-typing/model-checked-reprints/|runs/repair-wave-70-frozen-corpus/83617460ce9de2b48b45/|runs/model-exact-original-driver-automatic-origins/2164fc9cdfcfb9b18cb4/
 Library/words	checked	Library/words.ml	runs/automatic-local-library-words-provenance-inferred-conversions-and-word-type/84eb8b882474d2cb70ac/|runs/corpus-main/16d6d56e9687b090bca4/|runs/eager-conversion-proofs/e1830d9bcaffde8ece12/|runs/library-words-original-prerequisites-unknown-provenance-replay/cba89d7b7e880de3b6f3/|runs/library-words-original-prerequisites/7f7f7b3e64b0863430ce/|runs/repair-wave-70-frozen-corpus/16d6d56e9687b090bca4/
 GL/make	checked	GL/make.ml	runs/corpus-main/63852ef5d1180f787139/|runs/gl-typing-ranked-replay/4e7e5cbbb23d02310427/|runs/repair-wave-128-GL-inductive-set/be8954016bc4c5f7762e/|runs/repair-wave-70-frozen-corpus/63852ef5d1180f787139/
 100/liouville	checked	100/liouville.ml	runs/corpus-main/c313a673ec656a34b10d/
@@ -594,7 +594,7 @@ source/WZ/maxima.ml	loaded as dependency	WZ/maxima.ml
 source/WZ/examples.ml	loaded as dependency	WZ/examples.ml	
 source/Formal_ineqs/verifier/m_verifier_build.hl	loaded as dependency	Formal_ineqs/verifier/m_verifier_build.hl	
 source/Formal_ineqs/informal/informal_search.hl	loaded as dependency	Formal_ineqs/informal/informal_search.hl	
-source/Formal_ineqs/verifier/m_verifier.hl	selected bindings checked	Formal_ineqs/verifier/m_verifier.hl	runs/formal-verifier-original-private-module/fe02094bdb0ee9fa0012/|runs/formal-verifier-composition-tracked-runtime/495b36abb13062ec6026/
+source/Formal_ineqs/verifier/m_verifier.hl	selected bindings checked	Formal_ineqs/verifier/m_verifier.hl	runs/formal-verifier-composition-tracked-runtime/495b36abb13062ec6026/|runs/formal-verifier-original-private-module/fe02094bdb0ee9fa0012/
 source/Formal_ineqs/taylor/m_taylor_arith.hl	source load observed; binding coverage pending	Formal_ineqs/taylor/m_taylor_arith.hl	
 source/Formal_ineqs/taylor/m_taylor_arith2.hl	loaded as dependency	Formal_ineqs/taylor/m_taylor_arith2.hl	
 source/Probability/martingale_convergence.ml	loaded as dependency	Probability/martingale_convergence.ml	

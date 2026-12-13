@@ -5,15 +5,7 @@
 let INJ_LEMMA = Miz3_inline.prove
  (`(!x y. (f x = f y) ==> (x = y)) <=> (!x y. (f x = f y) <=> (x = y))`,
   ("@binding:Model/modelset.ml:5:4:INJ_LEMMA:0", {miz|parameter f be ?176746->?176741;
-(!(x:?176746) (y:?176746).
-     (f:?176746->?176741) (x:?176746) =
-     (f:?176746->?176741) (y:?176746)
-     ==> (x:?176746) = (y:?176746)) =
-(!(x:?176746) (y:?176746).
-     ((f:?176746->?176741) (x:?176746) =
-      (f:?176746->?176741) (y:?176746)) =
-     (x:?176746) =
-     (y:?176746)) [1] by MESON_TAC [];
+(forall x y. f x = f y ==> x = y) <=> (forall x y. f x = f y <=> x = y) by MESON_TAC [];
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -27,69 +19,43 @@ let valmod = new_definition
 
 let VALMOD = Miz3_inline.prove
  (`!v x y a. ((x |-> y) v) a = if a = x then y else v(a)`,
-  ("@binding:Model/modelset.ml:18:4:VALMOD:0", {miz|!(v:?176799->?176783) (x:?176799) (y:?176783) (a:?176799).
-    ((x:?176799) |-> (y:?176783)) (v:?176799->?176783) (a:?176799) =
-    (if (a:?176799) = (x:?176799)
-     then (y:?176783)
-     else (v:?176799->?176783) (a:?176799)) [1] by REWRITE_TAC [valmod];
+  ("@binding:Model/modelset.ml:18:4:VALMOD:0", {miz|!(v:?176799->?176783) x y a. ((x |-> y) v a = (if a = x then y else v a)) by REWRITE_TAC [valmod];
 |miz}));;
 
 let VALMOD_BASIC = Miz3_inline.prove
  (`!v x y. (x |-> y) v x = y`,
-  ("@binding:Model/modelset.ml:22:4:VALMOD_BASIC:0", {miz|!(v:?176816->?176813) (x:?176816) (y:?176813).
-    ((x:?176816) |-> (y:?176813)) (v:?176816->?176813) (x:?176816) =
-    (y:?176813) [1] by REWRITE_TAC [valmod];
+  ("@binding:Model/modelset.ml:22:4:VALMOD_BASIC:0", {miz|!(v:?176816->?176813) x y. ((x |-> y) v x = y) by REWRITE_TAC [valmod];
 |miz}));;
 
 let VALMOD_VALMOD_BASIC = Miz3_inline.prove
  (`!v a b x. (x |-> a) ((x |-> b) v) = (x |-> a) v`,
-  ("@binding:Model/modelset.ml:26:4:VALMOD_VALMOD_BASIC:0", {miz|!(v:?176854->?176853) (a:?176853) (b:?176853) (x:?176854).
-    ((x:?176854) |-> (a:?176853))
-    (((x:?176854) |-> (b:?176853)) (v:?176854->?176853)) =
-    ((x:?176854) |-> (a:?176853)) (v:?176854->?176853) [1]
+  ("@binding:Model/modelset.ml:26:4:VALMOD_VALMOD_BASIC:0", {miz|!v (a :?176853) b (x :?176854).
+    ((x :?176854) |-> (a :?176853)) (((x :?176854) |-> b) v) =
+    ((x :?176854) |-> (a :?176853)) v [1]
 proof
-  !(b:?176853) (a:?176853) (x:?176854) (x':?176854) (v:?176854->?176853).
-      (if (x':?176854) = (x:?176854)
-       then (a:?176853)
-       else if (x':?176854) = (x:?176854)
-            then (b:?176853)
-            else (v:?176854->?176853) (x':?176854)) =
-      (if (x':?176854) = (x:?176854)
-       then (a:?176853)
-       else (v:?176854->?176853) (x':?176854)) [2]
+  !b (a :?176853) x (x' :?176854) v.
+      (if (x' :?176854) = x
+       then (a :?176853)
+       else if (x' :?176854) = x then b else v (x' :?176854)) =
+      (if (x' :?176854) = x then (a :?176853) else v (x' :?176854)) [2]
   proof
     let b a be ?176853;
     let x x' be ?176854;
     let v be ?176854->?176853;
-    (x':?176854) = (x:?176854)
-    ==> (a:?176853) =
-        (if (T:bool)
-         then (a:?176853)
-         else (v:?176854->?176853) (x':?176854)) [3]
+    x' = x ==> a = (if T then a else v x') [3]
     proof
-      assume (x':?176854) = (x:?176854) [4];
+      assume x' = x [4];
     qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC []),4;
-    ~((x':?176854) = (x:?176854))
-    ==> (if (F:bool)
-         then (b:?176853)
-         else (v:?176854->?176853) (x':?176854)) =
-        (if (F:bool)
-         then (a:?176853)
-         else (v:?176854->?176853) (x':?176854)) [5]
+    ~(x' = x) ==> (if F then b else v x') = (if F then a else v x') [5]
     proof
-      assume ~((x':?176854) = (x:?176854)) [6];
+      assume ~(x' = x) [6];
     qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC []),6;
   qed by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),3,5;
-  !(v:?176854->?176853) (a:?176853) (b:?176853) (x:?176854) 
-      (x':?176854).
-      (if (x':?176854) = (x:?176854)
-       then (a:?176853)
-       else if (x':?176854) = (x:?176854)
-            then (b:?176853)
-            else (v:?176854->?176853) (x':?176854)) =
-      (if (x':?176854) = (x:?176854)
-       then (a:?176853)
-       else (v:?176854->?176853) (x':?176854)) [7]
+  !v (a :?176853) b x (x' :?176854).
+      (if (x' :?176854) = x
+       then (a :?176853)
+       else if (x' :?176854) = x then b else v (x' :?176854)) =
+      (if (x' :?176854) = x then (a :?176853) else v (x' :?176854)) [7]
     by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [valmod; FUN_EQ_THM]),7;
 |miz}));;
@@ -112,12 +78,7 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [valmod; FUN_EQ_THM]),2;
 let FORALL_VALMOD = Miz3_inline.prove
  (`!x. (!v a. P((x |-> a) v)) = (!v. P v)`,
   ("@binding:Model/modelset.ml:35:4:FORALL_VALMOD:0", {miz|parameter P be (?176894->?176893)->bool;
-!(x:?176894).
-    (!(v:?176894->?176893) (a:?176893).
-         (P:(?176894->?176893)->bool)
-         (((x:?176894) |-> (a:?176893)) (v:?176894->?176893))) =
-    (!(v:?176894->?176893).
-         (P:(?176894->?176893)->bool) (v:?176894->?176893)) [1] by MESON_TAC [VALMOD_REPEAT];
+forall x. (forall v a. P ((x |-> a) v)) <=> (forall v. P v) by MESON_TAC [VALMOD_REPEAT];
 |miz}));;
 
 let VALMOD_SWAP = Miz3_inline.prove
@@ -153,11 +114,7 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [valmod; FUN_EQ_THM]),2;
 
 let ind_model_tybij_th =
   Miz3_inline.prove(`?x. x IN @s:num->bool. ~(s = {}) /\ FINITE s`,
-         ("@binding:Model/modelset.ml:48:4:ind_model_tybij_th:0", {miz|?(x:num).
-    (x:num) IN
-    (@(s:num->bool).
-         ~((s:num->bool) = {}) /\
-         (FINITE:(num->bool)->bool) (s:num->bool)) [1] by MESON_TAC [MEMBER_NOT_EMPTY; IN_SING; FINITE_RULES];
+         ("@binding:Model/modelset.ml:48:4:ind_model_tybij_th:0", {miz|exists x. x IN (@s. ~(s = ({} :num->bool)) /\ FINITE s) by MESON_TAC [MEMBER_NOT_EMPTY; IN_SING; FINITE_RULES];
 |miz}));;
 
 let ind_model_tybij =
@@ -184,7 +141,7 @@ let ind_model_tybij =
  *******)
 
 let inacc_tybij_th = Miz3_inline.prove
- (`?x:num. x IN UNIV`,("@binding:Model/modelset.ml:75:4:inacc_tybij_th:0", {miz|?(x:num). (x:num) IN (:num) [1] by REWRITE_TAC [IN_UNIV];
+ (`?x:num. x IN UNIV`,("@binding:Model/modelset.ml:75:4:inacc_tybij_th:0", {miz|exists x. x IN (:num) by REWRITE_TAC [IN_UNIV];
 |miz}));;
 
 let inacc_tybij =
@@ -194,28 +151,13 @@ let I_AXIOM = Miz3_inline.prove
  (`UNIV:ind_model->bool <_c UNIV:I->bool /\
    (!s:A->bool. s <_c UNIV:I->bool ==> {t | t SUBSET s} <_c UNIV:I->bool)`,
   ("@binding:Model/modelset.ml:81:4:I_AXIOM:0", {miz|(:ind_model) <_c (:I) /\
-(!(s:A->bool).
-     (s:A->bool) <_c (:I)
-     ==> {(t:A->bool) | (t:A->bool) SUBSET (s:A->bool)} <_c (:I)) [1]
+(!(s :A->bool). s <_c (:I) ==> {t | t SUBSET s} <_c (:I))
 proof
-  (:ind_model) =
-  (IMAGE:(num->ind_model)->(num->bool)->ind_model->bool)
-  (mk_ind:num->ind_model)
-  (@(s:num->bool).
-       ~((s:num->bool) = {}) /\
-       (FINITE:(num->bool)->bool) (s:num->bool)) [2]
-    by MESON_TAC [EXTENSION; IN_IMAGE; IN_UNIV; ind_model_tybij];
-  (FINITE:(ind_model->bool)->bool)
-  ((IMAGE:(num->ind_model)->(num->bool)->ind_model->bool)
-   (mk_ind:num->ind_model)
-  (@(s:num->bool).
-       ~((s:num->bool) = {}) /\
-       (FINITE:(num->bool)->bool) (s:num->bool))) [3]
-    from MESON_TAC [FINITE_IMAGE; NOT_INSERT_EMPTY; FINITE_RULES];
-  (FINITE:(ind_model->bool)->bool) (:ind_model) [4] by MIZ3_HOL_BRANCHES [] 2 (SUBGOAL_THEN (parse_term "UNIV = IMAGE mk_ind (@s. ~(s = {}) /\\ FINITE s)")
-  SUBST1_TAC),2,3;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (exec_tactic "let lemma =\n  prove\n    ((parse_term \"!s. s <_c UNIV:I->bool <=> FINITE s\"),\n      (then_\n         (then_\n            (then_\n               (then_ (then_ GEN_TAC (REWRITE_TAC [FINITE_CARD_LT]))\n                  (MATCH_MP_TAC CARD_LT_CONG)) (REWRITE_TAC [CARD_EQ_REFL]))\n            (REWRITE_TAC [GSYM CARD_LE_ANTISYM; le_c; IN_UNIV]))\n         (MESON_TAC [inacc_tybij; IN_UNIV]))) in\nREWRITE_TAC [lemma; FINITE_POWERSET]"),4;
+  (:ind_model) = IMAGE mk_ind (@s. ~(s = {}) /\ FINITE s) [first] by MESON_TAC [EXTENSION; IN_IMAGE; IN_UNIV; ind_model_tybij];
+  FINITE (IMAGE mk_ind (@s. ~(s = {}) /\ FINITE s)) [second] by MESON_TAC [FINITE_IMAGE; NOT_INSERT_EMPTY; FINITE_RULES];
+  FINITE (:ind_model) [sufficient] by SUBGOAL_THEN `UNIV = IMAGE mk_ind (@s. ~(s = {}) /\ FINITE s)`
+    SUBST1_TAC, first, second;
+qed by exec_tactic "let lemma =\n  prove\n    ((parse_term \"!s. s <_c UNIV:I->bool <=> FINITE s\"),\n      (then_\n         (then_\n            (then_\n               (then_ (then_ GEN_TAC (REWRITE_TAC [FINITE_CARD_LT]))\n                  (MATCH_MP_TAC CARD_LT_CONG)) (REWRITE_TAC [CARD_EQ_REFL]))\n            (REWRITE_TAC [GSYM CARD_LE_ANTISYM; le_c; IN_UNIV]))\n         (MESON_TAC [inacc_tybij; IN_UNIV]))) in\nREWRITE_TAC [lemma; FINITE_POWERSET]", sufficient;
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -224,151 +166,61 @@ qed
 
 let I_INFINITE = Miz3_inline.prove
  (`INFINITE(UNIV:I->bool)`,
-  ("@binding:Model/modelset.ml:100:4:I_INFINITE:0", {miz|(INFINITE:(I->bool)->bool) (:I) [1]
+  ("@binding:Model/modelset.ml:100:4:I_INFINITE:0", {miz|INFINITE (:I)
 proof
-  (FINITE:(I->bool)->bool) (:I) ==> (F:bool) [2]
-  proof
-    assume (FINITE:(I->bool)->bool) (:I) [3];
-    ~((CARD:(I->bool)->num) (:I) = 0) [4]
-      by MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [CARD_EQ_0; GSYM MEMBER_NOT_EMPTY; IN_UNIV]),3;
-    0 < 2 EXP 0 [5] from REWRITE_TAC [EXP; ARITH];
-    !(n:num).
-        (n:num) < 2 EXP (n:num)
-        ==> (SUC:num->num) (n:num) < 2 EXP (SUC:num->num) (n:num) [6]
+  now [sufficient2]
+    assume FINITE (:I) [hyp];
+    thus false
     proof
-      let n be num;
-      assume (n:num) < 2 EXP (n:num) [7];
-      (n:num) < 2 EXP (n:num)
-      ==> (SUC:num->num) (n:num) < 2 * 2 EXP (n:num) [8] from ARITH_TAC;
-      (SUC:num->num) (n:num) < 2 * 2 EXP (n:num) [9]
-        by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM MP_TAC),7,8;
-    qed by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [EXP; ARITH]),7,9;
-    !(n:num). (n:num) < 2 EXP (n:num) [10]
-      by MIZ3_HOL_BRANCHES [] 2 (INDUCT_TAC),5,6;
-    (CARD:(I->bool)->num) (:I) - 1 <
-    2 EXP ((CARD:(I->bool)->num) (:I) - 1) [11]
-      by MIZ3_HOL_BRANCHES [""] 1 (SPEC_TAC ((parse_term "CARD(UNIV:I->bool) - 1"), (parse_term "n:num"))),3,10;
-    ~((CARD:(I->bool)->num) (:I) = 0)
-    ==> (CARD:(I->bool)->num) (:I) <=
-        2 EXP ((CARD:(I->bool)->num) (:I) - 1) [12]
-      by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC (ARITH_RULE (parse_term "a - 1 < b ==> ~(a = 0) ==> a <= b"))),3,11;
-    ~((CARD:(I->bool)->num) (:I) = 0)
-    ==> ~((CARD:(I->bool)->num) (:I) - 1 < (CARD:(I->bool)->num) (:I)
-          ==> 2 EXP ((CARD:(I->bool)->num) (:I) - 1) <
-              (CARD:(I->bool)->num) (:I)) [13]
-      by MIZ3_HOL_BRANCHES [""] 1 (SIMP_TAC [ARITH_RULE (parse_term "~(n = 0) ==> n - 1 < n"); NOT_LT]),3,12;
-    ~((CARD:(I->bool)->num) (:I) - 1 < (CARD:(I->bool)->num) (:I)
-      ==> 2 EXP ((CARD:(I->bool)->num) (:I) - 1) <
-          (CARD:(I->bool)->num) (:I)) [14]
-      by MIZ3_HOL_BRANCHES [""] 2 (SUBGOAL_THEN (parse_term "~(CARD(UNIV:I->bool) = 0)") MP_TAC),3,4,13;
-    (((~) :bool->bool)
-    ((((==>) :bool->bool->bool)
-     ((((<) :num->num->bool)
-       ((CARD :(num->bool)->num)
-        ((GSPEC :(num->bool)->num->bool)
-         (\(v :num).
-          (((?) :(num->bool)->bool)
-           (\(n :num).
-            ((((SETSPEC :num->bool->num->bool) (v :num))
-              ((((<) :num->num->bool) (n :num))
-               ((((-) :num->num->num)
-                 ((CARD :(I->bool)->num) (UNIV :I->bool)))
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-             (n :num)))))))) ((CARD :(I->bool)->num) (UNIV :I->bool))))
-    ((((<) :num->num->bool)
-      ((CARD :((num->bool)->bool)->num)
-       ((GSPEC :((num->bool)->bool)->(num->bool)->bool)
-        (\(v :num->bool).
-         (((?) :((num->bool)->bool)->bool)
-          (\(t :num->bool).
-           ((((SETSPEC :(num->bool)->bool->(num->bool)->bool)
-              (v :num->bool))
-             ((((SUBSET) :(num->bool)->(num->bool)->bool)
-               (t :num->bool))
-              ((GSPEC :(num->bool)->num->bool)
-               (\(v :num).
-                (((?) :(num->bool)->bool)
-                 (\(n :num).
-                  ((((SETSPEC :num->bool->num->bool) (v :num))
-                    ((((<) :num->num->bool) (n :num))
-                     ((((-) :num->num->num)
-                       ((CARD :(I->bool)->num) (UNIV :I->bool)))
-                      ((NUMERAL :num->num)
-                       ((BIT1 :num->num) (_0 :num)))))) (n :num))))))))
-            (t :num->bool))))))))
-     ((CARD :(I->bool)->num) (UNIV :I->bool))))) [15]
-      by MIZ3_HOL_BRANCHES [""] 1 (SIMP_TAC [CARD_NUMSEG_LT; CARD_POWERSET; FINITE_NUMSEG_LT]),3,14;
-    ((((==>) :bool->bool->bool)
-      ((((==>) :bool->bool->bool)
-        ((((<_c) :(num->bool)->(I->bool)->bool)
-          ((GSPEC :(num->bool)->num->bool)
-           (\(v :num).
-            (((?) :(num->bool)->bool)
-             (\(n :num).
-              ((((SETSPEC :num->bool->num->bool) (v :num))
-                ((((<) :num->num->bool) (n :num))
-                 ((((-) :num->num->num)
-                   ((CARD :(I->bool)->num) (UNIV :I->bool)))
-                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-               (n :num))))))) (UNIV :I->bool)))
-       ((((<_c) :((num->bool)->bool)->(I->bool)->bool)
-         ((GSPEC :((num->bool)->bool)->(num->bool)->bool)
-          (\(v :num->bool).
-           (((?) :((num->bool)->bool)->bool)
-            (\(t :num->bool).
-             ((((SETSPEC :(num->bool)->bool->(num->bool)->bool)
-                (v :num->bool))
-               ((((SUBSET) :(num->bool)->(num->bool)->bool)
-                 (t :num->bool))
-                ((GSPEC :(num->bool)->num->bool)
-                 (\(v :num).
-                  (((?) :(num->bool)->bool)
-                   (\(n :num).
-                    ((((SETSPEC :num->bool->num->bool) (v :num))
-                      ((((<) :num->num->bool) (n :num))
-                       ((((-) :num->num->num)
-                         ((CARD :(I->bool)->num) (UNIV :I->bool)))
-                        ((NUMERAL :num->num)
-                         ((BIT1 :num->num) (_0 :num)))))) (n :num))))))))
-              (t :num->bool))))))) (UNIV :I->bool)))) (F :bool)) [16]
-      by MIZ3_HOL_BRANCHES [""] 1 (ASM_SIMP_TAC [CARD_LT_CARD; FINITE_NUMSEG_LT; FINITE_POWERSET]),3,15;
-  qed
-    by MIZ3_HOL_BRANCHES [""] 1 (MP_TAC
-  (ISPEC (parse_term "{n | n < CARD(UNIV:I->bool) - 1}") (CONJUNCT2 I_AXIOM))),3,16;
-  ~(FINITE:(I->bool)->bool) (:I) [17]
-    by MIZ3_HOL_BRANCHES [] 1 (DISCH_TAC),2;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [INFINITE]),17;
+      ~(CARD (:I) = 0) [first] by ASM_SIMP_TAC [CARD_EQ_0; GSYM MEMBER_NOT_EMPTY; IN_UNIV], hyp;
+      ~(CARD (:I) = 0)
+      ==> ~(CARD (:I) - 1 < CARD (:I) ==> 2 EXP (CARD (:I) - 1) < CARD (:I)) [second]
+      proof
+        0 < 2 EXP 0 [base] by REWRITE_TAC [EXP; ARITH];
+        now [step]
+          let n be num;
+          assume n < 2 EXP n [hyp2];
+          thus SUC n < 2 EXP SUC n
+          proof
+            n < 2 EXP n ==> SUC n < 2 * 2 EXP n [sufficient11] by ARITH_TAC;
+            SUC n < 2 * 2 EXP n [sufficient10] by MATCH_MP_TAC, sufficient11, hyp2;
+          qed by REWRITE_TAC [EXP; ARITH], sufficient10;
+        end;
+        forall n. n < 2 EXP n [sufficient9] by INDUCT_TAC, base, step;
+        forall n. n < 2 EXP n [sufficient8] by POP_ASSUM (K ALL_TAC), hyp, sufficient9;
+        CARD (:I) - 1 < 2 EXP (CARD (:I) - 1) [sufficient7] by SPEC_TAC (`CARD(UNIV:I->bool) - 1`, `n:num`), hyp, sufficient8;
+        ~(CARD (:I) = 0) ==> CARD (:I) <= 2 EXP (CARD (:I) - 1) [sufficient6] by MATCH_MP_TAC (ARITH_RULE `a - 1 < b ==> ~(a = 0) ==> a <= b`), sufficient7;
+      qed by SIMP_TAC [ARITH_RULE `~(n = 0) ==> n - 1 < n`; NOT_LT], hyp, sufficient6;
+      ~(CARD (:I) - 1 < CARD (:I) ==> 2 EXP (CARD (:I) - 1) < CARD (:I)) [sufficient5] by SUBGOAL_THEN `~(CARD(UNIV:I->bool) = 0)` MP_TAC, hyp, first, second;
+      ~(CARD {n | n < CARD (:I) - 1} < CARD (:I)
+        ==> CARD {t | t SUBSET {n | n < CARD (:I) - 1}} < CARD (:I)) [sufficient4] by SIMP_TAC [CARD_NUMSEG_LT; CARD_POWERSET; FINITE_NUMSEG_LT], hyp, sufficient5;
+      ({n | n < CARD (:I) - 1} <_c (:I)
+       ==> {t | t SUBSET {n | n < CARD (:I) - 1}} <_c (:I))
+      ==> false [sufficient3] by ASM_SIMP_TAC [CARD_LT_CARD; FINITE_NUMSEG_LT; FINITE_POWERSET], hyp, sufficient4;
+    qed by MP_TAC
+      (ISPEC `{n | n < CARD(UNIV:I->bool) - 1}` (CONJUNCT2 I_AXIOM)), hyp, sufficient3;
+  end;
+  ~FINITE (:I) [sufficient] by DISCH_TAC, sufficient2;
+qed by REWRITE_TAC [INFINITE], sufficient;
 |miz}));;
 
 let I_PAIR_EXISTS = Miz3_inline.prove
  (`?f:I#I->I. !x y. (f x = f y) ==> (x = y)`,
-  ("@binding:Model/modelset.ml:114:4:I_PAIR_EXISTS:0", {miz|?(f:I#I->I).
-    !(x:I#I) (y:I#I).
-        (f:I#I->I) (x:I#I) = (f:I#I->I) (y:I#I) ==> (x:I#I) = (y:I#I) [1]
+  ("@binding:Model/modelset.ml:114:4:I_PAIR_EXISTS:0", {miz|exists (f :I#I->I). forall x y. (f :I#I->I) x = (f :I#I->I) y ==> x = y
 proof
-  !(x:I#I). ?(x':I) (y:I). (x:I#I) = (x':I),(y:I) [2]
-    by MESON_TAC [PAIR];
-  (:I) *_c (:I) = (:I#I) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [EXTENSION; mul_c; IN_ELIM_THM; IN_UNIV]),2;
-  ((=_c):(I#I->bool)->(I->bool)->bool) ((:I) *_c (:I)) =
-  ((=_c):(I#I->bool)->(I->bool)->bool) (:I#I) [4]
-    by MIZ3_HOL_BRANCHES [] 1 (AP_TERM_TAC),3;
-  ((:I) *_c (:I) =_c (:I)) = ((:I#I) =_c (:I)) [5]
-    by MIZ3_HOL_BRANCHES [] 1 (AP_THM_TAC),4;
-  (:I) *_c (:I) =_c (:I) ==> (:I#I) =_c (:I) [6]
-    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC (TAUT (parse_term "(a = b) ==> a ==> b"))),5;
-  (:I#I) =_c (:I) [7]
-    by MIZ3_HOL_BRANCHES [] 1 (MP_TAC (MATCH_MP CARD_SQUARE_INFINITE I_INFINITE)),6;
-  (:I#I) <=_c (:I) [8]
-    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC CARD_EQ_IMP_LE),7;
+  (:I#I) <=_c (:I) [first]
+  proof
+    (:I) *_c (:I) = (:I#I) [sufficient5] by (REWRITE_TAC [EXTENSION; mul_c; IN_ELIM_THM; IN_UNIV] THEN MESON_TAC [PAIR]);
+    ((=_c) :(I#I->bool)->(I->bool)->bool) ((:I) *_c (:I)) =
+    ((=_c) :(I#I->bool)->(I->bool)->bool) (:I#I) [sufficient4] by AP_TERM_TAC, sufficient5;
+    (:I) *_c (:I) =_c (:I) <=> (:I#I) =_c (:I) [sufficient3] by AP_THM_TAC, sufficient4;
+    (:I) *_c (:I) =_c (:I) ==> (:I#I) =_c (:I) [sufficient2] by MATCH_MP_TAC (TAUT `(a = b) ==> a ==> b`), sufficient3;
+    (:I#I) =_c (:I) [sufficient] by MP_TAC (MATCH_MP CARD_SQUARE_INFINITE I_INFINITE), sufficient2;
+  qed by MATCH_MP_TAC CARD_EQ_IMP_LE, sufficient;
   (:I#I) <=_c (:I)
-  ==> (?(f:I#I->I).
-           !(x:I#I) (y:I#I).
-               (f:I#I->I) (x:I#I) = (f:I#I->I) (y:I#I)
-               ==> (x:I#I) = (y:I#I)) [9]
-    from REWRITE_TAC [le_c; IN_UNIV];
-qed
-  by MIZ3_HOL_BRANCHES [] 2 (SUBGOAL_THEN (parse_term "UNIV:I#I->bool <=_c UNIV:I->bool") MP_TAC),8,9;
+  ==> (exists (f :I#I->I).
+           forall x y. (f :I#I->I) x = (f :I#I->I) y ==> x = y) [second] by REWRITE_TAC [le_c; IN_UNIV];
+qed by SUBGOAL_THEN `UNIV:I#I->bool <=_c UNIV:I->bool` MP_TAC, first, second;
 |miz}));;
 
 let I_PAIR = REWRITE_RULE[INJ_LEMMA]
@@ -380,26 +232,22 @@ let I_PAIR = REWRITE_RULE[INJ_LEMMA]
 
 let CARD_BOOL_LT_I = Miz3_inline.prove
  (`UNIV:bool->bool <_c UNIV:I->bool`,
-  ("@binding:Model/modelset.ml:131:4:CARD_BOOL_LT_I:0", {miz|(:bool) <_c (:I) [1]
+  ("@binding:Model/modelset.ml:131:4:CARD_BOOL_LT_I:0", {miz|(:bool) <_c (:I)
 proof
-  (:I) <=_c (:bool) ==> (F:bool) [2]
-  proof
-    assume (:I) <=_c (:bool) [3];
-    !(x:bool). ~(x:bool) \/ (x:bool) \/ (x:bool) IN {} [4]
-      by MIZ3_HOL_CONTEXT [""] (MESON_TAC []),3;
-    (:bool) = {(F:bool), (T:bool)} [5]
-      by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [EXTENSION; IN_UNIV; IN_INSERT]),3,4;
-    (FINITE:(bool->bool)->bool) {(F:bool), (T:bool)} [6]
-      by MIZ3_HOL_CONTEXT [""] (SIMP_TAC [FINITE_RULES]),3;
-    (FINITE:(bool->bool)->bool) (:bool) [7]
-      by MIZ3_HOL_BRANCHES [""] 2 (SUBGOAL_THEN (parse_term "UNIV:bool->bool = {F,T}") SUBST1_TAC),3,5,6;
-    (FINITE:(I->bool)->bool) (:I) [8] by MIZ3_HOL_BRANCHES [""] 1 (SUBGOAL_THEN (parse_term "FINITE(UNIV:bool->bool)")
-  (fun th -> ASM_MESON_TAC [th; CARD_LE_FINITE])),3,7;
-    (INFINITE:(I->bool)->bool) (:I) ==> (F:bool) [9]
-      by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [INFINITE]),3,8;
-  qed by MIZ3_HOL_BRANCHES [""] 1 (MP_TAC I_INFINITE),3,9;
-  ~((:I) <=_c (:bool)) [10] by MIZ3_HOL_BRANCHES [] 1 (DISCH_TAC),2;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [GSYM CARD_NOT_LE]),10;
+  now [sufficient2]
+    assume (:I) <=_c (:bool) [hyp];
+    thus false
+    proof
+      (:bool) = {false, true} [first] by (REWRITE_TAC [EXTENSION; IN_UNIV; IN_INSERT] THEN MESON_TAC []), hyp;
+      FINITE {false, true} [second] by SIMP_TAC [FINITE_RULES];
+      FINITE (:bool) [sufficient5] by SUBGOAL_THEN (parse_term "UNIV:bool->bool = {F,T}") SUBST1_TAC, hyp, first, second;
+      FINITE (:I) [sufficient4] by SUBGOAL_THEN (parse_term "FINITE(UNIV:bool->bool)")
+        (fun th -> ASM_MESON_TAC [th; CARD_LE_FINITE]), hyp, sufficient5;
+      INFINITE (:I) ==> false [sufficient3] by REWRITE_TAC [INFINITE], sufficient4;
+    qed by MP_TAC I_INFINITE, hyp, sufficient3;
+  end;
+  ~((:I) <=_c (:bool)) [sufficient] by DISCH_TAC, sufficient2;
+qed by REWRITE_TAC [GSYM CARD_NOT_LE], sufficient;
 |miz}));;
 
 let I_BOOL_EXISTS = Miz3_inline.prove
@@ -451,37 +299,17 @@ let I_SET_EXISTS = Miz3_inline.prove
         s <_c UNIV:I->bool
         ==> ?f:(I->bool)->I. !t u. t SUBSET s /\ u SUBSET s /\ (f t = f u)
                                    ==> (t = u)`,
-  ("@binding:Model/modelset.ml:160:4:I_SET_EXISTS:0", {miz|!(s:I->bool).
-    (s:I->bool) <_c (:I)
-    ==> (?(f:(I->bool)->I).
-             !(t:I->bool) (u:I->bool).
-                 (t:I->bool) SUBSET (s:I->bool) /\
-                 (u:I->bool) SUBSET (s:I->bool) /\
-                 (f:(I->bool)->I) (t:I->bool) =
-                 (f:(I->bool)->I) (u:I->bool)
-                 ==> (t:I->bool) = (u:I->bool)) [1]
+  ("@binding:Model/modelset.ml:160:4:I_SET_EXISTS:0", {miz|!(s:I->bool). (s <_c (:I)
+==> (exists f.
+         forall t u.
+             t SUBSET s /\ u SUBSET s /\ (f t :I) = f u ==> t = u))
 proof
   let s be I->bool;
-  {(t:I->bool) | (t:I->bool) SUBSET (s:I->bool)} <=_c (:I)
-  ==> (?(f:(I->bool)->I).
-           !(t:I->bool) (u:I->bool).
-               (t:I->bool) SUBSET (s:I->bool) /\
-               (u:I->bool) SUBSET (s:I->bool) /\
-               (f:(I->bool)->I) (t:I->bool) =
-               (f:(I->bool)->I) (u:I->bool)
-               ==> (t:I->bool) = (u:I->bool)) [2]
-    by REWRITE_TAC [le_c; IN_UNIV; IN_ELIM_THM];
-  {(t:I->bool) | (t:I->bool) SUBSET (s:I->bool)} <_c (:I)
-  ==> (?(f:(I->bool)->I).
-           !(t:I->bool) (u:I->bool).
-               (t:I->bool) SUBSET (s:I->bool) /\
-               (u:I->bool) SUBSET (s:I->bool) /\
-               (f:(I->bool)->I) (t:I->bool) =
-               (f:(I->bool)->I) (u:I->bool)
-               ==> (t:I->bool) = (u:I->bool)) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN ((o) MP_TAC (MATCH_MP CARD_LT_IMP_LE))),2;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN ((o) MP_TAC (MATCH_MP (CONJUNCT2 I_AXIOM)))),3;
+  {t | t SUBSET s} <_c (:I)
+  ==> (exists f.
+           forall t u.
+               t SUBSET s /\ u SUBSET s /\ (f t :I) = f u ==> t = u) [sufficient] by (DISCH_THEN ((o) MP_TAC (MATCH_MP CARD_LT_IMP_LE)) THEN REWRITE_TAC [le_c; IN_UNIV; IN_ELIM_THM]);
+qed by DISCH_THEN ((o) MP_TAC (MATCH_MP (CONJUNCT2 I_AXIOM))), sufficient;
 |miz}));;
 
 let I_SET = new_specification ["I_SET"]
@@ -497,36 +325,16 @@ let setlevel_INDUCT,setlevel_RECURSION = define_type
            | Powerset setlevel
            | Cartprod setlevel setlevel";;
 
-let setlevel_DISTINCT = (Miz3_inline.theorem "@binding:Model/modelset.ml:182:4:setlevel_DISTINCT:0" {miz|~((Ur_bool:setlevel) = (Ur_ind:setlevel)) /\
-(!(a':setlevel).
-     ~((Ur_bool:setlevel) =
-       (Powerset:setlevel->setlevel) (a':setlevel))) /\
-(!(a0':setlevel) (a1':setlevel).
-     ~((Ur_bool:setlevel) =
-       (Cartprod:setlevel->setlevel->setlevel) (a0':setlevel)
-       (a1':setlevel))) /\
-(!(a':setlevel).
-     ~((Ur_ind:setlevel) = (Powerset:setlevel->setlevel) (a':setlevel))) /\
-(!(a0':setlevel) (a1':setlevel).
-     ~((Ur_ind:setlevel) =
-       (Cartprod:setlevel->setlevel->setlevel) (a0':setlevel)
-       (a1':setlevel))) /\
-(!(a:setlevel) (a0':setlevel) (a1':setlevel).
-     ~((Powerset:setlevel->setlevel) (a:setlevel) =
-       (Cartprod:setlevel->setlevel->setlevel) (a0':setlevel)
-       (a1':setlevel))) [1] by ACCEPT_TAC (distinctness "setlevel");
+let setlevel_DISTINCT = (Miz3_inline.theorem "@binding:Model/modelset.ml:182:4:setlevel_DISTINCT:0" {miz|~(Ur_bool = Ur_ind) /\
+(!a'. ~(Ur_bool = Powerset a')) /\
+(!a0' a1'. ~(Ur_bool = Cartprod a0' a1')) /\
+(!a'. ~(Ur_ind = Powerset a')) /\
+(!a0' a1'. ~(Ur_ind = Cartprod a0' a1')) /\
+(!a a0' a1'. ~(Powerset a = Cartprod a0' a1')) [1] by ACCEPT_TAC (distinctness "setlevel");
 |miz});;
-let setlevel_INJ = (Miz3_inline.theorem "@binding:Model/modelset.ml:183:4:setlevel_INJ:0" {miz|(!(a:setlevel) (a':setlevel).
-     ((Powerset:setlevel->setlevel) (a:setlevel) =
-      (Powerset:setlevel->setlevel) (a':setlevel)) =
-     (a:setlevel) =
-     (a':setlevel)) /\
-(!(a0:setlevel) (a1:setlevel) (a0':setlevel) (a1':setlevel).
-     ((Cartprod:setlevel->setlevel->setlevel) (a0:setlevel)
-      (a1:setlevel) =
-      (Cartprod:setlevel->setlevel->setlevel) (a0':setlevel)
-      (a1':setlevel)) =
-     ((a0:setlevel) = (a0':setlevel) /\ (a1:setlevel) = (a1':setlevel))) [1] by ACCEPT_TAC (injectivity "setlevel");
+let setlevel_INJ = (Miz3_inline.theorem "@binding:Model/modelset.ml:183:4:setlevel_INJ:0" {miz|(!a a'. (Powerset a = Powerset a') = a = a') /\
+(!a0 a1 a0' a1'.
+     (Cartprod a0 a1 = Cartprod a0' a1') = (a0 = a0' /\ a1 = a1')) [1] by ACCEPT_TAC (injectivity "setlevel");
 |miz});;
 
 (* ------------------------------------------------------------------------- *)
@@ -547,175 +355,56 @@ let setlevel = new_recursive_definition setlevel_RECURSION
 
 let SETLEVEL_CARD = Miz3_inline.prove
  (`!l. setlevel l <_c UNIV:I->bool`,
-  ("@binding:Model/modelset.ml:201:4:SETLEVEL_CARD:0", {miz|!(l:setlevel). (setlevel:setlevel->I->bool) (l:setlevel) <_c (:I) [1]
+  ("@binding:Model/modelset.ml:201:4:SETLEVEL_CARD:0", {miz|!l. (setlevel l <_c (:I))
 proof
-  (IMAGE:(bool->I)->(bool->bool)->I->bool) (I_BOOL:bool->I) (:bool) <=_c
-  (:bool) /\
-  (:bool) <_c (:I) [2] by REWRITE_TAC [CARD_LE_IMAGE; CARD_BOOL_LT_I];
-  (IMAGE:(bool->I)->(bool->bool)->I->bool) (I_BOOL:bool->I) (:bool) <_c
-  (:I) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (TRANS_TAC CARD_LET_TRANS (parse_term "UNIV:bool->bool")),2;
-  (IMAGE:(ind_model->I)->(ind_model->bool)->I->bool)
-  (I_IND:ind_model->I)
-  (:ind_model) <=_c
-  (:ind_model) /\
-  (:ind_model) <_c (:I) [4] from REWRITE_TAC [CARD_LE_IMAGE; I_AXIOM];
-  (IMAGE:(ind_model->I)->(ind_model->bool)->I->bool)
-  (I_IND:ind_model->I)
-  (:ind_model) <_c
-  (:I) [5]
-    by MIZ3_HOL_BRANCHES [] 1 (TRANS_TAC CARD_LET_TRANS (parse_term "UNIV:ind_model->bool")),4;
-  !(l:setlevel).
-      (setlevel:setlevel->I->bool) (l:setlevel) <_c (:I)
-      ==> (IMAGE:((I->bool)->I)->((I->bool)->bool)->I->bool)
-          ((I_SET:(I->bool)->(I->bool)->I)
-          ((setlevel:setlevel->I->bool) (l:setlevel)))
-          {(s:I->bool) | (s:I->bool) SUBSET
-                         (setlevel:setlevel->I->bool) (l:setlevel)} <_c
-          (:I) [6]
+  IMAGE I_BOOL (:bool) <_c (:I) [branch] by (TRANS_TAC CARD_LET_TRANS `UNIV:bool->bool` THEN REWRITE_TAC [CARD_LE_IMAGE; CARD_BOOL_LT_I]);
+  IMAGE I_IND (:ind_model) <_c (:I) [branch2] by (TRANS_TAC CARD_LET_TRANS `UNIV:ind_model->bool` THEN REWRITE_TAC [CARD_LE_IMAGE; I_AXIOM]);
+  forall a.
+      setlevel a <_c (:I)
+      ==> IMAGE (I_SET (setlevel a)) {s | s SUBSET setlevel a} <_c (:I) [branch3]
   proof
-    let l be setlevel;
-    (setlevel:setlevel->I->bool) (l:setlevel) <_c (:I)
-    ==> (IMAGE:((I->bool)->I)->((I->bool)->bool)->I->bool)
-        ((I_SET:(I->bool)->(I->bool)->I)
-        ((setlevel:setlevel->I->bool) (l:setlevel)))
-        {(s:I->bool) | (s:I->bool) SUBSET
-                       (setlevel:setlevel->I->bool) (l:setlevel)} <_c
-        (:I) [7]
-    proof
-      assume (setlevel:setlevel->I->bool) (l:setlevel) <_c (:I) [8];
-      ((((/\) :bool->bool->bool)
-        ((((<=_c) :(I->bool)->((I->bool)->bool)->bool)
-          (((IMAGE :((I->bool)->I)->((I->bool)->bool)->I->bool)
-            ((I_SET :(I->bool)->(I->bool)->I)
-             ((setlevel :setlevel->I->bool) (l :setlevel))))
-           ((GSPEC :((I->bool)->bool)->(I->bool)->bool)
-            (\(v :I->bool).
-             (((?) :((I->bool)->bool)->bool)
-              (\(s :I->bool).
-               ((((SETSPEC :(I->bool)->bool->(I->bool)->bool)
-                  (v :I->bool))
-                 ((((SUBSET) :(I->bool)->(I->bool)->bool) (s :I->bool))
-                  ((setlevel :setlevel->I->bool) (l :setlevel))))
-                (s :I->bool))))))))
-         ((GSPEC :((I->bool)->bool)->(I->bool)->bool)
-          (\(v :I->bool).
-           (((?) :((I->bool)->bool)->bool)
-            (\(s :I->bool).
-             ((((SETSPEC :(I->bool)->bool->(I->bool)->bool)
-                (v :I->bool))
-               ((((SUBSET) :(I->bool)->(I->bool)->bool) (s :I->bool))
-                ((setlevel :setlevel->I->bool) (l :setlevel))))
-              (s :I->bool))))))))
-       ((((<_c) :((I->bool)->bool)->(I->bool)->bool)
-         ((GSPEC :((I->bool)->bool)->(I->bool)->bool)
-          (\(v :I->bool).
-           (((?) :((I->bool)->bool)->bool)
-            (\(s :I->bool).
-             ((((SETSPEC :(I->bool)->bool->(I->bool)->bool)
-                (v :I->bool))
-               ((((SUBSET) :(I->bool)->(I->bool)->bool) (s :I->bool))
-                ((setlevel :setlevel->I->bool) (l :setlevel))))
-              (s :I->bool))))))) (UNIV :I->bool))) [9]
-        by MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [I_AXIOM; CARD_LE_IMAGE]),8;
-    qed
-      by MIZ3_HOL_BRANCHES [""] 1 (TRANS_TAC CARD_LET_TRANS (parse_term "{s | s SUBSET (setlevel l)}")),8,9;
-  qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_TAC),7;
-  !(a:setlevel).
-      (setlevel:setlevel->I->bool) (a:setlevel) <_c (:I)
-      ==> (IMAGE:((I->bool)->I)->((I->bool)->bool)->I->bool)
-          ((I_SET:(I->bool)->(I->bool)->I)
-          ((setlevel:setlevel->I->bool) (a:setlevel)))
-          {(s:I->bool) | (s:I->bool) SUBSET
-                         (setlevel:setlevel->I->bool) (a:setlevel)} <_c
-          (:I) [10]
-    by MIZ3_HOL_BRANCHES [] 1 (X_GEN_TAC (parse_term "l:setlevel")),6;
-  !(l1:setlevel) (l2:setlevel).
-      (setlevel:setlevel->I->bool) (l1:setlevel) <_c (:I) /\
-      (setlevel:setlevel->I->bool) (l2:setlevel) <_c (:I)
-      ==> (IMAGE:(I#I->I)->(I#I->bool)->I->bool) (I_PAIR:I#I->I)
-          {(x:I),(y:I) | (x:I) IN
-                         (setlevel:setlevel->I->bool) (l1:setlevel) /\
-                         (y:I) IN
-                         (setlevel:setlevel->I->bool) (l2:setlevel)} <_c
-          (:I) [11]
+    now [sufficient3]
+      let l be setlevel;
+      thus setlevel l <_c (:I)
+      ==> IMAGE (I_SET (setlevel l)) {s | s SUBSET setlevel l} <_c (:I)
+      proof
+        assume setlevel l <_c (:I) [hyp];
+      qed by (TRANS_TAC CARD_LET_TRANS `{s | s SUBSET (setlevel l)}` THEN ASM_SIMP_TAC [I_AXIOM; CARD_LE_IMAGE]), hyp;
+    end;
+  qed by X_GEN_TAC `l:setlevel`, sufficient3;
+  forall a0 a1.
+      setlevel a0 <_c (:I) /\ setlevel a1 <_c (:I)
+      ==> IMAGE I_PAIR {x,y | x IN setlevel a0 /\ y IN setlevel a1} <_c
+          (:I) [branch4]
   proof
-    let l1 l2 be setlevel;
-    (setlevel:setlevel->I->bool) (l2:setlevel) <_c (:I)
-    ==> (setlevel:setlevel->I->bool) (l1:setlevel) <_c (:I)
-    ==> (IMAGE:(I#I->I)->(I#I->bool)->I->bool) (I_PAIR:I#I->I)
-        {(x:I),(y:I) | (x:I) IN
-                       (setlevel:setlevel->I->bool) (l1:setlevel) /\
-                       (y:I) IN
-                       (setlevel:setlevel->I->bool) (l2:setlevel)} <_c
-        (:I) [12]
-    proof
-      assume (setlevel:setlevel->I->bool) (l2:setlevel) <_c (:I) [13];
-      assume (setlevel:setlevel->I->bool) (l1:setlevel) <_c (:I) [14];
-      (IMAGE:(I#I->I)->(I#I->bool)->I->bool) (I_PAIR:I#I->I)
-      {(x:I),(y:I) | (x:I) IN
-                     (setlevel:setlevel->I->bool) (l1:setlevel) /\
-                     (y:I) IN
-                     (setlevel:setlevel->I->bool) (l2:setlevel)} <=_c
-      (setlevel:setlevel->I->bool) (l1:setlevel) *_c
-      (setlevel:setlevel->I->bool) (l2:setlevel) /\
-      (setlevel:setlevel->I->bool) (l1:setlevel) *_c
-      (setlevel:setlevel->I->bool) (l2:setlevel) <_c
-      (:I) [15]
-        by MIZ3_HOL_CONTEXT [""; ""] (ASM_SIMP_TAC [CARD_MUL_LT_INFINITE; I_INFINITE; GSYM mul_c; CARD_LE_IMAGE]),14,13;
-    qed
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (TRANS_TAC CARD_LET_TRANS (parse_term "setlevel l1 *_c setlevel l2")),14,13,15;
-  qed by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),12;
-  !(a0:setlevel) (a1:setlevel).
-      (setlevel:setlevel->I->bool) (a0:setlevel) <_c (:I) /\
-      (setlevel:setlevel->I->bool) (a1:setlevel) <_c (:I)
-      ==> (IMAGE:(I#I->I)->(I#I->bool)->I->bool) (I_PAIR:I#I->I)
-          {(x:I),(y:I) | (x:I) IN
-                         (setlevel:setlevel->I->bool) (a0:setlevel) /\
-                         (y:I) IN
-                         (setlevel:setlevel->I->bool) (a1:setlevel)} <_c
-          (:I) [16]
-    by MIZ3_HOL_BRANCHES [] 1 (MAP_EVERY X_GEN_TAC [parse_term "l1:setlevel"; parse_term "l2:setlevel"]),11;
-  (IMAGE:(bool->I)->(bool->bool)->I->bool) (I_BOOL:bool->I) (:bool) <_c
-  (:I) /\
-  (IMAGE:(ind_model->I)->(ind_model->bool)->I->bool)
-  (I_IND:ind_model->I)
-  (:ind_model) <_c
-  (:I) /\
-  (!(a:setlevel).
-       (setlevel:setlevel->I->bool) (a:setlevel) <_c (:I)
-       ==> (IMAGE:((I->bool)->I)->((I->bool)->bool)->I->bool)
-           ((I_SET:(I->bool)->(I->bool)->I)
-           ((setlevel:setlevel->I->bool) (a:setlevel)))
-           {(s:I->bool) | (s:I->bool) SUBSET
-                          (setlevel:setlevel->I->bool) (a:setlevel)} <_c
-           (:I)) /\
-  (!(a0:setlevel) (a1:setlevel).
-       (setlevel:setlevel->I->bool) (a0:setlevel) <_c (:I) /\
-       (setlevel:setlevel->I->bool) (a1:setlevel) <_c (:I)
-       ==> (IMAGE:(I#I->I)->(I#I->bool)->I->bool) (I_PAIR:I#I->I)
-           {(x:I),(y:I) | (x:I) IN
-                          (setlevel:setlevel->I->bool) (a0:setlevel) /\
-                          (y:I) IN
-                          (setlevel:setlevel->I->bool) (a1:setlevel)} <_c
-           (:I)) [17]
-    by MIZ3_HOL_BRANCHES [] 4 (REPEAT CONJ_TAC),3,5,10,16;
-  (setlevel:setlevel->I->bool) (Ur_bool:setlevel) <_c (:I) /\
-  (setlevel:setlevel->I->bool) (Ur_ind:setlevel) <_c (:I) /\
-  (!(a:setlevel).
-       (setlevel:setlevel->I->bool) (a:setlevel) <_c (:I)
-       ==> (setlevel:setlevel->I->bool)
-           ((Powerset:setlevel->setlevel) (a:setlevel)) <_c
-           (:I)) /\
-  (!(a0:setlevel) (a1:setlevel).
-       (setlevel:setlevel->I->bool) (a0:setlevel) <_c (:I) /\
-       (setlevel:setlevel->I->bool) (a1:setlevel) <_c (:I)
-       ==> (setlevel:setlevel->I->bool)
-           ((Cartprod:setlevel->setlevel->setlevel) (a0:setlevel)
-           (a1:setlevel)) <_c
-           (:I)) [18]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [setlevel]),17;
-qed by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC setlevel_INDUCT),18;
+    now [sufficient4]
+      let l1 l2 be setlevel;
+      thus setlevel l1 <_c (:I) /\ setlevel l2 <_c (:I)
+      ==> IMAGE I_PAIR {x,y | x IN setlevel l1 /\ y IN setlevel l2} <_c (:I)
+      proof
+        assume setlevel l1 <_c (:I) /\ setlevel l2 <_c (:I) [hyp2];
+        IMAGE I_PAIR {x,y | x IN setlevel l1 /\ y IN setlevel l2} <=_c
+        setlevel l1 *_c setlevel l2 /\
+        setlevel l1 *_c setlevel l2 <_c (:I) [sufficient5] by ASM_SIMP_TAC [CARD_MUL_LT_INFINITE; I_INFINITE; GSYM mul_c; CARD_LE_IMAGE], hyp2;
+      qed by TRANS_TAC CARD_LET_TRANS `setlevel l1 *_c setlevel l2`, hyp2, sufficient5;
+    end;
+  qed by MAP_EVERY X_GEN_TAC [`l1:setlevel`; `l2:setlevel`], sufficient4;
+  IMAGE I_BOOL (:bool) <_c (:I) /\
+  IMAGE I_IND (:ind_model) <_c (:I) /\
+  (forall a.
+       setlevel a <_c (:I)
+       ==> IMAGE (I_SET (setlevel a)) {s | s SUBSET setlevel a} <_c (:I)) /\
+  (forall a0 a1.
+       setlevel a0 <_c (:I) /\ setlevel a1 <_c (:I)
+       ==> IMAGE I_PAIR {x,y | x IN setlevel a0 /\ y IN setlevel a1} <_c
+           (:I)) [sufficient2] by REPEAT CONJ_TAC, branch, branch2, branch3, branch4;
+  setlevel Ur_bool <_c (:I) /\
+  setlevel Ur_ind <_c (:I) /\
+  (forall a. setlevel a <_c (:I) ==> setlevel (Powerset a) <_c (:I)) /\
+  (forall a0 a1.
+       setlevel a0 <_c (:I) /\ setlevel a1 <_c (:I)
+       ==> setlevel (Cartprod a0 a1) <_c (:I)) [sufficient] by REWRITE_TAC [setlevel], sufficient2;
+qed by MATCH_MP_TAC setlevel_INDUCT, sufficient;
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -726,16 +415,11 @@ let I_SET_SETLEVEL = Miz3_inline.prove
  (`!l s t. s SUBSET setlevel l /\ t SUBSET setlevel l /\
           (I_SET (setlevel l) s = I_SET (setlevel l) t)
           ==> (s = t)`,
-  ("@binding:Model/modelset.ml:221:4:I_SET_SETLEVEL:0", {miz|!(l:setlevel) (s:I->bool) (t:I->bool).
-    (s:I->bool) SUBSET (setlevel:setlevel->I->bool) (l:setlevel) /\
-    (t:I->bool) SUBSET (setlevel:setlevel->I->bool) (l:setlevel) /\
-    (I_SET:(I->bool)->(I->bool)->I)
-    ((setlevel:setlevel->I->bool) (l:setlevel))
-    (s:I->bool) =
-    (I_SET:(I->bool)->(I->bool)->I)
-    ((setlevel:setlevel->I->bool) (l:setlevel))
-    (t:I->bool)
-    ==> (s:I->bool) = (t:I->bool) [1] by MESON_TAC [SETLEVEL_CARD; I_SET];
+  ("@binding:Model/modelset.ml:221:4:I_SET_SETLEVEL:0", {miz|forall l s t.
+    s SUBSET setlevel l /\
+    t SUBSET setlevel l /\
+    I_SET (setlevel l) s = I_SET (setlevel l) t
+    ==> s = t by MESON_TAC [SETLEVEL_CARD; I_SET];
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -757,12 +441,11 @@ let universe = new_definition
 
 let v_tybij_th = Miz3_inline.prove
  (`?a. a IN universe`,
-  ("@binding:Model/modelset.ml:244:4:v_tybij_th:0", {miz|?(a:setlevel#I). (a:setlevel#I) IN (universe:setlevel#I->bool) [1]
+  ("@binding:Model/modelset.ml:244:4:v_tybij_th:0", {miz|exists a. a IN universe
 proof
-  ?(x:bool). (I_BOOL:bool->I) (T:bool) = (I_BOOL:bool->I) (x:bool) [2]
-    by MESON_TAC [];
-  (Ur_bool:setlevel),(I_BOOL:bool->I) (T:bool) IN
-  (universe:setlevel#I->bool) [3] by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC
+  take Ur_bool,I_BOOL true;
+  exists x. I_BOOL true = I_BOOL x [sufficient] by MESON_TAC [];
+qed by REWRITE_TAC
   [universe;
   IN_ELIM_THM;
   PAIR_EQ;
@@ -770,9 +453,7 @@ proof
   ONCE_REWRITE_RULE [CONJ_SYM] UNWIND_THM1;
   setlevel;
   IN_IMAGE;
-  IN_UNIV]),2;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (EXISTS_TAC (parse_term "Ur_bool,I_BOOL T")),3;
+  IN_UNIV], sufficient;
 |miz}));;
 
 let v_tybij =
@@ -780,22 +461,10 @@ let v_tybij =
 
 let V_TYBIJ = Miz3_inline.prove
  (`!l e. e IN setlevel l <=> (dest_V(mk_V(l,e)) = (l,e))`,
-  ("@binding:Model/modelset.ml:255:4:V_TYBIJ:0", {miz|!(l:setlevel) (e:I).
-    ((e:I) IN (setlevel:setlevel->I->bool) (l:setlevel)) =
-    (dest_V:V->setlevel#I) ((mk_V:setlevel#I->V) ((l:setlevel),(e:I))) =
-    (l:setlevel),(e:I) [1]
+  ("@binding:Model/modelset.ml:255:4:V_TYBIJ:0", {miz|forall l e. e IN setlevel l <=> dest_V (mk_V (l,e)) = l,e
 proof
-  !(l:setlevel) (e:I).
-      ((e:I) IN (setlevel:setlevel->I->bool) (l:setlevel)) =
-      (?(t:setlevel) (x:I).
-           (x:I) IN (setlevel:setlevel->I->bool) (t:setlevel) /\
-           (l:setlevel) = (t:setlevel) /\
-           (e:I) = (x:I)) [2] by MESON_TAC [];
-  !(l:setlevel) (e:I).
-      ((e:I) IN (setlevel:setlevel->I->bool) (l:setlevel)) =
-      ((l:setlevel),(e:I) IN (universe:setlevel#I->bool)) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [IN_ELIM_THM; universe; FORALL_PAIR_THM; PAIR_EQ]),2;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [GSYM (CONJUNCT2 v_tybij)]),3;
+  forall l e. e IN setlevel l <=> l,e IN universe [sufficient] by (REWRITE_TAC [IN_ELIM_THM; universe; FORALL_PAIR_THM; PAIR_EQ] THEN MESON_TAC []);
+qed by REWRITE_TAC [GSYM (CONJUNCT2 v_tybij)], sufficient;
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -823,17 +492,12 @@ let element = new_definition
 
 let ELEMENT_IN_LEVEL = Miz3_inline.prove
  (`!x. (element x) IN setlevel(level x)`,
-  ("@binding:Model/modelset.ml:284:4:ELEMENT_IN_LEVEL:0", {miz|!(x:V).
-    (element:V->I) (x:V) IN
-    (setlevel:setlevel->I->bool) ((level:V->setlevel) (x:V)) [1] by REWRITE_TAC [V_TYBIJ; v_tybij; level; element; PAIR];
+  ("@binding:Model/modelset.ml:284:4:ELEMENT_IN_LEVEL:0", {miz|!x. (element x IN setlevel (level x)) by REWRITE_TAC [V_TYBIJ; v_tybij; level; element; PAIR];
 |miz}));;
 
 let SET = Miz3_inline.prove
  (`!x. mk_V(level x,element x) = x`,
- ("@binding:Model/modelset.ml:288:4:SET:0", {miz|!(x:V).
-    (mk_V:setlevel#I->V)
-    ((level:V->setlevel) (x:V),(element:V->I) (x:V)) =
-    (x:V) [1] by REWRITE_TAC [level; element; PAIR; v_tybij];
+ ("@binding:Model/modelset.ml:288:4:SET:0", {miz|!x. (mk_V (level x,element x) = x) by REWRITE_TAC [level; element; PAIR; v_tybij];
 |miz}));;
 
 let set = new_definition
@@ -882,96 +546,38 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [inset; isaset]),2;
 
 let LEVEL_NONEMPTY = Miz3_inline.prove
  (`!l. ?x. x IN setlevel l`,
-  ("@binding:Model/modelset.ml:325:4:LEVEL_NONEMPTY:0", {miz|!(l:setlevel).
-    ?(x:I). (x:I) IN (setlevel:setlevel->I->bool) (l:setlevel) [1]
+  ("@binding:Model/modelset.ml:325:4:LEVEL_NONEMPTY:0", {miz|forall l. exists x. x IN setlevel l
 proof
-  (!(a:setlevel).
-       (?(x:I). (x:I) IN (setlevel:setlevel->I->bool) (a:setlevel))
-       ==> (?(x:I->bool).
-                (x:I->bool) SUBSET
-                (setlevel:setlevel->I->bool) (a:setlevel))) /\
-  (!(a0:setlevel) (a1:setlevel).
-       (?(x:I). (x:I) IN (setlevel:setlevel->I->bool) (a0:setlevel)) /\
-       (?(x:I). (x:I) IN (setlevel:setlevel->I->bool) (a1:setlevel))
-       ==> (?(p1:I) (p2:I) (x:I) (y:I).
-                ((x:I) IN (setlevel:setlevel->I->bool) (a0:setlevel) /\
-                 (y:I) IN (setlevel:setlevel->I->bool) (a1:setlevel)) /\
-                (p1:I),(p2:I) = (x:I),(y:I))) [2]
-    by MESON_TAC [EMPTY_SUBSET];
-  (!(a:setlevel).
-       (?(x:I). (x:I) IN (setlevel:setlevel->I->bool) (a:setlevel))
-       ==> (?(x:I->bool).
-                (x:I->bool) IN
-                {(s:I->bool) | (s:I->bool) SUBSET
-                               (setlevel:setlevel->I->bool)
-                               (a:setlevel)})) /\
-  (!(a0:setlevel) (a1:setlevel).
-       (?(x:I). (x:I) IN (setlevel:setlevel->I->bool) (a0:setlevel)) /\
-       (?(x:I). (x:I) IN (setlevel:setlevel->I->bool) (a1:setlevel))
-       ==> (?(x:I#I).
-                (x:I#I) IN
-                {(x:I),(y:I) | (x:I) IN
-                               (setlevel:setlevel->I->bool)
-                               (a0:setlevel) /\
-                               (y:I) IN
-                               (setlevel:setlevel->I->bool)
-                               (a1:setlevel)})) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [EXISTS_PAIR_THM; IN_ELIM_THM]),2;
+  (forall a.
+       (exists x. x IN setlevel a)
+       ==> (exists x. x IN {s | s SUBSET setlevel a})) /\
+  (forall a0 a1.
+       (exists x. x IN setlevel a0) /\ (exists x. x IN setlevel a1)
+       ==> (exists x. x IN {x,y | x IN setlevel a0 /\ y IN setlevel a1})) [sufficient4] by (REWRITE_TAC [EXISTS_PAIR_THM; IN_ELIM_THM] THEN MESON_TAC [EMPTY_SUBSET]);
   ~((:bool) = {}) /\
   ~((:ind_model) = {}) /\
-  (!(a:setlevel).
-       ~((setlevel:setlevel->I->bool) (a:setlevel) = {})
-       ==> ~({(s:I->bool) | (s:I->bool) SUBSET
-                            (setlevel:setlevel->I->bool) (a:setlevel)} =
-             {})) /\
-  (!(a0:setlevel) (a1:setlevel).
-       ~((setlevel:setlevel->I->bool) (a0:setlevel) = {}) /\
-       ~((setlevel:setlevel->I->bool) (a1:setlevel) = {})
-       ==> ~({(x:I),(y:I) | (x:I) IN
-                            (setlevel:setlevel->I->bool) (a0:setlevel) /\
-                            (y:I) IN
-                            (setlevel:setlevel->I->bool) (a1:setlevel)} =
-             {})) [4]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [GSYM MEMBER_NOT_EMPTY; IN_UNIV]),3;
-  ~((setlevel:setlevel->I->bool) (Ur_bool:setlevel) = {}) /\
-  ~((setlevel:setlevel->I->bool) (Ur_ind:setlevel) = {}) /\
-  (!(a:setlevel).
-       ~((setlevel:setlevel->I->bool) (a:setlevel) = {})
-       ==> ~((setlevel:setlevel->I->bool)
-             ((Powerset:setlevel->setlevel) (a:setlevel)) =
-             {})) /\
-  (!(a0:setlevel) (a1:setlevel).
-       ~((setlevel:setlevel->I->bool) (a0:setlevel) = {}) /\
-       ~((setlevel:setlevel->I->bool) (a1:setlevel) = {})
-       ==> ~((setlevel:setlevel->I->bool)
-             ((Cartprod:setlevel->setlevel->setlevel) (a0:setlevel)
-             (a1:setlevel)) =
-             {})) [5]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [setlevel; IMAGE_EQ_EMPTY]),4;
-  !(l:setlevel). ~((setlevel:setlevel->I->bool) (l:setlevel) = {}) [6]
-    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC setlevel_INDUCT),5;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [MEMBER_NOT_EMPTY]),6;
+  (forall a. ~(setlevel a = {}) ==> ~({s | s SUBSET setlevel a} = {})) /\
+  (forall a0 a1.
+       ~(setlevel a0 = {}) /\ ~(setlevel a1 = {})
+       ==> ~({x,y | x IN setlevel a0 /\ y IN setlevel a1} = {})) [sufficient3] by REWRITE_TAC [GSYM MEMBER_NOT_EMPTY; IN_UNIV], sufficient4;
+  ~(setlevel Ur_bool = {}) /\
+  ~(setlevel Ur_ind = {}) /\
+  (forall a. ~(setlevel a = {}) ==> ~(setlevel (Powerset a) = {})) /\
+  (forall a0 a1.
+       ~(setlevel a0 = {}) /\ ~(setlevel a1 = {})
+       ==> ~(setlevel (Cartprod a0 a1) = {})) [sufficient2] by REWRITE_TAC [setlevel; IMAGE_EQ_EMPTY], sufficient3;
+  forall l. ~(setlevel l = {}) [sufficient] by MATCH_MP_TAC setlevel_INDUCT, sufficient2;
+qed by REWRITE_TAC [MEMBER_NOT_EMPTY], sufficient;
 |miz}));;
 
 let LEVEL_SET_EXISTS = Miz3_inline.prove
  (`!l. ?s. level s = l`,
-  ("@binding:Model/modelset.ml:333:4:LEVEL_SET_EXISTS:0", {miz|!(l:setlevel). ?(s:V). (level:V->setlevel) (s:V) = (l:setlevel) [1]
+  ("@binding:Model/modelset.ml:333:4:LEVEL_SET_EXISTS:0", {miz|forall l. exists s. level s = l
 proof
-  !(l:setlevel).
-      (?(x:I). (x:I) IN (setlevel:setlevel->I->bool) (l:setlevel))
-      ==> (?(s:V).
-               (FST:setlevel#I->setlevel)
-               ((dest_V:V->setlevel#I) (s:V)) =
-               (l:setlevel)) [2] by MESON_TAC [FST; PAIR; V_TYBIJ];
-  !(l:setlevel).
-      (?(x:I). (x:I) IN (setlevel:setlevel->I->bool) (l:setlevel))
-      ==> (?(s:V). (level:V->setlevel) (s:V) = (l:setlevel)) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [level]),2;
-  (!(l:setlevel).
-       ?(x:I). (x:I) IN (setlevel:setlevel->I->bool) (l:setlevel))
-  ==> (!(l:setlevel). ?(s:V). (level:V->setlevel) (s:V) = (l:setlevel)) [4]
-    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC MONO_FORALL),3;
-qed by MIZ3_HOL_BRANCHES [] 1 (MP_TAC LEVEL_NONEMPTY),4;
+  forall l. (exists x. x IN setlevel l) ==> (exists s. level s = l) [sufficient2] by (REWRITE_TAC [level] THEN MESON_TAC [FST; PAIR; V_TYBIJ]);
+  (forall l. exists x. x IN setlevel l)
+  ==> (forall l. exists s. level s = l) [sufficient] by MATCH_MP_TAC MONO_FORALL, sufficient2;
+qed by MP_TAC LEVEL_NONEMPTY, sufficient;
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -983,10 +589,7 @@ let MK_V_CLAUSES = Miz3_inline.prove
    ==> (level(mk_V(l,e)) = l) /\ (element(mk_V(l,e)) = e)`,
   ("@binding:Model/modelset.ml:342:4:MK_V_CLAUSES:0", {miz|parameter l be setlevel;
 parameter e be I;
-(e:I) IN (setlevel:setlevel->I->bool) (l:setlevel)
-==> (level:V->setlevel) ((mk_V:setlevel#I->V) ((l:setlevel),(e:I))) =
-    (l:setlevel) /\
-    (element:V->I) ((mk_V:setlevel#I->V) ((l:setlevel),(e:I))) = (e:I) [1] by REWRITE_TAC [level; element; PAIR; GSYM PAIR_EQ; V_TYBIJ];
+e IN setlevel l ==> level (mk_V (l,e)) = l /\ element (mk_V (l,e)) = e by REWRITE_TAC [level; element; PAIR; GSYM PAIR_EQ; V_TYBIJ];
 |miz}));;
 
 let MK_V_SET = Miz3_inline.prove
@@ -996,256 +599,76 @@ let MK_V_SET = Miz3_inline.prove
        (element(mk_V(Powerset l,I_SET (setlevel l) s)) = I_SET (setlevel l) s)`,
   ("@binding:Model/modelset.ml:347:4:MK_V_SET:0", {miz|parameter l be setlevel;
 parameter s be I->bool;
-(s:I->bool) SUBSET (setlevel:setlevel->I->bool) (l:setlevel)
-==> (set:V->I->bool)
-    ((mk_V:setlevel#I->V)
-    ((Powerset:setlevel->setlevel) (l:setlevel),
-     (I_SET:(I->bool)->(I->bool)->I)
-     ((setlevel:setlevel->I->bool) (l:setlevel))
-     (s:I->bool))) =
-    (s:I->bool) /\
-    (level:V->setlevel)
-    ((mk_V:setlevel#I->V)
-    ((Powerset:setlevel->setlevel) (l:setlevel),
-     (I_SET:(I->bool)->(I->bool)->I)
-     ((setlevel:setlevel->I->bool) (l:setlevel))
-     (s:I->bool))) =
-    (Powerset:setlevel->setlevel) (l:setlevel) /\
-    (element:V->I)
-    ((mk_V:setlevel#I->V)
-    ((Powerset:setlevel->setlevel) (l:setlevel),
-     (I_SET:(I->bool)->(I->bool)->I)
-     ((setlevel:setlevel->I->bool) (l:setlevel))
-     (s:I->bool))) =
-    (I_SET:(I->bool)->(I->bool)->I)
-    ((setlevel:setlevel->I->bool) (l:setlevel))
-    (s:I->bool) [1]
+s SUBSET setlevel l
+==> (set) (mk_V (Powerset l,I_SET (setlevel l) s)) = s /\
+    level (mk_V (Powerset l,I_SET (setlevel l) s)) = Powerset l /\
+    element (mk_V (Powerset l,I_SET (setlevel l) s)) =
+    I_SET (setlevel l) s
 proof
-  assume (s:I->bool) SUBSET (setlevel:setlevel->I->bool) (l:setlevel) [2];
-  ?(x:I->bool).
-      (I_SET:(I->bool)->(I->bool)->I)
-      ((setlevel:setlevel->I->bool) (l:setlevel))
-      (s:I->bool) =
-      (I_SET:(I->bool)->(I->bool)->I)
-      ((setlevel:setlevel->I->bool) (l:setlevel))
-      (x:I->bool) /\
-      (x:I->bool) SUBSET (setlevel:setlevel->I->bool) (l:setlevel) [3]
-    by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC []),2;
-  (I_SET:(I->bool)->(I->bool)->I)
-  ((setlevel:setlevel->I->bool) (l:setlevel))
-  (s:I->bool) IN
-  (setlevel:setlevel->I->bool)
-  ((Powerset:setlevel->setlevel) (l:setlevel)) [4]
-    by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [setlevel; IN_IMAGE; IN_ELIM_THM]),2,3;
-  (I_SET:(I->bool)->(I->bool)->I)
-  ((setlevel:setlevel->I->bool) (l:setlevel))
-  (s:I->bool) IN
-  (setlevel:setlevel->I->bool)
-  ((Powerset:setlevel->setlevel) (l:setlevel))
-  ==> (set:V->I->bool)
-      ((mk_V:setlevel#I->V)
-      ((Powerset:setlevel->setlevel) (l:setlevel),
-       (I_SET:(I->bool)->(I->bool)->I)
-       ((setlevel:setlevel->I->bool) (l:setlevel))
-       (s:I->bool))) =
-      (s:I->bool) /\
-      (level:V->setlevel)
-      ((mk_V:setlevel#I->V)
-      ((Powerset:setlevel->setlevel) (l:setlevel),
-       (I_SET:(I->bool)->(I->bool)->I)
-       ((setlevel:setlevel->I->bool) (l:setlevel))
-       (s:I->bool))) =
-      (Powerset:setlevel->setlevel) (l:setlevel) /\
-      (element:V->I)
-      ((mk_V:setlevel#I->V)
-      ((Powerset:setlevel->setlevel) (l:setlevel),
-       (I_SET:(I->bool)->(I->bool)->I)
-       ((setlevel:setlevel->I->bool) (l:setlevel))
-       (s:I->bool))) =
-      (I_SET:(I->bool)->(I->bool)->I)
-      ((setlevel:setlevel->I->bool) (l:setlevel))
-      (s:I->bool) [5]
+  assume s SUBSET setlevel l [hyp];
+  I_SET (setlevel l) s IN setlevel (Powerset l) [fact] by (REWRITE_TAC [setlevel; IN_IMAGE; IN_ELIM_THM] THEN ASM_MESON_TAC []), hyp;
+  (@s'.
+       s' SUBSET setlevel (droplevel (Powerset l)) /\
+       I_SET (setlevel (droplevel (Powerset l))) s' =
+       I_SET (setlevel l) s) =
+  s [second]
   proof
-    assume (I_SET:(I->bool)->(I->bool)->I)
-           ((setlevel:setlevel->I->bool) (l:setlevel))
-           (s:I->bool) IN
-           (setlevel:setlevel->I->bool)
-           ((Powerset:setlevel->setlevel) (l:setlevel)) [6];
-    !(y:I->bool).
-        ((y:I->bool) SUBSET (setlevel:setlevel->I->bool) (l:setlevel) /\
-         (I_SET:(I->bool)->(I->bool)->I)
-         ((setlevel:setlevel->I->bool) (l:setlevel))
-         (y:I->bool) =
-         (I_SET:(I->bool)->(I->bool)->I)
-         ((setlevel:setlevel->I->bool) (l:setlevel))
-         (s:I->bool)) =
-        (y:I->bool) =
-        (s:I->bool) [7]
-      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC [I_SET_SETLEVEL]),2,6,6;
-    !(y:I->bool).
-        (\(s':I->bool).
-             (s':I->bool) SUBSET
-             (setlevel:setlevel->I->bool) (l:setlevel) /\
-             (I_SET:(I->bool)->(I->bool)->I)
-             ((setlevel:setlevel->I->bool) (l:setlevel))
-             (s':I->bool) =
-             (I_SET:(I->bool)->(I->bool)->I)
-             ((setlevel:setlevel->I->bool) (l:setlevel))
-             (s:I->bool))
-        (y:I->bool) =
-        (y:I->bool) =
-        (s:I->bool) [8]
-      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [])),2,6,6,7;
-    (@(s':I->bool).
-         (s':I->bool) SUBSET (setlevel:setlevel->I->bool) (l:setlevel) /\
-         (I_SET:(I->bool)->(I->bool)->I)
-         ((setlevel:setlevel->I->bool) (l:setlevel))
-         (s':I->bool) =
-         (I_SET:(I->bool)->(I->bool)->I)
-         ((setlevel:setlevel->I->bool) (l:setlevel))
-         (s:I->bool)) =
-    (s:I->bool) [9]
-      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC SELECT_UNIQUE),2,6,6,8;
-    (@(s':I->bool).
-         (s':I->bool) SUBSET
-         (setlevel:setlevel->I->bool)
-         ((droplevel:setlevel->setlevel)
-         ((Powerset:setlevel->setlevel) (l:setlevel))) /\
-         (I_SET:(I->bool)->(I->bool)->I)
-         ((setlevel:setlevel->I->bool)
-         ((droplevel:setlevel->setlevel)
-         ((Powerset:setlevel->setlevel) (l:setlevel))))
-         (s':I->bool) =
-         (I_SET:(I->bool)->(I->bool)->I)
-         ((setlevel:setlevel->I->bool) (l:setlevel))
-         (s:I->bool)) =
-    (s:I->bool) [10]
-      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC [MK_V_CLAUSES; droplevel]),2,6,6,9;
-    (set:V->I->bool)
-    ((mk_V:setlevel#I->V)
-    ((Powerset:setlevel->setlevel) (l:setlevel),
-     (I_SET:(I->bool)->(I->bool)->I)
-     ((setlevel:setlevel->I->bool) (l:setlevel))
-     (s:I->bool))) =
-    (s:I->bool) /\
-    (level:V->setlevel)
-    ((mk_V:setlevel#I->V)
-    ((Powerset:setlevel->setlevel) (l:setlevel),
-     (I_SET:(I->bool)->(I->bool)->I)
-     ((setlevel:setlevel->I->bool) (l:setlevel))
-     (s:I->bool))) =
-    (Powerset:setlevel->setlevel) (l:setlevel) /\
-    (element:V->I)
-    ((mk_V:setlevel#I->V)
-    ((Powerset:setlevel->setlevel) (l:setlevel),
-     (I_SET:(I->bool)->(I->bool)->I)
-     ((setlevel:setlevel->I->bool) (l:setlevel))
-     (s:I->bool))) =
-    (I_SET:(I->bool)->(I->bool)->I)
-    ((setlevel:setlevel->I->bool) (l:setlevel))
-    (s:I->bool) [11]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (exec_tactic "ASM_SIMP_TAC [MK_V_CLAUSES; set]"),2,6,10;
-  qed by MIZ3_HOL_BRANCHES [""; ""] 1 (ALL_TAC),2,6,11;
-qed by MIZ3_HOL_BRANCHES [""] 2 (SUBGOAL_THEN (parse_term "I_SET (setlevel l) s IN setlevel(Powerset l)")
-  ASSUME_TAC),2,4,5;
+    forall y.
+        (\s'.
+             s' SUBSET setlevel l /\
+             I_SET (setlevel l) s' = I_SET (setlevel l) s)
+        y <=>
+        y = s [sufficient3] by (REWRITE_TAC [] THEN ASM_MESON_TAC [I_SET_SETLEVEL]), hyp, fact, fact;
+    (@s'.
+         s' SUBSET setlevel l /\
+         I_SET (setlevel l) s' = I_SET (setlevel l) s) =
+    s [sufficient2] by MATCH_MP_TAC SELECT_UNIQUE, sufficient3;
+  qed by ASM_SIMP_TAC [MK_V_CLAUSES; droplevel], hyp, fact, fact, sufficient2;
+  (@s'.
+       s' SUBSET setlevel (droplevel (Powerset l)) /\
+       I_SET (setlevel (droplevel (Powerset l))) s' =
+       I_SET (setlevel l) s) =
+  s [sufficient] by SUBGOAL_THEN `I_SET (setlevel l) s IN setlevel(Powerset l)`
+    ASSUME_TAC, hyp, fact, fact, second;
+qed by exec_tactic "ASM_SIMP_TAC [MK_V_CLAUSES; set]", hyp, fact, sufficient;
 |miz}));;
 
 let EMPTY_EXISTS = Miz3_inline.prove
  (`!l. ?s. (level s = l) /\ !x. ~(x <: s)`,
-  ("@binding:Model/modelset.ml:364:4:EMPTY_EXISTS:0", {miz|!(l:setlevel).
-    ?(s:V).
-        (level:V->setlevel) (s:V) = (l:setlevel) /\
-        (!(x:V). ~((x:V) <: (s:V))) [1]
+  ("@binding:Model/modelset.ml:364:4:EMPTY_EXISTS:0", {miz|!l. (exists s. level s = l /\ (forall x. ~(x <: s)))
 proof
-  ?(s:V).
-      (level:V->setlevel) (s:V) = (Ur_bool:setlevel) /\
-      (!(x:V). ~((x:V) <: (s:V))) [2]
-    by MESON_TAC [LEVEL_SET_EXISTS; MEMBERS_ISASET; isaset; setlevel_DISTINCT];
-  ?(s:V).
-      (level:V->setlevel) (s:V) = (Ur_ind:setlevel) /\
-      (!(x:V). ~((x:V) <: (s:V))) [3]
-    from MESON_TAC [LEVEL_SET_EXISTS; MEMBERS_ISASET; isaset; setlevel_DISTINCT];
-  !(l:setlevel).
-      (?(s:V).
-           (level:V->setlevel) (s:V) = (l:setlevel) /\
-           (!(x:V). ~((x:V) <: (s:V))))
-      ==> (?(s:V).
-               (level:V->setlevel) (s:V) =
-               (Powerset:setlevel->setlevel) (l:setlevel) /\
-               (!(x:V). ~((x:V) <: (s:V)))) [4]
+  exists s. level s = Ur_bool /\ (forall x. ~(x <: s)) [branch] by MESON_TAC [LEVEL_SET_EXISTS; MEMBERS_ISASET; isaset; setlevel_DISTINCT];
+  exists s. level s = Ur_ind /\ (forall x. ~(x <: s)) [branch2] by MESON_TAC [LEVEL_SET_EXISTS; MEMBERS_ISASET; isaset; setlevel_DISTINCT];
+  forall a.
+      (exists s. level s = a /\ (forall x. ~(x <: s)))
+      ==> (exists s. level s = Powerset a /\ (forall x. ~(x <: s))) [branch3]
   proof
-    let l be setlevel;
-    (level:V->setlevel)
-    ((mk_V:setlevel#I->V)
-    ((Powerset:setlevel->setlevel) (l:setlevel),
-    (I_SET:(I->bool)->(I->bool)->I)
-    ((setlevel:setlevel->I->bool) (l:setlevel))
-    {})) =
-    (Powerset:setlevel->setlevel) (l:setlevel) /\
-    (!(x:V).
-       ~((x:V) <:
-         (mk_V:setlevel#I->V)
-         ((Powerset:setlevel->setlevel) (l:setlevel),
-          (I_SET:(I->bool)->(I->bool)->I)
-          ((setlevel:setlevel->I->bool) (l:setlevel))
-          {}))) [5]
-      from SIMP_TAC [inset; MK_V_CLAUSES; MK_V_SET; EMPTY_SUBSET; NOT_IN_EMPTY];
-    ?(s:V).
-        (level:V->setlevel) (s:V) =
-        (Powerset:setlevel->setlevel) (l:setlevel) /\
-        (!(x:V). ~((x:V) <: (s:V))) [6]
-      by MIZ3_HOL_BRANCHES [] 1 (EXISTS_TAC (parse_term "mk_V(Powerset l,I_SET (setlevel l) {})")),5;
-  qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (K ALL_TAC)),6;
-  !(a:setlevel).
-      (?(s:V).
-           (level:V->setlevel) (s:V) = (a:setlevel) /\
-           (!(x:V). ~((x:V) <: (s:V))))
-      ==> (?(s:V).
-               (level:V->setlevel) (s:V) =
-               (Powerset:setlevel->setlevel) (a:setlevel) /\
-               (!(x:V). ~((x:V) <: (s:V)))) [7]
-    by MIZ3_HOL_BRANCHES [] 1 (X_GEN_TAC (parse_term "l:setlevel")),4;
-  !(a0:setlevel) (a1:setlevel).
-      (?(s:V).
-           (level:V->setlevel) (s:V) = (a0:setlevel) /\
-           (!(x:V). ~((x:V) <: (s:V)))) /\
-      (?(s:V).
-           (level:V->setlevel) (s:V) = (a1:setlevel) /\
-           (!(x:V). ~((x:V) <: (s:V))))
-      ==> (?(s:V).
-               (level:V->setlevel) (s:V) =
-               (Cartprod:setlevel->setlevel->setlevel) (a0:setlevel)
-               (a1:setlevel) /\
-               (!(x:V). ~((x:V) <: (s:V)))) [8]
-    from MESON_TAC [LEVEL_SET_EXISTS; MEMBERS_ISASET; isaset; setlevel_DISTINCT];
-  (?(s:V).
-       (level:V->setlevel) (s:V) = (Ur_bool:setlevel) /\
-       (!(x:V). ~((x:V) <: (s:V)))) /\
-  (?(s:V).
-       (level:V->setlevel) (s:V) = (Ur_ind:setlevel) /\
-       (!(x:V). ~((x:V) <: (s:V)))) /\
-  (!(a:setlevel).
-       (?(s:V).
-            (level:V->setlevel) (s:V) = (a:setlevel) /\
-            (!(x:V). ~((x:V) <: (s:V))))
-       ==> (?(s:V).
-                (level:V->setlevel) (s:V) =
-                (Powerset:setlevel->setlevel) (a:setlevel) /\
-                (!(x:V). ~((x:V) <: (s:V))))) /\
-  (!(a0:setlevel) (a1:setlevel).
-       (?(s:V).
-            (level:V->setlevel) (s:V) = (a0:setlevel) /\
-            (!(x:V). ~((x:V) <: (s:V)))) /\
-       (?(s:V).
-            (level:V->setlevel) (s:V) = (a1:setlevel) /\
-            (!(x:V). ~((x:V) <: (s:V))))
-       ==> (?(s:V).
-                (level:V->setlevel) (s:V) =
-                (Cartprod:setlevel->setlevel->setlevel) (a0:setlevel)
-                (a1:setlevel) /\
-                (!(x:V). ~((x:V) <: (s:V))))) [9]
-    by MIZ3_HOL_BRANCHES [] 4 (REPEAT CONJ_TAC),2,3,7,8;
-qed by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC setlevel_INDUCT),9;
+    now [sufficient2]
+      let l be setlevel;
+      thus (exists s. level s = l /\ (forall x. ~(x <: s)))
+      ==> (exists s. level s = Powerset l /\ (forall x. ~(x <: s)))
+      proof
+        exists s. level s = Powerset l /\ (forall x. ~(x <: s)) [sufficient3]
+        proof
+          take mk_V (Powerset l,I_SET (setlevel l) {});
+        qed by SIMP_TAC [inset; MK_V_CLAUSES; MK_V_SET; EMPTY_SUBSET; NOT_IN_EMPTY];
+      qed by DISCH_THEN (K ALL_TAC), sufficient3;
+    end;
+  qed by X_GEN_TAC `l:setlevel`, sufficient2;
+  forall a0 a1.
+      (exists s. level s = a0 /\ (forall x. ~(x <: s))) /\
+      (exists s. level s = a1 /\ (forall x. ~(x <: s)))
+      ==> (exists s. level s = Cartprod a0 a1 /\ (forall x. ~(x <: s))) [branch4] by MESON_TAC [LEVEL_SET_EXISTS; MEMBERS_ISASET; isaset; setlevel_DISTINCT];
+  (exists s. level s = Ur_bool /\ (forall x. ~(x <: s))) /\
+  (exists s. level s = Ur_ind /\ (forall x. ~(x <: s))) /\
+  (forall a.
+       (exists s. level s = a /\ (forall x. ~(x <: s)))
+       ==> (exists s. level s = Powerset a /\ (forall x. ~(x <: s)))) /\
+  (forall a0 a1.
+       (exists s. level s = a0 /\ (forall x. ~(x <: s))) /\
+       (exists s. level s = a1 /\ (forall x. ~(x <: s)))
+       ==> (exists s. level s = Cartprod a0 a1 /\ (forall x. ~(x <: s)))) [sufficient] by REPEAT CONJ_TAC, branch, branch2, branch3, branch4;
+qed by MATCH_MP_TAC setlevel_INDUCT, sufficient;
 |miz}));;
 
 let EMPTY_SET = new_specification ["emptyset"]
@@ -1257,302 +680,102 @@ let EMPTY_SET = new_specification ["emptyset"]
 
 let COMPREHENSION_EXISTS = Miz3_inline.prove
  (`!s p. ?t. (level t = level s) /\ !x. x <: t <=> x <: s /\ p x`,
-  ("@binding:Model/modelset.ml:383:4:COMPREHENSION_EXISTS:0", {miz|!(s:V) (p:V->bool).
-    ?(t:V).
-        (level:V->setlevel) (t:V) = (level:V->setlevel) (s:V) /\
-        (!(x:V).
-             ((x:V) <: (t:V)) = ((x:V) <: (s:V) /\ (p:V->bool) (x:V))) [1]
+  ("@binding:Model/modelset.ml:383:4:COMPREHENSION_EXISTS:0", {miz|!s p. ?t. level t = level s /\ (!x. (x <: t) = (x <: s /\ p x)) [1]
 proof
   let s be V;
   let p be V->bool;
-  (isaset:V->bool) (s:V)
-  ==> (?(t:V).
-           (level:V->setlevel) (t:V) = (level:V->setlevel) (s:V) /\
-           (!(x:V).
-                ((x:V) <: (t:V)) =
-                ((x:V) <: (s:V) /\ (p:V->bool) (x:V)))) [2]
+  isaset s
+  ==> (?t. level t = level s /\ (!x. (x <: t) = (x <: s /\ p x))) [2]
   proof
-    assume (isaset:V->bool) (s:V) [3];
-    !(l:setlevel).
-        (level:V->setlevel) (s:V) =
-        (Powerset:setlevel->setlevel) (l:setlevel)
-        ==> (?(t:V).
-                 (level:V->setlevel) (t:V) = (level:V->setlevel) (s:V) /\
-                 (!(x:V).
-                      ((x:V) <: (t:V)) =
-                      ((x:V) <: (s:V) /\ (p:V->bool) (x:V)))) [4]
+    assume isaset s [3];
+    !l.
+    level s = Powerset l
+    ==> (?t. level t = level s /\ (!x. (x <: t) = (x <: s /\ p x))) [4]
     proof
       let l be setlevel;
-      assume (level:V->setlevel) (s:V) =
-             (Powerset:setlevel->setlevel) (l:setlevel) [5];
-      !(u:I->bool).
-          (u:I->bool) SUBSET (setlevel:setlevel->I->bool) (l:setlevel)
-          ==> (element:V->I) (s:V) =
-              (I_SET:(I->bool)->(I->bool)->I)
-              ((setlevel:setlevel->I->bool) (l:setlevel))
-              (u:I->bool)
-          ==> (?(t:V).
-                   (level:V->setlevel) (t:V) =
-                   (Powerset:setlevel->setlevel) (l:setlevel) /\
-                   (!(x:V).
-                        ((x:V) <: (t:V)) =
-                        ((x:V) <: (s:V) /\ (p:V->bool) (x:V)))) [6]
+      assume level s = Powerset l [5];
+      !u.
+          u SUBSET setlevel l
+          ==> element s = I_SET (setlevel l) u
+          ==> (?t.
+                   level t = Powerset l /\
+                   (!x. (x <: t) = (x <: s /\ p x))) [6]
       proof
         let u be I->bool;
-        assume (u:I->bool) SUBSET
-               (setlevel:setlevel->I->bool) (l:setlevel) [7];
-        assume (element:V->I) (s:V) =
-               (I_SET:(I->bool)->(I->bool)->I)
-               ((setlevel:setlevel->I->bool) (l:setlevel))
-               (u:I->bool) [8];
-        !(x:I).
-            (x:I) IN (u:I->bool) /\
-            (p:V->bool) ((mk_V:setlevel#I->V) ((l:setlevel),(x:I)))
-            ==> (x:I) IN (setlevel:setlevel->I->bool) (l:setlevel) [9]
+        assume u SUBSET setlevel l [7];
+        assume element s = I_SET (setlevel l) u [8];
+        !x. x IN u /\ p (mk_V (l,x)) ==> x IN setlevel l [9]
           by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC [SUBSET]),5,8,7;
-        {(i:I) | (i:I) IN (u:I->bool) /\
-                 (p:V->bool)
-                 ((mk_V:setlevel#I->V) ((l:setlevel),(i:I)))} SUBSET
-        (setlevel:setlevel->I->bool) (l:setlevel) [10]
+        {i | i IN u /\ p (mk_V (l,i))} SUBSET setlevel l [10]
           by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [SUBSET; IN_ELIM_THM]),5,8,7,9;
-        ((((==>) :bool->bool->bool)
-          ((((SUBSET) :(I->bool)->(I->bool)->bool)
-            ((GSPEC :(I->bool)->I->bool)
-             (\(v :I).
-              (((?) :(I->bool)->bool)
-               (\(i :I).
-                ((((SETSPEC :I->bool->I->bool) (v :I))
-                  ((((/\) :bool->bool->bool)
-                    ((((IN) :I->(I->bool)->bool) (i :I)) (u :I->bool)))
-                   ((p :V->bool)
-                    ((mk_V :setlevel#I->V)
-                     ((((,) :setlevel->I->setlevel#I) (l :setlevel))
-                      (i :I)))))) (i :I)))))))
-           ((setlevel :setlevel->I->bool) (l :setlevel))))
-         ((((/\) :bool->bool->bool)
-           ((((=) :setlevel->setlevel->bool)
-             ((level :V->setlevel)
-              ((mk_V :setlevel#I->V)
-               ((((,) :setlevel->I->setlevel#I)
-                 ((Powerset :setlevel->setlevel) (l :setlevel)))
-                (((I_SET :(I->bool)->(I->bool)->I)
-                  ((setlevel :setlevel->I->bool) (l :setlevel)))
-                 ((GSPEC :(I->bool)->I->bool)
-                  (\(v :I).
-                   (((?) :(I->bool)->bool)
-                    (\(i :I).
-                     ((((SETSPEC :I->bool->I->bool) (v :I))
-                       ((((/\) :bool->bool->bool)
-                         ((((IN) :I->(I->bool)->bool) (i :I))
-                          (u :I->bool)))
-                        ((p :V->bool)
-                         ((mk_V :setlevel#I->V)
-                          ((((,) :setlevel->I->setlevel#I)
-                            (l :setlevel)) (i :I)))))) (i :I)))))))))))
-            ((Powerset :setlevel->setlevel) (l :setlevel))))
-          (((!) :(V->bool)->bool)
-           (\(x :V).
-            ((((=) :bool->bool->bool)
-              ((((<:) :V->V->bool) (x :V))
-               ((mk_V :setlevel#I->V)
-                ((((,) :setlevel->I->setlevel#I)
-                  ((Powerset :setlevel->setlevel) (l :setlevel)))
-                 (((I_SET :(I->bool)->(I->bool)->I)
-                   ((setlevel :setlevel->I->bool) (l :setlevel)))
-                  ((GSPEC :(I->bool)->I->bool)
-                   (\(v :I).
-                    (((?) :(I->bool)->bool)
-                     (\(i :I).
-                      ((((SETSPEC :I->bool->I->bool) (v :I))
-                        ((((/\) :bool->bool->bool)
-                          ((((IN) :I->(I->bool)->bool) (i :I))
-                           (u :I->bool)))
-                         ((p :V->bool)
-                          ((mk_V :setlevel#I->V)
-                           ((((,) :setlevel->I->setlevel#I)
-                             (l :setlevel)) (i :I)))))) (i :I)))))))))))
-             ((((/\) :bool->bool->bool)
-               ((((<:) :V->V->bool) (x :V)) (s :V)))
-              ((p :V->bool) (x :V)))))))) [11]
+        {i | i IN u /\ p (mk_V (l,i))} SUBSET setlevel l
+        ==> level
+            (mk_V
+            (Powerset l,
+             I_SET (setlevel l) {i | i IN u /\ p (mk_V (l,i))})) =
+            Powerset l /\
+            (!x.
+                 (x <:
+                  mk_V
+                  (Powerset l,
+                   I_SET (setlevel l) {i | i IN u /\ p (mk_V (l,i))})) =
+                 (x <: s /\ p x)) [11]
         proof
-          assume {(i:I) | (i:I) IN (u:I->bool) /\
-                          (p:V->bool)
-                          ((mk_V:setlevel#I->V) ((l:setlevel),(i:I)))} SUBSET
-                 (setlevel:setlevel->I->bool) (l:setlevel) [12];
-          !(x:V).
-              ((Powerset:setlevel->setlevel) (l:setlevel) =
-               (Powerset:setlevel->setlevel)
-               ((level:V->setlevel) (x:V)) /\
-               (element:V->I) (x:V) IN
-               {(i:I) | (i:I) IN (u:I->bool) /\
-                        (p:V->bool)
-                        ((mk_V:setlevel#I->V) ((l:setlevel),(i:I)))}) =
-              (((Powerset:setlevel->setlevel) (l:setlevel) =
-                (Powerset:setlevel->setlevel)
-                ((level:V->setlevel) (x:V)) /\
-                (element:V->I) (x:V) IN (set:V->I->bool) (s:V)) /\
-               (p:V->bool) (x:V)) [13]
+          assume {i | i IN u /\ p (mk_V (l,i))} SUBSET setlevel l [12];
+          !x.
+              (Powerset l = Powerset (level x) /\
+               element x IN {i | i IN u /\ p (mk_V (l,i))}) =
+              ((Powerset l = Powerset (level x) /\
+                element x IN (set) s) /\
+               p x) [13]
           proof
             let x be V;
-            ((l:setlevel) = (level:V->setlevel) (x:V) /\
-             (element:V->I) (x:V) IN (u:I->bool) /\
-             (p:V->bool)
-             ((mk_V:setlevel#I->V) ((l:setlevel),(element:V->I) (x:V)))) =
-            (((l:setlevel) = (level:V->setlevel) (x:V) /\
-              (element:V->I) (x:V) IN (set:V->I->bool) (s:V)) /\
-             (p:V->bool) (x:V)) [14]
+            (l = level x /\ element x IN u /\ p (mk_V (l,element x))) =
+            ((l = level x /\ element x IN (set) s) /\ p x) [14]
               by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_MESON_TAC [SET; MK_V_SET]),5,8,7,12;
-            ((l:setlevel) = (level:V->setlevel) (x:V) /\
-             (element:V->I) (x:V) IN
-             {(i:I) | (i:I) IN (u:I->bool) /\
-                      (p:V->bool)
-                      ((mk_V:setlevel#I->V) ((l:setlevel),(i:I)))}) =
-            (((l:setlevel) = (level:V->setlevel) (x:V) /\
-              (element:V->I) (x:V) IN (set:V->I->bool) (s:V)) /\
-             (p:V->bool) (x:V)) [15]
+            (l = level x /\
+             element x IN {i | i IN u /\ p (mk_V (l,i))}) =
+            ((l = level x /\ element x IN (set) s) /\ p x) [15]
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [IN_ELIM_THM]),5,8,7,12,14;
           qed
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [setlevel_INJ]),5,8,7,12,15;
-          ((((/\) :bool->bool->bool)
-            ((((=) :setlevel->setlevel->bool)
-              ((level :V->setlevel)
-               ((mk_V :setlevel#I->V)
-                ((((,) :setlevel->I->setlevel#I)
-                  ((Powerset :setlevel->setlevel) (l :setlevel)))
-                 (((I_SET :(I->bool)->(I->bool)->I)
-                   ((setlevel :setlevel->I->bool) (l :setlevel)))
-                  ((GSPEC :(I->bool)->I->bool)
-                   (\(v :I).
-                    (((?) :(I->bool)->bool)
-                     (\(i :I).
-                      ((((SETSPEC :I->bool->I->bool) (v :I))
-                        ((((/\) :bool->bool->bool)
-                          ((((IN) :I->(I->bool)->bool) (i :I))
-                           (u :I->bool)))
-                         ((p :V->bool)
-                          ((mk_V :setlevel#I->V)
-                           ((((,) :setlevel->I->setlevel#I)
-                             (l :setlevel)) (i :I)))))) (i :I)))))))))))
-             ((Powerset :setlevel->setlevel) (l :setlevel))))
-           (((!) :(V->bool)->bool)
-            (\(x :V).
-             ((((=) :bool->bool->bool)
-               ((((<:) :V->V->bool) (x :V))
-                ((mk_V :setlevel#I->V)
-                 ((((,) :setlevel->I->setlevel#I)
-                   ((Powerset :setlevel->setlevel) (l :setlevel)))
-                  (((I_SET :(I->bool)->(I->bool)->I)
-                    ((setlevel :setlevel->I->bool) (l :setlevel)))
-                   ((GSPEC :(I->bool)->I->bool)
-                    (\(v :I).
-                     (((?) :(I->bool)->bool)
-                      (\(i :I).
-                       ((((SETSPEC :I->bool->I->bool) (v :I))
-                         ((((/\) :bool->bool->bool)
-                           ((((IN) :I->(I->bool)->bool) (i :I))
-                            (u :I->bool)))
-                          ((p :V->bool)
-                           ((mk_V :setlevel#I->V)
-                            ((((,) :setlevel->I->setlevel#I)
-                              (l :setlevel)) (i :I)))))) (i :I)))))))))))
-              ((((/\) :bool->bool->bool)
-                ((((<:) :V->V->bool) (x :V)) (s :V)))
-               ((p :V->bool) (x :V))))))) [16]
-            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_SIMP_TAC [MK_V_SET; inset]),5,8,7,12,13;
         qed
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ALL_TAC),5,8,7,12,16;
-        ((((/\) :bool->bool->bool)
-          ((((=) :setlevel->setlevel->bool)
-            ((level :V->setlevel)
-             ((mk_V :setlevel#I->V)
-              ((((,) :setlevel->I->setlevel#I)
-                ((Powerset :setlevel->setlevel) (l :setlevel)))
-               (((I_SET :(I->bool)->(I->bool)->I)
-                 ((setlevel :setlevel->I->bool) (l :setlevel)))
-                ((GSPEC :(I->bool)->I->bool)
-                 (\(v :I).
-                  (((?) :(I->bool)->bool)
-                   (\(i :I).
-                    ((((SETSPEC :I->bool->I->bool) (v :I))
-                      ((((/\) :bool->bool->bool)
-                        ((((IN) :I->(I->bool)->bool) (i :I))
-                         (u :I->bool)))
-                       ((p :V->bool)
-                        ((mk_V :setlevel#I->V)
-                         ((((,) :setlevel->I->setlevel#I)
-                           (l :setlevel)) (i :I)))))) (i :I)))))))))))
-           ((Powerset :setlevel->setlevel) (l :setlevel))))
-         (((!) :(V->bool)->bool)
-          (\(x :V).
-           ((((=) :bool->bool->bool)
-             ((((<:) :V->V->bool) (x :V))
-              ((mk_V :setlevel#I->V)
-               ((((,) :setlevel->I->setlevel#I)
-                 ((Powerset :setlevel->setlevel) (l :setlevel)))
-                (((I_SET :(I->bool)->(I->bool)->I)
-                  ((setlevel :setlevel->I->bool) (l :setlevel)))
-                 ((GSPEC :(I->bool)->I->bool)
-                  (\(v :I).
-                   (((?) :(I->bool)->bool)
-                    (\(i :I).
-                     ((((SETSPEC :I->bool->I->bool) (v :I))
-                       ((((/\) :bool->bool->bool)
-                         ((((IN) :I->(I->bool)->bool) (i :I))
-                          (u :I->bool)))
-                        ((p :V->bool)
-                         ((mk_V :setlevel#I->V)
-                          ((((,) :setlevel->I->setlevel#I)
-                            (l :setlevel)) (i :I)))))) (i :I)))))))))))
-            ((((/\) :bool->bool->bool)
-              ((((<:) :V->V->bool) (x :V)) (s :V)))
-             ((p :V->bool) (x :V))))))) [17] by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (SUBGOAL_THEN
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_SIMP_TAC [MK_V_SET; inset]),5,8,7,12,13;
+        level
+        (mk_V
+        (Powerset l,I_SET (setlevel l) {i | i IN u /\ p (mk_V (l,i))})) =
+        Powerset l /\
+        (!x.
+             (x <:
+              mk_V
+              (Powerset l,
+               I_SET (setlevel l) {i | i IN u /\ p (mk_V (l,i))})) =
+             (x <: s /\ p x)) [16] by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (SUBGOAL_THEN
   (parse_term "{i | i IN u /\\ p (mk_V (l,i))} SUBSET (setlevel l)")
   ASSUME_TAC),5,8,7,10,11;
       qed
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (EXISTS_TAC
   (parse_term
-     "mk_V(Powerset l,\n                   I_SET(setlevel l)\n                   {i | i IN u /\\ p(mk_V(l,i))})")),5,8,7,17;
-      (?(x:I->bool).
-           (element:V->I) (s:V) =
-           (I_SET:(I->bool)->(I->bool)->I)
-           ((setlevel:setlevel->I->bool) (l:setlevel))
-           (x:I->bool) /\
-           (x:I->bool) SUBSET (setlevel:setlevel->I->bool) (l:setlevel))
-      ==> (?(t:V).
-               (level:V->setlevel) (t:V) =
-               (Powerset:setlevel->setlevel) (l:setlevel) /\
-               (!(x:V).
-                    ((x:V) <: (t:V)) =
-                    ((x:V) <: (s:V) /\ (p:V->bool) (x:V)))) [18]
+     "mk_V(Powerset l,\n                   I_SET(setlevel l)\n                   {i | i IN u /\\ p(mk_V(l,i))})")),5,8,7,16;
+      (?x. element s = I_SET (setlevel l) x /\ x SUBSET setlevel l)
+      ==> (?t.
+               level t = Powerset l /\ (!x. (x <: t) = (x <: s /\ p x))) [17]
         by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "u:I->bool") STRIP_ASSUME_TAC)),5,6;
-      (element:V->I) (s:V) IN
-      (setlevel:setlevel->I->bool) ((level:V->setlevel) (s:V))
-      ==> (?(t:V).
-               (level:V->setlevel) (t:V) = (level:V->setlevel) (s:V) /\
-               (!(x:V).
-                    ((x:V) <: (t:V)) =
-                    ((x:V) <: (s:V) /\ (p:V->bool) (x:V)))) [19]
-        by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [setlevel; IN_IMAGE; IN_ELIM_THM]),5,18;
+      element s IN setlevel (level s)
+      ==> (?t. level t = level s /\ (!x. (x <: t) = (x <: s /\ p x))) [18]
+        by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [setlevel; IN_IMAGE; IN_ELIM_THM]),5,17;
     qed
-      by MIZ3_HOL_BRANCHES [""] 1 (MP_TAC (SPEC (parse_term "s:V") ELEMENT_IN_LEVEL)),5,19;
-    ?(t:V).
-        (level:V->setlevel) (t:V) = (level:V->setlevel) (s:V) /\
-        (!(x:V).
-             ((x:V) <: (t:V)) = ((x:V) <: (s:V) /\ (p:V->bool) (x:V))) [20]
-      by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM
+      by MIZ3_HOL_BRANCHES [""] 1 (MP_TAC (SPEC (parse_term "s:V") ELEMENT_IN_LEVEL)),5,18;
+  qed
+    by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM
   ((o) (X_CHOOSE_TAC (parse_term "l:setlevel")) (REWRITE_RULE [isaset]))),3,4;
-  qed by MIZ3_HOL_BRANCHES [""] 1 (ALL_TAC),3,20;
-  ~(isaset:V->bool) (s:V)
-  ==> (?(t:V).
-           (level:V->setlevel) (t:V) = (level:V->setlevel) (s:V) /\
-           (!(x:V).
-                ((x:V) <: (t:V)) =
-                ((x:V) <: (s:V) /\ (p:V->bool) (x:V)))) [21]
+  ~isaset s
+  ==> (?t. level t = level s /\ (!x. (x <: t) = (x <: s /\ p x))) [19]
   proof
-    assume ~(isaset:V->bool) (s:V) [22];
-  qed by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC [MEMBERS_ISASET]),22;
+    assume ~isaset s [20];
+  qed by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC [MEMBERS_ISASET]),20;
 qed
-  by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "isaset s")),2,21;
+  by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "isaset s")),2,19;
 |miz}));;
 
 parse_as_infix("suchthat",(21,"left"));;
@@ -1567,44 +790,13 @@ let SUCHTHAT = new_specification ["suchthat"]
 let SETLEVEL_EXISTS = Miz3_inline.prove
  (`!l. ?s. (level s = Powerset l) /\
            !x. x <: s <=> (level x = l) /\ element(x) IN setlevel l`,
-  ("@binding:Model/modelset.ml:411:4:SETLEVEL_EXISTS:0", {miz|!(l:setlevel).
-    ?(s:V).
-        (level:V->setlevel) (s:V) =
-        (Powerset:setlevel->setlevel) (l:setlevel) /\
-        (!(x:V).
-             ((x:V) <: (s:V)) =
-             ((level:V->setlevel) (x:V) = (l:setlevel) /\
-              (element:V->I) (x:V) IN
-              (setlevel:setlevel->I->bool) (l:setlevel))) [1]
+  ("@binding:Model/modelset.ml:411:4:SETLEVEL_EXISTS:0", {miz|!l. (exists s.
+    level s = Powerset l /\
+    (forall x. x <: s <=> level x = l /\ element x IN setlevel l))
 proof
   let l be setlevel;
-  !(x:V).
-      ((l:setlevel) = (level:V->setlevel) (x:V) /\
-       (element:V->I) (x:V) IN
-       (setlevel:setlevel->I->bool) (l:setlevel)) =
-      ((level:V->setlevel) (x:V) = (l:setlevel) /\
-       (element:V->I) (x:V) IN
-       (setlevel:setlevel->I->bool) (l:setlevel)) [2] by MESON_TAC [];
-  (level:V->setlevel)
-  ((mk_V:setlevel#I->V)
-  ((Powerset:setlevel->setlevel) (l:setlevel),
-   (I_SET:(I->bool)->(I->bool)->I)
-   ((setlevel:setlevel->I->bool) (l:setlevel))
-   ((setlevel:setlevel->I->bool) (l:setlevel)))) =
-  (Powerset:setlevel->setlevel) (l:setlevel) /\
-  (!(x:V).
-       ((x:V) <:
-        (mk_V:setlevel#I->V)
-        ((Powerset:setlevel->setlevel) (l:setlevel),
-         (I_SET:(I->bool)->(I->bool)->I)
-         ((setlevel:setlevel->I->bool) (l:setlevel))
-         ((setlevel:setlevel->I->bool) (l:setlevel)))) =
-       ((level:V->setlevel) (x:V) = (l:setlevel) /\
-        (element:V->I) (x:V) IN
-        (setlevel:setlevel->I->bool) (l:setlevel))) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [MK_V_SET; SUBSET_REFL; inset; setlevel_INJ]),2;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (EXISTS_TAC (parse_term "mk_V(Powerset l,I_SET (setlevel l) (setlevel l))")),3;
+  take mk_V (Powerset l,I_SET (setlevel l) (setlevel l));
+qed by (SIMP_TAC [MK_V_SET; SUBSET_REFL; inset; setlevel_INJ] THEN MESON_TAC []);
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -1615,122 +807,40 @@ let SET_DECOMP = Miz3_inline.prove
  (`!s. isaset s
        ==> (set s) SUBSET (setlevel(droplevel(level s))) /\
            (I_SET (setlevel(droplevel(level s))) (set s) = element s)`,
-  ("@binding:Model/modelset.ml:422:4:SET_DECOMP:0", {miz|!(s:V).
-    (isaset:V->bool) (s:V)
-    ==> (set:V->I->bool) (s:V) SUBSET
-        (setlevel:setlevel->I->bool)
-        ((droplevel:setlevel->setlevel) ((level:V->setlevel) (s:V))) /\
-        (I_SET:(I->bool)->(I->bool)->I)
-        ((setlevel:setlevel->I->bool)
-        ((droplevel:setlevel->setlevel) ((level:V->setlevel) (s:V))))
-        ((set:V->I->bool) (s:V)) =
-        (element:V->I) (s:V) [1]
+  ("@binding:Model/modelset.ml:422:4:SET_DECOMP:0", {miz|!s. (isaset s
+==> (set) s SUBSET setlevel (droplevel (level s)) /\
+    I_SET (setlevel (droplevel (level s))) ((set) s) = element s)
 proof
   let s be V;
-  !(l:setlevel).
-      (level:V->setlevel) (s:V) =
-      (Powerset:setlevel->setlevel) (l:setlevel)
-      ==> (set:V->I->bool) (s:V) SUBSET
-          (setlevel:setlevel->I->bool)
-          ((droplevel:setlevel->setlevel) ((level:V->setlevel) (s:V))) /\
-          (I_SET:(I->bool)->(I->bool)->I)
-          ((setlevel:setlevel->I->bool)
-          ((droplevel:setlevel->setlevel) ((level:V->setlevel) (s:V))))
-          ((set:V->I->bool) (s:V)) =
-          (element:V->I) (s:V) [2]
+  (exists l. level s = Powerset l)
+  ==> (set) s SUBSET setlevel (droplevel (level s)) /\
+      I_SET (setlevel (droplevel (level s))) ((set) s) = element s [sufficient]
   proof
-    let l be setlevel;
-    assume (level:V->setlevel) (s:V) =
-           (Powerset:setlevel->setlevel) (l:setlevel) [3];
-    (?(x:I->bool).
-         (element:V->I) (s:V) =
-         (I_SET:(I->bool)->(I->bool)->I)
-         ((setlevel:setlevel->I->bool) (l:setlevel))
-         (x:I->bool) /\
-         (x:I->bool) SUBSET (setlevel:setlevel->I->bool) (l:setlevel))
-    ==> (?(s':I->bool).
-             (s':I->bool) SUBSET
-             (setlevel:setlevel->I->bool) (l:setlevel) /\
-             (I_SET:(I->bool)->(I->bool)->I)
-             ((setlevel:setlevel->I->bool) (l:setlevel))
-             (s':I->bool) =
-             (element:V->I) (s:V)) [4]
-      by MIZ3_HOL_CONTEXT [""] (MESON_TAC []),3;
-    (element:V->I) (s:V) IN
-    (setlevel:setlevel->I->bool) ((level:V->setlevel) (s:V))
-    ==> (?(s':I->bool).
-             (s':I->bool) SUBSET
-             (setlevel:setlevel->I->bool) (l:setlevel) /\
-             (I_SET:(I->bool)->(I->bool)->I)
-             ((setlevel:setlevel->I->bool) (l:setlevel))
-             (s':I->bool) =
-             (element:V->I) (s:V)) [5]
-      by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [setlevel; IN_IMAGE; IN_ELIM_THM]),3,4;
-    ?(s':I->bool).
-        (s':I->bool) SUBSET (setlevel:setlevel->I->bool) (l:setlevel) /\
-        (I_SET:(I->bool)->(I->bool)->I)
-        ((setlevel:setlevel->I->bool) (l:setlevel))
-        (s':I->bool) =
-        (element:V->I) (s:V) [6]
-      by MIZ3_HOL_BRANCHES [""] 1 (MP_TAC (SPEC (parse_term "s:V") ELEMENT_IN_LEVEL)),3,5;
-    ?(s':I->bool).
-        (s':I->bool) SUBSET
-        (setlevel:setlevel->I->bool)
-        ((droplevel:setlevel->setlevel) ((level:V->setlevel) (s:V))) /\
-        (I_SET:(I->bool)->(I->bool)->I)
-        ((setlevel:setlevel->I->bool)
-        ((droplevel:setlevel->setlevel) ((level:V->setlevel) (s:V))))
-        (s':I->bool) =
-        (element:V->I) (s:V) [7]
-      by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [setlevel; droplevel]),3,6;
-    (@(s':I->bool).
-         (s':I->bool) SUBSET
-         (setlevel:setlevel->I->bool)
-         ((droplevel:setlevel->setlevel) ((level:V->setlevel) (s:V))) /\
-         (I_SET:(I->bool)->(I->bool)->I)
-         ((setlevel:setlevel->I->bool)
-         ((droplevel:setlevel->setlevel) ((level:V->setlevel) (s:V))))
-         (s':I->bool) =
-         (element:V->I) (s:V)) SUBSET
-    (setlevel:setlevel->I->bool)
-    ((droplevel:setlevel->setlevel) ((level:V->setlevel) (s:V))) /\
-    (I_SET:(I->bool)->(I->bool)->I)
-    ((setlevel:setlevel->I->bool)
-    ((droplevel:setlevel->setlevel) ((level:V->setlevel) (s:V))))
-    (@(s':I->bool).
-         (s':I->bool) SUBSET
-         (setlevel:setlevel->I->bool)
-         ((droplevel:setlevel->setlevel) ((level:V->setlevel) (s:V))) /\
-         (I_SET:(I->bool)->(I->bool)->I)
-         ((setlevel:setlevel->I->bool)
-         ((droplevel:setlevel->setlevel) ((level:V->setlevel) (s:V))))
-         (s':I->bool) =
-         (element:V->I) (s:V)) =
-    (element:V->I) (s:V) [8]
-      by MIZ3_HOL_BRANCHES [""] 1 (CONV_TAC SELECT_CONV),3,7;
-  qed by MIZ3_HOL_BRANCHES [""] 1 (exec_tactic "REWRITE_TAC [set]"),3,8;
-  (?(l:setlevel).
-       (level:V->setlevel) (s:V) =
-       (Powerset:setlevel->setlevel) (l:setlevel))
-  ==> (set:V->I->bool) (s:V) SUBSET
-      (setlevel:setlevel->I->bool)
-      ((droplevel:setlevel->setlevel) ((level:V->setlevel) (s:V))) /\
-      (I_SET:(I->bool)->(I->bool)->I)
-      ((setlevel:setlevel->I->bool)
-      ((droplevel:setlevel->setlevel) ((level:V->setlevel) (s:V))))
-      ((set:V->I->bool) (s:V)) =
-      (element:V->I) (s:V) [9]
-    by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (X_CHOOSE_TAC (parse_term "l:setlevel"))),2;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [isaset]),9;
+    assume exists l. level s = Powerset l [given];
+    consider l such that level s = Powerset l [given_fact] by MESON_TAC, given;
+    element s IN setlevel (level s)
+    ==> (exists s'.
+             s' SUBSET setlevel l /\ I_SET (setlevel l) s' = element s) [sufficient5] by (ASM_REWRITE_TAC [setlevel; IN_IMAGE; IN_ELIM_THM] THEN MESON_TAC []), given_fact;
+    exists s'. s' SUBSET setlevel l /\ I_SET (setlevel l) s' = element s [sufficient4] by MP_TAC (SPEC `s:V` ELEMENT_IN_LEVEL), given_fact, sufficient5;
+    exists s'.
+        s' SUBSET setlevel (droplevel (level s)) /\
+        I_SET (setlevel (droplevel (level s))) s' = element s [sufficient3] by ASM_REWRITE_TAC [setlevel; droplevel], given_fact, sufficient4;
+    (@s'.
+         s' SUBSET setlevel (droplevel (level s)) /\
+         I_SET (setlevel (droplevel (level s))) s' = element s) SUBSET
+    setlevel (droplevel (level s)) /\
+    I_SET (setlevel (droplevel (level s)))
+    (@s'.
+         s' SUBSET setlevel (droplevel (level s)) /\
+         I_SET (setlevel (droplevel (level s))) s' = element s) =
+    element s [sufficient2] by CONV_TAC SELECT_CONV, given_fact, sufficient3;
+  qed by exec_tactic "REWRITE_TAC [set]", given_fact, sufficient2;
+qed by REWRITE_TAC [isaset], sufficient;
 |miz}));;
 
 let SET_SUBSET_SETLEVEL = Miz3_inline.prove
  (`!s. isaset s ==> set(s) SUBSET setlevel(droplevel(level s))`,
-  ("@binding:Model/modelset.ml:434:4:SET_SUBSET_SETLEVEL:0", {miz|!(s:V).
-    (isaset:V->bool) (s:V)
-    ==> (set:V->I->bool) (s:V) SUBSET
-        (setlevel:setlevel->I->bool)
-        ((droplevel:setlevel->setlevel) ((level:V->setlevel) (s:V))) [1] by MESON_TAC [SET_DECOMP];
+  ("@binding:Model/modelset.ml:434:4:SET_SUBSET_SETLEVEL:0", {miz|!s. (isaset s ==> (set) s SUBSET setlevel (droplevel (level s))) by MESON_TAC [SET_DECOMP];
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -1739,286 +849,150 @@ let SET_SUBSET_SETLEVEL = Miz3_inline.prove
 
 let POWERSET_EXISTS = Miz3_inline.prove
  (`!s. ?t. (level t = Powerset(level s)) /\ !x. x <: t <=> x <=: s`,
-  ("@binding:Model/modelset.ml:442:4:POWERSET_EXISTS:0", {miz|!(s:V).
-    ?(t:V).
-        (level:V->setlevel) (t:V) =
-        (Powerset:setlevel->setlevel) ((level:V->setlevel) (s:V)) /\
-        (!(x:V). ((x:V) <: (t:V)) = ((x:V) <=: (s:V))) [1]
+  ("@binding:Model/modelset.ml:442:4:POWERSET_EXISTS:0", {miz|!s. ?t. level t = Powerset (level s) /\ (!x. (x <: t) = (x <=: s)) [1]
 proof
   let s be V;
-  (isaset:V->bool) (s:V)
-  ==> (?(t:V).
-           (level:V->setlevel) (t:V) =
-           (Powerset:setlevel->setlevel) ((level:V->setlevel) (s:V)) /\
-           (!(x:V). ((x:V) <: (t:V)) = ((x:V) <=: (s:V)))) [2]
+  isaset s
+  ==> (?t. level t = Powerset (level s) /\ (!x. (x <: t) = (x <=: s))) [2]
   proof
-    assume (isaset:V->bool) (s:V) [3];
-    !(l:setlevel).
-        (level:V->setlevel) (s:V) =
-        (Powerset:setlevel->setlevel) (l:setlevel)
-        ==> (set:V->I->bool) (s:V) SUBSET
-            (setlevel:setlevel->I->bool)
-            ((droplevel:setlevel->setlevel)
-            ((level:V->setlevel) (s:V))) /\
-            (element:V->I) (s:V) =
-            (I_SET:(I->bool)->(I->bool)->I)
-            ((setlevel:setlevel->I->bool)
-            ((droplevel:setlevel->setlevel)
-            ((level:V->setlevel) (s:V))))
-            ((set:V->I->bool) (s:V))
-        ==> (?(t:V).
-                 (level:V->setlevel) (t:V) =
-                 (Powerset:setlevel->setlevel)
-                 ((level:V->setlevel) (s:V)) /\
-                 (!(x:V). ((x:V) <: (t:V)) = ((x:V) <=: (s:V)))) [4]
+    assume isaset s [3];
+    !l.
+    level s = Powerset l
+    ==> (set) s SUBSET setlevel (droplevel (level s)) /\
+    element s = I_SET (setlevel (droplevel (level s))) ((set) s)
+    ==> (?t. level t = Powerset (level s) /\ (!x. (x <: t) = (x <=: s))) [4]
     proof
       let l be setlevel;
-      assume (level:V->setlevel) (s:V) =
-             (Powerset:setlevel->setlevel) (l:setlevel) [5];
-      (element:V->I) (s:V) =
-      (I_SET:(I->bool)->(I->bool)->I)
-      ((setlevel:setlevel->I->bool) (l:setlevel))
-      ((set:V->I->bool) (s:V))
-      ==> (set:V->I->bool) (s:V) SUBSET
-          (setlevel:setlevel->I->bool) (l:setlevel)
-      ==> (?(t:V).
-               (level:V->setlevel) (t:V) =
-               (Powerset:setlevel->setlevel)
-               ((Powerset:setlevel->setlevel) (l:setlevel)) /\
-               (!(x:V). ((x:V) <: (t:V)) = ((x:V) <=: (s:V)))) [6]
+      assume level s = Powerset l [5];
+      element s = I_SET (setlevel l) ((set) s)
+      ==> (set) s SUBSET setlevel l
+      ==> (?t.
+               level t = Powerset (Powerset l) /\
+               (!x. (x <: t) = (x <=: s))) [6]
       proof
-        assume (element:V->I) (s:V) =
-               (I_SET:(I->bool)->(I->bool)->I)
-               ((setlevel:setlevel->I->bool) (l:setlevel))
-               ((set:V->I->bool) (s:V)) [7];
-        assume (set:V->I->bool) (s:V) SUBSET
-               (setlevel:setlevel->I->bool) (l:setlevel) [8];
-        !(t:V).
-            (!(x:V).
-                 ((x:V) <: (t:V)) =
-                 ((level:V->setlevel) (x:V) =
-                  (Powerset:setlevel->setlevel) (l:setlevel) /\
-                  (element:V->I) (x:V) IN
-                  (setlevel:setlevel->I->bool)
-                  ((Powerset:setlevel->setlevel) (l:setlevel))))
-            ==> (level:V->setlevel) (t:V) =
-                (Powerset:setlevel->setlevel)
-                ((Powerset:setlevel->setlevel) (l:setlevel))
-            ==> (?(t:V).
-                     (level:V->setlevel) (t:V) =
-                     (Powerset:setlevel->setlevel)
-                     ((Powerset:setlevel->setlevel) (l:setlevel)) /\
-                     (!(x:V). ((x:V) <: (t:V)) = ((x:V) <=: (s:V)))) [9]
+        assume element s = I_SET (setlevel l) ((set) s) [7];
+        assume (set) s SUBSET setlevel l [8];
+        !t.
+            (!x.
+                 (x <: t) =
+                 (level x = Powerset l /\
+                  element x IN setlevel (Powerset l)))
+            ==> level t = Powerset (Powerset l)
+            ==> (?t.
+                     level t = Powerset (Powerset l) /\
+                     (!x. (x <: t) = (x <=: s))) [9]
         proof
           let t be V;
-          assume !(x:V).
-                     ((x:V) <: (t:V)) =
-                     ((level:V->setlevel) (x:V) =
-                      (Powerset:setlevel->setlevel) (l:setlevel) /\
-                      (element:V->I) (x:V) IN
-                      (setlevel:setlevel->I->bool)
-                      ((Powerset:setlevel->setlevel) (l:setlevel))) [10];
-          assume (level:V->setlevel) (t:V) =
-                 (Powerset:setlevel->setlevel)
-                 ((Powerset:setlevel->setlevel) (l:setlevel)) [11];
-          !(u:V).
-              (level:V->setlevel) (u:V) = (level:V->setlevel) (t:V) /\
-              (!(x:V).
-                   ((x:V) <: (u:V)) =
-                   ((x:V) <: (t:V) /\
-                    (\(v:V). !(x:V). (x:V) <: (v:V) ==> (x:V) <: (s:V))
-                    (x:V)))
-              ==> (level:V->setlevel) (u:V) =
-                  (Powerset:setlevel->setlevel)
-                  ((Powerset:setlevel->setlevel) (l:setlevel)) /\
-                  (!(x:V). ((x:V) <: (u:V)) = ((x:V) <=: (s:V))) [12]
+          assume !x.
+                     (x <: t) =
+                     (level x = Powerset l /\
+                      element x IN setlevel (Powerset l)) [10];
+          assume level t = Powerset (Powerset l) [11];
+          !u.
+              level u = level t /\
+              (!x.
+                   (x <: u) = (x <: t /\ (\v. !x. x <: v ==> x <: s) x))
+              ==> level u = Powerset (Powerset l) /\
+                  (!x. (x <: u) = (x <=: s)) [12]
           proof
             let u be V;
-            (!(x:V).
-                 ((x:V) <: (u:V)) =
-                 ((x:V) <: (t:V) /\
-                  (\(v:V). !(x:V). (x:V) <: (v:V) ==> (x:V) <: (s:V))
-                  (x:V)))
-            ==> (level:V->setlevel) (u:V) = (level:V->setlevel) (t:V)
-            ==> (level:V->setlevel) (u:V) =
-                (Powerset:setlevel->setlevel)
-                ((Powerset:setlevel->setlevel) (l:setlevel)) /\
-                (!(x:V). ((x:V) <: (u:V)) = ((x:V) <=: (s:V))) [13]
+            (!x. (x <: u) = (x <: t /\ (\v. !x. x <: v ==> x <: s) x))
+            ==> level u = level t
+            ==> level u = Powerset (Powerset l) /\
+                (!x. (x <: u) = (x <=: s)) [13]
             proof
-              assume !(x:V).
-                         ((x:V) <: (u:V)) =
-                         ((x:V) <: (t:V) /\
-                          (\(v:V).
-                               !(x:V).
-                                   (x:V) <: (v:V) ==> (x:V) <: (s:V))
-                          (x:V)) [14];
-              assume (level:V->setlevel) (u:V) = (level:V->setlevel) (t:V) [15];
-              !(x:V).
-                  (((level:V->setlevel) (x:V) =
-                    (Powerset:setlevel->setlevel) (l:setlevel) /\
-                    (element:V->I) (x:V) IN
-                    (setlevel:setlevel->I->bool)
-                    ((Powerset:setlevel->setlevel) (l:setlevel))) /\
-                   (!(x':V). (x':V) <: (x:V) ==> (x':V) <: (s:V))) =
-                  ((level:V->setlevel) (x:V) =
-                   (Powerset:setlevel->setlevel) (l:setlevel) /\
-                   (!(x':V). (x':V) <: (x:V) ==> (x':V) <: (s:V))) [16]
+              assume !x.
+                         (x <: u) =
+                         (x <: t /\ (\v. !x. x <: v ==> x <: s) x) [14];
+              assume level u = level t [15];
+              !x.
+                  ((level x = Powerset l /\
+                    element x IN setlevel (Powerset l)) /\
+                   (!x'. x' <: x ==> x' <: s)) =
+                  (level x = Powerset l /\ (!x'. x' <: x ==> x' <: s)) [16]
                 by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [ELEMENT_IN_LEVEL])),3,5,8,7,11,10,15,14;
             qed
               by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [subset_def])),3,5,8,7,11,10,15,14,16;
           qed
             by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (STRIP_TAC)),3,5,8,7,11,10,13;
-          !(t':V).
-              (level:V->setlevel) (t':V) = (level:V->setlevel) (t:V) /\
-              (!(x:V).
-                   ((x:V) <: (t':V)) =
-                   ((x:V) <: (t:V) /\
-                    (\(v:V). !(x:V). (x:V) <: (v:V) ==> (x:V) <: (s:V))
-                    (x:V)))
-              ==> (level:V->setlevel) (t':V) =
-                  (Powerset:setlevel->setlevel)
-                  ((Powerset:setlevel->setlevel) (l:setlevel)) /\
-                  (!(x:V). ((x:V) <: (t':V)) = ((x:V) <=: (s:V))) [17]
+          !t'.
+              level t' = level t /\
+              (!x.
+                   (x <: t') =
+                   (x <: t /\ (\v. !x. x <: v ==> x <: s) x))
+              ==> level t' = Powerset (Powerset l) /\
+                  (!x. (x <: t') = (x <=: s)) [17]
             by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "u:V"))),3,5,8,7,11,10,12;
-          (?(t':V).
-               (level:V->setlevel) (t':V) = (level:V->setlevel) (t:V) /\
-               (!(x:V).
-                    ((x:V) <: (t':V)) =
-                    ((x:V) <: (t:V) /\
-                     (\(v:V).
-                          !(x:V). (x:V) <: (v:V) ==> (x:V) <: (s:V))
-                     (x:V))))
-          ==> (?(t:V).
-                   (level:V->setlevel) (t:V) =
-                   (Powerset:setlevel->setlevel)
-                   ((Powerset:setlevel->setlevel) (l:setlevel)) /\
-                   (!(x:V). ((x:V) <: (t:V)) = ((x:V) <=: (s:V)))) [18]
+          (?t'.
+               level t' = level t /\
+               (!x.
+                    (x <: t') =
+                    (x <: t /\ (\v. !x. x <: v ==> x <: s) x)))
+          ==> (?t.
+                   level t = Powerset (Powerset l) /\
+                   (!x. (x <: t) = (x <=: s))) [18]
             by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC MONO_EXISTS)),3,5,8,7,11,10,17;
         qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MP_TAC
   (SPECL [parse_term "t:V"; parse_term "\\v. !x. x <: v ==> x <: s"]
      COMPREHENSION_EXISTS)),3,5,8,7,11,10,18;
       qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (X_CHOOSE_THEN (parse_term "t:V") STRIP_ASSUME_TAC
   (SPEC (parse_term "Powerset l") SETLEVEL_EXISTS)),3,5,8,7,9;
-      (set:V->I->bool) (s:V) SUBSET
-      (setlevel:setlevel->I->bool) (l:setlevel) /\
-      (element:V->I) (s:V) =
-      (I_SET:(I->bool)->(I->bool)->I)
-      ((setlevel:setlevel->I->bool) (l:setlevel))
-      ((set:V->I->bool) (s:V))
-      ==> (?(t:V).
-               (level:V->setlevel) (t:V) =
-               (Powerset:setlevel->setlevel)
-               ((Powerset:setlevel->setlevel) (l:setlevel)) /\
-               (!(x:V). ((x:V) <: (t:V)) = ((x:V) <=: (s:V)))) [19]
+      (set) s SUBSET setlevel l /\
+      element s = I_SET (setlevel l) ((set) s)
+      ==> (?t.
+               level t = Powerset (Powerset l) /\
+               (!x. (x <: t) = (x <=: s))) [19]
         by MIZ3_HOL_BRANCHES [""; ""] 1 (STRIP_TAC),3,5,6;
     qed
       by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [droplevel]),3,5,19;
-    (?(l:setlevel).
-         (level:V->setlevel) (s:V) =
-         (Powerset:setlevel->setlevel) (l:setlevel))
-    ==> (set:V->I->bool) (s:V) SUBSET
-        (setlevel:setlevel->I->bool)
-        ((droplevel:setlevel->setlevel) ((level:V->setlevel) (s:V))) /\
-        (element:V->I) (s:V) =
-        (I_SET:(I->bool)->(I->bool)->I)
-        ((setlevel:setlevel->I->bool)
-        ((droplevel:setlevel->setlevel) ((level:V->setlevel) (s:V))))
-        ((set:V->I->bool) (s:V))
-    ==> (?(t:V).
-             (level:V->setlevel) (t:V) =
-             (Powerset:setlevel->setlevel) ((level:V->setlevel) (s:V)) /\
-             (!(x:V). ((x:V) <: (t:V)) = ((x:V) <=: (s:V)))) [20]
+    (?l. level s = Powerset l)
+    ==> (set) s SUBSET setlevel (droplevel (level s)) /\
+    element s = I_SET (setlevel (droplevel (level s))) ((set) s)
+    ==> (?t. level t = Powerset (level s) /\ (!x. (x <: t) = (x <=: s))) [20]
       by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "l:setlevel") STRIP_ASSUME_TAC)),3,4;
-    (set:V->I->bool) (s:V) SUBSET
-    (setlevel:setlevel->I->bool)
-    ((droplevel:setlevel->setlevel) ((level:V->setlevel) (s:V))) /\
-    (element:V->I) (s:V) =
-    (I_SET:(I->bool)->(I->bool)->I)
-    ((setlevel:setlevel->I->bool)
-    ((droplevel:setlevel->setlevel) ((level:V->setlevel) (s:V))))
-    ((set:V->I->bool) (s:V))
-    ==> (?(t:V).
-             (level:V->setlevel) (t:V) =
-             (Powerset:setlevel->setlevel) ((level:V->setlevel) (s:V)) /\
-             (!(x:V). ((x:V) <: (t:V)) = ((x:V) <=: (s:V)))) [21]
+    (set) s SUBSET setlevel (droplevel (level s)) /\
+    element s = I_SET (setlevel (droplevel (level s))) ((set) s)
+    ==> (?t. level t = Powerset (level s) /\ (!x. (x <: t) = (x <=: s))) [21]
       by MIZ3_HOL_BRANCHES [""] 1 (FIRST_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [isaset]))),3,20;
   qed
     by MIZ3_HOL_BRANCHES [""] 1 (FIRST_ASSUM ((o) ((o) MP_TAC GSYM) (MATCH_MP SET_DECOMP))),3,21;
-  ~(isaset:V->bool) (s:V)
-  ==> (?(t:V).
-           (level:V->setlevel) (t:V) =
-           (Powerset:setlevel->setlevel) ((level:V->setlevel) (s:V)) /\
-           (!(x:V). ((x:V) <: (t:V)) = ((x:V) <=: (s:V)))) [22]
+  ~isaset s
+  ==> (?t. level t = Powerset (level s) /\ (!x. (x <: t) = (x <=: s))) [22]
   proof
-    assume ~(isaset:V->bool) (s:V) [23];
-    !(t:V).
-        (level:V->setlevel) (t:V) =
-        (Powerset:setlevel->setlevel) ((level:V->setlevel) (s:V)) /\
-        (!(x:V).
-             ((x:V) <: (t:V)) =
-             ((level:V->setlevel) (x:V) = (level:V->setlevel) (s:V) /\
-              (element:V->I) (x:V) IN
-              (setlevel:setlevel->I->bool) ((level:V->setlevel) (s:V))))
-        ==> (level:V->setlevel) (t:V) =
-            (Powerset:setlevel->setlevel) ((level:V->setlevel) (s:V)) /\
-            (!(x:V). ((x:V) <: (t:V)) = ((x:V) <=: (s:V))) [24]
+    assume ~isaset s [23];
+    !t.
+    level t = Powerset (level s) /\
+    (!x. (x <: t) = (level x = level s /\ element x IN setlevel (level s)))
+    ==> level t = Powerset (level s) /\ (!x. (x <: t) = (x <=: s)) [24]
     proof
       let t be V;
-      (!(x:V).
-           ((x:V) <: (t:V)) =
-           ((level:V->setlevel) (x:V) = (level:V->setlevel) (s:V) /\
-            (element:V->I) (x:V) IN
-            (setlevel:setlevel->I->bool) ((level:V->setlevel) (s:V))))
-      ==> (level:V->setlevel) (t:V) =
-          (Powerset:setlevel->setlevel) ((level:V->setlevel) (s:V))
-      ==> (level:V->setlevel) (t:V) =
-          (Powerset:setlevel->setlevel) ((level:V->setlevel) (s:V)) /\
-          (!(x:V). ((x:V) <: (t:V)) = ((x:V) <=: (s:V))) [25]
+      (!x.
+           (x <: t) =
+           (level x = level s /\ element x IN setlevel (level s)))
+      ==> level t = Powerset (level s)
+      ==> level t = Powerset (level s) /\ (!x. (x <: t) = (x <=: s)) [25]
       proof
-        assume !(x:V).
-                   ((x:V) <: (t:V)) =
-                   ((level:V->setlevel) (x:V) =
-                    (level:V->setlevel) (s:V) /\
-                    (element:V->I) (x:V) IN
-                    (setlevel:setlevel->I->bool)
-                    ((level:V->setlevel) (s:V))) [26];
-        assume (level:V->setlevel) (t:V) =
-               (Powerset:setlevel->setlevel)
-               ((level:V->setlevel) (s:V)) [27];
-        !(x:V).
-            ((level:V->setlevel) (x:V) = (level:V->setlevel) (s:V) /\
-             (element:V->I) (x:V) IN
-             (setlevel:setlevel->I->bool) ((level:V->setlevel) (s:V))) =
-            ((level:V->setlevel) (x:V) = (level:V->setlevel) (s:V) /\
-             (!(x':V). (x':V) <: (x:V) ==> (x':V) <: (s:V))) [28]
+        assume !x.
+                   (x <: t) =
+                   (level x = level s /\
+                    element x IN setlevel (level s)) [26];
+        assume level t = Powerset (level s) [27];
+        !x.
+            (level x = level s /\ element x IN setlevel (level s)) =
+            (level x = level s /\ (!x'. x' <: x ==> x' <: s)) [28]
           by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC [ELEMENT_IN_LEVEL; MEMBERS_ISASET; isaset]),23,27,26;
       qed
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [subset_def]),23,27,26,28;
     qed by MIZ3_HOL_BRANCHES [""] 1 (STRIP_TAC),23,25;
-    !(s':V).
-        (level:V->setlevel) (s':V) =
-        (Powerset:setlevel->setlevel) ((level:V->setlevel) (s:V)) /\
-        (!(x:V).
-             ((x:V) <: (s':V)) =
-             ((level:V->setlevel) (x:V) = (level:V->setlevel) (s:V) /\
-              (element:V->I) (x:V) IN
-              (setlevel:setlevel->I->bool) ((level:V->setlevel) (s:V))))
-        ==> (level:V->setlevel) (s':V) =
-            (Powerset:setlevel->setlevel) ((level:V->setlevel) (s:V)) /\
-            (!(x:V). ((x:V) <: (s':V)) = ((x:V) <=: (s:V))) [29]
+    !s'.
+    level s' = Powerset (level s) /\
+    (!x. (x <: s') = (level x = level s /\ element x IN setlevel (level s)))
+    ==> level s' = Powerset (level s) /\ (!x. (x <: s') = (x <=: s)) [29]
       by MIZ3_HOL_BRANCHES [""] 1 (X_GEN_TAC (parse_term "t:V")),23,24;
-    (?(s':V).
-         (level:V->setlevel) (s':V) =
-         (Powerset:setlevel->setlevel) ((level:V->setlevel) (s:V)) /\
-         (!(x:V).
-              ((x:V) <: (s':V)) =
-              ((level:V->setlevel) (x:V) = (level:V->setlevel) (s:V) /\
-               (element:V->I) (x:V) IN
-               (setlevel:setlevel->I->bool) ((level:V->setlevel) (s:V)))))
-    ==> (?(t:V).
-             (level:V->setlevel) (t:V) =
-             (Powerset:setlevel->setlevel) ((level:V->setlevel) (s:V)) /\
-             (!(x:V). ((x:V) <: (t:V)) = ((x:V) <=: (s:V)))) [30]
+    (?s'.
+    level s' = Powerset (level s) /\
+    (!x. (x <: s') = (level x = level s /\ element x IN setlevel (level s))))
+    ==> (?t. level t = Powerset (level s) /\ (!x. (x <: t) = (x <=: s))) [30]
       by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC MONO_EXISTS),23,29;
   qed
     by MIZ3_HOL_BRANCHES [""] 1 (MP_TAC (SPEC (parse_term "level s") SETLEVEL_EXISTS)),23,30;
@@ -2084,85 +1058,36 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [GSYM V_TYBIJ]),2;
 
 let PAIR_INJ = Miz3_inline.prove
  (`!x1 y1 x2 y2. (pair x1 y1 = pair x2 y2) <=> (x1 = x2) /\ (y1 = y2)`,
-  ("@binding:Model/modelset.ml:482:4:PAIR_INJ:0", {miz|!(x1:V) (y1:V) (x2:V) (y2:V).
-    ((pair:V->V->V) (x1:V) (y1:V) = (pair:V->V->V) (x2:V) (y2:V)) =
-    ((x1:V) = (x2:V) /\ (y1:V) = (y2:V)) [1]
+  ("@binding:Model/modelset.ml:482:4:PAIR_INJ:0", {miz|forall x1 y1 x2 y2. pair x1 y1 = pair x2 y2 <=> x1 = x2 /\ y1 = y2
 proof
-  !(x1:V) (x2:V) (y1:V) (y2:V).
-      ((pair:V->V->V) (x1:V) (y1:V) = (pair:V->V->V) (x2:V) (y2:V)) =
-      ((x1:V) = (x2:V) /\ (y1:V) = (y2:V)) [2]
+  let x1 y1 x2 y2 be V;
+  pair x1 y1 = pair x2 y2 ==> x1 = x2 /\ y1 = y2 [forward]
   proof
-    let x1 x2 y1 y2 be V;
-    ((FST:setlevel#I->setlevel) ((dest_V:V->setlevel#I) (x1:V)) =
-    (FST:setlevel#I->setlevel) ((dest_V:V->setlevel#I) (x2:V)) /\
-    (FST:setlevel#I->setlevel) ((dest_V:V->setlevel#I) (y1:V)) =
-    (FST:setlevel#I->setlevel) ((dest_V:V->setlevel#I) (y2:V))) /\
-    (SND:setlevel#I->I) ((dest_V:V->setlevel#I) (x1:V)) =
-    (SND:setlevel#I->I) ((dest_V:V->setlevel#I) (x2:V)) /\
-    (SND:setlevel#I->I) ((dest_V:V->setlevel#I) (y1:V)) =
-    (SND:setlevel#I->I) ((dest_V:V->setlevel#I) (y2:V))
-    ==> (x1:V) = (x2:V) /\ (y1:V) = (y2:V) [3]
-      by MESON_TAC [PAIR; CONJUNCT1 v_tybij];
-    ((level:V->setlevel) (x1:V) = (level:V->setlevel) (x2:V) /\
-     (level:V->setlevel) (y1:V) = (level:V->setlevel) (y2:V)) /\
-    (element:V->I) (x1:V) = (element:V->I) (x2:V) /\
-    (element:V->I) (y1:V) = (element:V->I) (y2:V)
-    ==> (x1:V) = (x2:V) /\ (y1:V) = (y2:V) [4]
-      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [level; element]),3;
-    (Cartprod:setlevel->setlevel->setlevel)
-    ((level:V->setlevel) (x1:V))
-    ((level:V->setlevel) (y1:V)),
-    (I_PAIR:I#I->I) ((element:V->I) (x1:V),(element:V->I) (y1:V)) =
-    (Cartprod:setlevel->setlevel->setlevel)
-    ((level:V->setlevel) (x2:V))
-    ((level:V->setlevel) (y2:V)),
-    (I_PAIR:I#I->I) ((element:V->I) (x2:V),(element:V->I) (y2:V))
-    ==> (x1:V) = (x2:V) /\ (y1:V) = (y2:V) [5]
-      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [setlevel_INJ; PAIR_EQ; I_PAIR]),4;
-    (dest_V:V->setlevel#I)
-    ((mk_V:setlevel#I->V)
-    ((Cartprod:setlevel->setlevel->setlevel)
-     ((level:V->setlevel) (x1:V))
-     ((level:V->setlevel) (y1:V)),
-     (I_PAIR:I#I->I) ((element:V->I) (x1:V),(element:V->I) (y1:V)))) =
-    (dest_V:V->setlevel#I)
-    ((mk_V:setlevel#I->V)
-    ((Cartprod:setlevel->setlevel->setlevel)
-     ((level:V->setlevel) (x2:V))
-     ((level:V->setlevel) (y2:V)),
-     (I_PAIR:I#I->I) ((element:V->I) (x2:V),(element:V->I) (y2:V))))
-    ==> (x1:V) = (x2:V) /\ (y1:V) = (y2:V) [6]
-      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [DEST_MK_PAIR]),5;
-    (mk_V:setlevel#I->V)
-    ((Cartprod:setlevel->setlevel->setlevel)
-     ((level:V->setlevel) (x1:V))
-     ((level:V->setlevel) (y1:V)),
-     (I_PAIR:I#I->I) ((element:V->I) (x1:V),(element:V->I) (y1:V))) =
-    (mk_V:setlevel#I->V)
-    ((Cartprod:setlevel->setlevel->setlevel)
-     ((level:V->setlevel) (x2:V))
-     ((level:V->setlevel) (y2:V)),
-     (I_PAIR:I#I->I) ((element:V->I) (x2:V),(element:V->I) (y2:V)))
-    ==> (x1:V) = (x2:V) /\ (y1:V) = (y2:V) [7]
-      by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN ((o) MP_TAC (AP_TERM (parse_term "dest_V")))),6;
-    (pair:V->V->V) (x1:V) (y1:V) = (pair:V->V->V) (x2:V) (y2:V)
-    ==> (x1:V) = (x2:V) /\ (y1:V) = (y2:V) [8]
-      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [pair]),7;
-    (x1:V) = (x2:V) /\ (y1:V) = (y2:V)
-    ==> (pair:V->V->V) (x1:V) (y1:V) = (pair:V->V->V) (x2:V) (y2:V) [9]
-      from SIMP_TAC [];
-  qed by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),8,9;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+    (level x1 = level x2 /\ level y1 = level y2) /\
+    element x1 = element x2 /\
+    element y1 = element y2
+    ==> x1 = x2 /\ y1 = y2 [sufficient4] by (REWRITE_TAC [level; element] THEN MESON_TAC [PAIR; CONJUNCT1 v_tybij]);
+    Cartprod (level x1) (level y1),I_PAIR (element x1,element y1) =
+    Cartprod (level x2) (level y2),I_PAIR (element x2,element y2)
+    ==> x1 = x2 /\ y1 = y2 [sufficient3] by REWRITE_TAC [setlevel_INJ; PAIR_EQ; I_PAIR], sufficient4;
+    dest_V
+    (mk_V (Cartprod (level x1) (level y1),I_PAIR (element x1,element y1))) =
+    dest_V
+    (mk_V (Cartprod (level x2) (level y2),I_PAIR (element x2,element y2)))
+    ==> x1 = x2 /\ y1 = y2 [sufficient2] by REWRITE_TAC [DEST_MK_PAIR], sufficient3;
+    mk_V (Cartprod (level x1) (level y1),I_PAIR (element x1,element y1)) =
+    mk_V (Cartprod (level x2) (level y2),I_PAIR (element x2,element y2))
+    ==> x1 = x2 /\ y1 = y2 [sufficient] by DISCH_THEN ((o) MP_TAC (AP_TERM `dest_V`)), sufficient2;
+  qed by REWRITE_TAC [pair], sufficient;
+  x1 = x2 /\ y1 = y2 ==> pair x1 y1 = pair x2 y2 [backward] by SIMP_TAC [];
+qed by EQ_TAC, forward, backward;
 |miz}));;
 
 let LEVEL_PAIR = Miz3_inline.prove
  (`!x y. level(pair x y) = Cartprod (level x) (level y)`,
-  ("@binding:Model/modelset.ml:490:4:LEVEL_PAIR:0", {miz|!(x:V) (y:V).
-    (level:V->setlevel) ((pair:V->V->V) (x:V) (y:V)) =
-    (Cartprod:setlevel->setlevel->setlevel) ((level:V->setlevel) (x:V))
-    ((level:V->setlevel) (y:V)) [1] by REWRITE_TAC
+  ("@binding:Model/modelset.ml:490:4:LEVEL_PAIR:0", {miz|forall x y. level (pair x y) = Cartprod (level x) (level y) by REWRITE_TAC
   [level;
-  REWRITE_RULE [DEST_MK_PAIR] (AP_TERM (parse_term "dest_V") (SPEC_ALL pair))];
+  REWRITE_RULE [DEST_MK_PAIR] (AP_TERM `dest_V` (SPEC_ALL pair))];
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -2204,286 +1129,138 @@ let CARTESIAN_EXISTS = Miz3_inline.prove
                   Powerset(Cartprod (droplevel(level s))
                                     (droplevel(level t)))) /\
                  !z. z <: u <=> ?x y. (z = pair x y) /\ x <: s /\ y <: t`,
-  ("@binding:Model/modelset.ml:513:4:CARTESIAN_EXISTS:0", {miz|!(s:V) (t:V).
-    ?(u:V).
-        (level:V->setlevel) (u:V) =
-        (Powerset:setlevel->setlevel)
-        ((Cartprod:setlevel->setlevel->setlevel)
-         ((droplevel:setlevel->setlevel) ((level:V->setlevel) (s:V)))
-        ((droplevel:setlevel->setlevel) ((level:V->setlevel) (t:V)))) /\
-        (!(z:V).
-             ((z:V) <: (u:V)) =
-             (?(x:V) (y:V).
-                  (z:V) = (pair:V->V->V) (x:V) (y:V) /\
-                  (x:V) <: (s:V) /\
-                  (y:V) <: (t:V))) [1]
+  ("@binding:Model/modelset.ml:513:4:CARTESIAN_EXISTS:0", {miz|!s t.
+    ?u.
+        level u =
+        Powerset (Cartprod (droplevel (level s)) (droplevel (level t))) /\
+        (!z. (z <: u) = (?x y. z = pair x y /\ x <: s /\ y <: t)) [1]
 proof
   let s t be V;
-  (isaset:V->bool) (s:V)
-  ==> (?(u:V).
-           (level:V->setlevel) (u:V) =
-           (Powerset:setlevel->setlevel)
-           ((Cartprod:setlevel->setlevel->setlevel)
-            ((droplevel:setlevel->setlevel)
-            ((level:V->setlevel) (s:V)))
-           ((droplevel:setlevel->setlevel) ((level:V->setlevel) (t:V)))) /\
-           (!(z:V).
-                ((z:V) <: (u:V)) =
-                (?(x:V) (y:V).
-                     (z:V) = (pair:V->V->V) (x:V) (y:V) /\
-                     (x:V) <: (s:V) /\
-                     (y:V) <: (t:V)))) [2]
+  isaset s
+  ==> (?u.
+           level u =
+           Powerset
+           (Cartprod (droplevel (level s)) (droplevel (level t))) /\
+           (!z. (z <: u) = (?x y. z = pair x y /\ x <: s /\ y <: t))) [2]
   proof
-    assume (isaset:V->bool) (s:V) [3];
-    ?(l:setlevel).
-        (level:V->setlevel) (s:V) =
-        (Powerset:setlevel->setlevel) (l:setlevel) [4]
+    assume isaset s [3];
+    ?l. level s = Powerset l [4]
       by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC [isaset]),3;
-    !(l:setlevel).
-        (level:V->setlevel) (s:V) =
-        (Powerset:setlevel->setlevel) (l:setlevel)
-        ==> (?(u:V).
-                 (level:V->setlevel) (u:V) =
-                 (Powerset:setlevel->setlevel)
-                 ((Cartprod:setlevel->setlevel->setlevel)
-                  ((droplevel:setlevel->setlevel)
-                  ((level:V->setlevel) (s:V)))
-                 ((droplevel:setlevel->setlevel)
-                 ((level:V->setlevel) (t:V)))) /\
-                 (!(z:V).
-                      ((z:V) <: (u:V)) =
-                      (?(x:V) (y:V).
-                           (z:V) = (pair:V->V->V) (x:V) (y:V) /\
-                           (x:V) <: (s:V) /\
-                           (y:V) <: (t:V)))) [5]
+    !l.
+    level s = Powerset l
+    ==> (?u.
+       level u =
+       Powerset (Cartprod (droplevel (level s)) (droplevel (level t))) /\
+       (!z. (z <: u) = (?x y. z = pair x y /\ x <: s /\ y <: t))) [5]
     proof
       let l be setlevel;
-      assume (level:V->setlevel) (s:V) =
-             (Powerset:setlevel->setlevel) (l:setlevel) [6];
-      (isaset:V->bool) (t:V)
-      ==> (?(u:V).
-               (level:V->setlevel) (u:V) =
-               (Powerset:setlevel->setlevel)
-               ((Cartprod:setlevel->setlevel->setlevel)
-                ((droplevel:setlevel->setlevel)
-                ((level:V->setlevel) (s:V)))
-               ((droplevel:setlevel->setlevel)
-               ((level:V->setlevel) (t:V)))) /\
-               (!(z:V).
-                    ((z:V) <: (u:V)) =
-                    (?(x:V) (y:V).
-                         (z:V) = (pair:V->V->V) (x:V) (y:V) /\
-                         (x:V) <: (s:V) /\
-                         (y:V) <: (t:V)))) [7]
+      assume level s = Powerset l [6];
+      isaset t
+      ==> (?u.
+               level u =
+               Powerset
+               (Cartprod (droplevel (level s)) (droplevel (level t))) /\
+               (!z.
+                    (z <: u) = (?x y. z = pair x y /\ x <: s /\ y <: t))) [7]
       proof
-        assume (isaset:V->bool) (t:V) [8];
-        ?(m:setlevel).
-            (level:V->setlevel) (t:V) =
-            (Powerset:setlevel->setlevel) (m:setlevel) [9]
+        assume isaset t [8];
+        ?m. level t = Powerset m [9]
           by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC [isaset]),3,6,8;
-        !(m:setlevel).
-            (level:V->setlevel) (t:V) =
-            (Powerset:setlevel->setlevel) (m:setlevel)
-            ==> (?(u:V).
-                     (level:V->setlevel) (u:V) =
-                     (Powerset:setlevel->setlevel)
-                     ((Cartprod:setlevel->setlevel->setlevel)
-                      ((droplevel:setlevel->setlevel)
-                      ((level:V->setlevel) (s:V)))
-                     ((droplevel:setlevel->setlevel)
-                     ((level:V->setlevel) (t:V)))) /\
-                     (!(z:V).
-                          ((z:V) <: (u:V)) =
-                          (?(x:V) (y:V).
-                               (z:V) = (pair:V->V->V) (x:V) (y:V) /\
-                               (x:V) <: (s:V) /\
-                               (y:V) <: (t:V)))) [10]
+        !m.
+            level t = Powerset m
+            ==> (?u.
+                     level u =
+                     Powerset
+                     (Cartprod (droplevel (level s))
+                     (droplevel (level t))) /\
+                     (!z.
+                          (z <: u) =
+                          (?x y. z = pair x y /\ x <: s /\ y <: t))) [10]
         proof
           let m be setlevel;
-          assume (level:V->setlevel) (t:V) =
-                 (Powerset:setlevel->setlevel) (m:setlevel) [11];
-          !(u:V).
-              (!(x:V).
-                   ((x:V) <: (u:V)) =
-                   ((level:V->setlevel) (x:V) =
-                    (Cartprod:setlevel->setlevel->setlevel)
-                    (l:setlevel)
-                    (m:setlevel) /\
-                    (element:V->I) (x:V) IN
-                    (setlevel:setlevel->I->bool)
-                    ((Cartprod:setlevel->setlevel->setlevel)
-                     (l:setlevel)
-                    (m:setlevel))))
-              ==> (level:V->setlevel) (u:V) =
-                  (Powerset:setlevel->setlevel)
-                  ((Cartprod:setlevel->setlevel->setlevel) (l:setlevel)
-                  (m:setlevel))
-              ==> (?(u:V).
-                       (level:V->setlevel) (u:V) =
-                       (Powerset:setlevel->setlevel)
-                       ((Cartprod:setlevel->setlevel->setlevel)
-                        (l:setlevel)
-                       (m:setlevel)) /\
-                       (!(z:V).
-                            ((z:V) <: (u:V)) =
-                            (?(x:V) (y:V).
-                                 (z:V) = (pair:V->V->V) (x:V) (y:V) /\
-                                 (x:V) <: (s:V) /\
-                                 (y:V) <: (t:V)))) [12]
+          assume level t = Powerset m [11];
+          !u.
+              (!x.
+                   (x <: u) =
+                   (level x = Cartprod l m /\
+                    element x IN setlevel (Cartprod l m)))
+              ==> level u = Powerset (Cartprod l m)
+              ==> (?u.
+                       level u = Powerset (Cartprod l m) /\
+                       (!z.
+                            (z <: u) =
+                            (?x y. z = pair x y /\ x <: s /\ y <: t))) [12]
           proof
             let u be V;
-            assume !(x:V).
-                       ((x:V) <: (u:V)) =
-                       ((level:V->setlevel) (x:V) =
-                        (Cartprod:setlevel->setlevel->setlevel)
-                        (l:setlevel)
-                        (m:setlevel) /\
-                        (element:V->I) (x:V) IN
-                        (setlevel:setlevel->I->bool)
-                        ((Cartprod:setlevel->setlevel->setlevel)
-                         (l:setlevel)
-                        (m:setlevel))) [13];
-            assume (level:V->setlevel) (u:V) =
-                   (Powerset:setlevel->setlevel)
-                   ((Cartprod:setlevel->setlevel->setlevel)
-                    (l:setlevel)
-                   (m:setlevel)) [14];
-            !(w:V).
-                (level:V->setlevel) (w:V) = (level:V->setlevel) (u:V) /\
-                (!(x:V).
-                     ((x:V) <: (w:V)) =
-                     ((x:V) <: (u:V) /\
-                      (\(z:V).
-                           ?(x:V) (y:V).
-                               (z:V) = (pair:V->V->V) (x:V) (y:V) /\
-                               (x:V) <: (s:V) /\
-                               (y:V) <: (t:V))
-                      (x:V)))
-                ==> (level:V->setlevel) (w:V) =
-                    (Powerset:setlevel->setlevel)
-                    ((Cartprod:setlevel->setlevel->setlevel)
-                     (l:setlevel)
-                    (m:setlevel)) /\
-                    (!(z:V).
-                         ((z:V) <: (w:V)) =
-                         (?(x:V) (y:V).
-                              (z:V) = (pair:V->V->V) (x:V) (y:V) /\
-                              (x:V) <: (s:V) /\
-                              (y:V) <: (t:V))) [15]
+            assume !x.
+                       (x <: u) =
+                       (level x = Cartprod l m /\
+                        element x IN setlevel (Cartprod l m)) [13];
+            assume level u = Powerset (Cartprod l m) [14];
+            !w.
+                level w = level u /\
+                (!x.
+                     (x <: w) =
+                     (x <: u /\
+                      (\z. ?x y. z = pair x y /\ x <: s /\ y <: t) x))
+                ==> level w = Powerset (Cartprod l m) /\
+                    (!z.
+                         (z <: w) =
+                         (?x y. z = pair x y /\ x <: s /\ y <: t)) [15]
             proof
               let w be V;
-              (!(x:V).
-                   ((x:V) <: (w:V)) =
-                   ((x:V) <: (u:V) /\
-                    (\(z:V).
-                         ?(x:V) (y:V).
-                             (z:V) = (pair:V->V->V) (x:V) (y:V) /\
-                             (x:V) <: (s:V) /\
-                             (y:V) <: (t:V))
-                    (x:V)))
-              ==> (level:V->setlevel) (w:V) = (level:V->setlevel) (u:V)
-              ==> (level:V->setlevel) (w:V) =
-                  (Powerset:setlevel->setlevel)
-                  ((Cartprod:setlevel->setlevel->setlevel) (l:setlevel)
-                  (m:setlevel)) /\
-                  (!(z:V).
-                       ((z:V) <: (w:V)) =
-                       (?(x:V) (y:V).
-                            (z:V) = (pair:V->V->V) (x:V) (y:V) /\
-                            (x:V) <: (s:V) /\
-                            (y:V) <: (t:V))) [16]
+              (!x.
+                   (x <: w) =
+                   (x <: u /\
+                    (\z. ?x y. z = pair x y /\ x <: s /\ y <: t) x))
+              ==> level w = level u
+              ==> level w = Powerset (Cartprod l m) /\
+                  (!z.
+                       (z <: w) =
+                       (?x y. z = pair x y /\ x <: s /\ y <: t)) [16]
               proof
-                assume !(x:V).
-                           ((x:V) <: (w:V)) =
-                           ((x:V) <: (u:V) /\
-                            (\(z:V).
-                                 ?(x:V) (y:V).
-                                     (z:V) = (pair:V->V->V) (x:V) (y:V) /\
-                                     (x:V) <: (s:V) /\
-                                     (y:V) <: (t:V))
-                            (x:V)) [17];
-                assume (level:V->setlevel) (w:V) =
-                       (level:V->setlevel) (u:V) [18];
-                !(z:V).
-                    (((level:V->setlevel) (z:V) =
-                      (Cartprod:setlevel->setlevel->setlevel)
-                      (l:setlevel)
-                      (m:setlevel) /\
-                      (element:V->I) (z:V) IN
-                      (setlevel:setlevel->I->bool)
-                      ((Cartprod:setlevel->setlevel->setlevel)
-                       (l:setlevel)
-                      (m:setlevel))) /\
-                     (?(x:V) (y:V).
-                          (z:V) = (pair:V->V->V) (x:V) (y:V) /\
-                          (x:V) <: (s:V) /\
-                          (y:V) <: (t:V))) =
-                    (?(x:V) (y:V).
-                         (z:V) = (pair:V->V->V) (x:V) (y:V) /\
-                         (x:V) <: (s:V) /\
-                         (y:V) <: (t:V)) [19]
+                assume !x.
+                           (x <: w) =
+                           (x <: u /\
+                            (\z.
+                                 ?x y. z = pair x y /\ x <: s /\ y <: t)
+                            x) [17];
+                assume level w = level u [18];
+                !z.
+                    ((level z = Cartprod l m /\
+                      element z IN setlevel (Cartprod l m)) /\
+                     (?x y. z = pair x y /\ x <: s /\ y <: t)) =
+                    (?x y. z = pair x y /\ x <: s /\ y <: t) [19]
                 proof
                   let z be V;
-                  (level:V->setlevel) (z:V) =
-                  (Cartprod:setlevel->setlevel->setlevel) (l:setlevel)
-                  (m:setlevel)
-                  ==> (element:V->I) (z:V) IN
-                      (setlevel:setlevel->I->bool)
-                      ((Cartprod:setlevel->setlevel->setlevel)
-                       (l:setlevel)
-                      (m:setlevel)) [20]
+                  level z = Cartprod l m
+                  ==> element z IN setlevel (Cartprod l m) [20]
                     by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (MESON_TAC [ELEMENT_IN_LEVEL])),3,6,8,11,14,13,18,17;
-                  !(x:V) (y:V).
-                      (y:V) <: (t:V)
-                      ==> (x:V) <: (s:V)
-                      ==> (z:V) = (pair:V->V->V) (x:V) (y:V)
-                      ==> (level:V->setlevel) (z:V) =
-                          (Cartprod:setlevel->setlevel->setlevel)
-                          (l:setlevel)
-                          (m:setlevel) [21]
+                  !x y.
+                      y <: t
+                      ==> x <: s
+                      ==> z = pair x y
+                      ==> level z = Cartprod l m [21]
                   proof
                     let x y be V;
-                    assume (y:V) <: (t:V) [22];
-                    assume (x:V) <: (s:V) [23];
-                    assume (z:V) = (pair:V->V->V) (x:V) (y:V) [24];
-                    (level:V->setlevel) (x:V) = (l:setlevel) [25]
+                    assume y <: t [22];
+                    assume x <: s [23];
+                    assume z = pair x y [24];
+                    level x = l [25]
                       by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [inset; setlevel_INJ])),3,6,8,11,14,13,18,17,24,23,22;
-                    (level:V->setlevel) (y:V) = (m:setlevel) [26]
+                    level y = m [26]
                       by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [inset; setlevel_INJ])),3,6,8,11,14,13,18,17,24,23,22;
-                    (Cartprod:setlevel->setlevel->setlevel)
-                    ((level:V->setlevel) (x:V))
-                    ((level:V->setlevel) (y:V)) =
-                    (Cartprod:setlevel->setlevel->setlevel)
-                    (l:setlevel)
-                    (m:setlevel) [27]
+                    Cartprod (level x) (level y) = Cartprod l m [27]
                       by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (BINOP_TAC)),3,6,8,11,14,13,18,17,24,23,22,25,26;
                   qed
                     by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [LEVEL_PAIR])),3,6,8,11,14,13,18,17,24,23,22,27;
-                  (?(x:V) (y:V).
-                       (z:V) = (pair:V->V->V) (x:V) (y:V) /\
-                       (x:V) <: (s:V) /\
-                       (y:V) <: (t:V))
-                  ==> (level:V->setlevel) (z:V) =
-                      (Cartprod:setlevel->setlevel->setlevel)
-                      (l:setlevel)
-                      (m:setlevel) [28]
+                  (?x y. z = pair x y /\ x <: s /\ y <: t)
+                  ==> level z = Cartprod l m [28]
                     by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC)),3,6,8,11,14,13,18,17,21;
-                  ((level:V->setlevel) (z:V) =
-                   (Cartprod:setlevel->setlevel->setlevel) (l:setlevel)
-                   (m:setlevel)
-                   ==> (element:V->I) (z:V) IN
-                       (setlevel:setlevel->I->bool)
-                       ((Cartprod:setlevel->setlevel->setlevel)
-                        (l:setlevel)
-                       (m:setlevel))) /\
-                  ((?(x:V) (y:V).
-                        (z:V) = (pair:V->V->V) (x:V) (y:V) /\
-                        (x:V) <: (s:V) /\
-                        (y:V) <: (t:V))
-                   ==> (level:V->setlevel) (z:V) =
-                       (Cartprod:setlevel->setlevel->setlevel)
-                       (l:setlevel)
-                       (m:setlevel)) [29]
+                  (level z = Cartprod l m
+                   ==> element z IN setlevel (Cartprod l m)) /\
+                  ((?x y. z = pair x y /\ x <: s /\ y <: t)
+                   ==> level z = Cartprod l m) [29]
                     by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC)),3,6,8,11,14,13,18,17,20,28;
                 qed
                   by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
@@ -2492,218 +1269,92 @@ proof
                 by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [])),3,6,8,11,14,13,18,17,19;
             qed
               by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (STRIP_TAC)),3,6,8,11,14,13,16;
-            !(t':V).
-                (level:V->setlevel) (t':V) = (level:V->setlevel) (u:V) /\
-                (!(x:V).
-                     ((x:V) <: (t':V)) =
-                     ((x:V) <: (u:V) /\
-                      (\(z:V).
-                           ?(x:V) (y:V).
-                               (z:V) = (pair:V->V->V) (x:V) (y:V) /\
-                               (x:V) <: (s:V) /\
-                               (y:V) <: (t:V))
-                      (x:V)))
-                ==> (level:V->setlevel) (t':V) =
-                    (Powerset:setlevel->setlevel)
-                    ((Cartprod:setlevel->setlevel->setlevel)
-                     (l:setlevel)
-                    (m:setlevel)) /\
-                    (!(z:V).
-                         ((z:V) <: (t':V)) =
-                         (?(x:V) (y:V).
-                              (z:V) = (pair:V->V->V) (x:V) (y:V) /\
-                              (x:V) <: (s:V) /\
-                              (y:V) <: (t:V))) [30]
+            !t'.
+                level t' = level u /\
+                (!x.
+                     (x <: t') =
+                     (x <: u /\
+                      (\z. ?x y. z = pair x y /\ x <: s /\ y <: t) x))
+                ==> level t' = Powerset (Cartprod l m) /\
+                    (!z.
+                         (z <: t') =
+                         (?x y. z = pair x y /\ x <: s /\ y <: t)) [30]
               by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "w:V"))),3,6,8,11,14,13,15;
-            (?(t':V).
-                 (level:V->setlevel) (t':V) = (level:V->setlevel) (u:V) /\
-                 (!(x:V).
-                      ((x:V) <: (t':V)) =
-                      ((x:V) <: (u:V) /\
-                       (\(z:V).
-                            ?(x:V) (y:V).
-                                (z:V) = (pair:V->V->V) (x:V) (y:V) /\
-                                (x:V) <: (s:V) /\
-                                (y:V) <: (t:V))
-                       (x:V))))
-            ==> (?(u:V).
-                     (level:V->setlevel) (u:V) =
-                     (Powerset:setlevel->setlevel)
-                     ((Cartprod:setlevel->setlevel->setlevel)
-                      (l:setlevel)
-                     (m:setlevel)) /\
-                     (!(z:V).
-                          ((z:V) <: (u:V)) =
-                          (?(x:V) (y:V).
-                               (z:V) = (pair:V->V->V) (x:V) (y:V) /\
-                               (x:V) <: (s:V) /\
-                               (y:V) <: (t:V)))) [31]
+            (?t'.
+                 level t' = level u /\
+                 (!x.
+                      (x <: t') =
+                      (x <: u /\
+                       (\z. ?x y. z = pair x y /\ x <: s /\ y <: t) x)))
+            ==> (?u.
+                     level u = Powerset (Cartprod l m) /\
+                     (!z.
+                          (z <: u) =
+                          (?x y. z = pair x y /\ x <: s /\ y <: t))) [31]
               by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC MONO_EXISTS)),3,6,8,11,14,13,30;
           qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MP_TAC
   (SPECL
      [parse_term "u:V";
      parse_term "\\z. ?x y. (z = pair x y) /\\ x <: s /\\ y <: t"]
      COMPREHENSION_EXISTS)),3,6,8,11,14,13,31;
-          (?(s:V).
-               (level:V->setlevel) (s:V) =
-               (Powerset:setlevel->setlevel)
-               ((Cartprod:setlevel->setlevel->setlevel) (l:setlevel)
-               (m:setlevel)) /\
-               (!(x:V).
-                    ((x:V) <: (s:V)) =
-                    ((level:V->setlevel) (x:V) =
-                     (Cartprod:setlevel->setlevel->setlevel)
-                     (l:setlevel)
-                     (m:setlevel) /\
-                     (element:V->I) (x:V) IN
-                     (setlevel:setlevel->I->bool)
-                     ((Cartprod:setlevel->setlevel->setlevel)
-                      (l:setlevel)
-                     (m:setlevel)))))
-          ==> (?(u:V).
-                   (level:V->setlevel) (u:V) =
-                   (Powerset:setlevel->setlevel)
-                   ((Cartprod:setlevel->setlevel->setlevel)
-                    (l:setlevel)
-                   (m:setlevel)) /\
-                   (!(z:V).
-                        ((z:V) <: (u:V)) =
-                        (?(x:V) (y:V).
-                             (z:V) = (pair:V->V->V) (x:V) (y:V) /\
-                             (x:V) <: (s:V) /\
-                             (y:V) <: (t:V)))) [32]
+          (?s.
+               level s = Powerset (Cartprod l m) /\
+               (!x.
+                    (x <: s) =
+                    (level x = Cartprod l m /\
+                     element x IN setlevel (Cartprod l m))))
+          ==> (?u.
+                   level u = Powerset (Cartprod l m) /\
+                   (!z.
+                        (z <: u) =
+                        (?x y. z = pair x y /\ x <: s /\ y <: t))) [32]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "u:V") STRIP_ASSUME_TAC)),3,6,8,11,12;
-          (?(s:V).
-               (level:V->setlevel) (s:V) =
-               (Powerset:setlevel->setlevel)
-               ((Cartprod:setlevel->setlevel->setlevel) (l:setlevel)
-               (m:setlevel)) /\
-               (!(x:V).
-                    ((x:V) <: (s:V)) =
-                    ((level:V->setlevel) (x:V) =
-                     (Cartprod:setlevel->setlevel->setlevel)
-                     (l:setlevel)
-                     (m:setlevel) /\
-                     (element:V->I) (x:V) IN
-                     (setlevel:setlevel->I->bool)
-                     ((Cartprod:setlevel->setlevel->setlevel)
-                      (l:setlevel)
-                     (m:setlevel)))))
-          ==> (?(u:V).
-                   (level:V->setlevel) (u:V) =
-                   (Powerset:setlevel->setlevel)
-                   ((Cartprod:setlevel->setlevel->setlevel)
-                    ((droplevel:setlevel->setlevel)
-                    ((level:V->setlevel) (s:V)))
-                   ((droplevel:setlevel->setlevel)
-                   ((level:V->setlevel) (t:V)))) /\
-                   (!(z:V).
-                        ((z:V) <: (u:V)) =
-                        (?(x:V) (y:V).
-                             (z:V) = (pair:V->V->V) (x:V) (y:V) /\
-                             (x:V) <: (s:V) /\
-                             (y:V) <: (t:V)))) [33]
+          (?s.
+               level s = Powerset (Cartprod l m) /\
+               (!x.
+                    (x <: s) =
+                    (level x = Cartprod l m /\
+                     element x IN setlevel (Cartprod l m))))
+          ==> (?u.
+                   level u =
+                   Powerset
+                   (Cartprod (droplevel (level s))
+                   (droplevel (level t))) /\
+                   (!z.
+                        (z <: u) =
+                        (?x y. z = pair x y /\ x <: s /\ y <: t))) [33]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [droplevel]),3,6,8,11,32;
-          ?(u:V).
-              (level:V->setlevel) (u:V) =
-              (Powerset:setlevel->setlevel)
-              ((Cartprod:setlevel->setlevel->setlevel)
-               ((droplevel:setlevel->setlevel)
-               ((level:V->setlevel) (s:V)))
-              ((droplevel:setlevel->setlevel)
-              ((level:V->setlevel) (t:V)))) /\
-              (!(z:V).
-                   ((z:V) <: (u:V)) =
-                   (?(x:V) (y:V).
-                        (z:V) = (pair:V->V->V) (x:V) (y:V) /\
-                        (x:V) <: (s:V) /\
-                        (y:V) <: (t:V))) [34]
-            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MP_TAC (SPEC (parse_term "Cartprod l m") SETLEVEL_EXISTS)),3,6,8,11,33;
         qed
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ALL_TAC),3,6,8,11,34;
-        ?(u:V).
-            (level:V->setlevel) (u:V) =
-            (Powerset:setlevel->setlevel)
-            ((Cartprod:setlevel->setlevel->setlevel)
-             ((droplevel:setlevel->setlevel)
-             ((level:V->setlevel) (s:V)))
-            ((droplevel:setlevel->setlevel)
-            ((level:V->setlevel) (t:V)))) /\
-            (!(z:V).
-                 ((z:V) <: (u:V)) =
-                 (?(x:V) (y:V).
-                      (z:V) = (pair:V->V->V) (x:V) (y:V) /\
-                      (x:V) <: (s:V) /\
-                      (y:V) <: (t:V))) [35]
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (SUBGOAL_THEN (parse_term "?m. (level t = Powerset m)") CHOOSE_TAC),3,6,8,9,10;
-      qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ALL_TAC),3,6,8,35;
-      ~(isaset:V->bool) (t:V)
-      ==> (?(u:V).
-               (level:V->setlevel) (u:V) =
-               (Powerset:setlevel->setlevel)
-               ((Cartprod:setlevel->setlevel->setlevel)
-                ((droplevel:setlevel->setlevel)
-                ((level:V->setlevel) (s:V)))
-               ((droplevel:setlevel->setlevel)
-               ((level:V->setlevel) (t:V)))) /\
-               (!(z:V).
-                    ((z:V) <: (u:V)) =
-                    (?(x:V) (y:V).
-                         (z:V) = (pair:V->V->V) (x:V) (y:V) /\
-                         (x:V) <: (s:V) /\
-                         (y:V) <: (t:V)))) [36]
-      proof
-        assume ~(isaset:V->bool) (t:V) [37];
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MP_TAC (SPEC (parse_term "Cartprod l m") SETLEVEL_EXISTS)),3,6,8,11,33;
       qed
-        by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC [EMPTY_EXISTS; MEMBERS_ISASET]),3,6,37;
-      ?(u:V).
-          (level:V->setlevel) (u:V) =
-          (Powerset:setlevel->setlevel)
-          ((Cartprod:setlevel->setlevel->setlevel)
-           ((droplevel:setlevel->setlevel) ((level:V->setlevel) (s:V)))
-          ((droplevel:setlevel->setlevel) ((level:V->setlevel) (t:V)))) /\
-          (!(z:V).
-               ((z:V) <: (u:V)) =
-               (?(x:V) (y:V).
-                    (z:V) = (pair:V->V->V) (x:V) (y:V) /\
-                    (x:V) <: (s:V) /\
-                    (y:V) <: (t:V))) [38]
-        by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "isaset t")),3,6,7,36;
-    qed by MIZ3_HOL_BRANCHES [""; ""] 1 (ALL_TAC),3,6,38;
-    ?(u:V).
-        (level:V->setlevel) (u:V) =
-        (Powerset:setlevel->setlevel)
-        ((Cartprod:setlevel->setlevel->setlevel)
-         ((droplevel:setlevel->setlevel) ((level:V->setlevel) (s:V)))
-        ((droplevel:setlevel->setlevel) ((level:V->setlevel) (t:V)))) /\
-        (!(z:V).
-             ((z:V) <: (u:V)) =
-             (?(x:V) (y:V).
-                  (z:V) = (pair:V->V->V) (x:V) (y:V) /\
-                  (x:V) <: (s:V) /\
-                  (y:V) <: (t:V))) [39]
-      by MIZ3_HOL_BRANCHES [""] 2 (SUBGOAL_THEN (parse_term "?l. (level s = Powerset l)") CHOOSE_TAC),3,4,5;
-  qed by MIZ3_HOL_BRANCHES [""] 1 (ALL_TAC),3,39;
-  ~(isaset:V->bool) (s:V)
-  ==> (?(u:V).
-           (level:V->setlevel) (u:V) =
-           (Powerset:setlevel->setlevel)
-           ((Cartprod:setlevel->setlevel->setlevel)
-            ((droplevel:setlevel->setlevel)
-            ((level:V->setlevel) (s:V)))
-           ((droplevel:setlevel->setlevel) ((level:V->setlevel) (t:V)))) /\
-           (!(z:V).
-                ((z:V) <: (u:V)) =
-                (?(x:V) (y:V).
-                     (z:V) = (pair:V->V->V) (x:V) (y:V) /\
-                     (x:V) <: (s:V) /\
-                     (y:V) <: (t:V)))) [40]
-  proof
-    assume ~(isaset:V->bool) (s:V) [41];
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (SUBGOAL_THEN (parse_term "?m. (level t = Powerset m)") CHOOSE_TAC),3,6,8,9,10;
+      ~isaset t
+      ==> (?u.
+               level u =
+               Powerset
+               (Cartprod (droplevel (level s)) (droplevel (level t))) /\
+               (!z.
+                    (z <: u) = (?x y. z = pair x y /\ x <: s /\ y <: t))) [34]
+      proof
+        assume ~isaset t [35];
+      qed
+        by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC [EMPTY_EXISTS; MEMBERS_ISASET]),3,6,35;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "isaset t")),3,6,7,34;
   qed
-    by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC [EMPTY_EXISTS; MEMBERS_ISASET]),41;
+    by MIZ3_HOL_BRANCHES [""] 2 (SUBGOAL_THEN (parse_term "?l. (level s = Powerset l)") CHOOSE_TAC),3,4,5;
+  ~isaset s
+  ==> (?u.
+           level u =
+           Powerset
+           (Cartprod (droplevel (level s)) (droplevel (level t))) /\
+           (!z. (z <: u) = (?x y. z = pair x y /\ x <: s /\ y <: t))) [36]
+  proof
+    assume ~isaset s [37];
+  qed
+    by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC [EMPTY_EXISTS; MEMBERS_ISASET]),37;
 qed
-  by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "isaset s")),2,40;
+  by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "isaset s")),2,36;
 |miz}));;
 
 let CARTPRODUCT = new_specification ["cartproduct"]
@@ -2717,295 +1368,150 @@ let IN_SET_ELEMENT = Miz3_inline.prove
  (`!s. isaset s /\ e IN set(s)
        ==> ?x. (e = element x) /\ (level s = Powerset(level x)) /\ x <: s`,
   ("@binding:Model/modelset.ml:547:4:IN_SET_ELEMENT:0", {miz|parameter e be I;
-!(s:V).
-    (isaset:V->bool) (s:V) /\ (e:I) IN (set:V->I->bool) (s:V)
-    ==> (?(x:V).
-             (e:I) = (element:V->I) (x:V) /\
-             (level:V->setlevel) (s:V) =
-             (Powerset:setlevel->setlevel) ((level:V->setlevel) (x:V)) /\
-             (x:V) <: (s:V)) [1]
+!s. (isaset s /\ e IN (set) s
+==> (exists x. e = element x /\ level s = Powerset (level x) /\ x <: s))
 proof
-  !(s:V).
-      (e:I) IN (set:V->I->bool) (s:V)
-      ==> (isaset:V->bool) (s:V)
-      ==> (?(x:V).
-               (e:I) = (element:V->I) (x:V) /\
-               (level:V->setlevel) (s:V) =
-               (Powerset:setlevel->setlevel)
-               ((level:V->setlevel) (x:V)) /\
-               (x:V) <: (s:V)) [2]
-  proof
-    let s be V;
-    assume (e:I) IN (set:V->I->bool) (s:V) [3];
-    assume (isaset:V->bool) (s:V) [4];
-    !(l:setlevel).
-        (level:V->setlevel) (s:V) =
-        (Powerset:setlevel->setlevel) (l:setlevel)
-        ==> (?(x:V).
-                 (e:I) = (element:V->I) (x:V) /\
-                 (level:V->setlevel) (s:V) =
-                 (Powerset:setlevel->setlevel)
-                 ((level:V->setlevel) (x:V)) /\
-                 (x:V) <: (s:V)) [5]
+  let s be V;
+  assume isaset s /\ e IN (set) s [hyp];
+  isaset s [part] by MESON_TAC, hyp;
+  e IN (set) s [part2] by MESON_TAC, hyp;
+  now [sufficient]
+    let l be setlevel;
+    assume level s = Powerset l [hyp2];
+    thus exists x. e = element x /\ level s = Powerset (level x) /\ x <: s
     proof
-      let l be setlevel;
-      assume (level:V->setlevel) (s:V) =
-             (Powerset:setlevel->setlevel) (l:setlevel) [6];
-      (e:I) IN (setlevel:setlevel->I->bool) (l:setlevel) [7]
-        by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC [SET_SUBSET_SETLEVEL; SUBSET; droplevel]),4,3,6;
-      (e:I) =
-      (element:V->I) ((mk_V:setlevel#I->V) ((l:setlevel),(e:I))) /\
-      (level:V->setlevel) (s:V) =
-      (Powerset:setlevel->setlevel)
-      ((level:V->setlevel) ((mk_V:setlevel#I->V) ((l:setlevel),(e:I)))) /\
-      (level:V->setlevel) (s:V) =
-      (Powerset:setlevel->setlevel)
-      ((level:V->setlevel) ((mk_V:setlevel#I->V) ((l:setlevel),(e:I)))) /\
-      (element:V->I) ((mk_V:setlevel#I->V) ((l:setlevel),(e:I))) IN
-      (set:V->I->bool) (s:V) [8] by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (SUBGOAL_THEN (parse_term "e IN setlevel l")
-  (fun t -> ASM_SIMP_TAC [t; MK_V_CLAUSES])),4,3,6,7;
-      (e:I) =
-      (element:V->I) ((mk_V:setlevel#I->V) ((l:setlevel),(e:I))) /\
-      (level:V->setlevel) (s:V) =
-      (Powerset:setlevel->setlevel)
-      ((level:V->setlevel) ((mk_V:setlevel#I->V) ((l:setlevel),(e:I)))) /\
-      (mk_V:setlevel#I->V) ((l:setlevel),(e:I)) <: (s:V) [9]
-        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [inset]),4,3,6,8;
-    qed
-      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (EXISTS_TAC (parse_term "mk_V(l,e)")),4,3,6,9;
-  qed
-    by MIZ3_HOL_BRANCHES [""; ""] 1 (FIRST_ASSUM
-  ((o) (X_CHOOSE_TAC (parse_term "l:setlevel")) (REWRITE_RULE [isaset]))),4,3,5;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+      take mk_V (l,e);
+      e IN setlevel l [sufficient3] by ASM_MESON_TAC [SET_SUBSET_SETLEVEL; SUBSET; droplevel], part, part2, hyp2;
+      e = element (mk_V (l,e)) /\
+      level s = Powerset (level (mk_V (l,e))) /\
+      level s = Powerset (level (mk_V (l,e))) /\
+      element (mk_V (l,e)) IN (set) s [sufficient2] by SUBGOAL_THEN `e IN setlevel l`
+        (fun t -> ASM_SIMP_TAC [t; MK_V_CLAUSES]), part, part2, hyp2, sufficient3;
+    qed by REWRITE_TAC [inset], sufficient2;
+  end;
+qed by FIRST_ASSUM
+  ((o) (X_CHOOSE_TAC `l:setlevel`) (REWRITE_RULE [isaset])), part, part2, sufficient;
 |miz}));;
 
 let SUBSET_ALT = Miz3_inline.prove
  (`isaset s /\ isaset t
    ==> (s <=: t <=> (level s = level t) /\ set(s) SUBSET set(t))`,
   ("@binding:Model/modelset.ml:556:4:SUBSET_ALT:0", {miz|parameter s t be V;
-(isaset:V->bool) (s:V) /\ (isaset:V->bool) (t:V)
-==> ((s:V) <=: (t:V)) =
-    ((level:V->setlevel) (s:V) = (level:V->setlevel) (t:V) /\
-     (set:V->I->bool) (s:V) SUBSET (set:V->I->bool) (t:V)) [1]
+isaset s /\ isaset t
+==> (s <=: t) = (level s = level t /\ (set) s SUBSET (set) t) [1]
 proof
-  (level:V->setlevel) (s:V) = (level:V->setlevel) (t:V)
-  ==> (isaset:V->bool) (s:V) /\ (isaset:V->bool) (t:V)
-  ==> ((level:V->setlevel) (s:V) = (level:V->setlevel) (t:V) /\
-       (!(x:V).
-            (level:V->setlevel) (s:V) =
-            (Powerset:setlevel->setlevel) ((level:V->setlevel) (x:V)) /\
-            (element:V->I) (x:V) IN (set:V->I->bool) (s:V)
-            ==> (level:V->setlevel) (t:V) =
-                (Powerset:setlevel->setlevel)
-                ((level:V->setlevel) (x:V)) /\
-                (element:V->I) (x:V) IN (set:V->I->bool) (t:V))) =
-      ((level:V->setlevel) (s:V) = (level:V->setlevel) (t:V) /\
-       (set:V->I->bool) (s:V) SUBSET (set:V->I->bool) (t:V)) [2]
+  level s = level t
+  ==> isaset s /\ isaset t
+  ==> (level s = level t /\
+       (!x.
+            level s = Powerset (level x) /\ element x IN (set) s
+            ==> level t = Powerset (level x) /\ element x IN (set) t)) =
+      (level s = level t /\ (set) s SUBSET (set) t) [2]
   proof
-    assume (level:V->setlevel) (s:V) = (level:V->setlevel) (t:V) [3];
-    (isaset:V->bool) (t:V)
-    ==> (isaset:V->bool) (s:V)
-    ==> (!(x:V).
-             (level:V->setlevel) (t:V) =
-             (Powerset:setlevel->setlevel) ((level:V->setlevel) (x:V)) /\
-             (element:V->I) (x:V) IN (set:V->I->bool) (s:V)
-             ==> (level:V->setlevel) (t:V) =
-                 (Powerset:setlevel->setlevel)
-                 ((level:V->setlevel) (x:V)) /\
-                 (element:V->I) (x:V) IN (set:V->I->bool) (t:V)) =
-        (!(x:I).
-             (x:I) IN (set:V->I->bool) (s:V)
-             ==> (x:I) IN (set:V->I->bool) (t:V)) [4]
+    assume level s = level t [3];
+    isaset t
+    ==> isaset s
+    ==> (!x.
+    level t = Powerset (level x) /\ element x IN (set) s
+    ==> level t = Powerset (level x) /\ element x IN (set) t) =
+    (!x. x IN (set) s ==> x IN (set) t) [4]
     proof
-      assume (isaset:V->bool) (t:V) [5];
-      assume (isaset:V->bool) (s:V) [6];
-      (!(x:V).
-           (level:V->setlevel) (t:V) =
-           (Powerset:setlevel->setlevel) ((level:V->setlevel) (x:V)) /\
-           (element:V->I) (x:V) IN (set:V->I->bool) (s:V)
-           ==> (level:V->setlevel) (t:V) =
-               (Powerset:setlevel->setlevel)
-               ((level:V->setlevel) (x:V)) /\
-               (element:V->I) (x:V) IN (set:V->I->bool) (t:V))
-      ==> (!(x:I).
-               (x:I) IN (set:V->I->bool) (s:V)
-               ==> (x:I) IN (set:V->I->bool) (t:V)) [7]
+      assume isaset t [5];
+      assume isaset s [6];
+      (!x.
+           level t = Powerset (level x) /\ element x IN (set) s
+           ==> level t = Powerset (level x) /\ element x IN (set) t)
+      ==> (!x. x IN (set) s ==> x IN (set) t) [7]
         by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC [IN_SET_ELEMENT]),3,6,5;
-      (!(x:I).
-           (x:I) IN (set:V->I->bool) (s:V)
-           ==> (x:I) IN (set:V->I->bool) (t:V))
-      ==> (!(x:V).
-               (level:V->setlevel) (t:V) =
-               (Powerset:setlevel->setlevel)
-               ((level:V->setlevel) (x:V)) /\
-               (element:V->I) (x:V) IN (set:V->I->bool) (s:V)
-               ==> (level:V->setlevel) (t:V) =
-                   (Powerset:setlevel->setlevel)
-                   ((level:V->setlevel) (x:V)) /\
-                   (element:V->I) (x:V) IN (set:V->I->bool) (t:V)) [8]
+      (!x. x IN (set) s ==> x IN (set) t)
+      ==> (!x.
+               level t = Powerset (level x) /\ element x IN (set) s
+               ==> level t = Powerset (level x) /\ element x IN (set) t) [8]
         by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC []),3,6,5;
     qed by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (EQ_TAC),3,6,5,7,8;
-    (isaset:V->bool) (s:V) /\ (isaset:V->bool) (t:V)
-    ==> (!(x:V).
-             (level:V->setlevel) (t:V) =
-             (Powerset:setlevel->setlevel) ((level:V->setlevel) (x:V)) /\
-             (element:V->I) (x:V) IN (set:V->I->bool) (s:V)
-             ==> (level:V->setlevel) (t:V) =
-                 (Powerset:setlevel->setlevel)
-                 ((level:V->setlevel) (x:V)) /\
-                 (element:V->I) (x:V) IN (set:V->I->bool) (t:V)) =
-        (!(x:I).
-             (x:I) IN (set:V->I->bool) (s:V)
-             ==> (x:I) IN (set:V->I->bool) (t:V)) [9]
+    isaset s /\ isaset t
+    ==> (!x.
+    level t = Powerset (level x) /\ element x IN (set) s
+    ==> level t = Powerset (level x) /\ element x IN (set) t) =
+    (!x. x IN (set) s ==> x IN (set) t) [9]
       by MIZ3_HOL_BRANCHES [""] 1 (STRIP_TAC),3,4;
   qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [SUBSET]),3,9;
-  ~((level:V->setlevel) (s:V) = (level:V->setlevel) (t:V))
-  ==> (isaset:V->bool) (s:V) /\ (isaset:V->bool) (t:V)
-  ==> ((level:V->setlevel) (s:V) = (level:V->setlevel) (t:V) /\
-       (!(x:V).
-            (level:V->setlevel) (s:V) =
-            (Powerset:setlevel->setlevel) ((level:V->setlevel) (x:V)) /\
-            (element:V->I) (x:V) IN (set:V->I->bool) (s:V)
-            ==> (level:V->setlevel) (t:V) =
-                (Powerset:setlevel->setlevel)
-                ((level:V->setlevel) (x:V)) /\
-                (element:V->I) (x:V) IN (set:V->I->bool) (t:V))) =
-      ((level:V->setlevel) (s:V) = (level:V->setlevel) (t:V) /\
-       (set:V->I->bool) (s:V) SUBSET (set:V->I->bool) (t:V)) [10]
+  ~(level s = level t)
+  ==> isaset s /\ isaset t
+  ==> (level s = level t /\
+       (!x.
+            level s = Powerset (level x) /\ element x IN (set) s
+            ==> level t = Powerset (level x) /\ element x IN (set) t)) =
+      (level s = level t /\ (set) s SUBSET (set) t) [10]
   proof
-    assume ~((level:V->setlevel) (s:V) = (level:V->setlevel) (t:V)) [11];
+    assume ~(level s = level t) [11];
   qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [SUBSET]),11;
-  (isaset:V->bool) (s:V) /\ (isaset:V->bool) (t:V)
-  ==> ((level:V->setlevel) (s:V) = (level:V->setlevel) (t:V) /\
-       (!(x:V).
-            (level:V->setlevel) (s:V) =
-            (Powerset:setlevel->setlevel) ((level:V->setlevel) (x:V)) /\
-            (element:V->I) (x:V) IN (set:V->I->bool) (s:V)
-            ==> (level:V->setlevel) (t:V) =
-                (Powerset:setlevel->setlevel)
-                ((level:V->setlevel) (x:V)) /\
-                (element:V->I) (x:V) IN (set:V->I->bool) (t:V))) =
-      ((level:V->setlevel) (s:V) = (level:V->setlevel) (t:V) /\
-       (set:V->I->bool) (s:V) SUBSET (set:V->I->bool) (t:V)) [12]
+  isaset s /\ isaset t
+  ==> (level s = level t /\
+       (!x.
+            level s = Powerset (level x) /\ element x IN (set) s
+            ==> level t = Powerset (level x) /\ element x IN (set) t)) =
+      (level s = level t /\ (set) s SUBSET (set) t) [12]
     by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "level s = level t")),2,10;
 qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [subset_def; inset]),12;
 |miz}));;
 
 let SUBSET_ANTISYM_LEVEL = Miz3_inline.prove
  (`!s t. isaset s /\ isaset t /\ s <=: t /\ t <=: s ==> (s = t)`,
-  ("@binding:Model/modelset.ml:564:4:SUBSET_ANTISYM_LEVEL:0", {miz|!(s:V) (t:V).
-    (isaset:V->bool) (s:V) /\
-    (isaset:V->bool) (t:V) /\
-    (s:V) <=: (t:V) /\
-    (t:V) <=: (s:V)
-    ==> (s:V) = (t:V) [1]
+  ("@binding:Model/modelset.ml:564:4:SUBSET_ANTISYM_LEVEL:0", {miz|!s t. isaset s /\ isaset t /\ s <=: t /\ t <=: s ==> s = t [1]
 proof
   let s t be V;
-  (isaset:V->bool) (t:V)
-  ==> (isaset:V->bool) (s:V)
-  ==> (s:V) <=: (t:V) /\ (t:V) <=: (s:V)
-  ==> (s:V) = (t:V) [2]
+  isaset t ==> isaset s ==> s <=: t /\ t <=: s ==> s = t [2]
   proof
-    assume (isaset:V->bool) (t:V) [3];
-    assume (isaset:V->bool) (s:V) [4];
-    (set:V->I->bool) (t:V) SUBSET (set:V->I->bool) (s:V)
-    ==> (level:V->setlevel) (t:V) = (level:V->setlevel) (s:V)
-    ==> (set:V->I->bool) (s:V) SUBSET (set:V->I->bool) (t:V)
-    ==> (level:V->setlevel) (s:V) = (level:V->setlevel) (t:V)
-    ==> (element:V->I) (t:V) =
-        (I_SET:(I->bool)->(I->bool)->I)
-        ((setlevel:setlevel->I->bool)
-        ((droplevel:setlevel->setlevel) ((level:V->setlevel) (t:V))))
-        ((set:V->I->bool) (t:V))
-    ==> (set:V->I->bool) (t:V) SUBSET
-        (setlevel:setlevel->I->bool)
-        ((droplevel:setlevel->setlevel) ((level:V->setlevel) (t:V)))
-    ==> (element:V->I) (s:V) =
-        (I_SET:(I->bool)->(I->bool)->I)
-        ((setlevel:setlevel->I->bool)
-        ((droplevel:setlevel->setlevel) ((level:V->setlevel) (s:V))))
-        ((set:V->I->bool) (s:V))
-    ==> (set:V->I->bool) (s:V) SUBSET
-        (setlevel:setlevel->I->bool)
-        ((droplevel:setlevel->setlevel) ((level:V->setlevel) (s:V)))
-    ==> (s:V) = (t:V) [5]
+    assume isaset t [3];
+    assume isaset s [4];
+    (set) t SUBSET (set) s
+    ==> level t = level s
+    ==> (set) s SUBSET (set) t
+    ==> level s = level t
+    ==> element t = I_SET (setlevel (droplevel (level t))) ((set) t)
+    ==> (set) t SUBSET setlevel (droplevel (level t))
+    ==> element s = I_SET (setlevel (droplevel (level s))) ((set) s)
+    ==> (set) s SUBSET setlevel (droplevel (level s))
+    ==> s = t [5]
     proof
-      assume (set:V->I->bool) (t:V) SUBSET (set:V->I->bool) (s:V) [6];
-      assume (level:V->setlevel) (t:V) = (level:V->setlevel) (s:V) [7];
-      assume (set:V->I->bool) (s:V) SUBSET (set:V->I->bool) (t:V) [8];
-      assume (level:V->setlevel) (s:V) = (level:V->setlevel) (t:V) [9];
-      assume (element:V->I) (t:V) =
-             (I_SET:(I->bool)->(I->bool)->I)
-             ((setlevel:setlevel->I->bool)
-             ((droplevel:setlevel->setlevel)
-             ((level:V->setlevel) (t:V))))
-             ((set:V->I->bool) (t:V)) [10];
-      assume (set:V->I->bool) (t:V) SUBSET
-             (setlevel:setlevel->I->bool)
-             ((droplevel:setlevel->setlevel)
-             ((level:V->setlevel) (t:V))) [11];
-      assume (element:V->I) (s:V) =
-             (I_SET:(I->bool)->(I->bool)->I)
-             ((setlevel:setlevel->I->bool)
-             ((droplevel:setlevel->setlevel)
-             ((level:V->setlevel) (s:V))))
-             ((set:V->I->bool) (s:V)) [12];
-      assume (set:V->I->bool) (s:V) SUBSET
-             (setlevel:setlevel->I->bool)
-             ((droplevel:setlevel->setlevel)
-             ((level:V->setlevel) (s:V))) [13];
-      (element:V->I) (s:V) = (element:V->I) (t:V) [14]
+      assume (set) t SUBSET (set) s [6];
+      assume level t = level s [7];
+      assume (set) s SUBSET (set) t [8];
+      assume level s = level t [9];
+      assume element t =
+             I_SET (setlevel (droplevel (level t))) ((set) t) [10];
+      assume (set) t SUBSET setlevel (droplevel (level t)) [11];
+      assume element s =
+             I_SET (setlevel (droplevel (level s))) ((set) s) [12];
+      assume (set) s SUBSET setlevel (droplevel (level s)) [13];
+      element s = element t [14]
         by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [SUBSET_ANTISYM]),4,3,13,12,11,10,9,8,7,6;
-      (level:V->setlevel) (s:V),(element:V->I) (s:V) =
-      (level:V->setlevel) (t:V),(element:V->I) (t:V) [15]
+      level s,element s = level t,element t [15]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (BINOP_TAC),4,3,13,12,11,10,9,8,7,6,9,14;
-      (mk_V:setlevel#I->V)
-      ((level:V->setlevel) (s:V),(element:V->I) (s:V)) =
-      (mk_V:setlevel#I->V)
-      ((level:V->setlevel) (t:V),(element:V->I) (t:V)) [16]
+      mk_V (level s,element s) = mk_V (level t,element t) [16]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (AP_TERM_TAC),4,3,13,12,11,10,9,8,7,6,15;
-      (mk_V:setlevel#I->V)
-      ((level:V->setlevel) (t:V),(element:V->I) (t:V)) =
-      (t:V)
-      ==> (mk_V:setlevel#I->V)
-          ((level:V->setlevel) (s:V),(element:V->I) (s:V)) =
-          (s:V)
-      ==> (s:V) = (t:V) [17]
+      mk_V (level t,element t) = t
+      ==> mk_V (level s,element s) = s
+      ==> s = t [17]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPEAT (DISCH_THEN ((o) SUBST1_TAC SYM))),4,3,13,12,11,10,9,8,7,6,16;
-      (mk_V:setlevel#I->V)
-      ((level:V->setlevel) (s:V),(element:V->I) (s:V)) =
-      (s:V)
-      ==> (s:V) = (t:V) [18]
+      mk_V (level s,element s) = s ==> s = t [18]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC (SPEC (parse_term "t:V") SET)),4,3,13,12,11,10,9,8,7,6,17;
     qed
       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC (SPEC (parse_term "s:V") SET)),4,3,13,12,11,10,9,8,7,6,18;
-    (set:V->I->bool) (s:V) SUBSET
-    (setlevel:setlevel->I->bool)
-    ((droplevel:setlevel->setlevel) ((level:V->setlevel) (s:V))) /\
-    (element:V->I) (s:V) =
-    (I_SET:(I->bool)->(I->bool)->I)
-    ((setlevel:setlevel->I->bool)
-    ((droplevel:setlevel->setlevel) ((level:V->setlevel) (s:V))))
-    ((set:V->I->bool) (s:V))
-    ==> (set:V->I->bool) (t:V) SUBSET
-        (setlevel:setlevel->I->bool)
-        ((droplevel:setlevel->setlevel) ((level:V->setlevel) (t:V))) /\
-        (element:V->I) (t:V) =
-        (I_SET:(I->bool)->(I->bool)->I)
-        ((setlevel:setlevel->I->bool)
-        ((droplevel:setlevel->setlevel) ((level:V->setlevel) (t:V))))
-        ((set:V->I->bool) (t:V))
-    ==> ((level:V->setlevel) (s:V) = (level:V->setlevel) (t:V) /\
-         (set:V->I->bool) (s:V) SUBSET (set:V->I->bool) (t:V)) /\
-        (level:V->setlevel) (t:V) = (level:V->setlevel) (s:V) /\
-        (set:V->I->bool) (t:V) SUBSET (set:V->I->bool) (s:V)
-    ==> (s:V) = (t:V) [19]
+    (set) s SUBSET setlevel (droplevel (level s)) /\
+    element s = I_SET (setlevel (droplevel (level s))) ((set) s)
+    ==> (set) t SUBSET setlevel (droplevel (level t)) /\
+    element t = I_SET (setlevel (droplevel (level t))) ((set) t)
+    ==> (level s = level t /\ (set) s SUBSET (set) t) /\
+    level t = level s /\
+    (set) t SUBSET (set) s
+    ==> s = t [19]
       by MIZ3_HOL_BRANCHES [""; ""] 1 (REPEAT STRIP_TAC),4,3,5;
-    ((level:V->setlevel) (s:V) = (level:V->setlevel) (t:V) /\
-     (set:V->I->bool) (s:V) SUBSET (set:V->I->bool) (t:V)) /\
-    (level:V->setlevel) (t:V) = (level:V->setlevel) (s:V) /\
-    (set:V->I->bool) (t:V) SUBSET (set:V->I->bool) (s:V)
-    ==> (s:V) = (t:V) [20]
+    (level s = level t /\ (set) s SUBSET (set) t) /\
+    level t = level s /\
+    (set) t SUBSET (set) s
+    ==> s = t [20]
       by MIZ3_HOL_BRANCHES [""; ""] 1 (EVERY_ASSUM ((o) ((o) MP_TAC GSYM) (MATCH_MP SET_DECOMP))),4,3,19;
   qed by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_SIMP_TAC [SUBSET_ALT]),4,3,20;
 qed
@@ -3015,12 +1521,11 @@ qed
 let EXTENSIONALITY_LEVEL = Miz3_inline.prove
  (`!s t. isaset s /\ isaset t /\ (level s = level t) /\ (!x. x <: s <=> x <: t)
          ==> (s = t)`,
-  ("@binding:Model/modelset.ml:575:4:EXTENSIONALITY_LEVEL:0", {miz|!(s:V) (t:V).
-    (isaset:V->bool) (s:V) /\
-    (isaset:V->bool) (t:V) /\
-    (level:V->setlevel) (s:V) = (level:V->setlevel) (t:V) /\
-    (!(x:V). ((x:V) <: (s:V)) = ((x:V) <: (t:V)))
-    ==> (s:V) = (t:V) [1] by MESON_TAC [SUBSET_ANTISYM_LEVEL; subset_def];
+  ("@binding:Model/modelset.ml:575:4:EXTENSIONALITY_LEVEL:0", {miz|!s t. (isaset s /\
+isaset t /\
+level s = level t /\
+(forall x. x <: s <=> x <: t)
+==> s = t) by MESON_TAC [SUBSET_ANTISYM_LEVEL; subset_def];
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -3030,30 +1535,25 @@ let EXTENSIONALITY_LEVEL = Miz3_inline.prove
 let EXTENSIONALITY_NONEMPTY = Miz3_inline.prove
  (`!s t. (?x. x <: s) /\ (?x. x <: t) /\ (!x. x <: s <=> x <: t)
          ==> (s = t)`,
-  ("@binding:Model/modelset.ml:584:4:EXTENSIONALITY_NONEMPTY:0", {miz|!(s:V) (t:V).
-    (?(x:V). (x:V) <: (s:V)) /\
-    (?(x:V). (x:V) <: (t:V)) /\
-    (!(x:V). ((x:V) <: (s:V)) = ((x:V) <: (t:V)))
-    ==> (s:V) = (t:V) [1]
+  ("@binding:Model/modelset.ml:584:4:EXTENSIONALITY_NONEMPTY:0", {miz|!s t. ((exists x. x <: s) /\
+(exists x. x <: t) /\
+(forall x. x <: s <=> x <: t)
+==> s = t)
 proof
-  !(x':V) (x:V) (s:V) (t:V).
-      (!(x:V). ((x:V) <: (s:V)) = ((x:V) <: (t:V)))
-      ==> (x':V) <: (t:V)
-      ==> (x:V) <: (s:V)
-      ==> (s:V) = (t:V) [2]
-  proof
+  now [sufficient]
     let x' x s t be V;
-    assume !(x:V). ((x:V) <: (s:V)) = ((x:V) <: (t:V)) [3];
-    assume (x':V) <: (t:V) [4];
-    assume (x:V) <: (s:V) [5];
-    (isaset:V->bool) (s:V) /\
-    (isaset:V->bool) (t:V) /\
-    (level:V->setlevel) (s:V) = (level:V->setlevel) (t:V) /\
-    (!(x:V). ((x:V) <: (s:V)) = ((x:V) <: (t:V))) [6]
-      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC [MEMBERS_ISASET; inset]),5,4,3;
-  qed
-    by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC EXTENSIONALITY_LEVEL),5,4,3,6;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+    assume x <: s [hyp];
+    assume x' <: t [hyp2];
+    assume forall x. x <: s <=> x <: t [hyp3];
+    thus s = t
+    proof
+      isaset s /\
+      isaset t /\
+      level s = level t /\
+      (forall x. x <: s <=> x <: t) [sufficient2] by ASM_MESON_TAC [MEMBERS_ISASET; inset], hyp, hyp2, hyp3;
+    qed by MATCH_MP_TAC EXTENSIONALITY_LEVEL, sufficient2;
+  end;
+qed by REPEAT STRIP_TAC, sufficient;
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -3063,291 +1563,167 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
 let UNION_EXISTS = Miz3_inline.prove
  (`!s. ?t. (level t = droplevel(level s)) /\
            !x. x <: t <=> ?u. x <: u /\ u <: s`,
-  ("@binding:Model/modelset.ml:594:4:UNION_EXISTS:0", {miz|!(s:V).
-    ?(t:V).
-        (level:V->setlevel) (t:V) =
-        (droplevel:setlevel->setlevel) ((level:V->setlevel) (s:V)) /\
-        (!(x:V).
-             ((x:V) <: (t:V)) =
-             (?(u:V). (x:V) <: (u:V) /\ (u:V) <: (s:V))) [1]
+  ("@binding:Model/modelset.ml:594:4:UNION_EXISTS:0", {miz|!s.
+    ?t.
+        level t = droplevel (level s) /\
+        (!x. (x <: t) = (?u. x <: u /\ u <: s)) [1]
 proof
   let s be V;
-  (isaset:V->bool) (s:V)
-  ==> (?(t:V).
-           (level:V->setlevel) (t:V) =
-           (droplevel:setlevel->setlevel) ((level:V->setlevel) (s:V)) /\
-           (!(x:V).
-                ((x:V) <: (t:V)) =
-                (?(u:V). (x:V) <: (u:V) /\ (u:V) <: (s:V)))) [2]
+  isaset s
+  ==> (?t.
+           level t = droplevel (level s) /\
+           (!x. (x <: t) = (?u. x <: u /\ u <: s))) [2]
   proof
-    assume (isaset:V->bool) (s:V) [3];
-    !(l:setlevel).
-        (level:V->setlevel) (s:V) =
-        (Powerset:setlevel->setlevel) (l:setlevel)
-        ==> (?(t:V).
-                 (level:V->setlevel) (t:V) =
-                 (droplevel:setlevel->setlevel)
-                 ((level:V->setlevel) (s:V)) /\
-                 (!(x:V).
-                      ((x:V) <: (t:V)) =
-                      (?(u:V). (x:V) <: (u:V) /\ (u:V) <: (s:V)))) [4]
+    assume isaset s [3];
+    !l.
+    level s = Powerset l
+    ==> (?t.
+       level t = droplevel (level s) /\
+       (!x. (x <: t) = (?u. x <: u /\ u <: s))) [4]
     proof
       let l be setlevel;
-      assume (level:V->setlevel) (s:V) =
-             (Powerset:setlevel->setlevel) (l:setlevel) [5];
-      (?(m:setlevel).
-           (l:setlevel) = (Powerset:setlevel->setlevel) (m:setlevel))
-      ==> (?(t:V).
-               (level:V->setlevel) (t:V) = (l:setlevel) /\
-               (!(x:V).
-                    ((x:V) <: (t:V)) =
-                    (?(u:V). (x:V) <: (u:V) /\ (u:V) <: (s:V)))) [6]
+      assume level s = Powerset l [5];
+      (?m. l = Powerset m)
+      ==> (?t. level t = l /\ (!x. (x <: t) = (?u. x <: u /\ u <: s))) [6]
       proof
-        assume ?(m:setlevel).
-                   (l:setlevel) =
-                   (Powerset:setlevel->setlevel) (m:setlevel) [7];
-        !(m:setlevel).
-            (level:V->setlevel) (s:V) =
-            (Powerset:setlevel->setlevel)
-            ((Powerset:setlevel->setlevel) (m:setlevel))
-            ==> (?(t:V).
-                     (level:V->setlevel) (t:V) =
-                     (Powerset:setlevel->setlevel) (m:setlevel) /\
-                     (!(x:V).
-                          ((x:V) <: (t:V)) =
-                          (?(u:V). (x:V) <: (u:V) /\ (u:V) <: (s:V)))) [8]
+        assume ?m. l = Powerset m [7];
+        !m.
+            level s = Powerset (Powerset m)
+            ==> (?t.
+                     level t = Powerset m /\
+                     (!x. (x <: t) = (?u. x <: u /\ u <: s))) [8]
         proof
           let m be setlevel;
-          assume (level:V->setlevel) (s:V) =
-                 (Powerset:setlevel->setlevel)
-                 ((Powerset:setlevel->setlevel) (m:setlevel)) [9];
-          !(t:V).
-              (!(x:V).
-                   ((x:V) <: (t:V)) =
-                   ((level:V->setlevel) (x:V) = (m:setlevel) /\
-                    (element:V->I) (x:V) IN
-                    (setlevel:setlevel->I->bool) (m:setlevel)))
-              ==> (level:V->setlevel) (t:V) =
-                  (Powerset:setlevel->setlevel) (m:setlevel)
-              ==> (?(t:V).
-                       (level:V->setlevel) (t:V) =
-                       (Powerset:setlevel->setlevel) (m:setlevel) /\
-                       (!(x:V).
-                            ((x:V) <: (t:V)) =
-                            (?(u:V). (x:V) <: (u:V) /\ (u:V) <: (s:V)))) [10]
+          assume level s = Powerset (Powerset m) [9];
+          !t.
+              (!x. (x <: t) = (level x = m /\ element x IN setlevel m))
+              ==> level t = Powerset m
+              ==> (?t.
+                       level t = Powerset m /\
+                       (!x. (x <: t) = (?u. x <: u /\ u <: s))) [10]
           proof
             let t be V;
-            assume !(x:V).
-                       ((x:V) <: (t:V)) =
-                       ((level:V->setlevel) (x:V) = (m:setlevel) /\
-                        (element:V->I) (x:V) IN
-                        (setlevel:setlevel->I->bool) (m:setlevel)) [11];
-            assume (level:V->setlevel) (t:V) =
-                   (Powerset:setlevel->setlevel) (m:setlevel) [12];
-            !(t':V).
-                (level:V->setlevel) (t':V) = (level:V->setlevel) (t:V) /\
-                (!(x:V).
-                     ((x:V) <: (t':V)) =
-                     ((x:V) <: (t:V) /\
-                      (\(x:V).
-                           ?(u:V). (x:V) <: (u:V) /\ (u:V) <: (s:V))
-                      (x:V)))
-                ==> (level:V->setlevel) (t':V) =
-                    (Powerset:setlevel->setlevel) (m:setlevel) /\
-                    (!(x:V).
-                         ((x:V) <: (t':V)) =
-                         (?(u:V). (x:V) <: (u:V) /\ (u:V) <: (s:V))) [13]
+            assume !x.
+                       (x <: t) =
+                       (level x = m /\ element x IN setlevel m) [11];
+            assume level t = Powerset m [12];
+            !t'.
+                level t' = level t /\
+                (!x.
+                     (x <: t') =
+                     (x <: t /\ (\x. ?u. x <: u /\ u <: s) x))
+                ==> level t' = Powerset m /\
+                    (!x. (x <: t') = (?u. x <: u /\ u <: s)) [13]
             proof
               let t' be V;
-              (!(x:V).
-                   ((x:V) <: (t':V)) =
-                   ((x:V) <: (t:V) /\
-                    (\(x:V). ?(u:V). (x:V) <: (u:V) /\ (u:V) <: (s:V))
-                    (x:V)))
-              ==> (level:V->setlevel) (t':V) =
-                  (level:V->setlevel) (t:V)
-              ==> (level:V->setlevel) (t':V) =
-                  (Powerset:setlevel->setlevel) (m:setlevel) /\
-                  (!(x:V).
-                       ((x:V) <: (t':V)) =
-                       (?(u:V). (x:V) <: (u:V) /\ (u:V) <: (s:V))) [14]
+              (!x.
+                   (x <: t') = (x <: t /\ (\x. ?u. x <: u /\ u <: s) x))
+              ==> level t' = level t
+              ==> level t' = Powerset m /\
+                  (!x. (x <: t') = (?u. x <: u /\ u <: s)) [14]
               proof
-                assume !(x:V).
-                           ((x:V) <: (t':V)) =
-                           ((x:V) <: (t:V) /\
-                            (\(x:V).
-                                 ?(u:V).
-                                     (x:V) <: (u:V) /\ (u:V) <: (s:V))
-                            (x:V)) [15];
-                assume (level:V->setlevel) (t':V) =
-                       (level:V->setlevel) (t:V) [16];
-                !(x:V).
-                    (((level:V->setlevel) (x:V) = (m:setlevel) /\
-                      (element:V->I) (x:V) IN
-                      (setlevel:setlevel->I->bool) (m:setlevel)) /\
-                     (?(u:V). (x:V) <: (u:V) /\ (u:V) <: (s:V))) =
-                    (?(u:V). (x:V) <: (u:V) /\ (u:V) <: (s:V)) [17]
+                assume !x.
+                           (x <: t') =
+                           (x <: t /\ (\x. ?u. x <: u /\ u <: s) x) [15];
+                assume level t' = level t [16];
+                !x.
+                    ((level x = m /\ element x IN setlevel m) /\
+                     (?u. x <: u /\ u <: s)) =
+                    (?u. x <: u /\ u <: s) [17]
                   by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [inset; ELEMENT_IN_LEVEL; setlevel_INJ])),3,9,12,11,16,15;
               qed
                 by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [])),3,9,12,11,16,15,17;
             qed
               by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (STRIP_TAC)),3,9,12,11,14;
-            (?(t':V).
-                 (level:V->setlevel) (t':V) = (level:V->setlevel) (t:V) /\
-                 (!(x:V).
-                      ((x:V) <: (t':V)) =
-                      ((x:V) <: (t:V) /\
-                       (\(x:V).
-                            ?(u:V). (x:V) <: (u:V) /\ (u:V) <: (s:V))
-                       (x:V))))
-            ==> (?(t:V).
-                     (level:V->setlevel) (t:V) =
-                     (Powerset:setlevel->setlevel) (m:setlevel) /\
-                     (!(x:V).
-                          ((x:V) <: (t:V)) =
-                          (?(u:V). (x:V) <: (u:V) /\ (u:V) <: (s:V)))) [18]
+            (?t'.
+                 level t' = level t /\
+                 (!x.
+                      (x <: t') =
+                      (x <: t /\ (\x. ?u. x <: u /\ u <: s) x)))
+            ==> (?t.
+                     level t = Powerset m /\
+                     (!x. (x <: t) = (?u. x <: u /\ u <: s))) [18]
               by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC MONO_EXISTS)),3,9,12,11,13;
           qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MP_TAC
   (SPECL [parse_term "t:V"; parse_term "\\x. ?u. x <: u /\\ u <: s"]
      COMPREHENSION_EXISTS)),3,9,12,11,18;
-          (?(s:V).
-               (level:V->setlevel) (s:V) =
-               (Powerset:setlevel->setlevel) (m:setlevel) /\
-               (!(x:V).
-                    ((x:V) <: (s:V)) =
-                    ((level:V->setlevel) (x:V) = (m:setlevel) /\
-                     (element:V->I) (x:V) IN
-                     (setlevel:setlevel->I->bool) (m:setlevel))))
-          ==> (?(t:V).
-                   (level:V->setlevel) (t:V) =
-                   (Powerset:setlevel->setlevel) (m:setlevel) /\
-                   (!(x:V).
-                        ((x:V) <: (t:V)) =
-                        (?(u:V). (x:V) <: (u:V) /\ (u:V) <: (s:V)))) [19]
+          (?s.
+               level s = Powerset m /\
+               (!x.
+                    (x <: s) = (level x = m /\ element x IN setlevel m)))
+          ==> (?t.
+                   level t = Powerset m /\
+                   (!x. (x <: t) = (?u. x <: u /\ u <: s))) [19]
             by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "t:V") STRIP_ASSUME_TAC)),3,9,10;
         qed
           by MIZ3_HOL_BRANCHES [""; ""] 1 (MP_TAC (SPEC (parse_term "m:setlevel") SETLEVEL_EXISTS)),3,9,19;
-        ?(t:V).
-            (level:V->setlevel) (t:V) = (l:setlevel) /\
-            (!(x:V).
-                 ((x:V) <: (t:V)) =
-                 (?(u:V). (x:V) <: (u:V) /\ (u:V) <: (s:V))) [20]
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_X_ASSUM (X_CHOOSE_THEN (parse_term "m:setlevel") SUBST_ALL_TAC)),3,5,7,8;
-      qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ALL_TAC),3,5,7,20;
-      ~(?(m:setlevel).
-            (l:setlevel) = (Powerset:setlevel->setlevel) (m:setlevel))
-      ==> (?(t:V).
-               (level:V->setlevel) (t:V) = (l:setlevel) /\
-               (!(x:V).
-                    ((x:V) <: (t:V)) =
-                    (?(u:V). (x:V) <: (u:V) /\ (u:V) <: (s:V)))) [21]
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_X_ASSUM (X_CHOOSE_THEN (parse_term "m:setlevel") SUBST_ALL_TAC)),3,5,7,8;
+      ~(?m. l = Powerset m)
+      ==> (?t. level t = l /\ (!x. (x <: t) = (?u. x <: u /\ u <: s))) [20]
       proof
-        assume ~(?(m:setlevel).
-                     (l:setlevel) =
-                     (Powerset:setlevel->setlevel) (m:setlevel)) [22];
-        !(s':V).
-            (!(x:V). ~((x:V) <: (s':V)))
-            ==> (level:V->setlevel) (s':V) = (l:setlevel)
-            ==> (level:V->setlevel) (s':V) = (l:setlevel) [23]
+        assume ~(?m. l = Powerset m) [21];
+        !s'. (!x. ~(x <: s')) ==> level s' = l ==> level s' = l [22]
         proof
           let s' be V;
-          assume !(x:V). ~((x:V) <: (s':V)) [24];
-          assume (level:V->setlevel) (s':V) = (l:setlevel) [25];
-        qed
-          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),3,5,22,25,24;
-        !(s':V) (x:V).
-            (!(x:V). ~((x:V) <: (s':V)))
-            ==> (level:V->setlevel) (s':V) = (l:setlevel)
-            ==> ((x:V) <: (s':V)) =
-                (?(u:V). (x:V) <: (u:V) /\ (u:V) <: (s:V)) [26]
+          assume !x. ~(x <: s') [23];
+          assume level s' = l [24];
+        qed by ACCEPT_TAC,24;
+        !s' x.
+            (!x. ~(x <: s'))
+            ==> level s' = l
+            ==> (x <: s') = (?u. x <: u /\ u <: s) [25]
         proof
           let s' x be V;
-          assume !(x:V). ~((x:V) <: (s':V)) [27];
-          assume (level:V->setlevel) (s':V) = (l:setlevel) [28];
-          ~(?(u:V).
-                ((level:V->setlevel) (u:V) =
-                 (Powerset:setlevel->setlevel)
-                 ((level:V->setlevel) (x:V)) /\
-                 (element:V->I) (x:V) IN (set:V->I->bool) (u:V)) /\
-                (level:V->setlevel) (s:V) =
-                (Powerset:setlevel->setlevel)
-                ((level:V->setlevel) (u:V)) /\
-                (element:V->I) (u:V) IN (set:V->I->bool) (s:V)) [29]
-            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_MESON_TAC [setlevel_INJ]),3,5,22,28,27;
-          ~(?(u:V). (x:V) <: (u:V) /\ (u:V) <: (s:V)) [30]
-            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [inset]),3,5,22,28,27,29;
+          assume !x. ~(x <: s') [26];
+          assume level s' = l [27];
+          ~(?u.
+                (level u = Powerset (level x) /\ element x IN (set) u) /\
+                level s = Powerset (level u) /\
+                element u IN (set) s) [28]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_MESON_TAC [setlevel_INJ]),3,5,21,27,26;
+          ~(?u. x <: u /\ u <: s) [29]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [inset]),3,5,21,27,26,28;
         qed
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),3,5,22,28,27,30;
-        !(s':V).
-            (level:V->setlevel) (s':V) = (l:setlevel) /\
-            (!(x:V). ~((x:V) <: (s':V)))
-            ==> (level:V->setlevel) (s':V) = (l:setlevel) /\
-                (!(x:V).
-                     ((x:V) <: (s':V)) =
-                     (?(u:V). (x:V) <: (u:V) /\ (u:V) <: (s:V))) [31]
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (REPEAT STRIP_TAC),3,5,22,23,26;
-        (?(s:V).
-             (level:V->setlevel) (s:V) = (l:setlevel) /\
-             (!(x:V). ~((x:V) <: (s:V))))
-        ==> (?(t:V).
-                 (level:V->setlevel) (t:V) = (l:setlevel) /\
-                 (!(x:V).
-                      ((x:V) <: (t:V)) =
-                      (?(u:V). (x:V) <: (u:V) /\ (u:V) <: (s:V)))) [32]
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC MONO_EXISTS),3,5,22,31;
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),3,5,21,27,26,29;
+        !s'.
+            level s' = l /\ (!x. ~(x <: s'))
+            ==> level s' = l /\
+                (!x. (x <: s') = (?u. x <: u /\ u <: s)) [30]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (REPEAT STRIP_TAC),3,5,21,22,25;
+        (?s. level s = l /\ (!x. ~(x <: s)))
+        ==> (?t.
+                 level t = l /\ (!x. (x <: t) = (?u. x <: u /\ u <: s))) [31]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC MONO_EXISTS),3,5,21,30;
       qed
-        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MP_TAC (SPEC (parse_term "l:setlevel") EMPTY_EXISTS)),3,5,22,32;
-      ?(t:V).
-          (level:V->setlevel) (t:V) = (l:setlevel) /\
-          (!(x:V).
-               ((x:V) <: (t:V)) =
-               (?(u:V). (x:V) <: (u:V) /\ (u:V) <: (s:V))) [33]
-        by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "?m. l = Powerset m")),3,5,6,21;
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MP_TAC (SPEC (parse_term "l:setlevel") EMPTY_EXISTS)),3,5,21,31;
+      ?t. level t = l /\ (!x. (x <: t) = (?u. x <: u /\ u <: s)) [32]
+        by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "?m. l = Powerset m")),3,5,6,20;
     qed
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [droplevel]),3,5,33;
-    ?(t:V).
-        (level:V->setlevel) (t:V) =
-        (droplevel:setlevel->setlevel) ((level:V->setlevel) (s:V)) /\
-        (!(x:V).
-             ((x:V) <: (t:V)) =
-             (?(u:V). (x:V) <: (u:V) /\ (u:V) <: (s:V))) [34]
-      by MIZ3_HOL_BRANCHES [""] 1 (FIRST_ASSUM
-  ((o) (X_CHOOSE_TAC (parse_term "l:setlevel")) (REWRITE_RULE [isaset]))),3,4;
-  qed by MIZ3_HOL_BRANCHES [""] 1 (ALL_TAC),3,34;
-  ~(isaset:V->bool) (s:V)
-  ==> (?(t:V).
-           (level:V->setlevel) (t:V) =
-           (droplevel:setlevel->setlevel) ((level:V->setlevel) (s:V)) /\
-           (!(x:V).
-                ((x:V) <: (t:V)) =
-                (?(u:V). (x:V) <: (u:V) /\ (u:V) <: (s:V)))) [35]
-  proof
-    assume ~(isaset:V->bool) (s:V) [36];
-    !(s':V).
-        (level:V->setlevel) (s':V) =
-        (droplevel:setlevel->setlevel) ((level:V->setlevel) (s:V)) /\
-        (!(x:V). ~((x:V) <: (s':V)))
-        ==> (level:V->setlevel) (s':V) =
-            (droplevel:setlevel->setlevel) ((level:V->setlevel) (s:V)) /\
-            (!(x:V).
-                 ((x:V) <: (s':V)) =
-                 (?(u:V). (x:V) <: (u:V) /\ (u:V) <: (s:V))) [37]
-      by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC [MEMBERS_ISASET]),36;
-    (?(s':V).
-         (level:V->setlevel) (s':V) =
-         (droplevel:setlevel->setlevel) ((level:V->setlevel) (s:V)) /\
-         (!(x:V). ~((x:V) <: (s':V))))
-    ==> (?(t:V).
-             (level:V->setlevel) (t:V) =
-             (droplevel:setlevel->setlevel) ((level:V->setlevel) (s:V)) /\
-             (!(x:V).
-                  ((x:V) <: (t:V)) =
-                  (?(u:V). (x:V) <: (u:V) /\ (u:V) <: (s:V)))) [38]
-      by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC MONO_EXISTS),36,37;
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [droplevel]),3,5,32;
   qed
-    by MIZ3_HOL_BRANCHES [""] 1 (MP_TAC (SPEC (parse_term "droplevel(level s)") EMPTY_EXISTS)),36,38;
+    by MIZ3_HOL_BRANCHES [""] 1 (FIRST_ASSUM
+  ((o) (X_CHOOSE_TAC (parse_term "l:setlevel")) (REWRITE_RULE [isaset]))),3,4;
+  ~isaset s
+  ==> (?t.
+           level t = droplevel (level s) /\
+           (!x. (x <: t) = (?u. x <: u /\ u <: s))) [33]
+  proof
+    assume ~isaset s [34];
+    !s'.
+    level s' = droplevel (level s) /\ (!x. ~(x <: s'))
+    ==> level s' = droplevel (level s) /\
+    (!x. (x <: s') = (?u. x <: u /\ u <: s)) [35]
+      by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC [MEMBERS_ISASET]),34;
+    (?s'. level s' = droplevel (level s) /\ (!x. ~(x <: s')))
+    ==> (?t.
+    level t = droplevel (level s) /\
+    (!x. (x <: t) = (?u. x <: u /\ u <: s))) [36]
+      by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC MONO_EXISTS),34,35;
+  qed
+    by MIZ3_HOL_BRANCHES [""] 1 (MP_TAC (SPEC (parse_term "droplevel(level s)") EMPTY_EXISTS)),34,36;
 qed
-  by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "isaset s")),2,35;
+  by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "isaset s")),2,33;
 |miz}));;
 
 let SETUNION = new_specification ["setunion"]
@@ -3369,180 +1745,61 @@ let boolset = new_definition
 
 let IN_BOOL = Miz3_inline.prove
  (`!x. x <: boolset <=> (x = True) \/ (x = False)`,
-  ("@binding:Model/modelset.ml:634:4:IN_BOOL:0", {miz|!(x:V).
-    ((x:V) <: (boolset:V)) = ((x:V) = (True:V) \/ (x:V) = (False:V)) [1]
+  ("@binding:Model/modelset.ml:634:4:IN_BOOL:0", {miz|!x. (x <: boolset <=> x = True \/ x = False)
 proof
-  !(x:I).
-      (?(x':bool). (x:I) = (I_BOOL:bool->I) (x':bool)) =
-      ((x:I) = (I_BOOL:bool->I) (F:bool) \/
-       (x:I) = (I_BOOL:bool->I) (T:bool)) [2] by MESON_TAC [I_BOOL];
-  (IMAGE:(bool->I)->(bool->bool)->I->bool) (I_BOOL:bool->I) (:bool) =
-  {(I_BOOL:bool->I) (F:bool), (I_BOOL:bool->I) (T:bool)} [3]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [EXTENSION; IN_IMAGE; IN_UNIV; IN_INSERT; NOT_IN_EMPTY]),2;
-  !(x:V).
-      ((Ur_bool:setlevel) = (level:V->setlevel) (x:V) /\
-       (element:V->I) (x:V) IN
-       {(I_BOOL:bool->I) (F:bool), (I_BOOL:bool->I) (T:bool)}) =
-      ((x:V) =
-       (mk_V:setlevel#I->V)
-       ((Ur_bool:setlevel),(I_BOOL:bool->I) (T:bool)) \/
-       (x:V) =
-       (mk_V:setlevel#I->V)
-       ((Ur_bool:setlevel),(I_BOOL:bool->I) (F:bool))) [4]
+  IMAGE I_BOOL (:bool) = {I_BOOL false, I_BOOL true} [first] by (REWRITE_TAC [EXTENSION; IN_IMAGE; IN_UNIV; IN_INSERT; NOT_IN_EMPTY] THEN MESON_TAC [I_BOOL]);
+  forall x.
+      Ur_bool = level x /\ element x IN {I_BOOL false, I_BOOL true} <=>
+      x = mk_V (Ur_bool,I_BOOL true) \/ x = mk_V (Ur_bool,I_BOOL false) [second]
   proof
     let x be V;
-    !(b:bool).
-        ?(x:bool).
-            (I_BOOL:bool->I) (b:bool) = (I_BOOL:bool->I) (x:bool) [5]
-      from MESON_TAC [];
-    !(b:bool).
-        (I_BOOL:bool->I) (b:bool) IN
-        (setlevel:setlevel->I->bool) (Ur_bool:setlevel) [6]
-      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [setlevel; IN_IMAGE; IN_UNIV]),5;
-    (!(b:bool).
-         (I_BOOL:bool->I) (b:bool) IN
-         (setlevel:setlevel->I->bool) (Ur_bool:setlevel))
-    ==> ((Ur_bool:setlevel) = (level:V->setlevel) (x:V) /\
-         ((element:V->I) (x:V) = (I_BOOL:bool->I) (F:bool) \/
-          (element:V->I) (x:V) = (I_BOOL:bool->I) (T:bool))) =
-        ((mk_V:setlevel#I->V)
-         ((level:V->setlevel) (x:V),(element:V->I) (x:V)) =
-         (mk_V:setlevel#I->V)
-         ((Ur_bool:setlevel),(I_BOOL:bool->I) (T:bool)) \/
-         (mk_V:setlevel#I->V)
-         ((level:V->setlevel) (x:V),(element:V->I) (x:V)) =
-         (mk_V:setlevel#I->V)
-         ((Ur_bool:setlevel),(I_BOOL:bool->I) (F:bool))) [7]
-    proof
-      assume !(b:bool).
-             (I_BOOL:bool->I) (b:bool) IN
-             (setlevel:setlevel->I->bool) (Ur_bool:setlevel) [8];
-    qed
-      by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC [V_TYBIJ; ELEMENT_IN_LEVEL; PAIR_EQ]),8;
-    ((Ur_bool:setlevel) = (level:V->setlevel) (x:V) /\
-     ((element:V->I) (x:V) = (I_BOOL:bool->I) (F:bool) \/
-      (element:V->I) (x:V) = (I_BOOL:bool->I) (T:bool))) =
-    ((mk_V:setlevel#I->V)
-     ((level:V->setlevel) (x:V),(element:V->I) (x:V)) =
-     (mk_V:setlevel#I->V)
-     ((Ur_bool:setlevel),(I_BOOL:bool->I) (T:bool)) \/
-     (mk_V:setlevel#I->V)
-     ((level:V->setlevel) (x:V),(element:V->I) (x:V)) =
-     (mk_V:setlevel#I->V)
-     ((Ur_bool:setlevel),(I_BOOL:bool->I) (F:bool))) [9]
-      by MIZ3_HOL_BRANCHES [] 2 (SUBGOAL_THEN (parse_term "!b. (I_BOOL b) IN setlevel Ur_bool") ASSUME_TAC),6,7;
-    ((Ur_bool:setlevel) = (level:V->setlevel) (x:V) /\
-     (element:V->I) (x:V) IN
-     {(I_BOOL:bool->I) (F:bool), (I_BOOL:bool->I) (T:bool)}) =
-    ((mk_V:setlevel#I->V)
-     ((level:V->setlevel) (x:V),(element:V->I) (x:V)) =
-     (mk_V:setlevel#I->V)
-     ((Ur_bool:setlevel),(I_BOOL:bool->I) (T:bool)) \/
-     (mk_V:setlevel#I->V)
-     ((level:V->setlevel) (x:V),(element:V->I) (x:V)) =
-     (mk_V:setlevel#I->V)
-     ((Ur_bool:setlevel),(I_BOOL:bool->I) (F:bool))) [10]
-      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [IN_INSERT; NOT_IN_EMPTY]),9;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC ((o) ((o) RAND_CONV BINOP_CONV) LAND_CONV) [GSYM SET]),10;
-  !(x:V).
-      ((Ur_bool:setlevel) = (level:V->setlevel) (x:V) /\
-       (element:V->I) (x:V) IN
-       (IMAGE:(bool->I)->(bool->bool)->I->bool) (I_BOOL:bool->I)
-       (:bool)) =
-      ((x:V) =
-       (mk_V:setlevel#I->V)
-       ((Ur_bool:setlevel),(I_BOOL:bool->I) (T:bool)) \/
-       (x:V) =
-       (mk_V:setlevel#I->V)
-       ((Ur_bool:setlevel),(I_BOOL:bool->I) (F:bool))) [11] by MIZ3_HOL_BRANCHES [] 2 (SUBGOAL_THEN (parse_term "IMAGE I_BOOL UNIV = {I_BOOL F,I_BOOL T}")
-  SUBST1_TAC),3,4;
-  !(x:V).
-      ((Powerset:setlevel->setlevel) (Ur_bool:setlevel) =
-       (Powerset:setlevel->setlevel) ((level:V->setlevel) (x:V)) /\
-       (element:V->I) (x:V) IN
-       (setlevel:setlevel->I->bool) (Ur_bool:setlevel)) =
-      ((x:V) =
-       (mk_V:setlevel#I->V)
-       ((Ur_bool:setlevel),(I_BOOL:bool->I) (T:bool)) \/
-       (x:V) =
-       (mk_V:setlevel#I->V)
-       ((Ur_bool:setlevel),(I_BOOL:bool->I) (F:bool))) [12]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [setlevel_INJ; setlevel]),11;
-  !(x:V).
-      ((level:V->setlevel)
-       ((mk_V:setlevel#I->V)
-       ((Powerset:setlevel->setlevel) (Ur_bool:setlevel),
-        (I_SET:(I->bool)->(I->bool)->I)
-        ((setlevel:setlevel->I->bool) (Ur_bool:setlevel))
-        ((setlevel:setlevel->I->bool) (Ur_bool:setlevel)))) =
-       (Powerset:setlevel->setlevel) ((level:V->setlevel) (x:V)) /\
-       (element:V->I) (x:V) IN
-       (set:V->I->bool)
-       ((mk_V:setlevel#I->V)
-       ((Powerset:setlevel->setlevel) (Ur_bool:setlevel),
-        (I_SET:(I->bool)->(I->bool)->I)
-        ((setlevel:setlevel->I->bool) (Ur_bool:setlevel))
-        ((setlevel:setlevel->I->bool) (Ur_bool:setlevel))))) =
-      ((x:V) =
-       (mk_V:setlevel#I->V)
-       ((Ur_bool:setlevel),(I_BOOL:bool->I) (T:bool)) \/
-       (x:V) =
-       (mk_V:setlevel#I->V)
-       ((Ur_bool:setlevel),(I_BOOL:bool->I) (F:bool))) [13]
-    by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [MK_V_SET; SUBSET_REFL]),12;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [inset; boolset; true_def; false_def]),13;
+    forall b. I_BOOL b IN setlevel Ur_bool [fact] by (REWRITE_TAC [setlevel; IN_IMAGE; IN_UNIV] THEN MESON_TAC []);
+    Ur_bool = level x /\
+    (element x = I_BOOL false \/ element x = I_BOOL true) <=>
+    mk_V (level x,element x) = mk_V (Ur_bool,I_BOOL true) \/
+    mk_V (level x,element x) = mk_V (Ur_bool,I_BOOL false) [sufficient5] by ASM_MESON_TAC [V_TYBIJ; ELEMENT_IN_LEVEL; PAIR_EQ], fact;
+    Ur_bool = level x /\ element x IN {I_BOOL false, I_BOOL true} <=>
+    mk_V (level x,element x) = mk_V (Ur_bool,I_BOOL true) \/
+    mk_V (level x,element x) = mk_V (Ur_bool,I_BOOL false) [sufficient4] by REWRITE_TAC [IN_INSERT; NOT_IN_EMPTY], sufficient5;
+  qed by GEN_REWRITE_TAC ((o) ((o) RAND_CONV BINOP_CONV) LAND_CONV) [GSYM SET], sufficient4;
+  forall x.
+      Ur_bool = level x /\ element x IN IMAGE I_BOOL (:bool) <=>
+      x = mk_V (Ur_bool,I_BOOL true) \/ x = mk_V (Ur_bool,I_BOOL false) [sufficient3] by SUBGOAL_THEN (parse_term "IMAGE I_BOOL UNIV = {I_BOOL F,I_BOOL T}")
+    SUBST1_TAC, first, second;
+  forall x.
+      Powerset Ur_bool = Powerset (level x) /\
+      element x IN setlevel Ur_bool <=>
+      x = mk_V (Ur_bool,I_BOOL true) \/ x = mk_V (Ur_bool,I_BOOL false) [sufficient2] by REWRITE_TAC [setlevel_INJ; setlevel], sufficient3;
+  forall x.
+      level
+      (mk_V
+      (Powerset Ur_bool,I_SET (setlevel Ur_bool) (setlevel Ur_bool))) =
+      Powerset (level x) /\
+      element x IN
+      (set)
+      (mk_V
+      (Powerset Ur_bool,I_SET (setlevel Ur_bool) (setlevel Ur_bool))) <=>
+      x = mk_V (Ur_bool,I_BOOL true) \/ x = mk_V (Ur_bool,I_BOOL false) [sufficient] by SIMP_TAC [MK_V_SET; SUBSET_REFL], sufficient2;
+qed by REWRITE_TAC [inset; boolset; true_def; false_def], sufficient;
 |miz}));;
 
 let TRUE_NE_FALSE = Miz3_inline.prove
  (`~(True = False)`,
-  ("@binding:Model/modelset.ml:650:4:TRUE_NE_FALSE:0", {miz|~((True:V) = (False:V)) [1]
+  ("@binding:Model/modelset.ml:650:4:TRUE_NE_FALSE:0", {miz|~(True = False)
 proof
-  !(b:bool).
-      ?(x:bool). (I_BOOL:bool->I) (b:bool) = (I_BOOL:bool->I) (x:bool) [2]
-    by MESON_TAC [];
-  !(b:bool).
-      (I_BOOL:bool->I) (b:bool) IN
-      (setlevel:setlevel->I->bool) (Ur_bool:setlevel) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [setlevel; IN_IMAGE; IN_UNIV]),2;
-  (!(b:bool).
-       (I_BOOL:bool->I) (b:bool) IN
-       (setlevel:setlevel->I->bool) (Ur_bool:setlevel))
-  ==> (dest_V:V->setlevel#I)
-      ((mk_V:setlevel#I->V)
-      ((Ur_bool:setlevel),(I_BOOL:bool->I) (T:bool))) =
-      (dest_V:V->setlevel#I)
-      ((mk_V:setlevel#I->V)
-      ((Ur_bool:setlevel),(I_BOOL:bool->I) (F:bool)))
-  ==> (F:bool) [4]
-  proof
-    assume !(b:bool).
-               (I_BOOL:bool->I) (b:bool) IN
-               (setlevel:setlevel->I->bool) (Ur_bool:setlevel) [5];
-  qed
-    by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC [V_TYBIJ; I_BOOL; PAIR_EQ]),5;
-  (dest_V:V->setlevel#I)
-  ((mk_V:setlevel#I->V) ((Ur_bool:setlevel),(I_BOOL:bool->I) (T:bool))) =
-  (dest_V:V->setlevel#I)
-  ((mk_V:setlevel#I->V) ((Ur_bool:setlevel),(I_BOOL:bool->I) (F:bool)))
-  ==> (F:bool) [6]
-    by MIZ3_HOL_BRANCHES [] 2 (SUBGOAL_THEN (parse_term "!b. (I_BOOL b) IN setlevel Ur_bool") ASSUME_TAC),3,4;
-  ~((mk_V:setlevel#I->V) ((Ur_bool:setlevel),(I_BOOL:bool->I) (T:bool)) =
-    (mk_V:setlevel#I->V) ((Ur_bool:setlevel),(I_BOOL:bool->I) (F:bool))) [7]
-    by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN ((o) MP_TAC (AP_TERM (parse_term "dest_V")))),6;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [true_def; false_def]),7;
+  forall b. I_BOOL b IN setlevel Ur_bool [fact] by (REWRITE_TAC [setlevel; IN_IMAGE; IN_UNIV] THEN MESON_TAC []);
+  dest_V (mk_V (Ur_bool,I_BOOL true)) =
+  dest_V (mk_V (Ur_bool,I_BOOL false))
+  ==> false [sufficient2] by ASM_MESON_TAC [V_TYBIJ; I_BOOL; PAIR_EQ], fact;
+  ~(mk_V (Ur_bool,I_BOOL true) = mk_V (Ur_bool,I_BOOL false)) [sufficient] by DISCH_THEN ((o) MP_TAC (AP_TERM `dest_V`)), sufficient2;
+qed by REWRITE_TAC [true_def; false_def], sufficient;
 |miz}));;
 
 let BOOLEAN_EQ = Miz3_inline.prove
  (`!x y. x <: boolset /\ y <: boolset /\
          ((x = True) <=> (y = True))
          ==> (x = y)`,
-  ("@binding:Model/modelset.ml:658:4:BOOLEAN_EQ:0", {miz|!(x:V) (y:V).
-    (x:V) <: (boolset:V) /\
-    (y:V) <: (boolset:V) /\
-    ((x:V) = (True:V)) = (y:V) = (True:V)
-    ==> (x:V) = (y:V) [1] by MESON_TAC [TRUE_NE_FALSE; IN_BOOL];
+  ("@binding:Model/modelset.ml:658:4:BOOLEAN_EQ:0", {miz|!x y. (x <: boolset /\ y <: boolset /\ (x = True <=> y = True) ==> x = y) by MESON_TAC [TRUE_NE_FALSE; IN_BOOL];
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -3554,92 +1811,21 @@ let indset = new_definition
 
 let INDSET_IND_MODEL = Miz3_inline.prove
  (`?f. (!i:ind_model. f(i) <: indset) /\ (!i j. (f i = f j) ==> (i = j))`,
-  ("@binding:Model/modelset.ml:671:4:INDSET_IND_MODEL:0", {miz|?(f:ind_model->V).
-    (!(i:ind_model). (f:ind_model->V) (i:ind_model) <: (indset:V)) /\
-    (!(i:ind_model) (j:ind_model).
-         (f:ind_model->V) (i:ind_model) =
-         (f:ind_model->V) (j:ind_model)
-         ==> (i:ind_model) = (j:ind_model)) [1]
+  ("@binding:Model/modelset.ml:671:4:INDSET_IND_MODEL:0", {miz|exists f.
+    (forall (i :ind_model). f (i :ind_model) <: indset) /\
+    (forall (i :ind_model) j.
+         f (i :ind_model) = f j ==> (i :ind_model) = j)
 proof
-  !(i:ind_model).
-      ?(x:ind_model).
-          (I_IND:ind_model->I) (i:ind_model) =
-          (I_IND:ind_model->I) (x:ind_model) [2] by MESON_TAC [];
-  !(i:ind_model).
-      (I_IND:ind_model->I) (i:ind_model) IN
-      (setlevel:setlevel->I->bool) (Ur_ind:setlevel) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [setlevel; IN_IMAGE; IN_UNIV]),2;
-  (!(i:ind_model).
-       (I_IND:ind_model->I) (i:ind_model) IN
-       (setlevel:setlevel->I->bool) (Ur_ind:setlevel))
-  ==> (!(i:ind_model).
-           (mk_V:setlevel#I->V)
-           ((Ur_ind:setlevel),(I_IND:ind_model->I) (i:ind_model)) <:
-           (indset:V)) /\
-      (!(i:ind_model) (j:ind_model).
-           (mk_V:setlevel#I->V)
-           ((Ur_ind:setlevel),(I_IND:ind_model->I) (i:ind_model)) =
-           (mk_V:setlevel#I->V)
-           ((Ur_ind:setlevel),(I_IND:ind_model->I) (j:ind_model))
-           ==> (i:ind_model) = (j:ind_model)) [4]
-  proof
-    assume !(i:ind_model).
-               (I_IND:ind_model->I) (i:ind_model) IN
-               (setlevel:setlevel->I->bool) (Ur_ind:setlevel) [5];
-    !(i:ind_model) (j:ind_model).
-        (mk_V:setlevel#I->V)
-        ((Ur_ind:setlevel),(I_IND:ind_model->I) (i:ind_model)) =
-        (mk_V:setlevel#I->V)
-        ((Ur_ind:setlevel),(I_IND:ind_model->I) (j:ind_model))
-        ==> (i:ind_model) = (j:ind_model) [6]
-      by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC [V_TYBIJ; I_IND; ELEMENT_IN_LEVEL; PAIR_EQ]),5;
-    (!(i:ind_model).
-         (mk_V:setlevel#I->V)
-         ((Ur_ind:setlevel),(I_IND:ind_model->I) (i:ind_model)) <:
-         (indset:V)) /\
-    (!(i:ind_model) (j:ind_model).
-         (mk_V:setlevel#I->V)
-         ((Ur_ind:setlevel),(I_IND:ind_model->I) (i:ind_model)) =
-         (mk_V:setlevel#I->V)
-         ((Ur_ind:setlevel),(I_IND:ind_model->I) (j:ind_model))
-         ==> (i:ind_model) = (j:ind_model)) [7]
-      by MIZ3_HOL_BRANCHES [""] 1 (ASM_SIMP_TAC [MK_V_SET; SUBSET_REFL; inset; indset; MK_V_CLAUSES]),5,6;
-  qed by MIZ3_HOL_BRANCHES [""] 1 (ALL_TAC),5,7;
-  (!(i:ind_model).
-       (mk_V:setlevel#I->V)
-       ((Ur_ind:setlevel),(I_IND:ind_model->I) (i:ind_model)) <:
-       (indset:V)) /\
-  (!(i:ind_model) (j:ind_model).
-       (mk_V:setlevel#I->V)
-       ((Ur_ind:setlevel),(I_IND:ind_model->I) (i:ind_model)) =
-       (mk_V:setlevel#I->V)
-       ((Ur_ind:setlevel),(I_IND:ind_model->I) (j:ind_model))
-       ==> (i:ind_model) = (j:ind_model)) [8]
-    by MIZ3_HOL_BRANCHES [] 2 (SUBGOAL_THEN (parse_term "!i. (I_IND i) IN setlevel Ur_ind") ASSUME_TAC),3,4;
-  (!(i:ind_model).
-       (\(i:ind_model).
-            (mk_V:setlevel#I->V)
-            ((Ur_ind:setlevel),(I_IND:ind_model->I) (i:ind_model)))
-       (i:ind_model) <:
-       (indset:V)) /\
-  (!(i:ind_model) (j:ind_model).
-       (\(i:ind_model).
-            (mk_V:setlevel#I->V)
-            ((Ur_ind:setlevel),(I_IND:ind_model->I) (i:ind_model)))
-       (i:ind_model) =
-       (\(i:ind_model).
-            (mk_V:setlevel#I->V)
-            ((Ur_ind:setlevel),(I_IND:ind_model->I) (i:ind_model)))
-       (j:ind_model)
-       ==> (i:ind_model) = (j:ind_model)) [9]
-    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [])),8;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (EXISTS_TAC (parse_term "\\i. mk_V(Ur_ind,I_IND i)")),9;
+  take \i. mk_V (Ur_ind,I_IND i);
+  forall i. I_IND i IN setlevel Ur_ind [fact] by (REWRITE_TAC [setlevel; IN_IMAGE; IN_UNIV] THEN MESON_TAC []);
+  (forall i. mk_V (Ur_ind,I_IND i) <: indset) /\
+  (forall i j. mk_V (Ur_ind,I_IND i) = mk_V (Ur_ind,I_IND j) ==> i = j) [sufficient] by (ASM_SIMP_TAC [MK_V_SET; SUBSET_REFL; inset; indset; MK_V_CLAUSES] THEN ASM_MESON_TAC [V_TYBIJ; I_IND; ELEMENT_IN_LEVEL; PAIR_EQ]), fact;
+qed by REWRITE_TAC [], sufficient;
 |miz}));;
 
 let INDSET_INHABITED = Miz3_inline.prove
  (`?x. x <: indset`,
-  ("@binding:Model/modelset.ml:679:4:INDSET_INHABITED:0", {miz|?(x:V). (x:V) <: (indset:V) [1] by MESON_TAC [INDSET_IND_MODEL];
+  ("@binding:Model/modelset.ml:679:4:INDSET_INHABITED:0", {miz|exists x. x <: indset by MESON_TAC [INDSET_IND_MODEL];
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -3659,31 +1845,24 @@ let ch =
 
 let IN_POWERSET = Miz3_inline.prove
  (`!x s. x <: powerset s <=> x <=: s`,
-  ("@binding:Model/modelset.ml:697:4:IN_POWERSET:0", {miz|!(x:V) (s:V). ((x:V) <: (powerset:V->V) (s:V)) = ((x:V) <=: (s:V)) [1] by MESON_TAC [POWERSET];
+  ("@binding:Model/modelset.ml:697:4:IN_POWERSET:0", {miz|!x s. (x <: powerset s <=> x <=: s) by MESON_TAC [POWERSET];
 |miz}));;
 
 let IN_CARTPRODUCT = Miz3_inline.prove
  (`!z s t. z <: cartproduct s t <=> ?x y. (z = pair x y) /\ x <: s /\ y <: t`,
-  ("@binding:Model/modelset.ml:701:4:IN_CARTPRODUCT:0", {miz|!(z:V) (s:V) (t:V).
-    ((z:V) <: (cartproduct:V->V->V) (s:V) (t:V)) =
-    (?(x:V) (y:V).
-         (z:V) = (pair:V->V->V) (x:V) (y:V) /\
-         (x:V) <: (s:V) /\
-         (y:V) <: (t:V)) [1] by MESON_TAC [CARTPRODUCT];
+  ("@binding:Model/modelset.ml:701:4:IN_CARTPRODUCT:0", {miz|!z s t. (z <: cartproduct s t <=> (exists x y. z = pair x y /\ x <: s /\ y <: t)) by MESON_TAC [CARTPRODUCT];
 |miz}));;
 
 let IN_COMPREHENSION = Miz3_inline.prove
  (`!p s x. x <: s suchthat p <=> x <: s /\ p x`,
-  ("@binding:Model/modelset.ml:705:4:IN_COMPREHENSION:0", {miz|!(p:V->bool) (s:V) (x:V).
-    ((x:V) <: (s:V) suchthat (p:V->bool)) =
-    ((x:V) <: (s:V) /\ (p:V->bool) (x:V)) [1] by MESON_TAC [SUCHTHAT];
+  ("@binding:Model/modelset.ml:705:4:IN_COMPREHENSION:0", {miz|!p s x. (x <: s suchthat p <=> x <: s /\ p x) by MESON_TAC [SUCHTHAT];
 |miz}));;
 
 let CARTPRODUCT_INHABITED = Miz3_inline.prove
  (`(?x. x <: s) /\ (?y. y <: t) ==> ?z. z <: cartproduct s t`,
   ("@binding:Model/modelset.ml:709:4:CARTPRODUCT_INHABITED:0", {miz|parameter s t be V;
-(?(x:V). (x:V) <: (s:V)) /\ (?(y:V). (y:V) <: (t:V))
-==> (?(z:V). (z:V) <: (cartproduct:V->V->V) (s:V) (t:V)) [1] by MESON_TAC [IN_CARTPRODUCT];
+(exists x. x <: s) /\ (exists y. y <: t)
+==> (exists z. z <: cartproduct s t) by MESON_TAC [IN_CARTPRODUCT];
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -3705,189 +1884,84 @@ let abstract = new_definition
 let APPLY_ABSTRACT = Miz3_inline.prove
  (`!x s t. x <: s /\ f(x) <: t ==> (apply(abstract s t f) x = f(x))`,
   ("@binding:Model/modelset.ml:729:4:APPLY_ABSTRACT:0", {miz|parameter f be V->V;
-!(x:V) (s:V) (t:V).
-    (x:V) <: (s:V) /\ (f:V->V) (x:V) <: (t:V)
-    ==> (apply:V->V->V)
-        ((abstract:V->V->(V->V)->V) (s:V) (t:V) (f:V->V))
-        (x:V) =
-        (f:V->V) (x:V) [1]
+!x s t. (x <: s /\ f x <: t ==> apply (abstract s t f) x = f x)
 proof
-  !(s:V) (t:V) (x:V).
-      (f:V->V) (x:V) <: (t:V)
-      ==> (x:V) <: (s:V)
-      ==> (apply:V->V->V)
-          ((abstract:V->V->(V->V)->V) (s:V) (t:V) (f:V->V))
-          (x:V) =
-          (f:V->V) (x:V) [2]
-  proof
-    let s t x be V;
-    assume (f:V->V) (x:V) <: (t:V) [3];
-    assume (x:V) <: (s:V) [4];
-    !(y:V).
-        ((?(x':V) (y':V).
-              ((x:V) = (x':V) /\ (y:V) = (y':V)) /\
-              (x':V) <: (s:V) /\
-              (y':V) <: (t:V)) /\
-         (!(x':V) (y':V).
-              (x':V) = (x:V) /\ (y':V) = (y:V)
-              ==> (y':V) = (f:V->V) (x':V))) =
-        (y:V) =
-        (f:V->V) (x:V) [5]
-      by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC []),4,3;
-    !(y:V).
-        (\(y:V).
-             (?(x':V) (y':V).
-                  (pair:V->V->V) (x:V) (y:V) =
-                  (pair:V->V->V) (x':V) (y':V) /\
-                  (x':V) <: (s:V) /\
-                  (y':V) <: (t:V)) /\
-             (!(x':V) (y':V).
-                  (pair:V->V->V) (x':V) (y':V) =
-                  (pair:V->V->V) (x:V) (y:V)
-                  ==> (y':V) = (f:V->V) (x':V)))
-        (y:V) =
-        (y:V) =
-        (f:V->V) (x:V) [6]
-      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [PAIR_INJ])),4,3,5;
-    (@(y:V).
-         (?(x':V) (y':V).
-              (pair:V->V->V) (x:V) (y:V) = (pair:V->V->V) (x':V) (y':V) /\
-              (x':V) <: (s:V) /\
-              (y':V) <: (t:V)) /\
-         (!(x':V) (y':V).
-              (pair:V->V->V) (x':V) (y':V) = (pair:V->V->V) (x:V) (y:V)
-              ==> (y':V) = (f:V->V) (x':V))) =
-    (f:V->V) (x:V) [7]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC SELECT_UNIQUE),4,3,6;
-  qed
-    by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [apply_def; abstract; IN_CARTPRODUCT; SUCHTHAT]),4,3,7;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+  let x s t be V;
+  assume x <: s /\ f x <: t [hyp];
+  forall y.
+      (\y.
+           (exists x' y'. pair x y = pair x' y' /\ x' <: s /\ y' <: t) /\
+           (forall x' y'. pair x' y' = pair x y ==> y' = f x'))
+      y <=>
+      y = f x [sufficient2] by (REWRITE_TAC [PAIR_INJ] THEN ASM_MESON_TAC []), hyp;
+  (@y.
+       (exists x' y'. pair x y = pair x' y' /\ x' <: s /\ y' <: t) /\
+       (forall x' y'. pair x' y' = pair x y ==> y' = f x')) =
+  f x [sufficient] by MATCH_MP_TAC SELECT_UNIQUE, sufficient2;
+qed by REWRITE_TAC [apply_def; abstract; IN_CARTPRODUCT; SUCHTHAT], sufficient;
 |miz}));;
 
 let APPLY_IN_RANSPACE = Miz3_inline.prove
  (`!f x s t. x <: s /\ f <: funspace s t ==> apply f x <: t`,
-  ("@binding:Model/modelset.ml:736:4:APPLY_IN_RANSPACE:0", {miz|!(f:V) (x:V) (s:V) (t:V).
-    (x:V) <: (s:V) /\ (f:V) <: (funspace:V->V->V) (s:V) (t:V)
-    ==> (apply:V->V->V) (f:V) (x:V) <: (t:V) [1]
+  ("@binding:Model/modelset.ml:736:4:APPLY_IN_RANSPACE:0", {miz|!f x s t. (x <: s /\ f <: funspace s t ==> apply f x <: t)
 proof
-  !(f:V) (x:V) (s:V) (t:V).
-      (x:V) <: (s:V) /\
-      ((level:V->setlevel) (f:V) =
-       (level:V->setlevel) ((cartproduct:V->V->V) (s:V) (t:V)) /\
-       (!(x:V).
-            (x:V) <: (f:V)
-            ==> (?(x':V) (y:V).
-                     (x:V) = (pair:V->V->V) (x':V) (y:V) /\
-                     (x':V) <: (s:V) /\
-                     (y:V) <: (t:V)))) /\
-      (!(x:V).
-           (x:V) <: (s:V)
-           ==> (?!(y:V). (pair:V->V->V) (x:V) (y:V) <: (f:V)))
-      ==> (@(y:V). (pair:V->V->V) (x:V) (y:V) <: (f:V)) <: (t:V) [2]
-    by MESON_TAC [PAIR_INJ];
-  !(f:V) (x:V) (s:V) (t:V).
-      (x:V) <: (s:V) /\
-      ((level:V->setlevel) (f:V) =
-       (level:V->setlevel) ((cartproduct:V->V->V) (s:V) (t:V)) /\
-       (!(x:V).
-            (x:V) <: (f:V)
-            ==> (?(x':V) (y:V).
-                     (x:V) = (pair:V->V->V) (x':V) (y:V) /\
-                     (x':V) <: (s:V) /\
-                     (y:V) <: (t:V)))) /\
-      (!(x:V).
-           (x:V) <: (s:V)
-           ==> (?!(y:V). (pair:V->V->V) (x:V) (y:V) <: (f:V)))
-      ==> (apply:V->V->V) (f:V) (x:V) <: (t:V) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [apply_def]),2;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [funspace; SUCHTHAT; IN_POWERSET; IN_CARTPRODUCT; subset_def]),3;
+  forall f x s t.
+      x <: s /\
+      (level f = level (cartproduct s t) /\
+       (forall x.
+            x <: f ==> (exists x' y. x = pair x' y /\ x' <: s /\ y <: t))) /\
+      (forall x. x <: s ==> (existsunique y. pair x y <: f))
+      ==> apply f x <: t [sufficient] by (REWRITE_TAC [apply_def] THEN MESON_TAC [PAIR_INJ]);
+qed by REWRITE_TAC [funspace; SUCHTHAT; IN_POWERSET; IN_CARTPRODUCT; subset_def], sufficient;
 |miz}));;
 
 let ABSTRACT_IN_FUNSPACE = Miz3_inline.prove
  (`!f x s t. (!x. x <: s ==> f(x) <: t)
              ==> abstract s t f <: funspace s t`,
-  ("@binding:Model/modelset.ml:741:4:ABSTRACT_IN_FUNSPACE:0", {miz|!(f:V->V) (x:?179146) (s:V) (t:V).
-    (!(x:V). (x:V) <: (s:V) ==> (f:V->V) (x:V) <: (t:V))
-    ==> (abstract:V->V->(V->V)->V) (s:V) (t:V) (f:V->V) <:
-        (funspace:V->V->V) (s:V) (t:V) [1]
+  ("@binding:Model/modelset.ml:741:4:ABSTRACT_IN_FUNSPACE:0", {miz|!f (x:?179146) s t. ((forall x. x <: s ==> f x <: t) ==> abstract s t f <: funspace s t)
 proof
-  !(f:V->V) (s:V) (t:V).
-      (!(x:V). (x:V) <: (s:V) ==> (f:V->V) (x:V) <: (t:V))
-      ==> (!(x:V).
-               (x:V) <: (s:V)
-               ==> (?!(y:V).
-                        ((x:V) <: (s:V) /\ (y:V) <: (t:V)) /\
-                        (y:V) = (f:V->V) (x:V))) [2] by MESON_TAC [];
-  !(f:V->V) (s:V) (t:V).
-      (!(x:V). (x:V) <: (s:V) ==> (f:V->V) (x:V) <: (t:V))
-      ==> (!(x:V).
-               (x:V) <: (s:V)
-               ==> (?!(y:V).
-                        (?(x':V).
-                             (x:V) = (x':V) /\
-                             (?(y':V).
-                                  (y:V) = (y':V) /\
-                                  (x':V) <: (s:V) /\
-                                  (y':V) <: (t:V))) /\
-                        ((?(x':V).
-                              (x':V) = (x:V) /\
-                              (?(y':V). (y':V) = (y:V)))
-                         ==> (y:V) = (f:V->V) (x:V)))) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [UNWIND_THM1; EXISTS_REFL]),2;
-  !(f:V->V) (s:V) (t:V).
-      (!(x:V). (x:V) <: (s:V) ==> (f:V->V) (x:V) <: (t:V))
-      ==> (!(x:V).
-               (?(x':V) (y:V).
-                    (x:V) = (pair:V->V->V) (x':V) (y:V) /\
-                    (x':V) <: (s:V) /\
-                    (y:V) <: (t:V)) /\
-               (!(x':V) (y:V).
-                    (pair:V->V->V) (x':V) (y:V) = (x:V)
-                    ==> (y:V) = (f:V->V) (x':V))
-               ==> (?(x':V) (y:V).
-                        (x:V) = (pair:V->V->V) (x':V) (y:V) /\
-                        (x':V) <: (s:V) /\
-                        (y:V) <: (t:V))) /\
-          (!(x:V).
-               (x:V) <: (s:V)
-               ==> (?!(y:V).
-                        (?(x':V) (y':V).
-                             ((x:V) = (x':V) /\ (y:V) = (y':V)) /\
-                             (x':V) <: (s:V) /\
-                             (y':V) <: (t:V)) /\
-                        (!(x':V) (y':V).
-                             (x':V) = (x:V) /\ (y':V) = (y:V)
-                             ==> (y':V) = (f:V->V) (x':V)))) [4]
-    by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [LEFT_FORALL_IMP_THM; GSYM CONJ_ASSOC; RIGHT_EXISTS_AND_THM]),3;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC
+  forall f s t.
+      (forall x. x <: s ==> f x <: t)
+      ==> (forall x.
+               x <: s
+               ==> (existsunique y.
+                        (exists x'.
+                             x = x' /\
+                             (exists y'. y = y' /\ x' <: s /\ y' <: t)) /\
+                        ((exists x'. x' = x /\ (exists y'. y' = y))
+                         ==> y = f x))) [sufficient2] by (REWRITE_TAC [UNWIND_THM1; EXISTS_REFL] THEN MESON_TAC []);
+  forall f s t.
+      (forall x. x <: s ==> f x <: t)
+      ==> (forall x.
+               (exists x' y. x = pair x' y /\ x' <: s /\ y <: t) /\
+               (forall x' y. pair x' y = x ==> y = f x')
+               ==> (exists x' y. x = pair x' y /\ x' <: s /\ y <: t)) /\
+          (forall x.
+               x <: s
+               ==> (existsunique y.
+                        (exists x' y'.
+                             (x = x' /\ y = y') /\ x' <: s /\ y' <: t) /\
+                        (forall x' y'. x' = x /\ y' = y ==> y' = f x'))) [sufficient] by SIMP_TAC [LEFT_FORALL_IMP_THM; GSYM CONJ_ASSOC; RIGHT_EXISTS_AND_THM], sufficient2;
+qed by REWRITE_TAC
   [funspace;
   abstract;
   SUCHTHAT;
   IN_POWERSET;
   IN_CARTPRODUCT;
   subset_def;
-  PAIR_INJ]),4;
+  PAIR_INJ], sufficient;
 |miz}));;
 
 let FUNSPACE_INHABITED = Miz3_inline.prove
  (`!s t. ((?x. x <: s) ==> (?y. y <: t)) ==> ?f. f <: funspace s t`,
-  ("@binding:Model/modelset.ml:749:4:FUNSPACE_INHABITED:0", {miz|!(s:V) (t:V).
-    ((?(x:V). (x:V) <: (s:V)) ==> (?(y:V). (y:V) <: (t:V)))
-    ==> (?(f:V). (f:V) <: (funspace:V->V->V) (s:V) (t:V)) [1]
+  ("@binding:Model/modelset.ml:749:4:FUNSPACE_INHABITED:0", {miz|!s t. (((exists x. x <: s) ==> (exists y. y <: t))
+==> (exists f. f <: funspace s t))
 proof
   let s t be V;
-  assume (?(x:V). (x:V) <: (s:V)) ==> (?(y:V). (y:V) <: (t:V)) [2];
-  !(x:V).
-      (x:V) <: (s:V)
-      ==> (\(x:V). @(y:V). (y:V) <: (t:V)) (x:V) <: (t:V) [3]
-    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC [])),2;
-  (abstract:V->V->(V->V)->V) (s:V) (t:V)
-  (\(x:V). @(y:V). (y:V) <: (t:V)) <:
-  (funspace:V->V->V) (s:V) (t:V) [4]
-    by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC ABSTRACT_IN_FUNSPACE),2,3;
-qed
-  by MIZ3_HOL_BRANCHES [""] 1 (EXISTS_TAC (parse_term "abstract s t (\\x. @y. y <: t)")),2,4;
+  assume (exists x. x <: s) ==> (exists y. y <: t) [hyp];
+  take abstract s t (\x. @y. y <: t);
+  forall x. x <: s ==> (\x. @y. y <: t) x <: t [sufficient] by ASM_MESON_TAC [], hyp;
+qed by MATCH_MP_TAC ABSTRACT_IN_FUNSPACE, sufficient;
 |miz}));;
 
 let ABSTRACT_EQ = Miz3_inline.prove
@@ -3895,372 +1969,171 @@ let ABSTRACT_EQ = Miz3_inline.prove
         (?x. x <: s) /\
         (!x. x <: s ==> f(x) <: t1 /\ g(x) <: t2 /\ (f x = g x))
         ==> (abstract s t1 f = abstract s t2 g)`,
-  ("@binding:Model/modelset.ml:755:4:ABSTRACT_EQ:0", {miz|!(s:V) (t1:V) (t2:V) (f:V->V) (g:V->V).
-    (?(x:V). (x:V) <: (s:V)) /\
-    (!(x:V).
-         (x:V) <: (s:V)
-         ==> (f:V->V) (x:V) <: (t1:V) /\
-             (g:V->V) (x:V) <: (t2:V) /\
-             (f:V->V) (x:V) = (g:V->V) (x:V))
-    ==> (abstract:V->V->(V->V)->V) (s:V) (t1:V) (f:V->V) =
-        (abstract:V->V->(V->V)->V) (s:V) (t2:V) (g:V->V) [1]
+  ("@binding:Model/modelset.ml:755:4:ABSTRACT_EQ:0", {miz|!s t1 t2 f g. ((exists x. x <: s) /\
+(forall x. x <: s ==> f x <: t1 /\ g x <: t2 /\ f x = g x)
+==> abstract s t1 f = abstract s t2 g)
 proof
-  !(x:V) (t1:V) (s:V) (t2:V) (f:V->V) (g:V->V).
-      (!(x:V).
-           (x:V) <: (s:V)
-           ==> (f:V->V) (x:V) <: (t1:V) /\
-               (g:V->V) (x:V) <: (t2:V) /\
-               (f:V->V) (x:V) = (g:V->V) (x:V))
-      ==> (x:V) <: (s:V)
-      ==> (cartproduct:V->V->V) (s:V) (t1:V) suchthat
-          (\(z:V).
-               !(x:V) (y:V).
-                   (pair:V->V->V) (x:V) (y:V) = (z:V)
-                   ==> (y:V) = (f:V->V) (x:V)) =
-          (cartproduct:V->V->V) (s:V) (t2:V) suchthat
-          (\(z:V).
-               !(x:V) (y:V).
-                   (pair:V->V->V) (x:V) (y:V) = (z:V)
-                   ==> (y:V) = (g:V->V) (x:V)) [2]
-  proof
+  now [sufficient2]
     let x t1 s t2 be V;
     let f g be V->V;
-    assume !(x:V).
-               (x:V) <: (s:V)
-               ==> (f:V->V) (x:V) <: (t1:V) /\
-                   (g:V->V) (x:V) <: (t2:V) /\
-                   (f:V->V) (x:V) = (g:V->V) (x:V) [3];
-    assume (x:V) <: (s:V) [4];
-    ?(x:V) (x':V) (y:V).
-        ~((x:V) = (pair:V->V->V) (x':V) (y:V)
-          ==> (x':V) <: (s:V) /\ (y:V) <: (t1:V)
-          ==> ~((?(x'':V) (y':V). (x'':V) = (x':V) /\ (y':V) = (y:V))
-                ==> (y:V) = (f:V->V) (x':V))) [5]
-      by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC []),4,3;
-    ?(x:V) (x':V) (y:V).
-        ~((x:V) = (pair:V->V->V) (x':V) (y:V)
-          ==> (x':V) <: (s:V) /\ (y:V) <: (t1:V)
-          ==> ~(!(x'':V) (y':V).
-                    (x'':V) = (x':V) /\ (y':V) = (y:V)
-                    ==> (y':V) = (f:V->V) (x'':V))) [6]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (SIMP_TAC [LEFT_FORALL_IMP_THM]),4,3,5;
-    ?(x:V) (x':V) (y:V).
-        ~((x:V) = (pair:V->V->V) (x':V) (y:V)
-          ==> (x':V) <: (s:V) /\ (y:V) <: (t1:V)
-          ==> ~(!(x'':V) (y':V).
-                    (pair:V->V->V) (x'':V) (y':V) =
-                    (pair:V->V->V) (x':V) (y:V)
-                    ==> (y':V) = (f:V->V) (x'':V))) [7]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [PAIR_INJ]),4,3,6;
-    ?(x:V) (x':V) (y:V).
-        ((x:V) = (pair:V->V->V) (x':V) (y:V) /\
-         (x':V) <: (s:V) /\
-         (y:V) <: (t1:V)) /\
-        (!(x':V) (y:V).
-             (pair:V->V->V) (x':V) (y:V) = (x:V)
-             ==> (y:V) = (f:V->V) (x':V)) [8]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (SIMP_TAC
-  [TAUT (parse_term "(a /\\ b /\\ c) /\\ d <=> ~(a ==> b /\\ c ==> ~d)")]),4,3,7;
-    ?(x:V).
-        (?(x':V) (y:V).
-             (x:V) = (pair:V->V->V) (x':V) (y:V) /\
-             (x':V) <: (s:V) /\
-             (y:V) <: (t1:V)) /\
-        (!(x':V) (y:V).
-             (pair:V->V->V) (x':V) (y:V) = (x:V)
-             ==> (y:V) = (f:V->V) (x':V)) [9]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [LEFT_AND_EXISTS_THM]),4,3,8;
-    ?(x:V) (x':V) (y:V).
-        ~((x:V) = (pair:V->V->V) (x':V) (y:V)
-          ==> (x':V) <: (s:V) /\ (y:V) <: (t2:V)
-          ==> ~((?(x'':V) (y':V). (x'':V) = (x':V) /\ (y':V) = (y:V))
-                ==> (y:V) = (g:V->V) (x':V))) [10]
-      by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC []),4,3;
-    ?(x:V) (x':V) (y:V).
-        ~((x:V) = (pair:V->V->V) (x':V) (y:V)
-          ==> (x':V) <: (s:V) /\ (y:V) <: (t2:V)
-          ==> ~(!(x'':V) (y':V).
-                    (x'':V) = (x':V) /\ (y':V) = (y:V)
-                    ==> (y':V) = (g:V->V) (x'':V))) [11]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (SIMP_TAC [LEFT_FORALL_IMP_THM]),4,3,10;
-    ?(x:V) (x':V) (y:V).
-        ~((x:V) = (pair:V->V->V) (x':V) (y:V)
-          ==> (x':V) <: (s:V) /\ (y:V) <: (t2:V)
-          ==> ~(!(x'':V) (y':V).
-                    (pair:V->V->V) (x'':V) (y':V) =
-                    (pair:V->V->V) (x':V) (y:V)
-                    ==> (y':V) = (g:V->V) (x'':V))) [12]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [PAIR_INJ]),4,3,11;
-    ?(x:V) (x':V) (y:V).
-        ((x:V) = (pair:V->V->V) (x':V) (y:V) /\
-         (x':V) <: (s:V) /\
-         (y:V) <: (t2:V)) /\
-        (!(x':V) (y:V).
-             (pair:V->V->V) (x':V) (y:V) = (x:V)
-             ==> (y:V) = (g:V->V) (x':V)) [13]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (SIMP_TAC
-  [TAUT (parse_term "(a /\\ b /\\ c) /\\ d <=> ~(a ==> b /\\ c ==> ~d)")]),4,3,12;
-    ?(x:V).
-        (?(x':V) (y:V).
-             (x:V) = (pair:V->V->V) (x':V) (y:V) /\
-             (x':V) <: (s:V) /\
-             (y:V) <: (t2:V)) /\
-        (!(x':V) (y:V).
-             (pair:V->V->V) (x':V) (y:V) = (x:V)
-             ==> (y:V) = (g:V->V) (x':V)) [14]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [LEFT_AND_EXISTS_THM]),4,3,13;
-    !(x':V).
-        (?(x'':V) (y:V).
-             (x':V) = (pair:V->V->V) (x'':V) (y:V) /\
-             ((x'':V) <: (s:V) /\ (y:V) <: (t1:V)) /\
-             (y:V) = (f:V->V) (x'':V)) =
-        (?(x'':V) (y:V).
-             (x':V) = (pair:V->V->V) (x'':V) (y:V) /\
-             ((x'':V) <: (s:V) /\ (y:V) <: (t2:V)) /\
-             (y:V) = (g:V->V) (x'':V)) [15]
+    assume x <: s [hyp];
+    assume forall x. x <: s ==> f x <: t1 /\ g x <: t2 /\ f x = g x [hyp2];
+    thus cartproduct s t1 suchthat (\z. forall x y. pair x y = z ==> y = f x) =
+    cartproduct s t2 suchthat (\z. forall x y. pair x y = z ==> y = g x)
     proof
-      let x' be V;
-      !(x'':V) (y:V).
-          (y:V) = (f:V->V) (x'':V)
-          ==> (y:V) <: (t1:V)
-          ==> (x'':V) <: (s:V)
-          ==> (x':V) = (pair:V->V->V) (x'':V) (y:V)
-          ==> (?(x'':V) (y:V).
-                   (x':V) = (pair:V->V->V) (x'':V) (y:V) /\
-                   ((x'':V) <: (s:V) /\ (y:V) <: (t2:V)) /\
-                   (y:V) = (g:V->V) (x'':V)) [16]
+      exists x.
+          (exists x' y. x = pair x' y /\ x' <: s /\ y <: t1) /\
+          (forall x' y. pair x' y = x ==> y = f x') [branch]
       proof
-        let x'' y be V;
-        assume (y:V) = (f:V->V) (x'':V) [17];
-        assume (y:V) <: (t1:V) [18];
-        assume (x'':V) <: (s:V) [19];
-        assume (x':V) = (pair:V->V->V) (x'':V) (y:V) [20];
-        ?(x''':V) (y:V).
-            ((x'':V) = (x''':V) /\ (f:V->V) (x'':V) = (y:V)) /\
-            ((x''':V) <: (s:V) /\ (y:V) <: (t2:V)) /\
-            (y:V) = (g:V->V) (x''':V) [21]
-          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),4,3,20,19,18,17;
-      qed
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [PAIR_INJ]),4,3,20,19,18,17,21;
-      (?(x'':V) (y:V).
-           (x':V) = (pair:V->V->V) (x'':V) (y:V) /\
-           ((x'':V) <: (s:V) /\ (y:V) <: (t1:V)) /\
-           (y:V) = (f:V->V) (x'':V))
-      ==> (?(x'':V) (y:V).
-               (x':V) = (pair:V->V->V) (x'':V) (y:V) /\
-               ((x'':V) <: (s:V) /\ (y:V) <: (t2:V)) /\
-               (y:V) = (g:V->V) (x'':V)) [22]
-        by MIZ3_HOL_BRANCHES [""; ""] 1 (STRIP_TAC),4,3,16;
-      !(x'':V) (y:V).
-          (y:V) = (g:V->V) (x'':V)
-          ==> (y:V) <: (t2:V)
-          ==> (x'':V) <: (s:V)
-          ==> (x':V) = (pair:V->V->V) (x'':V) (y:V)
-          ==> (?(x'':V) (y:V).
-                   (x':V) = (pair:V->V->V) (x'':V) (y:V) /\
-                   ((x'':V) <: (s:V) /\ (y:V) <: (t1:V)) /\
-                   (y:V) = (f:V->V) (x'':V)) [23]
+        exists x x' y.
+            ~(x = pair x' y
+              ==> x' <: s /\ y <: t1
+              ==> ~(forall x'' y'. x'' = x' /\ y' = y ==> y' = f x'')) [sufficient7] by (SIMP_TAC [LEFT_FORALL_IMP_THM] THEN ASM_MESON_TAC []), hyp, hyp2;
+        exists x x' y.
+            ~(x = pair x' y
+              ==> x' <: s /\ y <: t1
+              ==> ~(forall x'' y'. pair x'' y' = pair x' y ==> y' = f x'')) [sufficient6] by REWRITE_TAC [PAIR_INJ], sufficient7;
+        exists x x' y.
+            (x = pair x' y /\ x' <: s /\ y <: t1) /\
+            (forall x' y. pair x' y = x ==> y = f x') [sufficient5] by SIMP_TAC
+          [TAUT `(a /\ b /\ c) /\ d <=> ~(a ==> b /\ c ==> ~d)`], hyp, hyp2, sufficient6;
+      qed by REWRITE_TAC [LEFT_AND_EXISTS_THM], sufficient5;
+      exists x.
+          (exists x' y. x = pair x' y /\ x' <: s /\ y <: t2) /\
+          (forall x' y. pair x' y = x ==> y = g x') [branch2]
       proof
-        let x'' y be V;
-        assume (y:V) = (g:V->V) (x'':V) [24];
-        assume (y:V) <: (t2:V) [25];
-        assume (x'':V) <: (s:V) [26];
-        assume (x':V) = (pair:V->V->V) (x'':V) (y:V) [27];
-        ?(x''':V) (y:V).
-            ((x'':V) = (x''':V) /\ (g:V->V) (x'':V) = (y:V)) /\
-            ((x''':V) <: (s:V) /\ (y:V) <: (t1:V)) /\
-            (y:V) = (f:V->V) (x''':V) [28]
-          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),4,3,27,26,25,24;
-      qed
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [PAIR_INJ]),4,3,27,26,25,24,28;
-      (?(x'':V) (y:V).
-           (x':V) = (pair:V->V->V) (x'':V) (y:V) /\
-           ((x'':V) <: (s:V) /\ (y:V) <: (t2:V)) /\
-           (y:V) = (g:V->V) (x'':V))
-      ==> (?(x'':V) (y:V).
-               (x':V) = (pair:V->V->V) (x'':V) (y:V) /\
-               ((x'':V) <: (s:V) /\ (y:V) <: (t1:V)) /\
-               (y:V) = (f:V->V) (x'':V)) [29]
-        by MIZ3_HOL_BRANCHES [""; ""] 1 (STRIP_TAC),4,3,23;
-    qed by MIZ3_HOL_BRANCHES [""; ""] 2 (EQ_TAC),4,3,22,29;
-    !(x:V).
-        (?(x':V) (y:V).
-             (x:V) = (pair:V->V->V) (x':V) (y:V) /\
-             ((x':V) <: (s:V) /\ (y:V) <: (t1:V)) /\
-             (y:V) = (f:V->V) (x':V)) =
-        (?(x':V) (y:V).
-             (x:V) = (pair:V->V->V) (x':V) (y:V) /\
-             ((x':V) <: (s:V) /\ (y:V) <: (t2:V)) /\
-             (y:V) = (g:V->V) (x':V)) [30]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (GEN_TAC),4,3,15;
-    !(x:V).
-        (?(x':V) (y:V).
-             ~((x:V) = (pair:V->V->V) (x':V) (y:V)
-               ==> (x':V) <: (s:V) /\ (y:V) <: (t1:V)
-               ==> ~((y:V) = (f:V->V) (x':V)))) =
-        (?(x':V) (y:V).
-             ~((x:V) = (pair:V->V->V) (x':V) (y:V)
-               ==> (x':V) <: (s:V) /\ (y:V) <: (t2:V)
-               ==> ~((y:V) = (g:V->V) (x':V)))) [31]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [NOT_IMP]),4,3,30;
-    !(x:V).
-        (?(x':V) (y:V).
-             ~((x:V) = (pair:V->V->V) (x':V) (y:V)
-               ==> (x':V) <: (s:V) /\ (y:V) <: (t1:V)
-               ==> ~((?(x'':V) (y':V).
-                          (x'':V) = (x':V) /\ (y':V) = (y:V))
-                     ==> (y:V) = (f:V->V) (x':V)))) =
-        (?(x':V) (y:V).
-             ~((x:V) = (pair:V->V->V) (x':V) (y:V)
-               ==> (x':V) <: (s:V) /\ (y:V) <: (t2:V)
-               ==> ~((?(x'':V) (y':V).
-                          (x'':V) = (x':V) /\ (y':V) = (y:V))
-                     ==> (y:V) = (g:V->V) (x':V)))) [32]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [RIGHT_EXISTS_AND_THM; EXISTS_REFL]),4,3,31;
-    !(x:V).
-        (?(x':V) (y:V).
-             ~((x:V) = (pair:V->V->V) (x':V) (y:V)
-               ==> (x':V) <: (s:V) /\ (y:V) <: (t1:V)
-               ==> ~(!(x'':V) (y':V).
-                         (x'':V) = (x':V) /\ (y':V) = (y:V)
-                         ==> (y':V) = (f:V->V) (x'':V)))) =
-        (?(x':V) (y:V).
-             ~((x:V) = (pair:V->V->V) (x':V) (y:V)
-               ==> (x':V) <: (s:V) /\ (y:V) <: (t2:V)
-               ==> ~(!(x'':V) (y':V).
-                         (x'':V) = (x':V) /\ (y':V) = (y:V)
-                         ==> (y':V) = (g:V->V) (x'':V)))) [33]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (SIMP_TAC [LEFT_FORALL_IMP_THM]),4,3,32;
-    !(x:V).
-        (?(x':V) (y:V).
-             ~((x:V) = (pair:V->V->V) (x':V) (y:V)
-               ==> (x':V) <: (s:V) /\ (y:V) <: (t1:V)
-               ==> ~(!(x'':V) (y':V).
-                         (pair:V->V->V) (x'':V) (y':V) =
-                         (pair:V->V->V) (x':V) (y:V)
-                         ==> (y':V) = (f:V->V) (x'':V)))) =
-        (?(x':V) (y:V).
-             ~((x:V) = (pair:V->V->V) (x':V) (y:V)
-               ==> (x':V) <: (s:V) /\ (y:V) <: (t2:V)
-               ==> ~(!(x'':V) (y':V).
-                         (pair:V->V->V) (x'':V) (y':V) =
-                         (pair:V->V->V) (x':V) (y:V)
-                         ==> (y':V) = (g:V->V) (x'':V)))) [34]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [PAIR_INJ]),4,3,33;
-    !(x:V).
-        (?(x':V) (y:V).
-             ((x:V) = (pair:V->V->V) (x':V) (y:V) /\
-              (x':V) <: (s:V) /\
-              (y:V) <: (t1:V)) /\
-             (!(x':V) (y:V).
-                  (pair:V->V->V) (x':V) (y:V) = (x:V)
-                  ==> (y:V) = (f:V->V) (x':V))) =
-        (?(x':V) (y:V).
-             ((x:V) = (pair:V->V->V) (x':V) (y:V) /\
-              (x':V) <: (s:V) /\
-              (y:V) <: (t2:V)) /\
-             (!(x':V) (y:V).
-                  (pair:V->V->V) (x':V) (y:V) = (x:V)
-                  ==> (y:V) = (g:V->V) (x':V))) [35]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (SIMP_TAC
-  [TAUT (parse_term "(a /\\ b /\\ c) /\\ d <=> ~(a ==> b /\\ c ==> ~d)")]),4,3,34;
-    !(x:V).
-        ((?(x':V) (y:V).
-              (x:V) = (pair:V->V->V) (x':V) (y:V) /\
-              (x':V) <: (s:V) /\
-              (y:V) <: (t1:V)) /\
-         (!(x':V) (y:V).
-              (pair:V->V->V) (x':V) (y:V) = (x:V)
-              ==> (y:V) = (f:V->V) (x':V))) =
-        ((?(x':V) (y:V).
-              (x:V) = (pair:V->V->V) (x':V) (y:V) /\
-              (x':V) <: (s:V) /\
-              (y:V) <: (t2:V)) /\
-         (!(x':V) (y:V).
-              (pair:V->V->V) (x':V) (y:V) = (x:V)
-              ==> (y:V) = (g:V->V) (x':V))) [36]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [LEFT_AND_EXISTS_THM]),4,3,35;
-    (?(x:V).
-         (?(x':V) (y:V).
-              (x:V) = (pair:V->V->V) (x':V) (y:V) /\
-              (x':V) <: (s:V) /\
-              (y:V) <: (t1:V)) /\
-         (!(x':V) (y:V).
-              (pair:V->V->V) (x':V) (y:V) = (x:V)
-              ==> (y:V) = (f:V->V) (x':V))) /\
-    (?(x:V).
-         (?(x':V) (y:V).
-              (x:V) = (pair:V->V->V) (x':V) (y:V) /\
-              (x':V) <: (s:V) /\
-              (y:V) <: (t2:V)) /\
-         (!(x':V) (y:V).
-              (pair:V->V->V) (x':V) (y:V) = (x:V)
-              ==> (y:V) = (g:V->V) (x':V))) /\
-    (!(x:V).
-         ((?(x':V) (y:V).
-               (x:V) = (pair:V->V->V) (x':V) (y:V) /\
-               (x':V) <: (s:V) /\
-               (y:V) <: (t1:V)) /\
-          (!(x':V) (y:V).
-               (pair:V->V->V) (x':V) (y:V) = (x:V)
-               ==> (y:V) = (f:V->V) (x':V))) =
-         ((?(x':V) (y:V).
-               (x:V) = (pair:V->V->V) (x':V) (y:V) /\
-               (x':V) <: (s:V) /\
-               (y:V) <: (t2:V)) /\
-          (!(x':V) (y:V).
-               (pair:V->V->V) (x':V) (y:V) = (x:V)
-               ==> (y:V) = (g:V->V) (x':V)))) [37]
-      by MIZ3_HOL_BRANCHES [""; ""] 3 (REPEAT CONJ_TAC),4,3,9,14,36;
-    (?(x:V).
-         (x:V) <:
-         (cartproduct:V->V->V) (s:V) (t1:V) suchthat
-         (\(z:V).
-              !(x:V) (y:V).
-                  (pair:V->V->V) (x:V) (y:V) = (z:V)
-                  ==> (y:V) = (f:V->V) (x:V))) /\
-    (?(x:V).
-         (x:V) <:
-         (cartproduct:V->V->V) (s:V) (t2:V) suchthat
-         (\(z:V).
-              !(x:V) (y:V).
-                  (pair:V->V->V) (x:V) (y:V) = (z:V)
-                  ==> (y:V) = (g:V->V) (x:V))) /\
-    (!(x:V).
-         ((x:V) <:
-          (cartproduct:V->V->V) (s:V) (t1:V) suchthat
-          (\(z:V).
-               !(x:V) (y:V).
-                   (pair:V->V->V) (x:V) (y:V) = (z:V)
-                   ==> (y:V) = (f:V->V) (x:V))) =
-         ((x:V) <:
-          (cartproduct:V->V->V) (s:V) (t2:V) suchthat
-          (\(z:V).
-               !(x:V) (y:V).
-                   (pair:V->V->V) (x:V) (y:V) = (z:V)
-                   ==> (y:V) = (g:V->V) (x:V)))) [38]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [SUCHTHAT; IN_CARTPRODUCT]),4,3,37;
-  qed
-    by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC EXTENSIONALITY_NONEMPTY),4,3,38;
-  !(s:V) (t1:V) (t2:V) (f:V->V) (g:V->V).
-      (?(x:V). (x:V) <: (s:V)) /\
-      (!(x:V).
-           (x:V) <: (s:V)
-           ==> (f:V->V) (x:V) <: (t1:V) /\
-               (g:V->V) (x:V) <: (t2:V) /\
-               (f:V->V) (x:V) = (g:V->V) (x:V))
-      ==> (cartproduct:V->V->V) (s:V) (t1:V) suchthat
-          (\(z:V).
-               !(x:V) (y:V).
-                   (pair:V->V->V) (x:V) (y:V) = (z:V)
-                   ==> (y:V) = (f:V->V) (x:V)) =
-          (cartproduct:V->V->V) (s:V) (t2:V) suchthat
-          (\(z:V).
-               !(x:V) (y:V).
-                   (pair:V->V->V) (x:V) (y:V) = (z:V)
-                   ==> (y:V) = (g:V->V) (x:V)) [39]
-    by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [abstract]),39;
+        exists x x' y.
+            ~(x = pair x' y
+              ==> x' <: s /\ y <: t2
+              ==> ~(forall x'' y'. x'' = x' /\ y' = y ==> y' = g x'')) [sufficient10] by (SIMP_TAC [LEFT_FORALL_IMP_THM] THEN ASM_MESON_TAC []), hyp, hyp2;
+        exists x x' y.
+            ~(x = pair x' y
+              ==> x' <: s /\ y <: t2
+              ==> ~(forall x'' y'. pair x'' y' = pair x' y ==> y' = g x'')) [sufficient9] by REWRITE_TAC [PAIR_INJ], sufficient10;
+        exists x x' y.
+            (x = pair x' y /\ x' <: s /\ y <: t2) /\
+            (forall x' y. pair x' y = x ==> y = g x') [sufficient8] by SIMP_TAC
+          [TAUT `(a /\ b /\ c) /\ d <=> ~(a ==> b /\ c ==> ~d)`], hyp, hyp2, sufficient9;
+      qed by REWRITE_TAC [LEFT_AND_EXISTS_THM], sufficient8;
+      forall x.
+          (exists x' y. x = pair x' y /\ x' <: s /\ y <: t1) /\
+          (forall x' y. pair x' y = x ==> y = f x') <=>
+          (exists x' y. x = pair x' y /\ x' <: s /\ y <: t2) /\
+          (forall x' y. pair x' y = x ==> y = g x') [branch3]
+      proof
+        now [sufficient17]
+          let x' be V;
+          thus (exists x'' y. x' = pair x'' y /\ (x'' <: s /\ y <: t1) /\ y = f x'') <=>
+          (exists x'' y. x' = pair x'' y /\ (x'' <: s /\ y <: t2) /\ y = g x'')
+          proof
+            (exists x'' y. x' = pair x'' y /\ (x'' <: s /\ y <: t1) /\ y = f x'')
+            ==> (exists x'' y.
+                     x' = pair x'' y /\ (x'' <: s /\ y <: t2) /\ y = g x'') [forward]
+            proof
+              now [sufficient18]
+                let x'' y be V;
+                assume x' = pair x'' y [hyp3];
+                assume x'' <: s [hyp4];
+                assume y <: t1 [hyp5];
+                assume y = f x'' [hyp6];
+                thus exists x'' y. x' = pair x'' y /\ (x'' <: s /\ y <: t2) /\ y = g x'' by (ASM_REWRITE_TAC [PAIR_INJ] THEN ASM_MESON_TAC []), hyp, hyp2, hyp3, hyp4, hyp5, hyp6;
+              end;
+            qed by STRIP_TAC, hyp, hyp2, sufficient18;
+            (exists x'' y. x' = pair x'' y /\ (x'' <: s /\ y <: t2) /\ y = g x'')
+            ==> (exists x'' y.
+                     x' = pair x'' y /\ (x'' <: s /\ y <: t1) /\ y = f x'') [backward]
+            proof
+              now [sufficient19]
+                let x'' y be V;
+                assume x' = pair x'' y [hyp7];
+                assume x'' <: s [hyp8];
+                assume y <: t2 [hyp9];
+                assume y = g x'' [hyp10];
+                thus exists x'' y. x' = pair x'' y /\ (x'' <: s /\ y <: t1) /\ y = f x'' by (ASM_REWRITE_TAC [PAIR_INJ] THEN ASM_MESON_TAC []), hyp, hyp2, hyp7, hyp8, hyp9, hyp10;
+              end;
+            qed by STRIP_TAC, hyp, hyp2, sufficient19;
+          qed by EQ_TAC, forward, backward;
+        end;
+        forall x.
+            (exists x' y. x = pair x' y /\ (x' <: s /\ y <: t1) /\ y = f x') <=>
+            (exists x' y. x = pair x' y /\ (x' <: s /\ y <: t2) /\ y = g x') [sufficient16] by GEN_TAC, hyp, hyp2, sufficient17;
+        forall x.
+            (exists x' y.
+                 ~(x = pair x' y ==> x' <: s /\ y <: t1 ==> ~(y = f x'))) <=>
+            (exists x' y.
+                 ~(x = pair x' y ==> x' <: s /\ y <: t2 ==> ~(y = g x'))) [sufficient15] by REWRITE_TAC [NOT_IMP], sufficient16;
+        forall x.
+            (exists x' y.
+                 ~(x = pair x' y
+                   ==> x' <: s /\ y <: t1
+                   ==> ~((exists x'' y'. x'' = x' /\ y' = y) ==> y = f x'))) <=>
+            (exists x' y.
+                 ~(x = pair x' y
+                   ==> x' <: s /\ y <: t2
+                   ==> ~((exists x'' y'. x'' = x' /\ y' = y) ==> y = g x'))) [sufficient14] by REWRITE_TAC [RIGHT_EXISTS_AND_THM; EXISTS_REFL], sufficient15;
+        forall x.
+            (exists x' y.
+                 ~(x = pair x' y
+                   ==> x' <: s /\ y <: t1
+                   ==> ~(forall x'' y'. x'' = x' /\ y' = y ==> y' = f x''))) <=>
+            (exists x' y.
+                 ~(x = pair x' y
+                   ==> x' <: s /\ y <: t2
+                   ==> ~(forall x'' y'. x'' = x' /\ y' = y ==> y' = g x''))) [sufficient13] by SIMP_TAC [LEFT_FORALL_IMP_THM], hyp, hyp2, sufficient14;
+        forall x.
+            (exists x' y.
+                 ~(x = pair x' y
+                   ==> x' <: s /\ y <: t1
+                   ==> ~(forall x'' y'. pair x'' y' = pair x' y ==> y' = f x''))) <=>
+            (exists x' y.
+                 ~(x = pair x' y
+                   ==> x' <: s /\ y <: t2
+                   ==> ~(forall x'' y'. pair x'' y' = pair x' y ==> y' = g x''))) [sufficient12] by REWRITE_TAC [PAIR_INJ], sufficient13;
+        forall x.
+            (exists x' y.
+                 (x = pair x' y /\ x' <: s /\ y <: t1) /\
+                 (forall x' y. pair x' y = x ==> y = f x')) <=>
+            (exists x' y.
+                 (x = pair x' y /\ x' <: s /\ y <: t2) /\
+                 (forall x' y. pair x' y = x ==> y = g x')) [sufficient11] by SIMP_TAC
+          [TAUT `(a /\ b /\ c) /\ d <=> ~(a ==> b /\ c ==> ~d)`], hyp, hyp2, sufficient12;
+      qed by REWRITE_TAC [LEFT_AND_EXISTS_THM], sufficient11;
+      (exists x.
+           (exists x' y. x = pair x' y /\ x' <: s /\ y <: t1) /\
+           (forall x' y. pair x' y = x ==> y = f x')) /\
+      (exists x.
+           (exists x' y. x = pair x' y /\ x' <: s /\ y <: t2) /\
+           (forall x' y. pair x' y = x ==> y = g x')) /\
+      (forall x.
+           (exists x' y. x = pair x' y /\ x' <: s /\ y <: t1) /\
+           (forall x' y. pair x' y = x ==> y = f x') <=>
+           (exists x' y. x = pair x' y /\ x' <: s /\ y <: t2) /\
+           (forall x' y. pair x' y = x ==> y = g x')) [sufficient4] by REPEAT CONJ_TAC, hyp, hyp2, branch, branch2, branch3;
+      (exists x.
+           x <:
+           cartproduct s t1 suchthat
+           (\z. forall x y. pair x y = z ==> y = f x)) /\
+      (exists x.
+           x <:
+           cartproduct s t2 suchthat
+           (\z. forall x y. pair x y = z ==> y = g x)) /\
+      (forall x.
+           x <:
+           cartproduct s t1 suchthat
+           (\z. forall x y. pair x y = z ==> y = f x) <=>
+           x <:
+           cartproduct s t2 suchthat
+           (\z. forall x y. pair x y = z ==> y = g x)) [sufficient3] by REWRITE_TAC [SUCHTHAT; IN_CARTPRODUCT], sufficient4;
+    qed by MATCH_MP_TAC EXTENSIONALITY_NONEMPTY, sufficient3;
+  end;
+  forall s t1 t2 f g.
+      (exists x. x <: s) /\
+      (forall x. x <: s ==> f x <: t1 /\ g x <: t2 /\ f x = g x)
+      ==> cartproduct s t1 suchthat
+          (\z. forall x y. pair x y = z ==> y = f x) =
+          cartproduct s t2 suchthat
+          (\z. forall x y. pair x y = z ==> y = g x) [sufficient] by REPEAT STRIP_TAC, sufficient2;
+qed by REWRITE_TAC [abstract], sufficient;
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)

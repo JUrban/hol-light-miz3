@@ -227,8 +227,9 @@ Logic/skolem.ml	extension-attempt-00-inline	Logic/make.ml	ec58d0d678e7523a80e9a1
 Logic/support.ml	extension-attempt-00-inline	Logic/make.ml	cb91cff172fa9640e2969b04a528085046864e7282615222b22a0b3b00e775c8	completed
 Logic/trs.ml	extension-attempt-00-inline	Logic/make.ml	71004a24998d4c547e05181318c6c383b7053f1ed814fb18989f69818473b93e	completed
 Logic/unif.ml	extension-attempt-00-inline	Logic/make.ml	b9f2e420f83a85b644b56d56bce22d0b98af5ea399f9ee0892bd4fcde15cbc72	completed
-Model/modelset.ml	extension-modelset-exact-original-driver-choice-initializer-inline	Model/modelset.ml	46063c6a58c41d5ee604b34d705837e8366eab978a432cb9c556232b1602093e	completed
-Model/semantics.ml	extension-Model-inline	Model/make.ml	e79d5bdf40c6f22788cd779fb02ebc667dd86d392154917f2cf01595723a3d04	completed
+Model/modelset.ml	extension-model-exact-original-driver-automatic-origins-inline-resumed	Model/make.ml	9fd3690ae3f1adfcecf2c615675bfcf298bff205bc01083290877c182be4287a	completed
+Model/semantics.ml	extension-model-exact-original-driver-automatic-origins-inline-resumed	Model/make.ml	4b929ffdcba7245a6ca3a56c018053b0b9c140bb5bfb34f665c7b4b51c4ca2ea	completed
+Model/syntax.ml	extension-model-exact-original-driver-automatic-origins-inline-resumed	Model/make.ml	82ab80532a636dfa86657a53457783533c684556a5937f4d79b939a8854dd041	completed
 Multivariate/canal.ml	extension-multivariate-canal-recovered-local-spans-direct-restore-inline	Multivariate/canal.ml	7ae65b570c0cc2e70da5b7c03a5fff794485484dc51d85abe9acb6edd6d9f336	completed
 Multivariate/cauchy.ml	extension-multivariate-cauchy-original-prerequisites-retained-tactics-after-lexer-fix-inline	Multivariate/cauchy.ml	ff47b544e85e4c7a923cf1c8a3b0796a43ecfeefbcc277c8aa1bf2cba0eea7ba	completed
 Multivariate/clifford.ml	extension-geometric-algebra-inline	Geometric_Algebra/geometricalgebra.ml	a91a55cb2e19711629b422cc256955a3b682cbc22562611948cefdba038ee2cf	completed
