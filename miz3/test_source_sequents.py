@@ -14,6 +14,56 @@ from verify_miz3_sources import returned_source_files
 
 
 class SourceSequentTests(unittest.TestCase):
+    def test_completing_a_forwarded_tuple_keeps_separately_checked_initializers(self):
+        original = (b'let FIRST,SECOND =\n'
+                    b'  let helper = prove (`T`, ACCEPT_TAC TRUTH) in\n'
+                    b'  let FIRST = prove (`T`, ACCEPT_TAC helper) in\n'
+                    b'  let SECOND = prove (`T`, ACCEPT_TAC FIRST) in\n'
+                    b'  FIRST,SECOND;;\n')
+        file = 'source.ml'
+        outer_start = original.index(b'let helper')
+        outer_stop = original.index(b';;')
+        local_start = original.index(b'prove', outer_start)
+        first_start = original.index(b'prove', original.index(b'  let FIRST'))
+        second_start = original.index(b'prove', original.index(b'  let SECOND'))
+        local = f'__miz3_local_{local_start}'
+        local_column = local_start - original.index(b'\n') - 1
+        proof = (b'T by TRUTH;\n', b'T', 'fixture', (), '', frozenset(), False, 'readable-direct')
+        proofs = {f'@binding:{file}:2:{local_column}:{local}:0': proof}
+        spans = []
+        for line, column, name, start in ((2, local_column, local, local_start),
+                                         (1, 4, 'FIRST', first_start),
+                                         (1, 10, 'SECOND', second_start)):
+            stop = original.index(b') in', start) + 1
+            tactic = original.index(b'ACCEPT_TAC', start)
+            row = f'{file}\t{line}\t{column}\t{name}\t{start}\t{stop}\t{tactic}\t{stop-1}\t{name}\n'
+            if line == 1:
+                spans.append(f'{file}\t{line}\t{column}\t{name}\t{outer_start}\t{outer_stop}\t-1\t-1\t(FIRST,SECOND)\n')
+                row = f'!\tforwarded\t{outer_start}\t{outer_stop}\t{row}'
+            spans.append(row)
+        first = f'@binding:{file}:1:4:FIRST:0'
+        second = f'@binding:{file}:1:10:SECOND:0'
+        proofs[first] = proof
+        with TemporaryDirectory() as directory:
+            base = Path(directory)
+            stock, tree = base/'stock', base/'rewritten'
+            stock.mkdir()
+            (stock/file).write_bytes(original)
+            subprocess.run(['git', 'init', '-q'], cwd=stock, check=True)
+            subprocess.run(['git', 'add', file], cwd=stock, check=True)
+            subprocess.run(['git', '-c', 'user.name=Test', '-c', 'user.email=test@example.invalid',
+                            'commit', '-qm', 'Initial fixture'], cwd=stock, check=True)
+            table = base/'spans.tsv'
+            table.write_text(''.join(spans))
+            partial = generate(stock, base/'partial', table, proofs)
+            self.assertEqual({row['selector'] for row in partial}, proofs.keys())
+            proofs[second] = proof
+            completed = generate(stock, tree, table, proofs)
+            self.assertEqual({row['selector'] for row in completed}, proofs.keys())
+            original_ranges = {row['selector']: row['original'] for row in completed}
+            self.assertTrue(all(original_ranges[row['selector']] == row['original'] for row in partial))
+            self.assertIn(b'  FIRST,SECOND;;', (tree/file).read_bytes())
+
     def test_outer_rendering_preserves_a_separately_checked_initializer(self):
         original = (b'let OUTER = prove (`T`,\n'
                     b'  let lemma = prove (`T`, ACCEPT_TAC TRUTH) in\n'

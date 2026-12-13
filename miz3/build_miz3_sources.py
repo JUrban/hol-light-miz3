@@ -378,8 +378,14 @@ def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=(),stated_s
         edits=[];prefixes={}
         candidates=defaultdict(list)
         for key_span,variables in groups[path].items():
-            inner=forwarded[path].get(key_span[:2])
-            if inner and any((ln,col,name) not in known for ln,col,name,_,_ in variables):
+            start,stop,_=key_span
+            inner=forwarded[path].get((start,stop))
+            bindings={row[:3] for row in variables}
+            # Keep separately checked initializers in the enclosing expression.
+            # A complete tuple replacement would remove their source positions.
+            has_local=any(start<=position<stop for position in checked_locals) if inner else False
+            forwards_all=inner and bindings <= {row[:3] for _,row in inner}
+            if inner and (not bindings <= known or (has_local and forwards_all)):
                 for span_key,row in inner:
                     candidates[span_key].append(row)
             else:
