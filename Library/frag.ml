@@ -5,16 +5,10 @@
 let frag_tybij =
   let th = Miz3_inline.prove
    (`?f:A->int. FINITE {x | ~(f x = &0)}`,
-    ("@binding:Library/frag.ml:6:11:__miz3_local_269:0", {miz|?(f:A->int).
-    (FINITE:(A->bool)->bool)
-    {(x:A) | ~((f:A->int) (x:A) = (int_of_num:num->int)0)} [1]
+    ("@binding:Library/frag.ml:6:11:__miz3_local_269:0", {miz|(?(f :A->int). FINITE {x | ~(f x = &0)})
 proof
-  (FINITE:(A->bool)->bool)
-  {(x:A) | ~((\(x:A). (int_of_num:num->int)0) (x:A) =
-             (int_of_num:num->int)0)} [2]
-    by MIZ3_HOL_RAW (fun () -> (fun _ -> (REWRITE_TAC [EMPTY_GSPEC; FINITE_EMPTY])));
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (EXISTS_TAC (parse_term "(\\x. &0):A->int")),2;
+  take \(x :A). (&0 :int);
+qed by REWRITE_TAC [EMPTY_GSPEC; FINITE_EMPTY];
 |miz})) in
   new_type_definition "frag" ("mk_frag","dest_frag") th;;
 
@@ -41,389 +35,103 @@ let frag_sub = new_definition
 
 let FRAG_EQ = Miz3_inline.prove
  (`!c1 c2:A frag. c1 = c2 <=> dest_frag c1 = dest_frag c2`,
-  ("@binding:Library/frag.ml:33:4:FRAG_EQ:0", {miz|!(c1:(A)frag) (c2:(A)frag).
-    ((c1:(A)frag) = (c2:(A)frag)) =
-    (dest_frag:(A)frag->A->int) (c1:(A)frag) =
-    (dest_frag:(A)frag->A->int) (c2:(A)frag) [1] by MESON_TAC [frag_tybij];
+  ("@binding:Library/frag.ml:33:4:FRAG_EQ:0", {miz|!(c1:(A)frag) c2. (c1 = c2 <=> dest_frag c1 = dest_frag c2) by MESON_TAC [frag_tybij];
 |miz}));;
 
 let DEST_FRAG_0 = Miz3_inline.prove
  (`dest_frag(frag_0:A frag) = \x. &0`,
-  ("@binding:Library/frag.ml:37:4:DEST_FRAG_0:0", {miz|(dest_frag:(A)frag->A->int) (frag_0:(A)frag) =
-(\(x:A). (int_of_num:num->int)0) [1]
-proof
-  (FINITE:(A->bool)->bool) {(x:A) | (F:bool)} [2]
-    by REWRITE_TAC [EMPTY_GSPEC; FINITE_EMPTY];
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [frag_0; GSYM (CONJUNCT2 frag_tybij)]),2;
+  ("@binding:Library/frag.ml:37:4:DEST_FRAG_0:0", {miz|dest_frag (frag_0 :(A)frag) = (\x. &0) by REWRITE_TAC [frag_0; GSYM (CONJUNCT2 frag_tybij); EMPTY_GSPEC; FINITE_EMPTY];
 |miz}));;
 
 let DEST_FRAG_OF = Miz3_inline.prove
  (`!c:A. dest_frag(frag_of c) = \a. if a = c then &1 else &0`,
-  ("@binding:Library/frag.ml:42:4:DEST_FRAG_OF:0", {miz|!(c:A).
-    (dest_frag:(A)frag->A->int) ((frag_of:A->(A)frag) (c:A)) =
-    (\(a:A).
-         if (a:A) = (c:A)
-         then (int_of_num:num->int)1
-         else (int_of_num:num->int)0) [1]
+  ("@binding:Library/frag.ml:42:4:DEST_FRAG_OF:0", {miz|!(c:A). (dest_frag (frag_of c) = (\a. if a = c then &1 else &0))
 proof
-  !(c:A). (FINITE:(A->bool)->bool) {(x:A) | (x:A) = (c:A)} [2]
-    by REWRITE_TAC [SING_GSPEC; FINITE_SING];
-  !(c:A).
-      (FINITE:(A->bool)->bool)
-      {(x:A) | ~(if (x:A) = (c:A) then (F:bool) else (T:bool))} [3]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [MESON [] (parse_term "~(if p then F else T) <=> p")]),2;
-  !(c:A).
-      (FINITE:(A->bool)->bool)
-      {(x:A) | ~(if (x:A) = (c:A)
-                 then (int_of_num:num->int)1 = (int_of_num:num->int)0
-                 else (int_of_num:num->int)0 = (int_of_num:num->int)0)} [4]
-    by MIZ3_HOL_BRANCHES [] 1 (CONV_TAC INT_REDUCE_CONV),3;
-  !(c:A).
-      (FINITE:(A->bool)->bool)
-      {(x:A) | ~(if (x:A) = (c:A)
-                 then ((=):int->int->bool) ((int_of_num:num->int)1)
-                 else ((=):int->int->bool) ((int_of_num:num->int)0))
-                ((int_of_num:num->int)0)} [5]
-    by MIZ3_HOL_BRANCHES [] 1 (ONCE_REWRITE_TAC [COND_RATOR]),4;
-  !(c:A).
-      (FINITE:(A->bool)->bool)
-      {(x:A) | ~((if (x:A) = (c:A)
-                  then (int_of_num:num->int)1
-                  else (int_of_num:num->int)0) =
-                 (int_of_num:num->int)0)} [6]
-    by MIZ3_HOL_BRANCHES [] 1 (ONCE_REWRITE_TAC [COND_RAND]),5;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [frag_of; GSYM (CONJUNCT2 frag_tybij)]),6;
+  forall c. FINITE {(x :A) | ~(if (x :A) = c then false else true)} [sufficient4] by REWRITE_TAC [MESON [] `~(if p then F else T) <=> p`; SING_GSPEC; FINITE_SING];
+  forall c.
+      FINITE
+      {(x :A) | ~(if (x :A) = c
+                  then &1 = (&0 :int)
+                  else (&0 :int) = (&0 :int))} [sufficient3] by CONV_TAC INT_REDUCE_CONV, sufficient4;
+  forall c.
+      FINITE
+      {(x :A) | ~(if (x :A) = c then (=) (&1 :int) else (=) (&0)) (&0)} [sufficient2] by ONCE_REWRITE_TAC [COND_RATOR], sufficient3;
+  forall c.
+      FINITE {(x :A) | ~((if (x :A) = c then (&1 :int) else &0) = &0)} [sufficient] by ONCE_REWRITE_TAC [COND_RAND], sufficient2;
+qed by REWRITE_TAC [frag_of; GSYM (CONJUNCT2 frag_tybij)], sufficient;
 |miz}));;
 
 let DEST_FRAG_NEG = Miz3_inline.prove
  (`!x:A frag. dest_frag(frag_neg x) = \a. --(dest_frag x a)`,
-  ("@binding:Library/frag.ml:50:4:DEST_FRAG_NEG:0", {miz|!(x:(A)frag).
-    (dest_frag:(A)frag->A->int)
-    ((frag_neg:(A)frag->(A)frag) (x:(A)frag)) =
-    (\(a:A).
-         (int_neg:int->int)
-         ((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A))) [1]
+  ("@binding:Library/frag.ml:50:4:DEST_FRAG_NEG:0", {miz|!(x:(A)frag). (dest_frag (frag_neg x) = (\a. --dest_frag x a))
 proof
-  !(x:(A)frag).
-      (FINITE:(A->bool)->bool)
-      {(x':A) | ~((dest_frag:(A)frag->A->int) (x:(A)frag) (x':A) =
-                  (int_of_num:num->int)0)} [2]
-    by REWRITE_TAC [frag_tybij; ETA_AX];
-  !(x:(A)frag).
-      (FINITE:(A->bool)->bool)
-      {(x':A) | ~((int_neg:int->int)
-                  ((dest_frag:(A)frag->A->int) (x:(A)frag) (x':A)) =
-                  (int_of_num:num->int)0)} [3]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [INT_NEG_EQ_0]),2;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [frag_neg; GSYM (CONJUNCT2 frag_tybij)]),3;
+  (!(x :(A)frag). FINITE {x' | ~(--dest_frag x x' = &0)}) [sufficient] by (REWRITE_TAC [INT_NEG_EQ_0] THEN REWRITE_TAC [frag_tybij; ETA_AX]);
+qed by REWRITE_TAC [frag_neg; GSYM (CONJUNCT2 frag_tybij)], sufficient;
 |miz}));;
 
 let DEST_FRAG_CMUL = Miz3_inline.prove
  (`!c x:A frag. dest_frag(frag_cmul c x) = \a. c * dest_frag x a`,
-  ("@binding:Library/frag.ml:55:4:DEST_FRAG_CMUL:0", {miz|!(c:int) (x:(A)frag).
-    (dest_frag:(A)frag->A->int)
-    ((frag_cmul:int->(A)frag->(A)frag) (c:int) (x:(A)frag)) =
-    (\(a:A).
-         (int_mul:int->int->int) (c:int)
-         ((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A))) [1]
+  ("@binding:Library/frag.ml:55:4:DEST_FRAG_CMUL:0", {miz|!c (x:(A)frag). (dest_frag (frag_cmul c x) = (\a. c * dest_frag x a))
 proof
   let c be int;
   let x be (A)frag;
-  (FINITE:(A->bool)->bool)
-  {(a:A) | ~((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A) =
-             (int_of_num:num->int)0)} [2]
-    by REWRITE_TAC [frag_tybij; ETA_AX];
-  ((((/\) :bool->bool->bool)
-    ((FINITE :(A->bool)->bool)
-     ((GSPEC :(A->bool)->A->bool)
-      (\(v :A).
-       (((?) :(A->bool)->bool)
-        (\(a :A).
-         ((((SETSPEC :A->bool->A->bool) (v :A))
-           (((~) :bool->bool)
-            ((((=) :int->int->bool)
-              (((dest_frag :(A)frag->A->int) (x :(A)frag)) (a :A)))
-             ((int_of_num :num->int) ((NUMERAL :num->num) (_0 :num))))))
-          (a :A))))))))
-   ((((SUBSET) :(A->bool)->(A->bool)->bool)
-     ((GSPEC :(A->bool)->A->bool)
-      (\(v :A).
-       (((?) :(A->bool)->bool)
-        (\(x' :A).
-         ((((SETSPEC :A->bool->A->bool) (v :A))
-           (((~) :bool->bool)
-            ((((=) :int->int->bool)
-              (((int_mul :int->int->int) (c :int))
-               (((dest_frag :(A)frag->A->int) (x :(A)frag)) (x' :A))))
-             ((int_of_num :num->int) ((NUMERAL :num->num) (_0 :num))))))
-          (x' :A)))))))
-    ((GSPEC :(A->bool)->A->bool)
-     (\(v :A).
-      (((?) :(A->bool)->bool)
-       (\(a :A).
-        ((((SETSPEC :A->bool->A->bool) (v :A))
-          (((~) :bool->bool)
-           ((((=) :int->int->bool)
-             (((dest_frag :(A)frag->A->int) (x :(A)frag)) (a :A)))
-            ((int_of_num :num->int) ((NUMERAL :num->num) (_0 :num))))))
-         (a :A)))))))) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [SUBSET; IN_ELIM_THM; CONTRAPOS_THM; INT_MUL_RZERO]),2;
-  ?(t:A->bool).
-      (FINITE:(A->bool)->bool) (t:A->bool) /\
-      {(x':A) | ~((int_mul:int->int->int) (c:int)
-                  ((dest_frag:(A)frag->A->int) (x:(A)frag) (x':A)) =
-                  (int_of_num:num->int)0)} SUBSET
-      (t:A->bool) [4]
-    by MIZ3_HOL_BRANCHES [] 1 (EXISTS_TAC (parse_term "{a:A | ~(dest_frag x a = &0)}")),3;
-  (FINITE:(A->bool)->bool)
-  {(x':A) | ~((int_mul:int->int->int) (c:int)
-              ((dest_frag:(A)frag->A->int) (x:(A)frag) (x':A)) =
-              (int_of_num:num->int)0)} [5]
-    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC FINITE_SUBSET),4;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [frag_cmul; GSYM (CONJUNCT2 frag_tybij)]),5;
+  exists t. FINITE t /\ {x' | ~(c * dest_frag x x' = &0)} SUBSET t [sufficient2]
+  proof
+    take {a | ~(dest_frag x a = &0)};
+    FINITE {a | ~(dest_frag x a = &0)} [sufficient3] by REWRITE_TAC [frag_tybij; ETA_AX];
+  qed by SIMP_TAC [SUBSET; IN_ELIM_THM; CONTRAPOS_THM; INT_MUL_RZERO], sufficient3;
+  FINITE {x' | ~(c * dest_frag x x' = &0)} [sufficient] by MATCH_MP_TAC FINITE_SUBSET, sufficient2;
+qed by REWRITE_TAC [frag_cmul; GSYM (CONJUNCT2 frag_tybij)], sufficient;
 |miz}));;
 
 let DEST_FRAG_ADD = Miz3_inline.prove
  (`!x y:A frag. dest_frag(frag_add x y) = \a. dest_frag x a + dest_frag y a`,
-  ("@binding:Library/frag.ml:63:4:DEST_FRAG_ADD:0", {miz|!(x:(A)frag) (y:(A)frag).
-    (dest_frag:(A)frag->A->int)
-    ((frag_add:(A)frag->(A)frag->(A)frag) (x:(A)frag) (y:(A)frag)) =
-    (\(a:A).
-         (int_add:int->int->int)
-         ((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A))
-         ((dest_frag:(A)frag->A->int) (y:(A)frag) (a:A))) [1]
+  ("@binding:Library/frag.ml:63:4:DEST_FRAG_ADD:0", {miz|!(x:(A)frag) y. (dest_frag (frag_add x y) = (\a. dest_frag x a + dest_frag y a))
 proof
   let x y be (A)frag;
-  (FINITE:(A->bool)->bool)
-  ({(a:A) | ~((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A) =
-              (int_of_num:num->int)0)} UNION
-   {(a:A) | ~((dest_frag:(A)frag->A->int) (y:(A)frag) (a:A) =
-              (int_of_num:num->int)0)}) [2]
-    by REWRITE_TAC [FINITE_UNION; frag_tybij; ETA_AX];
-  (FINITE:(A->bool)->bool)
-  ({(a:A) | ~((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A) =
-              (int_of_num:num->int)0)} UNION
-   {(a:A) | ~((dest_frag:(A)frag->A->int) (y:(A)frag) (a:A) =
-              (int_of_num:num->int)0)}) /\
-  (!(x':A).
-       ~((int_add:int->int->int)
-         ((dest_frag:(A)frag->A->int) (x:(A)frag) (x':A))
-         ((dest_frag:(A)frag->A->int) (y:(A)frag) (x':A)) =
-         (int_of_num:num->int)0)
-       ==> ~((dest_frag:(A)frag->A->int) (x:(A)frag) (x':A) =
-             (int_of_num:num->int)0) \/
-           ~((dest_frag:(A)frag->A->int) (y:(A)frag) (x':A) =
-             (int_of_num:num->int)0)) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [GSYM DE_MORGAN_THM; CONTRAPOS_THM; INT_ADD_LID]),2;
-  ((((/\) :bool->bool->bool)
-    ((FINITE :(A->bool)->bool)
-     ((((UNION) :(A->bool)->(A->bool)->A->bool)
-       ((GSPEC :(A->bool)->A->bool)
-        (\(v :A).
-         (((?) :(A->bool)->bool)
-          (\(a :A).
-           ((((SETSPEC :A->bool->A->bool) (v :A))
-             (((~) :bool->bool)
-              ((((=) :int->int->bool)
-                (((dest_frag :(A)frag->A->int) (x :(A)frag)) (a :A)))
-               ((int_of_num :num->int) ((NUMERAL :num->num) (_0 :num))))))
-            (a :A)))))))
-      ((GSPEC :(A->bool)->A->bool)
-       (\(v :A).
-        (((?) :(A->bool)->bool)
-         (\(a :A).
-          ((((SETSPEC :A->bool->A->bool) (v :A))
-            (((~) :bool->bool)
-             ((((=) :int->int->bool)
-               (((dest_frag :(A)frag->A->int) (y :(A)frag)) (a :A)))
-              ((int_of_num :num->int) ((NUMERAL :num->num) (_0 :num))))))
-           (a :A)))))))))
-   ((((SUBSET) :(A->bool)->(A->bool)->bool)
-     ((GSPEC :(A->bool)->A->bool)
-      (\(v :A).
-       (((?) :(A->bool)->bool)
-        (\(x' :A).
-         ((((SETSPEC :A->bool->A->bool) (v :A))
-           (((~) :bool->bool)
-            ((((=) :int->int->bool)
-              (((int_add :int->int->int)
-                (((dest_frag :(A)frag->A->int) (x :(A)frag)) (x' :A)))
-               (((dest_frag :(A)frag->A->int) (y :(A)frag)) (x' :A))))
-             ((int_of_num :num->int) ((NUMERAL :num->num) (_0 :num))))))
-          (x' :A)))))))
-    ((((UNION) :(A->bool)->(A->bool)->A->bool)
-      ((GSPEC :(A->bool)->A->bool)
-       (\(v :A).
-        (((?) :(A->bool)->bool)
-         (\(a :A).
-          ((((SETSPEC :A->bool->A->bool) (v :A))
-            (((~) :bool->bool)
-             ((((=) :int->int->bool)
-               (((dest_frag :(A)frag->A->int) (x :(A)frag)) (a :A)))
-              ((int_of_num :num->int) ((NUMERAL :num->num) (_0 :num))))))
-           (a :A)))))))
-     ((GSPEC :(A->bool)->A->bool)
-      (\(v :A).
-       (((?) :(A->bool)->bool)
-        (\(a :A).
-         ((((SETSPEC :A->bool->A->bool) (v :A))
-           (((~) :bool->bool)
-            ((((=) :int->int->bool)
-              (((dest_frag :(A)frag->A->int) (y :(A)frag)) (a :A)))
-             ((int_of_num :num->int) ((NUMERAL :num->num) (_0 :num))))))
-          (a :A))))))))) [4]
-    by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [SUBSET; IN_ELIM_THM; IN_UNION]),3;
-  ?(t:A->bool).
-      (FINITE:(A->bool)->bool) (t:A->bool) /\
-      {(x':A) | ~((int_add:int->int->int)
-                  ((dest_frag:(A)frag->A->int) (x:(A)frag) (x':A))
-                  ((dest_frag:(A)frag->A->int) (y:(A)frag) (x':A)) =
-                  (int_of_num:num->int)0)} SUBSET
-      (t:A->bool) [5]
-    by MIZ3_HOL_BRANCHES [] 1 (EXISTS_TAC
-  (parse_term
-     "{a:A | ~(dest_frag x a = &0)} UNION {a | ~(dest_frag y a = &0)}")),4;
-  (FINITE:(A->bool)->bool)
-  {(x':A) | ~((int_add:int->int->int)
-              ((dest_frag:(A)frag->A->int) (x:(A)frag) (x':A))
-              ((dest_frag:(A)frag->A->int) (y:(A)frag) (x':A)) =
-              (int_of_num:num->int)0)} [6]
-    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC FINITE_SUBSET),5;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [frag_add; GSYM (CONJUNCT2 frag_tybij)]),6;
+  exists t.
+      FINITE t /\ {x' | ~(dest_frag x x' + dest_frag y x' = &0)} SUBSET t [sufficient2]
+  proof
+    take {a | ~(dest_frag x a = &0)} UNION {a | ~(dest_frag y a = &0)};
+    FINITE ({a | ~(dest_frag x a = &0)} UNION {a | ~(dest_frag y a = &0)}) /\
+    (forall x'.
+         ~(dest_frag x x' + dest_frag y x' = &0)
+         ==> ~(dest_frag x x' = &0) \/ ~(dest_frag y x' = &0)) [sufficient3] by (SIMP_TAC [GSYM DE_MORGAN_THM; CONTRAPOS_THM; INT_ADD_LID] THEN REWRITE_TAC [FINITE_UNION; frag_tybij; ETA_AX]);
+  qed by SIMP_TAC [SUBSET; IN_ELIM_THM; IN_UNION], sufficient3;
+  FINITE {x' | ~(dest_frag x x' + dest_frag y x' = &0)} [sufficient] by MATCH_MP_TAC FINITE_SUBSET, sufficient2;
+qed by REWRITE_TAC [frag_add; GSYM (CONJUNCT2 frag_tybij)], sufficient;
 |miz}));;
 
 let DEST_FRAG_SUB = Miz3_inline.prove
  (`!x y:A frag. dest_frag(frag_sub x y) = \a. dest_frag x a - dest_frag y a`,
-  ("@binding:Library/frag.ml:72:4:DEST_FRAG_SUB:0", {miz|!(x:(A)frag) (y:(A)frag).
-    (dest_frag:(A)frag->A->int)
-    ((frag_sub:(A)frag->(A)frag->(A)frag) (x:(A)frag) (y:(A)frag)) =
-    (\(a:A).
-         (int_sub:int->int->int)
-         ((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A))
-         ((dest_frag:(A)frag->A->int) (y:(A)frag) (a:A))) [1]
+  ("@binding:Library/frag.ml:72:4:DEST_FRAG_SUB:0", {miz|!(x:(A)frag) y. (dest_frag (frag_sub x y) = (\a. dest_frag x a - dest_frag y a))
 proof
   let x y be (A)frag;
-  (FINITE:(A->bool)->bool)
-  ({(a:A) | ~((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A) =
-              (int_of_num:num->int)0)} UNION
-   {(a:A) | ~((dest_frag:(A)frag->A->int) (y:(A)frag) (a:A) =
-              (int_of_num:num->int)0)}) [2]
-    by REWRITE_TAC [FINITE_UNION; frag_tybij; ETA_AX];
-  (FINITE:(A->bool)->bool)
-  ({(a:A) | ~((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A) =
-              (int_of_num:num->int)0)} UNION
-   {(a:A) | ~((dest_frag:(A)frag->A->int) (y:(A)frag) (a:A) =
-              (int_of_num:num->int)0)}) /\
-  (!(x':A).
-       ~((int_sub:int->int->int)
-         ((dest_frag:(A)frag->A->int) (x:(A)frag) (x':A))
-         ((dest_frag:(A)frag->A->int) (y:(A)frag) (x':A)) =
-         (int_of_num:num->int)0)
-       ==> ~((dest_frag:(A)frag->A->int) (x:(A)frag) (x':A) =
-             (int_of_num:num->int)0) \/
-           ~((dest_frag:(A)frag->A->int) (y:(A)frag) (x':A) =
-             (int_of_num:num->int)0)) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [GSYM DE_MORGAN_THM; CONTRAPOS_THM; INT_SUB_RZERO]),2;
-  ((((/\) :bool->bool->bool)
-    ((FINITE :(A->bool)->bool)
-     ((((UNION) :(A->bool)->(A->bool)->A->bool)
-       ((GSPEC :(A->bool)->A->bool)
-        (\(v :A).
-         (((?) :(A->bool)->bool)
-          (\(a :A).
-           ((((SETSPEC :A->bool->A->bool) (v :A))
-             (((~) :bool->bool)
-              ((((=) :int->int->bool)
-                (((dest_frag :(A)frag->A->int) (x :(A)frag)) (a :A)))
-               ((int_of_num :num->int) ((NUMERAL :num->num) (_0 :num))))))
-            (a :A)))))))
-      ((GSPEC :(A->bool)->A->bool)
-       (\(v :A).
-        (((?) :(A->bool)->bool)
-         (\(a :A).
-          ((((SETSPEC :A->bool->A->bool) (v :A))
-            (((~) :bool->bool)
-             ((((=) :int->int->bool)
-               (((dest_frag :(A)frag->A->int) (y :(A)frag)) (a :A)))
-              ((int_of_num :num->int) ((NUMERAL :num->num) (_0 :num))))))
-           (a :A)))))))))
-   ((((SUBSET) :(A->bool)->(A->bool)->bool)
-     ((GSPEC :(A->bool)->A->bool)
-      (\(v :A).
-       (((?) :(A->bool)->bool)
-        (\(x' :A).
-         ((((SETSPEC :A->bool->A->bool) (v :A))
-           (((~) :bool->bool)
-            ((((=) :int->int->bool)
-              (((int_sub :int->int->int)
-                (((dest_frag :(A)frag->A->int) (x :(A)frag)) (x' :A)))
-               (((dest_frag :(A)frag->A->int) (y :(A)frag)) (x' :A))))
-             ((int_of_num :num->int) ((NUMERAL :num->num) (_0 :num))))))
-          (x' :A)))))))
-    ((((UNION) :(A->bool)->(A->bool)->A->bool)
-      ((GSPEC :(A->bool)->A->bool)
-       (\(v :A).
-        (((?) :(A->bool)->bool)
-         (\(a :A).
-          ((((SETSPEC :A->bool->A->bool) (v :A))
-            (((~) :bool->bool)
-             ((((=) :int->int->bool)
-               (((dest_frag :(A)frag->A->int) (x :(A)frag)) (a :A)))
-              ((int_of_num :num->int) ((NUMERAL :num->num) (_0 :num))))))
-           (a :A)))))))
-     ((GSPEC :(A->bool)->A->bool)
-      (\(v :A).
-       (((?) :(A->bool)->bool)
-        (\(a :A).
-         ((((SETSPEC :A->bool->A->bool) (v :A))
-           (((~) :bool->bool)
-            ((((=) :int->int->bool)
-              (((dest_frag :(A)frag->A->int) (y :(A)frag)) (a :A)))
-             ((int_of_num :num->int) ((NUMERAL :num->num) (_0 :num))))))
-          (a :A))))))))) [4]
-    by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [SUBSET; IN_ELIM_THM; IN_UNION]),3;
-  ?(t:A->bool).
-      (FINITE:(A->bool)->bool) (t:A->bool) /\
-      {(x':A) | ~((int_sub:int->int->int)
-                  ((dest_frag:(A)frag->A->int) (x:(A)frag) (x':A))
-                  ((dest_frag:(A)frag->A->int) (y:(A)frag) (x':A)) =
-                  (int_of_num:num->int)0)} SUBSET
-      (t:A->bool) [5]
-    by MIZ3_HOL_BRANCHES [] 1 (EXISTS_TAC
-  (parse_term
-     "{a:A | ~(dest_frag x a = &0)} UNION {a | ~(dest_frag y a = &0)}")),4;
-  (FINITE:(A->bool)->bool)
-  {(x':A) | ~((int_sub:int->int->int)
-              ((dest_frag:(A)frag->A->int) (x:(A)frag) (x':A))
-              ((dest_frag:(A)frag->A->int) (y:(A)frag) (x':A)) =
-              (int_of_num:num->int)0)} [6]
-    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC FINITE_SUBSET),5;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [frag_sub; GSYM (CONJUNCT2 frag_tybij)]),6;
+  exists t.
+      FINITE t /\ {x' | ~(dest_frag x x' - dest_frag y x' = &0)} SUBSET t [sufficient2]
+  proof
+    take {a | ~(dest_frag x a = &0)} UNION {a | ~(dest_frag y a = &0)};
+    FINITE ({a | ~(dest_frag x a = &0)} UNION {a | ~(dest_frag y a = &0)}) /\
+    (forall x'.
+         ~(dest_frag x x' - dest_frag y x' = &0)
+         ==> ~(dest_frag x x' = &0) \/ ~(dest_frag y x' = &0)) [sufficient3] by (SIMP_TAC [GSYM DE_MORGAN_THM; CONTRAPOS_THM; INT_SUB_RZERO] THEN REWRITE_TAC [FINITE_UNION; frag_tybij; ETA_AX]);
+  qed by SIMP_TAC [SUBSET; IN_ELIM_THM; IN_UNION], sufficient3;
+  FINITE {x' | ~(dest_frag x x' - dest_frag y x' = &0)} [sufficient] by MATCH_MP_TAC FINITE_SUBSET, sufficient2;
+qed by REWRITE_TAC [frag_sub; GSYM (CONJUNCT2 frag_tybij)], sufficient;
 |miz}));;
 
 let FRAG_OF_NONZERO = Miz3_inline.prove
  (`!a:A. ~(frag_of a = frag_0)`,
-  ("@binding:Library/frag.ml:81:4:FRAG_OF_NONZERO:0", {miz|!(a:A). ~((frag_of:A->(A)frag) (a:A) = (frag_0:(A)frag)) [1]
+  ("@binding:Library/frag.ml:81:4:FRAG_OF_NONZERO:0", {miz|!(a:A). (~(frag_of a = frag_0))
 proof
   let a be A;
-  ~((int_of_num:num->int)1 = (int_of_num:num->int)0) [2]
-    by CONV_TAC INT_REDUCE_CONV;
-  (dest_frag:(A)frag->A->int) ((frag_of:A->(A)frag) (a:A)) (a:A) =
-  (dest_frag:(A)frag->A->int) (frag_0:(A)frag) (a:A)
-  ==> (F:bool) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [DEST_FRAG_OF; DEST_FRAG_0]),2;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN
-  ((o) ((o) MP_TAC (SPEC (parse_term "a:A")))
+  ~((&1 :int) = &0) [sufficient2] by CONV_TAC INT_REDUCE_CONV;
+  dest_frag (frag_of a) a = dest_frag frag_0 a ==> false [sufficient] by REWRITE_TAC [DEST_FRAG_OF; DEST_FRAG_0], sufficient2;
+qed by DISCH_THEN
+  ((o) ((o) MP_TAC (SPEC `a:A`))
      (MATCH_MP
         (MESON []
-           (parse_term "c = d ==> !a:A. dest_frag c a = dest_frag d a"))))),3;
+           `c = d ==> !a:A. dest_frag c a = dest_frag d a`))), sufficient;
 |miz}));;
 
 let FRAG_MODULE =
@@ -444,170 +152,77 @@ let FRAG_MODULE =
 
 let FINITE_FRAG_SUPPORT = Miz3_inline.prove
  (`!x:A frag. FINITE(frag_support (x:A frag))`,
-  ("@binding:Library/frag.ml:104:4:FINITE_FRAG_SUPPORT:0", {miz|!(x:(A)frag).
-    (FINITE:(A->bool)->bool)
-    ((frag_support:(A)frag->A->bool) (x:(A)frag)) [1] by REWRITE_TAC [frag_support; frag_tybij; ETA_AX];
+  ("@binding:Library/frag.ml:104:4:FINITE_FRAG_SUPPORT:0", {miz|!(x:(A)frag). (FINITE (frag_support x)) by REWRITE_TAC [frag_support; frag_tybij; ETA_AX];
 |miz}));;
 
 let FRAG_SUPPORT_0 = Miz3_inline.prove
  (`frag_support frag_0 = {}`,
-  ("@binding:Library/frag.ml:108:4:FRAG_SUPPORT_0:0", {miz|(frag_support:(?143441)frag->?143441->bool) (frag_0:(?143441)frag) = {} [1] by REWRITE_TAC [frag_support; DEST_FRAG_0; EMPTY_GSPEC];
+  ("@binding:Library/frag.ml:108:4:FRAG_SUPPORT_0:0", {miz|frag_support (frag_0 :(?143441)frag) = {} by REWRITE_TAC [frag_support; DEST_FRAG_0; EMPTY_GSPEC];
 |miz}));;
 
 let FRAG_SUPPORT_OF = Miz3_inline.prove
  (`!a:A. frag_support(frag_of a) = {a}`,
-  ("@binding:Library/frag.ml:112:4:FRAG_SUPPORT_OF:0", {miz|!(a:A).
-    (frag_support:(A)frag->A->bool) ((frag_of:A->(A)frag) (a:A)) =
-    {(a:A)} [1]
+  ("@binding:Library/frag.ml:112:4:FRAG_SUPPORT_OF:0", {miz|!(a:A). (frag_support (frag_of a) = {a})
 proof
-  !(a:A). {(a':A) | (a':A) = (a:A)} = {(a:A)} [2]
-    by REWRITE_TAC [SING_GSPEC];
-  !(a:A).
-      {(a':A) | ~(if (a':A) = (a:A) then (F:bool) else (T:bool))} =
-      {(a:A)} [3]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [MESON [] (parse_term "~(if p then F else T) <=> p")]),2;
-  !(a:A).
-      {(a':A) | ~(if (a':A) = (a:A)
-                  then (int_of_num:num->int)1 = (int_of_num:num->int)0
-                  else (int_of_num:num->int)0 = (int_of_num:num->int)0)} =
-      {(a:A)} [4] by MIZ3_HOL_BRANCHES [] 1 (CONV_TAC INT_REDUCE_CONV),3;
-  !(a:A).
-      {(a':A) | ~(if (a':A) = (a:A)
-                  then ((=):int->int->bool) ((int_of_num:num->int)1)
-                  else ((=):int->int->bool) ((int_of_num:num->int)0))
-                 ((int_of_num:num->int)0)} =
-      {(a:A)} [5]
-    by MIZ3_HOL_BRANCHES [] 1 (ONCE_REWRITE_TAC [COND_RATOR]),4;
-  !(a:A).
-      {(a':A) | ~((if (a':A) = (a:A)
-                   then (int_of_num:num->int)1
-                   else (int_of_num:num->int)0) =
-                  (int_of_num:num->int)0)} =
-      {(a:A)} [6]
-    by MIZ3_HOL_BRANCHES [] 1 (ONCE_REWRITE_TAC [COND_RAND]),5;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [frag_support; DEST_FRAG_OF]),6;
+  forall a. {(a' :A) | ~(if (a' :A) = a then false else true)} = {a} [sufficient4] by REWRITE_TAC [MESON [] `~(if p then F else T) <=> p`; SING_GSPEC];
+  forall a.
+      {(a' :A) | ~(if (a' :A) = a
+                   then &1 = (&0 :int)
+                   else (&0 :int) = (&0 :int))} =
+      {a} [sufficient3] by CONV_TAC INT_REDUCE_CONV, sufficient4;
+  forall a.
+      {(a' :A) | ~(if (a' :A) = a then (=) (&1 :int) else (=) (&0)) (&0)} =
+      {a} [sufficient2] by ONCE_REWRITE_TAC [COND_RATOR], sufficient3;
+  forall a.
+      {(a' :A) | ~((if (a' :A) = a then (&1 :int) else &0) = &0)} = {a} [sufficient] by ONCE_REWRITE_TAC [COND_RAND], sufficient2;
+qed by REWRITE_TAC [frag_support; DEST_FRAG_OF], sufficient;
 |miz}));;
 
 let FRAG_SUPPORT_NEG = Miz3_inline.prove
  (`!x:A frag. frag_support(frag_neg x) = frag_support x`,
-  ("@binding:Library/frag.ml:120:4:FRAG_SUPPORT_NEG:0", {miz|!(x:(A)frag).
-    (frag_support:(A)frag->A->bool)
-    ((frag_neg:(A)frag->(A)frag) (x:(A)frag)) =
-    (frag_support:(A)frag->A->bool) (x:(A)frag) [1] by REWRITE_TAC [frag_support; DEST_FRAG_NEG; INT_NEG_EQ_0];
+  ("@binding:Library/frag.ml:120:4:FRAG_SUPPORT_NEG:0", {miz|!(x:(A)frag). (frag_support (frag_neg x) = frag_support x) by REWRITE_TAC [frag_support; DEST_FRAG_NEG; INT_NEG_EQ_0];
 |miz}));;
 
 let FRAG_SUPPORT_CMUL = Miz3_inline.prove
  (`!a x:A frag. frag_support(frag_cmul a x) SUBSET frag_support x`,
-  ("@binding:Library/frag.ml:124:4:FRAG_SUPPORT_CMUL:0", {miz|!(a:int) (x:(A)frag).
-    (frag_support:(A)frag->A->bool)
-    ((frag_cmul:int->(A)frag->(A)frag) (a:int) (x:(A)frag)) SUBSET
-    (frag_support:(A)frag->A->bool) (x:(A)frag) [1]
-proof
-  !(a:int) (x:(A)frag).
-      {(a':A) | ~((int_mul:int->int->int) (a:int)
-                  ((dest_frag:(A)frag->A->int) (x:(A)frag) (a':A)) =
-                  (int_of_num:num->int)0)} SUBSET
-      {(a:A) | ~((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A) =
-                 (int_of_num:num->int)0)} [2]
-    by SIMP_TAC [SUBSET; IN_ELIM_THM; CONTRAPOS_THM; INT_MUL_RZERO];
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [frag_support; DEST_FRAG_CMUL]),2;
+  ("@binding:Library/frag.ml:124:4:FRAG_SUPPORT_CMUL:0", {miz|!a (x:(A)frag). (frag_support (frag_cmul a x) SUBSET frag_support x) by (REWRITE_TAC [frag_support; DEST_FRAG_CMUL] THEN SIMP_TAC [SUBSET; IN_ELIM_THM; CONTRAPOS_THM; INT_MUL_RZERO]);
 |miz}));;
 
 let FRAG_SUPPORT_ADD = Miz3_inline.prove
  (`!x y:A frag. frag_support(frag_add x y) SUBSET
                 frag_support x UNION frag_support y`,
-  ("@binding:Library/frag.ml:130:4:FRAG_SUPPORT_ADD:0", {miz|!(x:(A)frag) (y:(A)frag).
-    (frag_support:(A)frag->A->bool)
-    ((frag_add:(A)frag->(A)frag->(A)frag) (x:(A)frag) (y:(A)frag)) SUBSET
-    (frag_support:(A)frag->A->bool) (x:(A)frag) UNION
-    (frag_support:(A)frag->A->bool) (y:(A)frag) [1]
+  ("@binding:Library/frag.ml:130:4:FRAG_SUPPORT_ADD:0", {miz|!(x:(A)frag) y. (frag_support (frag_add x y) SUBSET frag_support x UNION frag_support y)
 proof
-  !(x:(A)frag) (y:(A)frag) (x':A).
-      ~((int_add:int->int->int)
-        ((dest_frag:(A)frag->A->int) (x:(A)frag) (x':A))
-        ((dest_frag:(A)frag->A->int) (y:(A)frag) (x':A)) =
-        (int_of_num:num->int)0)
-      ==> ~((dest_frag:(A)frag->A->int) (x:(A)frag) (x':A) =
-            (int_of_num:num->int)0) \/
-          ~((dest_frag:(A)frag->A->int) (y:(A)frag) (x':A) =
-            (int_of_num:num->int)0) [2]
-    by SIMP_TAC [GSYM DE_MORGAN_THM; CONTRAPOS_THM; INT_ADD_LID];
-  !(x:(A)frag) (y:(A)frag).
-      {(a:A) | ~((int_add:int->int->int)
-                 ((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A))
-                 ((dest_frag:(A)frag->A->int) (y:(A)frag) (a:A)) =
-                 (int_of_num:num->int)0)} SUBSET
-      {(a:A) | ~((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A) =
-                 (int_of_num:num->int)0)} UNION
-      {(a:A) | ~((dest_frag:(A)frag->A->int) (y:(A)frag) (a:A) =
-                 (int_of_num:num->int)0)} [3]
-    by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [SUBSET; IN_ELIM_THM; IN_UNION]),2;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [frag_support; DEST_FRAG_ADD]),3;
+  (!(x :(A)frag).
+   forall y.
+       {a | ~(dest_frag x a + dest_frag y a = &0)} SUBSET
+       {a | ~(dest_frag x a = &0)} UNION {a | ~(dest_frag y a = &0)}) [sufficient] by SIMP_TAC [SUBSET; IN_ELIM_THM; IN_UNION; GSYM DE_MORGAN_THM; CONTRAPOS_THM; INT_ADD_LID];
+qed by REWRITE_TAC [frag_support; DEST_FRAG_ADD], sufficient;
 |miz}));;
 
 let FRAG_SUPPORT_SUB = Miz3_inline.prove
  (`!x y:A frag. frag_support(frag_sub x y) SUBSET
                 frag_support x UNION frag_support y`,
-  ("@binding:Library/frag.ml:137:4:FRAG_SUPPORT_SUB:0", {miz|!(x:(A)frag) (y:(A)frag).
-    (frag_support:(A)frag->A->bool)
-    ((frag_sub:(A)frag->(A)frag->(A)frag) (x:(A)frag) (y:(A)frag)) SUBSET
-    (frag_support:(A)frag->A->bool) (x:(A)frag) UNION
-    (frag_support:(A)frag->A->bool) (y:(A)frag) [1]
+  ("@binding:Library/frag.ml:137:4:FRAG_SUPPORT_SUB:0", {miz|!(x:(A)frag) y. (frag_support (frag_sub x y) SUBSET frag_support x UNION frag_support y)
 proof
-  !(x:(A)frag) (y:(A)frag) (x':A).
-      ~((int_sub:int->int->int)
-        ((dest_frag:(A)frag->A->int) (x:(A)frag) (x':A))
-        ((dest_frag:(A)frag->A->int) (y:(A)frag) (x':A)) =
-        (int_of_num:num->int)0)
-      ==> ~((dest_frag:(A)frag->A->int) (x:(A)frag) (x':A) =
-            (int_of_num:num->int)0) \/
-          ~((dest_frag:(A)frag->A->int) (y:(A)frag) (x':A) =
-            (int_of_num:num->int)0) [2]
-    by SIMP_TAC [GSYM DE_MORGAN_THM; CONTRAPOS_THM; INT_SUB_RZERO];
-  !(x:(A)frag) (y:(A)frag).
-      {(a:A) | ~((int_sub:int->int->int)
-                 ((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A))
-                 ((dest_frag:(A)frag->A->int) (y:(A)frag) (a:A)) =
-                 (int_of_num:num->int)0)} SUBSET
-      {(a:A) | ~((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A) =
-                 (int_of_num:num->int)0)} UNION
-      {(a:A) | ~((dest_frag:(A)frag->A->int) (y:(A)frag) (a:A) =
-                 (int_of_num:num->int)0)} [3]
-    by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [SUBSET; IN_ELIM_THM; IN_UNION]),2;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [frag_support; DEST_FRAG_SUB]),3;
+  (!(x :(A)frag).
+   forall y.
+       {a | ~(dest_frag x a - dest_frag y a = &0)} SUBSET
+       {a | ~(dest_frag x a = &0)} UNION {a | ~(dest_frag y a = &0)}) [sufficient] by SIMP_TAC [SUBSET; IN_ELIM_THM; IN_UNION; GSYM DE_MORGAN_THM; CONTRAPOS_THM; INT_SUB_RZERO];
+qed by REWRITE_TAC [frag_support; DEST_FRAG_SUB], sufficient;
 |miz}));;
 
 let FRAG_SUPPORT_EQ_EMPTY = Miz3_inline.prove
  (`!c:A frag. frag_support c = {} <=> c = frag_0`,
-  ("@binding:Library/frag.ml:144:4:FRAG_SUPPORT_EQ_EMPTY:0", {miz|!(c:(A)frag).
-    ((frag_support:(A)frag->A->bool) (c:(A)frag) = {}) =
-    (c:(A)frag) =
-    (frag_0:(A)frag) [1]
+  ("@binding:Library/frag.ml:144:4:FRAG_SUPPORT_EQ_EMPTY:0", {miz|!(c:(A)frag). (frag_support c = {} <=> c = frag_0)
 proof
-  !(c:(A)frag).
-      (!(x:A). ~((x:A) IN (frag_support:(A)frag->A->bool) (c:(A)frag))) =
-      (dest_frag:(A)frag->A->int) (c:(A)frag) =
-      (dest_frag:(A)frag->A->int) (frag_0:(A)frag) [2]
-    by REWRITE_TAC [DEST_FRAG_0; FUN_EQ_THM; frag_support; IN_ELIM_THM];
-  !(c:(A)frag).
-      (!(x:A). ~((x:A) IN (frag_support:(A)frag->A->bool) (c:(A)frag))) =
-      (c:(A)frag) =
-      (frag_0:(A)frag) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC
-  [MESON [frag_tybij] (parse_term "c = d <=> dest_frag c = dest_frag d")]),2;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [EXTENSION; NOT_IN_EMPTY]),3;
+  forall c. (!(x :A). ~(x IN frag_support c)) <=> c = frag_0 [sufficient] by REWRITE_TAC [MESON [frag_tybij] `c = d <=> dest_frag c = dest_frag d`; DEST_FRAG_0; FUN_EQ_THM; frag_support; IN_ELIM_THM];
+qed by REWRITE_TAC [EXTENSION; NOT_IN_EMPTY], sufficient;
 |miz}));;
 
 let FRAG_OF_EQ = Miz3_inline.prove
  (`!x y:A. frag_of x = frag_of y <=> x = y`,
-  ("@binding:Library/frag.ml:150:4:FRAG_OF_EQ:0", {miz|!(x:A) (y:A).
-    ((frag_of:A->(A)frag) (x:A) = (frag_of:A->(A)frag) (y:A)) =
-    (x:A) =
-    (y:A) [1] by MESON_TAC [FRAG_SUPPORT_OF; SET_RULE (parse_term "{x} = {y} <=> x = y")];
+  ("@binding:Library/frag.ml:150:4:FRAG_OF_EQ:0", {miz|!(x:A) y. (frag_of x = frag_of y <=> x = y) by MESON_TAC [FRAG_SUPPORT_OF; SET_RULE `{x} = {y} <=> x = y`];
 |miz}));;
 
 let FRAG_ADD_EQ_0 = Miz3_inline.prove
@@ -615,600 +230,177 @@ let FRAG_ADD_EQ_0 = Miz3_inline.prove
         DISJOINT (frag_support c1) (frag_support c2) /\
         frag_add c1 c2 = frag_0
         ==> c1 = frag_0 /\ c2 = frag_0`,
-  ("@binding:Library/frag.ml:154:4:FRAG_ADD_EQ_0:0", {miz|!(c1:(A)frag) (c2:(A)frag).
-    (DISJOINT:(A->bool)->(A->bool)->bool)
-    ((frag_support:(A)frag->A->bool) (c1:(A)frag))
-    ((frag_support:(A)frag->A->bool) (c2:(A)frag)) /\
-    (frag_add:(A)frag->(A)frag->(A)frag) (c1:(A)frag) (c2:(A)frag) =
-    (frag_0:(A)frag)
-    ==> (c1:(A)frag) = (frag_0:(A)frag) /\
-        (c2:(A)frag) = (frag_0:(A)frag) [1]
+  ("@binding:Library/frag.ml:154:4:FRAG_ADD_EQ_0:0", {miz|!(c1:(A)frag) c2. (DISJOINT (frag_support c1) (frag_support c2) /\ frag_add c1 c2 = frag_0
+==> c1 = frag_0 /\ c2 = frag_0)
 proof
   let c1 c2 be (A)frag;
-  (DISJOINT:(A->bool)->(A->bool)->bool)
-  {(a:A) | ~((dest_frag:(A)frag->A->int) (c1:(A)frag) (a:A) =
-             (int_of_num:num->int)0)}
-  {(a:A) | ~((dest_frag:(A)frag->A->int) (c2:(A)frag) (a:A) =
-             (int_of_num:num->int)0)}
-  ==> (dest_frag:(A)frag->A->int)
-      ((frag_add:(A)frag->(A)frag->(A)frag) (c1:(A)frag) (c2:(A)frag)) =
-      (dest_frag:(A)frag->A->int) (frag_0:(A)frag)
-  ==> (dest_frag:(A)frag->A->int) (c1:(A)frag) =
-      (dest_frag:(A)frag->A->int) (frag_0:(A)frag) /\
-      (dest_frag:(A)frag->A->int) (c2:(A)frag) =
-      (dest_frag:(A)frag->A->int) (frag_0:(A)frag) [2]
-  proof
-    assume (DISJOINT:(A->bool)->(A->bool)->bool)
-           {(a:A) | ~((dest_frag:(A)frag->A->int) (c1:(A)frag) (a:A) =
-                      (int_of_num:num->int)0)}
-           {(a:A) | ~((dest_frag:(A)frag->A->int) (c2:(A)frag) (a:A) =
-                      (int_of_num:num->int)0)} [3];
-    !(x:A).
-        (int_add:int->int->int)
-        ((dest_frag:(A)frag->A->int) (c1:(A)frag) (x:A))
-        ((dest_frag:(A)frag->A->int) (c2:(A)frag) (x:A)) =
-        (int_of_num:num->int)0
-        ==> (dest_frag:(A)frag->A->int) (c1:(A)frag) (x:A) =
-            (int_of_num:num->int)0 /\
-            (dest_frag:(A)frag->A->int) (c2:(A)frag) (x:A) =
-            (int_of_num:num->int)0 [4]
+  now [sufficient2]
+    assume DISJOINT {a | ~(dest_frag c1 a = &0)} {a | ~(dest_frag c2 a = &0)} [hyp];
+    thus dest_frag (frag_add c1 c2) = dest_frag frag_0
+    ==> dest_frag c1 = dest_frag frag_0 /\ dest_frag c2 = dest_frag frag_0
     proof
-      let x be A;
-      ~(~((dest_frag:(A)frag->A->int) (c1:(A)frag) (x:A) =
-          (int_of_num:num->int)0) /\
-        ~((dest_frag:(A)frag->A->int) (c2:(A)frag) (x:A) =
-          (int_of_num:num->int)0)) [5]
-        by MIZ3_HOL_CONTEXT [""] (ASM SET_TAC []),3;
-    qed
-      by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC
-  (INT_ARITH
-     (parse_term
-        "~(~(x:int = &0) /\\ ~(y = &0)) ==> x + y = &0 ==> x = &0 /\\ y = &0"))),3,5;
-    (!(x:A).
-         (int_add:int->int->int)
-         ((dest_frag:(A)frag->A->int) (c1:(A)frag) (x:A))
-         ((dest_frag:(A)frag->A->int) (c2:(A)frag) (x:A)) =
-         (int_of_num:num->int)0)
-    ==> (!(x:A).
-             (dest_frag:(A)frag->A->int) (c1:(A)frag) (x:A) =
-             (int_of_num:num->int)0 /\
-             (dest_frag:(A)frag->A->int) (c2:(A)frag) (x:A) =
-             (int_of_num:num->int)0) [6]
-      by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC MONO_FORALL),3,4;
-  qed
-    by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [DEST_FRAG_ADD; DEST_FRAG_0; FUN_EQ_THM; AND_FORALL_THM]),3,6;
-  (DISJOINT:(A->bool)->(A->bool)->bool)
-  {(a:A) | ~((dest_frag:(A)frag->A->int) (c1:(A)frag) (a:A) =
-             (int_of_num:num->int)0)}
-  {(a:A) | ~((dest_frag:(A)frag->A->int) (c2:(A)frag) (a:A) =
-             (int_of_num:num->int)0)} /\
-  (dest_frag:(A)frag->A->int)
-  ((frag_add:(A)frag->(A)frag->(A)frag) (c1:(A)frag) (c2:(A)frag)) =
-  (dest_frag:(A)frag->A->int) (frag_0:(A)frag)
-  ==> (dest_frag:(A)frag->A->int) (c1:(A)frag) =
-      (dest_frag:(A)frag->A->int) (frag_0:(A)frag) /\
-      (dest_frag:(A)frag->A->int) (c2:(A)frag) =
-      (dest_frag:(A)frag->A->int) (frag_0:(A)frag) [7]
-    by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC)),2;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [frag_support; FRAG_EQ]),7;
+      forall x.
+          dest_frag c1 x + dest_frag c2 x = &0
+          ==> dest_frag c1 x = &0 /\ dest_frag c2 x = &0 [sufficient4]
+      proof
+        let x be A;
+        ~(~(dest_frag c1 x = &0) /\ ~(dest_frag c2 x = &0)) [sufficient5] by ASM SET_TAC [], hyp;
+      qed by MATCH_MP_TAC
+        (INT_ARITH
+           `~(~(x:int = &0) /\ ~(y = &0)) ==> x + y = &0 ==> x = &0 /\ y = &0`), sufficient5;
+      (forall x. dest_frag c1 x + dest_frag c2 x = &0)
+      ==> (forall x. dest_frag c1 x = &0 /\ dest_frag c2 x = &0) [sufficient3] by MATCH_MP_TAC MONO_FORALL, sufficient4;
+    qed by REWRITE_TAC [DEST_FRAG_ADD; DEST_FRAG_0; FUN_EQ_THM; AND_FORALL_THM], sufficient3;
+  end;
+  DISJOINT {a | ~(dest_frag c1 a = &0)} {a | ~(dest_frag c2 a = &0)} /\
+  dest_frag (frag_add c1 c2) = dest_frag frag_0
+  ==> dest_frag c1 = dest_frag frag_0 /\ dest_frag c2 = dest_frag frag_0 [sufficient] by DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC), sufficient2;
+qed by REWRITE_TAC [frag_support; FRAG_EQ], sufficient;
 |miz}));;
 
 let NEUTRAL_FRAG_ADD = Miz3_inline.prove
  (`neutral frag_add :A frag = frag_0`,
-  ("@binding:Library/frag.ml:166:4:NEUTRAL_FRAG_ADD:0", {miz|(neutral:((A)frag->(A)frag->(A)frag)->(A)frag)
-(frag_add:(A)frag->(A)frag->(A)frag) =
-(frag_0:(A)frag) [1] by REWRITE_TAC
+  ("@binding:Library/frag.ml:166:4:NEUTRAL_FRAG_ADD:0", {miz|neutral frag_add = (frag_0 :(A)frag) by REWRITE_TAC
   [neutral;
   FRAG_MODULE
-    (parse_term
-       "(frag_add x y = y <=> x = frag_0) /\\\n    (frag_add y x = y <=> x = frag_0)")];
+    `(frag_add x y = y <=> x = frag_0) /\
+    (frag_add y x = y <=> x = frag_0)`];
 |miz}));;
 
 let MONOIDAL_FRAG_ADD = Miz3_inline.prove
  (`monoidal frag_add`,
-  ("@binding:Library/frag.ml:172:4:MONOIDAL_FRAG_ADD:0", {miz|(monoidal:((?143730)frag->(?143730)frag->(?143730)frag)->bool)
-(frag_add:(?143730)frag->(?143730)frag->(?143730)frag) [1]
-proof
-  (!(x:(?143730)frag) (y:(?143730)frag).
-       (frag_add:(?143730)frag->(?143730)frag->(?143730)frag)
-       (x:(?143730)frag)
-       (y:(?143730)frag) =
-       (frag_add:(?143730)frag->(?143730)frag->(?143730)frag)
-       (y:(?143730)frag)
-       (x:(?143730)frag)) /\
-  (!(x:(?143730)frag) (y:(?143730)frag) (z:(?143730)frag).
-       (frag_add:(?143730)frag->(?143730)frag->(?143730)frag)
-       (x:(?143730)frag)
-       ((frag_add:(?143730)frag->(?143730)frag->(?143730)frag)
-        (y:(?143730)frag)
-       (z:(?143730)frag)) =
-       (frag_add:(?143730)frag->(?143730)frag->(?143730)frag)
-       ((frag_add:(?143730)frag->(?143730)frag->(?143730)frag)
-        (x:(?143730)frag)
-       (y:(?143730)frag))
-       (z:(?143730)frag)) /\
-  (!(x:(?143730)frag).
-       (frag_add:(?143730)frag->(?143730)frag->(?143730)frag)
-       (frag_0:(?143730)frag)
-       (x:(?143730)frag) =
-       (x:(?143730)frag)) [2] by CONV_TAC FRAG_MODULE;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [monoidal; NEUTRAL_FRAG_ADD]),2;
+  ("@binding:Library/frag.ml:172:4:MONOIDAL_FRAG_ADD:0", {miz|(monoidal :((?143730)frag->(?143730)frag->(?143730)frag)->bool)
+frag_add by (REWRITE_TAC [monoidal; NEUTRAL_FRAG_ADD] THEN CONV_TAC FRAG_MODULE);
 |miz}));;
 
 let FRAG_CMUL_SUM = Miz3_inline.prove
  (`!f:B->A frag k a.
         frag_cmul a (iterate frag_add k f) =
         iterate frag_add k (\b. frag_cmul a (f b))`,
-  ("@binding:Library/frag.ml:176:4:FRAG_CMUL_SUM:0", {miz|!(f:B->(A)frag) (k:B->bool) (a:int).
-    (frag_cmul:int->(A)frag->(A)frag) (a:int)
-    ((iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-     (frag_add:(A)frag->(A)frag->(A)frag)
-     (k:B->bool)
-    (f:B->(A)frag)) =
-    (iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-    (frag_add:(A)frag->(A)frag->(A)frag)
-    (k:B->bool)
-    (\(b:B).
-         (frag_cmul:int->(A)frag->(A)frag) (a:int)
-         ((f:B->(A)frag) (b:B))) [1]
+  ("@binding:Library/frag.ml:176:4:FRAG_CMUL_SUM:0", {miz|(!(f :B->(A)frag).
+ !k a.
+     frag_cmul a (iterate frag_add k f) =
+     iterate frag_add k (\b. frag_cmul a (f b))) [1]
 proof
-  !(k:B->bool) (a:int) (f:B->(A)frag).
-      (frag_cmul:int->(A)frag->(A)frag) (a:int)
-      ((iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-       (frag_add:(A)frag->(A)frag->(A)frag)
-       (k:B->bool)
-      (f:B->(A)frag)) =
-      (iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-      (frag_add:(A)frag->(A)frag->(A)frag)
-      (k:B->bool)
-      (\(b:B).
-           (frag_cmul:int->(A)frag->(A)frag) (a:int)
-           ((f:B->(A)frag) (b:B))) [2]
+  !k a (f :B->(A)frag).
+      frag_cmul a (iterate frag_add k (f :B->(A)frag)) =
+      iterate frag_add k (\b. frag_cmul a ((f :B->(A)frag) b)) [2]
   proof
     let k be B->bool;
     let a be int;
     let f be B->(A)frag;
-    (a:int) = (int_of_num:num->int)0
-    ==> (frag_cmul:int->(A)frag->(A)frag) (a:int)
-        ((iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-         (frag_add:(A)frag->(A)frag->(A)frag)
-         (k:B->bool)
-        (f:B->(A)frag)) =
-        (iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-        (frag_add:(A)frag->(A)frag->(A)frag)
-        (k:B->bool)
-        (\(b:B).
-             (frag_cmul:int->(A)frag->(A)frag) (a:int)
-             ((f:B->(A)frag) (b:B))) [3]
+    a = (int_of_num 0)
+    ==> frag_cmul a (iterate frag_add k f) =
+    iterate frag_add k (\b. frag_cmul a (f b)) [3]
     proof
-      assume (a:int) = (int_of_num:num->int)0 [4];
+      assume a = (int_of_num 0) [4];
     qed by MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC
   [INT_MUL_LZERO;
   FRAG_MODULE (parse_term "frag_cmul (&0) x = frag_0");
   REWRITE_RULE [NEUTRAL_FRAG_ADD]
     (MATCH_MP ITERATE_EQ_NEUTRAL MONOIDAL_FRAG_ADD)]),4;
-    ~((a:int) = (int_of_num:num->int)0)
-    ==> (frag_cmul:int->(A)frag->(A)frag) (a:int)
-        ((iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-         (frag_add:(A)frag->(A)frag->(A)frag)
-         (k:B->bool)
-        (f:B->(A)frag)) =
-        (iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-        (frag_add:(A)frag->(A)frag->(A)frag)
-        (k:B->bool)
-        (\(b:B).
-             (frag_cmul:int->(A)frag->(A)frag) (a:int)
-             ((f:B->(A)frag) (b:B))) [5]
+    ~(a = (int_of_num 0))
+    ==> frag_cmul a (iterate frag_add k f) =
+    iterate frag_add k (\b. frag_cmul a (f b)) [5]
     proof
-      assume ~((a:int) = (int_of_num:num->int)0) [6];
-      ((((==>) :bool->bool->bool)
-        ((FINITE :(B->bool)->bool)
-         ((GSPEC :(B->bool)->B->bool)
-          (\(v :B).
-           (((?) :(B->bool)->bool)
-            (\(x :B).
-             ((((SETSPEC :B->bool->B->bool) (v :B))
-               ((((/\) :bool->bool->bool)
-                 ((((IN) :B->(B->bool)->bool) (x :B)) (k :B->bool)))
-                (((~) :bool->bool)
-                 ((((=) :(A)frag->(A)frag->bool)
-                   ((f :B->(A)frag) (x :B))) (frag_0 :(A)frag)))))
-              (x :B))))))))
-       ((((=) :(A)frag->(A)frag->bool)
-         (((frag_cmul :int->(A)frag->(A)frag) (a :int))
-          ((((iterate :((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-             (frag_add :(A)frag->(A)frag->(A)frag))
-            ((GSPEC :(B->bool)->B->bool)
-             (\(v :B).
-              (((?) :(B->bool)->bool)
-               (\(x :B).
-                ((((SETSPEC :B->bool->B->bool) (v :B))
-                  ((((/\) :bool->bool->bool)
-                    ((((IN) :B->(B->bool)->bool) (x :B)) (k :B->bool)))
-                   (((~) :bool->bool)
-                    ((((=) :(A)frag->(A)frag->bool)
-                      ((f :B->(A)frag) (x :B))) (frag_0 :(A)frag)))))
-                 (x :B))))))) (f :B->(A)frag))))
-        ((((COND :bool->(A)frag->(A)frag->(A)frag) (T :bool))
-          ((((iterate :((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-             (frag_add :(A)frag->(A)frag->(A)frag))
-            ((GSPEC :(B->bool)->B->bool)
-             (\(v :B).
-              (((?) :(B->bool)->bool)
-               (\(x :B).
-                ((((SETSPEC :B->bool->B->bool) (v :B))
-                  ((((/\) :bool->bool->bool)
-                    ((((IN) :B->(B->bool)->bool) (x :B)) (k :B->bool)))
-                   (((~) :bool->bool)
-                    ((((=) :(A)frag->(A)frag->bool)
-                      ((f :B->(A)frag) (x :B))) (frag_0 :(A)frag)))))
-                 (x :B)))))))
-           (\(b :B).
-            (((frag_cmul :int->(A)frag->(A)frag) (a :int))
-             ((f :B->(A)frag) (b :B)))))) (frag_0 :(A)frag)))) [7]
+      assume ~(a = (int_of_num 0)) [6];
+      FINITE {x | x IN k /\ ~(f x = frag_0)}
+      ==> frag_cmul a
+          (iterate frag_add {x | x IN k /\ ~(f x = frag_0)} f) =
+          (if T
+           then iterate frag_add {x | x IN k /\ ~(f x = frag_0)}
+                (\b. frag_cmul a (f b))
+           else frag_0) [7]
       proof
-        assume (FINITE:(B->bool)->bool)
-               {(x:B) | (x:B) IN (k:B->bool) /\
-                        ~((f:B->(A)frag) (x:B) = (frag_0:(A)frag))} [8];
-        !(x:B) (k:B->bool).
-            (frag_cmul:int->(A)frag->(A)frag) (a:int)
-            ((iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-             (frag_add:(A)frag->(A)frag->(A)frag)
-             (k:B->bool)
-            (f:B->(A)frag)) =
-            (iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-            (frag_add:(A)frag->(A)frag->(A)frag)
-            (k:B->bool)
-            (\(b:B).
-                 (frag_cmul:int->(A)frag->(A)frag) (a:int)
-                 ((f:B->(A)frag) (b:B))) /\
-            ~((x:B) IN (k:B->bool)) /\
-            (FINITE:(B->bool)->bool) (k:B->bool)
-            ==> (frag_cmul:int->(A)frag->(A)frag) (a:int)
-                ((frag_add:(A)frag->(A)frag->(A)frag)
-                 ((f:B->(A)frag) (x:B))
-                ((iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-                 (frag_add:(A)frag->(A)frag->(A)frag)
-                 (k:B->bool)
-                (f:B->(A)frag))) =
-                (frag_add:(A)frag->(A)frag->(A)frag)
-                ((frag_cmul:int->(A)frag->(A)frag) (a:int)
-                ((f:B->(A)frag) (x:B)))
-                ((iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-                 (frag_add:(A)frag->(A)frag->(A)frag)
-                 (k:B->bool)
-                (\(b:B).
-                     (frag_cmul:int->(A)frag->(A)frag) (a:int)
-                     ((f:B->(A)frag) (b:B)))) [9]
+        assume FINITE {x | x IN k /\ ~(f x = frag_0)} [8];
+        !x k.
+            frag_cmul a (iterate frag_add k f) =
+            iterate frag_add k (\b. frag_cmul a (f b)) /\
+            ~(x IN k) /\
+            FINITE k
+            ==> frag_cmul a (frag_add (f x) (iterate frag_add k f)) =
+                frag_add (frag_cmul a (f x))
+                (iterate frag_add k (\b. frag_cmul a (f b))) [9]
           by MIZ3_HOL_CONTEXT [""] (SIMP_TAC
   [FRAG_MODULE
      (parse_term
         "frag_cmul a (frag_add x y) =\n    frag_add (frag_cmul a x) (frag_cmul a y)")]),6;
-        (frag_cmul:int->(A)frag->(A)frag) (a:int)
-        ((neutral:((A)frag->(A)frag->(A)frag)->(A)frag)
-        (frag_add:(A)frag->(A)frag->(A)frag)) =
-        (neutral:((A)frag->(A)frag->(A)frag)->(A)frag)
-        (frag_add:(A)frag->(A)frag->(A)frag) /\
-        (!(x:B) (k:B->bool).
-             (frag_cmul:int->(A)frag->(A)frag) (a:int)
-             ((iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-              (frag_add:(A)frag->(A)frag->(A)frag)
-              (k:B->bool)
-             (f:B->(A)frag)) =
-             (iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-             (frag_add:(A)frag->(A)frag->(A)frag)
-             (k:B->bool)
-             (\(b:B).
-                  (frag_cmul:int->(A)frag->(A)frag) (a:int)
-                  ((f:B->(A)frag) (b:B))) /\
-             ~((x:B) IN (k:B->bool)) /\
-             (FINITE:(B->bool)->bool) (k:B->bool)
-             ==> (frag_cmul:int->(A)frag->(A)frag) (a:int)
-                 ((frag_add:(A)frag->(A)frag->(A)frag)
-                  ((f:B->(A)frag) (x:B))
-                 ((iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-                  (frag_add:(A)frag->(A)frag->(A)frag)
-                  (k:B->bool)
-                 (f:B->(A)frag))) =
-                 (frag_add:(A)frag->(A)frag->(A)frag)
-                 ((frag_cmul:int->(A)frag->(A)frag) (a:int)
-                 ((f:B->(A)frag) (x:B)))
-                 ((iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-                  (frag_add:(A)frag->(A)frag->(A)frag)
-                  (k:B->bool)
-                 (\(b:B).
-                      (frag_cmul:int->(A)frag->(A)frag) (a:int)
-                      ((f:B->(A)frag) (b:B))))) [10]
+        frag_cmul a (neutral frag_add :(A)frag) =
+        (neutral frag_add :(A)frag) /\
+        (!x k.
+             frag_cmul a (iterate frag_add k f) =
+             iterate frag_add k (\b. frag_cmul a (f b)) /\
+             ~(x IN k) /\
+             FINITE k
+             ==> frag_cmul a (frag_add (f x) (iterate frag_add k f)) =
+                 frag_add (frag_cmul a (f x))
+                 (iterate frag_add k (\b. frag_cmul a (f b)))) [10]
           by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC
   [NEUTRAL_FRAG_ADD; FRAG_MODULE (parse_term "frag_cmul a frag_0 = frag_0")]),6,9;
-        (frag_cmul:int->(A)frag->(A)frag) (a:int)
-        ((iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-         (frag_add:(A)frag->(A)frag->(A)frag)
-         {}
-        (f:B->(A)frag)) =
-        (iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-        (frag_add:(A)frag->(A)frag->(A)frag)
-        {}
-        (\(b:B).
-             (frag_cmul:int->(A)frag->(A)frag) (a:int)
-             ((f:B->(A)frag) (b:B))) /\
-        (!(x:B) (k:B->bool).
-             (frag_cmul:int->(A)frag->(A)frag) (a:int)
-             ((iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-              (frag_add:(A)frag->(A)frag->(A)frag)
-              (k:B->bool)
-             (f:B->(A)frag)) =
-             (iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-             (frag_add:(A)frag->(A)frag->(A)frag)
-             (k:B->bool)
-             (\(b:B).
-                  (frag_cmul:int->(A)frag->(A)frag) (a:int)
-                  ((f:B->(A)frag) (b:B))) /\
-             ~((x:B) IN (k:B->bool)) /\
-             (FINITE:(B->bool)->bool) (k:B->bool)
-             ==> (frag_cmul:int->(A)frag->(A)frag) (a:int)
-                 ((iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-                  (frag_add:(A)frag->(A)frag->(A)frag)
-                  ((x:B) INSERT (k:B->bool))
-                 (f:B->(A)frag)) =
-                 (iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-                 (frag_add:(A)frag->(A)frag->(A)frag)
-                 ((x:B) INSERT (k:B->bool))
-                 (\(b:B).
-                      (frag_cmul:int->(A)frag->(A)frag) (a:int)
-                      ((f:B->(A)frag) (b:B)))) [11]
+        frag_cmul a (iterate frag_add {} f) =
+        iterate frag_add {} (\b. frag_cmul a (f b)) /\
+        (!x k.
+             frag_cmul a (iterate frag_add k f) =
+             iterate frag_add k (\b. frag_cmul a (f b)) /\
+             ~(x IN k) /\
+             FINITE k
+             ==> frag_cmul a (iterate frag_add (x INSERT k) f) =
+                 iterate frag_add (x INSERT k) (\b. frag_cmul a (f b))) [11]
           by MIZ3_HOL_BRANCHES [""] 1 (SIMP_TAC [MATCH_MP ITERATE_CLAUSES MONOIDAL_FRAG_ADD]),6,10;
-        !(k:B->bool).
-            (FINITE:(B->bool)->bool) (k:B->bool)
-            ==> (frag_cmul:int->(A)frag->(A)frag) (a:int)
-                ((iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-                 (frag_add:(A)frag->(A)frag->(A)frag)
-                 (k:B->bool)
-                (f:B->(A)frag)) =
-                (iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-                (frag_add:(A)frag->(A)frag->(A)frag)
-                (k:B->bool)
-                (\(b:B).
-                     (frag_cmul:int->(A)frag->(A)frag) (a:int)
-                     ((f:B->(A)frag) (b:B))) [12]
+        !k.
+            FINITE k
+            ==> frag_cmul a (iterate frag_add k f) =
+                iterate frag_add k (\b. frag_cmul a (f b)) [12]
           by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC FINITE_INDUCT_STRONG),6,11;
-        ((((==>) :bool->bool->bool)
-          ((FINITE :(B->bool)->bool)
-           ((GSPEC :(B->bool)->B->bool)
-            (\(v :B).
-             (((?) :(B->bool)->bool)
-              (\(x :B).
-               ((((SETSPEC :B->bool->B->bool) (v :B))
-                 ((((/\) :bool->bool->bool)
-                   ((((IN) :B->(B->bool)->bool) (x :B)) (k :B->bool)))
-                  (((~) :bool->bool)
-                   ((((=) :(A)frag->(A)frag->bool)
-                     ((f :B->(A)frag) (x :B))) (frag_0 :(A)frag)))))
-                (x :B))))))))
-         ((((=) :(A)frag->(A)frag->bool)
-           (((frag_cmul :int->(A)frag->(A)frag) (a :int))
-            ((((iterate :((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-               (frag_add :(A)frag->(A)frag->(A)frag))
-              ((GSPEC :(B->bool)->B->bool)
-               (\(v :B).
-                (((?) :(B->bool)->bool)
-                 (\(x :B).
-                  ((((SETSPEC :B->bool->B->bool) (v :B))
-                    ((((/\) :bool->bool->bool)
-                      ((((IN) :B->(B->bool)->bool) (x :B))
-                       (k :B->bool)))
-                     (((~) :bool->bool)
-                      ((((=) :(A)frag->(A)frag->bool)
-                        ((f :B->(A)frag) (x :B))) (frag_0 :(A)frag)))))
-                   (x :B))))))) (f :B->(A)frag))))
-          ((((iterate :((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-             (frag_add :(A)frag->(A)frag->(A)frag))
-            ((GSPEC :(B->bool)->B->bool)
-             (\(v :B).
-              (((?) :(B->bool)->bool)
-               (\(x :B).
-                ((((SETSPEC :B->bool->B->bool) (v :B))
-                  ((((/\) :bool->bool->bool)
-                    ((((IN) :B->(B->bool)->bool) (x :B)) (k :B->bool)))
-                   (((~) :bool->bool)
-                    ((((=) :(A)frag->(A)frag->bool)
-                      ((f :B->(A)frag) (x :B))) (frag_0 :(A)frag)))))
-                 (x :B)))))))
-           (\(b :B).
-            (((frag_cmul :int->(A)frag->(A)frag) (a :int))
-             ((f :B->(A)frag) (b :B))))))) [13] by MIZ3_HOL_BRANCHES [""] 1 (SPEC_TAC
+        FINITE {x | x IN k /\ ~(f x = frag_0)}
+        ==> frag_cmul a
+            (iterate frag_add {x | x IN k /\ ~(f x = frag_0)} f) =
+            iterate frag_add {x | x IN k /\ ~(f x = frag_0)}
+            (\b. frag_cmul a (f b)) [13] by MIZ3_HOL_BRANCHES [""] 1 (SPEC_TAC
   ((parse_term "{x | x IN k /\\ ~((f:B->A frag) x = frag_0)}"),
     (parse_term "k:B->bool"))),6,12;
-        ((((=) :(A)frag->(A)frag->bool)
-          (((frag_cmul :int->(A)frag->(A)frag) (a :int))
-           ((((iterate :((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-              (frag_add :(A)frag->(A)frag->(A)frag))
-             ((GSPEC :(B->bool)->B->bool)
-              (\(v :B).
-               (((?) :(B->bool)->bool)
-                (\(x :B).
-                 ((((SETSPEC :B->bool->B->bool) (v :B))
-                   ((((/\) :bool->bool->bool)
-                     ((((IN) :B->(B->bool)->bool) (x :B)) (k :B->bool)))
-                    (((~) :bool->bool)
-                     ((((=) :(A)frag->(A)frag->bool)
-                       ((f :B->(A)frag) (x :B))) (frag_0 :(A)frag)))))
-                  (x :B))))))) (f :B->(A)frag))))
-         ((((iterate :((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-            (frag_add :(A)frag->(A)frag->(A)frag))
-           ((GSPEC :(B->bool)->B->bool)
-            (\(v :B).
-             (((?) :(B->bool)->bool)
-              (\(x :B).
-               ((((SETSPEC :B->bool->B->bool) (v :B))
-                 ((((/\) :bool->bool->bool)
-                   ((((IN) :B->(B->bool)->bool) (x :B)) (k :B->bool)))
-                  (((~) :bool->bool)
-                   ((((=) :(A)frag->(A)frag->bool)
-                     ((f :B->(A)frag) (x :B))) (frag_0 :(A)frag)))))
-                (x :B)))))))
-          (\(b :B).
-           (((frag_cmul :int->(A)frag->(A)frag) (a :int))
-            ((f :B->(A)frag) (b :B)))))) [14]
+        frag_cmul a
+        (iterate frag_add {x | x IN k /\ ~(f x = frag_0)} f) =
+        iterate frag_add {x | x IN k /\ ~(f x = frag_0)}
+        (\b. frag_cmul a (f b)) [14]
           by MIZ3_HOL_BRANCHES [""; ""] 1 (UNDISCH_TAC
   (parse_term "FINITE {x | x IN k /\\ ~((f:B->A frag) x = frag_0)}")),6,8,13;
       qed
         by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [FRAG_MODULE (parse_term "frag_cmul a frag_0 = frag_0")]),6,8,14;
-      ((((==>) :bool->bool->bool)
-        (((~) :bool->bool)
-         ((FINITE :(B->bool)->bool)
-          ((GSPEC :(B->bool)->B->bool)
-           (\(v :B).
-            (((?) :(B->bool)->bool)
-             (\(x :B).
-              ((((SETSPEC :B->bool->B->bool) (v :B))
-                ((((/\) :bool->bool->bool)
-                  ((((IN) :B->(B->bool)->bool) (x :B)) (k :B->bool)))
-                 (((~) :bool->bool)
-                  ((((=) :(A)frag->(A)frag->bool)
-                    ((f :B->(A)frag) (x :B))) (frag_0 :(A)frag)))))
-               (x :B)))))))))
-       ((((=) :(A)frag->(A)frag->bool)
-         (((frag_cmul :int->(A)frag->(A)frag) (a :int))
-          (frag_0 :(A)frag)))
-        ((((COND :bool->(A)frag->(A)frag->(A)frag) (F :bool))
-          ((((iterate :((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-             (frag_add :(A)frag->(A)frag->(A)frag))
-            ((GSPEC :(B->bool)->B->bool)
-             (\(v :B).
-              (((?) :(B->bool)->bool)
-               (\(x :B).
-                ((((SETSPEC :B->bool->B->bool) (v :B))
-                  ((((/\) :bool->bool->bool)
-                    ((((IN) :B->(B->bool)->bool) (x :B)) (k :B->bool)))
-                   (((~) :bool->bool)
-                    ((((=) :(A)frag->(A)frag->bool)
-                      ((f :B->(A)frag) (x :B))) (frag_0 :(A)frag)))))
-                 (x :B)))))))
-           (\(b :B).
-            (((frag_cmul :int->(A)frag->(A)frag) (a :int))
-             ((f :B->(A)frag) (b :B)))))) (frag_0 :(A)frag)))) [15]
+      ~FINITE {x | x IN k /\ ~(f x = frag_0)}
+      ==> frag_cmul a frag_0 =
+          (if F
+           then iterate frag_add {x | x IN k /\ ~(f x = frag_0)}
+                (\b. frag_cmul a (f b))
+           else frag_0) [15]
       proof
-        assume ~(FINITE:(B->bool)->bool)
-                {(x:B) | (x:B) IN (k:B->bool) /\
-                         ~((f:B->(A)frag) (x:B) = (frag_0:(A)frag))} [16];
+        assume ~FINITE {x | x IN k /\ ~(f x = frag_0)} [16];
       qed
         by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC [FRAG_MODULE (parse_term "frag_cmul a frag_0 = frag_0")]),6,16;
-      ((((=) :(A)frag->(A)frag->bool)
-        (((frag_cmul :int->(A)frag->(A)frag) (a :int))
-         ((((COND :bool->(A)frag->(A)frag->(A)frag)
-            ((FINITE :(B->bool)->bool)
-             ((GSPEC :(B->bool)->B->bool)
-              (\(v :B).
-               (((?) :(B->bool)->bool)
-                (\(x :B).
-                 ((((SETSPEC :B->bool->B->bool) (v :B))
-                   ((((/\) :bool->bool->bool)
-                     ((((IN) :B->(B->bool)->bool) (x :B)) (k :B->bool)))
-                    (((~) :bool->bool)
-                     ((((=) :(A)frag->(A)frag->bool)
-                       ((f :B->(A)frag) (x :B))) (frag_0 :(A)frag)))))
-                  (x :B))))))))
-           ((((iterate :((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-              (frag_add :(A)frag->(A)frag->(A)frag))
-             ((GSPEC :(B->bool)->B->bool)
-              (\(v :B).
-               (((?) :(B->bool)->bool)
-                (\(x :B).
-                 ((((SETSPEC :B->bool->B->bool) (v :B))
-                   ((((/\) :bool->bool->bool)
-                     ((((IN) :B->(B->bool)->bool) (x :B)) (k :B->bool)))
-                    (((~) :bool->bool)
-                     ((((=) :(A)frag->(A)frag->bool)
-                       ((f :B->(A)frag) (x :B))) (frag_0 :(A)frag)))))
-                  (x :B))))))) (f :B->(A)frag))) (frag_0 :(A)frag))))
-       ((((COND :bool->(A)frag->(A)frag->(A)frag)
-          ((FINITE :(B->bool)->bool)
-           ((GSPEC :(B->bool)->B->bool)
-            (\(v :B).
-             (((?) :(B->bool)->bool)
-              (\(x :B).
-               ((((SETSPEC :B->bool->B->bool) (v :B))
-                 ((((/\) :bool->bool->bool)
-                   ((((IN) :B->(B->bool)->bool) (x :B)) (k :B->bool)))
-                  (((~) :bool->bool)
-                   ((((=) :(A)frag->(A)frag->bool)
-                     ((f :B->(A)frag) (x :B))) (frag_0 :(A)frag)))))
-                (x :B))))))))
-         ((((iterate :((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-            (frag_add :(A)frag->(A)frag->(A)frag))
-           ((GSPEC :(B->bool)->B->bool)
-            (\(v :B).
-             (((?) :(B->bool)->bool)
-              (\(x :B).
-               ((((SETSPEC :B->bool->B->bool) (v :B))
-                 ((((/\) :bool->bool->bool)
-                   ((((IN) :B->(B->bool)->bool) (x :B)) (k :B->bool)))
-                  (((~) :bool->bool)
-                   ((((=) :(A)frag->(A)frag->bool)
-                     ((f :B->(A)frag) (x :B))) (frag_0 :(A)frag)))))
-                (x :B)))))))
-          (\(b :B).
-           (((frag_cmul :int->(A)frag->(A)frag) (a :int))
-            ((f :B->(A)frag) (b :B)))))) (frag_0 :(A)frag))) [17]
+      frag_cmul a
+      (if FINITE {x | x IN k /\ ~(f x = frag_0)}
+       then iterate frag_add {x | x IN k /\ ~(f x = frag_0)} f
+       else frag_0) =
+      (if FINITE {x | x IN k /\ ~(f x = frag_0)}
+       then iterate frag_add {x | x IN k /\ ~(f x = frag_0)}
+            (\b. frag_cmul a (f b))
+       else frag_0) [17]
         by MIZ3_HOL_BRANCHES [""] 2 (COND_CASES_TAC),6,7,15;
-      (frag_cmul:int->(A)frag->(A)frag) (a:int)
-      (if (FINITE:(B->bool)->bool)
-          ((support:((A)frag->(A)frag->(A)frag)->(B->(A)frag)->(B->bool)->B->bool)
-           (frag_add:(A)frag->(A)frag->(A)frag)
-           (f:B->(A)frag)
-          (k:B->bool))
-       then (iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-            (frag_add:(A)frag->(A)frag->(A)frag)
-            ((support:((A)frag->(A)frag->(A)frag)->(B->(A)frag)->(B->bool)->B->bool)
-             (frag_add:(A)frag->(A)frag->(A)frag)
-             (f:B->(A)frag)
-            (k:B->bool))
-            (f:B->(A)frag)
-       else (neutral:((A)frag->(A)frag->(A)frag)->(A)frag)
-            (frag_add:(A)frag->(A)frag->(A)frag)) =
-      (if (FINITE:(B->bool)->bool)
-          ((support:((A)frag->(A)frag->(A)frag)->(B->(A)frag)->(B->bool)->B->bool)
-           (frag_add:(A)frag->(A)frag->(A)frag)
-           (\(b:B).
-                (frag_cmul:int->(A)frag->(A)frag) (a:int)
-                ((f:B->(A)frag) (b:B)))
-          (k:B->bool))
-       then (iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-            (frag_add:(A)frag->(A)frag->(A)frag)
-            ((support:((A)frag->(A)frag->(A)frag)->(B->(A)frag)->(B->bool)->B->bool)
-             (frag_add:(A)frag->(A)frag->(A)frag)
-             (\(b:B).
-                  (frag_cmul:int->(A)frag->(A)frag) (a:int)
-                  ((f:B->(A)frag) (b:B)))
-            (k:B->bool))
-            (\(b:B).
-                 (frag_cmul:int->(A)frag->(A)frag) (a:int)
-                 ((f:B->(A)frag) (b:B)))
-       else (neutral:((A)frag->(A)frag->(A)frag)->(A)frag)
-            (frag_add:(A)frag->(A)frag->(A)frag)) [18]
+      frag_cmul a
+      (if FINITE (support frag_add f k)
+       then iterate frag_add (support frag_add f k) f
+       else neutral frag_add) =
+      (if FINITE (support frag_add (\b. frag_cmul a (f b)) k)
+       then iterate frag_add
+            (support frag_add (\b. frag_cmul a (f b)) k)
+            (\b. frag_cmul a (f b))
+       else neutral frag_add) [18]
         by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC
   [support;
   NEUTRAL_FRAG_ADD;
   FRAG_MODULE (parse_term "frag_cmul a c = frag_0 <=> a = &0 \\/ c = frag_0")]),6,17;
-      (frag_cmul:int->(A)frag->(A)frag) (a:int)
-      ((iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-       (frag_add:(A)frag->(A)frag->(A)frag)
-       (k:B->bool)
-      (f:B->(A)frag)) =
-      (iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-      (frag_add:(A)frag->(A)frag->(A)frag)
-      (k:B->bool)
-      (\(b:B).
-           (frag_cmul:int->(A)frag->(A)frag) (a:int)
-           ((f:B->(A)frag) (b:B))) [19]
-        by MIZ3_HOL_BRANCHES [""] 1 (ONCE_REWRITE_TAC [ITERATE_EXPAND_CASES]),6,18;
-    qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_SIMP_TAC
-  [INT_MUL_LZERO;
-  FRAG_MODULE (parse_term "frag_cmul (&0) x = frag_0");
-  REWRITE_RULE [NEUTRAL_FRAG_ADD]
-    (MATCH_MP ITERATE_EQ_NEUTRAL MONOIDAL_FRAG_ADD)]),6,19;
+    qed
+      by MIZ3_HOL_BRANCHES [""] 1 (ONCE_REWRITE_TAC [ITERATE_EXPAND_CASES]),6,18;
   qed
     by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "a:int = &0")),3,5;
 qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
@@ -1218,451 +410,139 @@ let FRAG_SUPPORT_SUM = Miz3_inline.prove
  (`!f:B->A frag k.
         frag_support(iterate frag_add k f) SUBSET
         UNIONS {frag_support(f i) | i IN k}`,
-  ("@binding:Library/frag.ml:198:4:FRAG_SUPPORT_SUM:0", {miz|!(f:B->(A)frag) (k:B->bool).
-    (frag_support:(A)frag->A->bool)
-    ((iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-     (frag_add:(A)frag->(A)frag->(A)frag)
-     (k:B->bool)
-    (f:B->(A)frag)) SUBSET
-    (UNIONS:((A->bool)->bool)->A->bool)
-    {(frag_support:(A)frag->A->bool) ((f:B->(A)frag) (i:B)) | 
-    (i:B) IN
-    (k:B->bool)} [1]
+  ("@binding:Library/frag.ml:198:4:FRAG_SUPPORT_SUM:0", {miz|(!(f :B->(A)frag).
+ !k.
+     frag_support (iterate frag_add k f) SUBSET
+     UNIONS {frag_support (f i) | i IN k}) [1]
 proof
-  !(k:B->bool) (f:B->(A)frag).
-      (frag_support:(A)frag->A->bool)
-      ((iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-       (frag_add:(A)frag->(A)frag->(A)frag)
-       (k:B->bool)
-      (f:B->(A)frag)) SUBSET
-      (UNIONS:((A->bool)->bool)->A->bool)
-      {(frag_support:(A)frag->A->bool) ((f:B->(A)frag) (i:B)) | 
-      (i:B) IN
-      (k:B->bool)} [2]
+  !k (f :B->(A)frag).
+      frag_support (iterate frag_add k (f :B->(A)frag)) SUBSET
+      UNIONS {frag_support ((f :B->(A)frag) i) | i IN k} [2]
   proof
     let k be B->bool;
     let f be B->(A)frag;
-    (FINITE:(B->bool)->bool)
-    ((support:((A)frag->(A)frag->(A)frag)->(B->(A)frag)->(B->bool)->B->bool)
-     (frag_add:(A)frag->(A)frag->(A)frag)
-     (f:B->(A)frag)
-    (k:B->bool))
-    ==> (frag_support:(A)frag->A->bool)
-        ((iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-         (frag_add:(A)frag->(A)frag->(A)frag)
-         ((support:((A)frag->(A)frag->(A)frag)->(B->(A)frag)->(B->bool)->B->bool)
-          (frag_add:(A)frag->(A)frag->(A)frag)
-          (f:B->(A)frag)
-         (k:B->bool))
-        (f:B->(A)frag)) SUBSET
-        (UNIONS:((A->bool)->bool)->A->bool)
-        {(frag_support:(A)frag->A->bool) ((f:B->(A)frag) (i:B)) | 
-        (i:B) IN
-        (k:B->bool)} [3]
+    FINITE (support frag_add f k)
+    ==> frag_support (iterate frag_add (support frag_add f k) f) SUBSET
+    UNIONS {frag_support (f i) | i IN k} [3]
     proof
-      assume (FINITE:(B->bool)->bool)
-             ((support:((A)frag->(A)frag->(A)frag)->(B->(A)frag)->(B->bool)->B->bool)
-              (frag_add:(A)frag->(A)frag->(A)frag)
-              (f:B->(A)frag)
-             (k:B->bool)) [4];
-      !(x:B) (k:B->bool).
-          (FINITE:(B->bool)->bool) (k:B->bool)
-          ==> ~((x:B) IN (k:B->bool))
-          ==> (frag_support:(A)frag->A->bool)
-              ((iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-               (frag_add:(A)frag->(A)frag->(A)frag)
-               (k:B->bool)
-              (f:B->(A)frag)) SUBSET
-              (UNIONS:((A->bool)->bool)->A->bool)
-              ((IMAGE:(B->A->bool)->(B->bool)->(A->bool)->bool)
-               (\(i:B).
-                    (frag_support:(A)frag->A->bool)
-                    ((f:B->(A)frag) (i:B)))
-              (k:B->bool))
-          ==> (frag_support:(A)frag->A->bool)
-              ((frag_add:(A)frag->(A)frag->(A)frag)
-               ((f:B->(A)frag) (x:B))
-              ((iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-               (frag_add:(A)frag->(A)frag->(A)frag)
-               (k:B->bool)
-              (f:B->(A)frag))) SUBSET
-              (UNIONS:((A->bool)->bool)->A->bool)
-              ((frag_support:(A)frag->A->bool) ((f:B->(A)frag) (x:B)) INSERT
-               (IMAGE:(B->A->bool)->(B->bool)->(A->bool)->bool)
-               (\(i:B).
-                    (frag_support:(A)frag->A->bool)
-                    ((f:B->(A)frag) (i:B)))
-               (k:B->bool)) [5]
+      assume FINITE (support frag_add f k) [4];
+      !x k.
+          FINITE k
+          ==> ~(x IN k)
+          ==> frag_support (iterate frag_add k f) SUBSET
+              UNIONS (IMAGE (\i. frag_support (f i)) k)
+          ==> frag_support (frag_add (f x) (iterate frag_add k f)) SUBSET
+              UNIONS
+              (frag_support (f x) INSERT
+               IMAGE (\i. frag_support (f i)) k) [5]
       proof
         let x be B;
         let k be B->bool;
-        assume (FINITE:(B->bool)->bool) (k:B->bool) [6];
-        assume ~((x:B) IN (k:B->bool)) [7];
-        assume (frag_support:(A)frag->A->bool)
-               ((iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-                (frag_add:(A)frag->(A)frag->(A)frag)
-                (k:B->bool)
-               (f:B->(A)frag)) SUBSET
-               (UNIONS:((A->bool)->bool)->A->bool)
-               ((IMAGE:(B->A->bool)->(B->bool)->(A->bool)->bool)
-                (\(i:B).
-                     (frag_support:(A)frag->A->bool)
-                     ((f:B->(A)frag) (i:B)))
-               (k:B->bool)) [8];
-        (frag_support:(A)frag->A->bool)
-        ((frag_add:(A)frag->(A)frag->(A)frag) ((f:B->(A)frag) (x:B))
-        ((iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-         (frag_add:(A)frag->(A)frag->(A)frag)
-         (k:B->bool)
-        (f:B->(A)frag))) SUBSET
-        (frag_support:(A)frag->A->bool) ((f:B->(A)frag) (x:B)) UNION
-        (frag_support:(A)frag->A->bool)
-        ((iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-         (frag_add:(A)frag->(A)frag->(A)frag)
-         (k:B->bool)
-        (f:B->(A)frag))
-        ==> (frag_support:(A)frag->A->bool)
-            ((frag_add:(A)frag->(A)frag->(A)frag)
-             ((f:B->(A)frag) (x:B))
-            ((iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-             (frag_add:(A)frag->(A)frag->(A)frag)
-             (k:B->bool)
-            (f:B->(A)frag))) SUBSET
-            (UNIONS:((A->bool)->bool)->A->bool)
-            ((frag_support:(A)frag->A->bool) ((f:B->(A)frag) (x:B)) INSERT
-             (IMAGE:(B->A->bool)->(B->bool)->(A->bool)->bool)
-             (\(i:B).
-                  (frag_support:(A)frag->A->bool)
-                  ((f:B->(A)frag) (i:B)))
-             (k:B->bool)) [9]
+        assume FINITE k [6];
+        assume ~(x IN k) [7];
+        assume frag_support (iterate frag_add k f) SUBSET
+               UNIONS (IMAGE (\i. frag_support (f i)) k) [8];
+        frag_support (frag_add (f x) (iterate frag_add k f)) SUBSET
+        frag_support (f x) UNION frag_support (iterate frag_add k f)
+        ==> frag_support (frag_add (f x) (iterate frag_add k f)) SUBSET
+            UNIONS
+            (frag_support (f x) INSERT
+             IMAGE (\i. frag_support (f i)) k) [9]
           by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM SET_TAC []),8,7,6;
       qed
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (W ((o) ((o) ((o) MP_TAC (PART_MATCH lhand FRAG_SUPPORT_ADD)) lhand) snd)),8,7,6,9;
-      !(x:B) (k:B->bool).
-          (frag_support:(A)frag->A->bool)
-          ((iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-           (frag_add:(A)frag->(A)frag->(A)frag)
-           (k:B->bool)
-          (f:B->(A)frag)) SUBSET
-          (UNIONS:((A->bool)->bool)->A->bool)
-          ((IMAGE:(B->A->bool)->(B->bool)->(A->bool)->bool)
-           (\(i:B).
-                (frag_support:(A)frag->A->bool) ((f:B->(A)frag) (i:B)))
-          (k:B->bool)) /\
-          ~((x:B) IN (k:B->bool)) /\
-          (FINITE:(B->bool)->bool) (k:B->bool)
-          ==> (frag_support:(A)frag->A->bool)
-              ((frag_add:(A)frag->(A)frag->(A)frag)
-               ((f:B->(A)frag) (x:B))
-              ((iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-               (frag_add:(A)frag->(A)frag->(A)frag)
-               (k:B->bool)
-              (f:B->(A)frag))) SUBSET
-              (UNIONS:((A->bool)->bool)->A->bool)
-              ((frag_support:(A)frag->A->bool) ((f:B->(A)frag) (x:B)) INSERT
-               (IMAGE:(B->A->bool)->(B->bool)->(A->bool)->bool)
-               (\(i:B).
-                    (frag_support:(A)frag->A->bool)
-                    ((f:B->(A)frag) (i:B)))
-               (k:B->bool)) [10]
+      !x k.
+          frag_support (iterate frag_add k f) SUBSET
+          UNIONS (IMAGE (\i. frag_support (f i)) k) /\
+          ~(x IN k) /\
+          FINITE k
+          ==> frag_support (frag_add (f x) (iterate frag_add k f)) SUBSET
+              UNIONS
+              (frag_support (f x) INSERT
+               IMAGE (\i. frag_support (f i)) k) [10]
         by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),5;
-      (frag_support:(A)frag->A->bool) (frag_0:(A)frag) SUBSET
-      (UNIONS:((A->bool)->bool)->A->bool) {} /\
-      (!(x:B) (k:B->bool).
-           (frag_support:(A)frag->A->bool)
-           ((iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-            (frag_add:(A)frag->(A)frag->(A)frag)
-            (k:B->bool)
-           (f:B->(A)frag)) SUBSET
-           (UNIONS:((A->bool)->bool)->A->bool)
-           ((IMAGE:(B->A->bool)->(B->bool)->(A->bool)->bool)
-            (\(i:B).
-                 (frag_support:(A)frag->A->bool) ((f:B->(A)frag) (i:B)))
-           (k:B->bool)) /\
-           ~((x:B) IN (k:B->bool)) /\
-           (FINITE:(B->bool)->bool) (k:B->bool)
-           ==> (frag_support:(A)frag->A->bool)
-               ((frag_add:(A)frag->(A)frag->(A)frag)
-                ((f:B->(A)frag) (x:B))
-               ((iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-                (frag_add:(A)frag->(A)frag->(A)frag)
-                (k:B->bool)
-               (f:B->(A)frag))) SUBSET
-               (UNIONS:((A->bool)->bool)->A->bool)
-               ((frag_support:(A)frag->A->bool) ((f:B->(A)frag) (x:B)) INSERT
-                (IMAGE:(B->A->bool)->(B->bool)->(A->bool)->bool)
-                (\(i:B).
-                     (frag_support:(A)frag->A->bool)
-                     ((f:B->(A)frag) (i:B)))
-                (k:B->bool))) [11]
+      frag_support (frag_0 :(A)frag) SUBSET UNIONS {} /\
+      (!x k.
+           frag_support (iterate frag_add k f) SUBSET
+           UNIONS (IMAGE (\i. frag_support (f i)) k) /\
+           ~(x IN k) /\
+           FINITE k
+           ==> frag_support (frag_add (f x) (iterate frag_add k f)) SUBSET
+               UNIONS
+               (frag_support (f x) INSERT
+                IMAGE (\i. frag_support (f i)) k)) [11]
         by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [FRAG_SUPPORT_0; EMPTY_SUBSET]),10;
-      (frag_support:(A)frag->A->bool)
-      ((neutral:((A)frag->(A)frag->(A)frag)->(A)frag)
-      (frag_add:(A)frag->(A)frag->(A)frag)) SUBSET
-      (UNIONS:((A->bool)->bool)->A->bool)
-      {(frag_support:(A)frag->A->bool) ((f:B->(A)frag) (i:B)) | 
-      (i:B) IN
-      {}} /\
-      (!(x:B) (k:B->bool).
-           (frag_support:(A)frag->A->bool)
-           ((iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-            (frag_add:(A)frag->(A)frag->(A)frag)
-            (k:B->bool)
-           (f:B->(A)frag)) SUBSET
-           (UNIONS:((A->bool)->bool)->A->bool)
-           {(frag_support:(A)frag->A->bool) ((f:B->(A)frag) (i:B)) | 
-           (i:B) IN
-           (k:B->bool)} /\
-           ~((x:B) IN (k:B->bool)) /\
-           (FINITE:(B->bool)->bool) (k:B->bool)
-           ==> (frag_support:(A)frag->A->bool)
-               ((frag_add:(A)frag->(A)frag->(A)frag)
-                ((f:B->(A)frag) (x:B))
-               ((iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-                (frag_add:(A)frag->(A)frag->(A)frag)
-                (k:B->bool)
-               (f:B->(A)frag))) SUBSET
-               (UNIONS:((A->bool)->bool)->A->bool)
-               {(frag_support:(A)frag->A->bool) ((f:B->(A)frag) (i:B)) | 
-               (i:B) IN
-               (x:B) INSERT (k:B->bool)}) [12]
+      frag_support (neutral frag_add) SUBSET
+      UNIONS {frag_support (f i) | i IN {}} /\
+      (!x k.
+           frag_support (iterate frag_add k f) SUBSET
+           UNIONS {frag_support (f i) | i IN k} /\
+           ~(x IN k) /\
+           FINITE k
+           ==> frag_support (frag_add (f x) (iterate frag_add k f)) SUBSET
+               UNIONS {frag_support (f i) | i IN x INSERT k}) [12]
         by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [SIMPLE_IMAGE; IMAGE_CLAUSES; NEUTRAL_FRAG_ADD]),11;
-      (frag_support:(A)frag->A->bool)
-      ((iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-       (frag_add:(A)frag->(A)frag->(A)frag)
-       {}
-      (f:B->(A)frag)) SUBSET
-      (UNIONS:((A->bool)->bool)->A->bool)
-      {(frag_support:(A)frag->A->bool) ((f:B->(A)frag) (i:B)) | 
-      (i:B) IN
-      {}} /\
-      (!(x:B) (k:B->bool).
-           (frag_support:(A)frag->A->bool)
-           ((iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-            (frag_add:(A)frag->(A)frag->(A)frag)
-            (k:B->bool)
-           (f:B->(A)frag)) SUBSET
-           (UNIONS:((A->bool)->bool)->A->bool)
-           {(frag_support:(A)frag->A->bool) ((f:B->(A)frag) (i:B)) | 
-           (i:B) IN
-           (k:B->bool)} /\
-           ~((x:B) IN (k:B->bool)) /\
-           (FINITE:(B->bool)->bool) (k:B->bool)
-           ==> (frag_support:(A)frag->A->bool)
-               ((iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-                (frag_add:(A)frag->(A)frag->(A)frag)
-                ((x:B) INSERT (k:B->bool))
-               (f:B->(A)frag)) SUBSET
-               (UNIONS:((A->bool)->bool)->A->bool)
-               {(frag_support:(A)frag->A->bool) ((f:B->(A)frag) (i:B)) | 
-               (i:B) IN
-               (x:B) INSERT (k:B->bool)}) [13]
+      frag_support (iterate frag_add {} f) SUBSET
+      UNIONS {frag_support (f i) | i IN {}} /\
+      (!x k.
+           frag_support (iterate frag_add k f) SUBSET
+           UNIONS {frag_support (f i) | i IN k} /\
+           ~(x IN k) /\
+           FINITE k
+           ==> frag_support (iterate frag_add (x INSERT k) f) SUBSET
+               UNIONS {frag_support (f i) | i IN x INSERT k}) [13]
         by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [MATCH_MP ITERATE_CLAUSES MONOIDAL_FRAG_ADD]),12;
-      !(k:B->bool).
-          (FINITE:(B->bool)->bool) (k:B->bool)
-          ==> (frag_support:(A)frag->A->bool)
-              ((iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-               (frag_add:(A)frag->(A)frag->(A)frag)
-               (k:B->bool)
-              (f:B->(A)frag)) SUBSET
-              (UNIONS:((A->bool)->bool)->A->bool)
-              {(frag_support:(A)frag->A->bool) ((f:B->(A)frag) (i:B)) | 
-              (i:B) IN
-              (k:B->bool)} [14]
+      !k.
+          FINITE k
+          ==> frag_support (iterate frag_add k f) SUBSET
+              UNIONS {frag_support (f i) | i IN k} [14]
         by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC FINITE_INDUCT_STRONG),13;
-      (FINITE:(B->bool)->bool)
-      ((support:((A)frag->(A)frag->(A)frag)->(B->(A)frag)->(B->bool)->B->bool)
-       (frag_add:(A)frag->(A)frag->(A)frag)
-       (f:B->(A)frag)
-      (k:B->bool))
-      ==> (frag_support:(A)frag->A->bool)
-          ((iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-           (frag_add:(A)frag->(A)frag->(A)frag)
-           ((support:((A)frag->(A)frag->(A)frag)->(B->(A)frag)->(B->bool)->B->bool)
-            (frag_add:(A)frag->(A)frag->(A)frag)
-            (f:B->(A)frag)
-           (k:B->bool))
-          (f:B->(A)frag)) SUBSET
-          (UNIONS:((A->bool)->bool)->A->bool)
-          {(frag_support:(A)frag->A->bool) ((f:B->(A)frag) (i:B)) | 
-          (i:B) | (i:B) IN
-                  (support:((A)frag->(A)frag->(A)frag)->(B->(A)frag)->(B->bool)->B->bool)
-                  (frag_add:(A)frag->(A)frag->(A)frag)
-                  (f:B->(A)frag)
-                  (k:B->bool)} [15]
+      FINITE (support frag_add f k)
+      ==> frag_support (iterate frag_add (support frag_add f k) f) SUBSET
+          UNIONS {frag_support (f i) | i | i IN support frag_add f k} [15]
         by MIZ3_HOL_BRANCHES [] 1 (SPEC_TAC
   ((parse_term "support frag_add (f:B->A frag) k"), (parse_term "k:B->bool"))),14;
-      (frag_support:(A)frag->A->bool)
-      ((iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-       (frag_add:(A)frag->(A)frag->(A)frag)
-       ((support:((A)frag->(A)frag->(A)frag)->(B->(A)frag)->(B->bool)->B->bool)
-        (frag_add:(A)frag->(A)frag->(A)frag)
-        (f:B->(A)frag)
-       (k:B->bool))
-      (f:B->(A)frag)) SUBSET
-      (UNIONS:((A->bool)->bool)->A->bool)
-      {(frag_support:(A)frag->A->bool) ((f:B->(A)frag) (i:B)) | 
-      (i:B) | (i:B) IN
-              (support:((A)frag->(A)frag->(A)frag)->(B->(A)frag)->(B->bool)->B->bool)
-              (frag_add:(A)frag->(A)frag->(A)frag)
-              (f:B->(A)frag)
-              (k:B->bool)} [16]
+      frag_support (iterate frag_add (support frag_add f k) f) SUBSET
+      UNIONS {frag_support (f i) | i | i IN support frag_add f k} [16]
         by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM MP_TAC),4,15;
-      (IMAGE:(B->A->bool)->(B->bool)->(A->bool)->bool)
-      (\(i:B). (frag_support:(A)frag->A->bool) ((f:B->(A)frag) (i:B)))
-      ((support:((A)frag->(A)frag->(A)frag)->(B->(A)frag)->(B->bool)->B->bool)
-       (frag_add:(A)frag->(A)frag->(A)frag)
-       (f:B->(A)frag)
-      (k:B->bool)) SUBSET
-      (IMAGE:(B->A->bool)->(B->bool)->(A->bool)->bool)
-      (\(i:B). (frag_support:(A)frag->A->bool) ((f:B->(A)frag) (i:B)))
-      (k:B->bool) [17]
+      IMAGE (\i. frag_support (f i)) (support frag_add f k) SUBSET
+      IMAGE (\i. frag_support (f i)) k [17]
         by MIZ3_HOL_CONTEXT [""] (SIMP_TAC [SUPPORT_SUBSET; IMAGE_SUBSET]),4;
-      (UNIONS:((A->bool)->bool)->A->bool)
-      ((IMAGE:(B->A->bool)->(B->bool)->(A->bool)->bool)
-       (\(i:B). (frag_support:(A)frag->A->bool) ((f:B->(A)frag) (i:B)))
-      ((support:((A)frag->(A)frag->(A)frag)->(B->(A)frag)->(B->bool)->B->bool)
-       (frag_add:(A)frag->(A)frag->(A)frag)
-       (f:B->(A)frag)
-      (k:B->bool))) SUBSET
-      (UNIONS:((A->bool)->bool)->A->bool)
-      ((IMAGE:(B->A->bool)->(B->bool)->(A->bool)->bool)
-       (\(i:B). (frag_support:(A)frag->A->bool) ((f:B->(A)frag) (i:B)))
-      (k:B->bool)) [18]
+      UNIONS (IMAGE (\i. frag_support (f i)) (support frag_add f k)) SUBSET
+      UNIONS (IMAGE (\i. frag_support (f i)) k) [18]
         by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC SUBSET_UNIONS),4,17;
-      (UNIONS:((A->bool)->bool)->A->bool)
-      {(frag_support:(A)frag->A->bool) ((f:B->(A)frag) (i:B)) | 
-      (i:B) | (i:B) IN
-              (support:((A)frag->(A)frag->(A)frag)->(B->(A)frag)->(B->bool)->B->bool)
-              (frag_add:(A)frag->(A)frag->(A)frag)
-              (f:B->(A)frag)
-              (k:B->bool)} SUBSET
-      (UNIONS:((A->bool)->bool)->A->bool)
-      {(frag_support:(A)frag->A->bool) ((f:B->(A)frag) (i:B)) | 
-      (i:B) IN
-      (k:B->bool)} [19]
+      UNIONS {frag_support (f i) | i | i IN support frag_add f k} SUBSET
+      UNIONS {frag_support (f i) | i IN k} [19]
         by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [SIMPLE_IMAGE]),4,18;
-      ((((/\) :bool->bool->bool)
-        ((((SUBSET) :(A->bool)->(A->bool)->bool)
-          ((frag_support :(A)frag->A->bool)
-           ((((iterate :((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-              (frag_add :(A)frag->(A)frag->(A)frag))
-             ((((support :((A)frag->(A)frag->(A)frag)->(B->(A)frag)->(B->bool)->B->bool)
-                (frag_add :(A)frag->(A)frag->(A)frag)) (f :B->(A)frag))
-              (k :B->bool))) (f :B->(A)frag))))
-         ((UNIONS :((A->bool)->bool)->A->bool)
-          ((GSPEC :((A->bool)->bool)->(A->bool)->bool)
-           (\(v :A->bool).
-            (((?) :(B->bool)->bool)
-             (\(i :B).
-              ((((SETSPEC :(A->bool)->bool->(A->bool)->bool)
-                 (v :A->bool))
-                ((((IN) :B->(B->bool)->bool) (i :B))
-                 ((((support :((A)frag->(A)frag->(A)frag)->(B->(A)frag)->(B->bool)->B->bool)
-                    (frag_add :(A)frag->(A)frag->(A)frag))
-                   (f :B->(A)frag)) (k :B->bool))))
-               ((frag_support :(A)frag->A->bool)
-                ((f :B->(A)frag) (i :B)))))))))))
-       ((((SUBSET) :(A->bool)->(A->bool)->bool)
-         ((UNIONS :((A->bool)->bool)->A->bool)
-          ((GSPEC :((A->bool)->bool)->(A->bool)->bool)
-           (\(v :A->bool).
-            (((?) :(B->bool)->bool)
-             (\(i :B).
-              ((((SETSPEC :(A->bool)->bool->(A->bool)->bool)
-                 (v :A->bool))
-                ((((IN) :B->(B->bool)->bool) (i :B))
-                 ((((support :((A)frag->(A)frag->(A)frag)->(B->(A)frag)->(B->bool)->B->bool)
-                    (frag_add :(A)frag->(A)frag->(A)frag))
-                   (f :B->(A)frag)) (k :B->bool))))
-               ((frag_support :(A)frag->A->bool)
-                ((f :B->(A)frag) (i :B))))))))))
-        ((UNIONS :((A->bool)->bool)->A->bool)
-         ((GSPEC :((A->bool)->bool)->(A->bool)->bool)
-          (\(v :A->bool).
-           (((?) :(B->bool)->bool)
-            (\(i :B).
-             ((((SETSPEC :(A->bool)->bool->(A->bool)->bool)
-                (v :A->bool))
-               ((((IN) :B->(B->bool)->bool) (i :B)) (k :B->bool)))
-              ((frag_support :(A)frag->A->bool)
-               ((f :B->(A)frag) (i :B))))))))))) [20]
+      frag_support (iterate frag_add (support frag_add f k) f) SUBSET
+      UNIONS {frag_support (f i) | i | i IN support frag_add f k} /\
+      UNIONS {frag_support (f i) | i | i IN support frag_add f k} SUBSET
+      UNIONS {frag_support (f i) | i IN k} [20]
         by MIZ3_HOL_BRANCHES [""] 2 (CONJ_TAC),4,16,19;
-      (frag_support:(A)frag->A->bool)
-      ((iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-       (frag_add:(A)frag->(A)frag->(A)frag)
-       ((support:((A)frag->(A)frag->(A)frag)->(B->(A)frag)->(B->bool)->B->bool)
-        (frag_add:(A)frag->(A)frag->(A)frag)
-        (f:B->(A)frag)
-       (k:B->bool))
-      (f:B->(A)frag)) SUBSET
-      (UNIONS:((A->bool)->bool)->A->bool)
-      {(frag_support:(A)frag->A->bool) ((f:B->(A)frag) (i:B)) | 
-      (i:B) IN
-      (k:B->bool)} [21]
-        by MIZ3_HOL_BRANCHES [""] 1 (TRANS_TAC SUBSET_TRANS
+    qed
+      by MIZ3_HOL_BRANCHES [""] 1 (TRANS_TAC SUBSET_TRANS
   (parse_term
      "UNIONS {frag_support (f i) |i| i IN support frag_add (f:B->A frag) k}")),4,20;
-    qed
-      by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [FRAG_SUPPORT_0; EMPTY_SUBSET]),4,21;
-    ~(FINITE:(B->bool)->bool)
-     ((support:((A)frag->(A)frag->(A)frag)->(B->(A)frag)->(B->bool)->B->bool)
-      (frag_add:(A)frag->(A)frag->(A)frag)
-      (f:B->(A)frag)
-     (k:B->bool))
-    ==> (frag_support:(A)frag->A->bool) (frag_0:(A)frag) SUBSET
-        (UNIONS:((A->bool)->bool)->A->bool)
-        {(frag_support:(A)frag->A->bool) ((f:B->(A)frag) (i:B)) | 
-        (i:B) IN
-        (k:B->bool)} [22]
+    ~FINITE (support frag_add f k)
+    ==> frag_support frag_0 SUBSET UNIONS {frag_support (f i) | i IN k} [21]
     proof
-      assume ~(FINITE:(B->bool)->bool)
-              ((support:((A)frag->(A)frag->(A)frag)->(B->(A)frag)->(B->bool)->B->bool)
-               (frag_add:(A)frag->(A)frag->(A)frag)
-               (f:B->(A)frag)
-              (k:B->bool)) [23];
+      assume ~FINITE (support frag_add f k) [22];
     qed
-      by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [FRAG_SUPPORT_0; EMPTY_SUBSET]),23;
-    (frag_support:(A)frag->A->bool)
-    (if (FINITE:(B->bool)->bool)
-        ((support:((A)frag->(A)frag->(A)frag)->(B->(A)frag)->(B->bool)->B->bool)
-         (frag_add:(A)frag->(A)frag->(A)frag)
-         (f:B->(A)frag)
-        (k:B->bool))
-     then (iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-          (frag_add:(A)frag->(A)frag->(A)frag)
-          ((support:((A)frag->(A)frag->(A)frag)->(B->(A)frag)->(B->bool)->B->bool)
-           (frag_add:(A)frag->(A)frag->(A)frag)
-           (f:B->(A)frag)
-          (k:B->bool))
-          (f:B->(A)frag)
-     else (frag_0:(A)frag)) SUBSET
-    (UNIONS:((A->bool)->bool)->A->bool)
-    {(frag_support:(A)frag->A->bool) ((f:B->(A)frag) (i:B)) | 
-    (i:B) IN
-    (k:B->bool)} [24] by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),3,22;
-    (frag_support:(A)frag->A->bool)
-    (if (FINITE:(B->bool)->bool)
-        ((support:((A)frag->(A)frag->(A)frag)->(B->(A)frag)->(B->bool)->B->bool)
-         (frag_add:(A)frag->(A)frag->(A)frag)
-         (f:B->(A)frag)
-        (k:B->bool))
-     then (iterate:((A)frag->(A)frag->(A)frag)->(B->bool)->(B->(A)frag)->(A)frag)
-          (frag_add:(A)frag->(A)frag->(A)frag)
-          ((support:((A)frag->(A)frag->(A)frag)->(B->(A)frag)->(B->bool)->B->bool)
-           (frag_add:(A)frag->(A)frag->(A)frag)
-           (f:B->(A)frag)
-          (k:B->bool))
-          (f:B->(A)frag)
-     else (neutral:((A)frag->(A)frag->(A)frag)->(A)frag)
-          (frag_add:(A)frag->(A)frag->(A)frag)) SUBSET
-    (UNIONS:((A->bool)->bool)->A->bool)
-    {(frag_support:(A)frag->A->bool) ((f:B->(A)frag) (i:B)) | 
-    (i:B) IN
-    (k:B->bool)} [25]
-      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [NEUTRAL_FRAG_ADD]),24;
+      by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [FRAG_SUPPORT_0; EMPTY_SUBSET]),22;
+    frag_support
+    (if FINITE (support frag_add f k)
+     then iterate frag_add (support frag_add f k) f
+     else frag_0) SUBSET
+    UNIONS {frag_support (f i) | i IN k} [23]
+      by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),3,21;
+    frag_support
+    (if FINITE (support frag_add f k)
+     then iterate frag_add (support frag_add f k) f
+     else neutral frag_add) SUBSET
+    UNIONS {frag_support (f i) | i IN k} [24]
+      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [NEUTRAL_FRAG_ADD]),23;
   qed
-    by MIZ3_HOL_BRANCHES [] 1 (ONCE_REWRITE_TAC [ITERATE_EXPAND_CASES]),25;
+    by MIZ3_HOL_BRANCHES [] 1 (ONCE_REWRITE_TAC [ITERATE_EXPAND_CASES]),24;
 qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 |miz}));;
 
@@ -1675,219 +555,91 @@ let FRAG_EXTEND = Miz3_inline.prove
  (`!f:A->B frag x.
         frag_extend f x =
         iterate frag_add UNIV (\a. frag_cmul (dest_frag x a) (f a))`,
-  ("@binding:Library/frag.ml:225:4:FRAG_EXTEND:0", {miz|!(f:A->(B)frag) (x:(A)frag).
-    (frag_extend:(A->(B)frag)->(A)frag->(B)frag) (f:A->(B)frag)
-    (x:(A)frag) =
-    (iterate:((B)frag->(B)frag->(B)frag)->(A->bool)->(A->(B)frag)->(B)frag)
-    (frag_add:(B)frag->(B)frag->(B)frag)
-    (:A)
-    (\(a:A).
-         (frag_cmul:int->(B)frag->(B)frag)
-         ((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A))
-         ((f:A->(B)frag) (a:A))) [1]
+  ("@binding:Library/frag.ml:225:4:FRAG_EXTEND:0", {miz|!(f:A->(B)frag) x. (frag_extend f x =
+iterate frag_add (:A) (\a. frag_cmul (dest_frag x a) (f a)))
 proof
-  !(x:(A)frag) (f:A->(B)frag).
-      (frag_extend:(A->(B)frag)->(A)frag->(B)frag) (f:A->(B)frag)
-      (x:(A)frag) =
-      (iterate:((B)frag->(B)frag->(B)frag)->(A->bool)->(A->(B)frag)->(B)frag)
-      (frag_add:(B)frag->(B)frag->(B)frag)
-      (:A)
-      (\(a:A).
-           (frag_cmul:int->(B)frag->(B)frag)
-           ((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A))
-           ((f:A->(B)frag) (a:A))) [2]
-  proof
-    let x be (A)frag;
-    let f be A->(B)frag;
-    !(x':A).
-        (dest_frag:(A)frag->A->int) (x:(A)frag) (x':A) =
-        (int_of_num:num->int)0
-        ==> (frag_cmul:int->(B)frag->(B)frag) ((int_of_num:num->int)0)
-            ((f:A->(B)frag) (x':A)) =
-            (frag_0:(B)frag) [3]
-    proof
-      let x' be A;
-      assume (dest_frag:(A)frag->A->int) (x:(A)frag) (x':A) =
-             (int_of_num:num->int)0 [4];
-    qed by MIZ3_HOL_CONTEXT [""] (CONV_TAC FRAG_MODULE),4;
-    !(x':A).
-        (dest_frag:(A)frag->A->int) (x:(A)frag) (x':A) =
-        (int_of_num:num->int)0
-        ==> (frag_cmul:int->(B)frag->(B)frag) ((int_of_num:num->int)0)
-            ((f:A->(B)frag) (x':A)) =
-            (frag_0:(B)frag) [5]
-      by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),3;
-    {(x':A) | ~((frag_cmul:int->(B)frag->(B)frag)
-                ((dest_frag:(A)frag->A->int) (x:(A)frag) (x':A))
-                ((f:A->(B)frag) (x':A)) =
-                (frag_0:(B)frag))} SUBSET
-    {(a:A) | ~((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A) =
-               (int_of_num:num->int)0)} [6]
-      by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [SUBSET; IN_ELIM_THM; CONTRAPOS_THM]),5;
-    (support:((B)frag->(B)frag->(B)frag)->(A->(B)frag)->(A->bool)->A->bool)
-    (frag_add:(B)frag->(B)frag->(B)frag)
-    (\(a:A).
-         (frag_cmul:int->(B)frag->(B)frag)
-         ((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A))
-         ((f:A->(B)frag) (a:A)))
-    (:A) SUBSET
-    (frag_support:(A)frag->A->bool) (x:(A)frag) [7]
-      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [support; NEUTRAL_FRAG_ADD; frag_support; IN_UNIV]),6;
-    (iterate:((B)frag->(B)frag->(B)frag)->(A->bool)->(A->(B)frag)->(B)frag)
-    (frag_add:(B)frag->(B)frag->(B)frag)
-    ((frag_support:(A)frag->A->bool) (x:(A)frag))
-    (\(a:A).
-         (frag_cmul:int->(B)frag->(B)frag)
-         ((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A))
-         ((f:A->(B)frag) (a:A))) =
-    (iterate:((B)frag->(B)frag->(B)frag)->(A->bool)->(A->(B)frag)->(B)frag)
-    (frag_add:(B)frag->(B)frag->(B)frag)
-    (:A)
-    (\(a:A).
-         (frag_cmul:int->(B)frag->(B)frag)
-         ((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A))
-         ((f:A->(B)frag) (a:A))) [8]
-      by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC (MATCH_MP ITERATE_UNIV MONOIDAL_FRAG_ADD)),7;
-  qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [frag_extend]),8;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+  let f be A->(B)frag;
+  let x be (A)frag;
+  now [sufficient5]
+    let x' be A;
+    assume dest_frag x x' = &0 [hyp];
+    thus frag_cmul (&0) (f x') = frag_0 by CONV_TAC FRAG_MODULE, hyp;
+  end;
+  forall x'. dest_frag x x' = &0 ==> frag_cmul (&0) (f x') = frag_0 [sufficient4] by REPEAT STRIP_TAC, sufficient5;
+  {x' | ~(frag_cmul (dest_frag x x') (f x') = frag_0)} SUBSET
+  {a | ~(dest_frag x a = &0)} [sufficient3] by SIMP_TAC [SUBSET; IN_ELIM_THM; CONTRAPOS_THM], sufficient4;
+  support frag_add (\a. frag_cmul (dest_frag x a) (f a)) (:A) SUBSET
+  frag_support x [sufficient2] by REWRITE_TAC [support; NEUTRAL_FRAG_ADD; frag_support; IN_UNIV], sufficient3;
+  iterate frag_add (frag_support x) (\a. frag_cmul (dest_frag x a) (f a)) =
+  iterate frag_add (:A) (\a. frag_cmul (dest_frag x a) (f a)) [sufficient] by MATCH_MP_TAC (MATCH_MP ITERATE_UNIV MONOIDAL_FRAG_ADD), sufficient2;
+qed by REWRITE_TAC [frag_extend], sufficient;
 |miz}));;
 
 let FRAG_EXTEND_0 = Miz3_inline.prove
  (`!f:A->B frag. frag_extend f frag_0 = frag_0`,
-  ("@binding:Library/frag.ml:235:4:FRAG_EXTEND_0:0", {miz|!(f:A->(B)frag).
-    (frag_extend:(A->(B)frag)->(A)frag->(B)frag) (f:A->(B)frag)
-    (frag_0:(A)frag) =
-    (frag_0:(B)frag) [1]
+  ("@binding:Library/frag.ml:235:4:FRAG_EXTEND_0:0", {miz|!(f:A->(B)frag). (frag_extend f frag_0 = frag_0)
 proof
-  (neutral:((B)frag->(B)frag->(B)frag)->(B)frag)
-  (frag_add:(B)frag->(B)frag->(B)frag) =
-  (frag_0:(B)frag) [2] by REWRITE_TAC [NEUTRAL_FRAG_ADD];
-  !(f:A->(B)frag).
-      (iterate:((B)frag->(B)frag->(B)frag)->(A->bool)->(A->(B)frag)->(B)frag)
-      (frag_add:(B)frag->(B)frag->(B)frag)
-      {}
-      (\(a:A).
-           (frag_cmul:int->(B)frag->(B)frag)
-           ((dest_frag:(A)frag->A->int) (frag_0:(A)frag) (a:A))
-           ((f:A->(B)frag) (a:A))) =
-      (frag_0:(B)frag) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [MATCH_MP ITERATE_CLAUSES MONOIDAL_FRAG_ADD]),2;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [frag_extend; FRAG_SUPPORT_0]),3;
+  (!(f :A->(B)frag).
+   iterate frag_add {} (\a. frag_cmul (dest_frag frag_0 a) (f a)) =
+   frag_0) [sufficient] by REWRITE_TAC [MATCH_MP ITERATE_CLAUSES MONOIDAL_FRAG_ADD; NEUTRAL_FRAG_ADD];
+qed by REWRITE_TAC [frag_extend; FRAG_SUPPORT_0], sufficient;
 |miz}));;
 
 let FRAG_EXTEND_OF = Miz3_inline.prove
  (`!f:A->B frag a. frag_extend f (frag_of a) = f a`,
-  ("@binding:Library/frag.ml:241:4:FRAG_EXTEND_OF:0", {miz|!(f:A->(B)frag) (a:A).
-    (frag_extend:(A->(B)frag)->(A)frag->(B)frag) (f:A->(B)frag)
-    ((frag_of:A->(A)frag) (a:A)) =
-    (f:A->(B)frag) (a:A) [1]
+  ("@binding:Library/frag.ml:241:4:FRAG_EXTEND_OF:0", {miz|!(f:A->(B)frag) a. (frag_extend f (frag_of a) = f a)
 proof
-  !(f:A->(B)frag) (a:A).
-      (frag_add:(B)frag->(B)frag->(B)frag)
-      ((frag_cmul:int->(B)frag->(B)frag) ((int_of_num:num->int)1)
-      ((f:A->(B)frag) (a:A)))
-      (frag_0:(B)frag) =
-      (f:A->(B)frag) (a:A) [2] by CONV_TAC FRAG_MODULE;
-  !(f:A->(B)frag) (a:A).
-      (if (a:A) IN {}
-       then (neutral:((B)frag->(B)frag->(B)frag)->(B)frag)
-            (frag_add:(B)frag->(B)frag->(B)frag)
-       else (frag_add:(B)frag->(B)frag->(B)frag)
-            ((frag_cmul:int->(B)frag->(B)frag)
-             ((dest_frag:(A)frag->A->int) ((frag_of:A->(A)frag) (a:A))
-             (a:A))
-            ((f:A->(B)frag) (a:A)))
-            ((neutral:((B)frag->(B)frag->(B)frag)->(B)frag)
-            (frag_add:(B)frag->(B)frag->(B)frag))) =
-      (f:A->(B)frag) (a:A) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [NOT_IN_EMPTY; NEUTRAL_FRAG_ADD; DEST_FRAG_OF]),2;
-  !(f:A->(B)frag) (a:A).
-      (iterate:((B)frag->(B)frag->(B)frag)->(A->bool)->(A->(B)frag)->(B)frag)
-      (frag_add:(B)frag->(B)frag->(B)frag)
-      {(a:A)}
-      (\(a':A).
-           (frag_cmul:int->(B)frag->(B)frag)
-           ((dest_frag:(A)frag->A->int) ((frag_of:A->(A)frag) (a:A))
-           (a':A))
-           ((f:A->(B)frag) (a':A))) =
-      (f:A->(B)frag) (a:A) [4]
-    by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [MATCH_MP ITERATE_CLAUSES MONOIDAL_FRAG_ADD; FINITE_EMPTY]),3;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [frag_extend; FRAG_SUPPORT_OF]),4;
+  (!(f :A->(B)frag).
+   forall a.
+       (if a IN {}
+        then neutral frag_add
+        else frag_add (frag_cmul (dest_frag (frag_of a) a) (f a))
+             (neutral frag_add)) =
+       f a) [sufficient2] by (REWRITE_TAC [NOT_IN_EMPTY; NEUTRAL_FRAG_ADD; DEST_FRAG_OF] THEN CONV_TAC FRAG_MODULE);
+  (!(f :A->(B)frag).
+   forall a.
+       iterate frag_add {a}
+       (\a'. frag_cmul (dest_frag (frag_of a) a') (f a')) =
+       f a) [sufficient] by SIMP_TAC [MATCH_MP ITERATE_CLAUSES MONOIDAL_FRAG_ADD; FINITE_EMPTY], sufficient2;
+qed by REWRITE_TAC [frag_extend; FRAG_SUPPORT_OF], sufficient;
 |miz}));;
 
 let FRAG_EXTEND_CMUL = Miz3_inline.prove
  (`!f:A->B frag c x.
         frag_extend f (frag_cmul c x) = frag_cmul c (frag_extend f x)`,
-  ("@binding:Library/frag.ml:248:4:FRAG_EXTEND_CMUL:0", {miz|!(f:A->(B)frag) (c:int) (x:(A)frag).
-    (frag_extend:(A->(B)frag)->(A)frag->(B)frag) (f:A->(B)frag)
-    ((frag_cmul:int->(A)frag->(A)frag) (c:int) (x:(A)frag)) =
-    (frag_cmul:int->(B)frag->(B)frag) (c:int)
-    ((frag_extend:(A->(B)frag)->(A)frag->(B)frag) (f:A->(B)frag)
-    (x:(A)frag)) [1]
+  ("@binding:Library/frag.ml:248:4:FRAG_EXTEND_CMUL:0", {miz|(!(f :A->(B)frag).
+ !c x. frag_extend f (frag_cmul c x) = frag_cmul c (frag_extend f x)) [1]
 proof
-  !(c:int) (f:A->(B)frag) (x:(A)frag).
-      (frag_extend:(A->(B)frag)->(A)frag->(B)frag) (f:A->(B)frag)
-      ((frag_cmul:int->(A)frag->(A)frag) (c:int) (x:(A)frag)) =
-      (frag_cmul:int->(B)frag->(B)frag) (c:int)
-      ((frag_extend:(A->(B)frag)->(A)frag->(B)frag) (f:A->(B)frag)
-      (x:(A)frag)) [2]
+  !c (f :A->(B)frag) x.
+      frag_extend (f :A->(B)frag) (frag_cmul c x) =
+      frag_cmul c (frag_extend (f :A->(B)frag) x) [2]
   proof
     let c be int;
     let f be A->(B)frag;
     let x be (A)frag;
-    (c:int) = (int_of_num:num->int)0
-    ==> (frag_extend:(A->(B)frag)->(A)frag->(B)frag) (f:A->(B)frag)
-        ((frag_cmul:int->(A)frag->(A)frag) (c:int) (x:(A)frag)) =
-        (frag_cmul:int->(B)frag->(B)frag) (c:int)
-        ((frag_extend:(A->(B)frag)->(A)frag->(B)frag) (f:A->(B)frag)
-        (x:(A)frag)) [3]
+    c = (int_of_num 0)
+    ==> frag_extend f (frag_cmul c x) = frag_cmul c (frag_extend f x) [3]
     proof
-      assume (c:int) = (int_of_num:num->int)0 [4];
+      assume c = (int_of_num 0) [4];
     qed
       by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC
   [FRAG_MODULE (parse_term "frag_cmul (&0) x = frag_0"); FRAG_EXTEND_0]),4;
-    ~((c:int) = (int_of_num:num->int)0)
-    ==> (frag_extend:(A->(B)frag)->(A)frag->(B)frag) (f:A->(B)frag)
-        ((frag_cmul:int->(A)frag->(A)frag) (c:int) (x:(A)frag)) =
-        (frag_cmul:int->(B)frag->(B)frag) (c:int)
-        ((frag_extend:(A->(B)frag)->(A)frag->(B)frag) (f:A->(B)frag)
-        (x:(A)frag)) [5]
+    ~(c = (int_of_num 0))
+    ==> frag_extend f (frag_cmul c x) = frag_cmul c (frag_extend f x) [5]
     proof
-      assume ~((c:int) = (int_of_num:num->int)0) [6];
-      (iterate:((B)frag->(B)frag->(B)frag)->(A->bool)->(A->(B)frag)->(B)frag)
-      (frag_add:(B)frag->(B)frag->(B)frag)
-      {(a:A) | ~((int_mul:int->int->int) (c:int)
-                 ((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A)) =
-                 (int_of_num:num->int)0)}
-      (\(a:A).
-           (frag_cmul:int->(B)frag->(B)frag)
-           ((int_mul:int->int->int) (c:int)
-           ((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A)))
-           ((f:A->(B)frag) (a:A))) =
-      (frag_cmul:int->(B)frag->(B)frag) (c:int)
-      ((iterate:((B)frag->(B)frag->(B)frag)->(A->bool)->(A->(B)frag)->(B)frag)
-       (frag_add:(B)frag->(B)frag->(B)frag)
-       {(a:A) | ~((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A) =
-                  (int_of_num:num->int)0)}
-      (\(a:A).
-           (frag_cmul:int->(B)frag->(B)frag)
-           ((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A))
-           ((f:A->(B)frag) (a:A)))) [7] by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC
+      assume ~(c = (int_of_num 0)) [6];
+      iterate frag_add
+      {a | ~(int_mul c (dest_frag x a) = (int_of_num 0))}
+      (\a. frag_cmul (int_mul c (dest_frag x a)) (f a)) =
+      frag_cmul c
+      (iterate frag_add {a | ~(dest_frag x a = (int_of_num 0))}
+      (\a. frag_cmul (dest_frag x a) (f a))) [7] by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC
   [INT_ENTIRE;
   FRAG_CMUL_SUM;
   FRAG_MODULE
     (parse_term "frag_cmul (a * b) c = frag_cmul a (frag_cmul b c)")]),6;
-      (frag_extend:(A->(B)frag)->(A)frag->(B)frag) (f:A->(B)frag)
-      ((frag_cmul:int->(A)frag->(A)frag) (c:int) (x:(A)frag)) =
-      (frag_cmul:int->(B)frag->(B)frag) (c:int)
-      ((frag_extend:(A->(B)frag)->(A)frag->(B)frag) (f:A->(B)frag)
-      (x:(A)frag)) [8]
-        by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [frag_extend; frag_support; DEST_FRAG_CMUL]),6,7;
     qed
-      by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC
-  [FRAG_MODULE (parse_term "frag_cmul (&0) x = frag_0"); FRAG_EXTEND_0]),6,8;
+      by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [frag_extend; frag_support; DEST_FRAG_CMUL]),6,7;
   qed
     by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "c:int = &0")),3,5;
 qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
@@ -1896,475 +648,130 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
 let FRAG_EXTEND_NEG = Miz3_inline.prove
  (`!f:A->B frag x.
         frag_extend f (frag_neg x) = frag_neg(frag_extend f x)`,
-  ("@binding:Library/frag.ml:257:4:FRAG_EXTEND_NEG:0", {miz|!(f:A->(B)frag) (x:(A)frag).
-    (frag_extend:(A->(B)frag)->(A)frag->(B)frag) (f:A->(B)frag)
-    ((frag_neg:(A)frag->(A)frag) (x:(A)frag)) =
-    (frag_neg:(B)frag->(B)frag)
-    ((frag_extend:(A->(B)frag)->(A)frag->(B)frag) (f:A->(B)frag)
-    (x:(A)frag)) [1]
-proof
-  !(f:A->(B)frag) (x:(A)frag).
-      (frag_extend:(A->(B)frag)->(A)frag->(B)frag) (f:A->(B)frag)
-      ((frag_cmul:int->(A)frag->(A)frag)
-       ((int_neg:int->int) ((int_of_num:num->int)1))
-      (x:(A)frag)) =
-      (frag_cmul:int->(B)frag->(B)frag)
-      ((int_neg:int->int) ((int_of_num:num->int)1))
-      ((frag_extend:(A->(B)frag)->(A)frag->(B)frag) (f:A->(B)frag)
-      (x:(A)frag)) [2] by REWRITE_TAC [FRAG_EXTEND_CMUL];
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [FRAG_MODULE (parse_term "frag_neg x = frag_cmul (-- &1) x")]),2;
+  ("@binding:Library/frag.ml:257:4:FRAG_EXTEND_NEG:0", {miz|!(f:A->(B)frag) x. (frag_extend f (frag_neg x) = frag_neg (frag_extend f x)) by REWRITE_TAC [FRAG_MODULE `frag_neg x = frag_cmul (-- &1) x`; FRAG_EXTEND_CMUL];
 |miz}));;
 
 let FRAG_EXTEND_ADD = Miz3_inline.prove
  (`!f:A->B frag x y.
         frag_extend f (frag_add x y) =
         frag_add (frag_extend f x) (frag_extend f y)`,
-  ("@binding:Library/frag.ml:263:4:FRAG_EXTEND_ADD:0", {miz|!(f:A->(B)frag) (x:(A)frag) (y:(A)frag).
-    (frag_extend:(A->(B)frag)->(A)frag->(B)frag) (f:A->(B)frag)
-    ((frag_add:(A)frag->(A)frag->(A)frag) (x:(A)frag) (y:(A)frag)) =
-    (frag_add:(B)frag->(B)frag->(B)frag)
-    ((frag_extend:(A->(B)frag)->(A)frag->(B)frag) (f:A->(B)frag)
-    (x:(A)frag))
-    ((frag_extend:(A->(B)frag)->(A)frag->(B)frag) (f:A->(B)frag)
-    (y:(A)frag)) [1]
+  ("@binding:Library/frag.ml:263:4:FRAG_EXTEND_ADD:0", {miz|!(f:A->(B)frag) x y. (frag_extend f (frag_add x y) =
+frag_add (frag_extend f x) (frag_extend f y))
 proof
-  !(x:(A)frag) (y:(A)frag) (f:A->(B)frag).
-      (frag_extend:(A->(B)frag)->(A)frag->(B)frag) (f:A->(B)frag)
-      ((frag_add:(A)frag->(A)frag->(A)frag) (x:(A)frag) (y:(A)frag)) =
-      (frag_add:(B)frag->(B)frag->(B)frag)
-      ((frag_extend:(A->(B)frag)->(A)frag->(B)frag) (f:A->(B)frag)
-      (x:(A)frag))
-      ((frag_extend:(A->(B)frag)->(A)frag->(B)frag) (f:A->(B)frag)
-      (y:(A)frag)) [2]
+  let f be A->(B)frag;
+  let x y be (A)frag;
+  FINITE (support frag_add (\a. frag_cmul (dest_frag x a) (f a)) (:A)) /\
+  FINITE (support frag_add (\a. frag_cmul (dest_frag y a) (f a)) (:A)) [first]
   proof
-    let x y be (A)frag;
-    let f be A->(B)frag;
-    !(x':A).
-        (dest_frag:(A)frag->A->int) (x:(A)frag) (x':A) =
-        (int_of_num:num->int)0
-        ==> (frag_cmul:int->(B)frag->(B)frag) ((int_of_num:num->int)0)
-            ((f:A->(B)frag) (x':A)) =
-            (frag_0:(B)frag) [3]
+    FINITE {x' | ~(frag_cmul (dest_frag x x') (f x') = frag_0)} /\
+    FINITE {x | ~(frag_cmul (dest_frag y x) (f x) = frag_0)} [sufficient4]
     proof
-      let x' be A;
-      assume (dest_frag:(A)frag->A->int) (x:(A)frag) (x':A) =
-             (int_of_num:num->int)0 [4];
-    qed by MIZ3_HOL_CONTEXT [""] (CONV_TAC FRAG_MODULE),4;
-    !(x':A).
-        (dest_frag:(A)frag->A->int) (x:(A)frag) (x':A) =
-        (int_of_num:num->int)0
-        ==> (frag_cmul:int->(B)frag->(B)frag) ((int_of_num:num->int)0)
-            ((f:A->(B)frag) (x':A)) =
-            (frag_0:(B)frag) [5]
-      by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),3;
-    {(x':A) | ~((frag_cmul:int->(B)frag->(B)frag)
-                ((dest_frag:(A)frag->A->int) (x:(A)frag) (x':A))
-                ((f:A->(B)frag) (x':A)) =
-                (frag_0:(B)frag))} SUBSET
-    (frag_support:(A)frag->A->bool) (x:(A)frag) [6]
-      by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [SUBSET; IN_ELIM_THM; CONTRAPOS_THM; frag_support]),5;
-    (FINITE:(A->bool)->bool)
-    ((frag_support:(A)frag->A->bool) (x:(A)frag)) /\
-    {(x':A) | ~((frag_cmul:int->(B)frag->(B)frag)
-                ((dest_frag:(A)frag->A->int) (x:(A)frag) (x':A))
-                ((f:A->(B)frag) (x':A)) =
-                (frag_0:(B)frag))} SUBSET
-    (frag_support:(A)frag->A->bool) (x:(A)frag) [7]
-      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [FINITE_FRAG_SUPPORT]),6;
-    ?(t:A->bool).
-        (FINITE:(A->bool)->bool) (t:A->bool) /\
-        {(x':A) | ~((frag_cmul:int->(B)frag->(B)frag)
-                    ((dest_frag:(A)frag->A->int) (x:(A)frag) (x':A))
-                    ((f:A->(B)frag) (x':A)) =
-                    (frag_0:(B)frag))} SUBSET
-        (t:A->bool) [8]
-      by MIZ3_HOL_BRANCHES [] 1 (EXISTS_TAC (parse_term "frag_support (x:A frag)")),7;
-    (FINITE:(A->bool)->bool)
-    {(x':A) | ~((frag_cmul:int->(B)frag->(B)frag)
-                ((dest_frag:(A)frag->A->int) (x:(A)frag) (x':A))
-                ((f:A->(B)frag) (x':A)) =
-                (frag_0:(B)frag))} [9]
-      by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC FINITE_SUBSET),8;
-    !(x:A).
-        (dest_frag:(A)frag->A->int) (y:(A)frag) (x:A) =
-        (int_of_num:num->int)0
-        ==> (frag_cmul:int->(B)frag->(B)frag) ((int_of_num:num->int)0)
-            ((f:A->(B)frag) (x:A)) =
-            (frag_0:(B)frag) [10]
-    proof
-      let x be A;
-      assume (dest_frag:(A)frag->A->int) (y:(A)frag) (x:A) =
-             (int_of_num:num->int)0 [11];
-    qed by MIZ3_HOL_CONTEXT [""] (CONV_TAC FRAG_MODULE),11;
-    {(x:A) | ~((frag_cmul:int->(B)frag->(B)frag)
-               ((dest_frag:(A)frag->A->int) (y:(A)frag) (x:A))
-               ((f:A->(B)frag) (x:A)) =
-               (frag_0:(B)frag))} SUBSET
-    (frag_support:(A)frag->A->bool) (y:(A)frag) [12]
-      by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [SUBSET; IN_ELIM_THM; CONTRAPOS_THM; frag_support]),10;
-    (FINITE:(A->bool)->bool)
-    ((frag_support:(A)frag->A->bool) (y:(A)frag)) /\
-    {(x:A) | ~((frag_cmul:int->(B)frag->(B)frag)
-               ((dest_frag:(A)frag->A->int) (y:(A)frag) (x:A))
-               ((f:A->(B)frag) (x:A)) =
-               (frag_0:(B)frag))} SUBSET
-    (frag_support:(A)frag->A->bool) (y:(A)frag) [13]
-      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [FINITE_FRAG_SUPPORT]),12;
-    ?(t:A->bool).
-        (FINITE:(A->bool)->bool) (t:A->bool) /\
-        {(x:A) | ~((frag_cmul:int->(B)frag->(B)frag)
-                   ((dest_frag:(A)frag->A->int) (y:(A)frag) (x:A))
-                   ((f:A->(B)frag) (x:A)) =
-                   (frag_0:(B)frag))} SUBSET
-        (t:A->bool) [14]
-      by MIZ3_HOL_BRANCHES [] 1 (EXISTS_TAC (parse_term "frag_support (y:A frag)")),13;
-    (FINITE:(A->bool)->bool)
-    {(x:A) | ~((frag_cmul:int->(B)frag->(B)frag)
-               ((dest_frag:(A)frag->A->int) (y:(A)frag) (x:A))
-               ((f:A->(B)frag) (x:A)) =
-               (frag_0:(B)frag))} [15]
-      by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC FINITE_SUBSET),14;
-    (FINITE:(A->bool)->bool)
-    {(x':A) | ~((frag_cmul:int->(B)frag->(B)frag)
-                ((dest_frag:(A)frag->A->int) (x:(A)frag) (x':A))
-                ((f:A->(B)frag) (x':A)) =
-                (frag_0:(B)frag))} /\
-    (FINITE:(A->bool)->bool)
-    {(x:A) | ~((frag_cmul:int->(B)frag->(B)frag)
-               ((dest_frag:(A)frag->A->int) (y:(A)frag) (x:A))
-               ((f:A->(B)frag) (x:A)) =
-               (frag_0:(B)frag))} [16]
-      by MIZ3_HOL_BRANCHES [] 2 (CONJ_TAC),9,15;
-    (FINITE:(A->bool)->bool)
-    ((support:((B)frag->(B)frag->(B)frag)->(A->(B)frag)->(A->bool)->A->bool)
-     (frag_add:(B)frag->(B)frag->(B)frag)
-     (\(a:A).
-          (frag_cmul:int->(B)frag->(B)frag)
-          ((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A))
-          ((f:A->(B)frag) (a:A)))
-    (:A)) /\
-    (FINITE:(A->bool)->bool)
-    ((support:((B)frag->(B)frag->(B)frag)->(A->(B)frag)->(A->bool)->A->bool)
-     (frag_add:(B)frag->(B)frag->(B)frag)
-     (\(a:A).
-          (frag_cmul:int->(B)frag->(B)frag)
-          ((dest_frag:(A)frag->A->int) (y:(A)frag) (a:A))
-          ((f:A->(B)frag) (a:A)))
-    (:A)) [17]
-      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [support; NEUTRAL_FRAG_ADD; IN_UNIV]),16;
-    !(x':A).
-        (frag_cmul:int->(B)frag->(B)frag)
-        ((dest_frag:(A)frag->A->int)
-         ((frag_add:(A)frag->(A)frag->(A)frag) (x:(A)frag) (y:(A)frag))
-        (x':A))
-        ((f:A->(B)frag) (x':A)) =
-        (frag_add:(B)frag->(B)frag->(B)frag)
-        ((frag_cmul:int->(B)frag->(B)frag)
-         ((dest_frag:(A)frag->A->int) (x:(A)frag) (x':A))
-        ((f:A->(B)frag) (x':A)))
-        ((frag_cmul:int->(B)frag->(B)frag)
-         ((dest_frag:(A)frag->A->int) (y:(A)frag) (x':A))
-        ((f:A->(B)frag) (x':A))) [18] from CONV_TAC FRAG_MODULE;
-    !(x':A).
-        (x':A) IN (:A)
-        ==> (\(a:A).
-                 (frag_cmul:int->(B)frag->(B)frag)
-                 ((dest_frag:(A)frag->A->int)
-                  ((frag_add:(A)frag->(A)frag->(A)frag) (x:(A)frag)
-                  (y:(A)frag))
-                 (a:A))
-                 ((f:A->(B)frag) (a:A)))
-            (x':A) =
-            (\(x':A).
-                 (frag_add:(B)frag->(B)frag->(B)frag)
-                 ((frag_cmul:int->(B)frag->(B)frag)
-                  ((dest_frag:(A)frag->A->int) (x:(A)frag) (x':A))
-                 ((f:A->(B)frag) (x':A)))
-                 ((frag_cmul:int->(B)frag->(B)frag)
-                  ((dest_frag:(A)frag->A->int) (y:(A)frag) (x':A))
-                 ((f:A->(B)frag) (x':A))))
-            (x':A) [19]
-      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [IN_UNIV])),18;
-    (iterate:((B)frag->(B)frag->(B)frag)->(A->bool)->(A->(B)frag)->(B)frag)
-    (frag_add:(B)frag->(B)frag->(B)frag)
-    (:A)
-    (\(a:A).
-         (frag_cmul:int->(B)frag->(B)frag)
-         ((dest_frag:(A)frag->A->int)
-          ((frag_add:(A)frag->(A)frag->(A)frag) (x:(A)frag)
-          (y:(A)frag))
-         (a:A))
-         ((f:A->(B)frag) (a:A))) =
-    (iterate:((B)frag->(B)frag->(B)frag)->(A->bool)->(A->(B)frag)->(B)frag)
-    (frag_add:(B)frag->(B)frag->(B)frag)
-    (:A)
-    (\(x':A).
-         (frag_add:(B)frag->(B)frag->(B)frag)
-         ((frag_cmul:int->(B)frag->(B)frag)
-          ((dest_frag:(A)frag->A->int) (x:(A)frag) (x':A))
-         ((f:A->(B)frag) (x':A)))
-         ((frag_cmul:int->(B)frag->(B)frag)
-          ((dest_frag:(A)frag->A->int) (y:(A)frag) (x':A))
-         ((f:A->(B)frag) (x':A)))) [20]
-      by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC (MATCH_MP ITERATE_EQ MONOIDAL_FRAG_ADD)),19;
-    (iterate:((B)frag->(B)frag->(B)frag)->(A->bool)->(A->(B)frag)->(B)frag)
-    (frag_add:(B)frag->(B)frag->(B)frag)
-    (:A)
-    (\(x':A).
-         (frag_add:(B)frag->(B)frag->(B)frag)
-         ((frag_cmul:int->(B)frag->(B)frag)
-          ((dest_frag:(A)frag->A->int) (x:(A)frag) (x':A))
-         ((f:A->(B)frag) (x':A)))
-         ((frag_cmul:int->(B)frag->(B)frag)
-          ((dest_frag:(A)frag->A->int) (y:(A)frag) (x':A))
-         ((f:A->(B)frag) (x':A)))) =
-    (frag_add:(B)frag->(B)frag->(B)frag)
-    ((iterate:((B)frag->(B)frag->(B)frag)->(A->bool)->(A->(B)frag)->(B)frag)
-     (frag_add:(B)frag->(B)frag->(B)frag)
-     (:A)
-    (\(a:A).
-         (frag_cmul:int->(B)frag->(B)frag)
-         ((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A))
-         ((f:A->(B)frag) (a:A))))
-    ((iterate:((B)frag->(B)frag->(B)frag)->(A->bool)->(A->(B)frag)->(B)frag)
-     (frag_add:(B)frag->(B)frag->(B)frag)
-     (:A)
-    (\(a:A).
-         (frag_cmul:int->(B)frag->(B)frag)
-         ((dest_frag:(A)frag->A->int) (y:(A)frag) (a:A))
-         ((f:A->(B)frag) (a:A))))
-    ==> (iterate:((B)frag->(B)frag->(B)frag)->(A->bool)->(A->(B)frag)->(B)frag)
-        (frag_add:(B)frag->(B)frag->(B)frag)
-        (:A)
-        (\(a:A).
-             (frag_cmul:int->(B)frag->(B)frag)
-             ((dest_frag:(A)frag->A->int)
-              ((frag_add:(A)frag->(A)frag->(A)frag) (x:(A)frag)
-              (y:(A)frag))
-             (a:A))
-             ((f:A->(B)frag) (a:A))) =
-        (frag_add:(B)frag->(B)frag->(B)frag)
-        ((iterate:((B)frag->(B)frag->(B)frag)->(A->bool)->(A->(B)frag)->(B)frag)
-         (frag_add:(B)frag->(B)frag->(B)frag)
-         (:A)
-        (\(a:A).
-             (frag_cmul:int->(B)frag->(B)frag)
-             ((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A))
-             ((f:A->(B)frag) (a:A))))
-        ((iterate:((B)frag->(B)frag->(B)frag)->(A->bool)->(A->(B)frag)->(B)frag)
-         (frag_add:(B)frag->(B)frag->(B)frag)
-         (:A)
-        (\(a:A).
-             (frag_cmul:int->(B)frag->(B)frag)
-             ((dest_frag:(A)frag->A->int) (y:(A)frag) (a:A))
-             ((f:A->(B)frag) (a:A)))) [21]
-      by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN ((o) SUBST1_TAC SYM)),20;
-    ((FINITE:(A->bool)->bool)
-     ((support:((B)frag->(B)frag->(B)frag)->(A->(B)frag)->(A->bool)->A->bool)
-      (frag_add:(B)frag->(B)frag->(B)frag)
-      (\(a:A).
-           (frag_cmul:int->(B)frag->(B)frag)
-           ((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A))
-           ((f:A->(B)frag) (a:A)))
-     (:A)) /\
-     (FINITE:(A->bool)->bool)
-     ((support:((B)frag->(B)frag->(B)frag)->(A->(B)frag)->(A->bool)->A->bool)
-      (frag_add:(B)frag->(B)frag->(B)frag)
-      (\(a:A).
-           (frag_cmul:int->(B)frag->(B)frag)
-           ((dest_frag:(A)frag->A->int) (y:(A)frag) (a:A))
-           ((f:A->(B)frag) (a:A)))
-     (:A))
-     ==> (iterate:((B)frag->(B)frag->(B)frag)->(A->bool)->(A->(B)frag)->(B)frag)
-         (frag_add:(B)frag->(B)frag->(B)frag)
-         (:A)
-         (\(x':A).
-              (frag_add:(B)frag->(B)frag->(B)frag)
-              ((frag_cmul:int->(B)frag->(B)frag)
-               ((dest_frag:(A)frag->A->int) (x:(A)frag) (x':A))
-              ((f:A->(B)frag) (x':A)))
-              ((frag_cmul:int->(B)frag->(B)frag)
-               ((dest_frag:(A)frag->A->int) (y:(A)frag) (x':A))
-              ((f:A->(B)frag) (x':A)))) =
-         (frag_add:(B)frag->(B)frag->(B)frag)
-         ((iterate:((B)frag->(B)frag->(B)frag)->(A->bool)->(A->(B)frag)->(B)frag)
-          (frag_add:(B)frag->(B)frag->(B)frag)
-          (:A)
-         (\(a:A).
-              (frag_cmul:int->(B)frag->(B)frag)
-              ((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A))
-              ((f:A->(B)frag) (a:A))))
-         ((iterate:((B)frag->(B)frag->(B)frag)->(A->bool)->(A->(B)frag)->(B)frag)
-          (frag_add:(B)frag->(B)frag->(B)frag)
-          (:A)
-         (\(a:A).
-              (frag_cmul:int->(B)frag->(B)frag)
-              ((dest_frag:(A)frag->A->int) (y:(A)frag) (a:A))
-              ((f:A->(B)frag) (a:A)))))
-    ==> (iterate:((B)frag->(B)frag->(B)frag)->(A->bool)->(A->(B)frag)->(B)frag)
-        (frag_add:(B)frag->(B)frag->(B)frag)
-        (:A)
-        (\(a:A).
-             (frag_cmul:int->(B)frag->(B)frag)
-             ((dest_frag:(A)frag->A->int)
-              ((frag_add:(A)frag->(A)frag->(A)frag) (x:(A)frag)
-              (y:(A)frag))
-             (a:A))
-             ((f:A->(B)frag) (a:A))) =
-        (frag_add:(B)frag->(B)frag->(B)frag)
-        ((iterate:((B)frag->(B)frag->(B)frag)->(A->bool)->(A->(B)frag)->(B)frag)
-         (frag_add:(B)frag->(B)frag->(B)frag)
-         (:A)
-        (\(a:A).
-             (frag_cmul:int->(B)frag->(B)frag)
-             ((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A))
-             ((f:A->(B)frag) (a:A))))
-        ((iterate:((B)frag->(B)frag->(B)frag)->(A->bool)->(A->(B)frag)->(B)frag)
-         (frag_add:(B)frag->(B)frag->(B)frag)
-         (:A)
-        (\(a:A).
-             (frag_cmul:int->(B)frag->(B)frag)
-             ((dest_frag:(A)frag->A->int) (y:(A)frag) (a:A))
-             ((f:A->(B)frag) (a:A)))) [22]
-      by MIZ3_HOL_BRANCHES [] 2 (ANTS_TAC),17,21;
-    ((FINITE:(A->bool)->bool)
-     ((support:((B)frag->(B)frag->(B)frag)->(A->(B)frag)->(A->bool)->A->bool)
-      (frag_add:(B)frag->(B)frag->(B)frag)
-      (\(a:A).
-           (frag_cmul:int->(B)frag->(B)frag)
-           ((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A))
-           ((f:A->(B)frag) (a:A)))
-     (:A)) /\
-     (FINITE:(A->bool)->bool)
-     ((support:((B)frag->(B)frag->(B)frag)->(A->(B)frag)->(A->bool)->A->bool)
-      (frag_add:(B)frag->(B)frag->(B)frag)
-      (\(a:A).
-           (frag_cmul:int->(B)frag->(B)frag)
-           ((dest_frag:(A)frag->A->int) (y:(A)frag) (a:A))
-           ((f:A->(B)frag) (a:A)))
-     (:A))
-     ==> (iterate:((B)frag->(B)frag->(B)frag)->(A->bool)->(A->(B)frag)->(B)frag)
-         (frag_add:(B)frag->(B)frag->(B)frag)
-         (:A)
-         (\(x':A).
-              (frag_add:(B)frag->(B)frag->(B)frag)
-              ((\(a:A).
-                    (frag_cmul:int->(B)frag->(B)frag)
-                    ((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A))
-                    ((f:A->(B)frag) (a:A)))
-              (x':A))
-              ((\(a:A).
-                    (frag_cmul:int->(B)frag->(B)frag)
-                    ((dest_frag:(A)frag->A->int) (y:(A)frag) (a:A))
-                    ((f:A->(B)frag) (a:A)))
-              (x':A))) =
-         (frag_add:(B)frag->(B)frag->(B)frag)
-         ((iterate:((B)frag->(B)frag->(B)frag)->(A->bool)->(A->(B)frag)->(B)frag)
-          (frag_add:(B)frag->(B)frag->(B)frag)
-          (:A)
-         (\(a:A).
-              (frag_cmul:int->(B)frag->(B)frag)
-              ((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A))
-              ((f:A->(B)frag) (a:A))))
-         ((iterate:((B)frag->(B)frag->(B)frag)->(A->bool)->(A->(B)frag)->(B)frag)
-          (frag_add:(B)frag->(B)frag->(B)frag)
-          (:A)
-         (\(a:A).
-              (frag_cmul:int->(B)frag->(B)frag)
-              ((dest_frag:(A)frag->A->int) (y:(A)frag) (a:A))
-              ((f:A->(B)frag) (a:A)))))
-    ==> (iterate:((B)frag->(B)frag->(B)frag)->(A->bool)->(A->(B)frag)->(B)frag)
-        (frag_add:(B)frag->(B)frag->(B)frag)
-        (:A)
-        (\(a:A).
-             (frag_cmul:int->(B)frag->(B)frag)
-             ((dest_frag:(A)frag->A->int)
-              ((frag_add:(A)frag->(A)frag->(A)frag) (x:(A)frag)
-              (y:(A)frag))
-             (a:A))
-             ((f:A->(B)frag) (a:A))) =
-        (frag_add:(B)frag->(B)frag->(B)frag)
-        ((iterate:((B)frag->(B)frag->(B)frag)->(A->bool)->(A->(B)frag)->(B)frag)
-         (frag_add:(B)frag->(B)frag->(B)frag)
-         (:A)
-        (\(a:A).
-             (frag_cmul:int->(B)frag->(B)frag)
-             ((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A))
-             ((f:A->(B)frag) (a:A))))
-        ((iterate:((B)frag->(B)frag->(B)frag)->(A->bool)->(A->(B)frag)->(B)frag)
-         (frag_add:(B)frag->(B)frag->(B)frag)
-         (:A)
-        (\(a:A).
-             (frag_cmul:int->(B)frag->(B)frag)
-             ((dest_frag:(A)frag->A->int) (y:(A)frag) (a:A))
-             ((f:A->(B)frag) (a:A)))) [23]
-      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [])),22;
-    (iterate:((B)frag->(B)frag->(B)frag)->(A->bool)->(A->(B)frag)->(B)frag)
-    (frag_add:(B)frag->(B)frag->(B)frag)
-    (:A)
-    (\(a:A).
-         (frag_cmul:int->(B)frag->(B)frag)
-         ((dest_frag:(A)frag->A->int)
-          ((frag_add:(A)frag->(A)frag->(A)frag) (x:(A)frag)
-          (y:(A)frag))
-         (a:A))
-         ((f:A->(B)frag) (a:A))) =
-    (frag_add:(B)frag->(B)frag->(B)frag)
-    ((iterate:((B)frag->(B)frag->(B)frag)->(A->bool)->(A->(B)frag)->(B)frag)
-     (frag_add:(B)frag->(B)frag->(B)frag)
-     (:A)
-    (\(a:A).
-         (frag_cmul:int->(B)frag->(B)frag)
-         ((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A))
-         ((f:A->(B)frag) (a:A))))
-    ((iterate:((B)frag->(B)frag->(B)frag)->(A->bool)->(A->(B)frag)->(B)frag)
-     (frag_add:(B)frag->(B)frag->(B)frag)
-     (:A)
-    (\(a:A).
-         (frag_cmul:int->(B)frag->(B)frag)
-         ((dest_frag:(A)frag->A->int) (y:(A)frag) (a:A))
-         ((f:A->(B)frag) (a:A)))) [24]
-      by MIZ3_HOL_BRANCHES [] 1 (W
-  ((o)
-     ((o)
-        ((o) MP_TAC
-           (PART_MATCH ((o) rand rand)
-              (MATCH_MP ITERATE_OP_GEN MONOIDAL_FRAG_ADD))) rand) snd)),23;
-  qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [FRAG_EXTEND]),24;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+      thus FINITE {x' | ~(frag_cmul (dest_frag x x') (f x') = frag_0)}
+      proof
+        exists t.
+            FINITE t /\
+            {x' | ~(frag_cmul (dest_frag x x') (f x') = frag_0)} SUBSET t [sufficient8]
+        proof
+          take frag_support x;
+          now [sufficient11]
+            let x' be A;
+            assume dest_frag x x' = &0 [hyp2];
+            thus frag_cmul (&0) (f x') = frag_0 by CONV_TAC FRAG_MODULE, hyp2;
+          end;
+          forall x'. dest_frag x x' = &0 ==> frag_cmul (&0) (f x') = frag_0 [sufficient10] by REPEAT STRIP_TAC, sufficient11;
+          {x' | ~(frag_cmul (dest_frag x x') (f x') = frag_0)} SUBSET
+          frag_support x [sufficient9] by SIMP_TAC [SUBSET; IN_ELIM_THM; CONTRAPOS_THM; frag_support], sufficient10;
+        qed by REWRITE_TAC [FINITE_FRAG_SUPPORT], sufficient9;
+      qed by MATCH_MP_TAC FINITE_SUBSET, sufficient8;
+      thus FINITE {x | ~(frag_cmul (dest_frag y x) (f x) = frag_0)}
+      proof
+        exists t.
+            FINITE t /\
+            {x | ~(frag_cmul (dest_frag y x) (f x) = frag_0)} SUBSET t [sufficient5]
+        proof
+          take frag_support y;
+          forall x. dest_frag y x = &0 ==> frag_cmul (&0) (f x) = frag_0 [sufficient7]
+          proof
+            let x be A;
+            assume dest_frag y x = &0 [hyp];
+          qed by CONV_TAC FRAG_MODULE, hyp;
+          {x | ~(frag_cmul (dest_frag y x) (f x) = frag_0)} SUBSET frag_support y [sufficient6] by SIMP_TAC [SUBSET; IN_ELIM_THM; CONTRAPOS_THM; frag_support], sufficient7;
+        qed by REWRITE_TAC [FINITE_FRAG_SUPPORT], sufficient6;
+      qed by MATCH_MP_TAC FINITE_SUBSET, sufficient5;
+    end;
+  qed by REWRITE_TAC [support; NEUTRAL_FRAG_ADD; IN_UNIV], sufficient4;
+  iterate frag_add (:A)
+  (\x'.
+       frag_add (frag_cmul (dest_frag x x') (f x'))
+       (frag_cmul (dest_frag y x') (f x'))) =
+  frag_add (iterate frag_add (:A) (\a. frag_cmul (dest_frag x a) (f a)))
+  (iterate frag_add (:A) (\a. frag_cmul (dest_frag y a) (f a)))
+  ==> iterate frag_add (:A)
+      (\a. frag_cmul (dest_frag (frag_add x y) a) (f a)) =
+      frag_add
+      (iterate frag_add (:A) (\a. frag_cmul (dest_frag x a) (f a)))
+      (iterate frag_add (:A) (\a. frag_cmul (dest_frag y a) (f a))) [second]
+  proof
+    forall x'.
+        x' IN (:A)
+        ==> (\a. frag_cmul (dest_frag (frag_add x y) a) (f a)) x' =
+            (\x'.
+                 frag_add (frag_cmul (dest_frag x x') (f x'))
+                 (frag_cmul (dest_frag y x') (f x')))
+            x' [sufficient13] by (REWRITE_TAC [IN_UNIV] THEN CONV_TAC FRAG_MODULE);
+    iterate frag_add (:A)
+    (\a. frag_cmul (dest_frag (frag_add x y) a) (f a)) =
+    iterate frag_add (:A)
+    (\x'.
+         frag_add (frag_cmul (dest_frag x x') (f x'))
+         (frag_cmul (dest_frag y x') (f x'))) [sufficient12] by MATCH_MP_TAC (MATCH_MP ITERATE_EQ MONOIDAL_FRAG_ADD), sufficient13;
+  qed by DISCH_THEN ((o) SUBST1_TAC SYM), sufficient12;
+  (FINITE (support frag_add (\a. frag_cmul (dest_frag x a) (f a)) (:A)) /\
+   FINITE (support frag_add (\a. frag_cmul (dest_frag y a) (f a)) (:A))
+   ==> iterate frag_add (:A)
+       (\x'.
+            frag_add (frag_cmul (dest_frag x x') (f x'))
+            (frag_cmul (dest_frag y x') (f x'))) =
+       frag_add
+       (iterate frag_add (:A) (\a. frag_cmul (dest_frag x a) (f a)))
+       (iterate frag_add (:A) (\a. frag_cmul (dest_frag y a) (f a))))
+  ==> iterate frag_add (:A)
+      (\a. frag_cmul (dest_frag (frag_add x y) a) (f a)) =
+      frag_add
+      (iterate frag_add (:A) (\a. frag_cmul (dest_frag x a) (f a)))
+      (iterate frag_add (:A) (\a. frag_cmul (dest_frag y a) (f a))) [sufficient3] by ANTS_TAC, first, second;
+  (FINITE (support frag_add (\a. frag_cmul (dest_frag x a) (f a)) (:A)) /\
+   FINITE (support frag_add (\a. frag_cmul (dest_frag y a) (f a)) (:A))
+   ==> iterate frag_add (:A)
+       (\x'.
+            frag_add ((\a. frag_cmul (dest_frag x a) (f a)) x')
+            ((\a. frag_cmul (dest_frag y a) (f a)) x')) =
+       frag_add
+       (iterate frag_add (:A) (\a. frag_cmul (dest_frag x a) (f a)))
+       (iterate frag_add (:A) (\a. frag_cmul (dest_frag y a) (f a))))
+  ==> iterate frag_add (:A)
+      (\a. frag_cmul (dest_frag (frag_add x y) a) (f a)) =
+      frag_add
+      (iterate frag_add (:A) (\a. frag_cmul (dest_frag x a) (f a)))
+      (iterate frag_add (:A) (\a. frag_cmul (dest_frag y a) (f a))) [sufficient2] by REWRITE_TAC [], sufficient3;
+  iterate frag_add (:A)
+  (\a. frag_cmul (dest_frag (frag_add x y) a) (f a)) =
+  frag_add (iterate frag_add (:A) (\a. frag_cmul (dest_frag x a) (f a)))
+  (iterate frag_add (:A) (\a. frag_cmul (dest_frag y a) (f a))) [sufficient] by W
+    ((o)
+       ((o)
+          ((o) MP_TAC
+             (PART_MATCH ((o) rand rand)
+                (MATCH_MP ITERATE_OP_GEN MONOIDAL_FRAG_ADD))) rand) snd), sufficient2;
+qed by REWRITE_TAC [FRAG_EXTEND], sufficient;
 |miz}));;
 
 let FRAG_EXTEND_SUB = Miz3_inline.prove
  (`!f:A->B frag x y.
         frag_extend f (frag_sub x y) =
         frag_sub (frag_extend f x) (frag_extend f y)`,
-  ("@binding:Library/frag.ml:282:4:FRAG_EXTEND_SUB:0", {miz|!(f:A->(B)frag) (x:(A)frag) (y:(A)frag).
-    (frag_extend:(A->(B)frag)->(A)frag->(B)frag) (f:A->(B)frag)
-    ((frag_sub:(A)frag->(A)frag->(A)frag) (x:(A)frag) (y:(A)frag)) =
-    (frag_sub:(B)frag->(B)frag->(B)frag)
-    ((frag_extend:(A->(B)frag)->(A)frag->(B)frag) (f:A->(B)frag)
-    (x:(A)frag))
-    ((frag_extend:(A->(B)frag)->(A)frag->(B)frag) (f:A->(B)frag)
-    (y:(A)frag)) [1]
-proof
-  !(f:A->(B)frag) (x:(A)frag) (y:(A)frag).
-      (frag_extend:(A->(B)frag)->(A)frag->(B)frag) (f:A->(B)frag)
-      ((frag_add:(A)frag->(A)frag->(A)frag) (x:(A)frag)
-      ((frag_cmul:int->(A)frag->(A)frag)
-       ((int_neg:int->int) ((int_of_num:num->int)1))
-      (y:(A)frag))) =
-      (frag_add:(B)frag->(B)frag->(B)frag)
-      ((frag_extend:(A->(B)frag)->(A)frag->(B)frag) (f:A->(B)frag)
-      (x:(A)frag))
-      ((frag_cmul:int->(B)frag->(B)frag)
-       ((int_neg:int->int) ((int_of_num:num->int)1))
-      ((frag_extend:(A->(B)frag)->(A)frag->(B)frag) (f:A->(B)frag)
-      (y:(A)frag))) [2]
-    by REWRITE_TAC [FRAG_EXTEND_CMUL; FRAG_EXTEND_ADD];
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC
-  [FRAG_MODULE (parse_term "frag_sub x y = frag_add x (frag_cmul (-- &1) y)")]),2;
+  ("@binding:Library/frag.ml:282:4:FRAG_EXTEND_SUB:0", {miz|!(f:A->(B)frag) x y. (frag_extend f (frag_sub x y) =
+frag_sub (frag_extend f x) (frag_extend f y)) by REWRITE_TAC [FRAG_MODULE `frag_sub x y = frag_add x (frag_cmul (-- &1) y)`; FRAG_EXTEND_CMUL; FRAG_EXTEND_ADD];
 |miz}));;
 
 let FRAG_EXTEND_SUM = Miz3_inline.prove
@@ -2372,695 +779,280 @@ let FRAG_EXTEND_SUM = Miz3_inline.prove
         FINITE k
         ==> frag_extend f (iterate frag_add k g) =
             iterate frag_add k (frag_extend f o g)`,
-  ("@binding:Library/frag.ml:290:4:FRAG_EXTEND_SUM:0", {miz|!(f:A->(B)frag) (g:C->(A)frag) (k:C->bool).
-    (FINITE:(C->bool)->bool) (k:C->bool)
-    ==> (frag_extend:(A->(B)frag)->(A)frag->(B)frag) (f:A->(B)frag)
-        ((iterate:((A)frag->(A)frag->(A)frag)->(C->bool)->(C->(A)frag)->(A)frag)
-         (frag_add:(A)frag->(A)frag->(A)frag)
-         (k:C->bool)
-        (g:C->(A)frag)) =
-        (iterate:((B)frag->(B)frag->(B)frag)->(C->bool)->(C->(B)frag)->(B)frag)
-        (frag_add:(B)frag->(B)frag->(B)frag)
-        (k:C->bool)
-        ((frag_extend:(A->(B)frag)->(A)frag->(B)frag) (f:A->(B)frag) o
-         (g:C->(A)frag)) [1]
+  ("@binding:Library/frag.ml:290:4:FRAG_EXTEND_SUM:0", {miz|!(f:A->(B)frag) (g:C->(A)frag) k. (FINITE k
+==> frag_extend f (iterate frag_add k g) =
+    iterate frag_add k (frag_extend f o g))
 proof
   let f be A->(B)frag;
-  !(g:C->(A)frag) (k:C->bool).
-      (FINITE:(C->bool)->bool) (k:C->bool)
-      ==> (frag_extend:(A->(B)frag)->(A)frag->(B)frag) (f:A->(B)frag)
-          ((iterate:((A)frag->(A)frag->(A)frag)->(C->bool)->(C->(A)frag)->(A)frag)
-           (frag_add:(A)frag->(A)frag->(A)frag)
-           (k:C->bool)
-          (g:C->(A)frag)) =
-          (iterate:((B)frag->(B)frag->(B)frag)->(C->bool)->(C->(B)frag)->(B)frag)
-          (frag_add:(B)frag->(B)frag->(B)frag)
-          (k:C->bool)
-          ((frag_extend:(A->(B)frag)->(A)frag->(B)frag) (f:A->(B)frag) o
-           (g:C->(A)frag)) [2]
-  proof
-    let g be C->(A)frag;
-    (frag_extend:(A->(B)frag)->(A)frag->(B)frag) (f:A->(B)frag)
-    ((neutral:((A)frag->(A)frag->(A)frag)->(A)frag)
-    (frag_add:(A)frag->(A)frag->(A)frag)) =
-    (neutral:((B)frag->(B)frag->(B)frag)->(B)frag)
-    (frag_add:(B)frag->(B)frag->(B)frag) /\
-    (!(x:C) (k:C->bool).
-    (frag_extend:(A->(B)frag)->(A)frag->(B)frag) (f:A->(B)frag)
-    ((iterate:((A)frag->(A)frag->(A)frag)->(C->bool)->(C->(A)frag)->(A)frag)
-    (frag_add:(A)frag->(A)frag->(A)frag)
-    (k:C->bool)
-    (g:C->(A)frag)) =
-    (iterate:((B)frag->(B)frag->(B)frag)->(C->bool)->(C->(B)frag)->(B)frag)
-    (frag_add:(B)frag->(B)frag->(B)frag)
-    (k:C->bool)
-    ((frag_extend:(A->(B)frag)->(A)frag->(B)frag) (f:A->(B)frag) o
-    (g:C->(A)frag)) /\
-    ~((x:C) IN (k:C->bool)) /\
-    (FINITE:(C->bool)->bool) (k:C->bool)
-    ==> (frag_extend:(A->(B)frag)->(A)frag->(B)frag) (f:A->(B)frag)
-    ((frag_add:(A)frag->(A)frag->(A)frag) ((g:C->(A)frag) (x:C))
-    ((iterate:((A)frag->(A)frag->(A)frag)->(C->bool)->(C->(A)frag)->(A)frag)
-    (frag_add:(A)frag->(A)frag->(A)frag)
-    (k:C->bool)
-    (g:C->(A)frag))) =
-    (frag_add:(B)frag->(B)frag->(B)frag)
-    (((frag_extend:(A->(B)frag)->(A)frag->(B)frag) (f:A->(B)frag) o
-     (g:C->(A)frag))
-    (x:C))
-    ((iterate:((B)frag->(B)frag->(B)frag)->(C->bool)->(C->(B)frag)->(B)frag)
-    (frag_add:(B)frag->(B)frag->(B)frag)
-    (k:C->bool)
-    ((frag_extend:(A->(B)frag)->(A)frag->(B)frag) (f:A->(B)frag) o
-    (g:C->(A)frag)))) [3]
-      by SIMP_TAC [NEUTRAL_FRAG_ADD; FRAG_EXTEND_0; FRAG_EXTEND_ADD; o_THM];
-    (frag_extend:(A->(B)frag)->(A)frag->(B)frag) (f:A->(B)frag)
-    ((iterate:((A)frag->(A)frag->(A)frag)->(C->bool)->(C->(A)frag)->(A)frag)
-     (frag_add:(A)frag->(A)frag->(A)frag)
-     {}
-    (g:C->(A)frag)) =
-    (iterate:((B)frag->(B)frag->(B)frag)->(C->bool)->(C->(B)frag)->(B)frag)
-    (frag_add:(B)frag->(B)frag->(B)frag)
-    {}
-    ((frag_extend:(A->(B)frag)->(A)frag->(B)frag) (f:A->(B)frag) o
-     (g:C->(A)frag)) /\
-    (!(x:C) (k:C->bool).
-         (frag_extend:(A->(B)frag)->(A)frag->(B)frag) (f:A->(B)frag)
-         ((iterate:((A)frag->(A)frag->(A)frag)->(C->bool)->(C->(A)frag)->(A)frag)
-          (frag_add:(A)frag->(A)frag->(A)frag)
-          (k:C->bool)
-         (g:C->(A)frag)) =
-         (iterate:((B)frag->(B)frag->(B)frag)->(C->bool)->(C->(B)frag)->(B)frag)
-         (frag_add:(B)frag->(B)frag->(B)frag)
-         (k:C->bool)
-         ((frag_extend:(A->(B)frag)->(A)frag->(B)frag) (f:A->(B)frag) o
-          (g:C->(A)frag)) /\
-         ~((x:C) IN (k:C->bool)) /\
-         (FINITE:(C->bool)->bool) (k:C->bool)
-         ==> (frag_extend:(A->(B)frag)->(A)frag->(B)frag)
-             (f:A->(B)frag)
-             ((iterate:((A)frag->(A)frag->(A)frag)->(C->bool)->(C->(A)frag)->(A)frag)
-              (frag_add:(A)frag->(A)frag->(A)frag)
-              ((x:C) INSERT (k:C->bool))
-             (g:C->(A)frag)) =
-             (iterate:((B)frag->(B)frag->(B)frag)->(C->bool)->(C->(B)frag)->(B)frag)
-             (frag_add:(B)frag->(B)frag->(B)frag)
-             ((x:C) INSERT (k:C->bool))
-             ((frag_extend:(A->(B)frag)->(A)frag->(B)frag)
-              (f:A->(B)frag) o
-              (g:C->(A)frag))) [4]
-      by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [MATCH_MP ITERATE_CLAUSES MONOIDAL_FRAG_ADD]),3;
-    !(k:C->bool).
-        (FINITE:(C->bool)->bool) (k:C->bool)
-        ==> (frag_extend:(A->(B)frag)->(A)frag->(B)frag) (f:A->(B)frag)
-            ((iterate:((A)frag->(A)frag->(A)frag)->(C->bool)->(C->(A)frag)->(A)frag)
-             (frag_add:(A)frag->(A)frag->(A)frag)
-             (k:C->bool)
-            (g:C->(A)frag)) =
-            (iterate:((B)frag->(B)frag->(B)frag)->(C->bool)->(C->(B)frag)->(B)frag)
-            (frag_add:(B)frag->(B)frag->(B)frag)
-            (k:C->bool)
-            ((frag_extend:(A->(B)frag)->(A)frag->(B)frag)
-             (f:A->(B)frag) o
-             (g:C->(A)frag)) [5]
-      by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC FINITE_INDUCT_STRONG),4;
-  qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [IMP_CONJ]),5;
-qed by MIZ3_HOL_BRANCHES [] 1 (GEN_TAC),2;
+  let g be C->(A)frag;
+  frag_extend f (iterate frag_add {} g) =
+  iterate frag_add {} (frag_extend f o g) /\
+  (forall x k.
+       frag_extend f (iterate frag_add k g) =
+       iterate frag_add k (frag_extend f o g) /\
+       ~(x IN k) /\
+       FINITE k
+       ==> frag_extend f (iterate frag_add (x INSERT k) g) =
+           iterate frag_add (x INSERT k) (frag_extend f o g)) [sufficient] by SIMP_TAC [MATCH_MP ITERATE_CLAUSES MONOIDAL_FRAG_ADD; NEUTRAL_FRAG_ADD; FRAG_EXTEND_0; FRAG_EXTEND_ADD; o_THM];
+qed by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient;
 |miz}));;
 
 let FRAG_EXTEND_EQ = Miz3_inline.prove
  (`!(g:A->B frag) h c.
         (!f. f IN frag_support c ==> g f = h f)
         ==> frag_extend g c = frag_extend h c`,
-  ("@binding:Library/frag.ml:300:4:FRAG_EXTEND_EQ:0", {miz|!(g:A->(B)frag) (h:A->(B)frag) (c:(A)frag).
-    (!(f:A).
-         (f:A) IN (frag_support:(A)frag->A->bool) (c:(A)frag)
-         ==> (g:A->(B)frag) (f:A) = (h:A->(B)frag) (f:A))
-    ==> (frag_extend:(A->(B)frag)->(A)frag->(B)frag) (g:A->(B)frag)
-        (c:(A)frag) =
-        (frag_extend:(A->(B)frag)->(A)frag->(B)frag) (h:A->(B)frag)
-        (c:(A)frag) [1]
+  ("@binding:Library/frag.ml:300:4:FRAG_EXTEND_EQ:0", {miz|!(g:A->(B)frag) h c. ((forall f. f IN frag_support c ==> g f = h f)
+==> frag_extend g c = frag_extend h c)
 proof
   let g h be A->(B)frag;
   let c be (A)frag;
-  assume !(f:A).
-             (f:A) IN (frag_support:(A)frag->A->bool) (c:(A)frag)
-             ==> (g:A->(B)frag) (f:A) = (h:A->(B)frag) (f:A) [2];
-  !(x:A).
-      (x:A) IN (frag_support:(A)frag->A->bool) (c:(A)frag)
-      ==> (\(a:A).
-               (frag_cmul:int->(B)frag->(B)frag)
-               ((dest_frag:(A)frag->A->int) (c:(A)frag) (a:A))
-               ((g:A->(B)frag) (a:A)))
-          (x:A) =
-          (\(a:A).
-               (frag_cmul:int->(B)frag->(B)frag)
-               ((dest_frag:(A)frag->A->int) (c:(A)frag) (a:A))
-               ((h:A->(B)frag) (a:A)))
-          (x:A) [3]
-    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [])),2;
-  (iterate:((B)frag->(B)frag->(B)frag)->(A->bool)->(A->(B)frag)->(B)frag)
-  (frag_add:(B)frag->(B)frag->(B)frag)
-  ((frag_support:(A)frag->A->bool) (c:(A)frag))
-  (\(a:A).
-       (frag_cmul:int->(B)frag->(B)frag)
-       ((dest_frag:(A)frag->A->int) (c:(A)frag) (a:A))
-       ((g:A->(B)frag) (a:A))) =
-  (iterate:((B)frag->(B)frag->(B)frag)->(A->bool)->(A->(B)frag)->(B)frag)
-  (frag_add:(B)frag->(B)frag->(B)frag)
-  ((frag_support:(A)frag->A->bool) (c:(A)frag))
-  (\(a:A).
-       (frag_cmul:int->(B)frag->(B)frag)
-       ((dest_frag:(A)frag->A->int) (c:(A)frag) (a:A))
-       ((h:A->(B)frag) (a:A))) [4]
-    by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC (MATCH_MP ITERATE_EQ MONOIDAL_FRAG_ADD)),2,3;
-qed by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [frag_extend]),2,4;
+  assume forall f. f IN frag_support c ==> g f = h f [hyp];
+  forall x.
+      x IN frag_support c
+      ==> (\a. frag_cmul (dest_frag c a) (g a)) x =
+          (\a. frag_cmul (dest_frag c a) (h a)) x [sufficient2] by ASM_SIMP_TAC [], hyp;
+  iterate frag_add (frag_support c) (\a. frag_cmul (dest_frag c a) (g a)) =
+  iterate frag_add (frag_support c) (\a. frag_cmul (dest_frag c a) (h a)) [sufficient] by MATCH_MP_TAC (MATCH_MP ITERATE_EQ MONOIDAL_FRAG_ADD), sufficient2;
+qed by REWRITE_TAC [frag_extend], sufficient;
 |miz}));;
 
 let FRAG_EXTEND_EQ_0 = Miz3_inline.prove
  (`!(f:A->B frag) c.
         (!a. a IN frag_support c ==> f a = frag_0)
         ==> frag_extend f c = frag_0`,
-  ("@binding:Library/frag.ml:308:4:FRAG_EXTEND_EQ_0:0", {miz|!(f:A->(B)frag) (c:(A)frag).
-    (!(a:A).
-         (a:A) IN (frag_support:(A)frag->A->bool) (c:(A)frag)
-         ==> (f:A->(B)frag) (a:A) = (frag_0:(B)frag))
-    ==> (frag_extend:(A->(B)frag)->(A)frag->(B)frag) (f:A->(B)frag)
-        (c:(A)frag) =
-        (frag_0:(B)frag) [1]
+  ("@binding:Library/frag.ml:308:4:FRAG_EXTEND_EQ_0:0", {miz|!(f:A->(B)frag) c. ((forall a. a IN frag_support c ==> f a = frag_0)
+==> frag_extend f c = frag_0)
 proof
   let f be A->(B)frag;
   let c be (A)frag;
-  assume !(a:A).
-             (a:A) IN (frag_support:(A)frag->A->bool) (c:(A)frag)
-             ==> (f:A->(B)frag) (a:A) = (frag_0:(B)frag) [2];
-  !(x:A).
-      (x:A) IN (frag_support:(A)frag->A->bool) (c:(A)frag)
-      ==> (frag_cmul:int->(B)frag->(B)frag)
-          ((dest_frag:(A)frag->A->int) (c:(A)frag) (x:A))
-          (frag_0:(B)frag) =
-          (frag_0:(B)frag) [3]
+  assume forall a. a IN frag_support c ==> f a = frag_0 [hyp];
+  forall x.
+      x IN frag_support c
+      ==> frag_cmul (dest_frag c x) (frag_0 :(B)frag) = (frag_0 :(B)frag) [sufficient4]
   proof
     let x be A;
-    assume (x:A) IN (frag_support:(A)frag->A->bool) (c:(A)frag) [4];
-  qed by MIZ3_HOL_CONTEXT [""; ""] (CONV_TAC FRAG_MODULE),2,4;
-  !(x:A).
-      (x:A) IN (frag_support:(A)frag->A->bool) (c:(A)frag)
-      ==> (\(a:A).
-               (frag_cmul:int->(B)frag->(B)frag)
-               ((dest_frag:(A)frag->A->int) (c:(A)frag) (a:A))
-               ((f:A->(B)frag) (a:A)))
-          (x:A) =
-          (neutral:((B)frag->(B)frag->(B)frag)->(B)frag)
-          (frag_add:(B)frag->(B)frag->(B)frag) [5]
-    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""] 1 (ASM_SIMP_TAC [NEUTRAL_FRAG_ADD])),2,3;
-  (iterate:((B)frag->(B)frag->(B)frag)->(A->bool)->(A->(B)frag)->(B)frag)
-  (frag_add:(B)frag->(B)frag->(B)frag)
-  ((frag_support:(A)frag->A->bool) (c:(A)frag))
-  (\(a:A).
-       (frag_cmul:int->(B)frag->(B)frag)
-       ((dest_frag:(A)frag->A->int) (c:(A)frag) (a:A))
-       ((f:A->(B)frag) (a:A))) =
-  (neutral:((B)frag->(B)frag->(B)frag)->(B)frag)
-  (frag_add:(B)frag->(B)frag->(B)frag) [6]
-    by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC (MATCH_MP ITERATE_EQ_NEUTRAL MONOIDAL_FRAG_ADD)),2,5;
-  (iterate:((B)frag->(B)frag->(B)frag)->(A->bool)->(A->(B)frag)->(B)frag)
-  (frag_add:(B)frag->(B)frag->(B)frag)
-  ((frag_support:(A)frag->A->bool) (c:(A)frag))
-  (\(a:A).
-       (frag_cmul:int->(B)frag->(B)frag)
-       ((dest_frag:(A)frag->A->int) (c:(A)frag) (a:A))
-       ((f:A->(B)frag) (a:A))) =
-  (frag_0:(B)frag) [7]
-    by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [GSYM NEUTRAL_FRAG_ADD]),2,6;
-qed by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [frag_extend]),2,7;
+    assume x IN frag_support c [hyp2];
+  qed by CONV_TAC FRAG_MODULE, hyp, hyp2;
+  forall x.
+      x IN frag_support c
+      ==> (\a. frag_cmul (dest_frag c a) (f a)) x = neutral frag_add [sufficient3] by ASM_SIMP_TAC [NEUTRAL_FRAG_ADD], hyp, sufficient4;
+  iterate frag_add (frag_support c) (\a. frag_cmul (dest_frag c a) (f a)) =
+  neutral frag_add [sufficient2] by MATCH_MP_TAC (MATCH_MP ITERATE_EQ_NEUTRAL MONOIDAL_FRAG_ADD), sufficient3;
+  iterate frag_add (frag_support c) (\a. frag_cmul (dest_frag c a) (f a)) =
+  frag_0 [sufficient] by REWRITE_TAC [GSYM NEUTRAL_FRAG_ADD], sufficient2;
+qed by REWRITE_TAC [frag_extend], sufficient;
 |miz}));;
 
 let FRAG_SUPPORT_FRAG_EXTEND = Miz3_inline.prove
  (`!f:A->B frag c.
         frag_support(frag_extend f c) SUBSET
         UNIONS {frag_support(f a) | a IN frag_support c}`,
-  ("@binding:Library/frag.ml:318:4:FRAG_SUPPORT_FRAG_EXTEND:0", {miz|!(f:A->(B)frag) (c:(A)frag).
-    (frag_support:(B)frag->B->bool)
-    ((frag_extend:(A->(B)frag)->(A)frag->(B)frag) (f:A->(B)frag)
-    (c:(A)frag)) SUBSET
-    (UNIONS:((B->bool)->bool)->B->bool)
-    {(frag_support:(B)frag->B->bool) ((f:A->(B)frag) (a:A)) | (a:A) IN
-                                                              (frag_support:(A)frag->A->bool)
-                                                              (c:(A)frag)} [1]
+  ("@binding:Library/frag.ml:318:4:FRAG_SUPPORT_FRAG_EXTEND:0", {miz|!(f:A->(B)frag) c. (frag_support (frag_extend f c) SUBSET
+UNIONS {frag_support (f a) | a IN frag_support c})
 proof
-  !(c:(A)frag) (f:A->(B)frag).
-      (frag_support:(B)frag->B->bool)
-      ((frag_extend:(A->(B)frag)->(A)frag->(B)frag) (f:A->(B)frag)
-      (c:(A)frag)) SUBSET
-      (UNIONS:((B->bool)->bool)->B->bool)
-      {(frag_support:(B)frag->B->bool) ((f:A->(B)frag) (a:A)) | (a:A) IN
-                                                                (frag_support:(A)frag->A->bool)
-                                                                (c:(A)frag)} [2]
-  proof
-    let c be (A)frag;
-    let f be A->(B)frag;
-    !(x:A).
-    (x:A) IN (frag_support:(A)frag->A->bool) (c:(A)frag)
-    ==> (\(i:A).
-             (frag_support:(B)frag->B->bool)
-             ((frag_cmul:int->(B)frag->(B)frag)
-              ((dest_frag:(A)frag->A->int) (c:(A)frag) (i:A))
-             ((f:A->(B)frag) (i:A))))
-        (x:A) SUBSET
-        (\(a:A).
-             (frag_support:(B)frag->B->bool) ((f:A->(B)frag) (a:A)))
-        (x:A) [3]
-      by MIZ3_HOL_RAW (fun () -> (fun _ -> (REWRITE_TAC [FRAG_SUPPORT_CMUL])));
-    (UNIONS:((B->bool)->bool)->B->bool)
-    ((IMAGE:(A->B->bool)->(A->bool)->(B->bool)->bool)
-     (\(i:A).
-          (frag_support:(B)frag->B->bool)
-          ((frag_cmul:int->(B)frag->(B)frag)
-           ((dest_frag:(A)frag->A->int) (c:(A)frag) (i:A))
-          ((f:A->(B)frag) (i:A))))
-    ((frag_support:(A)frag->A->bool) (c:(A)frag))) SUBSET
-    (UNIONS:((B->bool)->bool)->B->bool)
-    ((IMAGE:(A->B->bool)->(A->bool)->(B->bool)->bool)
-     (\(a:A). (frag_support:(B)frag->B->bool) ((f:A->(B)frag) (a:A)))
-    ((frag_support:(A)frag->A->bool) (c:(A)frag))) [4]
-      by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC UNIONS_MONO_IMAGE),3;
-    (UNIONS:((B->bool)->bool)->B->bool)
-    {(frag_support:(B)frag->B->bool)
-     ((\(a:A).
-           (frag_cmul:int->(B)frag->(B)frag)
-           ((dest_frag:(A)frag->A->int) (c:(A)frag) (a:A))
-           ((f:A->(B)frag) (a:A)))
-     (i:A)) | (i:A) | (i:A) IN
-                      (frag_support:(A)frag->A->bool) (c:(A)frag)} SUBSET
-    (UNIONS:((B->bool)->bool)->B->bool)
-    {(frag_support:(B)frag->B->bool) ((f:A->(B)frag) (a:A)) | (a:A) IN
-                                                              (frag_support:(A)frag->A->bool)
-                                                              (c:(A)frag)} [5]
-      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [SIMPLE_IMAGE])),4;
-    (frag_support:(B)frag->B->bool)
-    ((iterate:((B)frag->(B)frag->(B)frag)->(A->bool)->(A->(B)frag)->(B)frag)
-     (frag_add:(B)frag->(B)frag->(B)frag)
-     ((frag_support:(A)frag->A->bool) (c:(A)frag))
-    (\(a:A).
-         (frag_cmul:int->(B)frag->(B)frag)
-         ((dest_frag:(A)frag->A->int) (c:(A)frag) (a:A))
-         ((f:A->(B)frag) (a:A)))) SUBSET
-    (UNIONS:((B->bool)->bool)->B->bool)
-    {(frag_support:(B)frag->B->bool)
-     ((\(a:A).
-           (frag_cmul:int->(B)frag->(B)frag)
-           ((dest_frag:(A)frag->A->int) (c:(A)frag) (a:A))
-           ((f:A->(B)frag) (a:A)))
-     (i:A)) | (i:A) | (i:A) IN
-                      (frag_support:(A)frag->A->bool) (c:(A)frag)}
-    ==> (frag_support:(B)frag->B->bool)
-        ((iterate:((B)frag->(B)frag->(B)frag)->(A->bool)->(A->(B)frag)->(B)frag)
-         (frag_add:(B)frag->(B)frag->(B)frag)
-         ((frag_support:(A)frag->A->bool) (c:(A)frag))
-        (\(a:A).
-             (frag_cmul:int->(B)frag->(B)frag)
-             ((dest_frag:(A)frag->A->int) (c:(A)frag) (a:A))
-             ((f:A->(B)frag) (a:A)))) SUBSET
-        (UNIONS:((B->bool)->bool)->B->bool)
-        {(frag_support:(B)frag->B->bool) ((f:A->(B)frag) (a:A)) | (a:A) IN
-                                                                  (frag_support:(A)frag->A->bool)
-                                                                  (c:(A)frag)} [6]
-      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ_ALT] SUBSET_TRANS))),5;
-    (frag_support:(B)frag->B->bool)
-    ((iterate:((B)frag->(B)frag->(B)frag)->(A->bool)->(A->(B)frag)->(B)frag)
-     (frag_add:(B)frag->(B)frag->(B)frag)
-     ((frag_support:(A)frag->A->bool) (c:(A)frag))
-    (\(a:A).
-         (frag_cmul:int->(B)frag->(B)frag)
-         ((dest_frag:(A)frag->A->int) (c:(A)frag) (a:A))
-         ((f:A->(B)frag) (a:A)))) SUBSET
-    (UNIONS:((B->bool)->bool)->B->bool)
-    {(frag_support:(B)frag->B->bool) ((f:A->(B)frag) (a:A)) | (a:A) IN
-                                                              (frag_support:(A)frag->A->bool)
-                                                              (c:(A)frag)} [7]
-      by MIZ3_HOL_BRANCHES [] 1 (W ((o) ((o) ((o) MP_TAC (PART_MATCH lhand FRAG_SUPPORT_SUM)) lhand) snd)),6;
-  qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [frag_extend]),7;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+  let f be A->(B)frag;
+  let c be (A)frag;
+  forall x.
+      x IN frag_support c
+      ==> (\i. frag_support (frag_cmul (dest_frag c i) (f i))) x SUBSET
+          (\a. frag_support (f a)) x [sufficient5] by REWRITE_TAC [FRAG_SUPPORT_CMUL];
+  UNIONS
+  (IMAGE (\i. frag_support (frag_cmul (dest_frag c i) (f i)))
+  (frag_support c)) SUBSET
+  UNIONS (IMAGE (\a. frag_support (f a)) (frag_support c)) [sufficient4] by MATCH_MP_TAC UNIONS_MONO_IMAGE, sufficient5;
+  UNIONS
+  {frag_support ((\a. frag_cmul (dest_frag c a) (f a)) i) | i | i IN
+                                                                frag_support
+                                                                c} SUBSET
+  UNIONS {frag_support (f a) | a IN frag_support c} [sufficient3] by REWRITE_TAC [SIMPLE_IMAGE], sufficient4;
+  frag_support
+  (iterate frag_add (frag_support c)
+  (\a. frag_cmul (dest_frag c a) (f a))) SUBSET
+  UNIONS
+  {frag_support ((\a. frag_cmul (dest_frag c a) (f a)) i) | i | i IN
+                                                                frag_support
+                                                                c}
+  ==> frag_support
+      (iterate frag_add (frag_support c)
+      (\a. frag_cmul (dest_frag c a) (f a))) SUBSET
+      UNIONS {frag_support (f a) | a IN frag_support c} [sufficient2] by MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ_ALT] SUBSET_TRANS), sufficient3;
+  frag_support
+  (iterate frag_add (frag_support c)
+  (\a. frag_cmul (dest_frag c a) (f a))) SUBSET
+  UNIONS {frag_support (f a) | a IN frag_support c} [sufficient] by W ((o) ((o) ((o) MP_TAC (PART_MATCH lhand FRAG_SUPPORT_SUM)) lhand) snd), sufficient2;
+qed by REWRITE_TAC [frag_extend], sufficient;
 |miz}));;
 
 let FRAG_EXPANSION = Miz3_inline.prove
  (`!x:A frag. x = frag_extend frag_of x`,
-  ("@binding:Library/frag.ml:328:4:FRAG_EXPANSION:0", {miz|!(x:(A)frag).
-    (x:(A)frag) =
-    (frag_extend:(A->(A)frag)->(A)frag->(A)frag) (frag_of:A->(A)frag)
-    (x:(A)frag) [1]
+  ("@binding:Library/frag.ml:328:4:FRAG_EXPANSION:0", {miz|(!(x :(A)frag). x = frag_extend frag_of x) [1]
 proof
   let x be (A)frag;
-  !(b:A).
-      (dest_frag:(A)frag->A->int) (x:(A)frag) (b:A) =
-      (dest_frag:(A)frag->A->int)
-      ((iterate:((A)frag->(A)frag->(A)frag)->(A->bool)->(A->(A)frag)->(A)frag)
-       (frag_add:(A)frag->(A)frag->(A)frag)
-       ((frag_support:(A)frag->A->bool) (x:(A)frag))
-      (\(a:A).
-           (frag_cmul:int->(A)frag->(A)frag)
-           ((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A))
-           ((frag_of:A->(A)frag) (a:A))))
-      (b:A) [2]
+  !b.
+      dest_frag x b =
+      dest_frag
+      (iterate frag_add (frag_support x)
+      (\a. frag_cmul (dest_frag x a) (frag_of a)))
+      b [2]
   proof
     let b be A;
-    !(a:A) (k:A->bool).
-        (dest_frag:(A)frag->A->int)
-        ((iterate:((A)frag->(A)frag->(A)frag)->(A->bool)->(A->(A)frag)->(A)frag)
-         (frag_add:(A)frag->(A)frag->(A)frag)
-         (k:A->bool)
-        (\(a:A).
-             (frag_cmul:int->(A)frag->(A)frag)
-             ((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A))
-             ((frag_of:A->(A)frag) (a:A))))
-        (b:A) =
-        (if (b:A) IN (k:A->bool)
-         then (dest_frag:(A)frag->A->int) (x:(A)frag) (b:A)
-         else (int_of_num:num->int)0) /\
-        ~((a:A) IN (k:A->bool)) /\
-        (FINITE:(A->bool)->bool) (k:A->bool)
-        ==> (int_add:int->int->int)
-            ((int_mul:int->int->int)
-             ((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A))
-            (if (b:A) = (a:A)
-             then (int_of_num:num->int)1
-             else (int_of_num:num->int)0))
-            (if (b:A) IN (k:A->bool)
-             then (dest_frag:(A)frag->A->int) (x:(A)frag) (b:A)
-             else (int_of_num:num->int)0) =
-            (if (b:A) IN (a:A) INSERT (k:A->bool)
-             then (dest_frag:(A)frag->A->int) (x:(A)frag) (b:A)
-             else (int_of_num:num->int)0) [3]
+    !a k.
+    dest_frag
+    (iterate frag_add k (\a. frag_cmul (dest_frag x a) (frag_of a)))
+    b =
+    (if b IN k then dest_frag x b else (int_of_num 0)) /\
+    ~(a IN k) /\
+    FINITE k
+    ==> int_add
+    (int_mul (dest_frag x a)
+    (if b = a then (int_of_num 1) else (int_of_num 0)))
+    (if b IN k then dest_frag x b else (int_of_num 0)) =
+    (if b IN a INSERT k then dest_frag x b else (int_of_num 0)) [3]
     proof
       let a be A;
       let k be A->bool;
-      (b:A) = (a:A)
-      ==> (dest_frag:(A)frag->A->int)
-          ((iterate:((A)frag->(A)frag->(A)frag)->(A->bool)->(A->(A)frag)->(A)frag)
-           (frag_add:(A)frag->(A)frag->(A)frag)
-           (k:A->bool)
-          (\(a:A).
-               (frag_cmul:int->(A)frag->(A)frag)
-               ((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A))
-               ((frag_of:A->(A)frag) (a:A))))
-          (b:A) =
-          (if (b:A) IN (k:A->bool)
-           then (dest_frag:(A)frag->A->int) (x:(A)frag) (b:A)
-           else (int_of_num:num->int)0) /\
-          ~((a:A) IN (k:A->bool)) /\
-          (FINITE:(A->bool)->bool) (k:A->bool)
-      ==> (int_add:int->int->int)
-          ((int_mul:int->int->int)
-           ((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A))
-          (if (b:A) = (a:A)
-           then (int_of_num:num->int)1
-           else (int_of_num:num->int)0))
-          (if (b:A) IN (k:A->bool)
-           then (dest_frag:(A)frag->A->int) (x:(A)frag) (b:A)
-           else (int_of_num:num->int)0) =
-          (if (b:A) IN (a:A) INSERT (k:A->bool)
-           then (dest_frag:(A)frag->A->int) (x:(A)frag) (b:A)
-           else (int_of_num:num->int)0) [4]
+      b = a
+      ==> dest_frag
+          (iterate frag_add k
+          (\a. frag_cmul (dest_frag x a) (frag_of a)))
+          b =
+          (if b IN k then dest_frag x b else (int_of_num 0)) /\
+          ~(a IN k) /\
+          FINITE k
+      ==> int_add
+          (int_mul (dest_frag x a)
+          (if b = a then (int_of_num 1) else (int_of_num 0)))
+          (if b IN k then dest_frag x b else (int_of_num 0)) =
+          (if b IN a INSERT k then dest_frag x b else (int_of_num 0)) [4]
       proof
-        assume (b:A) = (a:A) [5];
-        (dest_frag:(A)frag->A->int)
-        ((iterate:((A)frag->(A)frag->(A)frag)->(A->bool)->(A->(A)frag)->(A)frag)
-         (frag_add:(A)frag->(A)frag->(A)frag)
-         (k:A->bool)
-        (\(a:A).
-             (frag_cmul:int->(A)frag->(A)frag)
-             ((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A))
-             ((frag_of:A->(A)frag) (a:A))))
-        (a:A) =
-        (if (a:A) IN (k:A->bool)
-         then (dest_frag:(A)frag->A->int) (x:(A)frag) (a:A)
-         else (int_of_num:num->int)0) /\
-        ~((a:A) IN (k:A->bool)) /\
-        (FINITE:(A->bool)->bool) (k:A->bool)
-        ==> (int_add:int->int->int)
-            ((int_mul:int->int->int)
-             ((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A))
-            ((int_of_num:num->int)1))
-            ((int_of_num:num->int)0) =
-            (dest_frag:(A)frag->A->int) (x:(A)frag) (a:A) [6]
-          by MIZ3_HOL_CONTEXT [""] (INT_ARITH_TAC),5;
+        assume b = a [5];
+        dest_frag
+        (iterate frag_add k
+        (\a. frag_cmul (dest_frag x a) (frag_of a)))
+        a =
+        (if a IN k then dest_frag x a else (int_of_num 0)) /\
+        ~(a IN k) /\
+        FINITE k
+        ==> int_add (int_mul (dest_frag x a) (int_of_num 1))
+            (int_of_num 0) =
+            dest_frag x a [6] by MIZ3_HOL_CONTEXT [""] (INT_ARITH_TAC),5;
       qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_SIMP_TAC [IN_INSERT]),5,6;
-      ~((b:A) = (a:A))
-      ==> (dest_frag:(A)frag->A->int)
-          ((iterate:((A)frag->(A)frag->(A)frag)->(A->bool)->(A->(A)frag)->(A)frag)
-           (frag_add:(A)frag->(A)frag->(A)frag)
-           (k:A->bool)
-          (\(a:A).
-               (frag_cmul:int->(A)frag->(A)frag)
-               ((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A))
-               ((frag_of:A->(A)frag) (a:A))))
-          (b:A) =
-          (if (b:A) IN (k:A->bool)
-           then (dest_frag:(A)frag->A->int) (x:(A)frag) (b:A)
-           else (int_of_num:num->int)0) /\
-          ~((a:A) IN (k:A->bool)) /\
-          (FINITE:(A->bool)->bool) (k:A->bool)
-      ==> (int_add:int->int->int)
-          ((int_mul:int->int->int)
-           ((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A))
-          (if (b:A) = (a:A)
-           then (int_of_num:num->int)1
-           else (int_of_num:num->int)0))
-          (if (b:A) IN (k:A->bool)
-           then (dest_frag:(A)frag->A->int) (x:(A)frag) (b:A)
-           else (int_of_num:num->int)0) =
-          (if (b:A) IN (a:A) INSERT (k:A->bool)
-           then (dest_frag:(A)frag->A->int) (x:(A)frag) (b:A)
-           else (int_of_num:num->int)0) [7]
+      ~(b = a)
+      ==> dest_frag
+          (iterate frag_add k
+          (\a. frag_cmul (dest_frag x a) (frag_of a)))
+          b =
+          (if b IN k then dest_frag x b else (int_of_num 0)) /\
+          ~(a IN k) /\
+          FINITE k
+      ==> int_add
+          (int_mul (dest_frag x a)
+          (if b = a then (int_of_num 1) else (int_of_num 0)))
+          (if b IN k then dest_frag x b else (int_of_num 0)) =
+          (if b IN a INSERT k then dest_frag x b else (int_of_num 0)) [7]
       proof
-        assume ~((b:A) = (a:A)) [8];
-        (dest_frag:(A)frag->A->int)
-        ((iterate:((A)frag->(A)frag->(A)frag)->(A->bool)->(A->(A)frag)->(A)frag)
-         (frag_add:(A)frag->(A)frag->(A)frag)
-         (k:A->bool)
-        (\(a:A).
-             (frag_cmul:int->(A)frag->(A)frag)
-             ((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A))
-             ((frag_of:A->(A)frag) (a:A))))
-        (b:A) =
-        (if (b:A) IN (k:A->bool)
-         then (dest_frag:(A)frag->A->int) (x:(A)frag) (b:A)
-         else (int_of_num:num->int)0) /\
-        ~((a:A) IN (k:A->bool)) /\
-        (FINITE:(A->bool)->bool) (k:A->bool)
-        ==> (int_add:int->int->int)
-            ((int_mul:int->int->int)
-             ((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A))
-            ((int_of_num:num->int)0))
-            (if (b:A) IN (k:A->bool)
-             then (dest_frag:(A)frag->A->int) (x:(A)frag) (b:A)
-             else (int_of_num:num->int)0) =
-            (if (b:A) IN (k:A->bool)
-             then (dest_frag:(A)frag->A->int) (x:(A)frag) (b:A)
-             else (int_of_num:num->int)0) [9]
+        assume ~(b = a) [8];
+        dest_frag
+        (iterate frag_add k
+        (\a. frag_cmul (dest_frag x a) (frag_of a)))
+        b =
+        (if b IN k then dest_frag x b else (int_of_num 0)) /\
+        ~(a IN k) /\
+        FINITE k
+        ==> int_add (int_mul (dest_frag x a) (int_of_num 0))
+            (if b IN k then dest_frag x b else (int_of_num 0)) =
+            (if b IN k then dest_frag x b else (int_of_num 0)) [9]
           by MIZ3_HOL_CONTEXT [""] (INT_ARITH_TAC),8;
       qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_SIMP_TAC [IN_INSERT]),8,9;
     qed
       by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "b:A = a")),4,7;
-    !(x':A) (k:A->bool).
-        (dest_frag:(A)frag->A->int)
-        ((iterate:((A)frag->(A)frag->(A)frag)->(A->bool)->(A->(A)frag)->(A)frag)
-         (frag_add:(A)frag->(A)frag->(A)frag)
-         (k:A->bool)
-        (\(a:A).
-             (frag_cmul:int->(A)frag->(A)frag)
-             ((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A))
-             ((frag_of:A->(A)frag) (a:A))))
-        (b:A) =
-        (if (b:A) IN (k:A->bool)
-         then (dest_frag:(A)frag->A->int) (x:(A)frag) (b:A)
-         else (int_of_num:num->int)0) /\
-        ~((x':A) IN (k:A->bool)) /\
-        (FINITE:(A->bool)->bool) (k:A->bool)
-        ==> (int_add:int->int->int)
-            ((int_mul:int->int->int)
-             ((dest_frag:(A)frag->A->int) (x:(A)frag) (x':A))
-            (if (b:A) = (x':A)
-             then (int_of_num:num->int)1
-             else (int_of_num:num->int)0))
-            (if (b:A) IN (k:A->bool)
-             then (dest_frag:(A)frag->A->int) (x:(A)frag) (b:A)
-             else (int_of_num:num->int)0) =
-            (if (b:A) IN (x':A) INSERT (k:A->bool)
-             then (dest_frag:(A)frag->A->int) (x:(A)frag) (b:A)
-             else (int_of_num:num->int)0) [10]
+    !x' k.
+    dest_frag
+    (iterate frag_add k (\a. frag_cmul (dest_frag x a) (frag_of a)))
+    b =
+    (if b IN k then dest_frag x b else (int_of_num 0)) /\
+    ~(x' IN k) /\
+    FINITE k
+    ==> int_add
+    (int_mul (dest_frag x x')
+    (if b = x' then (int_of_num 1) else (int_of_num 0)))
+    (if b IN k then dest_frag x b else (int_of_num 0)) =
+    (if b IN x' INSERT k then dest_frag x b else (int_of_num 0)) [10]
       by MIZ3_HOL_BRANCHES [] 1 (MAP_EVERY X_GEN_TAC [parse_term "a:A"; parse_term "k:A->bool"]),3;
-    !(x':A) (k:A->bool).
-        (dest_frag:(A)frag->A->int)
-        ((iterate:((A)frag->(A)frag->(A)frag)->(A->bool)->(A->(A)frag)->(A)frag)
-         (frag_add:(A)frag->(A)frag->(A)frag)
-         (k:A->bool)
-        (\(a:A).
-             (frag_cmul:int->(A)frag->(A)frag)
-             ((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A))
-             ((frag_of:A->(A)frag) (a:A))))
-        (b:A) =
-        (if (b:A) IN (k:A->bool)
-         then (dest_frag:(A)frag->A->int) (x:(A)frag) (b:A)
-         else (int_of_num:num->int)0) /\
-        ~((x':A) IN (k:A->bool)) /\
-        (FINITE:(A->bool)->bool) (k:A->bool)
-        ==> (dest_frag:(A)frag->A->int)
-            ((frag_add:(A)frag->(A)frag->(A)frag)
-             ((frag_cmul:int->(A)frag->(A)frag)
-              ((dest_frag:(A)frag->A->int) (x:(A)frag) (x':A))
-             ((frag_of:A->(A)frag) (x':A)))
-            ((iterate:((A)frag->(A)frag->(A)frag)->(A->bool)->(A->(A)frag)->(A)frag)
-             (frag_add:(A)frag->(A)frag->(A)frag)
-             (k:A->bool)
-            (\(a:A).
-                 (frag_cmul:int->(A)frag->(A)frag)
-                 ((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A))
-                 ((frag_of:A->(A)frag) (a:A)))))
-            (b:A) =
-            (if (b:A) IN (x':A) INSERT (k:A->bool)
-             then (dest_frag:(A)frag->A->int) (x:(A)frag) (b:A)
-             else (int_of_num:num->int)0) [11]
+    !x' k.
+    dest_frag
+    (iterate frag_add k (\a. frag_cmul (dest_frag x a) (frag_of a)))
+    b =
+    (if b IN k then dest_frag x b else (int_of_num 0)) /\
+    ~(x' IN k) /\
+    FINITE k
+    ==> dest_frag
+    (frag_add (frag_cmul (dest_frag x x') (frag_of x'))
+    (iterate frag_add k (\a. frag_cmul (dest_frag x a) (frag_of a))))
+    b =
+    (if b IN x' INSERT k then dest_frag x b else (int_of_num 0)) [11]
       by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [DEST_FRAG_ADD; DEST_FRAG_CMUL; DEST_FRAG_OF]),10;
-    (dest_frag:(A)frag->A->int)
-    ((neutral:((A)frag->(A)frag->(A)frag)->(A)frag)
-    (frag_add:(A)frag->(A)frag->(A)frag))
-    (b:A) =
-    (if (b:A) IN {}
-     then (dest_frag:(A)frag->A->int) (x:(A)frag) (b:A)
-     else (int_of_num:num->int)0) /\
-    (!(x':A) (k:A->bool).
-         (dest_frag:(A)frag->A->int)
-         ((iterate:((A)frag->(A)frag->(A)frag)->(A->bool)->(A->(A)frag)->(A)frag)
-          (frag_add:(A)frag->(A)frag->(A)frag)
-          (k:A->bool)
-         (\(a:A).
-              (frag_cmul:int->(A)frag->(A)frag)
-              ((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A))
-              ((frag_of:A->(A)frag) (a:A))))
-         (b:A) =
-         (if (b:A) IN (k:A->bool)
-          then (dest_frag:(A)frag->A->int) (x:(A)frag) (b:A)
-          else (int_of_num:num->int)0) /\
-         ~((x':A) IN (k:A->bool)) /\
-         (FINITE:(A->bool)->bool) (k:A->bool)
-         ==> (dest_frag:(A)frag->A->int)
-             ((frag_add:(A)frag->(A)frag->(A)frag)
-              ((frag_cmul:int->(A)frag->(A)frag)
-               ((dest_frag:(A)frag->A->int) (x:(A)frag) (x':A))
-              ((frag_of:A->(A)frag) (x':A)))
-             ((iterate:((A)frag->(A)frag->(A)frag)->(A->bool)->(A->(A)frag)->(A)frag)
-              (frag_add:(A)frag->(A)frag->(A)frag)
-              (k:A->bool)
-             (\(a:A).
-                  (frag_cmul:int->(A)frag->(A)frag)
-                  ((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A))
-                  ((frag_of:A->(A)frag) (a:A)))))
-             (b:A) =
-             (if (b:A) IN (x':A) INSERT (k:A->bool)
-              then (dest_frag:(A)frag->A->int) (x:(A)frag) (b:A)
-              else (int_of_num:num->int)0)) [12]
+    dest_frag (neutral frag_add) b =
+    (if b IN {} then dest_frag x b else (int_of_num 0)) /\
+    (!x' k.
+    dest_frag
+    (iterate frag_add k (\a. frag_cmul (dest_frag x a) (frag_of a)))
+    b =
+    (if b IN k then dest_frag x b else (int_of_num 0)) /\
+    ~(x' IN k) /\
+    FINITE k
+    ==> dest_frag
+    (frag_add (frag_cmul (dest_frag x x') (frag_of x'))
+    (iterate frag_add k (\a. frag_cmul (dest_frag x a) (frag_of a))))
+    b =
+    (if b IN x' INSERT k then dest_frag x b else (int_of_num 0))) [12]
       by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [NOT_IN_EMPTY; NEUTRAL_FRAG_ADD; DEST_FRAG_0]),11;
-    (dest_frag:(A)frag->A->int)
-    ((iterate:((A)frag->(A)frag->(A)frag)->(A->bool)->(A->(A)frag)->(A)frag)
-     (frag_add:(A)frag->(A)frag->(A)frag)
-     {}
-    (\(a:A).
-         (frag_cmul:int->(A)frag->(A)frag)
-         ((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A))
-         ((frag_of:A->(A)frag) (a:A))))
-    (b:A) =
-    (if (b:A) IN {}
-     then (dest_frag:(A)frag->A->int) (x:(A)frag) (b:A)
-     else (int_of_num:num->int)0) /\
-    (!(x':A) (k:A->bool).
-         (dest_frag:(A)frag->A->int)
-         ((iterate:((A)frag->(A)frag->(A)frag)->(A->bool)->(A->(A)frag)->(A)frag)
-          (frag_add:(A)frag->(A)frag->(A)frag)
-          (k:A->bool)
-         (\(a:A).
-              (frag_cmul:int->(A)frag->(A)frag)
-              ((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A))
-              ((frag_of:A->(A)frag) (a:A))))
-         (b:A) =
-         (if (b:A) IN (k:A->bool)
-          then (dest_frag:(A)frag->A->int) (x:(A)frag) (b:A)
-          else (int_of_num:num->int)0) /\
-         ~((x':A) IN (k:A->bool)) /\
-         (FINITE:(A->bool)->bool) (k:A->bool)
-         ==> (dest_frag:(A)frag->A->int)
-             ((iterate:((A)frag->(A)frag->(A)frag)->(A->bool)->(A->(A)frag)->(A)frag)
-              (frag_add:(A)frag->(A)frag->(A)frag)
-              ((x':A) INSERT (k:A->bool))
-             (\(a:A).
-                  (frag_cmul:int->(A)frag->(A)frag)
-                  ((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A))
-                  ((frag_of:A->(A)frag) (a:A))))
-             (b:A) =
-             (if (b:A) IN (x':A) INSERT (k:A->bool)
-              then (dest_frag:(A)frag->A->int) (x:(A)frag) (b:A)
-              else (int_of_num:num->int)0)) [13]
+    dest_frag (iterate frag_add {} (\a. frag_cmul (dest_frag x a) (frag_of a))) b =
+    (if b IN {} then dest_frag x b else (int_of_num 0)) /\
+    (!x' k.
+    dest_frag
+    (iterate frag_add k (\a. frag_cmul (dest_frag x a) (frag_of a)))
+    b =
+    (if b IN k then dest_frag x b else (int_of_num 0)) /\
+    ~(x' IN k) /\
+    FINITE k
+    ==> dest_frag
+    (iterate frag_add (x' INSERT k)
+    (\a. frag_cmul (dest_frag x a) (frag_of a)))
+    b =
+    (if b IN x' INSERT k then dest_frag x b else (int_of_num 0))) [13]
       by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [MATCH_MP ITERATE_CLAUSES MONOIDAL_FRAG_ADD]),12;
-    !(k:A->bool).
-        (FINITE:(A->bool)->bool) (k:A->bool)
-        ==> (dest_frag:(A)frag->A->int)
-            ((iterate:((A)frag->(A)frag->(A)frag)->(A->bool)->(A->(A)frag)->(A)frag)
-             (frag_add:(A)frag->(A)frag->(A)frag)
-             (k:A->bool)
-            (\(a:A).
-                 (frag_cmul:int->(A)frag->(A)frag)
-                 ((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A))
-                 ((frag_of:A->(A)frag) (a:A))))
-            (b:A) =
-            (if (b:A) IN (k:A->bool)
-             then (dest_frag:(A)frag->A->int) (x:(A)frag) (b:A)
-             else (int_of_num:num->int)0) [14]
+    !k.
+    FINITE k
+    ==> dest_frag
+    (iterate frag_add k (\a. frag_cmul (dest_frag x a) (frag_of a)))
+    b =
+    (if b IN k then dest_frag x b else (int_of_num 0)) [14]
       by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC FINITE_INDUCT_STRONG),13;
-    (dest_frag:(A)frag->A->int) (x:(A)frag) (b:A) =
-    (if ~((dest_frag:(A)frag->A->int) (x:(A)frag) (b:A) =
-          (int_of_num:num->int)0)
-     then (dest_frag:(A)frag->A->int) (x:(A)frag) (b:A)
-     else (int_of_num:num->int)0) [15] from MESON_TAC [];
-    (dest_frag:(A)frag->A->int) (x:(A)frag) (b:A) =
-    (if (b:A) IN (frag_support:(A)frag->A->bool) (x:(A)frag)
-     then (dest_frag:(A)frag->A->int) (x:(A)frag) (b:A)
-     else (int_of_num:num->int)0) [16]
+    dest_frag x b =
+    (if ~(dest_frag x b = (int_of_num 0)) then dest_frag x b else (int_of_num 0)) [15]
+      from MESON_TAC [];
+    dest_frag x b =
+    (if b IN frag_support x then dest_frag x b else (int_of_num 0)) [16]
       by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [frag_support; IN_ELIM_THM]),15;
   qed by MIZ3_HOL_BRANCHES [] 2 (SUBGOAL_THEN
   (parse_term
      "!k. FINITE k\n        ==> dest_frag(iterate frag_add k\n                        (\\a:A. frag_cmul (dest_frag x a) (frag_of a))) b =\n            if b IN k then dest_frag x b else &0")
   (fun th -> SIMP_TAC [th; FINITE_FRAG_SUPPORT])),14,16;
-  !(x':A).
-      (dest_frag:(A)frag->A->int) (x:(A)frag) (x':A) =
-      (dest_frag:(A)frag->A->int)
-      ((iterate:((A)frag->(A)frag->(A)frag)->(A->bool)->(A->(A)frag)->(A)frag)
-       (frag_add:(A)frag->(A)frag->(A)frag)
-       ((frag_support:(A)frag->A->bool) (x:(A)frag))
-      (\(a:A).
-           (frag_cmul:int->(A)frag->(A)frag)
-           ((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A))
-           ((frag_of:A->(A)frag) (a:A))))
-      (x':A) [17]
-    by MIZ3_HOL_BRANCHES [] 1 (X_GEN_TAC (parse_term "b:A")),2;
-  (dest_frag:(A)frag->A->int) (x:(A)frag) =
-  (dest_frag:(A)frag->A->int)
-  ((iterate:((A)frag->(A)frag->(A)frag)->(A->bool)->(A->(A)frag)->(A)frag)
-   (frag_add:(A)frag->(A)frag->(A)frag)
-   ((frag_support:(A)frag->A->bool) (x:(A)frag))
-  (\(a:A).
-       (frag_cmul:int->(A)frag->(A)frag)
-       ((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A))
-       ((frag_of:A->(A)frag) (a:A)))) [18]
+  !x'.
+      dest_frag x x' =
+      dest_frag
+      (iterate frag_add (frag_support x)
+      (\a. frag_cmul (dest_frag x a) (frag_of a)))
+      x' [17] by MIZ3_HOL_BRANCHES [] 1 (X_GEN_TAC (parse_term "b:A")),2;
+  dest_frag x =
+  dest_frag
+  (iterate frag_add (frag_support x)
+  (\a. frag_cmul (dest_frag x a) (frag_of a))) [18]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [o_THM; FUN_EQ_THM; I_THM]),17;
-  (x:(A)frag) =
-  (iterate:((A)frag->(A)frag->(A)frag)->(A->bool)->(A->(A)frag)->(A)frag)
-  (frag_add:(A)frag->(A)frag->(A)frag)
-  ((frag_support:(A)frag->A->bool) (x:(A)frag))
-  (\(a:A).
-       (frag_cmul:int->(A)frag->(A)frag)
-       ((dest_frag:(A)frag->A->int) (x:(A)frag) (a:A))
-       ((frag_of:A->(A)frag) (a:A))) [19]
+  x =
+  iterate frag_add (frag_support x)
+  (\a. frag_cmul (dest_frag x a) (frag_of a)) [19]
     by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC
   (MESON [frag_tybij] (parse_term "dest_frag x = dest_frag y ==> x = y"))),18;
 qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [frag_extend]),19;
@@ -3071,184 +1063,55 @@ let FRAG_CLOSURE_SUB_CMUL = Miz3_inline.prove
         P frag_0 /\
         (!c1 c2. P c1 /\ P c2 ==> P(frag_sub c1 c2))
         ==> !a c. P c ==> P(frag_cmul a c)`,
-  ("@binding:Library/frag.ml:348:4:FRAG_CLOSURE_SUB_CMUL:0", {miz|!(P:(A)frag->bool).
-    (P:(A)frag->bool) (frag_0:(A)frag) /\
-    (!(c1:(A)frag) (c2:(A)frag).
-         (P:(A)frag->bool) (c1:(A)frag) /\
-         (P:(A)frag->bool) (c2:(A)frag)
-         ==> (P:(A)frag->bool)
-             ((frag_sub:(A)frag->(A)frag->(A)frag) (c1:(A)frag)
-             (c2:(A)frag)))
-    ==> (!(a:int) (c:(A)frag).
-             (P:(A)frag->bool) (c:(A)frag)
-             ==> (P:(A)frag->bool)
-                 ((frag_cmul:int->(A)frag->(A)frag) (a:int)
-                 (c:(A)frag))) [1]
+  ("@binding:Library/frag.ml:348:4:FRAG_CLOSURE_SUB_CMUL:0", {miz|!(P:(A)frag->bool). (P frag_0 /\ (forall c1 c2. P c1 /\ P c2 ==> P (frag_sub c1 c2))
+==> (forall a c. P c ==> P (frag_cmul a c)))
 proof
   let P be (A)frag->bool;
-  (!(c1:(A)frag) (c2:(A)frag).
-       (P:(A)frag->bool) (c1:(A)frag) /\ (P:(A)frag->bool) (c2:(A)frag)
-       ==> (P:(A)frag->bool)
-           ((frag_sub:(A)frag->(A)frag->(A)frag) (c1:(A)frag)
-           (c2:(A)frag)))
-  ==> (P:(A)frag->bool) (frag_0:(A)frag)
-  ==> (!(a:int) (c:(A)frag).
-           (P:(A)frag->bool) (c:(A)frag)
-           ==> (P:(A)frag->bool)
-               ((frag_cmul:int->(A)frag->(A)frag) (a:int) (c:(A)frag))) [2]
+  assume P frag_0 /\ (forall c1 c2. P c1 /\ P c2 ==> P (frag_sub c1 c2)) [hyp];
+  forall c. P c ==> (forall a. P (frag_cmul a c)) [sufficient2]
   proof
-    assume !(c1:(A)frag) (c2:(A)frag).
-               (P:(A)frag->bool) (c1:(A)frag) /\
-               (P:(A)frag->bool) (c2:(A)frag)
-               ==> (P:(A)frag->bool)
-                   ((frag_sub:(A)frag->(A)frag->(A)frag) (c1:(A)frag)
-                   (c2:(A)frag)) [3];
-    assume (P:(A)frag->bool) (frag_0:(A)frag) [4];
-    !(c:(A)frag).
-        (P:(A)frag->bool) (c:(A)frag)
-        ==> (!(a:int).
-                 (P:(A)frag->bool)
-                 ((frag_cmul:int->(A)frag->(A)frag) (a:int)
-                 (c:(A)frag))) [5]
+    let c be (A)frag;
+    assume P c [hyp2];
+    forall n. P (frag_cmul (&n) c) [fact]
     proof
-      let c be (A)frag;
-      (P:(A)frag->bool) (c:(A)frag)
-      ==> (!(a:int).
-               (P:(A)frag->bool)
-               ((frag_cmul:int->(A)frag->(A)frag) (a:int) (c:(A)frag))) [6]
+      P (frag_cmul (&0) c) [base] by ASM_SIMP_TAC
+        [DEST_FRAG_0; FRAG_MODULE `frag_cmul (&0) x = frag_0`], hyp;
+      now [step]
+        let n be num;
+        assume P (frag_cmul (&n) c) [hyp5];
+        thus P (frag_cmul (&(SUC n)) c)
+        proof
+          P (frag_sub (frag_cmul (&n) c) (frag_sub frag_0 c)) [sufficient8] by ASM_SIMP_TAC
+            [DEST_FRAG_0; FRAG_MODULE `frag_cmul (&0) x = frag_0`], hyp, hyp2, hyp5;
+        qed by REWRITE_TAC
+          [GSYM INT_OF_NUM_SUC;
+          FRAG_MODULE
+            `frag_cmul (a + &1) x = frag_sub (frag_cmul a x) (frag_sub frag_0 x)`], sufficient8;
+      end;
+    qed by INDUCT_TAC, base, step;
+    let a be int;
+    now [first]
+      assume &0 <= a [hyp3];
+      thus P (frag_cmul a c)
       proof
-        assume (P:(A)frag->bool) (c:(A)frag) [7];
-        (P:(A)frag->bool)
-        ((frag_cmul:int->(A)frag->(A)frag) ((int_of_num:num->int)0)
-        (c:(A)frag)) [8]
-          by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_SIMP_TAC
-  [DEST_FRAG_0; FRAG_MODULE (parse_term "frag_cmul (&0) x = frag_0")]),4,3,7;
-        !(n:num).
-            (P:(A)frag->bool)
-            ((frag_cmul:int->(A)frag->(A)frag)
-             ((int_of_num:num->int)(n:num))
-            (c:(A)frag))
-            ==> (P:(A)frag->bool)
-                ((frag_cmul:int->(A)frag->(A)frag)
-                 ((int_of_num:num->int)((SUC:num->num) (n:num)))
-                (c:(A)frag)) [9]
-        proof
-          let n be num;
-          assume (P:(A)frag->bool)
-                 ((frag_cmul:int->(A)frag->(A)frag)
-                  ((int_of_num:num->int)(n:num))
-                 (c:(A)frag)) [10];
-          (P:(A)frag->bool)
-          ((frag_sub:(A)frag->(A)frag->(A)frag)
-           ((frag_cmul:int->(A)frag->(A)frag)
-            ((int_of_num:num->int)(n:num))
-           (c:(A)frag))
-          ((frag_sub:(A)frag->(A)frag->(A)frag) (frag_0:(A)frag)
-          (c:(A)frag))) [11]
-            by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_SIMP_TAC
-  [DEST_FRAG_0; FRAG_MODULE (parse_term "frag_cmul (&0) x = frag_0")]),4,3,7,10;
-        qed
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC
-  [GSYM INT_OF_NUM_SUC;
-  FRAG_MODULE
-    (parse_term
-       "frag_cmul (a + &1) x = frag_sub (frag_cmul a x) (frag_sub frag_0 x)")]),4,3,7,10,11;
-        !(n:num).
-            (P:(A)frag->bool)
-            ((frag_cmul:int->(A)frag->(A)frag)
-             ((int_of_num:num->int)(n:num))
-            (c:(A)frag)) [12]
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (INDUCT_TAC),4,3,7,8,9;
-        (!(n:num).
-             (P:(A)frag->bool)
-             ((frag_cmul:int->(A)frag->(A)frag)
-              ((int_of_num:num->int)(n:num))
-             (c:(A)frag)))
-        ==> (!(a:int).
-                 (P:(A)frag->bool)
-                 ((frag_cmul:int->(A)frag->(A)frag) (a:int)
-                 (c:(A)frag))) [13]
-        proof
-          assume !(n:num).
-                     (P:(A)frag->bool)
-                     ((frag_cmul:int->(A)frag->(A)frag)
-                      ((int_of_num:num->int)(n:num))
-                     (c:(A)frag)) [14];
-          !(a:int).
-              (P:(A)frag->bool)
-              ((frag_cmul:int->(A)frag->(A)frag) (a:int) (c:(A)frag)) [15]
-          proof
-            let a be int;
-            (int_le:int->int->bool) ((int_of_num:num->int)0) (a:int)
-            ==> (P:(A)frag->bool)
-                ((frag_cmul:int->(A)frag->(A)frag) (a:int) (c:(A)frag)) [16]
-            proof
-              assume (int_le:int->int->bool) ((int_of_num:num->int)0)
-                     (a:int) [17];
-              !(a:int).
-                  (int_le:int->int->bool) ((int_of_num:num->int)0)
-                  (a:int)
-                  ==> (P:(A)frag->bool)
-                      ((frag_cmul:int->(A)frag->(A)frag) (a:int)
-                      (c:(A)frag)) [18]
-                by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_SIMP_TAC [GSYM INT_FORALL_POS]),4,3,7,14;
-              (int_le:int->int->bool) ((int_of_num:num->int)0) (a:int)
-              ==> (P:(A)frag->bool)
-                  ((frag_cmul:int->(A)frag->(A)frag) (a:int)
-                  (c:(A)frag)) [19]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (SPEC_TAC ((parse_term "a:int"), (parse_term "a:int"))),4,3,7,14,18;
-            qed
-              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "&0:int <= a")),4,3,7,14,17,19;
-            (int_le:int->int->bool) ((int_of_num:num->int)0)
-            ((int_neg:int->int) (a:int))
-            ==> (P:(A)frag->bool)
-                ((frag_cmul:int->(A)frag->(A)frag) (a:int) (c:(A)frag)) [20]
-            proof
-              assume (int_le:int->int->bool) ((int_of_num:num->int)0)
-                     ((int_neg:int->int) (a:int)) [21];
-              !(a:int).
-                  (int_le:int->int->bool) ((int_of_num:num->int)0)
-                  (a:int)
-                  ==> (P:(A)frag->bool)
-                      ((frag_sub:(A)frag->(A)frag->(A)frag)
-                       (frag_0:(A)frag)
-                      ((frag_cmul:int->(A)frag->(A)frag) (a:int)
-                      (c:(A)frag))) [22]
-                by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_SIMP_TAC [GSYM INT_FORALL_POS]),4,3,7,14;
-              (int_le:int->int->bool) ((int_of_num:num->int)0)
-              ((int_neg:int->int) (a:int))
-              ==> (P:(A)frag->bool)
-                  ((frag_sub:(A)frag->(A)frag->(A)frag)
-                   (frag_0:(A)frag)
-                  ((frag_cmul:int->(A)frag->(A)frag)
-                   ((int_neg:int->int) (a:int))
-                  (c:(A)frag))) [23]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (SPEC_TAC ((parse_term "--a:int"), (parse_term "a:int"))),4,3,7,14,22;
-              (P:(A)frag->bool)
-              ((frag_sub:(A)frag->(A)frag->(A)frag) (frag_0:(A)frag)
-              ((frag_cmul:int->(A)frag->(A)frag)
-               ((int_neg:int->int) (a:int))
-              (c:(A)frag))) [24]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "&0:int <= --a")),4,3,7,14,21,23;
-            qed
-              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC
-  [FRAG_MODULE
-     (parse_term "frag_cmul a x = frag_sub frag_0 (frag_cmul (--a) x)")]),4,3,7,14,21,24;
-          qed
-            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (DISJ_CASES_TAC (INT_ARITH (parse_term "&0:int <= a \\/ &0 <= --a"))),4,3,7,14,16,20;
-        qed
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ALL_TAC),4,3,7,14,15;
-      qed by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (SUBGOAL_THEN (parse_term "!n. (P:(A frag)->bool) (frag_cmul (&n) c)")
-  ASSUME_TAC),4,3,7,12,13;
-    qed by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_TAC),4,3,6;
-    !(c:(A)frag) (a:int).
-        (P:(A)frag->bool) (c:(A)frag)
-        ==> (P:(A)frag->bool)
-            ((frag_cmul:int->(A)frag->(A)frag) (a:int) (c:(A)frag)) [25]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [RIGHT_FORALL_IMP_THM]),4,3,5;
-  qed
-    by MIZ3_HOL_BRANCHES [""; ""] 1 (ONCE_REWRITE_TAC [SWAP_FORALL_THM]),4,3,25;
-qed by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),2;
+        forall a. &0 <= a ==> P (frag_cmul a c) [sufficient4] by ASM_SIMP_TAC [GSYM INT_FORALL_POS], fact;
+        &0 <= a ==> P (frag_cmul a c) [sufficient3] by SPEC_TAC (`a:int`, `a:int`), hyp, hyp2, fact, sufficient4;
+      qed by MATCH_MP_TAC, sufficient3, hyp3;
+    end;
+    now [second]
+      assume &0 <= --a [hyp4];
+      thus P (frag_cmul a c)
+      proof
+        forall a. &0 <= a ==> P (frag_sub frag_0 (frag_cmul a c)) [sufficient7] by ASM_SIMP_TAC [GSYM INT_FORALL_POS], hyp, fact;
+        &0 <= --a ==> P (frag_sub frag_0 (frag_cmul (--a) c)) [sufficient6] by SPEC_TAC (`--a:int`, `a:int`), hyp, hyp2, fact, sufficient7;
+        P (frag_sub frag_0 (frag_cmul (--a) c)) [sufficient5] by MATCH_MP_TAC, sufficient6, hyp4;
+      qed by ONCE_REWRITE_TAC
+        [FRAG_MODULE
+           `frag_cmul a x = frag_sub frag_0 (frag_cmul (--a) x)`], sufficient5;
+    end;
+  qed by DISJ_CASES_TAC (INT_ARITH `&0:int <= a \/ &0 <= --a`), hyp, hyp2, fact, first, second;
+  forall c a. P c ==> P (frag_cmul a c) [sufficient] by REWRITE_TAC [RIGHT_FORALL_IMP_THM], sufficient2;
+qed by ONCE_REWRITE_TAC [SWAP_FORALL_THM], sufficient;
 |miz}));;
 
 let FRAG_INDUCTION = Miz3_inline.prove
@@ -3257,393 +1120,141 @@ let FRAG_INDUCTION = Miz3_inline.prove
         (!a. a IN s ==> P(frag_of a)) /\
         (!c1 c2. P c1 /\ P c2 ==> P(frag_sub c1 c2))
         ==> !c. frag_support c SUBSET s ==> P c`,
-  ("@binding:Library/frag.ml:370:4:FRAG_INDUCTION:0", {miz|!(P:(A)frag->bool) (s:A->bool).
-    (P:(A)frag->bool) (frag_0:(A)frag) /\
-    (!(a:A).
-         (a:A) IN (s:A->bool)
-         ==> (P:(A)frag->bool) ((frag_of:A->(A)frag) (a:A))) /\
-    (!(c1:(A)frag) (c2:(A)frag).
-         (P:(A)frag->bool) (c1:(A)frag) /\
-         (P:(A)frag->bool) (c2:(A)frag)
-         ==> (P:(A)frag->bool)
-             ((frag_sub:(A)frag->(A)frag->(A)frag) (c1:(A)frag)
-             (c2:(A)frag)))
-    ==> (!(c:(A)frag).
-             (frag_support:(A)frag->A->bool) (c:(A)frag) SUBSET
-             (s:A->bool)
-             ==> (P:(A)frag->bool) (c:(A)frag)) [1]
+  ("@binding:Library/frag.ml:370:4:FRAG_INDUCTION:0", {miz|!(P:(A)frag->bool) s. (P frag_0 /\
+(forall a. a IN s ==> P (frag_of a)) /\
+(forall c1 c2. P c1 /\ P c2 ==> P (frag_sub c1 c2))
+==> (forall c. frag_support c SUBSET s ==> P c))
 proof
-  !(s:A->bool) (P:(A)frag->bool).
-      (P:(A)frag->bool) (frag_0:(A)frag) /\
-      (!(a:A).
-           (a:A) IN (s:A->bool)
-           ==> (P:(A)frag->bool) ((frag_of:A->(A)frag) (a:A))) /\
-      (!(c1:(A)frag) (c2:(A)frag).
-           (P:(A)frag->bool) (c1:(A)frag) /\
-           (P:(A)frag->bool) (c2:(A)frag)
-           ==> (P:(A)frag->bool)
-               ((frag_sub:(A)frag->(A)frag->(A)frag) (c1:(A)frag)
-               (c2:(A)frag)))
-      ==> (!(c:(A)frag).
-               (frag_support:(A)frag->A->bool) (c:(A)frag) SUBSET
-               (s:A->bool)
-               ==> (P:(A)frag->bool) (c:(A)frag)) [2]
+  let P be (A)frag->bool;
+  let s be A->bool;
+  assume P frag_0 /\
+  (forall a. a IN s ==> P (frag_of a)) /\
+  (forall c1 c2. P c1 /\ P c2 ==> P (frag_sub c1 c2)) [hyp];
+  P frag_0 [part] by MESON_TAC, hyp;
+  forall a. a IN s ==> P (frag_of a) [part2] by MESON_TAC, hyp;
+  forall c1 c2. P c1 /\ P c2 ==> P (frag_sub c1 c2) [part3] by MESON_TAC, hyp;
+  (forall a c. P c ==> P (frag_cmul a c))
+  ==> (forall c. frag_support c SUBSET s ==> P c) [sufficient2]
   proof
-    let s be A->bool;
-    let P be (A)frag->bool;
-    (!(c1:(A)frag) (c2:(A)frag).
-         (P:(A)frag->bool) (c1:(A)frag) /\
-         (P:(A)frag->bool) (c2:(A)frag)
-         ==> (P:(A)frag->bool)
-             ((frag_sub:(A)frag->(A)frag->(A)frag) (c1:(A)frag)
-             (c2:(A)frag)))
-    ==> (!(a:A).
-             (a:A) IN (s:A->bool)
-             ==> (P:(A)frag->bool) ((frag_of:A->(A)frag) (a:A)))
-    ==> (P:(A)frag->bool) (frag_0:(A)frag)
-    ==> (!(c:(A)frag).
-             (frag_support:(A)frag->A->bool) (c:(A)frag) SUBSET
-             (s:A->bool)
-             ==> (P:(A)frag->bool) (c:(A)frag)) [3]
+    assume forall a c. P c ==> P (frag_cmul a c) [hyp2];
+    forall c.
+        frag_support c SUBSET s
+        ==> P
+            (iterate frag_add (frag_support c)
+            (\a. frag_cmul (dest_frag c a) (frag_of a))) [sufficient4]
     proof
-      assume !(c1:(A)frag) (c2:(A)frag).
-                 (P:(A)frag->bool) (c1:(A)frag) /\
-                 (P:(A)frag->bool) (c2:(A)frag)
-                 ==> (P:(A)frag->bool)
-                     ((frag_sub:(A)frag->(A)frag->(A)frag) (c1:(A)frag)
-                     (c2:(A)frag)) [4];
-      assume !(a:A).
-                 (a:A) IN (s:A->bool)
-                 ==> (P:(A)frag->bool) ((frag_of:A->(A)frag) (a:A)) [5];
-      assume (P:(A)frag->bool) (frag_0:(A)frag) [6];
-      (!(a:int) (c:(A)frag).
-           (P:(A)frag->bool) (c:(A)frag)
-           ==> (P:(A)frag->bool)
-               ((frag_cmul:int->(A)frag->(A)frag) (a:int) (c:(A)frag)))
-      ==> (!(c:(A)frag).
-               (frag_support:(A)frag->A->bool) (c:(A)frag) SUBSET
-               (s:A->bool)
-               ==> (P:(A)frag->bool) (c:(A)frag)) [7]
+      let c be (A)frag;
+      forall x k.
+          (k SUBSET s
+           ==> P
+               (iterate frag_add k
+               (\a. frag_cmul (dest_frag c a) (frag_of a)))) /\
+          ~(x IN k) /\
+          FINITE k
+          ==> x IN s /\ k SUBSET s
+          ==> P
+              (frag_add (frag_cmul (dest_frag c x) (frag_of x))
+              (iterate frag_add k
+              (\a. frag_cmul (dest_frag c a) (frag_of a)))) [sufficient9]
       proof
-        assume !(a:int) (c:(A)frag).
-                   (P:(A)frag->bool) (c:(A)frag)
-                   ==> (P:(A)frag->bool)
-                       ((frag_cmul:int->(A)frag->(A)frag) (a:int)
-                       (c:(A)frag)) [8];
-        !(c:(A)frag).
-            (frag_support:(A)frag->A->bool) (c:(A)frag) SUBSET
-            (s:A->bool)
-            ==> (P:(A)frag->bool)
-                ((iterate:((A)frag->(A)frag->(A)frag)->(A->bool)->(A->(A)frag)->(A)frag)
-                 (frag_add:(A)frag->(A)frag->(A)frag)
-                 ((frag_support:(A)frag->A->bool) (c:(A)frag))
-                (\(a:A).
-                     (frag_cmul:int->(A)frag->(A)frag)
-                     ((dest_frag:(A)frag->A->int) (c:(A)frag) (a:A))
-                     ((frag_of:A->(A)frag) (a:A)))) [9]
+        let x be A;
+        let k be A->bool;
+        assume (k SUBSET s
+         ==> P (iterate frag_add k (\a. frag_cmul (dest_frag c a) (frag_of a)))) /\
+        ~(x IN k) /\
+        FINITE k [hyp3];
+        k SUBSET s
+        ==> P (iterate frag_add k (\a. frag_cmul (dest_frag c a) (frag_of a))) [part4] by MESON_TAC, hyp3;
+        ~(x IN k) [part5] by MESON_TAC, hyp3;
+        FINITE k [part6] by MESON_TAC, hyp3;
+        assume x IN s /\ k SUBSET s [hyp4];
+        x IN s [part7] by MESON_TAC, hyp4;
+        k SUBSET s [part8] by MESON_TAC, hyp4;
+        P (frag_cmul (dest_frag c x) (frag_of x)) [branch]
         proof
-          let c be (A)frag;
-          !(x:A) (k:A->bool).
-              (k:A->bool) SUBSET (s:A->bool)
-              ==> (x:A) IN (s:A->bool)
-              ==> (FINITE:(A->bool)->bool) (k:A->bool)
-              ==> ~((x:A) IN (k:A->bool))
-              ==> ((k:A->bool) SUBSET (s:A->bool)
-                   ==> (P:(A)frag->bool)
-                       ((iterate:((A)frag->(A)frag->(A)frag)->(A->bool)->(A->(A)frag)->(A)frag)
-                        (frag_add:(A)frag->(A)frag->(A)frag)
-                        (k:A->bool)
-                       (\(a:A).
-                            (frag_cmul:int->(A)frag->(A)frag)
-                            ((dest_frag:(A)frag->A->int) (c:(A)frag)
-                            (a:A))
-                            ((frag_of:A->(A)frag) (a:A)))))
-              ==> (P:(A)frag->bool)
-                  ((frag_add:(A)frag->(A)frag->(A)frag)
-                   ((frag_cmul:int->(A)frag->(A)frag)
-                    ((dest_frag:(A)frag->A->int) (c:(A)frag) (x:A))
-                   ((frag_of:A->(A)frag) (x:A)))
-                  ((iterate:((A)frag->(A)frag->(A)frag)->(A->bool)->(A->(A)frag)->(A)frag)
-                   (frag_add:(A)frag->(A)frag->(A)frag)
-                   (k:A->bool)
-                  (\(a:A).
-                       (frag_cmul:int->(A)frag->(A)frag)
-                       ((dest_frag:(A)frag->A->int) (c:(A)frag) (a:A))
-                       ((frag_of:A->(A)frag) (a:A))))) [10]
-          proof
-            let x be A;
-            let k be A->bool;
-            assume (k:A->bool) SUBSET (s:A->bool) [11];
-            assume (x:A) IN (s:A->bool) [12];
-            assume (FINITE:(A->bool)->bool) (k:A->bool) [13];
-            assume ~((x:A) IN (k:A->bool)) [14];
-            assume (k:A->bool) SUBSET (s:A->bool)
-                   ==> (P:(A)frag->bool)
-                       ((iterate:((A)frag->(A)frag->(A)frag)->(A->bool)->(A->(A)frag)->(A)frag)
-                        (frag_add:(A)frag->(A)frag->(A)frag)
-                        (k:A->bool)
-                       (\(a:A).
-                            (frag_cmul:int->(A)frag->(A)frag)
-                            ((dest_frag:(A)frag->A->int) (c:(A)frag)
-                            (a:A))
-                            ((frag_of:A->(A)frag) (a:A)))) [15];
-            (P:(A)frag->bool) ((frag_of:A->(A)frag) (x:A)) [16]
-              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),6,5,4,15,14,13,12,11;
-            (P:(A)frag->bool)
-            ((frag_cmul:int->(A)frag->(A)frag)
-             ((dest_frag:(A)frag->A->int) (c:(A)frag) (x:A))
-            ((frag_of:A->(A)frag) (x:A))) [17]
-              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM MATCH_MP_TAC),6,5,4,8,15,14,13,12,11,16;
-            (P:(A)frag->bool)
-            ((iterate:((A)frag->(A)frag->(A)frag)->(A->bool)->(A->(A)frag)->(A)frag)
-             (frag_add:(A)frag->(A)frag->(A)frag)
-             (k:A->bool)
-            (\(a:A).
-                 (frag_cmul:int->(A)frag->(A)frag)
-                 ((dest_frag:(A)frag->A->int) (c:(A)frag) (a:A))
-                 ((frag_of:A->(A)frag) (a:A)))) [18]
-              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM MATCH_MP_TAC),6,5,4,8,15,14,13,12,11,11;
-            (P:(A)frag->bool)
-            ((frag_sub:(A)frag->(A)frag->(A)frag)
-             ((frag_cmul:int->(A)frag->(A)frag)
-              ((dest_frag:(A)frag->A->int) (c:(A)frag) (x:A))
-             ((frag_of:A->(A)frag) (x:A)))
-            ((frag_sub:(A)frag->(A)frag->(A)frag) (frag_0:(A)frag)
-            ((iterate:((A)frag->(A)frag->(A)frag)->(A->bool)->(A->(A)frag)->(A)frag)
-             (frag_add:(A)frag->(A)frag->(A)frag)
-             (k:A->bool)
-            (\(a:A).
-                 (frag_cmul:int->(A)frag->(A)frag)
-                 ((dest_frag:(A)frag->A->int) (c:(A)frag) (a:A))
-                 ((frag_of:A->(A)frag) (a:A)))))) [19]
-              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 3 (REPEAT (then_ (FIRST_ASSUM MATCH_MP_TAC) CONJ_TAC)),6,5,4,8,15,14,13,12,11,17,6,18;
-          qed
-            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC
-  [FRAG_MODULE (parse_term "frag_add x y = frag_sub x (frag_sub frag_0 y)")]),6,5,4,8,15,14,13,12,11,19;
-          !(x:A) (k:A->bool).
-              ((k:A->bool) SUBSET (s:A->bool)
-               ==> (P:(A)frag->bool)
-                   ((iterate:((A)frag->(A)frag->(A)frag)->(A->bool)->(A->(A)frag)->(A)frag)
-                    (frag_add:(A)frag->(A)frag->(A)frag)
-                    (k:A->bool)
-                   (\(a:A).
-                        (frag_cmul:int->(A)frag->(A)frag)
-                        ((dest_frag:(A)frag->A->int) (c:(A)frag) (a:A))
-                        ((frag_of:A->(A)frag) (a:A))))) /\
-              ~((x:A) IN (k:A->bool)) /\
-              (FINITE:(A->bool)->bool) (k:A->bool)
-              ==> (x:A) IN (s:A->bool) /\
-                  (k:A->bool) SUBSET (s:A->bool)
-              ==> (P:(A)frag->bool)
-                  ((frag_add:(A)frag->(A)frag->(A)frag)
-                   ((frag_cmul:int->(A)frag->(A)frag)
-                    ((dest_frag:(A)frag->A->int) (c:(A)frag) (x:A))
-                   ((frag_of:A->(A)frag) (x:A)))
-                  ((iterate:((A)frag->(A)frag->(A)frag)->(A->bool)->(A->(A)frag)->(A)frag)
-                   (frag_add:(A)frag->(A)frag->(A)frag)
-                   (k:A->bool)
-                  (\(a:A).
-                       (frag_cmul:int->(A)frag->(A)frag)
-                       ((dest_frag:(A)frag->A->int) (c:(A)frag) (a:A))
-                       ((frag_of:A->(A)frag) (a:A))))) [20]
-            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT STRIP_TAC),6,5,4,8,10;
-          ({} SUBSET (s:A->bool)
-           ==> (P:(A)frag->bool)
-               ((neutral:((A)frag->(A)frag->(A)frag)->(A)frag)
-               (frag_add:(A)frag->(A)frag->(A)frag))) /\
-          (!(x:A) (k:A->bool).
-               ((k:A->bool) SUBSET (s:A->bool)
-                ==> (P:(A)frag->bool)
-                    ((iterate:((A)frag->(A)frag->(A)frag)->(A->bool)->(A->(A)frag)->(A)frag)
-                     (frag_add:(A)frag->(A)frag->(A)frag)
-                     (k:A->bool)
-                    (\(a:A).
-                         (frag_cmul:int->(A)frag->(A)frag)
-                         ((dest_frag:(A)frag->A->int) (c:(A)frag)
-                         (a:A))
-                         ((frag_of:A->(A)frag) (a:A))))) /\
-               ~((x:A) IN (k:A->bool)) /\
-               (FINITE:(A->bool)->bool) (k:A->bool)
-               ==> (x:A) INSERT (k:A->bool) SUBSET (s:A->bool)
-               ==> (P:(A)frag->bool)
-                   ((frag_add:(A)frag->(A)frag->(A)frag)
-                    ((frag_cmul:int->(A)frag->(A)frag)
-                     ((dest_frag:(A)frag->A->int) (c:(A)frag) (x:A))
-                    ((frag_of:A->(A)frag) (x:A)))
-                   ((iterate:((A)frag->(A)frag->(A)frag)->(A->bool)->(A->(A)frag)->(A)frag)
-                    (frag_add:(A)frag->(A)frag->(A)frag)
-                    (k:A->bool)
-                   (\(a:A).
-                        (frag_cmul:int->(A)frag->(A)frag)
-                        ((dest_frag:(A)frag->A->int) (c:(A)frag) (a:A))
-                        ((frag_of:A->(A)frag) (a:A)))))) [21]
-            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [NEUTRAL_FRAG_ADD; INSERT_SUBSET]),6,5,4,8,20;
-          ({} SUBSET (s:A->bool)
-           ==> (P:(A)frag->bool)
-               ((iterate:((A)frag->(A)frag->(A)frag)->(A->bool)->(A->(A)frag)->(A)frag)
-                (frag_add:(A)frag->(A)frag->(A)frag)
-                {}
-               (\(a:A).
-                    (frag_cmul:int->(A)frag->(A)frag)
-                    ((dest_frag:(A)frag->A->int) (c:(A)frag) (a:A))
-                    ((frag_of:A->(A)frag) (a:A))))) /\
-          (!(x:A) (k:A->bool).
-               ((k:A->bool) SUBSET (s:A->bool)
-                ==> (P:(A)frag->bool)
-                    ((iterate:((A)frag->(A)frag->(A)frag)->(A->bool)->(A->(A)frag)->(A)frag)
-                     (frag_add:(A)frag->(A)frag->(A)frag)
-                     (k:A->bool)
-                    (\(a:A).
-                         (frag_cmul:int->(A)frag->(A)frag)
-                         ((dest_frag:(A)frag->A->int) (c:(A)frag)
-                         (a:A))
-                         ((frag_of:A->(A)frag) (a:A))))) /\
-               ~((x:A) IN (k:A->bool)) /\
-               (FINITE:(A->bool)->bool) (k:A->bool)
-               ==> (x:A) INSERT (k:A->bool) SUBSET (s:A->bool)
-               ==> (P:(A)frag->bool)
-                   ((iterate:((A)frag->(A)frag->(A)frag)->(A->bool)->(A->(A)frag)->(A)frag)
-                    (frag_add:(A)frag->(A)frag->(A)frag)
-                    ((x:A) INSERT (k:A->bool))
-                   (\(a:A).
-                        (frag_cmul:int->(A)frag->(A)frag)
-                        ((dest_frag:(A)frag->A->int) (c:(A)frag) (a:A))
-                        ((frag_of:A->(A)frag) (a:A))))) [22]
-            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (SIMP_TAC [MATCH_MP ITERATE_CLAUSES MONOIDAL_FRAG_ADD]),6,5,4,8,21;
-          !(k:A->bool).
-              (FINITE:(A->bool)->bool) (k:A->bool)
-              ==> (k:A->bool) SUBSET (s:A->bool)
-              ==> (P:(A)frag->bool)
-                  ((iterate:((A)frag->(A)frag->(A)frag)->(A->bool)->(A->(A)frag)->(A)frag)
-                   (frag_add:(A)frag->(A)frag->(A)frag)
-                   (k:A->bool)
-                  (\(a:A).
-                       (frag_cmul:int->(A)frag->(A)frag)
-                       ((dest_frag:(A)frag->A->int) (c:(A)frag) (a:A))
-                       ((frag_of:A->(A)frag) (a:A)))) [23]
-            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC FINITE_INDUCT_STRONG),6,5,4,8,22;
-          (FINITE:(A->bool)->bool)
-          ((frag_support:(A)frag->A->bool) (c:(A)frag))
-          ==> (frag_support:(A)frag->A->bool) (c:(A)frag) SUBSET
-              (s:A->bool)
-          ==> (P:(A)frag->bool)
-              ((iterate:((A)frag->(A)frag->(A)frag)->(A->bool)->(A->(A)frag)->(A)frag)
-               (frag_add:(A)frag->(A)frag->(A)frag)
-               ((frag_support:(A)frag->A->bool) (c:(A)frag))
-              (\(a:A).
-                   (frag_cmul:int->(A)frag->(A)frag)
-                   ((dest_frag:(A)frag->A->int) (c:(A)frag) (a:A))
-                   ((frag_of:A->(A)frag) (a:A)))) [24]
-            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (SPEC_TAC ((parse_term "frag_support(c:A frag)"), (parse_term "k:A->bool"))),6,5,4,8,23;
-        qed
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MP_TAC (ISPEC (parse_term "c:A frag") FINITE_FRAG_SUPPORT)),6,5,4,8,24;
-        !(c:(A)frag).
-            (frag_support:(A)frag->A->bool) (c:(A)frag) SUBSET
-            (s:A->bool)
-            ==> (P:(A)frag->bool)
-                ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-                 (frag_of:A->(A)frag)
-                (c:(A)frag)) [25]
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [frag_extend; o_THM]),6,5,4,8,9;
-      qed
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (GEN_REWRITE_TAC ((o) ((o) BINDER_CONV RAND_CONV) RAND_CONV) [FRAG_EXPANSION]),6,5,4,8,25;
-      ((P:(A)frag->bool) (frag_0:(A)frag) /\
-       (!(c1:(A)frag) (c2:(A)frag).
-            (P:(A)frag->bool) (c1:(A)frag) /\
-            (P:(A)frag->bool) (c2:(A)frag)
-            ==> (P:(A)frag->bool)
-                ((frag_sub:(A)frag->(A)frag->(A)frag) (c1:(A)frag)
-                (c2:(A)frag)))
-       ==> (!(a:int) (c:(A)frag).
-                (P:(A)frag->bool) (c:(A)frag)
-                ==> (P:(A)frag->bool)
-                    ((frag_cmul:int->(A)frag->(A)frag) (a:int)
-                    (c:(A)frag))))
-      ==> (!(c:(A)frag).
-               (frag_support:(A)frag->A->bool) (c:(A)frag) SUBSET
-               (s:A->bool)
-               ==> (P:(A)frag->bool) (c:(A)frag)) [26]
-        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC []),6,5,4,7;
-    qed
-      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MP_TAC (ISPEC (parse_term "P:A frag->bool") FRAG_CLOSURE_SUB_CMUL)),6,5,4,26;
-  qed by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),3;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+          P (frag_of x) [sufficient11] by ASM SET_TAC [], part, part2, part3, part4, part5, part6, part7, part8;
+        qed by FIRST_X_ASSUM MATCH_MP_TAC, part, part2, part3, hyp2, part4, part5, part6, part7, part8, sufficient11;
+        P (iterate frag_add k (\a. frag_cmul (dest_frag c a) (frag_of a))) [branch2] by FIRST_X_ASSUM MATCH_MP_TAC, part, part2, part3, hyp2, part4, part5, part6, part7, part8, part8;
+        P
+        (frag_sub (frag_cmul (dest_frag c x) (frag_of x))
+        (frag_sub frag_0
+        (iterate frag_add k (\a. frag_cmul (dest_frag c a) (frag_of a))))) [sufficient10] by REPEAT (then_ (FIRST_ASSUM MATCH_MP_TAC) CONJ_TAC), part, part2, part3, hyp2, part4, part5, part6, part7, part8, branch, part, branch2;
+      qed by ONCE_REWRITE_TAC
+        [FRAG_MODULE `frag_add x y = frag_sub x (frag_sub frag_0 y)`], sufficient10;
+      ({} SUBSET s ==> P (neutral frag_add)) /\
+      (forall x k.
+           (k SUBSET s
+            ==> P
+                (iterate frag_add k
+                (\a. frag_cmul (dest_frag c a) (frag_of a)))) /\
+           ~(x IN k) /\
+           FINITE k
+           ==> x INSERT k SUBSET s
+           ==> P
+               (frag_add (frag_cmul (dest_frag c x) (frag_of x))
+               (iterate frag_add k
+               (\a. frag_cmul (dest_frag c a) (frag_of a))))) [sufficient8] by ASM_REWRITE_TAC [NEUTRAL_FRAG_ADD; INSERT_SUBSET], part, part2, part3, hyp2, sufficient9;
+      ({} SUBSET s
+       ==> P
+           (iterate frag_add {} (\a. frag_cmul (dest_frag c a) (frag_of a)))) /\
+      (forall x k.
+           (k SUBSET s
+            ==> P
+                (iterate frag_add k
+                (\a. frag_cmul (dest_frag c a) (frag_of a)))) /\
+           ~(x IN k) /\
+           FINITE k
+           ==> x INSERT k SUBSET s
+           ==> P
+               (iterate frag_add (x INSERT k)
+               (\a. frag_cmul (dest_frag c a) (frag_of a)))) [sufficient7] by SIMP_TAC [MATCH_MP ITERATE_CLAUSES MONOIDAL_FRAG_ADD], part, part2, part3, hyp2, sufficient8;
+      forall k.
+          FINITE k
+          ==> k SUBSET s
+          ==> P
+              (iterate frag_add k
+              (\a. frag_cmul (dest_frag c a) (frag_of a))) [sufficient6] by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient7;
+      FINITE (frag_support c)
+      ==> frag_support c SUBSET s
+      ==> P
+          (iterate frag_add (frag_support c)
+          (\a. frag_cmul (dest_frag c a) (frag_of a))) [sufficient5] by SPEC_TAC (`frag_support(c:A frag)`, `k:A->bool`), part, part2, part3, hyp2, sufficient6;
+    qed by MP_TAC (ISPEC `c:A frag` FINITE_FRAG_SUPPORT), part, part2, part3, hyp2, sufficient5;
+    forall c. frag_support c SUBSET s ==> P (frag_extend frag_of c) [sufficient3] by REWRITE_TAC [frag_extend; o_THM], sufficient4;
+  qed by GEN_REWRITE_TAC ((o) ((o) BINDER_CONV RAND_CONV) RAND_CONV) [FRAG_EXPANSION], part, part2, part3, hyp2, sufficient3;
+  (P frag_0 /\ (forall c1 c2. P c1 /\ P c2 ==> P (frag_sub c1 c2))
+   ==> (forall a c. P c ==> P (frag_cmul a c)))
+  ==> (forall c. frag_support c SUBSET s ==> P c) [sufficient] by ASM_REWRITE_TAC [], part, part2, part3, sufficient2;
+qed by MP_TAC (ISPEC `P:A frag->bool` FRAG_CLOSURE_SUB_CMUL), part, part2, part3, sufficient;
 |miz}));;
 
 let FRAG_EXTEND_COMPOSE = Miz3_inline.prove
  (`!(f:B->C frag) (g:A->B) c.
         frag_extend f (frag_extend (frag_of o g) c) = frag_extend (f o g) c`,
-  ("@binding:Library/frag.ml:392:4:FRAG_EXTEND_COMPOSE:0", {miz|!(f:B->(C)frag) (g:A->B) (c:(A)frag).
-    (frag_extend:(B->(C)frag)->(B)frag->(C)frag) (f:B->(C)frag)
-    ((frag_extend:(A->(B)frag)->(A)frag->(B)frag)
-     ((frag_of:B->(B)frag) o (g:A->B))
-    (c:(A)frag)) =
-    (frag_extend:(A->(C)frag)->(A)frag->(C)frag)
-    ((f:B->(C)frag) o (g:A->B))
-    (c:(A)frag) [1]
+  ("@binding:Library/frag.ml:392:4:FRAG_EXTEND_COMPOSE:0", {miz|!(f:B->(C)frag) (g:A->B) c. (frag_extend f (frag_extend (frag_of o g) c) = frag_extend (f o g) c)
 proof
   let f be B->(C)frag;
-  !(g:A->B) (c:(A)frag).
-      (frag_extend:(B->(C)frag)->(B)frag->(C)frag) (f:B->(C)frag)
-      ((frag_extend:(A->(B)frag)->(A)frag->(B)frag)
-       ((frag_of:B->(B)frag) o (g:A->B))
-      (c:(A)frag)) =
-      (frag_extend:(A->(C)frag)->(A)frag->(C)frag)
-      ((f:B->(C)frag) o (g:A->B))
-      (c:(A)frag) [2]
-  proof
-    let g be A->B;
-    (frag_extend:(B->(C)frag)->(B)frag->(C)frag) (f:B->(C)frag)
-    ((frag_extend:(A->(B)frag)->(A)frag->(B)frag)
-    ((frag_of:B->(B)frag) o (g:A->B))
-    (frag_0:(A)frag)) =
-    (frag_extend:(A->(C)frag)->(A)frag->(C)frag) ((f:B->(C)frag) o (g:A->B))
-    (frag_0:(A)frag) /\
-    (!(a:A).
-    (a:A) IN (:A)
-    ==> (frag_extend:(B->(C)frag)->(B)frag->(C)frag) (f:B->(C)frag)
-    ((frag_extend:(A->(B)frag)->(A)frag->(B)frag)
-    ((frag_of:B->(B)frag) o (g:A->B))
-    ((frag_of:A->(A)frag) (a:A))) =
-    (frag_extend:(A->(C)frag)->(A)frag->(C)frag)
-    ((f:B->(C)frag) o (g:A->B))
-    ((frag_of:A->(A)frag) (a:A))) /\
-    (!(c1:(A)frag) (c2:(A)frag).
-    (frag_extend:(B->(C)frag)->(B)frag->(C)frag) (f:B->(C)frag)
-    ((frag_extend:(A->(B)frag)->(A)frag->(B)frag)
-    ((frag_of:B->(B)frag) o (g:A->B))
-    (c1:(A)frag)) =
-    (frag_extend:(A->(C)frag)->(A)frag->(C)frag) ((f:B->(C)frag) o (g:A->B))
-    (c1:(A)frag) /\
-    (frag_extend:(B->(C)frag)->(B)frag->(C)frag) (f:B->(C)frag)
-    ((frag_extend:(A->(B)frag)->(A)frag->(B)frag)
-    ((frag_of:B->(B)frag) o (g:A->B))
-    (c2:(A)frag)) =
-    (frag_extend:(A->(C)frag)->(A)frag->(C)frag) ((f:B->(C)frag) o (g:A->B))
-    (c2:(A)frag)
-    ==> (frag_extend:(B->(C)frag)->(B)frag->(C)frag) (f:B->(C)frag)
-    ((frag_extend:(A->(B)frag)->(A)frag->(B)frag)
-    ((frag_of:B->(B)frag) o (g:A->B))
-    ((frag_sub:(A)frag->(A)frag->(A)frag) (c1:(A)frag) (c2:(A)frag))) =
-    (frag_extend:(A->(C)frag)->(A)frag->(C)frag)
-    ((f:B->(C)frag) o (g:A->B))
-    ((frag_sub:(A)frag->(A)frag->(A)frag) (c1:(A)frag) (c2:(A)frag))) [3]
-      by SIMP_TAC [FRAG_EXTEND_0; FRAG_EXTEND_SUB; FRAG_EXTEND_OF; o_THM];
-    !(c:(A)frag).
-        (frag_support:(A)frag->A->bool) (c:(A)frag) SUBSET (:A)
-        ==> (frag_extend:(B->(C)frag)->(B)frag->(C)frag) (f:B->(C)frag)
-            ((frag_extend:(A->(B)frag)->(A)frag->(B)frag)
-             ((frag_of:B->(B)frag) o (g:A->B))
-            (c:(A)frag)) =
-            (frag_extend:(A->(C)frag)->(A)frag->(C)frag)
-            ((f:B->(C)frag) o (g:A->B))
-            (c:(A)frag) [4]
-      by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC FRAG_INDUCTION),3;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC
+  let g be A->B;
+  frag_extend f (frag_extend (frag_of o g) frag_0) =
+  frag_extend (f o g) frag_0 /\
+  (forall a.
+       a IN (:A)
+       ==> frag_extend f (frag_extend (frag_of o g) (frag_of a)) =
+           frag_extend (f o g) (frag_of a)) /\
+  (forall c1 c2.
+       frag_extend f (frag_extend (frag_of o g) c1) =
+       frag_extend (f o g) c1 /\
+       frag_extend f (frag_extend (frag_of o g) c2) =
+       frag_extend (f o g) c2
+       ==> frag_extend f (frag_extend (frag_of o g) (frag_sub c1 c2)) =
+           frag_extend (f o g) (frag_sub c1 c2)) [sufficient2] by SIMP_TAC [FRAG_EXTEND_0; FRAG_EXTEND_SUB; FRAG_EXTEND_OF; o_THM];
+  forall c.
+      frag_support c SUBSET (:A)
+      ==> frag_extend f (frag_extend (frag_of o g) c) =
+          frag_extend (f o g) c [sufficient] by MATCH_MP_TAC FRAG_INDUCTION, sufficient2;
+qed by MATCH_MP_TAC
   (MESON [SUBSET_UNIV]
-     (parse_term "(!c. frag_support c SUBSET UNIV ==> P c) ==> (!c. P c)"))),4;
-qed by MIZ3_HOL_BRANCHES [] 1 (GEN_TAC),2;
+     `(!c. frag_support c SUBSET UNIV ==> P c) ==> (!c. P c)`), sufficient;
 |miz}));;
 
 let FRAG_SPLIT = Miz3_inline.prove
@@ -3651,619 +1262,234 @@ let FRAG_SPLIT = Miz3_inline.prove
         frag_support c SUBSET s UNION t
         ==> ?d e. frag_support d SUBSET s /\ frag_support e SUBSET t /\
                   frag_add d e = c`,
-  ("@binding:Library/frag.ml:400:4:FRAG_SPLIT:0", {miz|!(c:(A)frag) (s:A->bool) (t:A->bool).
-    (frag_support:(A)frag->A->bool) (c:(A)frag) SUBSET
-    (s:A->bool) UNION (t:A->bool)
-    ==> (?(d:(A)frag) (e:(A)frag).
-             (frag_support:(A)frag->A->bool) (d:(A)frag) SUBSET
-             (s:A->bool) /\
-             (frag_support:(A)frag->A->bool) (e:(A)frag) SUBSET
-             (t:A->bool) /\
-             (frag_add:(A)frag->(A)frag->(A)frag) (d:(A)frag)
-             (e:(A)frag) =
-             (c:(A)frag)) [1]
+  ("@binding:Library/frag.ml:400:4:FRAG_SPLIT:0", {miz|(!(c :(A)frag).
+ !s t.
+     frag_support c SUBSET s UNION t
+     ==> (?d e.
+              frag_support d SUBSET s /\
+              frag_support e SUBSET t /\
+              frag_add d e = c)) [1]
 proof
-  !(s:A->bool) (t:A->bool) (c:(A)frag).
-      (frag_support:(A)frag->A->bool) (c:(A)frag) SUBSET
-      (s:A->bool) UNION (t:A->bool)
-      ==> (?(d:(A)frag) (e:(A)frag).
-               (frag_support:(A)frag->A->bool) (d:(A)frag) SUBSET
-               (s:A->bool) /\
-               (frag_support:(A)frag->A->bool) (e:(A)frag) SUBSET
-               (t:A->bool) /\
-               (frag_add:(A)frag->(A)frag->(A)frag) (d:(A)frag)
-               (e:(A)frag) =
-               (c:(A)frag)) [2]
+  !s t (c :(A)frag).
+      frag_support (c :(A)frag) SUBSET s UNION t
+      ==> (?d e.
+               frag_support d SUBSET s /\
+               frag_support e SUBSET t /\
+               frag_add d e = (c :(A)frag)) [2]
   proof
     let s t be A->bool;
     let c be (A)frag;
-    assume (frag_support:(A)frag->A->bool) (c:(A)frag) SUBSET
-           (s:A->bool) UNION (t:A->bool) [3];
-    !(a:A).
-        (a:A) IN (frag_support:(A)frag->A->bool) (c:(A)frag)
-        ==> (frag_support:(A)frag->A->bool)
-            (if (a:A) IN (s:A->bool)
-             then (frag_of:A->(A)frag) (a:A)
-             else (frag_0:(A)frag)) SUBSET
-            (s:A->bool) [4]
+    assume frag_support c SUBSET s UNION t [3];
+    !a.
+    a IN frag_support c
+    ==> frag_support (if a IN s then frag_of a else frag_0) SUBSET s [4]
     proof
       let a be A;
-      assume (a:A) IN (frag_support:(A)frag->A->bool) (c:(A)frag) [5];
-      (a:A) IN (s:A->bool)
-      ==> (frag_support:(A)frag->A->bool) ((frag_of:A->(A)frag) (a:A)) SUBSET
-          (s:A->bool) [6]
+      assume a IN frag_support c [5];
+      a IN s ==> frag_support (frag_of a) SUBSET s [6]
       proof
-        assume (a:A) IN (s:A->bool) [7];
-        {(a:A)} SUBSET (s:A->bool) [8]
+        assume a IN s [7];
+        {a} SUBSET s [8]
           by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM SET_TAC []),3,5,7;
       qed
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [FRAG_SUPPORT_0; EMPTY_SUBSET; FRAG_SUPPORT_OF]),3,5,7,8;
-      ~((a:A) IN (s:A->bool))
-      ==> (frag_support:(A)frag->A->bool) (frag_0:(A)frag) SUBSET
-          (s:A->bool) [9]
+      ~(a IN s) ==> frag_support frag_0 SUBSET s [9]
       proof
-        assume ~((a:A) IN (s:A->bool)) [10];
+        assume ~(a IN s) [10];
       qed
         by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC [FRAG_SUPPORT_0; EMPTY_SUBSET; FRAG_SUPPORT_OF]),3,5,10;
     qed by MIZ3_HOL_BRANCHES [""; ""] 2 (COND_CASES_TAC),3,5,6,9;
-    (UNIONS:((A->bool)->bool)->A->bool)
-    {(frag_support:(A)frag->A->bool)
-     ((\(f:A).
-           if (f:A) IN (s:A->bool)
-           then (frag_of:A->(A)frag) (f:A)
-           else (frag_0:(A)frag))
-     (a:A)) | (a:A) IN (frag_support:(A)frag->A->bool) (c:(A)frag)} SUBSET
-    (s:A->bool) [11]
+    UNIONS
+    {frag_support ((\f. if f IN s then frag_of f else frag_0) a) | a IN
+                                                         frag_support c} SUBSET
+    s [11]
       by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [UNIONS_SUBSET; FORALL_IN_GSPEC])),3,4;
-    (frag_support:(A)frag->A->bool)
-    ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-     (\(f:A).
-          if (f:A) IN (s:A->bool)
-          then (frag_of:A->(A)frag) (f:A)
-          else (frag_0:(A)frag))
-    (c:(A)frag)) SUBSET
-    (UNIONS:((A->bool)->bool)->A->bool)
-    {(frag_support:(A)frag->A->bool)
-     ((\(f:A).
-           if (f:A) IN (s:A->bool)
-           then (frag_of:A->(A)frag) (f:A)
-           else (frag_0:(A)frag))
-     (a:A)) | (a:A) IN (frag_support:(A)frag->A->bool) (c:(A)frag)}
-    ==> (frag_support:(A)frag->A->bool)
-        ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-         (\(f:A).
-              if (f:A) IN (s:A->bool)
-              then (frag_of:A->(A)frag) (f:A)
-              else (frag_0:(A)frag))
-        (c:(A)frag)) SUBSET
-        (s:A->bool) [12]
+    frag_support (frag_extend (\f. if f IN s then frag_of f else frag_0) c) SUBSET
+    UNIONS
+    {frag_support ((\f. if f IN s then frag_of f else frag_0) a) | a IN
+                                                         frag_support c}
+    ==> frag_support (frag_extend (\f. if f IN s then frag_of f else frag_0) c) SUBSET
+    s [12]
       by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ_ALT] SUBSET_TRANS))),3,11;
-    (frag_support:(A)frag->A->bool)
-    ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-     (\(f:A).
-          if (f:A) IN (s:A->bool)
-          then (frag_of:A->(A)frag) (f:A)
-          else (frag_0:(A)frag))
-    (c:(A)frag)) SUBSET
-    (s:A->bool) [13] by MIZ3_HOL_BRANCHES [""] 1 (W
+    frag_support (frag_extend (\f. if f IN s then frag_of f else frag_0) c) SUBSET
+    s [13] by MIZ3_HOL_BRANCHES [""] 1 (W
   ((o) ((o) ((o) MP_TAC (PART_MATCH lhand FRAG_SUPPORT_FRAG_EXTEND)) lhand)
      snd)),3,12;
-    !(a:A).
-        (a:A) IN (frag_support:(A)frag->A->bool) (c:(A)frag)
-        ==> (frag_support:(A)frag->A->bool)
-            (if (a:A) IN (s:A->bool)
-             then (frag_0:(A)frag)
-             else (frag_of:A->(A)frag) (a:A)) SUBSET
-            (t:A->bool) [14]
+    !a.
+    a IN frag_support c
+    ==> frag_support (if a IN s then frag_0 else frag_of a) SUBSET t [14]
     proof
       let a be A;
-      assume (a:A) IN (frag_support:(A)frag->A->bool) (c:(A)frag) [15];
-      (a:A) IN (s:A->bool)
-      ==> (frag_support:(A)frag->A->bool) (frag_0:(A)frag) SUBSET
-          (t:A->bool) [16]
+      assume a IN frag_support c [15];
+      a IN s ==> frag_support frag_0 SUBSET t [16]
       proof
-        assume (a:A) IN (s:A->bool) [17];
+        assume a IN s [17];
       qed
         by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC [FRAG_SUPPORT_0; EMPTY_SUBSET; FRAG_SUPPORT_OF]),3,15,17;
-      ~((a:A) IN (s:A->bool))
-      ==> (frag_support:(A)frag->A->bool) ((frag_of:A->(A)frag) (a:A)) SUBSET
-          (t:A->bool) [18]
+      ~(a IN s) ==> frag_support (frag_of a) SUBSET t [18]
       proof
-        assume ~((a:A) IN (s:A->bool)) [19];
-        {(a:A)} SUBSET (t:A->bool) [20]
+        assume ~(a IN s) [19];
+        {a} SUBSET t [20]
           by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM SET_TAC []),3,15,19;
       qed
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [FRAG_SUPPORT_0; EMPTY_SUBSET; FRAG_SUPPORT_OF]),3,15,19,20;
     qed by MIZ3_HOL_BRANCHES [""; ""] 2 (COND_CASES_TAC),3,15,16,18;
-    (UNIONS:((A->bool)->bool)->A->bool)
-    {(frag_support:(A)frag->A->bool)
-     ((\(f:A).
-           if (f:A) IN (s:A->bool)
-           then (frag_0:(A)frag)
-           else (frag_of:A->(A)frag) (f:A))
-     (a:A)) | (a:A) IN (frag_support:(A)frag->A->bool) (c:(A)frag)} SUBSET
-    (t:A->bool) [21]
+    UNIONS
+    {frag_support ((\f. if f IN s then frag_0 else frag_of f) a) | a IN
+                                                         frag_support c} SUBSET
+    t [21]
       by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [UNIONS_SUBSET; FORALL_IN_GSPEC])),3,14;
-    (frag_support:(A)frag->A->bool)
-    ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-     (\(f:A).
-          if (f:A) IN (s:A->bool)
-          then (frag_0:(A)frag)
-          else (frag_of:A->(A)frag) (f:A))
-    (c:(A)frag)) SUBSET
-    (UNIONS:((A->bool)->bool)->A->bool)
-    {(frag_support:(A)frag->A->bool)
-     ((\(f:A).
-           if (f:A) IN (s:A->bool)
-           then (frag_0:(A)frag)
-           else (frag_of:A->(A)frag) (f:A))
-     (a:A)) | (a:A) IN (frag_support:(A)frag->A->bool) (c:(A)frag)}
-    ==> (frag_support:(A)frag->A->bool)
-        ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-         (\(f:A).
-              if (f:A) IN (s:A->bool)
-              then (frag_0:(A)frag)
-              else (frag_of:A->(A)frag) (f:A))
-        (c:(A)frag)) SUBSET
-        (t:A->bool) [22]
+    frag_support (frag_extend (\f. if f IN s then frag_0 else frag_of f) c) SUBSET
+    UNIONS
+    {frag_support ((\f. if f IN s then frag_0 else frag_of f) a) | a IN
+                                                         frag_support c}
+    ==> frag_support (frag_extend (\f. if f IN s then frag_0 else frag_of f) c) SUBSET
+    t [22]
       by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ_ALT] SUBSET_TRANS))),3,21;
-    (frag_support:(A)frag->A->bool)
-    ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-     (\(f:A).
-          if (f:A) IN (s:A->bool)
-          then (frag_0:(A)frag)
-          else (frag_of:A->(A)frag) (f:A))
-    (c:(A)frag)) SUBSET
-    (t:A->bool) [23] by MIZ3_HOL_BRANCHES [""] 1 (W
+    frag_support (frag_extend (\f. if f IN s then frag_0 else frag_of f) c) SUBSET
+    t [23] by MIZ3_HOL_BRANCHES [""] 1 (W
   ((o) ((o) ((o) MP_TAC (PART_MATCH lhand FRAG_SUPPORT_FRAG_EXTEND)) lhand)
      snd)),3,22;
-    (frag_support:(A)frag->A->bool)
-    ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-     (\(f:A).
-          if (f:A) IN (s:A->bool)
-          then (frag_of:A->(A)frag) (f:A)
-          else (frag_0:(A)frag))
-    (c:(A)frag)) SUBSET
-    (s:A->bool) /\
-    (frag_support:(A)frag->A->bool)
-    ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-     (\(f:A).
-          if (f:A) IN (s:A->bool)
-          then (frag_0:(A)frag)
-          else (frag_of:A->(A)frag) (f:A))
-    (c:(A)frag)) SUBSET
-    (t:A->bool) [24] by MIZ3_HOL_BRANCHES [""] 2 (CONJ_TAC),3,13,23;
-    (frag_add:(A)frag->(A)frag->(A)frag) (frag_0:(A)frag)
-    (frag_0:(A)frag) =
-    (frag_0:(A)frag) [25] from CONV_TAC FRAG_MODULE;
-    !(a:A).
-        (a:A) IN (s:A->bool) UNION (t:A->bool)
-        ==> (frag_add:(A)frag->(A)frag->(A)frag)
-            (if (a:A) IN (s:A->bool)
-             then (frag_of:A->(A)frag) (a:A)
-             else (frag_0:(A)frag))
-            (if (a:A) IN (s:A->bool)
-             then (frag_0:(A)frag)
-             else (frag_of:A->(A)frag) (a:A)) =
-            (frag_of:A->(A)frag) (a:A) [26]
+    frag_support (frag_extend (\f. if f IN s then frag_of f else frag_0) c) SUBSET
+    s /\
+    frag_support (frag_extend (\f. if f IN s then frag_0 else frag_of f) c) SUBSET
+    t [24] by MIZ3_HOL_BRANCHES [""] 2 (CONJ_TAC),3,13,23;
+    frag_add (frag_0 :(A)frag) (frag_0 :(A)frag) = (frag_0 :(A)frag) [25]
+      from CONV_TAC FRAG_MODULE;
+    !a.
+    a IN s UNION t
+    ==> frag_add (if a IN s then frag_of a else frag_0)
+    (if a IN s then frag_0 else frag_of a) =
+    frag_of a [26]
     proof
       let a be A;
-      assume (a:A) IN (s:A->bool) UNION (t:A->bool) [27];
-      (a:A) IN (s:A->bool)
-      ==> (frag_add:(A)frag->(A)frag->(A)frag)
-          ((frag_of:A->(A)frag) (a:A))
-          (if (T:bool)
-           then (frag_0:(A)frag)
-           else (frag_of:A->(A)frag) (a:A)) =
-          (frag_of:A->(A)frag) (a:A) [28]
+      assume a IN s UNION t [27];
+      a IN s
+      ==> frag_add (frag_of a) (if T then frag_0 else frag_of a) =
+          frag_of a [28]
       proof
-        assume (a:A) IN (s:A->bool) [29];
-        (frag_add:(A)frag->(A)frag->(A)frag)
-        ((frag_of:A->(A)frag) (a:A))
-        (frag_0:(A)frag) =
-        (frag_of:A->(A)frag) (a:A) [30]
+        assume a IN s [29];
+        frag_add (frag_of a) frag_0 = frag_of a [30]
           by MIZ3_HOL_CONTEXT [""; ""] (CONV_TAC FRAG_MODULE),27,29;
       qed by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC []),27,29,30;
-      ~((a:A) IN (s:A->bool))
-      ==> (frag_add:(A)frag->(A)frag->(A)frag) (frag_0:(A)frag)
-          (if (F:bool)
-           then (frag_0:(A)frag)
-           else (frag_of:A->(A)frag) (a:A)) =
-          (frag_of:A->(A)frag) (a:A) [31]
+      ~(a IN s)
+      ==> frag_add frag_0 (if F then frag_0 else frag_of a) = frag_of a [31]
       proof
-        assume ~((a:A) IN (s:A->bool)) [32];
-        (frag_add:(A)frag->(A)frag->(A)frag) (frag_0:(A)frag)
-        ((frag_of:A->(A)frag) (a:A)) =
-        (frag_of:A->(A)frag) (a:A) [33]
+        assume ~(a IN s) [32];
+        frag_add frag_0 (frag_of a) = frag_of a [33]
           by MIZ3_HOL_CONTEXT [""; ""] (CONV_TAC FRAG_MODULE),27,32;
       qed by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC []),27,32,33;
     qed by MIZ3_HOL_BRANCHES [""] 2 (COND_CASES_TAC),27,28,31;
-    !(c1:(A)frag) (c2:(A)frag).
-        (frag_add:(A)frag->(A)frag->(A)frag)
-        ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-         (\(f:A).
-              if (f:A) IN (s:A->bool)
-              then (frag_of:A->(A)frag) (f:A)
-              else (frag_0:(A)frag))
-        (c1:(A)frag))
-        ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-         (\(f:A).
-              if (f:A) IN (s:A->bool)
-              then (frag_0:(A)frag)
-              else (frag_of:A->(A)frag) (f:A))
-        (c1:(A)frag)) =
-        (c1:(A)frag) /\
-        (frag_add:(A)frag->(A)frag->(A)frag)
-        ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-         (\(f:A).
-              if (f:A) IN (s:A->bool)
-              then (frag_of:A->(A)frag) (f:A)
-              else (frag_0:(A)frag))
-        (c2:(A)frag))
-        ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-         (\(f:A).
-              if (f:A) IN (s:A->bool)
-              then (frag_0:(A)frag)
-              else (frag_of:A->(A)frag) (f:A))
-        (c2:(A)frag)) =
-        (c2:(A)frag)
-        ==> (frag_add:(A)frag->(A)frag->(A)frag)
-            ((frag_sub:(A)frag->(A)frag->(A)frag)
-             ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-              (\(f:A).
-                   if (f:A) IN (s:A->bool)
-                   then (frag_of:A->(A)frag) (f:A)
-                   else (frag_0:(A)frag))
-             (c1:(A)frag))
-            ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-             (\(f:A).
-                  if (f:A) IN (s:A->bool)
-                  then (frag_of:A->(A)frag) (f:A)
-                  else (frag_0:(A)frag))
-            (c2:(A)frag)))
-            ((frag_sub:(A)frag->(A)frag->(A)frag)
-             ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-              (\(f:A).
-                   if (f:A) IN (s:A->bool)
-                   then (frag_0:(A)frag)
-                   else (frag_of:A->(A)frag) (f:A))
-             (c1:(A)frag))
-            ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-             (\(f:A).
-                  if (f:A) IN (s:A->bool)
-                  then (frag_0:(A)frag)
-                  else (frag_of:A->(A)frag) (f:A))
-            (c2:(A)frag))) =
-            (frag_sub:(A)frag->(A)frag->(A)frag) (c1:(A)frag)
-            (c2:(A)frag) [34] from CONV_TAC FRAG_MODULE;
-    (!(a:A).
-         (a:A) IN (s:A->bool) UNION (t:A->bool)
-         ==> (frag_add:(A)frag->(A)frag->(A)frag)
-             (if (a:A) IN (s:A->bool)
-              then (frag_of:A->(A)frag) (a:A)
-              else (frag_0:(A)frag))
-             (if (a:A) IN (s:A->bool)
-              then (frag_0:(A)frag)
-              else (frag_of:A->(A)frag) (a:A)) =
-             (frag_of:A->(A)frag) (a:A)) /\
-    (!(c1:(A)frag) (c2:(A)frag).
-         (frag_add:(A)frag->(A)frag->(A)frag)
-         ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-          (\(f:A).
-               if (f:A) IN (s:A->bool)
-               then (frag_of:A->(A)frag) (f:A)
-               else (frag_0:(A)frag))
-         (c1:(A)frag))
-         ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-          (\(f:A).
-               if (f:A) IN (s:A->bool)
-               then (frag_0:(A)frag)
-               else (frag_of:A->(A)frag) (f:A))
-         (c1:(A)frag)) =
-         (c1:(A)frag) /\
-         (frag_add:(A)frag->(A)frag->(A)frag)
-         ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-          (\(f:A).
-               if (f:A) IN (s:A->bool)
-               then (frag_of:A->(A)frag) (f:A)
-               else (frag_0:(A)frag))
-         (c2:(A)frag))
-         ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-          (\(f:A).
-               if (f:A) IN (s:A->bool)
-               then (frag_0:(A)frag)
-               else (frag_of:A->(A)frag) (f:A))
-         (c2:(A)frag)) =
-         (c2:(A)frag)
-         ==> (frag_add:(A)frag->(A)frag->(A)frag)
-             ((frag_sub:(A)frag->(A)frag->(A)frag)
-              ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-               (\(f:A).
-                    if (f:A) IN (s:A->bool)
-                    then (frag_of:A->(A)frag) (f:A)
-                    else (frag_0:(A)frag))
-              (c1:(A)frag))
-             ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-              (\(f:A).
-                   if (f:A) IN (s:A->bool)
-                   then (frag_of:A->(A)frag) (f:A)
-                   else (frag_0:(A)frag))
-             (c2:(A)frag)))
-             ((frag_sub:(A)frag->(A)frag->(A)frag)
-              ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-               (\(f:A).
-                    if (f:A) IN (s:A->bool)
-                    then (frag_0:(A)frag)
-                    else (frag_of:A->(A)frag) (f:A))
-              (c1:(A)frag))
-             ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-              (\(f:A).
-                   if (f:A) IN (s:A->bool)
-                   then (frag_0:(A)frag)
-                   else (frag_of:A->(A)frag) (f:A))
-             (c2:(A)frag))) =
-             (frag_sub:(A)frag->(A)frag->(A)frag) (c1:(A)frag)
-             (c2:(A)frag)) [35]
-      by MIZ3_HOL_BRANCHES [] 2 (CONJ_TAC),26,34;
-    (frag_add:(A)frag->(A)frag->(A)frag) (frag_0:(A)frag)
-    (frag_0:(A)frag) =
-    (frag_0:(A)frag) /\
-    (!(a:A).
-         (a:A) IN (s:A->bool) UNION (t:A->bool)
-         ==> (frag_add:(A)frag->(A)frag->(A)frag)
-             (if (a:A) IN (s:A->bool)
-              then (frag_of:A->(A)frag) (a:A)
-              else (frag_0:(A)frag))
-             (if (a:A) IN (s:A->bool)
-              then (frag_0:(A)frag)
-              else (frag_of:A->(A)frag) (a:A)) =
-             (frag_of:A->(A)frag) (a:A)) /\
-    (!(c1:(A)frag) (c2:(A)frag).
-         (frag_add:(A)frag->(A)frag->(A)frag)
-         ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-          (\(f:A).
-               if (f:A) IN (s:A->bool)
-               then (frag_of:A->(A)frag) (f:A)
-               else (frag_0:(A)frag))
-         (c1:(A)frag))
-         ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-          (\(f:A).
-               if (f:A) IN (s:A->bool)
-               then (frag_0:(A)frag)
-               else (frag_of:A->(A)frag) (f:A))
-         (c1:(A)frag)) =
-         (c1:(A)frag) /\
-         (frag_add:(A)frag->(A)frag->(A)frag)
-         ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-          (\(f:A).
-               if (f:A) IN (s:A->bool)
-               then (frag_of:A->(A)frag) (f:A)
-               else (frag_0:(A)frag))
-         (c2:(A)frag))
-         ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-          (\(f:A).
-               if (f:A) IN (s:A->bool)
-               then (frag_0:(A)frag)
-               else (frag_of:A->(A)frag) (f:A))
-         (c2:(A)frag)) =
-         (c2:(A)frag)
-         ==> (frag_add:(A)frag->(A)frag->(A)frag)
-             ((frag_sub:(A)frag->(A)frag->(A)frag)
-              ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-               (\(f:A).
-                    if (f:A) IN (s:A->bool)
-                    then (frag_of:A->(A)frag) (f:A)
-                    else (frag_0:(A)frag))
-              (c1:(A)frag))
-             ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-              (\(f:A).
-                   if (f:A) IN (s:A->bool)
-                   then (frag_of:A->(A)frag) (f:A)
-                   else (frag_0:(A)frag))
-             (c2:(A)frag)))
-             ((frag_sub:(A)frag->(A)frag->(A)frag)
-              ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-               (\(f:A).
-                    if (f:A) IN (s:A->bool)
-                    then (frag_0:(A)frag)
-                    else (frag_of:A->(A)frag) (f:A))
-              (c1:(A)frag))
-             ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-              (\(f:A).
-                   if (f:A) IN (s:A->bool)
-                   then (frag_0:(A)frag)
-                   else (frag_of:A->(A)frag) (f:A))
-             (c2:(A)frag))) =
-             (frag_sub:(A)frag->(A)frag->(A)frag) (c1:(A)frag)
-             (c2:(A)frag)) [36]
-      by MIZ3_HOL_BRANCHES [] 2 (CONJ_TAC),25,35;
-    (frag_add:(A)frag->(A)frag->(A)frag)
-    ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-     (\(f:A).
-          if (f:A) IN (s:A->bool)
-          then (frag_of:A->(A)frag) (f:A)
-          else (frag_0:(A)frag))
-    (frag_0:(A)frag))
-    ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-     (\(f:A).
-          if (f:A) IN (s:A->bool)
-          then (frag_0:(A)frag)
-          else (frag_of:A->(A)frag) (f:A))
-    (frag_0:(A)frag)) =
-    (frag_0:(A)frag) /\
-    (!(a:A).
-         (a:A) IN (s:A->bool) UNION (t:A->bool)
-         ==> (frag_add:(A)frag->(A)frag->(A)frag)
-             ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-              (\(f:A).
-                   if (f:A) IN (s:A->bool)
-                   then (frag_of:A->(A)frag) (f:A)
-                   else (frag_0:(A)frag))
-             ((frag_of:A->(A)frag) (a:A)))
-             ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-              (\(f:A).
-                   if (f:A) IN (s:A->bool)
-                   then (frag_0:(A)frag)
-                   else (frag_of:A->(A)frag) (f:A))
-             ((frag_of:A->(A)frag) (a:A))) =
-             (frag_of:A->(A)frag) (a:A)) /\
-    (!(c1:(A)frag) (c2:(A)frag).
-         (frag_add:(A)frag->(A)frag->(A)frag)
-         ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-          (\(f:A).
-               if (f:A) IN (s:A->bool)
-               then (frag_of:A->(A)frag) (f:A)
-               else (frag_0:(A)frag))
-         (c1:(A)frag))
-         ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-          (\(f:A).
-               if (f:A) IN (s:A->bool)
-               then (frag_0:(A)frag)
-               else (frag_of:A->(A)frag) (f:A))
-         (c1:(A)frag)) =
-         (c1:(A)frag) /\
-         (frag_add:(A)frag->(A)frag->(A)frag)
-         ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-          (\(f:A).
-               if (f:A) IN (s:A->bool)
-               then (frag_of:A->(A)frag) (f:A)
-               else (frag_0:(A)frag))
-         (c2:(A)frag))
-         ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-          (\(f:A).
-               if (f:A) IN (s:A->bool)
-               then (frag_0:(A)frag)
-               else (frag_of:A->(A)frag) (f:A))
-         (c2:(A)frag)) =
-         (c2:(A)frag)
-         ==> (frag_add:(A)frag->(A)frag->(A)frag)
-             ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-              (\(f:A).
-                   if (f:A) IN (s:A->bool)
-                   then (frag_of:A->(A)frag) (f:A)
-                   else (frag_0:(A)frag))
-             ((frag_sub:(A)frag->(A)frag->(A)frag) (c1:(A)frag)
-             (c2:(A)frag)))
-             ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-              (\(f:A).
-                   if (f:A) IN (s:A->bool)
-                   then (frag_0:(A)frag)
-                   else (frag_of:A->(A)frag) (f:A))
-             ((frag_sub:(A)frag->(A)frag->(A)frag) (c1:(A)frag)
-             (c2:(A)frag))) =
-             (frag_sub:(A)frag->(A)frag->(A)frag) (c1:(A)frag)
-             (c2:(A)frag)) [37]
+    !c1 c2.
+    frag_add (frag_extend (\f. if f IN s then frag_of f else frag_0) c1)
+    (frag_extend (\f. if f IN s then frag_0 else frag_of f) c1) =
+    c1 /\
+    frag_add (frag_extend (\f. if f IN s then frag_of f else frag_0) c2)
+    (frag_extend (\f. if f IN s then frag_0 else frag_of f) c2) =
+    c2
+    ==> frag_add
+    (frag_sub (frag_extend (\f. if f IN s then frag_of f else frag_0) c1)
+    (frag_extend (\f. if f IN s then frag_of f else frag_0) c2))
+    (frag_sub (frag_extend (\f. if f IN s then frag_0 else frag_of f) c1)
+    (frag_extend (\f. if f IN s then frag_0 else frag_of f) c2)) =
+    frag_sub c1 c2 [34] from CONV_TAC FRAG_MODULE;
+    (!a.
+    a IN s UNION t
+    ==> frag_add (if a IN s then frag_of a else frag_0)
+    (if a IN s then frag_0 else frag_of a) =
+    frag_of a) /\
+    (!c1 c2.
+    frag_add (frag_extend (\f. if f IN s then frag_of f else frag_0) c1)
+    (frag_extend (\f. if f IN s then frag_0 else frag_of f) c1) =
+    c1 /\
+    frag_add (frag_extend (\f. if f IN s then frag_of f else frag_0) c2)
+    (frag_extend (\f. if f IN s then frag_0 else frag_of f) c2) =
+    c2
+    ==> frag_add
+    (frag_sub
+    (frag_extend (\f. if f IN s then frag_of f else frag_0) c1)
+    (frag_extend (\f. if f IN s then frag_of f else frag_0) c2))
+    (frag_sub
+    (frag_extend (\f. if f IN s then frag_0 else frag_of f) c1)
+    (frag_extend (\f. if f IN s then frag_0 else frag_of f) c2)) =
+    frag_sub c1 c2) [35] by MIZ3_HOL_BRANCHES [] 2 (CONJ_TAC),26,34;
+    frag_add (frag_0 :(A)frag) (frag_0 :(A)frag) = (frag_0 :(A)frag) /\
+    (!a.
+    a IN s UNION t
+    ==> frag_add (if a IN s then frag_of a else (frag_0 :(A)frag))
+    (if a IN s then (frag_0 :(A)frag) else frag_of a) =
+    frag_of a) /\
+    (!c1 c2.
+    frag_add
+    (frag_extend (\f. if f IN s then frag_of f else (frag_0 :(A)frag)) c1)
+    (frag_extend (\f. if f IN s then (frag_0 :(A)frag) else frag_of f) c1) =
+    c1 /\
+    frag_add
+    (frag_extend (\f. if f IN s then frag_of f else (frag_0 :(A)frag)) c2)
+    (frag_extend (\f. if f IN s then (frag_0 :(A)frag) else frag_of f) c2) =
+    c2
+    ==> frag_add
+    (frag_sub
+    (frag_extend (\f. if f IN s then frag_of f else (frag_0 :(A)frag))
+    c1)
+    (frag_extend (\f. if f IN s then frag_of f else (frag_0 :(A)frag))
+    c2))
+    (frag_sub
+    (frag_extend (\f. if f IN s then (frag_0 :(A)frag) else frag_of f)
+    c1)
+    (frag_extend (\f. if f IN s then (frag_0 :(A)frag) else frag_of f)
+    c2)) =
+    frag_sub c1 c2) [36] by MIZ3_HOL_BRANCHES [] 2 (CONJ_TAC),25,35;
+    frag_add (frag_extend (\f. if f IN s then frag_of f else frag_0) frag_0)
+    (frag_extend (\f. if f IN s then frag_0 else frag_of f) frag_0) =
+    frag_0 /\
+    (!a.
+    a IN s UNION t
+    ==> frag_add
+    (frag_extend (\f. if f IN s then frag_of f else frag_0) (frag_of a))
+    (frag_extend (\f. if f IN s then frag_0 else frag_of f) (frag_of a)) =
+    frag_of a) /\
+    (!c1 c2.
+    frag_add (frag_extend (\f. if f IN s then frag_of f else frag_0) c1)
+    (frag_extend (\f. if f IN s then frag_0 else frag_of f) c1) =
+    c1 /\
+    frag_add (frag_extend (\f. if f IN s then frag_of f else frag_0) c2)
+    (frag_extend (\f. if f IN s then frag_0 else frag_of f) c2) =
+    c2
+    ==> frag_add
+    (frag_extend (\f. if f IN s then frag_of f else frag_0)
+    (frag_sub c1 c2))
+    (frag_extend (\f. if f IN s then frag_0 else frag_of f)
+    (frag_sub c1 c2)) =
+    frag_sub c1 c2) [37]
       by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [FRAG_EXTEND_0; FRAG_EXTEND_SUB; FRAG_EXTEND_OF]),36;
-    !(c:(A)frag).
-        (frag_support:(A)frag->A->bool) (c:(A)frag) SUBSET
-        (s:A->bool) UNION (t:A->bool)
-        ==> (frag_add:(A)frag->(A)frag->(A)frag)
-            ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-             (\(f:A).
-                  if (f:A) IN (s:A->bool)
-                  then (frag_of:A->(A)frag) (f:A)
-                  else (frag_0:(A)frag))
-            (c:(A)frag))
-            ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-             (\(f:A).
-                  if (f:A) IN (s:A->bool)
-                  then (frag_0:(A)frag)
-                  else (frag_of:A->(A)frag) (f:A))
-            (c:(A)frag)) =
-            (c:(A)frag) [38]
-      by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC FRAG_INDUCTION),37;
-    (frag_support:(A)frag->A->bool) (c:(A)frag) SUBSET
-    (s:A->bool) UNION (t:A->bool)
-    ==> (frag_add:(A)frag->(A)frag->(A)frag)
-        ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-         (\(f:A).
-              if (f:A) IN (s:A->bool)
-              then (frag_of:A->(A)frag) (f:A)
-              else (frag_0:(A)frag))
-        (c:(A)frag))
-        ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-         (\(f:A).
-              if (f:A) IN (s:A->bool)
-              then (frag_0:(A)frag)
-              else (frag_of:A->(A)frag) (f:A))
-        (c:(A)frag)) =
-        (c:(A)frag) [39]
+    !c.
+    frag_support c SUBSET s UNION t
+    ==> frag_add (frag_extend (\f. if f IN s then frag_of f else frag_0) c)
+    (frag_extend (\f. if f IN s then frag_0 else frag_of f) c) =
+    c [38] by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC FRAG_INDUCTION),37;
+    frag_support c SUBSET s UNION t
+    ==> frag_add (frag_extend (\f. if f IN s then frag_of f else frag_0) c)
+    (frag_extend (\f. if f IN s then frag_0 else frag_of f) c) =
+    c [39]
       by MIZ3_HOL_BRANCHES [] 1 (SPEC_TAC ((parse_term "c:A frag"), (parse_term "c:A frag"))),38;
-    (frag_add:(A)frag->(A)frag->(A)frag)
-    ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-     (\(f:A).
-          if (f:A) IN (s:A->bool)
-          then (frag_of:A->(A)frag) (f:A)
-          else (frag_0:(A)frag))
-    (c:(A)frag))
-    ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-     (\(f:A).
-          if (f:A) IN (s:A->bool)
-          then (frag_0:(A)frag)
-          else (frag_of:A->(A)frag) (f:A))
-    (c:(A)frag)) =
-    (c:(A)frag) [40] by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM MP_TAC),3,39;
-    ((frag_support:(A)frag->A->bool)
-     ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-      (\(f:A).
-           if (f:A) IN (s:A->bool)
-           then (frag_of:A->(A)frag) (f:A)
-           else (frag_0:(A)frag))
-     (c:(A)frag)) SUBSET
-     (s:A->bool) /\
-     (frag_support:(A)frag->A->bool)
-     ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-      (\(f:A).
-           if (f:A) IN (s:A->bool)
-           then (frag_0:(A)frag)
-           else (frag_of:A->(A)frag) (f:A))
-     (c:(A)frag)) SUBSET
-     (t:A->bool)) /\
-    (frag_add:(A)frag->(A)frag->(A)frag)
-    ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-     (\(f:A).
-          if (f:A) IN (s:A->bool)
-          then (frag_of:A->(A)frag) (f:A)
-          else (frag_0:(A)frag))
-    (c:(A)frag))
-    ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-     (\(f:A).
-          if (f:A) IN (s:A->bool)
-          then (frag_0:(A)frag)
-          else (frag_of:A->(A)frag) (f:A))
-    (c:(A)frag)) =
-    (c:(A)frag) [41] by MIZ3_HOL_BRANCHES [""] 2 (CONJ_TAC),3,24,40;
-    (frag_support:(A)frag->A->bool)
-    ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-     (\(f:A).
-          if (f:A) IN (s:A->bool)
-          then (frag_of:A->(A)frag) (f:A)
-          else (frag_0:(A)frag))
-    (c:(A)frag)) SUBSET
-    (s:A->bool) /\
-    (frag_support:(A)frag->A->bool)
-    ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-     (\(f:A).
-          if (f:A) IN (s:A->bool)
-          then (frag_0:(A)frag)
-          else (frag_of:A->(A)frag) (f:A))
-    (c:(A)frag)) SUBSET
-    (t:A->bool) /\
-    (frag_add:(A)frag->(A)frag->(A)frag)
-    ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-     (\(f:A).
-          if (f:A) IN (s:A->bool)
-          then (frag_of:A->(A)frag) (f:A)
-          else (frag_0:(A)frag))
-    (c:(A)frag))
-    ((frag_extend:(A->(A)frag)->(A)frag->(A)frag)
-     (\(f:A).
-          if (f:A) IN (s:A->bool)
-          then (frag_0:(A)frag)
-          else (frag_of:A->(A)frag) (f:A))
-    (c:(A)frag)) =
-    (c:(A)frag) [42]
-      by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [CONJ_ASSOC]),3,41;
+    frag_add (frag_extend (\f. if f IN s then frag_of f else frag_0) c)
+    (frag_extend (\f. if f IN s then frag_0 else frag_of f) c) =
+    c [40] by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM MP_TAC),3,39;
+    (frag_support (frag_extend (\f. if f IN s then frag_of f else frag_0) c) SUBSET
+    s /\
+    frag_support (frag_extend (\f. if f IN s then frag_0 else frag_of f) c) SUBSET
+    t) /\
+    frag_add (frag_extend (\f. if f IN s then frag_of f else frag_0) c)
+    (frag_extend (\f. if f IN s then frag_0 else frag_of f) c) =
+    c [41] by MIZ3_HOL_BRANCHES [""] 2 (CONJ_TAC),3,24,40;
+    frag_support (frag_extend (\f. if f IN s then frag_of f else frag_0) c) SUBSET
+    s /\
+    frag_support (frag_extend (\f. if f IN s then frag_0 else frag_of f) c) SUBSET
+    t /\
+    frag_add (frag_extend (\f. if f IN s then frag_of f else frag_0) c)
+    (frag_extend (\f. if f IN s then frag_0 else frag_of f) c) =
+    c [42] by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [CONJ_ASSOC]),3,41;
   qed
     by MIZ3_HOL_BRANCHES [""] 1 (MAP_EVERY EXISTS_TAC
   [parse_term

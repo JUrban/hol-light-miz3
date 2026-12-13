@@ -166,7 +166,7 @@ Examples/dickson.ml	1	0	0	0	0	0	1	0
 Examples/digit_serial_methods.ml	22	0	4	0	0	0	18	0
 Examples/division_algebras.ml	6	0	6	0	0	0	0	0
 Examples/dlo.ml	14	0	0	0	0	0	14	0
-Examples/doomsday.ml	51	0	0	0	0	0	51	0
+Examples/doomsday.ml	51	51	0	0	0	0	0	0
 Examples/forster.ml	5	0	0	0	0	0	5	0
 Examples/gcdrecurrence.ml	15	0	0	0	0	0	15	0
 Examples/harmonicsum.ml	2	0	0	0	0	0	2	0
@@ -187,7 +187,7 @@ Examples/multiwf.ml	31	0	0	0	0	0	31	0
 Examples/padics.ml	71	10	61	0	0	0	0	0
 Examples/pell.ml	69	2	0	0	0	0	67	0
 Examples/polylog.ml	5	2	3	0	0	0	0	0
-Examples/prog.ml	53	0	0	0	0	0	53	0
+Examples/prog.ml	53	53	0	0	0	0	0	0
 Examples/prover9.ml	11	0	0	0	0	0	11	0
 Examples/pseudoprime.ml	42	0	0	0	0	0	42	0
 Examples/rectypes.ml	0	0	0	0	0	0	0	0
@@ -294,7 +294,7 @@ IEEE/common.hl	23	0	0	0	0	0	23	0
 IEEE/fixed.hl	1	0	0	0	0	0	1	0
 IEEE/fixed_thms.hl	84	0	0	0	0	0	84	0
 IEEE/float.hl	1	0	0	0	0	0	1	0
-IEEE/float_thms.hl	78	0	0	0	0	0	78	0
+IEEE/float_thms.hl	78	5	0	0	0	0	73	0
 IEEE/ieee.hl	1	0	0	0	0	0	1	0
 IEEE/ieee_thms.hl	32	0	0	0	0	0	32	0
 IEEE/make.ml	0	0	0	0	0	0	0	0
@@ -333,7 +333,7 @@ Library/card.ml	286	283	0	0	0	0	3	0
 Library/components.ml	25	0	0	0	0	0	25	0
 Library/fieldtheory.ml	344	0	344	0	0	0	0	0
 Library/floor.ml	100	0	84	0	0	0	16	0
-Library/frag.ml	39	0	0	0	0	0	39	0
+Library/frag.ml	39	39	0	0	0	0	0	0
 Library/grouptheory.ml	1207	8	1193	0	0	0	6	0
 Library/integer.ml	218	218	0	0	0	0	0	0
 Library/isum.ml	96	96	0	0	0	0	0	0

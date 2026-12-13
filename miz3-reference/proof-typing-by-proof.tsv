@@ -1,10 +1,7 @@
 file	selector	typed_symbols	distinct_symbols
 Autoformalization/fifteen_theorem.ml	@binding:Autoformalization/fifteen_theorem.ml:3289:4:IQ_111_CORNER_CASES:0	21553	9
 100/polyhedron.ml	@binding:100/polyhedron.ml:876:4:EULER_POLYHEDRAL_CONE:0	16236	88
-IEEE/float_thms.hl	@binding:IEEE/float_thms.hl:1725:4:FLOAT_RD_NEAREST_CLOSEST:0	13307	40
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:23498:4:ABSOLUTELY_CONTINUOUS_ON_INTERIOR:0	11515	55
-IEEE/float_thms.hl	@binding:IEEE/float_thms.hl:2959:4:FLOAT_IS_CLOSEST_FIXED:0	10844	38
-IEEE/float_thms.hl	@binding:IEEE/float_thms.hl:1171:4:FLOAT_RD_IS_FLOAT:0	10839	39
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:11333:4:DOMINATED_CONVERGENCE:0	10783	41
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:5321:19:__miz3_local_249990:0	9590	57
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:25753:4:PICARD_LINDELOF_RIGHT:0	9289	70
@@ -35,7 +32,6 @@ Multivariate/convex.ml	@binding:Multivariate/convex.ml:10559:5:CONVEX_ON_LEFT_SE
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:10560:5:CONVEX_ON_RIGHT_SECANT_MUL:0	6768	19
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:10561:5:CONVEX_ON_MID_SECANT_MUL:0	6768	19
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:3316:4:MEASURABLE_OUTER_INTERVALS_BOUNDED:0	6721	63
-IEEE/float_thms.hl	@binding:IEEE/float_thms.hl:2496:4:FLOAT_REVERSE_NORMALIZE_FLOAT:0	6690	28
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:6900:4:ALGEBRAIC_CLOSURE_EXISTS_ID:0	6663	53
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:40926:4:GDELTA_HOMEOMORPHIC_SPACE_CLOSED_IN_PRODUCT:0	6591	60
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:3375:4:LEADSTO_thm35_lemma01:0	6591	23
@@ -50,7 +46,6 @@ Multivariate/integration.ml	@binding:Multivariate/integration.ml:21665:4:HELLY_S
 Multivariate/paracompact.ml	@binding:Multivariate/paracompact.ml:899:4:URYSOHN_FUNCTION_G_DELTA:0	6161	53
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:6739:4:HAS_VECTOR_DERIVATIVE_INDEFINITE_INTEGRAL:0	6125	43
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:13999:4:DET_OPEN_MAP:0	6103	54
-IEEE/float_thms.hl	@binding:IEEE/float_thms.hl:3719:4:FLOAT_RD_ZERO_EXISTS:0	6095	32
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:17207:39:MEASURE_LOCALLY_LIPSCHITZ_IMAGE:0	6094	75
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:17207:4:MEASURABLE_LOCALLY_LIPSCHITZ_IMAGE:0	6087	75
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:4095:4:LOCALLY_LIPSCHITZ_GEN:0	5943	47
@@ -669,7 +664,6 @@ Multivariate/measure.ml	@binding:Multivariate/measure.ml:8048:4:MEASURABLE_ON_IN
 Examples/machin.ml	@binding:Examples/machin.ml:288:4:REAL_ATN_POWSER:0	1382	22
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:10896:4:RING_ISOMORPHISM_FRACTIONATE_GEN:0	1382	23
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:25717:4:CARD_EQ_COVERING_MAP_FIBRES:0	1379	28
-Examples/prog.ml	@binding:Examples/prog.ml:185:4:DETERMINISM:0	1377	20
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:8379:4:REAL_LOG_CONVEX_LIM:0	1376	18
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:13921:4:VITALI_COVERING_THEOREM_BALLS:0	1371	23
 Examples/reduct.ml	@binding:Examples/reduct.ml:273:4:FC_FINITE_BOUND_LEMMA:0	1369	35
@@ -757,7 +751,6 @@ Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/tay
 Formal_ineqs/arith/arith_float.hl	@binding:Formal_ineqs/arith/arith_float.hl:1476:4:Arith_float.Float_ops.FLOAT_DIV_FF_hi:0	1232	24
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:44521:4:PARACOMPACT_SPACE_EQ_LOCALLY_FINITE_REFINEMENT:0	1232	20
 Arithmetic/definability.ml	@binding:Arithmetic/definability.ml:269:4:RTC_SIGMA:0	1231	19
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:242:4:YEAR_DOOMSDAY_EQ_DOW:0	1229	10
 IEEE/common.hl	@binding:IEEE/common.hl:72:4:IPOW_ADD_EXP:0	1229	17
 iterate.ml	@binding:iterate.ml:2719:4:SUM_PARTIAL_SUC:0	1227	13
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:10679:4:FINITELY_GENERATED_FINITE_INDEX_SUBGROUP:0	1226	17
@@ -1154,7 +1147,6 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:15555:19:LIM_NULL_ONO
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:15926:24:RING_SQUAREFREE:0	804	18
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:3210:4:ISOMETRY_SPHERE_EXTEND:0	804	17
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:20958:4:COMPACT_SPACE_NEST:0	804	45
-Library/frag.ml	@binding:Library/frag.ml:400:4:FRAG_SPLIT:0	803	18
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:2900:4:ORTHOGONAL_MATRIX_2:0	803	23
 Formal_ineqs/arith/arith_float.hl	@binding:Formal_ineqs/arith/arith_float.hl:3706:4:Arith_float.FLOAT_INTERVAL_DIV_FF_FF:0	801	26
 Library/pratt.ml	@binding:Library/pratt.ml:561:4:LUCAS:0	801	16
@@ -1475,7 +1467,6 @@ Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:39857:4:SID
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:15144:4:FREE_ABELIAN_GROUP:0	602	28
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:27479:4:CARLESON_PSEQ_TELESCOPE:0	601	14
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:938:4:CFOURIER_PARTIAL_UNIF_BOUND:0	601	39
-Library/frag.ml	@binding:Library/frag.ml:176:4:FRAG_CMUL_SUM:0	601	25
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:10176:4:SUM_CAUCHY_SCHWARZ:0	600	22
 Formal_ineqs/trig/matan.hl	@binding:Formal_ineqs/trig/matan.hl:147:4:Matan.matan_abs1_bound:0	600	31
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:9502:4:HAS_REAL_DERIVATIVE_ZERO_UNIQUE_STRONG_INTERVAL:0	600	17
@@ -1560,7 +1551,6 @@ RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometr
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:14418:4:SEPARATED_BETWEEN_FRONTIER_OF_EQ:0	558	11
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:53714:4:L2_AE_LIMIT_UNIQUE:0	557	26
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:34406:4:BOREL_MEASURABLE_PASTECART:0	557	10
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:134:4:CUMDAYS_BEFORE_STEP:0	556	5
 IEEE/fixed_thms.hl	@binding:IEEE/fixed_thms.hl:1694:4:FIXED_RD_ZERO_EXISTS:0	556	30
 Library/prime.ml	@binding:Library/prime.ml:2005:4:LCM_COPRIME_DECOMP:0	556	15
 Library/poly.ml	@binding:Library/poly.ml:415:4:POLY_LINEAR_DIVIDES:0	555	24
@@ -1601,13 +1591,11 @@ Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:52713:4:WIN
 Examples/mccarthy.ml	@binding:Examples/mccarthy.ml:184:4:CORRECTNESS_THEOREM:0	541	19
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:15806:4:BOUNDED_INTEGRALS_OVER_SUBINTERVALS:0	540	19
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:40335:4:CONNECTED_SPACE_IMP_CARD_GE_GEN:0	540	24
-Library/frag.ml	@binding:Library/frag.ml:263:4:FRAG_EXTEND_ADD:0	539	16
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:443:4:Multivariate_taylor.real_dir_derivative_frechet:0	538	13
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:3492:4:metric_cont:0	538	18
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:6060:4:CONTENT_IMAGE_STRETCH_INTERVAL:0	537	32
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:12028:4:CLOSED_IN_MCBALL:0	537	19
 Rqe/asym.ml	@binding:Rqe/asym.ml:1364:4:POLY_DIFF_DOWN_RIGHT:0	537	21
-Library/frag.ml	@binding:Library/frag.ml:328:4:FRAG_EXPANSION:0	536	17
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:4559:12:__miz3_local_212694:0	536	26
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:11741:4:INTERVAL_INTER_HYPERPLANE:0	536	11
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:2033:4:SEQITERATE_OUTERGA_SPLIT3:0	535	8
@@ -1628,7 +1616,6 @@ Multivariate/paths.ml	@binding:Multivariate/paths.ml:20834:4:CONTRACTIBLE_PCROSS
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:436:4:IN_SPAN_IMAGE_MVBASIS:0	525	30
 Probability/measure.ml	@binding:Probability/measure.ml:183:12:__miz3_local_7731:0	525	20
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:28293:4:TILE_NI_UNIQUE:0	522	24
-Library/frag.ml	@binding:Library/frag.ml:198:4:FRAG_SUPPORT_SUM:0	522	20
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:10857:4:RING_HOMOMORPHISM_FRACTIONATE:0	522	18
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:1408:4:DIVISION_OF_TAGGED_DIVISION:0	522	22
 Formal_ineqs/trig/cos_eval.hl	@binding:Formal_ineqs/trig/cos_eval.hl:207:4:Cos_eval.cos_reduction_0_pi_2b:0	521	21
@@ -1866,7 +1853,6 @@ RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometr
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:2228:4:INF_INSERT:0	434	12
 Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:780:4:UNLESS_cor13:0	434	13
 Arithmetic/godel.ml	@binding:Arithmetic/godel.ml:523:4:G1_TRAD:0	433	26
-Library/frag.ml	@binding:Library/frag.ml:370:4:FRAG_INDUCTION:0	433	19
 Library/primitive.ml	@binding:Library/primitive.ml:1025:4:COUNT_ROOTS_MODULO_PRIMITIVE_GEN:0	433	10
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:19535:4:HAS_ABSOLUTE_INTEGRAL_CHANGE_OF_VARIABLES_1:0	433	36
 define.ml	@binding:define.ml:117:4:ADMISSIBLE_COND:0	433	12
@@ -2051,7 +2037,6 @@ Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:103:4:Series.re
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:2351:4:open_ball_nonempty_center:0	380	13
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:12171:4:UNIONS_MAXIMAL_IDEALS:0	380	19
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:3664:4:ROTATION_MATRIX_EXISTS_BASIS:0	380	32
-Examples/prog.ml	@binding:Examples/prog.ml:305:4:CORRECT_WHILE:0	379	17
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:12617:4:HAUSDORFF_SPACE_MTOPOLOGY:0	379	16
 Arithmetic/tarski.ml	@binding:Arithmetic/tarski.ml:228:4:ARITH_QDIAG:0	378	31
 Examples/cong.ml	@binding:Examples/cong.ml:117:4:CONG_REP_POS:0	378	12
@@ -2190,7 +2175,6 @@ IEEE/fixed_thms.hl	@binding:IEEE/fixed_thms.hl:2341:4:FIXED_RD_NEAREST_REL_ERROR
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:18357:42:VECTOR_VARIATION_TRANSLATION2:0	340	13
 Rqe/rol.ml	@binding:Rqe/rol.ml:226:4:ROL_INSERT_BACK_THM:0	340	18
 100/polyhedron.ml	@binding:100/polyhedron.ml:829:4:EULER_CHARACTERSTIC_INVARIANT:0	339	10
-Examples/prog.ml	@binding:Examples/prog.ml:342:4:CORRECT_DO:0	339	19
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:1096:4:Multivariate_taylor.diff2_has_derivative_partial:0	339	18
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:1359:4:Multivariate_taylor.diff2c_domain_alt:0	339	13
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:10842:4:ABSOLUTELY_INTEGRABLE_MAX:0	339	26
@@ -2502,7 +2486,6 @@ Rqe/asym.ml	@binding:Rqe/asym.ml:3052:4:POLY_DIFF_UP_LEFT3:0	268	13
 Rqe/asym.ml	@binding:Rqe/asym.ml:3162:4:POLY_DIFF_UP_RIGHT2:0	268	14
 Rqe/asym.ml	@binding:Rqe/asym.ml:3183:4:POLY_DIFF_DOWN_RIGHT2:0	268	14
 Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:320:4:UNLESS_thm3:0	268	14
-Examples/prog.ml	@binding:Examples/prog.ml:155:4:SEM_WHILE:0	267	15
 Examples/ste.ml	@binding:Examples/ste.ml:180:4:DEFTRAJ_MINIMAL:0	267	14
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:452:4:closed_half_space_scale:0	267	15
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:472:4:open_half_space_scale:0	267	14
@@ -2575,7 +2558,6 @@ Multivariate/convex.ml	@binding:Multivariate/convex.ml:16479:4:CONTINUOUS_MIDPOI
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:10192:4:MEASURABLE_ON_PREIMAGE_ORTHANT_LE:0	259	32
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:10239:4:MEASURABLE_ON_PREIMAGE_ORTHANT_LT:0	259	32
 Probability/independence.ml	@binding:Probability/independence.ml:297:4:FINITE_UNION_BOUNDED_BY_INFSUM:0	259	23
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:340:4:WITHIN_CENTURY:0	258	7
 Examples/gcdrecurrence.ml	@binding:Examples/gcdrecurrence.ml:110:4:GCD_MERSENNE:0	258	15
 IEEE/fixed_thms.hl	@binding:IEEE/fixed_thms.hl:1154:4:FIXED_GLB_LUB_DISCRETE:0	258	12
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:5239:4:GROUP_ACTION_IMAGE_SIZED:0	258	15
@@ -2725,7 +2707,6 @@ Multivariate/integration.ml	@binding:Multivariate/integration.ml:18412:4:HAS_BOU
 Rqe/asym.ml	@binding:Rqe/asym.ml:3072:4:POLY_DIFF_DOWN_LEFT4:0	234	13
 Rqe/asym.ml	@binding:Rqe/asym.ml:3093:4:POLY_DIFF_UP_LEFT4:0	234	13
 100/bertrand.ml	@binding:100/bertrand.ml:215:4:LN_FACT_BOUNDS:0	233	15
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:620:4:DOOMSDAY_ALGORITHM_CORRECT:0	233	10
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:8881:4:par_cell_union_disjoint:0	233	10
 Library/pratt.ml	@binding:Library/pratt.ml:494:4:FERMAT_LITTLE_PRIME:0	233	11
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:1059:4:OPEN_IN_INTER_DERIVED_SET_OF_SUBSET:0	233	9
@@ -2853,7 +2834,6 @@ Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:11100:4:HAS_R
 Multivariate/transcendentals.ml	@binding:Multivariate/transcendentals.ml:6916:4:SUMMABLE_ZETA:0	212	29
 100/euler.ml	@binding:100/euler.ml:38:4:INDEX_ODDPART_WORK:0	211	9
 Arithmetic/definability.ml	@binding:Arithmetic/definability.ml:561:4:FV_PRIMRECSTEP:0	211	11
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:97:4:DAYS_IN_MONTH_UPPER:0	211	4
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:12552:4:segment_euclid:0	211	16
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:25206:4:POLY_DIV_REM_SIMP:0	211	15
 Library/words.ml	@binding:Library/words.ml:6256:4:WORD_PMUL_STEP:0	211	11
@@ -2928,7 +2908,6 @@ Multivariate/integration.ml	@binding:Multivariate/integration.ml:19259:4:HAS_BOU
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:3647:4:MEASURABLE_OUTER_OPEN_INTERVALS:0	202	35
 Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:414:4:PROV_LEMMA2:0	201	20
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:3088:4:induced_top_top:0	201	12
-Library/frag.ml	@binding:Library/frag.ml:348:4:FRAG_CLOSURE_SUB_CMUL:0	201	13
 Multivariate/canal.ml	@binding:Multivariate/canal.ml:2888:4:SERIES_DIRICHLET_COMPLEX:0	201	38
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:18988:4:LIMIT_IN_CLOSED_IN:0	201	14
 Quaternions/qisom.hl	@binding:Quaternions/qisom.hl:211:4:ORTHOGONAL_TRANSFORMATION_QUAT_CONJUGATION:0	201	15
@@ -2954,7 +2933,6 @@ Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:395:4:BIJ
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:15345:5:HOMEOMORPHIC_CONVEX_COMPACT_SETS:0	198	9
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:9541:4:LEBESGUE_MEASURABLE_IFF_MEASURABLE:0	198	25
 sets.ml	@binding:sets.ml:2388:4:CARD_IMAGE_INJ:0	198	16
-Examples/prog.ml	@binding:Examples/prog.ml:754:4:EXAMPLE_FACTORIAL:0	197	11
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:980:4:Multivariate_taylor.diff2_imp_real_diff:0	197	16
 Library/jacobi.ml	@binding:Library/jacobi.ml:20:4:CONG_IPRODUCT:0	196	15
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:20658:4:SUBRING_POWSER_INTO_SUBRING:0	196	5
@@ -3027,7 +3005,6 @@ Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:140:4:UNLESS_STMT_thm1:0	188	9
 real.ml	@binding:real.ml:1011:4:REAL_LT_INV2:0	188	7
 100/pnt.ml	@binding:100/pnt.ml:3186:4:GENZETA_OFFSET:0	187	22
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:36888:4:MEASURABLE_ON_AFFINE_INNER:0	187	20
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:218:4:VALID_DOOMSDAY:0	187	5
 Examples/miller_rabin.ml	@binding:Examples/miller_rabin.ml:665:4:MILLER_RABIN_PSEUDOPRIME_BOUND_LT:0	187	22
 Examples/pell.ml	@binding:Examples/pell.ml:2266:4:DIOPH_EXP_LEMMA:0	187	9
 Formal_ineqs/arith/float_pow.hl	@binding:Formal_ineqs/arith/float_pow.hl:117:4:Float_pow.float_pow_pos_double_lo_th:0	187	13
@@ -3087,7 +3064,6 @@ Multivariate/paths.ml	@binding:Multivariate/paths.ml:4353:5:CONNECTED_FINITE_IFF
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:2897:4:FRONTIER_OPEN_UNIONS:0	180	19
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:32317:46:FGSIGMA_BAIRE_PREIMAGE_OPEN_ALT:0	180	2
 nums.ml	@binding:nums.ml:96:4:num_INDUCTION:0	180	11
-Examples/prog.ml	@binding:Examples/prog.ml:411:4:VC_AWHILE_MEASURE:0	179	15
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:4354:5:CONNECTED_INFINITE_IFF_CARD_EQ:0	179	7
 Rqe/main_thms.ml	@binding:Rqe/main_thms.ml:111:4:factor_zero_pos:0	179	13
 Rqe/main_thms.ml	@binding:Rqe/main_thms.ml:127:4:factor_zero_neg:0	179	13
@@ -3136,7 +3112,6 @@ Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:460:4:REALLIM
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:4902:4:REAL_ROLLE:0	175	29
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:42336:4:CARLESON_TRIPLE_FINITE:0	174	18
 Autoformalization/fourier_transform.ml	@binding:Autoformalization/fourier_transform.ml:5507:4:TRUNC_LNORM_LIM:0	174	28
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:434:4:CENTURY_BASE_ALL:0	174	8
 Examples/gcdrecurrence.ml	@binding:Examples/gcdrecurrence.ml:75:4:INT_GCD_RECURRENCE:0	174	14
 Library/prime.ml	@binding:Library/prime.ml:919:4:PRIME_FACTOR_INDUCT:0	174	7
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:1278:4:DIMENSION_EQ_AFF_DIM:0	174	13
@@ -3153,7 +3128,6 @@ Multivariate/paths.ml	@binding:Multivariate/paths.ml:3647:4:CONNECTED_SIMPLE_PAT
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:16832:4:HOMEOMORPHISM_COMPONENTS:0	173	10
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:878:4:SUM_IMAGE_NEG:0	172	19
 Complex/cpoly.ml	@binding:Complex/cpoly.ml:142:4:POLY_EXP_ADD:0	172	12
-Examples/prog.ml	@binding:Examples/prog.ml:433:4:VC_ADO_MEASURE:0	172	15
 Multivariate/complexes.ml	@binding:Multivariate/complexes.ml:1751:4:IN_SEGMENT_CX_GEN:0	172	10
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:2990:4:CONVEX_HULL_INSERT_ALT:0	172	23
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:24398:36:SETDIST_UNIFORMLY_CONTINUOUS_ON_ALT:0	172	11
@@ -3180,7 +3154,6 @@ Multivariate/measure.ml	@binding:Multivariate/measure.ml:19734:4:ABSOLUTELY_INTE
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:7092:4:LIMIT_POINT_OF_IMAGE_GEN:0	170	22
 100/stirling.ml	@binding:100/stirling.ml:513:4:LN_WALLIS:0	169	14
 Autoformalization/fourier_transform.ml	@binding:Autoformalization/fourier_transform.ml:4680:4:HAS_VDERIV_VSUM:0	169	22
-Examples/prog.ml	@binding:Examples/prog.ml:141:4:SEM_ITE:0	169	15
 Multivariate/clifford.ml	@binding:Multivariate/clifford.ml:258:4:SPAN_MBASIS:0	169	24
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:18447:4:HAS_BOUNDED_VARIATION_REFLECT2_EQ:0	169	11
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:2596:4:INTERVAL_SPLIT:0	169	23
@@ -3239,7 +3212,6 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:13473:4:CONNECTED_IN_CHAI
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:22223:4:SERIES_ODD:0	164	13
 Probability/expectation.ml	@binding:Probability/expectation.ml:863:4:NULL_EVENT_COUNTABLE_UNION:0	164	24
 Autoformalization/fourier_transform.ml	@binding:Autoformalization/fourier_transform.ml:4395:4:JUNCTION_LEFT:0	163	25
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:593:4:DOOMSDAY_DATE_BOUND:0	163	4
 Examples/inverse_bug_puzzle_tac.ml	@binding:Examples/inverse_bug_puzzle_tac.ml:328:4:DistinctImplies2moveable:0	163	9
 Examples/pell.ml	@binding:Examples/pell.ml:1291:4:X_CONGRUENT_2NJ_NEG:0	163	5
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:2357:4:Multivariate_taylor.diff2_imp_partial_cont:0	163	10
@@ -3274,8 +3246,6 @@ realax.ml	@binding:realax.ml:216:4:BOUNDS_NOTZERO:0	161	8
 Autoformalization/sarkovskii.ml	@binding:Autoformalization/sarkovskii.ml:52:4:PERIODIC_POINTS_IMAGE_INJ:0	160	6
 Examples/reduct.ml	@binding:Examples/reduct.ml:179:4:NORM_CR:0	160	10
 Formal_ineqs/trig/atn.hl	@binding:Formal_ineqs/trig/atn.hl:242:4:Atn.atn_poly_pos_upper_bound:0	160	15
-Library/frag.ml	@binding:Library/frag.ml:63:4:DEST_FRAG_ADD:0	160	21
-Library/frag.ml	@binding:Library/frag.ml:72:4:DEST_FRAG_SUB:0	160	21
 Library/prime.ml	@binding:Library/prime.ml:976:4:EXP_MULT_EXISTS:0	160	7
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:21370:4:FINITE_COMPONENTS_PUNCTURED_CONNECTED_SUBSET_SPHERE:0	160	37
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:23114:38:__miz3_local_1144062:0	160	3
@@ -3323,7 +3293,6 @@ Permutation/permuted.ml	@binding:Permutation/permuted.ml:136:4:PERMUTED_IMP_PAIR
 Rqe/asym.ml	@binding:Rqe/asym.ml:920:4:DEGREE_CONS:0	153	9
 Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:552:4:VARS_FINITE:0	152	21
 Arithmetic/fol.ml	@binding:Arithmetic/fol.ml:170:4:FV_FINITE:0	152	21
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:504:4:DOW_FROM_DOOMSDAY:0	152	7
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:1649:4:Taylor_interval.lin_approx_eq:0	152	10
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:5907:4:ALGEBRAICALLY_CLOSED_FIELD_EQ_IRREDUCIBLES:0	152	25
 Library/word_automata.ml	@binding:Library/word_automata.ml:298:12:__miz3_local_13563:0	152	10
@@ -3345,7 +3314,6 @@ Tutorial/HOL_as_a_functional_programming_language.ml	@binding:Tutorial/HOL_as_a_
 100/ramsey.ml	@binding:100/ramsey.ml:1266:4:RAMSEY:0	149	19
 Examples/brunn_minkowski.ml	@binding:Examples/brunn_minkowski.ml:1191:4:BRUNN_MINKOWSKI_COMPACT:0	149	18
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1355:4:OUTER_MVBASIS_SING_EQ_0:0	149	9
-Library/frag.ml	@binding:Library/frag.ml:318:4:FRAG_SUPPORT_FRAG_EXTEND:0	149	13
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:4054:4:WEDGE:0	149	4
 Multivariate/gamma.ml	@binding:Multivariate/gamma.ml:2883:15:__miz3_local_148392:0	149	19
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:30025:4:FUBINI_NEGLIGIBLE_REPLACEMENTS_ALT:0	149	27
@@ -3499,7 +3467,6 @@ Rqe/rqe_list.ml	@binding:Rqe/rqe_list.ml:191:4:LIST_TRI:0	136	7
 100/transcendence.ml	@binding:100/transcendence.ml:6476:4:poly_deg_product_each_le:0	135	20
 Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:656:4:ispec_lemma:0	135	21
 EC/xzprojective.ml	@binding:EC/xzprojective.ml:46:4:MONTGOMERY_XZDOUBLE:0	135	1
-Examples/prog.ml	@binding:Examples/prog.ml:463:4:VC_SEQ_ASSIGN_LEFT:0	135	9
 Examples/reduct.ml	@binding:Examples/reduct.ml:190:4:CR_NORM:0	135	10
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:2349:4:Multivariate_taylor.diff2_imp_cont:0	135	10
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:151:4:Taylor_interval.nth_differentiable_on_cond:0	135	10
@@ -3515,7 +3482,6 @@ sets.ml	@binding:sets.ml:1751:4:INTERS_IN_CHAIN:0	135	16
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:233:4:HAS_SIZE_GEOMALG:0	134	25
 IEEE/float_thms.hl	@binding:IEEE/float_thms.hl:278:4:FLOAT_GREATEST_E_UNIQUE:0	134	11
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:1665:4:RING_SPAN_FINITE:0	134	27
-Library/frag.ml	@binding:Library/frag.ml:290:4:FRAG_EXTEND_SUM:0	134	9
 Library/poly.ml	@binding:Library/poly.ml:1481:4:POLY_ADD_IDENT:0	134	13
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:17331:4:RING_INV_INTEGER_MOD_RING:0	134	22
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:8560:4:CONVEX_EQ_CONVEX_LINE_INTERSECTION:0	134	8
@@ -3551,7 +3517,6 @@ Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/tay
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:566:4:Taylor_interval.derivative_compose_inv:0	132	9
 Library/poly.ml	@binding:Library/poly.ml:1355:4:POLY_ADD_SYM:0	132	9
 Probability/independence.ml	@binding:Probability/independence.ml:650:4:INDEP_COMPL_INTERS_NUMSEG_BOTH:0	132	1
-Examples/prog.ml	@binding:Examples/prog.ml:136:4:SEM_SEQ:0	131	14
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:411:4:Multivariate_taylor.diff_imp_real_diff:0	131	11
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:3657:4:Taylor_interval.bounded_on_int_compose:0	131	8
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:237:4:closure_univ:0	131	9
@@ -3675,7 +3640,6 @@ RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometr
 100/fourier.ml	@binding:100/fourier.ml:2001:4:HAS_REAL_INTEGRAL_PERIODIC_OFFSET_WEAK:0	119	22
 Arithmetic/definability.ml	@binding:Arithmetic/definability.ml:54:4:divides_DELTA:0	119	6
 Formal_ineqs/trig/exp_log.hl	@binding:Formal_ineqs/trig/exp_log.hl:121:4:Exp_log.exp_neg_poly_upper_bound:0	119	18
-Library/frag.ml	@binding:Library/frag.ml:154:4:FRAG_ADD_EQ_0:0	119	11
 100/perfect.ml	@binding:100/perfect.ml:124:4:SIGMA_PRIME:0	118	9
 Autoformalization/three_squares.ml	@binding:Autoformalization/three_squares.ml:653:4:ADJ_PREIMAGE:0	118	16
 Complex/cpoly.ml	@binding:Complex/cpoly.ml:611:4:ORDER_DIVIDES:0	118	12
@@ -3705,7 +3669,6 @@ Tutorial/Number_theory.ml	@binding:Tutorial/Number_theory.ml:49:4:DIVIDES_NSUM:0
 100/derangements.ml	@binding:100/derangements.ml:590:4:THE_DERANGEMENTS_FORMULA:0	115	27
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:609:4:TRUE_GENERALIZE:0	115	15
 Complex/fundamental.ml	@binding:Complex/fundamental.ml:437:4:NONCONSTANT_LENGTH:0	115	13
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:323:4:DOOMSDAY_STEP:0	115	5
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:391:4:MVBASIS_INJ:0	115	6
 Library/jacobi.ml	@binding:Library/jacobi.ml:43:4:JACOBI_BOUND:0	115	30
 Library/primitive.ml	@binding:Library/primitive.ml:1067:4:POWER_RESIDUE_MODULO_PRIME_EQ:0	115	11
@@ -3724,7 +3687,6 @@ Permutation/permuted.ml	@binding:Permutation/permuted.ml:55:4:PERMUTED_LENGTH:0	
 Probability/martingale_convergence.ml	@binding:Probability/martingale_convergence.ml:13122:4:DECOMPOSITION_UNBOUNDED_IFF:0	114	16
 calc_rat.ml	@binding:calc_rat.ml:74:4:RAT_LEMMA5:0	114	9
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:39466:4:SHUF2C:0	113	11
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:460:4:YEAR_DOOMSDAY_EQ_DOOMSDAY:0	113	5
 Formal_ineqs/taylor/m_taylor_arith.hl	@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1645:4:M_taylor_arith.MK_M_TAYLOR_MATAN':0	113	37
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:10750:4:FINITELY_GENERATED_ABELIAN_SUBGROUP_EXPLICIT:0	113	7
 Library/pratt.ml	@binding:Library/pratt.ml:668:4:PRIMEFACT_VARIANT:0	113	12
@@ -3795,7 +3757,6 @@ arith.ml	@binding:arith.ml:1320:4:LE_RDIV_EQ:0	108	4
 100/friendship.ml	@binding:100/friendship.ml:150:4:CYCLE_OFFSET:0	107	7
 Autoformalization/fifteen_theorem.ml	@binding:Autoformalization/fifteen_theorem.ml:1625:4:THREE_SQUARES_AVOIDS_FOUR_MUL:0	107	7
 Complex/complex_transc.ml	@binding:Complex/complex_transc.ml:219:4:COMPLEX_UNIMODULAR_POLAR:0	107	14
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:307:4:YEAR_DOOMSDAY_STEP:0	107	7
 Library/prime.ml	@binding:Library/prime.ml:1782:4:lcm:0	107	10
 Library/prime.ml	@binding:Library/prime.ml:2193:4:PRIME_DIVIDES_ITERATE_LCM_GEN:0	107	26
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:1731:4:DIMENSION_EQ_FULL_GEN:0	107	5
@@ -3849,7 +3810,6 @@ realax.ml	@binding:realax.ml:1229:4:NADD_INV_WELLDEF:0	105	6
 sets.ml	@binding:sets.ml:2889:24:CROSS_UNIONS:0	105	7
 theorems.ml	@binding:theorems.ml:376:4:WLOG_RELATION:0	105	4
 100/wilson.ml	@binding:100/wilson.ml:78:4:NPRODUCT_PAIRUP:0	104	10
-Examples/prog.ml	@binding:Examples/prog.ml:131:4:SEM_ASSIGN:0	104	13
 Examples/solovay.ml	@binding:Examples/solovay.ml:399:4:EXAMPLE_9:0	104	15
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:2935:4:Multivariate_taylor.m_lin_approx_neg:0	104	13
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1365:4:MVBASIS_SPLIT:0	104	32
@@ -3940,8 +3900,6 @@ Complex/grobner_examples.ml	@binding:Complex/grobner_examples.ml:374:4:SDET3_PER
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:606:4:Series.strict_increasing_num_inj:0	98	3
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:10026:4:squ_closure_down_h:0	98	7
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:10130:4:squ_closure_left_v:0	98	7
-Library/frag.ml	@binding:Library/frag.ml:248:4:FRAG_EXTEND_CMUL:0	98	11
-Library/frag.ml	@binding:Library/frag.ml:392:4:FRAG_EXTEND_COMPOSE:0	98	11
 Logic/given.ml	@binding:Logic/given.ml:804:4:ALLNTRESOLVENTS_UNION:0	98	9
 Logic/givensem.ml	@binding:Logic/givensem.ml:65:4:ALLRESOLVENTS_SEM_UNION:0	98	9
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:17244:4:INTERIOR_CONVEX_HULL_3_MINIMAL:0	98	30
@@ -3963,7 +3921,6 @@ Rqe/inferpsign_thms.ml	@binding:Rqe/inferpsign_thms.ml:322:4:NEQ_MULT_LT_LEM:0	9
 100/ratcountable.ml	@binding:100/ratcountable.ml:49:4:DENUMERABLE_RATIONALS:0	96	18
 100/two_squares.ml	@binding:100/two_squares.ml:146:4:TAG_INVOLUTION:0	96	25
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:2621:4:open_ball_open:0	96	9
-Library/frag.ml	@binding:Library/frag.ml:225:4:FRAG_EXTEND:0	96	13
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:3404:4:ONORM_DIAGONALIZED_MATRIX:0	96	14
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:1846:4:SIMPLICIAL_SUBDIVISION_SHRINKS:0	96	1
 Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:540:4:IMPLY_WEAK_AND_lemma:0	96	7
@@ -4108,7 +4065,6 @@ Arithmetic/tarski.ml	@binding:Arithmetic/tarski.ml:164:4:ARITH_GNUMERAL1':0	87	1
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:36986:4:CARLESON_THETA_TERM3_MEASURABLE:0	87	19
 EC/xzprojective.ml	@binding:EC/xzprojective.ml:203:4:MONTGOMERY_ADD_YRECOVERY:0	87	1
 Examples/schnirelmann.ml	@binding:Examples/schnirelmann.ml:456:4:SCHNIRELMANN_SUMSET_POW:0	87	14
-Library/frag.ml	@binding:Library/frag.ml:55:4:DEST_FRAG_CMUL:0	87	20
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:6820:4:POLYHEDRON_COLLINEAR_FACES_STRONG:0	87	2
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:10690:17:NETLIMITS_SEQUENTIALLY:0	87	14
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:3689:4:INFINITE_OPEN_IN:0	87	9
@@ -4219,7 +4175,6 @@ Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:39129:4:WIN
 Autoformalization/fifteen_theorem.ml	@binding:Autoformalization/fifteen_theorem.ml:2302:4:INT_REPRESENTS_112_ODD:0	81	11
 Complex/grobner_examples.ml	@binding:Complex/grobner_examples.ml:128:4:LIOUVILLE:0	81	11
 EC/projective.ml	@binding:EC/projective.ml:146:4:PROJECTIVE_OF_WEIERSTRASS_CURVE_EQ:0	81	1
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:556:4:DAY_OF_WEEK_400_PERIOD:0	81	6
 Examples/reduct.ml	@binding:Examples/reduct.ml:259:4:RELPOW_RTC:0	81	8
 Formal_ineqs/trig/cos_eval.hl	@binding:Formal_ineqs/trig/cos_eval.hl:171:4:Cos_eval.cos_case1:0	81	30
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:1741:4:MATRIX_MUL_DIAGONAL:0	81	13
@@ -4233,9 +4188,7 @@ wf.ml	@binding:wf.ml:73:4:WF_UREC:0	81	12
 100/perfect.ml	@binding:100/perfect.ml:220:4:PERFECT_EUCLID:0	80	6
 100/wilson.ml	@binding:100/wilson.ml:21:4:FACT_NPRODUCT_ALT:0	80	5
 Arithmetic/tarski.ml	@binding:Arithmetic/tarski.ml:157:4:FV_GNUMERAL1:0	80	21
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:536:4:CUMULATIVE_DAYS_400_MOD7:0	80	4
 Examples/gcdrecurrence.ml	@binding:Examples/gcdrecurrence.ml:151:4:FIB_INCREASES_LE:0	80	7
-Examples/prog.ml	@binding:Examples/prog.ml:244:4:WP_ITE:0	80	10
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:428:4:Taylor_interval.REAL_DIFFERENTIABLE_AT_INV:0	80	7
 Library/card.ml	@binding:Library/card.ml:732:4:UNION_LE_ADD_C:0	80	8
 Library/prime.ml	@binding:Library/prime.ml:2116:4:DIVIDES_ITERATE_GCD_GEN:0	80	25
@@ -4262,7 +4215,6 @@ Multivariate/paths.ml	@binding:Multivariate/paths.ml:12935:4:LOCALLY_PATH_CONNEC
 Tutorial/Number_theory.ml	@binding:Tutorial/Number_theory.ml:81:4:FERMAT_LITTLE_VARIANT:0	79	7
 100/cantor.ml	@binding:100/cantor.ml:54:4:CANTOR_LAWVERE:0	78	7
 EC/montwe.ml	@binding:EC/montwe.ml:100:4:MONTGOMERY_OF_WEIERSTRASS:0	78	1
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:578:4:DOW_PERIOD:0	78	7
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:475:4:Multivariate_taylor.partial_eq_jacobian:0	78	11
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:1875:4:Taylor_interval.lin_approx_imp_mul_diff:0	78	12
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:17856:4:MONOMIAL_VAR_DIVIDES:0	78	6
@@ -4356,7 +4308,6 @@ Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:491:4:UNLESS_cor2:0	73	9
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:152:4:le_iff_lt:0	72	12
 EC/edwards.ml	@binding:EC/edwards.ml:216:4:EDWARDS_ADD_SYM:0	72	1
 Examples/combin.ml	@binding:Examples/combin.ml:129:4:Sxyz_PREDN:0	72	10
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:493:4:DOW_SHIFT:0	72	8
 Examples/gcdrecurrence.ml	@binding:Examples/gcdrecurrence.ml:143:4:FIB_EQ_0:0	72	3
 Formal_ineqs/lib/ssrfun.hl	@binding:Formal_ineqs/lib/ssrfun.hl:100:4:Ssrfun.can_inj:0	72	7
 Formal_ineqs/trig/cos_eval.hl	@binding:Formal_ineqs/trig/cos_eval.hl:204:4:Cos_eval.cos_case2:0	72	26
@@ -4365,7 +4316,6 @@ GL/modal.ml	@binding:GL/modal.ml:91:4:MODAL_TRANS:0	72	7
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1847:4:OUTERMORPHISM_MVBASIS:0	72	28
 IEEE/common.hl	@binding:IEEE/common.hl:519:4:IPOW_MUL_INV_EQ_1:0	72	7
 Library/analysis.ml	@binding:Library/analysis.ml:3710:4:SEQ_LE:0	72	21
-Library/frag.ml	@binding:Library/frag.ml:308:4:FRAG_EXTEND_EQ_0:0	72	12
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:4837:4:INTEGRAL_DOMAIN_DIVIDES_ASSOCIATES_MUL_SELF:0	72	1
 Logic/prenex.ml	@binding:Logic/prenex.ml:517:4:PRENEX_RIGHT_EXISTS_LANGUAGE:0	72	14
 Logic/prenex.ml	@binding:Logic/prenex.ml:535:4:PRENEX_LEFT_EXISTS_LANGUAGE:0	72	14
@@ -4464,7 +4414,6 @@ sets.ml	@binding:sets.ml:2192:4:HAS_SIZE_CLAUSES:0	68	6
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:37825:4:MNF_KERNEL_BOX_ABSINT:0	67	24
 Examples/gcdrecurrence.ml	@binding:Examples/gcdrecurrence.ml:99:4:DIVISORS_RECURRENCE:0	67	9
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:2788:4:Taylor_interval.diff2_compose_pow:0	67	7
-Library/frag.ml	@binding:Library/frag.ml:300:4:FRAG_EXTEND_EQ:0	67	12
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:3833:4:GROUP_HOMOMORPHISM_PAIRWISE:0	67	3
 Library/poly.ml	@binding:Library/poly.ml:1014:4:POLY_SQUAREFREE_DECOMP_ORDER:0	67	16
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:18751:4:POWSER_RING_CLAUSES:0	67	2
@@ -4599,7 +4548,6 @@ arith.ml	@binding:arith.ml:407:4:LET_CASES:0	62	3
 Complex/grobner_examples.ml	@binding:Complex/grobner_examples.ml:41:0:__miz3_expression_41_0:0	61	18
 Examples/pell.ml	@binding:Examples/pell.ml:11:4:PELL_INDUCTION:0	61	3
 Examples/pell.ml	@binding:Examples/pell.ml:2218:4:Y_0:0	61	4
-Examples/prog.ml	@binding:Examples/prog.ml:299:4:CORRECT_ITE:0	61	10
 Formal_ineqs/lib/ssrfun.hl	@binding:Formal_ineqs/lib/ssrfun.hl:272:4:Ssrfun.bij_can_bij:0	61	5
 IEEE/fixed_thms.hl	@binding:IEEE/fixed_thms.hl:197:4:FIXED_FRAC_LT_0:0	61	13
 Library/multiplicative.ml	@binding:Library/multiplicative.ml:143:4:MULTIPLICATIVE_DIVISORSUM:0	61	17
@@ -4615,8 +4563,6 @@ lists.ml	@binding:lists.ml:722:4:MONO_ALL:0	61	8
 100/pascal.ml	@binding:100/pascal.ml:42:18:PARDIR_SYM:0	60	4
 Arithmetic/fol.ml	@binding:Arithmetic/fol.ml:23:4:term_DISTINCT:0	60	9
 Examples/dlo.ml	@binding:Examples/dlo.ml:238:4:REAL_DENSE:0	60	8
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:419:4:YEAR_DOOMSDAY_400_PERIOD:0	60	4
-Examples/prog.ml	@binding:Examples/prog.ml:239:4:WP_SEQ:0	60	8
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:1932:4:Multivariate_taylor.diff2_domain_scale:0	60	8
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:1983:4:Multivariate_taylor.diff2_domain_pow_compose:0	60	8
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:2717:4:Multivariate_taylor.diff2c_domain_scale:0	60	8
@@ -4667,7 +4613,6 @@ Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:267:4:UNLESS_STMT_thm6:0	59	9
 100/pick.ml	@binding:100/pick.ml:3079:4:PICK:0	58	10
 EC/montwe.ml	@binding:EC/montwe.ml:28:4:WCURVE_OF_MCURVE_NONSINGULAR_EQ:0	58	3
 Examples/apery.ml	@binding:Examples/apery.ml:393:4:ZZ_LIM:0	58	17
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:92:4:DAYS_IN_MONTH_POS:0	58	4
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:63:4:Taylor_interval.derivative_unique:0	58	7
 GL/completeness.ml	@binding:GL/completeness.ml:56:4:HEAD_TAIL_IMP_CONJLIST:0	58	6
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:3868:4:GROUP_ISOMORPHISM_PAIRED2:0	58	6
@@ -4701,7 +4646,6 @@ iterate.ml	@binding:iterate.ml:256:4:FINITE_INT_SEG:0	58	17
 Complex/complex_transc.ml	@binding:Complex/complex_transc.ml:303:4:UNWINDING_2PI:0	57	13
 Complex/complexnumbers.ml	@binding:Complex/complexnumbers.ml:416:4:COMPLEX_ENTIRE:0	57	11
 Examples/combin.ml	@binding:Examples/combin.ml:76:4:RTCredn_RTCpredn:0	57	9
-Examples/prog.ml	@binding:Examples/prog.ml:107:4:command_DISTINCT:0	57	10
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:289:4:Series.alt_sign_upper_bound:0	57	24
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:296:4:Series.alt_sign_lower_bound:0	57	24
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:2891:4:FINITE_IMP_ALGEBRAIC_EXTENSION_EXPLICIT:0	57	19
@@ -4777,7 +4721,6 @@ Examples/cong.ml	@binding:Examples/cong.ml:74:4:CONG_MOD_ABS:0	54	8
 Examples/holby.ml	@binding:Examples/holby.ml:798:0:__miz3_expression_798_0:0	54	9
 Examples/multiwf.ml	@binding:Examples/multiwf.ml:319:4:LEMMA_2_4:0	54	9
 Examples/multiwf.ml	@binding:Examples/multiwf.ml:70:4:MSING:0	54	10
-Examples/prog.ml	@binding:Examples/prog.ml:110:4:command_INJECTIVE:0	54	11
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:17015:4:FOUR_LEMMA_MONO:0	54	8
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:3925:4:AFFINE_INDEPENDENT_SPAN_EQ:0	54	20
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:8491:4:CONVEX_CONNECTED_COLLINEAR:0	54	5
@@ -4828,7 +4771,6 @@ Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:42561:4:CAR
 Complex/grobner_examples.ml	@binding:Complex/grobner_examples.ml:50:0:__miz3_expression_50_0:0	52	14
 Complex/grobner_examples.ml	@binding:Complex/grobner_examples.ml:59:0:__miz3_expression_59_0:0	52	14
 Examples/pell.ml	@binding:Examples/pell.ml:900:4:Y_UPPERBOUND:0	52	4
-Examples/prog.ml	@binding:Examples/prog.ml:336:4:CORRECT_IF:0	52	9
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:2727:4:CFUN_SUMS_REINDEX:0	52	13
 GL/completeness.ml	@binding:GL/completeness.ml:37:4:CONJLIST_CONS:0	52	6
 IEEE/common.hl	@binding:IEEE/common.hl:284:4:IPOW_LE_NUM:0	52	7
@@ -4890,11 +4832,9 @@ EC/jacobian.ml	@binding:EC/jacobian.ml:370:4:WEIERSTRASS_OF_JACOBIAN_ADD_UNEXCEP
 Examples/combin.ml	@binding:Examples/combin.ml:117:4:Kxy_PREDN:0	50	7
 Examples/holby.ml	@binding:Examples/holby.ml:778:0:__miz3_expression_778_0:0	50	13
 Examples/multiwf.ml	@binding:Examples/multiwf.ml:219:4:WFP_WF:0	50	6
+Examples/prog.ml	@binding:Examples/prog.ml:185:4:DETERMINISM:0	50	5
 Examples/prover9.ml	@binding:Examples/prover9.ml:492:4:FRIEND_1:0	50	7
 Library/bitsize.ml	@binding:Library/bitsize.ml:103:4:LE_BITSIZE_ALT:0	50	4
-Library/frag.ml	@binding:Library/frag.ml:130:4:FRAG_SUPPORT_ADD:0	50	9
-Library/frag.ml	@binding:Library/frag.ml:137:4:FRAG_SUPPORT_SUB:0	50	9
-Library/frag.ml	@binding:Library/frag.ml:241:4:FRAG_EXTEND_OF:0	50	12
 Library/multiplicative.ml	@binding:Library/multiplicative.ml:184:4:MULTIPLICATIVE_GCD:0	50	7
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:1054:4:CONVEX_VSUM:0	50	4
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:2826:4:AZIM_SAME_WITHIN_AFF_GE:0	50	1
@@ -4919,8 +4859,6 @@ nums.ml	@binding:nums.ml:35:4:IND_SUC_0_EXISTS:0	50	10
 100/dirichlet.ml	@binding:100/dirichlet.ml:851:4:LFUNCTION:0	49	21
 EC/montwe.ml	@binding:EC/montwe.ml:113:4:WEIERSTRASS_OF_MONTGOMERY_NEG:0	49	1
 EC/x25519.ml	@binding:EC/x25519.ml:587:4:PUREX25519_UNIQUE_IMP:0	49	20
-Examples/prog.ml	@binding:Examples/prog.ml:221:4:WP_CONJUNCTIVE:0	49	7
-Examples/prog.ml	@binding:Examples/prog.ml:225:4:WP_DISJUNCTIVE:0	49	7
 IEEE/fixed_thms.hl	@binding:IEEE/fixed_thms.hl:636:4:FIXED_GLB_IS_FIXED:0	49	9
 IEEE/fixed_thms.hl	@binding:IEEE/fixed_thms.hl:646:4:FIXED_LUB_IS_FIXED:0	49	9
 Jordan/num_ext_gcd.ml	@binding:Jordan/num_ext_gcd.ml:58:4:DIVIDE_SUMMAND:0	49	6
@@ -4958,7 +4896,6 @@ Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:1263:4:Series.a
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1454:4:NUM_INTRO:0	48	4
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:1618:4:FUN_SIZE:0	48	7
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:6045:4:ALGEBRAICALLY_CLOSED_FIELD_SPLITS:0	48	22
-Library/frag.ml	@binding:Library/frag.ml:42:4:DEST_FRAG_OF:0	48	10
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:3502:4:SUBGROUP_OF_EPIMORPHIC_PREIMAGE:0	48	3
 Library/jacobi.ml	@binding:Library/jacobi.ml:157:4:JACOBI_EULER:0	48	14
 Library/primitive.ml	@binding:Library/primitive.ml:1093:4:QUADRATIC_RESIDUE_MODULO_PRIMITIVE_ORDER:0	48	10
@@ -5069,12 +5006,9 @@ Boyer_Moore/terms_and_clauses.ml	@binding:Boyer_Moore/terms_and_clauses.ml:117:4
 Complex/complex_transc.ml	@binding:Complex/complex_transc.ml:205:4:DEMOIVRE:0	44	11
 Complex/quelim_examples.ml	@binding:Complex/quelim_examples.ml:46:4:th:0	44	10
 Examples/combin.ml	@binding:Examples/combin.ml:123:4:Sxy_PREDN:0	44	7
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:293:4:LEAP_YEAR_IN_CENTURY:0	44	4
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:478:4:DOOMSDAY_CORRECT:0	44	6
 Examples/reduct.ml	@binding:Examples/reduct.ml:398:4:CR_RSTC_JOINABLE:0	44	9
 Formal_ineqs/trig/log_eval.hl	@binding:Formal_ineqs/trig/log_eval.hl:125:4:Log_eval.log_reduce_simple_high:0	44	21
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:27570:4:degree_vertex_annulus:0	44	1
-Library/frag.ml	@binding:Library/frag.ml:112:4:FRAG_SUPPORT_OF:0	44	8
 Library/pratt.ml	@binding:Library/pratt.ml:135:4:CONG_TRANS:0	44	7
 Model/modelset.ml	@binding:Model/modelset.ml:472:4:PAIR_IN_LEVEL:0	44	8
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:278:4:HOMOTOPIC_ORTHOGONAL_TRANSFORMATIONS_ALT:0	44	6
@@ -5123,7 +5057,6 @@ Boyer_Moore/clausal_form.ml	@binding:Boyer_Moore/clausal_form.ml:30:4:EQ_EXPAND:
 EC/weierstrass.ml	@binding:EC/weierstrass.ml:200:4:WEIERSTRASS_ADD_ASSOC:0	42	1
 Examples/bdd_examples.ml	@binding:Examples/bdd_examples.ml:49:0:__miz3_expression_49_0:0	42	9
 Examples/bdd_examples.ml	@binding:Examples/bdd_examples.ml:50:0:__miz3_expression_50_0:0	42	9
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:228:4:MOD_ADD_EQ_COMPAT:0	42	4
 Examples/multiwf.ml	@binding:Examples/multiwf.ml:128:4:MUNION_INUNION:0	42	5
 Examples/pell.ml	@binding:Examples/pell.ml:343:4:Y_DEGENERATE:0	42	2
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:1990:4:Multivariate_taylor.diff2_domain_atn_compose:0	42	7
@@ -5291,7 +5224,6 @@ Examples/bitblast.ml	@binding:Examples/bitblast.ml:348:0:__miz3_expression_348_0
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:568:0:__miz3_expression_568_0:0	38	18
 Examples/combin.ml	@binding:Examples/combin.ml:85:4:predn_RTCredn:0	38	8
 Examples/pell.ml	@binding:Examples/pell.ml:2203:4:DIOPH_LT:0	38	4
-Examples/prog.ml	@binding:Examples/prog.ml:217:4:WP_MONOTONIC:0	38	7
 Examples/reduct.ml	@binding:Examples/reduct.ml:95:4:NORMAL_RTC:0	38	6
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:360:4:Multivariate_taylor.has_derivative_lambda:0	38	19
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:2348:4:CFUN_SUM_SMUL:0	38	7
@@ -5325,7 +5257,6 @@ cart.ml	@binding:cart.ml:360:4:HAS_SIZE_TYBIT1:0	38	5
 100/two_squares.ml	@binding:100/two_squares.ml:37:4:INVOLUTION_EVEN:0	37	7
 Complex/complex_transc.ml	@binding:Complex/complex_transc.ml:186:4:CSIN_DOUBLE:0	37	7
 Complex/cpoly.ml	@binding:Complex/cpoly.ml:471:4:POLY_DIVIDES_ZERO:0	37	6
-Examples/prog.ml	@binding:Examples/prog.ml:293:4:CORRECT_SEQ:0	37	7
 IEEE/float_thms.hl	@binding:IEEE/float_thms.hl:100:4:FLFORMAT_PREC_EXP_EQ_IPOW:0	37	14
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:18217:4:graph_isomorphic_trans:0	37	4
 Jordan/num_ext_gcd.ml	@binding:Jordan/num_ext_gcd.ml:30:4:DIVIDE_DIVIDE:0	37	6
@@ -5376,7 +5307,6 @@ Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:2274:4:CFUN_SUM
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:777:4:cop_defs:0	36	22
 GL/misc.ml	@binding:GL/misc.ml:113:4:NOREPETION_FILTER:0	36	7
 GL/modal.ml	@binding:GL/modal.ml:149:4:SUBFORMULA_CASES_L:0	36	5
-Library/frag.ml	@binding:Library/frag.ml:282:4:FRAG_EXTEND_SUB:0	36	9
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:13854:4:SUBGROUP_ISOMORPHISM_GROUP_SUM_GEN:0	36	3
 Library/jacobi.ml	@binding:Library/jacobi.ml:890:4:INT_JACOBI_RMUL:0	36	10
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:18387:4:POWSER_MUL_0:0	36	4
@@ -5482,7 +5412,6 @@ int.ml	@binding:int.ml:1960:4:INT_GCD_EXISTS_POS:0	34	7
 Complex/cpoly.ml	@binding:Complex/cpoly.ml:249:4:POLY_ROOTS_FINITE_LEMMA:0	33	18
 Complex/cpoly.ml	@binding:Complex/cpoly.ml:407:4:POLY_DIVIDES_REFL:0	33	10
 EC/projective.ml	@binding:EC/projective.ml:193:4:PROJECTIVE_CURVE_NEG:0	33	1
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:662:4:DOOMSDAY_DAY_CORRECT:0	33	8
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:1305:4:Series.cos_infsum:0	33	17
 GL/misc.ml	@binding:GL/misc.ml:58:4:NIL_NOT_MEM:0	33	10
 GL/misc.ml	@binding:GL/misc.ml:79:4:SUBLIST_TRANS:0	33	5
@@ -5706,7 +5635,6 @@ EC/jacobian.ml	@binding:EC/jacobian.ml:105:4:JACOBIAN_OF_WEIERSTRASS_EQ:0	29	1
 EC/projective.ml	@binding:EC/projective.ml:103:4:PROJECTIVE_OF_WEIERSTRASS_EQ:0	29	1
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:551:0:__miz3_expression_551_0:0	29	13
 Examples/bitblast_generic.ml	@binding:Examples/bitblast_generic.ml:48:0:__miz3_expression_48_0:0	29	8
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:141:4:DAYS_IN_YEAR_SUM:0	29	4
 Examples/pell.ml	@binding:Examples/pell.ml:2197:4:DIOPH_LE:0	29	3
 Examples/ste.ml	@binding:Examples/ste.ml:79:4:QLE_CHOICE:0	29	6
 Formal_ineqs/taylor/m_taylor.hl	@binding:Formal_ineqs/taylor/m_taylor.hl:915:4:M_taylor.M_TAYLOR_ERROR_ITLIST2:0	29	2
@@ -5769,9 +5697,6 @@ EC/secp192k1.ml	@binding:EC/secp192k1.ml:89:4:GROUP_ELEMENT_ORDER_G192K1:0	28	9
 EC/secp224k1.ml	@binding:EC/secp224k1.ml:94:4:GROUP_ELEMENT_ORDER_G224K1:0	28	9
 EC/secp256k1.ml	@binding:EC/secp256k1.ml:102:4:GROUP_ELEMENT_ORDER_G256K1:0	28	9
 EC/wei25519.ml	@binding:EC/wei25519.ml:104:4:GROUP_ELEMENT_ORDER_WEI25519_G25519:0	28	9
-Examples/prog.ml	@binding:Examples/prog.ml:285:4:CORRECT_POSTWEAK:0	28	6
-Examples/prog.ml	@binding:Examples/prog.ml:402:4:VC_AWHILE_VARIANT:0	28	12
-Examples/prog.ml	@binding:Examples/prog.ml:424:4:VC_ADO_VARIANT:0	28	12
 Examples/solovay.ml	@binding:Examples/solovay.ml:71:4:GRAM_SCHMIDT_LEMMA:0	28	2
 Formal_ineqs/arith/arith_float.hl	@binding:Formal_ineqs/arith/arith_float.hl:1127:21:Arith_float.Float_ops.FLOAT_MUL_FF_lo:0	28	13
 Formal_ineqs/arith/arith_float.hl	@binding:Formal_ineqs/arith/arith_float.hl:1127:4:Arith_float.Float_ops.FLOAT_MUL_FF_hi:0	28	13
@@ -5781,7 +5706,6 @@ IEEE/common.hl	@binding:IEEE/common.hl:251:4:IPOW_TO_0:0	28	13
 IEEE/fixed_thms.hl	@binding:IEEE/fixed_thms.hl:111:4:FIXED_NEG_SYM:0	28	10
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:15945:4:compose_cont:0	28	5
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:2122:4:RING_SPANNING_TRANS:0	28	6
-Library/frag.ml	@binding:Library/frag.ml:172:4:MONOIDAL_FRAG_ADD:0	28	6
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:1691:4:GROUP_SUM_ZPOW:0	28	3
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:3878:4:GROUP_HOMOMORPHISM_OF_FST:0	28	3
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:4267:4:ISOMORPHIC_GROUP_PROD_GROUPS:0	28	4
@@ -5841,7 +5765,6 @@ Complex/cpoly.ml	@binding:Complex/cpoly.ml:578:4:ORDER_UNIQUE:0	27	11
 Complex/cpoly.ml	@binding:Complex/cpoly.ml:84:4:POLY_MUL_CLAUSES:0	27	10
 EC/edmont.ml	@binding:EC/edmont.ml:133:4:MCURVE_OF_ECURVE_STRONGLY_NONSINGULAR:0	27	1
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:159:0:__miz3_expression_159_0:0	27	12
-Examples/prog.ml	@binding:Examples/prog.ml:269:4:WP_ASSERT:0	27	6
 GL/completeness.ml	@binding:GL/completeness.ml:932:4:SET_OF_LIST_EQ_CONJLIST_EQ:0	27	5
 Geometric_Algebra/quaternions.ml	@binding:Geometric_Algebra/quaternions.ml:86:4:CNJ_QUAT:0	27	1
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:5391:4:compact_closed:0	27	1
@@ -6089,7 +6012,6 @@ Complex/quelim_examples.ml	@binding:Complex/quelim_examples.ml:57:4:th:0	24	8
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:242:0:__miz3_expression_242_0:0	24	9
 Examples/combin.ml	@binding:Examples/combin.ml:90:4:RTCpredn_RTCredn:0	24	3
 Examples/digit_serial_methods.ml	@binding:Examples/digit_serial_methods.ml:385:4:BOUND_THEOREM_DIV:0	24	13
-Examples/prog.ml	@binding:Examples/prog.ml:234:4:WP_ASSIGN:0	24	6
 Examples/ste.ml	@binding:Examples/ste.ml:163:4:TRAJECTORY_DEFTRAJ:0	24	7
 Formal_ineqs/arith/arith_float.hl	@binding:Formal_ineqs/arith/arith_float.hl:3067:4:Arith_float.float_interval_abs_ft:0	24	13
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:529:4:Multivariate_taylor.projection_has_derivative:0	24	3
@@ -6101,8 +6023,6 @@ Jordan/num_ext_nabs.ml	@binding:Jordan/num_ext_nabs.ml:78:4:NABS_NEG:0	24	7
 Library/analysis.ml	@binding:Library/analysis.ml:4857:4:DIFF_CONT:0	24	8
 Library/bitsize.ml	@binding:Library/bitsize.ml:43:4:BITSIZE_UNIQUE_ALT:0	24	4
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:2660:4:ALGEBRAIC_OVER_ALT:0	24	14
-Library/frag.ml	@binding:Library/frag.ml:257:4:FRAG_EXTEND_NEG:0	24	7
-Library/frag.ml	@binding:Library/frag.ml:50:4:DEST_FRAG_NEG:0	24	8
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:2449:4:SUBGROUP_GENERATED_INSERT_ID:0	24	2
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:8156:4:NORMAL_SUBGROUP_GROUP_KERNEL:0	24	3
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:18768:4:POWSER_CLAUSES:0	24	1
@@ -6206,7 +6126,6 @@ Complex/cpoly.ml	@binding:Complex/cpoly.ml:541:4:POLY_ORDER:0	23	10
 EC/formulary_xzprojective.ml	@binding:EC/formulary_xzprojective.ml:40:4:MLADD_1987_M:0	23	2
 EC/jacobian.ml	@binding:EC/jacobian.ml:165:4:WEIERSTRASS_OF_JACOBIAN_CURVE:0	23	1
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:538:0:__miz3_expression_538_0:0	23	11
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:412:4:DOOMSDAY_400_PERIOD:0	23	2
 Examples/machin.ml	@binding:Examples/machin.ml:651:4:GAUSS_MACHIN:0	23	7
 Examples/machin.ml	@binding:Examples/machin.ml:663:4:MACHINLIKE_4:0	23	6
 Examples/machin.ml	@binding:Examples/machin.ml:665:4:MACHINLIKE_5:0	23	6
@@ -6309,7 +6228,6 @@ Jordan/num_ext_gcd.ml	@binding:Jordan/num_ext_gcd.ml:247:4:gcd:0	22	6
 Library/binary.ml	@binding:Library/binary.ml:5:4:BOUNDED_FINITE:0	22	5
 Library/card.ml	@binding:Library/card.ml:739:4:CARD_ADD_C:0	22	5
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:2413:4:FINITE_EXTENSION:0	22	3
-Library/frag.ml	@binding:Library/frag.ml:124:4:FRAG_SUPPORT_CMUL:0	22	8
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:13373:4:GROUP_SEMIDIRECT_SUM_KER_IM:0	22	5
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:16534:4:GROUP_EXACTNESS_EPIMORPHISM:0	22	5
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:3885:4:GROUP_HOMOMORPHISM_OF_SND:0	22	4
@@ -6447,7 +6365,6 @@ Library/binary.ml	@binding:Library/binary.ml:37:4:FINITE_BITSET:0	21	5
 Library/bitsize.ml	@binding:Library/bitsize.ml:69:4:BITSIZE_MULT_LE:0	21	3
 Library/card.ml	@binding:Library/card.ml:2738:4:CARD_EXP_C:0	21	4
 Library/floor.ml	@binding:Library/floor.ml:817:4:REAL_CONGRUENCE:0	21	11
-Library/frag.ml	@binding:Library/frag.ml:144:4:FRAG_SUPPORT_EQ_EMPTY:0	21	5
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:2715:4:PRODUCT_GROUP:0	21	1
 Library/pocklington.ml	@binding:Library/pocklington.ml:28:4:nat_mod:0	21	10
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:20575:4:ISOMORPHIC_RING_POWSER_POWSER:0	21	2
@@ -6553,6 +6470,7 @@ Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:1018:4:euclid_neg_sum:0
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:2085:4:closed_inter:0	20	1
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:4570:4:center_FINITE:0	20	1
 Library/analysis.ml	@binding:Library/analysis.ml:2668:4:DORDER_NGE:0	20	10
+Library/frag.ml	@binding:Library/frag.ml:400:4:FRAG_SPLIT:0	20	2
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:1722:4:GROUP_SUM_IMAGE:0	20	2
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:3530:4:SUBGROUP_MONOMORPHISM_EPIMORPHISM:0	20	8
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:8906:4:GROUP_ZPOW_REM_ELEMENT_ORDER:0	20	11
@@ -6678,7 +6596,6 @@ Examples/bitblast.ml	@binding:Examples/bitblast.ml:416:0:__miz3_expression_416_0
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:428:0:__miz3_expression_428_0:0	19	10
 Examples/bitblast_generic.ml	@binding:Examples/bitblast_generic.ml:228:0:__miz3_expression_228_0:0	19	6
 Examples/bitblast_generic.ml	@binding:Examples/bitblast_generic.ml:234:0:__miz3_expression_234_0:0	19	7
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:257:4:DOOMSDAY_SAME_WEEKDAY:0	19	5
 Examples/hol88.ml	@binding:Examples/hol88.ml:1019:4:SUB_EQ_EQ_0:0	19	8
 Examples/multiwf.ml	@binding:Examples/multiwf.ml:106:4:MMEMBER_MSING:0	19	5
 Examples/padics.ml	@binding:Examples/padics.ml:258:4:CARD_EQ_PADIC:0	19	8
@@ -6691,7 +6608,6 @@ Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:3634:4:converge_cauchy:
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:5328:4:closed_compact:0	19	1
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:973:4:INTER_FINITE:0	19	1
 Jordan/num_ext_nabs.ml	@binding:Jordan/num_ext_nabs.ml:60:4:NABS_POS:0	19	5
-Library/frag.ml	@binding:Library/frag.ml:235:4:FRAG_EXTEND_0:0	19	9
 Library/isum.ml	@binding:Library/isum.ml:240:4:ISUM_RELATED_NONEMPTY:0	19	2
 Library/primitive.ml	@binding:Library/primitive.ml:586:4:PRIMITIVE_ROOT_MODULO_2:0	19	5
 Library/products.ml	@binding:Library/products.ml:192:4:NPRODUCT_RELATED_NONEMPTY:0	19	2
@@ -6811,7 +6727,6 @@ Examples/bitblast_generic.ml	@binding:Examples/bitblast_generic.ml:89:0:__miz3_e
 Examples/combin.ml	@binding:Examples/combin.ml:67:4:RTCredn_rules:0	18	3
 Examples/combin.ml	@binding:Examples/combin.ml:69:4:RTCpredn_rules:0	18	3
 Examples/holby.ml	@binding:Examples/holby.ml:761:0:__miz3_expression_761_0:0	18	2
-Examples/prog.ml	@binding:Examples/prog.ml:392:4:VC_ITE:0	18	8
 Examples/reduct.ml	@binding:Examples/reduct.ml:91:4:NORMAL_TC:0	18	5
 Examples/sylvester_gallai.ml	@binding:Examples/sylvester_gallai.ml:103:4:cases_quick:0	18	2
 Formal_ineqs/arith/arith_float.hl	@binding:Formal_ineqs/arith/arith_float.hl:1201:4:Arith_float.Float_ops.FLOAT_MUL_0x_hi':0	18	13
@@ -6974,10 +6889,8 @@ Examples/bitblast.ml	@binding:Examples/bitblast.ml:179:0:__miz3_expression_179_0
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:184:0:__miz3_expression_184_0:0	17	7
 Examples/bitblast.ml	@binding:Examples/bitblast.ml:456:0:__miz3_expression_456_0:0	17	9
 Examples/bitblast_generic.ml	@binding:Examples/bitblast_generic.ml:98:0:__miz3_expression_98_0:0	17	9
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:406:4:LEAP_YEAR_400_PERIOD:0	17	2
 Examples/machin.ml	@binding:Examples/machin.ml:654:4:STRASSNITZKY_MACHIN:0	17	5
 Examples/misiurewicz.ml	@binding:Examples/misiurewicz.ml:195:4:LEMMA_3:0	17	4
-Examples/prog.ml	@binding:Examples/prog.ml:213:4:WP_TOTAL:0	17	6
 Formal_ineqs/arith/more_float.hl	@binding:Formal_ineqs/arith/more_float.hl:122:4:More_float.one_interval:0	17	9
 Formal_ineqs/taylor/m_taylor_arith.hl	@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1472:4:M_taylor_arith.iabs_lemma:0	17	12
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:3420:4:Multivariate_taylor.partial2_x:0	17	7
@@ -7143,7 +7056,6 @@ Examples/machin.ml	@binding:Examples/machin.ml:649:4:EULER:0	16	6
 Examples/misiurewicz.ml	@binding:Examples/misiurewicz.ml:926:4:THEOREM:0	16	6
 Examples/multiwf.ml	@binding:Examples/multiwf.ml:118:4:MUNION_AC:0	16	3
 Examples/multiwf.ml	@binding:Examples/multiwf.ml:96:4:MUNION_MEMPTY:0	16	7
-Examples/prog.ml	@binding:Examples/prog.ml:151:4:SEM_IF:0	16	6
 Examples/reduct.ml	@binding:Examples/reduct.ml:83:4:SN_NOETHERIAN:0	16	5
 Formal_ineqs/list/more_list.hl	@binding:Formal_ineqs/list/more_list.hl:123:4:More_list.EL_BUTLAST:0	16	2
 GL/gl.ml	@binding:GL/gl.ml:98:4:LOB_IMP_TRANSNT:0	16	1
@@ -7359,12 +7271,6 @@ Examples/hol88.ml	@binding:Examples/hol88.ml:1001:4:LESS_LESS_CASES:0	15	6
 Examples/hol88.ml	@binding:Examples/hol88.ml:934:4:LESS_EQUAL_ANTISYM:0	15	7
 Examples/hol88.ml	@binding:Examples/hol88.ml:966:4:LESS_OR_EQ:0	15	7
 Examples/holby.ml	@binding:Examples/holby.ml:758:0:__miz3_expression_758_0:0	15	2
-Examples/prog.ml	@binding:Examples/prog.ml:170:4:SEM_DO:0	15	7
-Examples/prog.ml	@binding:Examples/prog.ml:249:4:WP_WHILE:0	15	6
-Examples/prog.ml	@binding:Examples/prog.ml:261:4:WP_IF:0	15	6
-Examples/prog.ml	@binding:Examples/prog.ml:265:4:WP_DO:0	15	6
-Examples/prog.ml	@binding:Examples/prog.ml:397:4:VC_IF:0	15	7
-Examples/prog.ml	@binding:Examples/prog.ml:458:4:VC_SEQ_ASSERT_MIDDLE:0	15	7
 Formal_ineqs/lib/ssrfun.hl	@binding:Formal_ineqs/lib/ssrfun.hl:218:4:Ssrfun.bij_inj:0	15	6
 Formal_ineqs/trig/cos_eval.hl	@binding:Formal_ineqs/trig/cos_eval.hl:118:4:Cos_eval.cos_case_neg1:0	15	9
 GL/misc.ml	@binding:GL/misc.ml:171:4:FINITE_LENGTH_EQ:0	15	7
@@ -7534,7 +7440,6 @@ Examples/machin.ml	@binding:Examples/machin.ml:644:4:MACHIN_1:0	14	6
 Examples/machin.ml	@binding:Examples/machin.ml:646:4:MACHIN_3:0	14	6
 Examples/machin.ml	@binding:Examples/machin.ml:647:4:MACHIN_4:0	14	6
 Examples/misiurewicz.ml	@binding:Examples/misiurewicz.ml:1233:4:STRONG:0	14	2
-Examples/prog.ml	@binding:Examples/prog.ml:281:4:CORRECT_PRESTRENGTH:0	14	5
 Formal_ineqs/lib/ssrfun.hl	@binding:Formal_ineqs/lib/ssrfun.hl:292:4:Ssrfun.inv_inj:0	14	3
 Formal_ineqs/taylor/m_taylor.hl	@binding:Formal_ineqs/taylor/m_taylor.hl:160:4:M_taylor.EL_ZIP:0	14	2
 Formal_ineqs/taylor/m_taylor.hl	@binding:Formal_ineqs/taylor/m_taylor.hl:435:15:M_taylor.__miz3_local_17332:0	14	2
@@ -7555,7 +7460,6 @@ Library/binary.ml	@binding:Library/binary.ml:29:4:BITSET_BOUND_LEMMA:0	14	4
 Library/card.ml	@binding:Library/card.ml:639:4:CARD_LE_ADD:0	14	8
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:1525:4:RING_SPAN_EMPTY:0	14	1
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:2763:4:ALGEBRAIC_OVER_SUBRING_GENERATED_MONO:0	14	3
-Library/frag.ml	@binding:Library/frag.ml:81:4:FRAG_OF_NONZERO:0	14	6
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:13607:4:SUBGROUP_EPIMORPHISM_GROUP_SUM_EQ:0	14	3
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:13656:4:GROUP_EPIMORPHISM_GROUP_SUM_EQ:0	14	3
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:2459:4:GROUP_CARRIER_SUBGROUP_GENERATED_MONO:0	14	2
@@ -7768,7 +7672,6 @@ Examples/cong.ml	@binding:Examples/cong.ml:52:4:CONG_NEG:0	13	5
 Examples/cong.ml	@binding:Examples/cong.ml:87:4:CONG_SELF_ABS:0	13	4
 Examples/mccarthy.ml	@binding:Examples/mccarthy.ml:143:4:UPDATE_DIFFERENT:0	13	5
 Examples/multiwf.ml	@binding:Examples/multiwf.ml:65:4:MEMPTY:0	13	6
-Examples/prog.ml	@binding:Examples/prog.ml:289:4:CORRECT_ASSIGN:0	13	6
 Examples/reduct.ml	@binding:Examples/reduct.ml:159:4:RTC_CR:0	13	5
 Examples/reduct.ml	@binding:Examples/reduct.ml:386:4:JOINABLE_REFL:0	13	5
 Formal_ineqs/arith/more_float.hl	@binding:Formal_ineqs/arith/more_float.hl:102:4:More_float.float4_eq:0	13	10
@@ -8053,8 +7956,7 @@ Examples/mccarthy.ml	@binding:Examples/mccarthy.ml:137:4:cellth:0	12	4
 Examples/multiwf.ml	@binding:Examples/multiwf.ml:61:4:MULTIPLICITY_MULTISET:0	12	6
 Examples/pell.ml	@binding:Examples/pell.ml:2226:4:Y_0_TRIV:0	12	4
 Examples/pell.ml	@binding:Examples/pell.ml:339:4:X_DEGENERATE:0	12	2
-Examples/prog.ml	@binding:Examples/prog.ml:448:4:VC_SEQ_ASSERT_LEFT:0	12	6
-Examples/prog.ml	@binding:Examples/prog.ml:453:4:VC_SEQ_ASSERT_RIGHT:0	12	6
+Examples/prog.ml	@binding:Examples/prog.ml:107:4:command_DISTINCT:0	12	1
 Examples/ste.ml	@binding:Examples/ste.ml:37:4:quat_DISTINCT:0	12	4
 Formal_ineqs/arith/more_float.hl	@binding:Formal_ineqs/arith/more_float.hl:100:4:More_float.float2_eq:0	12	10
 Formal_ineqs/arith/more_float.hl	@binding:Formal_ineqs/arith/more_float.hl:101:4:More_float.float3_eq:0	12	9
@@ -8084,7 +7986,6 @@ Library/components.ml	@binding:Library/components.ml:89:4:COMPONENT_EQ:0	12	4
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:3473:4:RING_AUTOMORPHISM_OF_ALGEBRAIC_EXTENSION:0	12	3
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:4596:4:ALGEBRAICALLY_DEPENDENT_MONOMORPHIC_IMAGE:0	12	3
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:5667:4:ALGEBRAICALLY_CLOSED_FIELD_ISOMORPHIC_IMAGE:0	12	4
-Library/frag.ml	@binding:Library/frag.ml:6:11:__miz3_local_269:0	12	4
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:1311:4:GROUP_PRODUCT_UNION:0	12	1
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:13810:4:GROUP_MONOMORPHISM_GROUP_SUM_EQ:0	12	3
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:3064:4:GROUP_EPIMORPHISM_EQ:0	12	3
@@ -8357,8 +8258,6 @@ Examples/cong.ml	@binding:Examples/cong.ml:35:4:CONG_SYM:0	11	4
 Examples/hol88.ml	@binding:Examples/hol88.ml:1029:4:LESS_0_CASES:0	11	7
 Examples/multiwf.ml	@binding:Examples/multiwf.ml:13:4:UNION_NONZERO:0	11	3
 Examples/pell.ml	@binding:Examples/pell.ml:722:4:X_INCREASES_SUC:0	11	4
-Examples/prog.ml	@binding:Examples/prog.ml:364:4:CORRECT_ASSERT:0	11	5
-Examples/prog.ml	@binding:Examples/prog.ml:472:4:VC_SEQ_ASSIGN_RIGHT:0	11	6
 Formal_ineqs/arith/more_float.hl	@binding:Formal_ineqs/arith/more_float.hl:99:4:More_float.float1_eq:0	11	9
 Formal_ineqs/list/list_float.hl	@binding:Formal_ineqs/list/list_float.hl:101:4:List_float.LIST_SUM2_0_LE':0	11	8
 Formal_ineqs/list/more_list.hl	@binding:Formal_ineqs/list/more_list.hl:27:4:More_list.LENGTH_REVERSE:0	11	2
@@ -8665,6 +8564,7 @@ Examples/dlo.ml	@binding:Examples/dlo.ml:244:4:REAL_LT_EXISTS:0	10	5
 Examples/dlo.ml	@binding:Examples/dlo.ml:249:4:REAL_GT_EXISTS:0	10	5
 Examples/holby.ml	@binding:Examples/holby.ml:730:4:prop_10:0	10	3
 Examples/holby.ml	@binding:Examples/holby.ml:751:4:prop_17:0	10	4
+Examples/prog.ml	@binding:Examples/prog.ml:110:4:command_INJECTIVE:0	10	2
 Formal_ineqs/verifier/m_verifier.hl	@binding:Formal_ineqs/verifier/m_verifier.hl:611:4:M_verifier.M_CELL_INCREASING_PASS_LEMMA:0	10	3
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:2251:4:CFUN_SUM_IMAGE:0	10	4
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1706:0:__miz3_expression_1706_0:0	10	1
@@ -9101,8 +9001,6 @@ Examples/bitblast_generic.ml	@binding:Examples/bitblast_generic.ml:183:0:__miz3_
 Examples/holby.ml	@binding:Examples/holby.ml:855:0:__miz3_expression_855_0:0	9	2
 Examples/mccarthy.ml	@binding:Examples/mccarthy.ml:147:4:UPDATE_SAME:0	9	4
 Examples/multiwf.ml	@binding:Examples/multiwf.ml:25:4:multiset_tybij_th:0	9	3
-Examples/prog.ml	@binding:Examples/prog.ml:174:4:SEM_ASSERT:0	9	5
-Examples/prog.ml	@binding:Examples/prog.ml:63:4:IMPLIES_TRANS:0	9	3
 Formal_ineqs/arith/more_float.hl	@binding:Formal_ineqs/arith/more_float.hl:98:4:More_float.float0_eq:0	9	7
 Formal_ineqs/taylor/m_taylor.hl	@binding:Formal_ineqs/taylor/m_taylor.hl:385:4:M_taylor.diff2c_domain_pow:0	9	2
 Formal_ineqs/taylor/m_taylor_arith.hl	@binding:Formal_ineqs/taylor/m_taylor_arith.hl:719:4:M_taylor_arith.second_partial_uni_compose':0	9	1
@@ -9140,6 +9038,8 @@ Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:4152:4:ALGEBRAICALLY_DEPE
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:4547:4:ALGEBRAIC_MATROID_DEPENDENT:0	9	3
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:5027:4:ALGEBRAICALLY_INDEPENDENT_CARD_LE_SPANNING:0	9	3
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:7159:4:ALGEBRAIC_CLOSURE_UNIQUE_EXPLICIT:0	9	5
+Library/frag.ml	@binding:Library/frag.ml:112:4:FRAG_SUPPORT_OF:0	9	2
+Library/frag.ml	@binding:Library/frag.ml:42:4:DEST_FRAG_OF:0	9	2
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:13237:4:GROUP_ISOMORPHISM_GROUP_MUL_EQ:0	9	2
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:13529:4:GROUP_HOMOMORPHISM_ABELIAN_GROUP_SUM:0	9	3
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:4135:4:ABELIAN_GROUP_HOMOMORPHISM_INVERSION:0	9	2
@@ -9495,13 +9395,9 @@ Examples/bitblast.ml	@binding:Examples/bitblast.ml:83:0:__miz3_expression_83_0:0
 Examples/combin.ml	@binding:Examples/combin.ml:94:4:RTCpredn_EQ_RTCredn:0	8	4
 Examples/cong.ml	@binding:Examples/cong.ml:79:4:CONG_MULTIPLE:0	8	5
 Examples/dlo.ml	@binding:Examples/dlo.ml:321:17:__miz3_local_11367:0	8	2
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:276:4:CUMULATIVE_DAYS_SUC:0	8	4
 Examples/holby.ml	@binding:Examples/holby.ml:727:4:prop_9:0	8	2
 Examples/holby.ml	@binding:Examples/holby.ml:826:0:__miz3_expression_826_0:0	8	2
 Examples/holby.ml	@binding:Examples/holby.ml:838:0:__miz3_expression_838_0:0	8	2
-Examples/prog.ml	@binding:Examples/prog.ml:328:4:CORRECT_SKIP:0	8	4
-Examples/prog.ml	@binding:Examples/prog.ml:372:4:VC_ASSIGN:0	8	5
-Examples/prog.ml	@binding:Examples/prog.ml:384:4:VC_ASSERT:0	8	5
 Formal_ineqs/lib/ssreflect/ssreflect.hl	@binding:Formal_ineqs/lib/ssreflect/ssreflect.hl:878:4:Ssreflect.bool_cases:0	8	4
 Formal_ineqs/taylor/m_taylor.hl	@binding:Formal_ineqs/taylor/m_taylor.hl:145:4:M_taylor.ALL2_ALL_ZIP:0	8	2
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:3427:4:Multivariate_taylor.diff2_x:0	8	6
@@ -9561,8 +9457,6 @@ Library/components.ml	@binding:Library/components.ml:63:4:COMPONENT_INJ:0	8	3
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:1162:4:PRIME_SUBFIELD_EQ_SUBRING:0	8	1
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:5708:4:ISOMORPHIC_RING_ALGEBRAICALLY_CLOSED_FIELD:0	8	2
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:995:4:FINITE_SUBSET_SUBFIELD_GENERATED_DENOMINATOR:0	8	1
-Library/frag.ml	@binding:Library/frag.ml:150:4:FRAG_OF_EQ:0	8	3
-Library/frag.ml	@binding:Library/frag.ml:33:4:FRAG_EQ:0	8	3
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:13208:4:GROUP_MONOMORPHISM_GROUP_MUL_EQ:0	8	2
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:13223:4:GROUP_ISOMORPHISM_GROUP_MUL_ALT:0	8	2
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:13690:4:GROUP_MONOMORPHISM_GROUP_SUM_GEN:0	8	4
@@ -10004,7 +9898,6 @@ Examples/holby.ml	@binding:Examples/holby.ml:715:4:prop_5:0	7	3
 Examples/holby.ml	@binding:Examples/holby.ml:739:4:prop_13:0	7	3
 Examples/holby.ml	@binding:Examples/holby.ml:764:0:__miz3_expression_764_0:0	7	2
 Examples/multiwf.ml	@binding:Examples/multiwf.ml:102:4:MMEMBER_MUNION:0	7	3
-Examples/prog.ml	@binding:Examples/prog.ml:332:4:CORRECT_ABORT:0	7	5
 Examples/schnirelmann.ml	@binding:Examples/schnirelmann.ml:465:4:SCHNIRELMANN:0	7	3
 Formal_ineqs/lib/ssrfun.hl	@binding:Formal_ineqs/lib/ssrfun.hl:130:4:Ssrfun.some_inj:0	7	2
 Formal_ineqs/lib/ssrfun.hl	@binding:Formal_ineqs/lib/ssrfun.hl:142:4:Ssrfun.inj_id:0	7	2
@@ -10053,7 +9946,6 @@ Library/card.ml	@binding:Library/card.ml:858:4:CARD_ADD_LE_MUL_INFINITE:0	7	5
 Library/components.ml	@binding:Library/components.ml:81:4:read:0	7	4
 Library/components.ml	@binding:Library/components.ml:85:4:write:0	7	4
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:4822:4:TRANSCENDENCE_BASIS_TOWER_LAW:0	7	3
-Library/frag.ml	@binding:Library/frag.ml:37:4:DEST_FRAG_0:0	7	6
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:12782:4:PGROUP_NONTRIVIAL_CENTRE:0	7	1
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:12863:4:PGROUP_SUBGROUP_PSUBSET_NORMALIZER:0	7	1
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:13184:4:GROUP_HOMOMORPHISM_GROUP_MUL:0	7	1
@@ -10554,7 +10446,6 @@ Examples/bitblast_generic.ml	@binding:Examples/bitblast_generic.ml:106:0:__miz3_
 Examples/combin.ml	@binding:Examples/combin.ml:21:4:confluent_diamond_RTC:0	6	4
 Examples/cong.ml	@binding:Examples/cong.ml:19:4:CONG_MOD_0:0	6	4
 Examples/cong.ml	@binding:Examples/cong.ml:31:4:CONG_REFL:0	6	3
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:18:4:LEAP_YEAR_MOD:0	6	2
 Examples/holby.ml	@binding:Examples/holby.ml:736:4:prop_12:0	6	3
 Examples/holby.ml	@binding:Examples/holby.ml:742:4:prop_14:0	6	2
 Examples/holby.ml	@binding:Examples/holby.ml:776:0:__miz3_expression_776_0:0	6	3
@@ -10568,8 +10459,6 @@ Examples/multiwf.ml	@binding:Examples/multiwf.ml:114:4:MUNION_ASSOC:0	6	3
 Examples/multiwf.ml	@binding:Examples/multiwf.ml:124:4:MUNION_11:0	6	3
 Examples/multiwf.ml	@binding:Examples/multiwf.ml:9:4:SING_IS_FINITE:0	6	3
 Examples/pell.ml	@binding:Examples/pell.ml:2210:4:DIOPH_NE:0	6	2
-Examples/prog.ml	@binding:Examples/prog.ml:147:4:SEM_SKIP:0	6	4
-Examples/prog.ml	@binding:Examples/prog.ml:376:4:VC_SKIP:0	6	4
 Examples/reduct.ml	@binding:Examples/reduct.ml:100:4:WN_TC:0	6	3
 Examples/reduct.ml	@binding:Examples/reduct.ml:104:4:SN_TC:0	6	3
 Examples/reduct.ml	@binding:Examples/reduct.ml:75:4:SN_WF:0	6	4
@@ -10639,7 +10528,6 @@ Library/card.ml	@binding:Library/card.ml:2698:4:CARD_LE_EXP:0	6	4
 Library/card.ml	@binding:Library/card.ml:3190:4:CARD_LE_CARTESIAN_PRODUCT:0	6	2
 Library/card.ml	@binding:Library/card.ml:803:4:CARD_LDISTRIB:0	6	5
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:3806:4:FINITE_INTEGRAL_DOMAIN_SIZE:0	6	2
-Library/frag.ml	@binding:Library/frag.ml:120:4:FRAG_SUPPORT_NEG:0	6	3
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:10459:4:FINITELY_GENERATED_PROD_GROUP:0	6	2
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:1093:9:__miz3_local_45223:0	6	1
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:12317:4:FINITE_PGROUP:0	6	1
@@ -11223,10 +11111,6 @@ Examples/brunn_minkowski.ml	@binding:Examples/brunn_minkowski.ml:1142:4:MEASURE_
 Examples/brunn_minkowski.ml	@binding:Examples/brunn_minkowski.ml:1283:4:BRUNN_MINKOWSKI_MEASURABLE:0	5	2
 Examples/cong.ml	@binding:Examples/cong.ml:83:4:CONG_SELF:0	5	3
 Examples/multiwf.ml	@binding:Examples/multiwf.ml:330:4:MORDER_WF:0	5	3
-Examples/prog.ml	@binding:Examples/prog.ml:161:4:SEM_ABORT:0	5	5
-Examples/prog.ml	@binding:Examples/prog.ml:253:4:WP_SKIP:0	5	3
-Examples/prog.ml	@binding:Examples/prog.ml:257:4:WP_ABORT:0	5	4
-Examples/prog.ml	@binding:Examples/prog.ml:380:4:VC_ABORT:0	5	5
 Examples/pseudoprime.ml	@binding:Examples/pseudoprime.ml:13:4:CARD_SUBSET_HALF_LEMMA:0	5	1
 Formal_ineqs/verifier/m_verifier.hl	@binding:Formal_ineqs/verifier/m_verifier.hl:586:4:M_verifier.M_CELL_SUP:0	5	1
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:1234:4:LINCOP_COMMUTATOR:0	5	1
@@ -11297,6 +11181,7 @@ Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:4867:4:ALGEBRAIC_EXTENSIO
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:4949:4:ALGEBRAIC_SPAN_OVER_ALGEBRAIC_EXTENSION:0	5	2
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:5295:4:FINITELY_GENERATED_EXTENSION_TRANS_EQ:0	5	2
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:758:4:RING_CHAR_SUBFIELD_GENERATED:0	5	1
+Library/frag.ml	@binding:Library/frag.ml:198:4:FRAG_SUPPORT_SUM:0	5	2
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:10180:4:PRIME_ORDER_IMP_CYCLIC_GROUP:0	5	2
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:11340:4:GROUP_EPIMORPHISM_GROUP_ZPOW:0	5	2
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:15163:4:ABELIAN_FREE_ABELIAN_GROUP:0	5	2
@@ -12167,7 +12052,8 @@ Library/card.ml	@binding:Library/card.ml:847:4:CARD_MUL_RID:0	4	4
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:2463:4:FINITE_EXTENSION_TRANS:0	4	2
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:2615:4:ALGEBRAIC_OVER:0	4	2
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:4680:4:ALGEBRAIC_SPAN_MONOMORPHIC_IMAGE:0	4	2
-Library/frag.ml	@binding:Library/frag.ml:104:4:FINITE_FRAG_SUPPORT:0	4	3
+Library/frag.ml	@binding:Library/frag.ml:176:4:FRAG_CMUL_SUM:0	4	1
+Library/frag.ml	@binding:Library/frag.ml:248:4:FRAG_EXTEND_CMUL:0	4	1
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:10361:4:GROUP_ZPOW_CANCEL:0	4	4
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:10505:4:FINITELY_GENERATED_PRODUCT_GROUP:0	4	1
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:11693:4:CYCLIC_IMP_COUNTABLE_GROUP:0	4	2
@@ -13121,6 +13007,7 @@ Examples/brunn_minkowski.ml	@binding:Examples/brunn_minkowski.ml:973:4:BRUNN_MIN
 Examples/holby.ml	@binding:Examples/holby.ml:851:0:__miz3_expression_851_0:0	3	1
 Examples/multiwf.ml	@binding:Examples/multiwf.ml:110:4:MUNION_EMPTY:0	3	2
 Examples/padics.ml	@binding:Examples/padics.ml:1103:4:PADIC_MUL_RINV:0	3	3
+Examples/prog.ml	@binding:Examples/prog.ml:305:4:CORRECT_WHILE:0	3	2
 Examples/ste.ml	@binding:Examples/ste.ml:53:4:QLE_REFL:0	3	1
 Formal_ineqs/lib/ssrfun.hl	@binding:Formal_ineqs/lib/ssrfun.hl:23:4:Ssrfun.obind_alt:0	3	2
 Formal_ineqs/lib/ssrfun.hl	@binding:Formal_ineqs/lib/ssrfun.hl:30:4:Ssrfun.omap_alt:0	3	2
@@ -13287,7 +13174,8 @@ Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:6010:4:ALGEBRAICALLY_CLOS
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:7190:4:ALGEBRAIC_CLOSURE_UNIQUE:0	3	3
 Library/floor.ml	@binding:Library/floor.ml:677:4:PADIC_RATIONAL_APPROXIMATION_STRADDLE:0	3	3
 Library/floor.ml	@binding:Library/floor.ml:832:4:REAL_INT_CONGRUENCE:0	3	3
-Library/frag.ml	@binding:Library/frag.ml:166:4:NEUTRAL_FRAG_ADD:0	3	3
+Library/frag.ml	@binding:Library/frag.ml:241:4:FRAG_EXTEND_OF:0	3	1
+Library/frag.ml	@binding:Library/frag.ml:308:4:FRAG_EXTEND_EQ_0:0	3	2
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:10548:4:FINITELY_GENERATED_SUM_GROUP:0	3	1
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:12034:14:__miz3_local_540615:0	3	3
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:12457:4:PGROUP_ACTION_FIXPOINTS:0	3	3
@@ -14665,13 +14553,6 @@ Examples/borsuk.ml	@binding:Examples/borsuk.ml:169:4:BORSUK_ULAM:0	2	1
 Examples/combin.ml	@binding:Examples/combin.ml:152:4:predn_diamond:0	2	2
 Examples/combin.ml	@binding:Examples/combin.ml:160:4:confluent_redn:0	2	2
 Examples/digit_serial_methods.ml	@binding:Examples/digit_serial_methods.ml:177:4:POSYNOMIAL_ADD:0	2	1
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:687:4:DAY_1776_7_4:0	2	2
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:691:4:DAY_1969_7_20:0	2	2
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:695:4:DAY_1989_11_9:0	2	2
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:699:4:DAY_2000_1_1:0	2	2
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:703:4:DAY_2026_3_26:0	2	2
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:707:4:DAY_1966_12_14:0	2	2
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:711:4:DAY_2005_03_25:0	2	2
 Examples/holby.ml	@binding:Examples/holby.ml:706:4:prop_2:0	2	1
 Examples/holby.ml	@binding:Examples/holby.ml:718:4:prop_6:0	2	1
 Examples/holby.ml	@binding:Examples/holby.ml:721:4:prop_7:0	2	1
@@ -15001,7 +14882,16 @@ Library/floor.ml	@binding:Library/floor.ml:83:4:REAL_LE_REVERSE_INTEGERS:0	2	2
 Library/floor.ml	@binding:Library/floor.ml:87:4:REAL_LT_INTEGERS:0	2	2
 Library/floor.ml	@binding:Library/floor.ml:92:4:REAL_EQ_INTEGERS:0	2	2
 Library/floor.ml	@binding:Library/floor.ml:97:4:REAL_EQ_INTEGERS_IMP:0	2	2
-Library/frag.ml	@binding:Library/frag.ml:108:4:FRAG_SUPPORT_0:0	2	2
+Library/frag.ml	@binding:Library/frag.ml:130:4:FRAG_SUPPORT_ADD:0	2	1
+Library/frag.ml	@binding:Library/frag.ml:137:4:FRAG_SUPPORT_SUB:0	2	1
+Library/frag.ml	@binding:Library/frag.ml:144:4:FRAG_SUPPORT_EQ_EMPTY:0	2	2
+Library/frag.ml	@binding:Library/frag.ml:154:4:FRAG_ADD_EQ_0:0	2	2
+Library/frag.ml	@binding:Library/frag.ml:235:4:FRAG_EXTEND_0:0	2	1
+Library/frag.ml	@binding:Library/frag.ml:290:4:FRAG_EXTEND_SUM:0	2	2
+Library/frag.ml	@binding:Library/frag.ml:370:4:FRAG_INDUCTION:0	2	2
+Library/frag.ml	@binding:Library/frag.ml:392:4:FRAG_EXTEND_COMPOSE:0	2	2
+Library/frag.ml	@binding:Library/frag.ml:50:4:DEST_FRAG_NEG:0	2	1
+Library/frag.ml	@binding:Library/frag.ml:6:11:__miz3_local_269:0	2	2
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:10312:4:COUNT_FINITE_CYCLIC_GROUP_SUBGROUPS_ALL:0	2	2
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:10437:4:ISOMORPHIC_GROUP_FINITE_GENERATION:0	2	2
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:1082:4:GROUP_PRODUCT_EQ:0	2	2
@@ -18423,22 +18313,6 @@ Examples/cooper.ml	@binding:Examples/cooper.ml:360:4:EXISTS_MOD_IMP:0	1	1
 Examples/digit_serial_methods.ml	@binding:Examples/digit_serial_methods.ml:491:4:BOUND_THEOREM_SQRT:0	1	1
 Examples/division_algebras.ml	@binding:Examples/division_algebras.ml:256:4:COMMUTATIVE_DIVISION_ALGEBRA:0	1	1
 Examples/division_algebras.ml	@binding:Examples/division_algebras.ml:317:4:ASSOCIATIVE_DIVISION_ALGEBRA_HAS_IDENTITY:0	1	1
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:364:4:YEAR_DOOMSDAY_0:0	1	1
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:369:4:DOOMSDAY_0:0	1	1
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:389:4:YEAR_DOOMSDAY_100:0	1	1
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:390:4:YEAR_DOOMSDAY_200:0	1	1
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:391:4:YEAR_DOOMSDAY_300:0	1	1
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:392:4:YEAR_DOOMSDAY_400:0	1	1
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:395:4:DOOMSDAY_100:0	1	1
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:397:4:DOOMSDAY_200:0	1	1
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:399:4:DOOMSDAY_300:0	1	1
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:534:4:CUMDAYS_400:0	1	1
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:62:4:LEAP_YEAR_2000:0	1	1
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:66:4:NOT_LEAP_YEAR_1900:0	1	1
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:70:4:LEAP_YEAR_2024:0	1	1
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:74:4:NOT_LEAP_YEAR_2023:0	1	1
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:78:4:NOT_LEAP_YEAR_2100:0	1	1
-Examples/doomsday.ml	@binding:Examples/doomsday.ml:82:4:LEAP_YEAR_2400:0	1	1
 Examples/hol88.ml	@binding:Examples/hol88.ml:1049:4:SUBSET_FINITE:0	1	1
 Examples/inverse_bug_puzzle_tac.ml	@binding:Examples/inverse_bug_puzzle_tac.ml:246:4:ORIENTED_AREA_COLLINEAR_CONG:0	1	1
 Examples/inverse_bug_puzzle_tac.ml	@binding:Examples/inverse_bug_puzzle_tac.ml:87:4:COLLINEAR_3_2Dzero:0	1	1
@@ -18463,6 +18337,27 @@ Examples/padics.ml	@binding:Examples/padics.ml:695:17:__miz3_local_33942:0	1	1
 Examples/padics.ml	@binding:Examples/padics.ml:871:4:CONTINUOUS_MAP_PADIC_NEG:0	1	1
 Examples/padics.ml	@binding:Examples/padics.ml:878:4:CONTINUOUS_MAP_PADIC_SUB:0	1	1
 Examples/padics.ml	@binding:Examples/padics.ml:889:4:FORALL_IN_PADIC_CLOSURE_OF:0	1	1
+Examples/prog.ml	@binding:Examples/prog.ml:213:4:WP_TOTAL:0	1	1
+Examples/prog.ml	@binding:Examples/prog.ml:234:4:WP_ASSIGN:0	1	1
+Examples/prog.ml	@binding:Examples/prog.ml:239:4:WP_SEQ:0	1	1
+Examples/prog.ml	@binding:Examples/prog.ml:244:4:WP_ITE:0	1	1
+Examples/prog.ml	@binding:Examples/prog.ml:253:4:WP_SKIP:0	1	1
+Examples/prog.ml	@binding:Examples/prog.ml:257:4:WP_ABORT:0	1	1
+Examples/prog.ml	@binding:Examples/prog.ml:261:4:WP_IF:0	1	1
+Examples/prog.ml	@binding:Examples/prog.ml:269:4:WP_ASSERT:0	1	1
+Examples/prog.ml	@binding:Examples/prog.ml:281:4:CORRECT_PRESTRENGTH:0	1	1
+Examples/prog.ml	@binding:Examples/prog.ml:285:4:CORRECT_POSTWEAK:0	1	1
+Examples/prog.ml	@binding:Examples/prog.ml:289:4:CORRECT_ASSIGN:0	1	1
+Examples/prog.ml	@binding:Examples/prog.ml:293:4:CORRECT_SEQ:0	1	1
+Examples/prog.ml	@binding:Examples/prog.ml:299:4:CORRECT_ITE:0	1	1
+Examples/prog.ml	@binding:Examples/prog.ml:328:4:CORRECT_SKIP:0	1	1
+Examples/prog.ml	@binding:Examples/prog.ml:332:4:CORRECT_ABORT:0	1	1
+Examples/prog.ml	@binding:Examples/prog.ml:336:4:CORRECT_IF:0	1	1
+Examples/prog.ml	@binding:Examples/prog.ml:364:4:CORRECT_ASSERT:0	1	1
+Examples/prog.ml	@binding:Examples/prog.ml:411:4:VC_AWHILE_MEASURE:0	1	1
+Examples/prog.ml	@binding:Examples/prog.ml:433:4:VC_ADO_MEASURE:0	1	1
+Examples/prog.ml	@binding:Examples/prog.ml:472:4:VC_SEQ_ASSIGN_RIGHT:0	1	1
+Examples/prog.ml	@binding:Examples/prog.ml:63:4:IMPLIES_TRANS:0	1	1
 Examples/solovay.ml	@binding:Examples/solovay.ml:123:4:SOLOVAY_LEMMA:0	1	1
 Examples/solovay.ml	@binding:Examples/solovay.ml:156:4:ITLIST2_0_LEMMA:0	1	1
 Examples/solovay.ml	@binding:Examples/solovay.ml:17:4:NORM_ELIM_THM:0	1	1
@@ -19701,6 +19596,27 @@ Library/floor.ml	@binding:Library/floor.ml:466:4:REAL_FRAC_EQ:0	1	1
 Library/floor.ml	@binding:Library/floor.ml:470:4:INTEGER_ROUND:0	1	1
 Library/floor.ml	@binding:Library/floor.ml:490:4:FRAC_NEG:0	1	1
 Library/floor.ml	@binding:Library/floor.ml:557:4:REAL_OF_INT_OF_REAL:0	1	1
+Library/frag.ml	@binding:Library/frag.ml:104:4:FINITE_FRAG_SUPPORT:0	1	1
+Library/frag.ml	@binding:Library/frag.ml:108:4:FRAG_SUPPORT_0:0	1	1
+Library/frag.ml	@binding:Library/frag.ml:120:4:FRAG_SUPPORT_NEG:0	1	1
+Library/frag.ml	@binding:Library/frag.ml:124:4:FRAG_SUPPORT_CMUL:0	1	1
+Library/frag.ml	@binding:Library/frag.ml:150:4:FRAG_OF_EQ:0	1	1
+Library/frag.ml	@binding:Library/frag.ml:166:4:NEUTRAL_FRAG_ADD:0	1	1
+Library/frag.ml	@binding:Library/frag.ml:172:4:MONOIDAL_FRAG_ADD:0	1	1
+Library/frag.ml	@binding:Library/frag.ml:225:4:FRAG_EXTEND:0	1	1
+Library/frag.ml	@binding:Library/frag.ml:257:4:FRAG_EXTEND_NEG:0	1	1
+Library/frag.ml	@binding:Library/frag.ml:263:4:FRAG_EXTEND_ADD:0	1	1
+Library/frag.ml	@binding:Library/frag.ml:282:4:FRAG_EXTEND_SUB:0	1	1
+Library/frag.ml	@binding:Library/frag.ml:300:4:FRAG_EXTEND_EQ:0	1	1
+Library/frag.ml	@binding:Library/frag.ml:318:4:FRAG_SUPPORT_FRAG_EXTEND:0	1	1
+Library/frag.ml	@binding:Library/frag.ml:328:4:FRAG_EXPANSION:0	1	1
+Library/frag.ml	@binding:Library/frag.ml:33:4:FRAG_EQ:0	1	1
+Library/frag.ml	@binding:Library/frag.ml:348:4:FRAG_CLOSURE_SUB_CMUL:0	1	1
+Library/frag.ml	@binding:Library/frag.ml:37:4:DEST_FRAG_0:0	1	1
+Library/frag.ml	@binding:Library/frag.ml:55:4:DEST_FRAG_CMUL:0	1	1
+Library/frag.ml	@binding:Library/frag.ml:63:4:DEST_FRAG_ADD:0	1	1
+Library/frag.ml	@binding:Library/frag.ml:72:4:DEST_FRAG_SUB:0	1	1
+Library/frag.ml	@binding:Library/frag.ml:81:4:FRAG_OF_NONZERO:0	1	1
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:10008:4:FINITE_SUBGROUPS_EQ:0	1	1
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:10050:4:CARD_CYCLIC_SUBGROUP_ORDER:0	1	1
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:10170:4:ABELIAN_SIMPLE_GROUP:0	1	1
@@ -36044,6 +35960,57 @@ Examples/digit_serial_methods.ml	@binding:Examples/digit_serial_methods.ml:736:4
 Examples/digit_serial_methods.ml	@binding:Examples/digit_serial_methods.ml:742:4:TABLE_PART_2:0	0	0
 Examples/digit_serial_methods.ml	@binding:Examples/digit_serial_methods.ml:748:4:TABLE_PART_3:0	0	0
 Examples/digit_serial_methods.ml	@binding:Examples/digit_serial_methods.ml:754:4:TABLE_PART_4:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:134:4:CUMDAYS_BEFORE_STEP:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:141:4:DAYS_IN_YEAR_SUM:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:18:4:LEAP_YEAR_MOD:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:218:4:VALID_DOOMSDAY:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:228:4:MOD_ADD_EQ_COMPAT:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:242:4:YEAR_DOOMSDAY_EQ_DOW:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:257:4:DOOMSDAY_SAME_WEEKDAY:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:276:4:CUMULATIVE_DAYS_SUC:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:293:4:LEAP_YEAR_IN_CENTURY:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:307:4:YEAR_DOOMSDAY_STEP:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:323:4:DOOMSDAY_STEP:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:340:4:WITHIN_CENTURY:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:364:4:YEAR_DOOMSDAY_0:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:369:4:DOOMSDAY_0:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:389:4:YEAR_DOOMSDAY_100:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:390:4:YEAR_DOOMSDAY_200:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:391:4:YEAR_DOOMSDAY_300:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:392:4:YEAR_DOOMSDAY_400:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:395:4:DOOMSDAY_100:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:397:4:DOOMSDAY_200:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:399:4:DOOMSDAY_300:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:406:4:LEAP_YEAR_400_PERIOD:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:412:4:DOOMSDAY_400_PERIOD:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:419:4:YEAR_DOOMSDAY_400_PERIOD:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:434:4:CENTURY_BASE_ALL:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:460:4:YEAR_DOOMSDAY_EQ_DOOMSDAY:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:478:4:DOOMSDAY_CORRECT:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:493:4:DOW_SHIFT:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:504:4:DOW_FROM_DOOMSDAY:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:534:4:CUMDAYS_400:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:536:4:CUMULATIVE_DAYS_400_MOD7:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:556:4:DAY_OF_WEEK_400_PERIOD:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:578:4:DOW_PERIOD:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:593:4:DOOMSDAY_DATE_BOUND:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:620:4:DOOMSDAY_ALGORITHM_CORRECT:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:62:4:LEAP_YEAR_2000:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:662:4:DOOMSDAY_DAY_CORRECT:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:66:4:NOT_LEAP_YEAR_1900:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:687:4:DAY_1776_7_4:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:691:4:DAY_1969_7_20:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:695:4:DAY_1989_11_9:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:699:4:DAY_2000_1_1:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:703:4:DAY_2026_3_26:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:707:4:DAY_1966_12_14:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:70:4:LEAP_YEAR_2024:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:711:4:DAY_2005_03_25:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:74:4:NOT_LEAP_YEAR_2023:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:78:4:NOT_LEAP_YEAR_2100:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:82:4:LEAP_YEAR_2400:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:92:4:DAYS_IN_MONTH_POS:0	0	0
+Examples/doomsday.ml	@binding:Examples/doomsday.ml:97:4:DAYS_IN_MONTH_UPPER:0	0	0
 Examples/hol88.ml	@binding:Examples/hol88.ml:1003:4:NOT_LESS_EQUAL:0	0	0
 Examples/hol88.ml	@binding:Examples/hol88.ml:1005:4:LESS_EQ_EXISTS:0	0	0
 Examples/hol88.ml	@binding:Examples/hol88.ml:1007:4:LESS_MONO_ADD_EQ:0	0	0
@@ -36261,6 +36228,34 @@ Examples/polylog.ml	@binding:Examples/polylog.ml:20:4:MAGIC_DERIVATIVE:0	0	0
 Examples/polylog.ml	@binding:Examples/polylog.ml:222:4:POLYLOG_CONVERGES:0	0	0
 Examples/polylog.ml	@binding:Examples/polylog.ml:427:4:POLYLOG_THM:0	0	0
 Examples/polylog.ml	@binding:Examples/polylog.ml:7:4:FACTOR_1X4_LEMMA:0	0	0
+Examples/prog.ml	@binding:Examples/prog.ml:131:4:SEM_ASSIGN:0	0	0
+Examples/prog.ml	@binding:Examples/prog.ml:136:4:SEM_SEQ:0	0	0
+Examples/prog.ml	@binding:Examples/prog.ml:141:4:SEM_ITE:0	0	0
+Examples/prog.ml	@binding:Examples/prog.ml:147:4:SEM_SKIP:0	0	0
+Examples/prog.ml	@binding:Examples/prog.ml:151:4:SEM_IF:0	0	0
+Examples/prog.ml	@binding:Examples/prog.ml:155:4:SEM_WHILE:0	0	0
+Examples/prog.ml	@binding:Examples/prog.ml:161:4:SEM_ABORT:0	0	0
+Examples/prog.ml	@binding:Examples/prog.ml:170:4:SEM_DO:0	0	0
+Examples/prog.ml	@binding:Examples/prog.ml:174:4:SEM_ASSERT:0	0	0
+Examples/prog.ml	@binding:Examples/prog.ml:217:4:WP_MONOTONIC:0	0	0
+Examples/prog.ml	@binding:Examples/prog.ml:221:4:WP_CONJUNCTIVE:0	0	0
+Examples/prog.ml	@binding:Examples/prog.ml:225:4:WP_DISJUNCTIVE:0	0	0
+Examples/prog.ml	@binding:Examples/prog.ml:249:4:WP_WHILE:0	0	0
+Examples/prog.ml	@binding:Examples/prog.ml:265:4:WP_DO:0	0	0
+Examples/prog.ml	@binding:Examples/prog.ml:342:4:CORRECT_DO:0	0	0
+Examples/prog.ml	@binding:Examples/prog.ml:372:4:VC_ASSIGN:0	0	0
+Examples/prog.ml	@binding:Examples/prog.ml:376:4:VC_SKIP:0	0	0
+Examples/prog.ml	@binding:Examples/prog.ml:380:4:VC_ABORT:0	0	0
+Examples/prog.ml	@binding:Examples/prog.ml:384:4:VC_ASSERT:0	0	0
+Examples/prog.ml	@binding:Examples/prog.ml:392:4:VC_ITE:0	0	0
+Examples/prog.ml	@binding:Examples/prog.ml:397:4:VC_IF:0	0	0
+Examples/prog.ml	@binding:Examples/prog.ml:402:4:VC_AWHILE_VARIANT:0	0	0
+Examples/prog.ml	@binding:Examples/prog.ml:424:4:VC_ADO_VARIANT:0	0	0
+Examples/prog.ml	@binding:Examples/prog.ml:448:4:VC_SEQ_ASSERT_LEFT:0	0	0
+Examples/prog.ml	@binding:Examples/prog.ml:453:4:VC_SEQ_ASSERT_RIGHT:0	0	0
+Examples/prog.ml	@binding:Examples/prog.ml:458:4:VC_SEQ_ASSERT_MIDDLE:0	0	0
+Examples/prog.ml	@binding:Examples/prog.ml:463:4:VC_SEQ_ASSIGN_LEFT:0	0	0
+Examples/prog.ml	@binding:Examples/prog.ml:754:4:EXAMPLE_FACTORIAL:0	0	0
 Examples/pseudoprime.ml	@binding:Examples/pseudoprime.ml:1035:4:MILLER_RABIN_EQ_EULER_JACOBI_PSEUDOPRIME:0	0	0
 Examples/pseudoprime.ml	@binding:Examples/pseudoprime.ml:163:4:CARMICHAEL_NUMBER_KORSELT:0	0	0
 Examples/pseudoprime.ml	@binding:Examples/pseudoprime.ml:170:4:CARMICHAEL_NUMBER_IMP_ODD:0	0	0
@@ -38095,6 +38090,11 @@ IEEE/fixed_thms.hl	@binding:IEEE/fixed_thms.hl:236:4:FIXED_FULP_LE_0:0	0	0
 IEEE/fixed_thms.hl	@binding:IEEE/fixed_thms.hl:241:4:FIXED_FULP_LT_0:0	0	0
 IEEE/fixed_thms.hl	@binding:IEEE/fixed_thms.hl:246:4:FIXED_FULP_LE_FINF:0	0	0
 IEEE/float.hl	@binding:IEEE/float.hl:137:2:__miz3_local_10145:0	0	0
+IEEE/float_thms.hl	@binding:IEEE/float_thms.hl:1171:4:FLOAT_RD_IS_FLOAT:0	0	0
+IEEE/float_thms.hl	@binding:IEEE/float_thms.hl:1725:4:FLOAT_RD_NEAREST_CLOSEST:0	0	0
+IEEE/float_thms.hl	@binding:IEEE/float_thms.hl:2496:4:FLOAT_REVERSE_NORMALIZE_FLOAT:0	0	0
+IEEE/float_thms.hl	@binding:IEEE/float_thms.hl:2959:4:FLOAT_IS_CLOSEST_FIXED:0	0	0
+IEEE/float_thms.hl	@binding:IEEE/float_thms.hl:3719:4:FLOAT_RD_ZERO_EXISTS:0	0	0
 IEEE/ieee.hl	@binding:IEEE/ieee.hl:33:2:__miz3_local_1727:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:1203:4:FLOAT_EQ:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:1207:4:FLOAT_LT:0	0	0

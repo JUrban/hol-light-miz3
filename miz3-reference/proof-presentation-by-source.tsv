@@ -142,7 +142,7 @@ Examples/dickson.ml	1	1	1	44	39231	39231
 Examples/digit_serial_methods.ml	22	1	1	38	1056	61789
 Examples/division_algebras.ml	6	3	3	379	7727	368848
 Examples/dlo.ml	14	11	2	25	520	6644
-Examples/doomsday.ml	51	36	14	166	372	50203
+Examples/doomsday.ml	51	3	3	34	152	29214
 Examples/forster.ml	5	5	5	62	5527	6931
 Examples/gcdrecurrence.ml	15	15	8	144	3207	47479
 Examples/harmonicsum.ml	2	2	2	99	32731	41916
@@ -161,7 +161,7 @@ Examples/multiwf.ml	31	21	13	136	1367	15185
 Examples/padics.ml	71	6	6	398	244	163394
 Examples/pell.ml	69	64	55	1708	6148	196413
 Examples/polylog.ml	5	2	2	353	72076	277081
-Examples/prog.ml	53	23	7	103	705	33834
+Examples/prog.ml	53	2	2	30	181	8568
 Examples/prover9.ml	11	0	0	0	767	1691
 Examples/pseudoprime.ml	42	8	8	725	1348	191806
 Examples/reduct.ml	32	28	12	172	1694	51454
@@ -221,7 +221,7 @@ IEEE/common.hl	23	14	10	287	2556	44849
 IEEE/fixed.hl	1	0	0	0	117	117
 IEEE/fixed_thms.hl	84	45	43	1079	3272	132797
 IEEE/float.hl	1	0	0	0	109	109
-IEEE/float_thms.hl	78	44	44	3001	6451	686515
+IEEE/float_thms.hl	78	44	44	3001	6451	231800
 IEEE/ieee.hl	1	0	0	0	135	135
 IEEE/ieee_thms.hl	32	1	1	7	405	15404
 IsabelleLight/make.ml	6	6	5	9	339	430
@@ -247,7 +247,7 @@ Library/card.ml	286	45	41	974	660	214226
 Library/components.ml	25	5	4	13	418	10816
 Library/fieldtheory.ml	344	32	30	1670	790	737185
 Library/floor.ml	100	15	12	121	459	25741
-Library/frag.ml	39	33	12	195	1487	24447
+Library/frag.ml	39	5	5	68	655	10609
 Library/grouptheory.ml	1207	76	64	2660	725	649923
 Library/integer.ml	218	22	20	187	117	14641
 Library/isum.ml	96	0	0	0	201	1559
