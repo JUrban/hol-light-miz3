@@ -581,8 +581,61 @@ def archived_original_load_limits(source, pin, coverage):
                     or control['source_elapsed_seconds'] < control['time_budget_seconds']
                     or sha256(archive.read('ordinary-control.log')).hexdigest() != record['ordinary_control_log_sha256']):
                 raise ValueError(f'Original source control does not substantiate the load limit for {file}')
-        results[file].append(dict(record, evidence=member, ordinary_control_budget_seconds=control['time_budget_seconds']))
+            comparison = archived_rewritten_load_comparison(archive, record)
+        results[file].append(dict(record, evidence=member, ordinary_control_budget_seconds=control['time_budget_seconds'],
+                                  **({'rewritten_load_comparison': comparison} if comparison else {})))
     return results
+
+
+def archived_rewritten_load_comparison(archive, control):
+    metadata = 'comparison/reproduction.json'
+    if metadata not in archive.NameToInfo:
+        return None
+    record = json.loads(archive.read(metadata))
+    folder = 'comparison/'
+    expected_members = {name.removeprefix(folder) for name in archive.NameToInfo
+                        if name.startswith(folder) and name != metadata}
+    if record['members'].keys() != expected_members or any(
+        sha256(archive.read(folder + name)).hexdigest() != digest for name, digest in record['members'].items()
+    ):
+        raise ValueError(f'Archived rewritten load comparison differs for {control["file"]}')
+    probe = json.loads(archive.read(folder + 'probe.json'))
+    full = json.loads(archive.read(folder + 'verification.json'))
+    original = archive.read(folder + 'original.ml')
+    rewritten = archive.read(folder + 'rewritten.ml')
+    driver = archive.read(folder + 'original-driver.ml')
+    driver_prefix = archive.read(folder + 'original-driver-prefix.ml')
+    phrase = archive.read(folder + 'original-phrase.ml')
+    first, last = probe['original_range']
+    file, driver_name = control['file'], control['driver']
+    if (probe['source_commit'] != full['source_commit'] or full['source_commit'] != control['source_commit']
+            or probe['file'] != file or probe['driver'] != full['original_loading_driver'] or probe['driver'] != driver_name
+            or probe['original_sha256'] != full['original_source_sha256']
+            or probe['original_sha256'] != control['files'][file] or sha256(original).hexdigest() != probe['original_sha256']
+            or probe['driver_sha256'] != full['original_driver_sha256']
+            or probe['driver_sha256'] != control['files'][driver_name] or sha256(driver).hexdigest() != probe['driver_sha256']
+            or full['loads'] != [file] or full['files'] != {file: sha256(rewritten).hexdigest()}
+            or not driver.startswith(driver_prefix) or sha256(driver_prefix).hexdigest() != probe['driver_prefix_sha256']
+            or not 0 <= first < last <= len(original) or original[first:last] != phrase or not phrase.endswith(b';;')
+            or original[:last] != rewritten[:last] or sha256(phrase).hexdigest() != probe['sha256']
+            or original[:first].count(b'\n') + 1 != probe['position']):
+        raise ValueError(f'Rewritten load or isolated phrase differs from the original context for {file}')
+    full_log = archive.read(folder + 'verified.log')
+    results = full_log.split(b'- : thm =')
+    budget = int(archive.read(folder + 'verified.timeout'))
+    if (len(results) <= 1 or record['last_returned_expression_line'] != control['last_completed_observed_expression_line']
+            or record['last_returned_expression_line'] >= probe['position']
+            or not re.search(record['last_returned_expression_pattern'].encode(), results[-1], re.DOTALL)
+            or budget < control['observed_load_budget_seconds'] or budget != record['rewritten_budget_seconds']
+            or archive.read(folder + 'returned-files.tsv') or archive.read(folder + 'embedded.tsv')
+            or probe['outcome'] != 'timeout' or probe['elapsed_seconds'] < probe['time_budget_seconds']
+            or sha256(archive.read(folder + 'probe.log')).hexdigest() != probe['log_sha256']):
+        raise ValueError(f'Rewritten load comparison lacks a reproduced timeout for {file}')
+    return dict(reproduction=metadata, rewritten_sha256=full['files'][file], rewritten_budget_seconds=budget,
+                last_returned_expression_line=record['last_returned_expression_line'],
+                isolated_original_phrase_line=probe['position'], isolated_original_phrase_sha256=probe['sha256'],
+                isolated_original_phrase_budget_seconds=probe['time_budget_seconds'],
+                isolated_original_phrase_context=probe['context'])
 
 
 def archived_jordan_rejections(source, pin, coverage):

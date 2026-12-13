@@ -42852,6 +42852,7 @@ Multivariate/msum.ml	@binding:Multivariate/msum.ml:384:4:MSUM_DIFFS_ALT:0	0	0
 Multivariate/msum.ml	@binding:Multivariate/msum.ml:533:4:MSUM_CASES_1:0	0	0
 Multivariate/msum.ml	@binding:Multivariate/msum.ml:542:4:MSUM_SING_NUMSEG:0	0	0
 Multivariate/msum.ml	@binding:Multivariate/msum.ml:546:4:MSUM_1:0	0	0
+Multivariate/paracompact.ml	@binding:Multivariate/paracompact.ml:4684:4:MICHAEL_PARACOMPACT:0	0	0
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:10874:4:CLOSED_UNION_COMPLEMENT_COMPONENTS:0	0	0
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:10893:4:CLOSED_UNION_COMPLEMENT_COMPONENT:0	0	0
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:11001:4:FRONTIER_MINIMAL_SEPARATING_CLOSED:0	0	0

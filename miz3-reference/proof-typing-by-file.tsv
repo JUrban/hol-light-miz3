@@ -15,7 +15,7 @@ Multivariate/topology.ml	2450	71691	285
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	447	68360	183
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	449	64668	149
 Library/grouptheory.ml	1207	58427	194
-Multivariate/paracompact.ml	35	50476	178
+Multivariate/paracompact.ml	36	50476	178
 Examples/pell.ml	69	44349	119
 100/transcendence.ml	958	44147	184
 Multivariate/determinants.ml	321	42552	165
