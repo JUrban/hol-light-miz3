@@ -1,0 +1,51 @@
+{
+  "archives": [
+    "ec-nistp521-direct-original-tactic-batch/archives/03885e91993753599b553d0fd42aebc3.zip",
+    "ec-nistp521-direct-original-tactic-batch/archives/eca5595825cf839f248a0e9832f1ca82.zip"
+  ],
+  "checkpoint": "native-241.zip",
+  "file": "EC/nistp521.ml",
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47950",
+  "original_replay": {
+    "files": {
+      "EC/nistp521.ml": "02a1b860c7b6efe6611a48c693f258186b5476a46fbe32784d0b58d8c1dd91a0"
+    },
+    "loads": [
+      "EC/nistp521.ml"
+    ],
+    "original_driver": "EC/make.ml",
+    "original_driver_prefix_sha256": "12627cbf682518bc01cc6d2941f38323f71094671b02ce5aee94b85c7b7b1a21",
+    "original_driver_sha256": "494ac7ca9d447b2ce75a0447fe7246b9948dd4c7c7dfa0438769dbacfde6c3f6",
+    "original_prefix_sha256": "12627cbf682518bc01cc6d2941f38323f71094671b02ce5aee94b85c7b7b1a21",
+    "original_source_sha256": "750f8a4c03ee8bad7fc7c179273b992c0c77b8196f06b9251c5e32e70bea5e84",
+    "shared_needs_in_order": [
+      "Library/pocklington.ml",
+      "Library/primitive.ml",
+      "Library/grouptheory.ml",
+      "Library/ringtheory.ml"
+    ],
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+  },
+  "selected": {
+    "@binding:EC/nistp521.ml:114:4:NO_ROOTS_P521:0": {
+      "original_call_range": [
+        6042,
+        6170
+      ],
+      "original_call_sha256": "dabd60d2194093c0e945c3648970ce8d58fa4fca67056b703eccd3d34fa6392f",
+      "proof_sha256": "100c2fc0b00ce29fc6acb044b7676afae07f96ed120bed3e67b2707a60666e62",
+      "sequent_sha256": "2e40ac5c0b9f485de14e125e074b80cbcb6926ef6d8d1baa402005bce59ce4b9"
+    },
+    "@binding:EC/nistp521.ml:122:4:GROUP_ELEMENT_ORDER_G521:0": {
+      "original_call_range": [
+        6347,
+        6659
+      ],
+      "original_call_sha256": "65d26f814a539ac05067580f9883c3cb1a2f9cb6c454c5f224a15efd35026e8e",
+      "proof_sha256": "bc3609a3ece22703af7fde89d091a07109a342fdadef490689f3343990aa2568",
+      "sequent_sha256": "f92b7e230d2b72ab83f7975dfef7e0ddf7e4aeea196b808659f9f4c69b8edb12"
+    }
+  },
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "whole_original_sequents": 15
+}
