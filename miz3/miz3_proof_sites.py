@@ -4,7 +4,7 @@ from collections import defaultdict
 from hashlib import sha256
 from pathlib import Path
 
-from build_miz3_sources import prove_head
+from build_miz3_sources import RETAINED_TACTIC_SUFFIX, prove_head
 
 
 def read_scan(path, pin):
@@ -41,8 +41,12 @@ def compare_sites(file, original, rewritten, scan, sites, replacements):
             direct.add(span)
         if 'literal_call' in row:
             first,last=row['literal_call']
-            if not (first <= span[0] < span[1] <= last and
-                    rewritten.startswith(b'(Miz3_inline.tactic', row['rewritten'][0])):
+            a,b=row['rewritten']
+            replacement=rewritten[a:b]
+            checked_tactic=replacement.startswith(b'(Miz3_inline.tactic')
+            retained_tactic=(span[1]==span[0]+1 and
+                             replacement.startswith(original[span[0]:span[1]]+RETAINED_TACTIC_SUFFIX))
+            if not (first <= span[0] < span[1] <= last and (checked_tactic or retained_tactic)):
                 raise ValueError(f'Invalid checked tactic range at {file}:{first}')
             tails[first,last].append(row['selector'])
 

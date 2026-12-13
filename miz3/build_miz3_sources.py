@@ -17,6 +17,9 @@ from zipfile import ZipFile, ZIP_DEFLATED
 from run_hol_miz3 import session, ml_string
 
 
+RETAINED_TACTIC_SUFFIX = b'\n  |> (fun (_:tactic) -> (Miz3_inline.tactic'
+
+
 def key(i):
     return hashlib.md5(i.encode()).hexdigest()
 
@@ -321,6 +324,7 @@ def module_fact_arguments(ident, text, positions, values=()):
 
 
 def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=(),stated_selectors=(),
+             retained_tactic_selectors=(),
              min_free_bytes=0,source_files=None):
     byfile=defaultdict(dict)
     for ident,proof in proofs.items():
@@ -440,6 +444,7 @@ def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=(),stated_s
                     # open_theorem embedding to restore every hypothesis.
                     direct=False
                 tail=None
+                retain_tactic=False
                 if direct:
                     # Preserve the eager let initializers that this proof
                     # cites. Their checked terms are registered at the original
@@ -453,8 +458,16 @@ def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=(),stated_s
                     original_tail=tactic_tails.get((path,start,stop))
                     if local_sites:
                         tail=original_tail
-                        if tail is None or tail[2]!=local_sites.keys() or not all(proofs.get(d) for d in local_sites.values()):
+                        if not all(proofs.get(d) for d in local_sites.values()):
                             continue
+                        if tail is None or tail[2]!=local_sites.keys():
+                            if (first[0] not in retained_tactic_selectors or
+                                    proof_constructor(original,start,first[1])[1]!=b'prove'):
+                                continue
+                            # The original tactic expression registers checked eager
+                            # local dependencies when it is constructed.
+                            tail=None
+                            retain_tactic=True
                     elif original_tail is not None and original_tail[2] & checked_locals:
                         # A separately checked initializer can be embedded even
                         # when the saved outer rendering proves its goal independently.
@@ -470,7 +483,9 @@ def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=(),stated_s
                         derived_goal=derived_statement(original[start:stop])
                     if derived_goal is None:continue
                 a,b=tail[:2] if tail is not None else (first[1],first[2]) if direct else (start,stop)
-                if direct and tail is None:
+                if retain_tactic:
+                    a=b-1
+                if direct and tail is None and not retain_tactic:
                     head,constructor=proof_constructor(original,start,a)
                     if constructor==b'prove' and (path in stated_files or '*' in stated_files or
                                                    first[0] in stated_selectors):
@@ -504,7 +519,9 @@ def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=(),stated_s
                 else:
                     new=re.sub(rb"[A-Za-z_][A-Za-z_0-9']*",replace_name,shape.encode())
                 if direct:
-                    if tail is not None:
+                    if retain_tactic:
+                        new=original[a:b]+RETAINED_TACTIC_SUFFIX+scope_arg(first[0])+b' '+new+b'))'
+                    elif tail is not None:
                         new=b'(Miz3_inline.tactic'+scope_arg(first[0])+b' '+new+b')'
                     elif constructor==b'prove':
                         fn=b'Miz3_inline.prove_block' if first[0] in prefixes else b'Miz3_inline.prove'
@@ -516,7 +533,7 @@ def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=(),stated_s
                             new=b'['+new+b']'
                 ids=[entries[n][0] for n in bound]
                 if not 0<=start<=a<b<=stop<=len(original): raise ValueError((path,ids,a,b))
-                edits.append((a,b,new,ids,(start,stop) if tail is not None else None))
+                edits.append((a,b,new,ids,(start,stop) if tail is not None or retain_tactic else None))
         if not edits: continue
         edits.sort()
         cursor=0; dest=bytearray()
@@ -598,6 +615,8 @@ if __name__=='__main__':
                    help="use the original HOL quotation as the thesis of generated proof blocks in FILE ('*' for all)")
     p.add_argument('--stated-selector',action='append',default=[],metavar='SELECTOR',
                    help='use the original HOL statement as the thesis at this binding')
+    p.add_argument('--retain-original-tactic-selector',action='append',default=[],metavar='SELECTOR',
+                   help='construct the original tactic to register checked eager local proof dependencies at this binding')
     p.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[1]);p.add_argument('--out',type=Path,required=True)
     p.add_argument('--spans',type=Path,help='existing HOL parser offsets for this revision');p.add_argument('corpora',nargs='+',type=Path)
     a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
@@ -616,4 +635,5 @@ if __name__=='__main__':
             session(a.root.resolve(),code,Path(tmp)/'spans.log','MIZ3_SPANS_COMPLETE')
         generate(a.root.resolve(),a.out.resolve(),spans,proofs,stated_files=set(a.stated_goals),
                  stated_selectors=set(a.stated_selector),
+                 retained_tactic_selectors=set(a.retain_original_tactic_selector),
                  source_files=source_files)
