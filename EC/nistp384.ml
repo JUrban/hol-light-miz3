@@ -326,22 +326,20 @@ qed by REWRITE_TAC [p384_group], sufficient;
 
 add_ecgroup [p_384; b_384] P384_GROUP;;
 
-let NO_ROOTS_P384 = prove
+let NO_ROOTS_P384 = Miz3_inline.prove
  (`!x:int. ~((x pow 3 - &3 * x + &b_384 == &0) (mod &p_384))`,
-  EXCLUDE_MODULAR_CUBIC_ROOTS_TAC PRIME_P384 [p_384;b_384]);;
+  ("@binding:EC/nistp384.ml:116:4:NO_ROOTS_P384:0", {miz|!x:int. ~((x pow 3 - &3 * x + &b_384 == &0) (mod &p_384)) by exec_tactic "EXCLUDE_MODULAR_CUBIC_ROOTS_TAC PRIME_P384 [p_384;b_384]";
+|miz}));;
 
 let GENERATOR_IN_GROUP_CARRIER_384 = Miz3_inline.prove
  (`G_384 IN group_carrier p384_group`,
   ("@binding:EC/nistp384.ml:120:4:GENERATOR_IN_GROUP_CARRIER_384:0", {miz|G_384 IN group_carrier p384_group by (REWRITE_TAC [G_384] THEN CONV_TAC ECGROUP_CARRIER_CONV);
 |miz}));;
 
-let GROUP_ELEMENT_ORDER_G384 = prove
+let GROUP_ELEMENT_ORDER_G384 = Miz3_inline.prove
  (`group_element_order p384_group G_384 = n_384`,
-  SIMP_TAC[GROUP_ELEMENT_ORDER_UNIQUE_PRIME; GENERATOR_IN_GROUP_CARRIER_384;
-           PRIME_N384] THEN
-  REWRITE_TAC[G_384; el 1 (CONJUNCTS P384_GROUP); option_DISTINCT] THEN
-  REWRITE_TAC[n_384] THEN CONV_TAC(LAND_CONV ECGROUP_POW_CONV) THEN
-  REFL_TAC);;
+  ("@binding:EC/nistp384.ml:124:4:GROUP_ELEMENT_ORDER_G384:0", {miz|group_element_order p384_group G_384 = n_384 by exec_tactic "SIMP_TAC[GROUP_ELEMENT_ORDER_UNIQUE_PRIME; GENERATOR_IN_GROUP_CARRIER_384;\n           PRIME_N384] THEN\n  REWRITE_TAC[G_384; el 1 (CONJUNCTS P384_GROUP); option_DISTINCT] THEN\n  REWRITE_TAC[n_384] THEN CONV_TAC(LAND_CONV ECGROUP_POW_CONV) THEN\n  REFL_TAC";
+|miz}));;
 
 let FINITE_GROUP_CARRIER_P384 = Miz3_inline.prove
  (`FINITE(group_carrier p384_group)`,

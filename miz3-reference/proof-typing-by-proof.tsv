@@ -35491,7 +35491,9 @@ EC/nistp256.ml	@binding:EC/nistp256.ml:39:4:PRIME_P256:0	0	0
 EC/nistp256.ml	@binding:EC/nistp256.ml:51:4:PRIME_N256:0	0	0
 EC/nistp256.ml	@binding:EC/nistp256.ml:66:4:SANITY_CHECK_256:0	0	0
 EC/nistp256.ml	@binding:EC/nistp256.ml:82:4:P256_GROUP:0	0	0
+EC/nistp384.ml	@binding:EC/nistp384.ml:116:4:NO_ROOTS_P384:0	0	0
 EC/nistp384.ml	@binding:EC/nistp384.ml:120:4:GENERATOR_IN_GROUP_CARRIER_384:0	0	0
+EC/nistp384.ml	@binding:EC/nistp384.ml:124:4:GROUP_ELEMENT_ORDER_G384:0	0	0
 EC/nistp384.ml	@binding:EC/nistp384.ml:132:4:FINITE_GROUP_CARRIER_P384:0	0	0
 EC/nistp384.ml	@binding:EC/nistp384.ml:138:4:SIZE_P384_GROUP:0	0	0
 EC/nistp384.ml	@binding:EC/nistp384.ml:175:4:P384_GROUP_ORDER:0	0	0

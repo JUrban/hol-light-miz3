@@ -1,0 +1,20 @@
+{
+  "files": {
+    "EC/nistp384.ml": "c6bfb75e3855bbfcdf441da99225644de41c998fad9ea77eadf7d3437a02571d"
+  },
+  "loads": [
+    "EC/nistp384.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_source_sha256": "9f0250df8cd8b381ff8e2e123a0b24b5f6af527e8e7ef3bc984d5a7665a74899",
+  "shared_needs_in_order": [
+    "Library/pocklington.ml",
+    "Library/primitive.ml",
+    "Library/grouptheory.ml",
+    "Library/ringtheory.ml"
+  ],
+  "original_prefix_sha256": "22eda73a7834d678bc23a07be2019dfb2e4a0c41bc1dbc40c00da237ae113de2",
+  "original_driver": "EC/make.ml",
+  "original_driver_sha256": "494ac7ca9d447b2ce75a0447fe7246b9948dd4c7c7dfa0438769dbacfde6c3f6",
+  "original_driver_prefix_sha256": "22eda73a7834d678bc23a07be2019dfb2e4a0c41bc1dbc40c00da237ae113de2"
+}
