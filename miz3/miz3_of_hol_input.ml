@@ -1507,6 +1507,9 @@ module Miz3_hol_input = struct
               | Ok step -> Sketch("readable-direct",step)
               | Result.Error _ -> rule "rewrite conversion" rhs)
          | _ -> rule "rewrite conversion" rhs)
+    | "o",[left;({pexp_desc=Pexp_ident {Location.txt=Longident.Lident "REFL";_};_} as refl);arg]
+        when unary_theorem_rule left && fst(arguments arg [])="parse_term" ->
+        rule "reflexivity rule composition" (call left [call refl [arg]])
     | "o",[left;({pexp_desc=Pexp_ident name;_} as proc);arg]
         when (fst(arguments arg [])="parse_term" && Miz3_source_expression.rule (Longident.last name.txt)) ||
              (unary_theorem_rule left &&
@@ -1567,6 +1570,10 @@ module Miz3_hol_input = struct
         when b.layout=Single && fst(arguments goal [])="parse_term" ->
         rule "pointwise theorem lifting" rhs
     | _ when Miz3_source_expression.applied_rewrite_conversion body -> rule "composed rewrite conversion" rhs
+    | _ when (match body.pexp_desc with
+        | Pexp_apply({pexp_desc=Pexp_ident {Location.txt=Longident.Ldot(_,name);_};_},_) ->
+            Miz3_source_expression.rule name
+        | _ -> false) -> rule "qualified theorem rule" rhs
     | head,_ when Miz3_source_expression.rule head -> rule "rule" rhs
     | _ when List.mem (fst (arguments (result_body rhs) []))
         ["INT_OF_REAL_THM";"MATCH_MP";"GSYM";"REWRITE_RULE";"ITAUT";"TAUT";"INT_ARITH";"HAS_SIZE_DIMINDEX_RULE";
