@@ -1,0 +1,50 @@
+{
+  "tag": "miz3-migration-47937",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_files": 677,
+  "source_positions": 47937,
+  "files_with_proofs": 463,
+  "complete_file_receipts": 459,
+  "positions_with_original_inventory": 47693,
+  "positions_with_archived_original_inventory": 47937,
+  "original_call_digests": 41537,
+  "positions_with_source_window_checks": 200,
+  "proof_provenance": {
+    "proofs": 47937,
+    "exporter_recorded": 10406,
+    "archived_automatic": 31469,
+    "hand_edited": 13,
+    "upstream_miz3": 210,
+    "changed_after_export": 0,
+    "unknown": 5839,
+    "repaired_source_context": 410
+  },
+  "importer_runtime_commit": "7d4467573a34dc49ff633812deed91327bbb697d",
+  "ocaml": "4.14.1",
+  "camlp5": "8.02.01",
+  "zarith": "1.14",
+  "native_import_regression": "passed",
+  "updated_sources": {
+    "Multivariate/realanalysis.ml": 1354,
+    "Examples/borsuk.ml": 2,
+    "Examples/division_algebras.ml": 7
+  },
+  "assets": {
+    "hol-light-miz3-source-release.zip": {
+      "bytes": 76261179,
+      "sha256": "1d86ecfff548d8f5ff933f62d169dbdeb33ff119d4968153017fb12056e2b769"
+    },
+    "hol-light-miz3-checked-corpus.zip": {
+      "bytes": 268505568,
+      "sha256": "1faa4840170a44eb2ef7514205198fb370fe63a7b4c6ada6563bcf584e4be0c8"
+    },
+    "hol-light-miz3-original-file-coverage-47937.csv": {
+      "bytes": 79443,
+      "sha256": "eefdc268f5bc82640b81b4a42dfa938223be58738e798a6c8f8c8e4e200797d0"
+    },
+    "hol-light-miz3-file-evidence-47937.jsonl.gz": {
+      "bytes": 3237694,
+      "sha256": "327da58a091b545979d9ec69308ea3612cd46e22ad022173786a69a9d34bb6cc"
+    }
+  }
+}

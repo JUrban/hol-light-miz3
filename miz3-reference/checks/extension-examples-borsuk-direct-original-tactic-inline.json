@@ -1,0 +1,13 @@
+{
+  "files": {
+    "Examples/borsuk.ml": "5c2eb146f4d0f8cbc4b0385288c93615949aa5404838ce9da249a24aecb41319"
+  },
+  "loads": [
+    "Examples/borsuk.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_source_sha256": "17d2dff2bd9cedf1a0be0c82a9dbc97c057e0fca10c1969e44afe22fbaa3e3fb",
+  "shared_needs_in_order": [
+    "Multivariate/moretop.ml"
+  ]
+}

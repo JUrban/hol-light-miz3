@@ -35822,6 +35822,7 @@ Examples/apery.ml	@binding:Examples/apery.ml:972:4:LOP_AAZZ:0	0	0
 Examples/apery.ml	@binding:Examples/apery.ml:985:4:AA_REC_ROW:0	0	0
 Examples/apery.ml	@binding:Examples/apery.ml:98:4:PRIMEPOW_DIVIDES_NUMSEG_LCM_SIMPLE:0	0	0
 Examples/apery.ml	@binding:Examples/apery.ml:994:4:PFLAT_AAZZ:0	0	0
+Examples/borsuk.ml	@binding:Examples/borsuk.ml:12:4:THEOREM_1:0	0	0
 Examples/complexpolygon.ml	@binding:Examples/complexpolygon.ml:102:4:DARIO_LEMMA2:0	0	0
 Examples/complexpolygon.ml	@binding:Examples/complexpolygon.ml:118:4:DARIO:0	0	0
 Examples/complexpolygon.ml	@binding:Examples/complexpolygon.ml:34:4:ABELIAN_CIRCLE_GROUP:0	0	0
@@ -35960,6 +35961,7 @@ Examples/digit_serial_methods.ml	@binding:Examples/digit_serial_methods.ml:736:4
 Examples/digit_serial_methods.ml	@binding:Examples/digit_serial_methods.ml:742:4:TABLE_PART_2:0	0	0
 Examples/digit_serial_methods.ml	@binding:Examples/digit_serial_methods.ml:748:4:TABLE_PART_3:0	0	0
 Examples/digit_serial_methods.ml	@binding:Examples/digit_serial_methods.ml:754:4:TABLE_PART_4:0	0	0
+Examples/division_algebras.ml	@binding:Examples/division_algebras.ml:327:4:ALTERNATIVE_DIVISION_ALGEBRA_IS_QUADRATIC:0	0	0
 Examples/doomsday.ml	@binding:Examples/doomsday.ml:134:4:CUMDAYS_BEFORE_STEP:0	0	0
 Examples/doomsday.ml	@binding:Examples/doomsday.ml:141:4:DAYS_IN_YEAR_SUM:0	0	0
 Examples/doomsday.ml	@binding:Examples/doomsday.ml:18:4:LEAP_YEAR_MOD:0	0	0
@@ -43126,6 +43128,7 @@ Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:15098:4:BERNO
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:15106:4:BERNOULLI_EVEN_BOUND:0	0	0
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:15235:4:BERNOULLI_NUMBER_EQ_0:0	0	0
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:15268:4:BERNOULLI_BOUND:0	0	0
+Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:15387:4:REAL_EULER_MACLAURIN:0	0	0
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:15403:14:__miz3_local_711711:0	0	0
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:1546:4:ALTERNATING_SUM_BOUNDS:0	0	0
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:15640:4:COMPLEX_EULER_MACLAURIN_ANTIDERIVATIVE:0	0	0

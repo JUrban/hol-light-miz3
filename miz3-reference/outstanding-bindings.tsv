@@ -88,8 +88,6 @@ selector	producer	independent_checker	run	detail
 @binding:Examples/apery.ml:2226:4:PFLAT_WW:0	worker_failed		runs/apery-original-suffix-native-after-boundary-certificate-strict-types/selected-original-suffix/	worker received OCaml signal -10
 @binding:Examples/bitblast.ml:485:0:__miz3_expression_485_0:0	timeout		runs/corpus-main/acdc383bd059fe4f1164/	1800s
 @binding:Examples/bitblast.ml:502:0:__miz3_expression_502_0:0	timeout		runs/corpus-main/acdc383bd059fe4f1164/	1800s
-@binding:Examples/borsuk.ml:12:4:THEOREM_1:0	timeout		runs/geometry-moretop/214ba6fc6e5fba0b1e48/	240s
-@binding:Examples/division_algebras.ml:327:4:ALTERNATIVE_DIVISION_ALGEBRA_IS_QUADRATIC:0	timeout		runs/geometry-moretop/03d04b61691c3f11785e/	240s
 @binding:Examples/sylvester_gallai.ml:11:4:SYLVESTER_GALLAI_LEMMA:0	timeout		runs/repair-wave-215-geometry-entries/ed55c94c5132f16e4dd4/	600s
 @binding:Formal_ineqs/arith/arith_num.hl:335:4:Arith_num.SUC_MAX:0	source_failed		runs/formal-numeral-arithmetic-original-driver/efe4ef3b8048ddcf36b0/	Unbound value th_suc_array
 @binding:Formal_ineqs/arith/arith_num.hl:335:4:Arith_num.SUC_MAX:0	source_failed		runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	Unbound value th_suc_array
@@ -912,6 +910,5 @@ selector	producer	independent_checker	run	detail
 @binding:Multivariate/paths.ml:22081:26:DIMENSION_DIMENSION_LE:0	timeout		runs/paths-progressive/3f74a94b56f6cbdb560d/	180s
 @binding:Multivariate/paths.ml:22909:4:DIMENSION_LE_CLOSED_IN_UNIONS:0	timeout		runs/multivariate-paths-original-prerequisites-current-exporter-timeouts/ec80b036a9a1efb4a52d/	420s
 @binding:Multivariate/paths.ml:22909:4:DIMENSION_LE_CLOSED_IN_UNIONS:0	timeout		runs/paths-progressive/2941ed40133f0e544f60/	180s
-@binding:Multivariate/realanalysis.ml:15387:4:REAL_EULER_MACLAURIN:0	timeout		runs/realanalysis-progressive/33a34ad5126f490dffdd/	360s
 @binding:Tutorial/HOLs_number_systems.ml:8:0:__miz3_expression_8_0:0	timeout		runs/repair-wave-311-tutorial-number-systems/e3a2e6926c81dc1d9cf5/	300s
 @binding:Tutorial/HOLs_number_systems.ml:8:0:__miz3_expression_8_0:0	timeout		runs/repair-wave-334-anonymous-source-prefix/numerical-recurrence/	900s

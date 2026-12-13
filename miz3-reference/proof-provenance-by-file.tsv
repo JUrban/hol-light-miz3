@@ -156,7 +156,7 @@ Examples/bdd_examples.ml	3	0	0	0	0	0	3	0
 Examples/bitblast.ml	58	0	0	0	0	0	58	0
 Examples/bitblast_generic.ml	43	0	0	0	0	0	43	0
 Examples/bondy.ml	1	0	0	0	0	0	1	0
-Examples/borsuk.ml	1	0	1	0	0	0	0	0
+Examples/borsuk.ml	2	1	1	0	0	0	0	0
 Examples/brunn_minkowski.ml	8	2	0	0	0	0	6	0
 Examples/combin.ml	18	0	0	0	0	0	18	0
 Examples/complexpolygon.ml	7	0	7	0	0	0	0	0
@@ -164,7 +164,7 @@ Examples/cong.ml	20	0	0	0	0	0	20	0
 Examples/cooper.ml	117	117	0	0	0	0	0	0
 Examples/dickson.ml	1	0	0	0	0	0	1	0
 Examples/digit_serial_methods.ml	22	0	4	0	0	0	18	0
-Examples/division_algebras.ml	6	0	6	0	0	0	0	0
+Examples/division_algebras.ml	7	1	6	0	0	0	0	0
 Examples/dlo.ml	14	0	0	0	0	0	14	0
 Examples/doomsday.ml	51	51	0	0	0	0	0	0
 Examples/forster.ml	5	0	0	0	0	0	5	0
@@ -427,7 +427,7 @@ Multivariate/multivariate_database.ml	0	0	0	0	0	0	0	0
 Multivariate/paracompact.ml	36	2	34	0	0	0	0	0
 Multivariate/paths.ml	1064	43	1021	0	0	0	0	0
 Multivariate/polytope.ml	352	0	347	4	0	0	1	0
-Multivariate/realanalysis.ml	1353	2	1351	0	0	0	0	0
+Multivariate/realanalysis.ml	1354	3	1351	0	0	0	0	0
 Multivariate/specialtopologies.ml	45	0	45	0	0	0	0	0
 Multivariate/tarski.ml	11	0	11	0	0	0	0	0
 Multivariate/topology.ml	2450	42	2382	2	0	0	24	0

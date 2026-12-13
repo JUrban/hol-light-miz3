@@ -106255,88 +106255,22 @@ proof
   ASSUME_TAC),5,4,3,6,7;
 qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
 |miz})) in
-  REPEAT GEN_TAC THEN STRIP_TAC THEN
-  FIRST_X_ASSUM(DISJ_CASES_TAC o MATCH_MP (ARITH_RULE
-   `m:num <= n ==> m = n \/ m < n`))
-  THENL
-   [ASM_SIMP_TAC[REAL_INTEGRABLE_ON_NULL; REAL_LE_REFL] THEN
-    ASM_REWRITE_TAC[SUM_SING_NUMSEG; REAL_SUB_REFL; REAL_MUL_LZERO] THEN
-    SIMP_TAC[REAL_INTEGRAL_NULL; REAL_LE_REFL; REAL_ARITH `(x + x) / &2 = x`;
-             REAL_MUL_RZERO; SUM_0; real_div; REAL_MUL_LZERO] THEN
-    REAL_ARITH_TAC;
-    ALL_TAC] THEN
-  CONJ_TAC THENL
-   [REWRITE_TAC[real_integrable_on] THEN
-    MP_TAC(ISPECL [`f (2 * p + 1):real->real`; `2 * p + 1`; `m:num`; `n:num`]
-        lemma) THEN
-    ASM_REWRITE_TAC[] THEN ANTS_TAC THENL [ALL_TAC; MESON_TAC[]] THEN
-    MATCH_MP_TAC REAL_DIFFERENTIABLE_ON_IMP_REAL_CONTINUOUS_ON THEN
-    REWRITE_TAC[REAL_DIFFERENTIABLE_ON_DIFFERENTIABLE] THEN
-    REWRITE_TAC[real_differentiable] THEN ASM_MESON_TAC[LE_REFL];
-    ALL_TAC] THEN
-  ASM_SIMP_TAC[SUM_CLAUSES_LEFT; LT_IMP_LE] THEN
-  SUBGOAL_THEN
-   `!k:num.  k <= 2 * p + 1
-             ==> (f k) real_differentiable_on real_interval[&m,&n]`
-  ASSUME_TAC THENL [ASM_MESON_TAC[real_differentiable_on]; ALL_TAC] THEN
-  MP_TAC(ISPECL [`(f:num->real->real) 0`; `(f:num->real->real) (0 + 1)`;
-                 `0`; `m:num`; `n:num`] step) THEN
-  ASM_SIMP_TAC[REAL_DIFFERENTIABLE_ON_IMP_REAL_CONTINUOUS_ON;
-               ARITH_RULE `0 + 1 <= 2 * p + 1`; LE_0] THEN
-  CONV_TAC NUM_REDUCE_CONV THEN REWRITE_TAC[CONJUNCT1 bernoulli] THEN
-  REWRITE_TAC[REAL_ADD_LID; REAL_MUL_LID; ETA_AX] THEN
-  REWRITE_TAC[BERNOULLI_CONV `bernoulli 1 (&0)`] THEN
-  MATCH_MP_TAC(REAL_ARITH
-   `i' = r ==> i' = (-- &1 / &2 * (n - m) + s) - i
-               ==> m + s = i + (m + n) / &2 + r`) THEN
-  POP_ASSUM_LIST(MP_TAC o end_itlist CONJ o rev) THEN
-  SPEC_TAC(`p:num`,`p:num`) THEN INDUCT_TAC THENL
-   [REWRITE_TAC[SUM_CLAUSES_NUMSEG] THEN CONV_TAC NUM_REDUCE_CONV THEN
-    REAL_ARITH_TAC;
-    GEN_REWRITE_TAC (LAND_CONV o ONCE_DEPTH_CONV)
-     [ARITH_RULE `2 * SUC p + 1 = 2 * p + 3`] THEN
-    FIRST_X_ASSUM(fun th -> STRIP_TAC THEN MP_TAC th) THEN
-    ASM_SIMP_TAC[ARITH_RULE `k <= 2 * p + 1 ==> k <= 2 * p + 3`] THEN
-    DISCH_TAC] THEN
-  ASM_REWRITE_TAC[SUM_CLAUSES_NUMSEG; ARITH_RULE `1 <= SUC n`] THEN
-  REWRITE_TAC[GSYM REAL_ADD_ASSOC] THEN AP_TERM_TAC THEN
-  MP_TAC(ISPECL [`(f:num->real->real) (2 * p + 1)`;
-                 `(f:num->real->real) ((2 * p + 1) + 1)`;
-                 `2 * p + 1`; `m:num`; `n:num`] step) THEN
-  ASM_SIMP_TAC[REAL_DIFFERENTIABLE_ON_IMP_REAL_CONTINUOUS_ON;
-               ARITH_RULE `(2 * p + 1) + 1 <= 2 * p + 3`;
-               ARITH_RULE `2 * p + 1 <= 2 * p + 3`] THEN
-  REWRITE_TAC[ADD_EQ_0; ARITH_EQ; REAL_ADD_RID] THEN
-  REWRITE_TAC[GSYM REAL_OF_NUM_ADD; GSYM REAL_OF_NUM_MUL] THEN
-  REWRITE_TAC[REAL_FIELD
-   `x = y - ((&2 * &p + &1) + &1) * z <=> z = (y - x) / (&2 * &p + &2)`] THEN
-  DISCH_THEN SUBST1_TAC THEN
-  REWRITE_TAC[ARITH_RULE `2 * SUC p - 1 = 2 * p + 1`] THEN
-  REWRITE_TAC[ARITH_RULE `(2 * p + 1) + 1 = 2 * SUC p`] THEN
-  REWRITE_TAC[ARITH_RULE `2 * SUC p = SUC(2 * p + 1)`] THEN
-  REWRITE_TAC[ARITH_RULE `SUC(2 * p + 1) + 1 = SUC(SUC(2 * p + 1))`] THEN
-  REWRITE_TAC[FACT; GSYM REAL_OF_NUM_MUL; GSYM REAL_OF_NUM_ADD;
-              GSYM REAL_OF_NUM_SUC] THEN
-  MATCH_MP_TAC(REAL_FIELD
-   `~(t = &0) /\
-    i2 = &0 - (&2 * &p + &3) * i1
-    ==> (b * (fn - fm) - i1) / (&2 * &p + &2) / t =
-        b / (((&2 * &p + &1) + &1) * t) * (fn - fm) +
-        i2 / ((((&2 * &p + &1) + &1) + &1) * ((&2 * &p + &1) + &1) * t)`) THEN
-  REWRITE_TAC[REAL_OF_NUM_EQ; FACT_NZ] THEN
-  MP_TAC(ISPECL [`(f:num->real->real) (SUC(2 * p + 1))`;
-                 `(f:num->real->real) (SUC(2 * p + 1) + 1)`;
-                 `SUC(2 * p + 1)`; `m:num`; `n:num`] step) THEN
-  ASM_SIMP_TAC[REAL_DIFFERENTIABLE_ON_IMP_REAL_CONTINUOUS_ON; NOT_SUC;
-               ARITH_RULE `SUC(2 * p + 1) + 1 <= 2 * p + 3`;
-               ARITH_RULE `SUC(2 * p + 1) <= 2 * p + 3`] THEN
-  REWRITE_TAC[ADD1; GSYM ADD_ASSOC; REAL_OF_NUM_ADD] THEN
-  CONV_TAC NUM_REDUCE_CONV THEN
-  REWRITE_TAC[GSYM REAL_OF_NUM_ADD; REAL_ADD_RID; GSYM REAL_OF_NUM_MUL] THEN
-  DISCH_THEN SUBST1_TAC THEN AP_THM_TAC THEN AP_TERM_TAC THEN
-  REWRITE_TAC[REAL_ENTIRE] THEN DISJ1_TAC THEN
-  REWRITE_TAC[BERNOULLI_NUMBER_EQ_0] THEN
-  REWRITE_TAC[ODD_ADD; ODD_MULT; ARITH] THEN ARITH_TAC);;
+  (Miz3_inline.tactic ("@binding:Multivariate/realanalysis.ml:15387:4:REAL_EULER_MACLAURIN:0", {miz|!f m n p.
+    m <= n /\
+    (!k x. k <= 2 * p + 1 /\ x IN real_interval[&m,&n]
+           ==> ((f k) has_real_derivative f (k + 1) x)
+               (atreal x within real_interval [&m,&n]))
+    ==> (\x. bernoulli (2 * p + 1) (frac x) * f (2 * p + 1) x)
+        real_integrable_on real_interval[&m,&n] /\
+        sum(m..n) (\i. f 0 (&i)) =
+        real_integral (real_interval [&m,&n]) (f 0) +
+        (f 0 (&m) + f 0 (&n)) / &2 +
+        sum (1..p) (\k. bernoulli (2 * k) (&0) / &(FACT(2 * k)) *
+                        (f (2 * k - 1) (&n) - f (2 * k - 1) (&m))) +
+        real_integral (real_interval [&m,&n])
+                      (\x. bernoulli (2 * p + 1) (frac x) * f (2 * p + 1) x) /
+        &(FACT(2 * p + 1)) by exec_tactic "let lemma = (Miz3_import_facts.get \"@binding:Multivariate/realanalysis.ml:15403:14:__miz3_local_711711:0\") in\n  let step = (Miz3_import_facts.get \"@binding:Multivariate/realanalysis.ml:15446:13:__miz3_local_714134:0\") in\n  REPEAT GEN_TAC THEN STRIP_TAC THEN\n  FIRST_X_ASSUM(DISJ_CASES_TAC o MATCH_MP (ARITH_RULE\n   `m:num <= n ==> m = n \\/ m < n`))\n  THENL\n   [ASM_SIMP_TAC[REAL_INTEGRABLE_ON_NULL; REAL_LE_REFL] THEN\n    ASM_REWRITE_TAC[SUM_SING_NUMSEG; REAL_SUB_REFL; REAL_MUL_LZERO] THEN\n    SIMP_TAC[REAL_INTEGRAL_NULL; REAL_LE_REFL; REAL_ARITH `(x + x) / &2 = x`;\n             REAL_MUL_RZERO; SUM_0; real_div; REAL_MUL_LZERO] THEN\n    REAL_ARITH_TAC;\n    ALL_TAC] THEN\n  CONJ_TAC THENL\n   [REWRITE_TAC[real_integrable_on] THEN\n    MP_TAC(ISPECL [`f (2 * p + 1):real->real`; `2 * p + 1`; `m:num`; `n:num`]\n        lemma) THEN\n    ASM_REWRITE_TAC[] THEN ANTS_TAC THENL [ALL_TAC; MESON_TAC[]] THEN\n    MATCH_MP_TAC REAL_DIFFERENTIABLE_ON_IMP_REAL_CONTINUOUS_ON THEN\n    REWRITE_TAC[REAL_DIFFERENTIABLE_ON_DIFFERENTIABLE] THEN\n    REWRITE_TAC[real_differentiable] THEN ASM_MESON_TAC[LE_REFL];\n    ALL_TAC] THEN\n  ASM_SIMP_TAC[SUM_CLAUSES_LEFT; LT_IMP_LE] THEN\n  SUBGOAL_THEN\n   `!k:num.  k <= 2 * p + 1\n             ==> (f k) real_differentiable_on real_interval[&m,&n]`\n  ASSUME_TAC THENL [ASM_MESON_TAC[real_differentiable_on]; ALL_TAC] THEN\n  MP_TAC(ISPECL [`(f:num->real->real) 0`; `(f:num->real->real) (0 + 1)`;\n                 `0`; `m:num`; `n:num`] step) THEN\n  ASM_SIMP_TAC[REAL_DIFFERENTIABLE_ON_IMP_REAL_CONTINUOUS_ON;\n               ARITH_RULE `0 + 1 <= 2 * p + 1`; LE_0] THEN\n  CONV_TAC NUM_REDUCE_CONV THEN REWRITE_TAC[CONJUNCT1 bernoulli] THEN\n  REWRITE_TAC[REAL_ADD_LID; REAL_MUL_LID; ETA_AX] THEN\n  REWRITE_TAC[BERNOULLI_CONV `bernoulli 1 (&0)`] THEN\n  MATCH_MP_TAC(REAL_ARITH\n   `i' = r ==> i' = (-- &1 / &2 * (n - m) + s) - i\n               ==> m + s = i + (m + n) / &2 + r`) THEN\n  POP_ASSUM_LIST(MP_TAC o end_itlist CONJ o rev) THEN\n  SPEC_TAC(`p:num`,`p:num`) THEN INDUCT_TAC THENL\n   [REWRITE_TAC[SUM_CLAUSES_NUMSEG] THEN CONV_TAC NUM_REDUCE_CONV THEN\n    REAL_ARITH_TAC;\n    GEN_REWRITE_TAC (LAND_CONV o ONCE_DEPTH_CONV)\n     [ARITH_RULE `2 * SUC p + 1 = 2 * p + 3`] THEN\n    FIRST_X_ASSUM(fun th -> STRIP_TAC THEN MP_TAC th) THEN\n    ASM_SIMP_TAC[ARITH_RULE `k <= 2 * p + 1 ==> k <= 2 * p + 3`] THEN\n    DISCH_TAC] THEN\n  ASM_REWRITE_TAC[SUM_CLAUSES_NUMSEG; ARITH_RULE `1 <= SUC n`] THEN\n  REWRITE_TAC[GSYM REAL_ADD_ASSOC] THEN AP_TERM_TAC THEN\n  MP_TAC(ISPECL [`(f:num->real->real) (2 * p + 1)`;\n                 `(f:num->real->real) ((2 * p + 1) + 1)`;\n                 `2 * p + 1`; `m:num`; `n:num`] step) THEN\n  ASM_SIMP_TAC[REAL_DIFFERENTIABLE_ON_IMP_REAL_CONTINUOUS_ON;\n               ARITH_RULE `(2 * p + 1) + 1 <= 2 * p + 3`;\n               ARITH_RULE `2 * p + 1 <= 2 * p + 3`] THEN\n  REWRITE_TAC[ADD_EQ_0; ARITH_EQ; REAL_ADD_RID] THEN\n  REWRITE_TAC[GSYM REAL_OF_NUM_ADD; GSYM REAL_OF_NUM_MUL] THEN\n  REWRITE_TAC[REAL_FIELD\n   `x = y - ((&2 * &p + &1) + &1) * z <=> z = (y - x) / (&2 * &p + &2)`] THEN\n  DISCH_THEN SUBST1_TAC THEN\n  REWRITE_TAC[ARITH_RULE `2 * SUC p - 1 = 2 * p + 1`] THEN\n  REWRITE_TAC[ARITH_RULE `(2 * p + 1) + 1 = 2 * SUC p`] THEN\n  REWRITE_TAC[ARITH_RULE `2 * SUC p = SUC(2 * p + 1)`] THEN\n  REWRITE_TAC[ARITH_RULE `SUC(2 * p + 1) + 1 = SUC(SUC(2 * p + 1))`] THEN\n  REWRITE_TAC[FACT; GSYM REAL_OF_NUM_MUL; GSYM REAL_OF_NUM_ADD;\n              GSYM REAL_OF_NUM_SUC] THEN\n  MATCH_MP_TAC(REAL_FIELD\n   `~(t = &0) /\\\n    i2 = &0 - (&2 * &p + &3) * i1\n    ==> (b * (fn - fm) - i1) / (&2 * &p + &2) / t =\n        b / (((&2 * &p + &1) + &1) * t) * (fn - fm) +\n        i2 / ((((&2 * &p + &1) + &1) + &1) * ((&2 * &p + &1) + &1) * t)`) THEN\n  REWRITE_TAC[REAL_OF_NUM_EQ; FACT_NZ] THEN\n  MP_TAC(ISPECL [`(f:num->real->real) (SUC(2 * p + 1))`;\n                 `(f:num->real->real) (SUC(2 * p + 1) + 1)`;\n                 `SUC(2 * p + 1)`; `m:num`; `n:num`] step) THEN\n  ASM_SIMP_TAC[REAL_DIFFERENTIABLE_ON_IMP_REAL_CONTINUOUS_ON; NOT_SUC;\n               ARITH_RULE `SUC(2 * p + 1) + 1 <= 2 * p + 3`;\n               ARITH_RULE `SUC(2 * p + 1) <= 2 * p + 3`] THEN\n  REWRITE_TAC[ADD1; GSYM ADD_ASSOC; REAL_OF_NUM_ADD] THEN\n  CONV_TAC NUM_REDUCE_CONV THEN\n  REWRITE_TAC[GSYM REAL_OF_NUM_ADD; REAL_ADD_RID; GSYM REAL_OF_NUM_MUL] THEN\n  DISCH_THEN SUBST1_TAC THEN AP_THM_TAC THEN AP_TERM_TAC THEN\n  REWRITE_TAC[REAL_ENTIRE] THEN DISJ1_TAC THEN\n  REWRITE_TAC[BERNOULLI_NUMBER_EQ_0] THEN\n  REWRITE_TAC[ODD_ADD; ODD_MULT; ARITH] THEN ARITH_TAC";
+|miz})));;
 
 let REAL_EULER_MACLAURIN_ANTIDERIVATIVE = Miz3_inline.prove
  (`!f m n p.

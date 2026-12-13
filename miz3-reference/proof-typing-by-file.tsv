@@ -7,7 +7,7 @@ Library/ringtheory.ml	2062	179016	302
 Multivariate/paths.ml	1064	172588	256
 Multivariate/convex.ml	928	123712	224
 RichterHilbertAxiomGeometry/from_topology.ml	1281	105421	228
-Multivariate/realanalysis.ml	1353	89518	248
+Multivariate/realanalysis.ml	1354	89518	248
 Jordan/jordan_curve_theorem.ml	1028	82990	187
 Library/fieldtheory.ml	344	76390	187
 Multivariate/topology.ml	2450	71691	285
@@ -53,7 +53,7 @@ Examples/pseudoprime.ml	42	13099	78
 iterate.ml	319	12998	77
 EC/x25519.ml	27	12535	93
 Library/pratt.ml	43	12138	75
-Examples/division_algebras.ml	6	11342	72
+Examples/division_algebras.ml	7	11342	72
 Probability/distributions.ml	193	11304	80
 Library/multiplicative.ml	33	11232	89
 Formal_ineqs/trig/series.hl	64	11203	93
@@ -400,7 +400,7 @@ Jordan/float.ml	97	3	2
 100/ptolemy.ml	3	2	1
 EC/computegroup.ml	2	2	2
 EC/curve25519.ml	16	2	1
-Examples/borsuk.ml	1	2	1
+Examples/borsuk.ml	2	2	1
 Examples/cooper.ml	117	2	2
 100/cubic.ml	4	1	1
 100/heron.ml	1	1	1
