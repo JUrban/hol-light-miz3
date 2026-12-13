@@ -204,7 +204,6 @@ RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometr
 Multivariate/clifford.ml	@binding:Multivariate/clifford.ml:658:4:OUTER_MBASIS:0	118	344	1
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:11258:4:INTEGER_GROUP:0	117	368	6
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:1850:4:MEASURABLE_COMPACT:0	116	473	1600
-100/ramsey.ml	@binding:100/ramsey.ml:1021:4:COLOURING_LEMMA:0	116	234	191
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:2125:4:PART_MEASURES:0	114	1263	73
 Unity/mk_ensures.ml	@binding:Unity/mk_ensures.ml:535:4:ENSURES_thm5:0	114	463	1
 Library/primitive.ml	@binding:Library/primitive.ml:29:4:REAL_POLY_DIFF_EXPLICIT:0	114	329	71
@@ -1747,6 +1746,7 @@ Multivariate/wlog_examples.ml	@binding:Multivariate/wlog_examples.ml:513:4:LEMMA
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:14537:4:FINITELY_GENERATED_ABELIAN_SUBGROUP_STRUCTURE_ISOMORPHISM:0	0	99	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:7315:4:RING_HOMOMORPHISM_PAIRWISE:0	0	99	
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:4224:12:__miz3_local_209039:0	0	99	
+100/ramsey.ml	@binding:100/ramsey.ml:1185:4:RAMSEY_LEMMA3:0	0	98	
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:23580:4:simple_closed_curve_pt:0	0	98	
 Multivariate/transcendentals.ml	@binding:Multivariate/transcendentals.ml:2923:4:HOMOTOPIC_INVERTIBLE_LINEAR_MAPS_ALT:0	0	98	
 Multivariate/transcendentals.ml	@binding:Multivariate/transcendentals.ml:7155:4:SIMPLY_CONNECTED_EQ_HOMOTOPIC_CIRCLEMAPS:0	0	98	
@@ -2533,6 +2533,7 @@ iterate.ml	@binding:iterate.ml:2001:4:SUM_CLAUSES:0	0	19
 sets.ml	@binding:sets.ml:3767:4:INFINITE_ENUMERATE_SUBSET:0	0	19	
 100/cayley_hamilton.ml	@binding:100/cayley_hamilton.ml:310:4:CAYLEY_HAMILTON:0	0	18	
 100/platonic.ml	@binding:100/platonic.ml:1626:4:PLATONIC_SOLIDS_LIMITS:0	0	18	
+100/ramsey.ml	@binding:100/ramsey.ml:1107:4:RAMSEY_LEMMA2:0	0	18	
 EC/jacobian.ml	@binding:EC/jacobian.ml:197:4:WEIERSTRASS_OF_JACOBIAN_NEG:0	0	18	
 EC/x25519.ml	@binding:EC/x25519.ml:200:4:RING_HOMOMORPHISM_INTO_QUADRATIC_EXTENSION:0	0	18	
 EC/xzprojective.ml	@binding:EC/xzprojective.ml:145:4:MONTGOMERY_XZ_XMAP:0	0	18	
@@ -2701,6 +2702,7 @@ RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometr
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:6024:4:CLOSURE_HALFSPACE_COMPONENT_GT:0	0	16	
 100/independence.ml	@binding:100/independence.ml:475:4:HYPERBOLIC_TRANSLATION:0	0	15	
 100/platonic.ml	@binding:100/platonic.ml:1102:4:CARD_EQ_LEMMA:0	0	15	
+100/ramsey.ml	@binding:100/ramsey.ml:1021:4:COLOURING_LEMMA:0	0	15	
 Autoformalization/three_squares.ml	@binding:Autoformalization/three_squares.ml:1573:4:THREE_SQ_2MOD4:0	0	15	
 Examples/sylvester_gallai.ml	@binding:Examples/sylvester_gallai.ml:103:4:cases_quick:0	0	15	
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:1797:4:ADD_HERM_UNBOUNDED:0	0	15	
@@ -2992,6 +2994,7 @@ Tutorial/all.ml	@binding:Tutorial/all.ml:1303:4:MODAL_WFTRANS:0	0	13
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:1501:4:LEADSTO_thm30_lemma00:0	0	13	
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:1530:4:LEADSTO_thm30_lemma04:0	0	13	
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:3953:4:LEADSTO_thm39:0	0	13	
+100/ramsey.ml	@binding:100/ramsey.ml:1071:4:RAMSEY_LEMMA1:0	0	12	
 100/transcendence.ml	@binding:100/transcendence.ml:1742:4:num_in_subring:0	0	12	
 100/transcendence.ml	@binding:100/transcendence.ml:851:4:image_permutes_o_functions_perm:0	0	12	
 EC/formulary_jacobian.ml	@binding:EC/formulary_jacobian.ml:263:4:JA_ADD_2007_BL:0	0	12	

@@ -86,7 +86,6 @@ Formal_ineqs/trig/cos_eval.hl	51	6646	48
 Library/poly.ml	118	6556	83
 Logic/positive.ml	53	6515	45
 Functionspaces/cfunspace.ml	412	6095	112
-100/ramsey.ml	96	5954	47
 Multivariate/geom.ml	104	5952	134
 RichterHilbertAxiomGeometry/Topology.ml	407	5952	65
 Jordan/misc_defs_and_lemmas.ml	86	5728	88
@@ -267,6 +266,7 @@ Examples/safetyliveness.ml	3	454	17
 WZ/wz.ml	71	442	23
 Probability/martingales.ml	82	439	11
 Library/wo.ml	146	436	20
+100/ramsey.ml	96	421	28
 Autoformalization/sarkovskii.ml	157	389	20
 Library/permutations.ml	140	387	24
 Rqe/work_thms.ml	145	384	14

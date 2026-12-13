@@ -1,0 +1,11 @@
+{
+  "files": {
+    "100/ramsey.ml": "22bc59f92abc083a9c0899fa74f99c07357f4347ca895e5955d723e9abc460f6"
+  },
+  "loads": [
+    "100/ramsey.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [],
+  "original_source_sha256": "c27a2197fd0faa1a8197523ec8b7e8182a122959c3ce3b76f0f0f70326ced94f"
+}

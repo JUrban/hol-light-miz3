@@ -443,7 +443,6 @@ Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:5671:4:HAS_LI
 Formal_ineqs/trig/series.hl	@binding:Formal_ineqs/trig/series.hl:485:4:Series.power_series_integral:0	1959	33
 100/transcendence.ml	@binding:100/transcendence.ml:15200:4:transcendence_vw_diff:0	1955	20
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:16907:4:CARLESON_RK_MEASURE_ABSTRACT:0	1948	32
-100/ramsey.ml	@binding:100/ramsey.ml:1107:4:RAMSEY_LEMMA2:0	1946	17
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:18079:4:HOMOTOPIC_LOOPS_SHIFTPATH_SELF:0	1946	29
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:9689:4:CATN_CONVERGES_STRONG:0	1936	34
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:13413:4:UFD_EQ_PRIMEFACT_NONUNIT:0	1923	19
@@ -670,7 +669,6 @@ Library/primitive.ml	@binding:Library/primitive.ml:482:4:PRIME_DIVISOR_ORDER_EXI
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:7334:4:LOCALLY_CONNECTED_FROM_UNION_AND_INTER_GEN:0	1406	22
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:7742:4:LOCALLY_PATH_CONNECTED_FROM_UNION_AND_INTER_GEN:0	1406	22
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:2759:4:COP_BINOMIAL_THEOREM:0	1405	21
-100/ramsey.ml	@binding:100/ramsey.ml:1185:4:RAMSEY_LEMMA3:0	1404	21
 Examples/vitali.ml	@binding:Examples/vitali.ml:11:4:NON_MEASURABLE_SET:0	1404	36
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:40143:4:LOCALLY_CONNECTED_NOT_COUNTABLE_CLOSED_UNION:0	1402	31
 IEEE/fixed_thms.hl	@binding:IEEE/fixed_thms.hl:1062:4:FIXED_GLB_LUB_FRAC:0	1401	34
@@ -986,7 +984,6 @@ Multivariate/integration.ml	@binding:Multivariate/integration.ml:332:4:CONTENT_S
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:29007:4:EISENSTEIN_IRREDUCIBILITY:0	962	29
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:25334:4:LOCALLY_PATH_CONNECTED_SPACE_QUOTIENT_MAP_IMAGE:0	960	23
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:25856:4:LOCALLY_CONNECTED_SPACE_QUOTIENT_MAP_IMAGE:0	960	23
-100/ramsey.ml	@binding:100/ramsey.ml:1021:4:COLOURING_LEMMA:0	958	22
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:27732:4:CARLESON_GRAM_LEG1:0	958	29
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:23021:4:SERIES_DIRICHLET_BILINEAR:0	958	50
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:15131:4:SERIES_DIRICHLET_BILINEAR:0	958	50
@@ -1292,7 +1289,6 @@ Library/grouptheory.ml	@binding:Library/grouptheory.ml:42:6:GROUP_MUL_LID:0	741	
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:18878:4:VECTOR_VARIATION_COMPOSE_HOMEOMORPHISM:0	741	14
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:41:16:GROUP_INV:0	740	11
 Library/calc_real.ml	@binding:Library/calc_real.ml:1106:4:STEPS_EXP_2:0	738	20
-100/ramsey.ml	@binding:100/ramsey.ml:1071:4:RAMSEY_LEMMA1:0	737	13
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:2649:4:Multivariate_taylor.diff2c_add:0	736	17
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:5250:4:HAS_MEASURE_IMAGE_STD_SIMPLEX:0	736	49
 Rqe/poly_ext.ml	@binding:Rqe/poly_ext.ml:122:4:POLY_DIFF_LEMMA:0	736	14
@@ -1462,7 +1458,6 @@ Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebr
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:17100:4:HOMEOMORPHISM_FROM_COMPOSITION_INJECTIVE:0	636	16
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:11638:4:HOMEOMORPHISM_FROM_COMPOSITION_INJECTIVE:0	636	16
 Complex/fundamental.ml	@binding:Complex/fundamental.ml:449:4:POLY_DECOMPOSE_LEMMA:0	634	16
-100/ramsey.ml	@binding:100/ramsey.ml:984:4:IMAGE_WOP_LEMMA:0	633	15
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:16844:4:MONTEL:0	632	21
 Rqe/rol.ml	@binding:Rqe/rol.ml:135:4:ROL_INSERT_THM:0	630	24
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:979:4:CFOURIER_DIRICHLET_SUM:0	629	39
@@ -3923,6 +3918,7 @@ Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:1770:4:DIAGON
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:2742:4:ORTHOGONAL_TRANSFORMATION_MATRIX:0	103	18
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:11827:4:SLICE_INTER:0	103	20
 100/pnt.ml	@binding:100/pnt.ml:2751:4:GENZETA_BOUND:0	102	33
+100/ramsey.ml	@binding:100/ramsey.ml:1185:4:RAMSEY_LEMMA3:0	102	2
 100/subsequence.ml	@binding:100/subsequence.ml:5:4:lemma:0	102	9
 Autoformalization/three_squares.ml	@binding:Autoformalization/three_squares.ml:682:4:HERMITE_A1:0	102	20
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:954:4:num_above_infinite:0	102	5
@@ -6566,6 +6562,7 @@ sets.ml	@binding:sets.ml:3767:4:INFINITE_ENUMERATE_SUBSET:0	21	1
 100/isoperimetric.ml	@binding:100/isoperimetric.ml:3063:4:ISOPERIMETRIC_CONVEXIFICATION_1:0	20	1
 100/pick.ml	@binding:100/pick.ml:172:4:LINEAR_INTEGRAL_VECTOR:0	20	3
 100/platonic.ml	@binding:100/platonic.ml:1626:4:PLATONIC_SOLIDS_LIMITS:0	20	2
+100/ramsey.ml	@binding:100/ramsey.ml:1107:4:RAMSEY_LEMMA2:0	20	2
 100/transcendence.ml	@binding:100/transcendence.ml:1633:4:ring_mul_sum_mul_delete:0	20	4
 100/transcendence.ml	@binding:100/transcendence.ml:3453:4:poly_var_o_permutes:0	20	3
 Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:35:4:axiom_existseq:0	20	12
@@ -6991,6 +6988,7 @@ sets.ml	@binding:sets.ml:3479:4:POWERSET_CLAUSES:0	18	1
 100/ballot.ml	@binding:100/ballot.ml:104:4:FINITE_COUNTINGS:0	17	6
 100/platonic.ml	@binding:100/platonic.ml:1102:4:CARD_EQ_LEMMA:0	17	2
 100/polyhedron.ml	@binding:100/polyhedron.ml:157:4:FINITE_HYPERPLANE_CELLS:0	17	2
+100/ramsey.ml	@binding:100/ramsey.ml:1021:4:COLOURING_LEMMA:0	17	2
 100/transcendence.ml	@binding:100/transcendence.ml:17295:4:transcendence_all_0_QinC_monic_vanishing_at:0	17	5
 100/transcendence.ml	@binding:100/transcendence.ml:22057:4:vandermonde_indep_range:0	17	4
 100/transcendence.ml	@binding:100/transcendence.ml:8598:4:product_times_sum_reciprocals:0	17	3
@@ -7551,6 +7549,7 @@ theorems.ml	@binding:theorems.ml:181:4:EXISTS_UNIQUE_THM:0	15	3
 100/friendship.ml	@binding:100/friendship.ml:156:4:CYCLE_MOD:0	14	5
 100/independence.ml	@binding:100/independence.ml:112:4:BETWEEN_COLLINEAR_DDIST_EQ:0	14	1
 100/isoperimetric.ml	@binding:100/isoperimetric.ml:80:4:WIRTINGER_INEQUALITY:0	14	3
+100/ramsey.ml	@binding:100/ramsey.ml:1071:4:RAMSEY_LEMMA1:0	14	2
 100/transcendence.ml	@binding:100/transcendence.ml:1742:4:num_in_subring:0	14	2
 100/transcendence.ml	@binding:100/transcendence.ml:18936:4:polynomial_elementary_sympoly_range:0	14	2
 Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:429:4:PROV_THM:0	14	8
@@ -9483,7 +9482,6 @@ wf.ml	@binding:wf.ml:116:4:WF_REC:0	9	4
 100/pick.ml	@binding:100/pick.ml:1071:4:PATHSTART_POLYGONAL_PATH:0	8	2
 100/pick.ml	@binding:100/pick.ml:1080:4:PATHFINISH_POLYGONAL_PATH:0	8	2
 100/pick.ml	@binding:100/pick.ml:1140:4:PATH_IMAGE_POLYGONAL_PATH_SUBSET_CONVEX_HULL:0	8	2
-100/ramsey.ml	@binding:100/ramsey.ml:817:4:LESS_ADD_1:0	8	3
 100/ramsey.ml	@binding:100/ramsey.ml:905:4:SUBSET_FINITE:0	8	3
 100/transcendence.ml	@binding:100/transcendence.ml:12113:4:denominator_reverse_product:0	8	3
 100/transcendence.ml	@binding:100/transcendence.ml:12757:4:coeff_root_bound_mul:0	8	3
@@ -32068,6 +32066,7 @@ wf.ml	@binding:wf.ml:60:4:WF_DHAIN_TRANSITIVE:0	1	1
 100/ramsey.ml	@binding:100/ramsey.ml:811:4:LESS_CASES:0	0	0
 100/ramsey.ml	@binding:100/ramsey.ml:813:4:LESS_EQ:0	0	0
 100/ramsey.ml	@binding:100/ramsey.ml:815:4:LESS_OR_EQ:0	0	0
+100/ramsey.ml	@binding:100/ramsey.ml:817:4:LESS_ADD_1:0	0	0
 100/ramsey.ml	@binding:100/ramsey.ml:823:4:LESS_MONO_EQ:0	0	0
 100/ramsey.ml	@binding:100/ramsey.ml:828:4:LESS_REFL:0	0	0
 100/ramsey.ml	@binding:100/ramsey.ml:830:4:INV_SUC_EQ:0	0	0
@@ -32094,6 +32093,7 @@ wf.ml	@binding:wf.ml:60:4:WF_DHAIN_TRANSITIVE:0	1	1
 100/ramsey.ml	@binding:100/ramsey.ml:885:4:LESS_0_CASES:0	0	0
 100/ramsey.ml	@binding:100/ramsey.ml:887:4:LESS_OR:0	0	0
 100/ramsey.ml	@binding:100/ramsey.ml:889:4:SUB:0	0	0
+100/ramsey.ml	@binding:100/ramsey.ml:984:4:IMAGE_WOP_LEMMA:0	0	0
 100/realsuncountable.ml	@binding:100/realsuncountable.ml:129:4:SUM_BINSEQUENCE_LBOUND:0	0	0
 100/realsuncountable.ml	@binding:100/realsuncountable.ml:135:4:SUM_BINSEQUENCE_UBOUND_SHARP:0	0	0
 100/realsuncountable.ml	@binding:100/realsuncountable.ml:147:4:SUMMABLE_BINSEQUENCE:0	0	0

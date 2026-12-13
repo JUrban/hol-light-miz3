@@ -54,7 +54,7 @@ file	proofs	with_branch_helper	with_context_helper	branch_helper_occurrences	med
 100/ptolemy.ml	3	0	0	0	3184	6880
 100/pythagoras.ml	2	2	0	2	1935	2566
 100/quartic.ml	13	2	0	10	2566	36116
-100/ramsey.ml	96	5	5	233	57	60661
+100/ramsey.ml	96	4	4	197	57	34735
 100/ratcountable.ml	3	3	0	28	4290	10329
 100/realsuncountable.ml	14	2	2	24	2104	19125
 100/reciprocity.ml	36	36	29	502	4657	99026
