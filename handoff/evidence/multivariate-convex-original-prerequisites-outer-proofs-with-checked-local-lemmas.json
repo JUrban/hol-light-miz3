@@ -1,0 +1,52 @@
+{
+  "archives": [
+    "multivariate-convex-original-prerequisites-outer-proofs-with-checked-local-lemmas/archives/9c0175a7b536e7f30961.zip"
+  ],
+  "checkpoint": "native-227.zip",
+  "file": "Multivariate/convex.ml",
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47917",
+  "original_replay": {
+    "files": {
+      "Multivariate/convex.ml": "d7374065b5b27825cf645520a413e8143e6ae8cd368f03f4d6a0955e87de8f20"
+    },
+    "loads": [
+      "Multivariate/convex.ml"
+    ],
+    "original_source_sha256": "7b0c9481a8273787dc7cb9910074c11bd228d8025697b96d797f53eb066c5f6e",
+    "shared_needs_in_order": [
+      "Multivariate/topology.ml"
+    ],
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+  },
+  "selected": {
+    "@binding:Multivariate/convex.ml:15592:4:INVERSE_LIPSCHITZ_CONVEX_SPHERICAL_PROJECTION_EXPLICIT:0": {
+      "original_call_range": [
+        753432,
+        770727
+      ],
+      "original_call_sha256": "88ad0ad3bb36b80c5fc05a4c7f2c6784bd8270e38eb79a5577c916b949f8dd5e",
+      "proof_sha256": "1a57f10f53cfa07f2efa164158f858d772d38472c8bdbb1db239d3f74b612d17",
+      "sequent_sha256": "e933bf8d18a35bf16f524cc781fe3b2884a3e2a8a0b5967ec611f382f8f2fa57"
+    },
+    "@binding:Multivariate/convex.ml:6113:4:ROTATION_TO_GENERAL_POSITION_EXISTS_GEN:0": {
+      "original_call_range": [
+        288711,
+        305562
+      ],
+      "original_call_sha256": "13c07476dc91aa2cacb7266493a3b4674740ddbc9480a2e3fc2e856e0c1ddd89",
+      "proof_sha256": "4ec69af257c7461dff8d19f48d57a0d450e4d8497fb8759b2bab670bec44231d",
+      "sequent_sha256": "c2160a0b9b81d84efb08de3ce24a39bd0caaf2a3996dbc9d9f134d86ba4dc3da"
+    },
+    "@binding:Multivariate/convex.ml:9008:4:KIRSZBRAUN:0": {
+      "original_call_range": [
+        431405,
+        464099
+      ],
+      "original_call_sha256": "ac6a8d176ff462e45d9aeaa263990258b9a89d9ebaa5ad9dbb548bb76189e200",
+      "proof_sha256": "627b0962c1f3f63c5353b34bba1370f64dd1fcb4b196cfa936361d0689d3af5d",
+      "sequent_sha256": "2165459b1b1f76c66aacf5479b25029560bc3dba22b04d6093b505dba6be1ced"
+    }
+  },
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "whole_original_sequents": 928
+}
