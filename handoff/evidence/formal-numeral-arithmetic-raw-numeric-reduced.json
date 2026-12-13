@@ -1,0 +1,45 @@
+{
+  "archives": [
+    "formal-numeral-arithmetic-raw-numeric-reduced/archives/323837d7dde05626e9eb.zip"
+  ],
+  "checkpoint": "native-234.zip",
+  "file": "Formal_ineqs/arith/arith_num.hl",
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47934",
+  "original_replay": {
+    "files": {
+      "Formal_ineqs/arith/arith_num.hl": "a317f166b98594fdaeb02406677eab1afa9b9e7eb87fcc3130ba99890a17f19d"
+    },
+    "loads": [
+      "Formal_ineqs/make.ml"
+    ],
+    "original_driver": "Formal_ineqs/make.ml",
+    "original_driver_sha256": "33436ce0ed242c0e0ec1995db0f5b327edcf16b8df0f1dea3704789fa3390efc",
+    "original_source_sha256": "bcb35fad3f1a6a0dc8a4eddeabad1911592396c4a145af147f5f3a680a12a1c2",
+    "shared_needs_in_order": [
+      "Multivariate/realanalysis.ml"
+    ],
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+  },
+  "selected": {
+    "@binding:Formal_ineqs/arith/arith_num.hl:316:4:Arith_num.SUC_0:0": {
+      "original_call_range": [
+        10849,
+        10996
+      ],
+      "original_call_sha256": "4afb6053547739a5910242ad1f0569989598271bf5450cf8c5869015711b10f7",
+      "proof_sha256": "97242c60c16b43f6312d817ff68babc358750f8c37ab4c6a6e86cbd45d51709f",
+      "sequent_sha256": "befbb4bbb9ebda047b9f560702429003ea6ef5c6f909d551eaeb24594a37e73b"
+    },
+    "@binding:Formal_ineqs/arith/arith_num.hl:416:4:Arith_num.PRE_B1_0:0": {
+      "original_call_range": [
+        14273,
+        14426
+      ],
+      "original_call_sha256": "989c6f28b7a6106dc5c2441fe644d4f4f4a56fb71ecd0e23f7167f579f7f481b",
+      "proof_sha256": "08933af6212e8b783b46fe2d92960f43b6a8984b4aa6c8a3f2403b77a063771f",
+      "sequent_sha256": "a392439ecd74198dc8c92f6ea090c569047ead2e20042927ea7c5831ac133f57"
+    }
+  },
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "whole_original_sequents": 68
+}
