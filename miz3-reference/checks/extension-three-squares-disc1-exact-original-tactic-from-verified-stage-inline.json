@@ -1,0 +1,14 @@
+{
+  "files": {
+    "Autoformalization/three_squares.ml": "bea17746172c3f02021a04dd9052a60e8c9fa906f9482bda6695197956a13337"
+  },
+  "loads": [
+    "Autoformalization/three_squares.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_source_sha256": "174cf38a8d25aa8e1e5e4ddeb6e03359ec47c5b07d17c9051c815431b4c58e90",
+  "shared_needs_in_order": [
+    "Library/jacobi.ml",
+    "100/dirichlet.ml"
+  ]
+}

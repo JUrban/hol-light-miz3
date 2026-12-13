@@ -6160,7 +6160,7 @@ Autoformalization/three_squares.ml	33491	36888	HERMITE_A1	checked call	@binding:
 Autoformalization/three_squares.ml	37548	39895	CONJ_MIN	checked call	@binding:Autoformalization/three_squares.ml:769:4:CONJ_MIN:0	276f9ea84c02d8b2fd3607ceeb4fe54e50e5e4dd7dc43dcabffa6e2473663100
 Autoformalization/three_squares.ml	40080	40787	POSDEF_MINOR2	checked call	@binding:Autoformalization/three_squares.ml:818:4:POSDEF_MINOR2:0	6dab90453f64cefe4c9ea5ca1a9d3927a040d45552e7e19db43be6aff3d06301
 Autoformalization/three_squares.ml	41207	43259	CONJ_REPS	checked call	@binding:Autoformalization/three_squares.ml:842:4:CONJ_REPS:0	b268fe9a3d5e594758fdfb1a6342a06698e4eaa4f4c76a7586f5814692398645
-Autoformalization/three_squares.ml	44560	50574	TSQ_DISC1	original call retained		28c81c761261701c5eead735ede8b203d85c2a74b389ffe7f37ead17d84fb2f2
+Autoformalization/three_squares.ml	44560	50574	TSQ_DISC1	checked call	@binding:Autoformalization/three_squares.ml:897:4:TSQ_DISC1:0	28c81c761261701c5eead735ede8b203d85c2a74b389ffe7f37ead17d84fb2f2
 Autoformalization/three_squares.ml	51235	52675	LEMMA_1_7	checked call	@binding:Autoformalization/three_squares.ml:1041:4:LEMMA_1_7:0	16d38d41fff59217dc8cc1ccab168a1cd58ccfbe338ca932bcdda4d691f5c99a
 Autoformalization/three_squares.ml	53101	53582	LEMMA_1_7_CONG	checked call	@binding:Autoformalization/three_squares.ml:1083:4:LEMMA_1_7_CONG:0	51c105c4dd4dc5f7a2cf18ebaac60a0714623c0a9424c3df239cd252caf8a831
 Autoformalization/three_squares.ml	54246	54357	CONG_1_MOD_8	checked call	@binding:Autoformalization/three_squares.ml:1105:4:CONG_1_MOD_8:0	c72c7eea9481be952891e651de58cf0cd184d56e37f3417cef078f3157ea6042

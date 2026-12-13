@@ -7684,7 +7684,7 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 (*     of three squares.                                                     *)
 (* ========================================================================= *)
 
-let TSQ_DISC1 = prove
+let TSQ_DISC1 = Miz3_inline.prove
  (`!a11 a12 a13 a22 a23 a33 n:int.
      &0 < a11 /\
      &0 < a11 * a22 - a12 pow 2 /\
@@ -7694,130 +7694,21 @@ let TSQ_DISC1 = prove
                  &2 * a12 * x1 * x2 + &2 * a13 * x1 * x3 +
                  &2 * a23 * x2 * x3 = n)
      ==> ?u v w:int. u pow 2 + v pow 2 + w pow 2 = n`,
-  REPEAT GEN_TAC THEN STRIP_TAC THEN
-  SUBGOAL_THEN
-   `!x y z. ~(x = &0 /\ y = &0 /\ z = &0)
-            ==> &0 < a11*x pow 2 + a22*y pow 2 + a33*z pow 2 +
-                     &2*a12*x*y + &2*a13*x*z + &2*a23*y*z`
-   ASSUME_TAC THENL
-   [MATCH_MP_TAC TERNARY_POSDEF THEN ASM_REWRITE_TAC[] THEN
-    UNDISCH_TAC `a11*(a22*a33 - a23 pow 2) - a12*(a12*a33 - a23*a13) +
-       a13*(a12*a23 - a22*a13) = &1` THEN INT_ARITH_TAC;
-    ALL_TAC] THEN
-  MP_TAC(SPECL [`a11:int`;`a12:int`;`a13:int`;`a22:int`;`a23:int`;
-    `a33:int`] TERNARY_MIN) THEN
-  ASM_REWRITE_TAC[] THEN
-  DISCH_THEN(X_CHOOSE_THEN `v1:int` (X_CHOOSE_THEN `v2:int`
-    (X_CHOOSE_THEN `v3:int` STRIP_ASSUME_TAC))) THEN
-  SUBGOAL_THEN `?p q s. v1*p + v2*q + v3*s = &1` STRIP_ASSUME_TAC THENL
-   [MATCH_MP_TAC MIN_PRIMITIVE THEN
-    MAP_EVERY EXISTS_TAC [`a11:int`;`a12:int`;`a13:int`;`a22:int`;`a23:int`;
-      `a33:int`] THEN
-    ASM_REWRITE_TAC[];
-    ALL_TAC] THEN
-  MP_TAC(SPECL [`v1:int`;`v2:int`;`v3:int`] SL3_EXTEND) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
-  DISCH_THEN(X_CHOOSE_THEN `c12:int` (X_CHOOSE_THEN `c13:int`
-    (X_CHOOSE_THEN `c22:int` (X_CHOOSE_THEN `c23:int`
-     (X_CHOOSE_THEN `c32:int` (X_CHOOSE_THEN `c33:int` ASSUME_TAC)))))) THEN
-  ABBREV_TAC `b11 = a11*v1 pow 2 + &2*a12*v1*v2 + &2*a13*v1*v3 +
-                a22*v2 pow 2 + &2*a23*v2*v3 + a33*v3 pow 2` THEN
-  ABBREV_TAC `b22 = a11*c12 pow 2 + &2*a12*c12*c22 + &2*a13*c12*c32 +
-                a22*c22 pow 2 + &2*a23*c22*c32 + a33*c32 pow 2` THEN
-  ABBREV_TAC `b33 = a11*c13 pow 2 + &2*a12*c13*c23 + &2*a13*c13*c33 +
-                a22*c23 pow 2 + &2*a23*c23*c33 + a33*c33 pow 2` THEN
-  ABBREV_TAC `b12 = a11*v1*c12 + a12*(v1*c22+v2*c12) + a13*(v1*c32+v3*c12) +
-                a22*v2*c22 + a23*(v2*c32+v3*c22) + a33*v3*c32` THEN
-  ABBREV_TAC `b13 = a11*v1*c13 + a12*(v1*c23+v2*c13) + a13*(v1*c33+v3*c13) +
-                a22*v2*c23 + a23*(v2*c33+v3*c23) + a33*v3*c33` THEN
-  ABBREV_TAC
-   `b23 = a11*c12*c13 + a12*(c12*c23+c22*c13) +
-          a13*(c12*c33+c32*c13) + a22*c22*c23 +
-          a23*(c22*c33+c32*c23) + a33*c32*c33` THEN
-  SUBGOAL_THEN
-   `!x y z. ~(x = &0 /\ y = &0 /\ z = &0)
-            ==> b11 <= b11*x pow 2 + b22*y pow 2 + b33*z pow 2 +
-                       &2*b12*x*y + &2*b13*x*z + &2*b23*y*z`
-   ASSUME_TAC THENL
-   [MATCH_MP_TAC CONJ_MIN THEN
-    MAP_EVERY EXISTS_TAC
-     [`a11:int`;`a12:int`;`a13:int`;`a22:int`;`a23:int`;`a33:int`;
-      `v1:int`;`v2:int`;`v3:int`;`c12:int`;`c13:int`;`c22:int`;`c23:int`;
-        `c32:int`;`c33:int`] THEN
-    ASM_REWRITE_TAC[];
-    ALL_TAC] THEN
-  SUBGOAL_THEN `&0 < b11` ASSUME_TAC THENL
-   [FIRST_X_ASSUM(fun th -> MP_TAC(SPECL [`v1:int`;`v2:int`;`v3:int`] th) THEN
-      ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
-      DISCH_THEN(fun t -> if rand(rator(concl t)) = `&0` then MP_TAC t
-        else NO_TAC)) THEN
-    MP_TAC(ASSUME
-     `a11 * v1 pow 2 + &2 * a12 * v1 * v2 + &2 * a13 * v1 * v3 +
-      a22 * v2 pow 2 + &2 * a23 * v2 * v3 + a33 * v3 pow 2 = b11`) THEN
-    INT_ARITH_TAC;
-    ALL_TAC] THEN
-  SUBGOAL_THEN
-   `b11*(b22*b33 - b23 pow 2) - b12*(b12*b33 - b13*b23) +
-    b13*(b12*b23 - b13*b22) = &1`
-   ASSUME_TAC THENL
-   [MAP_EVERY EXPAND_TAC ["b11";"b12";"b13";"b22";"b23";"b33"] THEN
-    MP_TAC(ASSUME `v1 * (c22 * c33 - c23 * c32) - c12 * (v2 * c33 - c23 * v3) +
-                   c13 * (v2 * c32 - c22 * v3) = &1`) THEN
-    MP_TAC(ASSUME
-     `a11 * (a22 * a33 - a23 pow 2) -
-      a12 * (a12 * a33 - a23 * a13) +
-      a13 * (a12 * a23 - a22 * a13) = &1`) THEN
-    CONV_TAC INT_RING;
-    ALL_TAC] THEN
-  SUBGOAL_THEN
-   `!x y z. ~(x = &0 /\ y = &0 /\ z = &0)
-            ==> &0 < b11*x pow 2 + b22*y pow 2 + b33*z pow 2 +
-                     &2*b12*x*y + &2*b13*x*z + &2*b23*y*z`
-   ASSUME_TAC THENL
-   [REPEAT STRIP_TAC THEN
-    MATCH_MP_TAC INT_LTE_TRANS THEN EXISTS_TAC `b11:int` THEN
-    ASM_REWRITE_TAC[] THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
-    ALL_TAC] THEN
-  SUBGOAL_THEN `&0 < b11*b22 - b12 pow 2` ASSUME_TAC THENL
-   [MATCH_MP_TAC POSDEF_MINOR2 THEN
-    MAP_EVERY EXISTS_TAC [`b13:int`;`b23:int`;`b33:int`] THEN
-    ASM_REWRITE_TAC[];
-    ALL_TAC] THEN
-  SUBGOAL_THEN `b11 = &1` ASSUME_TAC THENL
-   [MATCH_MP_TAC HERMITE_A1 THEN
-    MAP_EVERY EXISTS_TAC [`b12:int`;`b13:int`;`b22:int`;`b23:int`;
-      `b33:int`] THEN
-    ASM_REWRITE_TAC[];
-    ALL_TAC] THEN
-  SUBGOAL_THEN
-   `?y1 y2 y3. b11*y1 pow 2 + b22*y2 pow 2 + b33*y3 pow 2 +
-               &2*b12*y1*y2 + &2*b13*y1*y3 + &2*b23*y2*y3 = n`
-   STRIP_ASSUME_TAC THENL
-   [MATCH_MP_TAC CONJ_REPS THEN
-    MAP_EVERY EXISTS_TAC
-     [`a11:int`;`a12:int`;`a13:int`;`a22:int`;`a23:int`;`a33:int`;
-      `v1:int`;`v2:int`;`v3:int`;`c12:int`;`c13:int`;`c22:int`;`c23:int`;
-        `c32:int`;`c33:int`] THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[];
-    ALL_TAC] THEN
-  MATCH_MP_TAC TSQ_DISC1_A11_1 THEN
-  MAP_EVERY EXISTS_TAC [`b12:int`;`b13:int`;`b22:int`;`b23:int`;`b33:int`] THEN
-  SUBST1_TAC(ASSUME `b11 = &1`) THEN
-  REPEAT CONJ_TAC THENL
-   [UNDISCH_TAC `&0 < b11*b22 - b12 pow 2` THEN
-    SUBST1_TAC(ASSUME `b11 = &1`) THEN REWRITE_TAC[INT_MUL_LID];
-    UNDISCH_TAC
-     `b11 * (b22 * b33 - b23 pow 2) -
-      b12 * (b12 * b33 - b13 * b23) +
-      b13 * (b12 * b23 - b13 * b22) = &1` THEN
-    SUBST1_TAC(ASSUME `b11 = &1`) THEN REWRITE_TAC[INT_MUL_LID] THEN
-    CONV_TAC INT_RING;
-    MAP_EVERY EXISTS_TAC [`y1:int`;`y2:int`;`y3:int`] THEN
-    UNDISCH_TAC
-     `b11 * y1 pow 2 + b22 * y2 pow 2 + b33 * y3 pow 2 +
-      &2 * b12 * y1 * y2 + &2 * b13 * y1 * y3 +
-      &2 * b23 * y2 * y3 = n` THEN
-    SUBST1_TAC(ASSUME `b11 = &1`) THEN REWRITE_TAC[]]);;
+  ("@binding:Autoformalization/three_squares.ml:897:4:TSQ_DISC1:0", {miz|!a11 a12 a13 a22 a23 a33 n. (&0 < a11 /\
+&0 < a11 * a22 - a12 pow 2 /\
+a11 * (a22 * a33 - a23 pow 2) - a12 * (a12 * a33 - a23 * a13) +
+a13 * (a12 * a23 - a22 * a13) =
+&1 /\
+(exists x1 x2 x3.
+     a11 * x1 pow 2 +
+     a22 * x2 pow 2 +
+     a33 * x3 pow 2 +
+     &2 * a12 * x1 * x2 +
+     &2 * a13 * x1 * x3 +
+     &2 * a23 * x2 * x3 =
+     n)
+==> (exists u v w. u pow 2 + v pow 2 + w pow 2 = n)) by exec_tactic "REPEAT GEN_TAC THEN STRIP_TAC THEN\n  SUBGOAL_THEN\n   `!x y z. ~(x = &0 /\\ y = &0 /\\ z = &0)\n            ==> &0 < a11*x pow 2 + a22*y pow 2 + a33*z pow 2 +\n                     &2*a12*x*y + &2*a13*x*z + &2*a23*y*z`\n   ASSUME_TAC THENL\n   [MATCH_MP_TAC TERNARY_POSDEF THEN ASM_REWRITE_TAC[] THEN\n    UNDISCH_TAC `a11*(a22*a33 - a23 pow 2) - a12*(a12*a33 - a23*a13) +\n       a13*(a12*a23 - a22*a13) = &1` THEN INT_ARITH_TAC;\n    ALL_TAC] THEN\n  MP_TAC(SPECL [`a11:int`;`a12:int`;`a13:int`;`a22:int`;`a23:int`;\n    `a33:int`] TERNARY_MIN) THEN\n  ASM_REWRITE_TAC[] THEN\n  DISCH_THEN(X_CHOOSE_THEN `v1:int` (X_CHOOSE_THEN `v2:int`\n    (X_CHOOSE_THEN `v3:int` STRIP_ASSUME_TAC))) THEN\n  SUBGOAL_THEN `?p q s. v1*p + v2*q + v3*s = &1` STRIP_ASSUME_TAC THENL\n   [MATCH_MP_TAC MIN_PRIMITIVE THEN\n    MAP_EVERY EXISTS_TAC [`a11:int`;`a12:int`;`a13:int`;`a22:int`;`a23:int`;\n      `a33:int`] THEN\n    ASM_REWRITE_TAC[];\n    ALL_TAC] THEN\n  MP_TAC(SPECL [`v1:int`;`v2:int`;`v3:int`] SL3_EXTEND) THEN\n  ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN\n  DISCH_THEN(X_CHOOSE_THEN `c12:int` (X_CHOOSE_THEN `c13:int`\n    (X_CHOOSE_THEN `c22:int` (X_CHOOSE_THEN `c23:int`\n     (X_CHOOSE_THEN `c32:int` (X_CHOOSE_THEN `c33:int` ASSUME_TAC)))))) THEN\n  ABBREV_TAC `b11 = a11*v1 pow 2 + &2*a12*v1*v2 + &2*a13*v1*v3 +\n                a22*v2 pow 2 + &2*a23*v2*v3 + a33*v3 pow 2` THEN\n  ABBREV_TAC `b22 = a11*c12 pow 2 + &2*a12*c12*c22 + &2*a13*c12*c32 +\n                a22*c22 pow 2 + &2*a23*c22*c32 + a33*c32 pow 2` THEN\n  ABBREV_TAC `b33 = a11*c13 pow 2 + &2*a12*c13*c23 + &2*a13*c13*c33 +\n                a22*c23 pow 2 + &2*a23*c23*c33 + a33*c33 pow 2` THEN\n  ABBREV_TAC `b12 = a11*v1*c12 + a12*(v1*c22+v2*c12) + a13*(v1*c32+v3*c12) +\n                a22*v2*c22 + a23*(v2*c32+v3*c22) + a33*v3*c32` THEN\n  ABBREV_TAC `b13 = a11*v1*c13 + a12*(v1*c23+v2*c13) + a13*(v1*c33+v3*c13) +\n                a22*v2*c23 + a23*(v2*c33+v3*c23) + a33*v3*c33` THEN\n  ABBREV_TAC\n   `b23 = a11*c12*c13 + a12*(c12*c23+c22*c13) +\n          a13*(c12*c33+c32*c13) + a22*c22*c23 +\n          a23*(c22*c33+c32*c23) + a33*c32*c33` THEN\n  SUBGOAL_THEN\n   `!x y z. ~(x = &0 /\\ y = &0 /\\ z = &0)\n            ==> b11 <= b11*x pow 2 + b22*y pow 2 + b33*z pow 2 +\n                       &2*b12*x*y + &2*b13*x*z + &2*b23*y*z`\n   ASSUME_TAC THENL\n   [MATCH_MP_TAC CONJ_MIN THEN\n    MAP_EVERY EXISTS_TAC\n     [`a11:int`;`a12:int`;`a13:int`;`a22:int`;`a23:int`;`a33:int`;\n      `v1:int`;`v2:int`;`v3:int`;`c12:int`;`c13:int`;`c22:int`;`c23:int`;\n        `c32:int`;`c33:int`] THEN\n    ASM_REWRITE_TAC[];\n    ALL_TAC] THEN\n  SUBGOAL_THEN `&0 < b11` ASSUME_TAC THENL\n   [FIRST_X_ASSUM(fun th -> MP_TAC(SPECL [`v1:int`;`v2:int`;`v3:int`] th) THEN\n      ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN\n      DISCH_THEN(fun t -> if rand(rator(concl t)) = `&0` then MP_TAC t\n        else NO_TAC)) THEN\n    MP_TAC(ASSUME\n     `a11 * v1 pow 2 + &2 * a12 * v1 * v2 + &2 * a13 * v1 * v3 +\n      a22 * v2 pow 2 + &2 * a23 * v2 * v3 + a33 * v3 pow 2 = b11`) THEN\n    INT_ARITH_TAC;\n    ALL_TAC] THEN\n  SUBGOAL_THEN\n   `b11*(b22*b33 - b23 pow 2) - b12*(b12*b33 - b13*b23) +\n    b13*(b12*b23 - b13*b22) = &1`\n   ASSUME_TAC THENL\n   [MAP_EVERY EXPAND_TAC [\"b11\";\"b12\";\"b13\";\"b22\";\"b23\";\"b33\"] THEN\n    MP_TAC(ASSUME `v1 * (c22 * c33 - c23 * c32) - c12 * (v2 * c33 - c23 * v3) +\n                   c13 * (v2 * c32 - c22 * v3) = &1`) THEN\n    MP_TAC(ASSUME\n     `a11 * (a22 * a33 - a23 pow 2) -\n      a12 * (a12 * a33 - a23 * a13) +\n      a13 * (a12 * a23 - a22 * a13) = &1`) THEN\n    CONV_TAC INT_RING;\n    ALL_TAC] THEN\n  SUBGOAL_THEN\n   `!x y z. ~(x = &0 /\\ y = &0 /\\ z = &0)\n            ==> &0 < b11*x pow 2 + b22*y pow 2 + b33*z pow 2 +\n                     &2*b12*x*y + &2*b13*x*z + &2*b23*y*z`\n   ASSUME_TAC THENL\n   [REPEAT STRIP_TAC THEN\n    MATCH_MP_TAC INT_LTE_TRANS THEN EXISTS_TAC `b11:int` THEN\n    ASM_REWRITE_TAC[] THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[];\n    ALL_TAC] THEN\n  SUBGOAL_THEN `&0 < b11*b22 - b12 pow 2` ASSUME_TAC THENL\n   [MATCH_MP_TAC POSDEF_MINOR2 THEN\n    MAP_EVERY EXISTS_TAC [`b13:int`;`b23:int`;`b33:int`] THEN\n    ASM_REWRITE_TAC[];\n    ALL_TAC] THEN\n  SUBGOAL_THEN `b11 = &1` ASSUME_TAC THENL\n   [MATCH_MP_TAC HERMITE_A1 THEN\n    MAP_EVERY EXISTS_TAC [`b12:int`;`b13:int`;`b22:int`;`b23:int`;\n      `b33:int`] THEN\n    ASM_REWRITE_TAC[];\n    ALL_TAC] THEN\n  SUBGOAL_THEN\n   `?y1 y2 y3. b11*y1 pow 2 + b22*y2 pow 2 + b33*y3 pow 2 +\n               &2*b12*y1*y2 + &2*b13*y1*y3 + &2*b23*y2*y3 = n`\n   STRIP_ASSUME_TAC THENL\n   [MATCH_MP_TAC CONJ_REPS THEN\n    MAP_EVERY EXISTS_TAC\n     [`a11:int`;`a12:int`;`a13:int`;`a22:int`;`a23:int`;`a33:int`;\n      `v1:int`;`v2:int`;`v3:int`;`c12:int`;`c13:int`;`c22:int`;`c23:int`;\n        `c32:int`;`c33:int`] THEN\n    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[];\n    ALL_TAC] THEN\n  MATCH_MP_TAC TSQ_DISC1_A11_1 THEN\n  MAP_EVERY EXISTS_TAC [`b12:int`;`b13:int`;`b22:int`;`b23:int`;`b33:int`] THEN\n  SUBST1_TAC(ASSUME `b11 = &1`) THEN\n  REPEAT CONJ_TAC THENL\n   [UNDISCH_TAC `&0 < b11*b22 - b12 pow 2` THEN\n    SUBST1_TAC(ASSUME `b11 = &1`) THEN REWRITE_TAC[INT_MUL_LID];\n    UNDISCH_TAC\n     `b11 * (b22 * b33 - b23 pow 2) -\n      b12 * (b12 * b33 - b13 * b23) +\n      b13 * (b12 * b23 - b13 * b22) = &1` THEN\n    SUBST1_TAC(ASSUME `b11 = &1`) THEN REWRITE_TAC[INT_MUL_LID] THEN\n    CONV_TAC INT_RING;\n    MAP_EVERY EXISTS_TAC [`y1:int`;`y2:int`;`y3:int`] THEN\n    UNDISCH_TAC\n     `b11 * y1 pow 2 + b22 * y2 pow 2 + b33 * y3 pow 2 +\n      &2 * b12 * y1 * y2 + &2 * b13 * y1 * y3 +\n      &2 * b23 * y2 * y3 = n` THEN\n    SUBST1_TAC(ASSUME `b11 = &1`) THEN REWRITE_TAC[]]";
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Nathanson Lemma 1.7: if 1 < n, 0 < d', and (d'n - 1) divides (t^2 + d')   *)

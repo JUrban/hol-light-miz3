@@ -34535,6 +34535,7 @@ Autoformalization/three_squares.ml	@binding:Autoformalization/three_squares.ml:5
 Autoformalization/three_squares.ml	@binding:Autoformalization/three_squares.ml:64:4:POSDEF_BINARY_CRITERION:0	0	0
 Autoformalization/three_squares.ml	@binding:Autoformalization/three_squares.ml:769:4:CONJ_MIN:0	0	0
 Autoformalization/three_squares.ml	@binding:Autoformalization/three_squares.ml:842:4:CONJ_REPS:0	0	0
+Autoformalization/three_squares.ml	@binding:Autoformalization/three_squares.ml:897:4:TSQ_DISC1:0	0	0
 Autoformalization/three_squares.ml	@binding:Autoformalization/three_squares.ml:89:4:BINARY_DISC1:0	0	0
 Boyer_Moore/make.ml	@binding:Boyer_Moore/make.ml:69:18:__miz3_local_2904:0	0	0
 Boyer_Moore/make.ml	@binding:Boyer_Moore/make.ml:70:18:__miz3_local_3001:0	0	0
