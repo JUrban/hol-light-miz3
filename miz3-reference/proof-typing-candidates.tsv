@@ -1942,6 +1942,7 @@ Multivariate/polytope.ml	@binding:Multivariate/polytope.ml:4427:4:POLYHEDRON_EMP
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:3313:4:LINEAR_COMPONENTWISE_EXPANSION:0	0	47	
 EC/jacobian.ml	@binding:EC/jacobian.ml:273:4:WEIERSTRASS_OF_JACOBIAN_ADD:0	0	46	
 EC/projective.ml	@binding:EC/projective.ml:280:4:WEIERSTRASS_OF_PROJECTIVE_ADD:0	0	46	
+Library/grouptheory.ml	@binding:Library/grouptheory.ml:17015:4:FOUR_LEMMA_MONO:0	0	46	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:4135:4:RING_IDEAL_QUOTIENT_RMUL:0	0	46	
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:6312:4:HOMOTOPIC_NEIGHBOURHOOD_EXTENSION:0	0	46	
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:15454:4:EQUIINTEGRABLE_OPEN_INTERVAL_RESTRICTIONS:0	0	46	
@@ -1992,6 +1993,8 @@ RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometr
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:59137:4:JORDAN_CURVE_DEFS:0	0	40	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:16567:4:VERY_SHORT_EXACT_SEQUENCE:0	0	40	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:2624:4:PROD_GROUP:0	0	40	
+Library/grouptheory.ml	@binding:Library/grouptheory.ml:4396:40:ISOMORPHIC_SUM_GROUP_BIJECTIONS:0	0	40	
+Library/grouptheory.ml	@binding:Library/grouptheory.ml:4396:4:ISOMORPHIC_PRODUCT_GROUP_BIJECTIONS:0	0	40	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:18808:4:POLY_SUBRING_GENERATED_CLAUSES:0	0	40	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:2037:4:RING_CLAUSES:0	0	40	
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:497:4:DIVISION_OF_SING:0	0	40	
@@ -2048,6 +2051,7 @@ Multivariate/measure.ml	@binding:Multivariate/measure.ml:13144:4:DIFFERENTIAL_ZE
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:27702:4:K_SPACE_AS_QUOTIENT_EXPLICIT:0	0	36	
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:23308:4:DIMENSION_LE_UNION_RELATIVE_GEN:0	0	36	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:16578:4:GROUP_EXACTNESS_EQ_TRIVIALITY:0	0	35	
+Library/ringtheory.ml	@binding:Library/ringtheory.ml:20918:4:POLY_EXTEND_EXTEND:0	0	35	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:7882:4:RING_SUM_PRODUCT_RING:0	0	35	
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:276:4:AFFINE_DIFFS_SUBSPACE:0	0	35	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:4496:27:OPEN_IN_PRODUCT_TOPOLOGY_EMPTY:0	0	35	
@@ -2192,6 +2196,7 @@ EC/jacobian.ml	@binding:EC/jacobian.ml:105:4:JACOBIAN_OF_WEIERSTRASS_EQ:0	0	27
 EC/projective.ml	@binding:EC/projective.ml:103:4:PROJECTIVE_OF_WEIERSTRASS_EQ:0	0	27	
 Formal_ineqs/taylor/m_taylor.hl	@binding:Formal_ineqs/taylor/m_taylor.hl:915:4:M_taylor.M_TAYLOR_ERROR_ITLIST2:0	0	27	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:13296:4:GROUP_INTER_IM_KER:0	0	27	
+Library/grouptheory.ml	@binding:Library/grouptheory.ml:13417:4:GROUP_HOMOMORPHISM_GROUP_SUM_GEN:0	0	27	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:5383:4:RING_EPIMORPHISM_EQ:0	0	27	
 Library/words.ml	@binding:Library/words.ml:7139:12:__miz3_local_300674:0	0	27	
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:1365:4:CONVEX_CONIC_HULL:0	0	27	
@@ -2328,6 +2333,7 @@ Library/grouptheory.ml	@binding:Library/grouptheory.ml:3948:4:GROUP_ISOMORPHISMS
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:5346:4:GROUP_ORBIT:0	0	22	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:5435:4:CLOSED_GROUP_ORBIT:0	0	22	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:5469:4:GROUP_ACTION_INVARIANT_SUBSET:0	0	22	
+Library/grouptheory.ml	@binding:Library/grouptheory.ml:7645:4:QUOTIENT_GROUP:0	0	22	
 Library/jacobi.ml	@binding:Library/jacobi.ml:890:4:INT_JACOBI_RMUL:0	0	22	
 Library/permutations.ml	@binding:Library/permutations.ml:244:4:PERMUTES_CARTESIAN_PRODUCT:0	0	22	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:3254:4:SUBRING_GENERATED_INSERT_ZERO:0	0	22	
@@ -2629,6 +2635,7 @@ Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:973:4:INT
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:1722:4:GROUP_SUM_IMAGE:0	0	16	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:3807:4:GROUP_MONOMORPHISM_TO_TRIVIAL_GROUP:0	0	16	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:11865:4:RING_MULTSYS_NONPRIME_EQ:0	0	16	
+Library/ringtheory.ml	@binding:Library/ringtheory.ml:20770:4:RING_ISOMORPHISMS_POLY_POLY_RING:0	0	16	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:3604:4:RING_SUBRING_INTER_IDEAL:0	0	16	
 Library/words.ml	@binding:Library/words.ml:2260:4:WORD_ADD:0	0	16	
 Library/words.ml	@binding:Library/words.ml:2277:4:IWORD_INT_ADD:0	0	16	
@@ -2885,6 +2892,7 @@ Library/ringtheory.ml	@binding:Library/ringtheory.ml:3879:4:RING_SETNEG_SUBRING:
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:4814:4:INTEGRAL_DOMAIN_MUL_EQ_SELF:0	0	13	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:5673:4:RING_HOMOMORPHISMS_EQ_FROM_SUBRING_GENERATED:0	0	13	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:6753:4:CARD_EQ_RING_IMAGE_KERNEL:0	0	13	
+Library/ringtheory.ml	@binding:Library/ringtheory.ml:9067:33:QUOTIENT_RING:0	0	13	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:9255:4:QUOTIENT_RING_UNIVERSAL_EPIMORPHISM:0	0	13	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:9837:4:INTEGRAL_DOMAIN_PRIME_PRODUCT_DIVIDES:0	0	13	
 Library/words.ml	@binding:Library/words.ml:5446:4:WORD_SX_ZX_GEN:0	0	13	

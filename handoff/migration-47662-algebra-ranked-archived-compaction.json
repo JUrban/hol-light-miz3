@@ -1,0 +1,48 @@
+{
+  "tag": "miz3-migration-47662-algebra-ranked-archived-compaction",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_files": 677,
+  "source_positions": 47662,
+  "files_with_proofs": 463,
+  "complete_file_receipts": 459,
+  "positions_with_original_inventory": 47418,
+  "original_call_digests": 41537,
+  "positions_with_source_window_checks": 199,
+  "proof_provenance": {
+    "proofs": 47662,
+    "exporter_recorded": 9519,
+    "archived_automatic": 31484,
+    "hand_edited": 13,
+    "upstream_miz3": 210,
+    "changed_after_export": 0,
+    "unknown": 6436,
+    "repaired_source_context": 408
+  },
+  "importer_runtime_commit": "3a71803aec212cc4ae21ff2a8edf82d6b2af1d00",
+  "ocaml": "4.14.1",
+  "camlp5": "8.02.01",
+  "zarith": "1.14",
+  "native_import_regression": "passed",
+  "updated_sources": {
+    "Library/grouptheory.ml": 1207,
+    "Library/ringtheory.ml": 2062
+  },
+  "assets": {
+    "hol-light-miz3-source-release.zip": {
+      "bytes": 75849259,
+      "sha256": "f1c8b351af8a14919cb375c918ab5ad9cbb6b61ae47d4b2d09583d95be6aa1bc"
+    },
+    "hol-light-miz3-checked-corpus.zip": {
+      "bytes": 260290776,
+      "sha256": "e2636dac2ddf3c974020e7c7df9d7d3b35794b5644cf35a564147654f4594040"
+    },
+    "hol-light-miz3-original-file-coverage-47662.csv": {
+      "bytes": 79434,
+      "sha256": "1ee1b440a2758aa2647af91e764f8d04f0383a233d20be8b8f68ee3a8b68f37e"
+    },
+    "hol-light-miz3-file-evidence-47662.jsonl.gz": {
+      "bytes": 3321413,
+      "sha256": "e5dbdcf6d8b6f3adfb67a5dd6653a1b3ac3bb59f63b01f70193d694f6379613e"
+    }
+  }
+}

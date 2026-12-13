@@ -191,7 +191,7 @@ Library/calc_real.ml	extension-real-transcendental-original-ranked-typing-inline
 Library/card.ml	extension-library-card-original-prerequisites-unknown-provenance-replay-inline	Library/card.ml	b54d9fef671aabe4a7a62e082492460272c07f53ab462647e6468476fe012957	completed
 Library/fieldtheory.ml	field-final-verified	Library/fieldtheory.ml	7777f1593c07fe371670339d0ec22decc6c0da3a9d8ae8e7d389eb7c8aa9aa67	completed
 Library/floor.ml	release-floor-2fc7050c414dd5	Library/integer.ml|Library/floor.ml	2fc7050c414dd5a37dc87c155ccfdfa0e3f0deafbb57454d96c6495bd7591dbc	completed
-Library/grouptheory.ml	extension-grouptheory-inline	Library/grouptheory.ml	f21e4f62d3ded372a54b19c9f9eca5a9e5267f0fd8cce8081e896141d345ec5e	completed
+Library/grouptheory.ml	extension-library-grouptheory-ranked-archived-compaction-inline-fresh-ordinary	Library/grouptheory.ml	a466435bcb4970046008bf4a3ef89edae770fe601d2f3a633743a22b33bd32c1	completed
 Library/integer.ml	extension-library-integer-invented-type-renumbering-inline	Library/integer.ml	e34337dc3cd57828f2f21164f6eab43aebb0669d49d7349d44892aebb99f9d6c	completed
 Library/isum.ml	extension-isum-inline	Library/isum.ml	20e9281f48966f7fa00142249f724ba1342cfa467a509ce2e97fc322196b172f	completed
 Library/iter.ml	release-iter-ce47d623424592	Library/prime.ml|Library/pocklington.ml	ce47d6234245925b2279fd89972762ecf503a866c3af071b19e6bb27b0ea0aa9	completed
@@ -203,7 +203,7 @@ Library/poly.ml	public-9676d63e-1-poly	Library/poly.ml	b9f17fce45c78f1dd9557a0fc
 Library/pratt.ml	extension-automatic-local-library-pratt-provenance-inferred-pari-inline	Library/pratt.ml	30d596df138bcadd2b82e2584f7b11f55c0a5ed3fab2905e01f96ab63bf15336	completed
 Library/products.ml	extension-library-products-invented-type-renumbering-inline	Library/products.ml	582d39a82f4badb683b8aaf44425a9c130fb4e139ee31646288b29cea35ff438	completed
 Library/rabin_test.ml	extension-rabin-test-edition-inline	Library/rabin_test.ml	af643dfe41e26654b51bd8eb375c9ad6094751fc526db2d5a81a3c20adc7eee6	completed
-Library/ringtheory.ml	extension-ringtheory-inline	Library/ringtheory.ml	1b068f6dbdd53e994e5f6bbafe656437e72ee4397aebeb80ed495cb49dfa23ee	completed
+Library/ringtheory.ml	extension-library-ringtheory-ranked-archived-compaction-inline	Library/ringtheory.ml	8dca867037db16b5b0cd478b200e544b4fa7674e8fc6446f9eb6d533edc883d5	completed
 Library/rstc.ml	extension-rstc-inline	Library/rstc.ml|Examples/reduct.ml	a555e30d5022e4d36129c7e1a4c3a43f141eeb733680e8f8d0b5625a98ee2f84	completed
 Library/symmetric_group.ml	file-1717f9aa0bcc41115317	Library/symmetric_group.ml	033d7483ead7592f42657461ecc2677477440ff159a1cba95636074053ea3e43	completed
 Library/transc.ml	extension-transc-inline	Library/analysis.ml|Library/transc.ml|Library/calc_real.ml|Examples/machin.ml|Examples/polylog.ml|Library/poly.ml	8b0ecbef4562776e45287ce557d67f8386dfc7a541eb7cb90dcf799d97d8a229	completed

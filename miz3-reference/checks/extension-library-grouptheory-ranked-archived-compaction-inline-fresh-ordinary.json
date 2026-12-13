@@ -1,0 +1,15 @@
+{
+  "files": {
+    "Library/grouptheory.ml": "a466435bcb4970046008bf4a3ef89edae770fe601d2f3a633743a22b33bd32c1"
+  },
+  "loads": [
+    "Library/grouptheory.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_source_sha256": "12461784a975326bbb430ad3fb5d82c757a15dea2cb0d000e62222668213ce55",
+  "shared_needs_in_order": [
+    "Library/frag.ml",
+    "Library/card.ml",
+    "Library/prime.ml"
+  ]
+}

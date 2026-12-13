@@ -1,0 +1,16 @@
+{
+  "files": {
+    "Library/ringtheory.ml": "8dca867037db16b5b0cd478b200e544b4fa7674e8fc6446f9eb6d533edc883d5"
+  },
+  "loads": [
+    "Library/ringtheory.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_source_sha256": "6068758e6b8429205bf9a80d62eea612627dda2c665675d564b717db84c06f81",
+  "shared_needs_in_order": [
+    "Library/binomial.ml",
+    "Library/pocklington.ml",
+    "Library/card.ml"
+  ],
+  "original_driver_prefix_sha256": "7aa4eaeaa3c8d4119f5a8ebb84482e35c763ddbc129fb09ae32fbfbf00021e55"
+}

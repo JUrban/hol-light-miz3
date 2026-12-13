@@ -334,7 +334,7 @@ Library/components.ml	25	0	0	0	0	0	25	0
 Library/fieldtheory.ml	344	0	344	0	0	0	0	0
 Library/floor.ml	100	0	84	0	0	0	16	0
 Library/frag.ml	39	0	0	0	0	0	39	0
-Library/grouptheory.ml	1207	0	1201	0	0	0	6	0
+Library/grouptheory.ml	1207	8	1193	0	0	0	6	0
 Library/integer.ml	218	218	0	0	0	0	0	0
 Library/isum.ml	96	96	0	0	0	0	0	0
 Library/iter.ml	12	0	0	0	0	0	12	0
@@ -352,7 +352,7 @@ Library/products.ml	150	150	0	0	0	0	0	0
 Library/q.ml	0	0	0	0	0	0	0	0
 Library/rabin_test.ml	17	0	17	0	0	0	0	0
 Library/records.ml	0	0	0	0	0	0	0	0
-Library/ringtheory.ml	2062	0	2056	0	0	0	6	0
+Library/ringtheory.ml	2062	8	2048	0	0	0	6	0
 Library/rstc.ml	119	119	0	0	0	0	0	0
 Library/symmetric_group.ml	25	0	0	0	0	0	25	0
 Library/tactician_light.ml	0	0	0	0	0	0	0	0
