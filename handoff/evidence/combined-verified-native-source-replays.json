@@ -1,0 +1,324 @@
+{
+  "checkpoint_part": "native-228.zip",
+  "files": {
+    "100/birthday.ml": {
+      "annotations_after": 116,
+      "annotations_before": 8866,
+      "changed_proofs": {
+        "@binding:100/birthday.ml:167:4:HAS_SIZE_DIFF:0": {
+          "original_sequent_sha256": "79f5418d01d4c573d889be41f20c6ab9bb363acc4990d6bcdc65c77915455f2d",
+          "proof_sha256": "04013824b74780e33a5e2767553e43c226bec68fcdd865b77912eeaf42182529"
+        },
+        "@binding:100/birthday.ml:181:4:BIRTHDAY_THM:0": {
+          "original_sequent_sha256": "84894fada3c6bf86cae673fc294c5aef8ee1e2bcb1335fc8eb739f9d6c4285ff",
+          "proof_sha256": "805d92b739676f5c01a1b743844f40cfb40085a87d8b120513e3d84fce24faf1"
+        },
+        "@binding:100/birthday.ml:205:4:FACT_DIV_SIMP:0": {
+          "original_sequent_sha256": "9206e88196ae5e21a0afdb67a7e89d26c2abc3320a610bb45781309cbf32857f",
+          "proof_sha256": "33093d7b57aa0944fdedf37e67bd72a38e15673925c474e8f7f2ddaaa83135a5"
+        },
+        "@binding:100/birthday.ml:218:4:BIRTHDAY_THM_EXPLICIT:0": {
+          "original_sequent_sha256": "c28a9bf2fd77aeb37dcf47530e1ce19682ad2e69bd21aa5aded3d802c011174e",
+          "proof_sha256": "7dd674548837f2e05cbb5b2f92d02e51458463d549f31344ecbebf5f749b024d"
+        },
+        "@binding:100/birthday.ml:21:4:FUNSPACE_EMPTY:0": {
+          "original_sequent_sha256": "828a89aaf8f322261e3e1bc18943111eec9de1e2c45fd14403807339a9ac9a23",
+          "proof_sha256": "7c45ea0d0f4817129afeecabbd9f0cfd7277ead842c835c6fd68495aaa3dcfa8"
+        },
+        "@binding:100/birthday.ml:26:4:HAS_SIZE_FUNSPACE:0": {
+          "original_sequent_sha256": "621f889c48d7e406c64e0d7a25d043f67c70464ac60312811fc31c67fe93a657",
+          "proof_sha256": "18819bbc4015092d2a9ecfbac4bac8c4c1285d4e5a2d04548c5661d2d0ce5469"
+        },
+        "@binding:100/birthday.ml:75:4:FACT_DIVIDES:0": {
+          "original_sequent_sha256": "38f49051450beff01b82305ba730a09852fe312c4160c6ae9d958aa09d9fca21",
+          "proof_sha256": "981495d448e1be3db668f13fbd05383a4264121a2dde74318eae050b19be236e"
+        },
+        "@binding:100/birthday.ml:83:4:FACT_DIV_MULT:0": {
+          "original_sequent_sha256": "af94cb514f65c28f8f67621a2b113ce6a0a65616fc1a64f5f4f9183326228694",
+          "proof_sha256": "0de0dee3e4d76680b4b72488232cb0cc6026bb42033cbff79b43ec84b8f22481"
+        },
+        "@binding:100/birthday.ml:90:4:HAS_SIZE_FUNSPACE_INJECTIVE:0": {
+          "original_sequent_sha256": "331456a7d999dd8a6a1450b4e7a4329b181f7a7283ad5f1c6b2f7cc4bd7659a7",
+          "proof_sha256": "5a58d4190957883d5eb837fe3261d5dc8b768533634854026b7783513065938f"
+        }
+      },
+      "checked_proof_receipts": 9,
+      "new_proofs": [],
+      "original_replay": {
+        "files": {
+          "100/birthday.ml": "ded4d4ac399f4f34a54b439a1a598337e1935d06d84a4ab7cfe25b56aa2cacd4"
+        },
+        "loads": [
+          "100/birthday.ml"
+        ],
+        "original_source_sha256": "f2298f7d1b411d0b6341eedc6bcff6348e2537cec39bb00b7c61414c0602c591",
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "whole_original_sequents": 9
+    },
+    "100/konigsberg.ml": {
+      "annotations_after": 81,
+      "annotations_before": 5563,
+      "changed_proofs": {
+        "@binding:100/konigsberg.ml:127:4:EULERIAN_FINITE:0": {
+          "original_sequent_sha256": "a8ceb5148aa3ea856625ccd2e09e3db0426b6fdd95e59ab7c3d8210bd6462d09",
+          "proof_sha256": "25a4964fa400583456f20ab7648ebbb49c51886ef30800894891aed04d4ecc19"
+        },
+        "@binding:100/konigsberg.ml:136:4:EULERIAN_ODD_LEMMA:0": {
+          "original_sequent_sha256": "426376ada5da4c3bafb7cd95e41a6af387539a1ec1eee1847fde4bdea639ee1c",
+          "proof_sha256": "427717fe470ef3595e89fc1129056dfb746e451913b81c2183670e0f27826f25"
+        },
+        "@binding:100/konigsberg.ml:174:4:EULERIAN_ODD:0": {
+          "original_sequent_sha256": "0fef0ca3d9a571d39af4fa8fa22e384624e86abba2310dba88e05353a593f681",
+          "proof_sha256": "2664b42a7b75442d419f386bfa99316e1684f88825074cf6b31a493397453ed3"
+        },
+        "@binding:100/konigsberg.ml:187:4:KOENIGSBERG:0": {
+          "original_sequent_sha256": "9d60c4666c687b701457808a569edfb99b14212b176af507f183a393575125eb",
+          "proof_sha256": "60b4d29dbf9e9322a89b8e033bc09c36227bd28953e58b70d87c04e3c41c96a7"
+        },
+        "@binding:100/konigsberg.ml:24:4:TERMINI_IN_VERTICES:0": {
+          "original_sequent_sha256": "5d0b6f55c32458a5ca6f193928c6b7b9dfdc8c5339871bf8d4d1aa256c502316",
+          "proof_sha256": "fcc6b29143b70fcf9edcf744bdb84d513e2d0483eb8d943860996401ef3abca6"
+        },
+        "@binding:100/konigsberg.ml:43:4:DELETE_EDGE_CLAUSES:0": {
+          "original_sequent_sha256": "5f98dd4e6f31673da544d5f68617f6573c710c1d35708c158ad322c6f8d08dbc",
+          "proof_sha256": "41c473b96dd13f28da398c395a3dab9ea6c1c33d209fd81fea81252d15e7a25c"
+        },
+        "@binding:100/konigsberg.ml:49:4:GRAPH_DELETE_EDGE:0": {
+          "original_sequent_sha256": "2a15b8a48990a2784548658370f01d68c6019c2fe8921e48cd73967f7074a953",
+          "proof_sha256": "c98fd0b35e06b96a18875ddf89e001a7f5b95c143507bcdeedd83e56ba09ac4b"
+        },
+        "@binding:100/konigsberg.ml:74:4:DEGREE_DELETE_EDGE:0": {
+          "original_sequent_sha256": "316ab195f3cfa451b24a38febe0135b23631a1155b8f2a7b8475e344eb260efc",
+          "proof_sha256": "5e4c78eeca2a266fe7e971f0e43b5313c8f158d6f31e44ac28e6649c3804cbd7"
+        }
+      },
+      "checked_proof_receipts": 8,
+      "new_proofs": [],
+      "original_replay": {
+        "files": {
+          "100/konigsberg.ml": "d708e1ad529bcff493f2e0099b71f35d1ffd9f2e19969ed1c6ade143a4926bfa"
+        },
+        "loads": [
+          "100/konigsberg.ml"
+        ],
+        "original_source_sha256": "8c49c5b56bc64d601fa81fe7a065d4df77fe125d85e70638c4e950aab4a08711",
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "whole_original_sequents": 8
+    },
+    "EC/edwards25519.ml": {
+      "annotations_after": 0,
+      "annotations_before": 0,
+      "changed_proofs": {
+        "@binding:EC/edwards25519.ml:109:4:FINITE_GROUP_CARRIER_EDWARDS25519:0": {
+          "original_sequent_sha256": "2be7a536dfdc32486945087f4a75c18f78271f92a14f4ca9721c16c64fce90b5",
+          "proof_sha256": "6691397530770a9af588872d9a1442d1aee07a0fa9a43c321ac60a5810e1b6d8"
+        },
+        "@binding:EC/edwards25519.ml:133:4:GROUP_ELEMENT_ORDER_EDWARDS25519_EE25519:0": {
+          "original_sequent_sha256": "1155990bea17f472c41edac5d92818bf23c9ffb71393a9766197e7f3a0a36e0c",
+          "proof_sha256": "167007f67e9451ffb25a74ea756012c6965cbbaf7c6620f9871486170b2e9f08"
+        },
+        "@binding:EC/edwards25519.ml:170:4:SIZE_EDWARDS25519_GROUP:0": {
+          "original_sequent_sha256": "86b0e63e85b935ea93635f3076bf2e5bc1ae3e263faa5ac78e86e754c654181e",
+          "proof_sha256": "aa296a6063b73fd9edb08ceb64f8015cfd2caa2f8f4fc43ba679c8a7583ebbb4"
+        },
+        "@binding:EC/edwards25519.ml:38:4:P_25519:0": {
+          "original_sequent_sha256": "06f42dac0e8c53791aa48480558c0bf04b2623e5ee28afeaaf3d784dbed3a195",
+          "proof_sha256": "9f19c4393921ba876d2c409ed25dc2b55abb6ae04fcbb4850ab9754187c98f08"
+        },
+        "@binding:EC/edwards25519.ml:42:4:N_25519:0": {
+          "original_sequent_sha256": "ff58770610cd87d4735a720d4f3f2a98400a6a626b5094656da6f10358c2d927",
+          "proof_sha256": "85ad50841493cb28620761b3f6ca4998b43d4db77e23f92d3febc7b7196488f1"
+        },
+        "@binding:EC/edwards25519.ml:46:4:PRIME_P25519:0": {
+          "original_sequent_sha256": "c11d44484a9ec9e80404b3cf439ed838d6bffc065867d338b642f1e7054562e4",
+          "proof_sha256": "4c2135df92df2f49e018d449356b93a9ca71566bc78846be5075c632dc87c4d3"
+        },
+        "@binding:EC/edwards25519.ml:59:4:PRIME_N25519:0": {
+          "original_sequent_sha256": "4fba1f61c33be54e13355804a1fa2d0a5411b14de989c462553c8f48a0df9564",
+          "proof_sha256": "20e95c3922c11f2344f2801d57c5f5b10112bc8cb61f65c59d6abe79c4ba7e3f"
+        },
+        "@binding:EC/edwards25519.ml:81:4:EDWARDS_NONSINGULAR_25519:0": {
+          "original_sequent_sha256": "fc3347ee2a493c91fadfecadf786c0e4149b72993037b5b9fe855dd215082d3d",
+          "proof_sha256": "653923d8654a11d87880a3695ed9a6999937acc381929bd10c0cda569895076c"
+        },
+        "@binding:EC/edwards25519.ml:92:4:EDWARDS25519_GROUP:0": {
+          "original_sequent_sha256": "4e180e5e4d62d4c6934863b06d1713ff8afeacee0ba25510af47d4426c2e9904",
+          "proof_sha256": "06159286918432d662b55837bfba06939ff754e4aa1e1f18f28c8d662ced3c71"
+        }
+      },
+      "checked_proof_receipts": 9,
+      "new_proofs": [
+        "@binding:EC/edwards25519.ml:109:4:FINITE_GROUP_CARRIER_EDWARDS25519:0",
+        "@binding:EC/edwards25519.ml:133:4:GROUP_ELEMENT_ORDER_EDWARDS25519_EE25519:0",
+        "@binding:EC/edwards25519.ml:170:4:SIZE_EDWARDS25519_GROUP:0",
+        "@binding:EC/edwards25519.ml:38:4:P_25519:0",
+        "@binding:EC/edwards25519.ml:42:4:N_25519:0",
+        "@binding:EC/edwards25519.ml:46:4:PRIME_P25519:0",
+        "@binding:EC/edwards25519.ml:59:4:PRIME_N25519:0",
+        "@binding:EC/edwards25519.ml:81:4:EDWARDS_NONSINGULAR_25519:0",
+        "@binding:EC/edwards25519.ml:92:4:EDWARDS25519_GROUP:0"
+      ],
+      "original_replay": {
+        "files": {
+          "EC/edwards25519.ml": "80917fe30eace44552d7675b85e0e2800cd301e59072d434a36b7c858964106e"
+        },
+        "loads": [
+          "EC/make.ml"
+        ],
+        "original_driver": "EC/make.ml",
+        "original_driver_continuation_sha256": "ea73da334945aeed371cfaab8873bc1e71d2be984bc1f8b328d1d998bc3a72ec",
+        "original_driver_prefix_bytes": 3198,
+        "original_driver_prefix_sha256": "94227104e94dc5c861566837fedcd034bd3d33661448dbc91d300ae11d83e59d",
+        "original_driver_sha256": "494ac7ca9d447b2ce75a0447fe7246b9948dd4c7c7dfa0438769dbacfde6c3f6",
+        "shared_needs_in_order": [
+          "Library/pocklington.ml",
+          "Library/primitive.ml",
+          "Library/grouptheory.ml",
+          "Library/ringtheory.ml"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "whole_original_sequents": 14
+    },
+    "EC/montgomery.ml": {
+      "annotations_after": 125,
+      "annotations_before": 124,
+      "changed_proofs": {
+        "@binding:EC/montgomery.ml:257:4:MONTGOMERY_ADD_ASSOC:0": {
+          "original_sequent_sha256": "94bf0c3d4f2ddf21023277370942eb22e5971ba78f4a5baebac9626b4c858bdb",
+          "proof_sha256": "fbd07a0ce79eae26b742d531c1458ceb2bf6405630ca077cd16babeffed9a9f0"
+        }
+      },
+      "checked_proof_receipts": 1,
+      "new_proofs": [
+        "@binding:EC/montgomery.ml:257:4:MONTGOMERY_ADD_ASSOC:0"
+      ],
+      "original_replay": {
+        "files": {
+          "EC/montgomery.ml": "915263d4b9d8708f1f540e275e8561a8ea9848516ee8fb6368065620e580d122"
+        },
+        "loads": [
+          "EC/montgomery.ml"
+        ],
+        "original_driver_prefix_sha256": "3a82448c1891ac3f33e713814da2185e296acd12d563e8f8e395cb18dd479fc0",
+        "original_loading_driver": "EC/make.ml",
+        "original_source_sha256": "d282aefbd7ddd6ebad65a14bad16117ecacf54ff3456987b3177a84725e44844",
+        "shared_needs_in_order": [
+          "Library/pocklington.ml",
+          "Library/primitive.ml",
+          "Library/grouptheory.ml",
+          "Library/ringtheory.ml"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "whole_original_sequents": 17
+    },
+    "Multivariate/topology.ml": {
+      "annotations_after": 71691,
+      "annotations_before": 81333,
+      "changed_proofs": {
+        "@binding:Multivariate/topology.ml:10130:4:FUNCTION_EXTENSION_POINTWISE_ALT:0": {
+          "original_sequent_sha256": "b99957fe3860633e6d12dee91884ba602095beec0135a9c442a419ae775e6db5",
+          "proof_sha256": "3badeeafcc69e30d70199606ae2d5d9ae9a201921e4b0885f097c5b8da0f5a55"
+        },
+        "@binding:Multivariate/topology.ml:1458:4:CONNECTED_DISJOINT_UNIONS_OPEN_UNIQUE:0": {
+          "original_sequent_sha256": "a674b7e6103feb70fac2d56031873715aebc1675f2083d3cdefc75843e76355e",
+          "proof_sha256": "1cf6b6fe30377aea733e290b71208487a488734dc37609502872118f09938446"
+        },
+        "@binding:Multivariate/topology.ml:17331:4:HOMEOMORPHIC_OPEN_INTERVALS_1:0": {
+          "original_sequent_sha256": "8666f486de92cf28815e6a5c51d6d04a4432b4ce8747c91a6c429dd840ac4509",
+          "proof_sha256": "25059d88e3ef202b300357cf88b4659f155cb373109b91f8bf344b3551df623a"
+        },
+        "@binding:Multivariate/topology.ml:22948:4:BOUNDED_PARTIAL_SUMS:0": {
+          "original_sequent_sha256": "f16fcf3f3ea28f52774cf24b7fd74e36ce75da07a3e87dfc808c4aa1a1885d36",
+          "proof_sha256": "33428e0b242797978e6752a920a8c5b15fd0972499a8cdd97df3a0c7066dd282"
+        },
+        "@binding:Multivariate/topology.ml:23021:4:SERIES_DIRICHLET_BILINEAR:0": {
+          "original_sequent_sha256": "9715a708476072e70c402fdee5f358299f6ca57e592f7fc38d69b6be52215106",
+          "proof_sha256": "d47fe95238d59da784b04fdf107bb65866d1a1f72fcf1b4ff7af56f190940128"
+        },
+        "@binding:Multivariate/topology.ml:32658:4:FSIGMA_BAIRE_PREIMAGE_OPEN_GEN:0": {
+          "original_sequent_sha256": "c86f06f699187927623f1530f09738358db7dd441e8994fe28eb7e85d4bbf3a2",
+          "proof_sha256": "182e96109a32b9bb15cdca2a4a087686fd8970184c2c97b3d0f27adc0e208152"
+        },
+        "@binding:Multivariate/topology.ml:33245:4:COUNTABLE_DISCONTINUITIES_IMP_BAIRE1:0": {
+          "original_sequent_sha256": "b52ff72fc8aeb5986d3c4285ab807e3957c9cf327e0e40066fab589c88b3bf0c",
+          "proof_sha256": "3dc65c7a4696b0f6a57bae44161d5e1d0f46878d59229c36836a70377af62d3a"
+        },
+        "@binding:Multivariate/topology.ml:5865:4:LIMPT_OF_SEQUENCE_SUBSEQUENCE:0": {
+          "original_sequent_sha256": "1c3a32b7586c07232d307a840792fd78afa17afe994e92318e9bfa36204c8fb3",
+          "proof_sha256": "621071d78b3becf28933d999ae9e63289f076f9ecf7de7f35f0d45eab92e7dee"
+        },
+        "@binding:Multivariate/topology.ml:6404:4:UNIFORMLY_CONVERGENT_EQ_CAUCHY:0": {
+          "original_sequent_sha256": "3597cf7657918f16966841bc398dc179b65032a8918472d5614fb4ba269f8d5a",
+          "proof_sha256": "0424b0ad0f2af4aefb2683545730511790aec61aed7eb8cb944adce5008b752a"
+        },
+        "@binding:Multivariate/topology.ml:7652:4:CONTINUOUS_ON_OPEN_GEN:0": {
+          "original_sequent_sha256": "2a112b346579c6a3f2243bd8a0eda99ab5f307dcf159b0b0c92dff168a01e7c9",
+          "proof_sha256": "a3928358f8537d9ced82fc017b047f34073fed3dfcc6b369378e98cb45010abf"
+        }
+      },
+      "checked_proof_receipts": 10,
+      "new_proofs": [],
+      "original_replay": {
+        "files": {
+          "Multivariate/topology.ml": "21d09677356ce067ec0af94b904f1cebf32a6ff33e8086687609098d2628a8dd"
+        },
+        "loads": [
+          "Multivariate/topology.ml"
+        ],
+        "original_source_sha256": "f27aa7b6330983867b6d4e2f5d3c505a1e67fb49b70a5bde8d526dd57c734204",
+        "shared_needs_in_order": [
+          "Library/card.ml",
+          "Library/iter.ml",
+          "Multivariate/metric.ml",
+          "Multivariate/determinants.ml"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "whole_original_sequents": 2450
+    },
+    "thecops.ml": {
+      "annotations_after": 9,
+      "annotations_before": 9,
+      "changed_proofs": {},
+      "checked_proof_receipts": 3,
+      "new_proofs": [],
+      "original_replay": {
+        "files": {
+          "thecops.ml": "f36d9c534cde50d315b37d640403dbeca63012eade30ec72843204ffaa67bf5b"
+        },
+        "loads": [
+          "thecops.ml"
+        ],
+        "original_bootstrap": {
+          "following_original_loads": [
+            "canon.ml",
+            "meson.ml",
+            "firstorder.ml",
+            "metis.ml"
+          ],
+          "original_hol_lib_prefix_sha256": "7f25cf1ce73951c50ccef2a1975a62a757a6172b15baca89e6f0944914640200",
+          "original_hol_prefix_sha256": "467f0efbaec3deda682838d2ac74ee69b21d690fde0c3e2c7db3c757483a30ff",
+          "original_target_sha256": "663e27e3fecaa4993b37a505eeb20bde20627d5dab13155db51373ff80e78a3a",
+          "saved_hol_lib_prefix_sha256": "1ff1567bfb32b20a2feb22208f22e59fc5cbe69cda03b026eb9acc443329f326",
+          "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+        },
+        "original_source_sha256": "663e27e3fecaa4993b37a505eeb20bde20627d5dab13155db51373ff80e78a3a",
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "whole_original_sequents": 3
+    }
+  },
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47927",
+  "native_archives": [
+    "edwards25519-original-named-declarations/archives/original-two-declaration-dependencies.zip",
+    "montgomery-original-tactic-with-saved-local-proof/archives/16e07223aa24d4d8116f6589a0cb3608.zip",
+    "multivariate-topology-original-prerequisites-fresh-ranked-annotation-outliers/archives/a219c82db52ac9f88a1b.zip",
+    "shared-core-birthday-and-konigsberg-automatic-origins/archives/4ca2f0737f4e1c02ccd1.zip",
+    "shared-core-birthday-and-konigsberg-automatic-origins/archives/d61e741d8b2339b7dd42.zip",
+    "thecops-exact-original-bootstrap-inventory-with-early-reader/archives/original-hashek-sequents.zip"
+  ]
+}
