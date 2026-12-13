@@ -2068,12 +2068,8 @@ source/Formal_ineqs/trig/sin_eval.hl	@binding:Formal_ineqs/trig/atn_eval.hl:46:4
 source/Formal_ineqs/trig/sin_eval.hl	@binding:Formal_ineqs/trig/atn_eval.hl:76:4:Atn_eval.halfatn_pos_lo_th:0	8fbf0ff9614ce98ec8fe3f6a15d06ac7
 source/Formal_ineqs/trig/sin_eval.hl	@binding:Formal_ineqs/trig/cos_bounds_eval.hl:40:4:Cos_bounds_eval.cos_high_trivial:0	cf941faddaecdf18198282a48d598a7e
 source/Formal_ineqs/trig/sin_eval.hl	@binding:Formal_ineqs/trig/cos_bounds_eval.hl:44:4:Cos_bounds_eval.cos_low_trivial:0	622bd6cf1084db94e92102b68d4b644d
-source/Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:12733:4:OPEN_MAPPING_THM:0	52c5113dcf238dec09cbc309ca940692
-source/Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:21224:4:TORHORST_CONFORMAL_EXTENSION_THEOREM:0	548e824189859e64931939a013fe3713
 source/Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:23238:45:JORDAN_SCHOENFLIES_CIRCLE:0	d2578e0d0a942c60df4efb08c333a7eb
 source/Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:23238:4:CARATHEODORY_CONFORMAL_EXTENSION_THEOREM:0	9a98ada0796b8eb2479734545d08f8c8
-source/Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:5423:4:CAUCHY_THEOREM_HOMOTOPIC_PATHS:0	3f4a8ca4febd4dfee88ba4df62ec4af1
-source/Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:5617:4:CAUCHY_THEOREM_HOMOTOPIC_LOOPS:0	4260b4356fc106ed5f191f656d39391c
 core/canon.ml	@binding:canon.ml:393:13:__miz3_local_19096:0	bdee6a2ce5047fe2f77193b28aa4bb50
 core/canon.ml	@binding:canon.ml:394:13:__miz3_local_19151:0	11b9709ccf4526056aedac23d5b0e50e
 core/canon.ml	@binding:canon.ml:435:13:__miz3_local_20954:0	160cf5146e439ed7dc7b0e8b700ed39e

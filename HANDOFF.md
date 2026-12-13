@@ -43,6 +43,14 @@ The original parser identifies `Multivariate/make.ml` and `Multivariate/make_com
 
 When extending an edition, keep its audited file evidence ledger beside the source and corpus ZIPs. The next ledger checks the original file and call digests and keeps exact parser positions whose proof or attempt is still in the corpus.
 
+Run the edition audit with the companion file evidence ledger to check the published links from retained calls to the archived proof, compiler, or original loader records. The audit reads the pinned Git tree and the two downloaded archives. Add `--state` with the restored checkpoint directory to check the saved replay commands and runtime files as well.
+
+```sh
+python3 handoff/audit_edition.py --stock /path/to/stock-hol-light \
+  --source hol-light-miz3-source-release.zip --corpus hol-light-miz3-checked-corpus.zip \
+  --ledger hol-light-miz3-file-evidence-47658.jsonl.gz
+```
+
 Pass the supplemental parser spans to `--evidence-spans` when producing the file ledger. They link exact original calls in Divstep, Paths, Convex, Topology, and Apéry to existing original-sequent receipts and archived attempts. The Divstep row for `latticetheorem` identifies the final local proof whose result is returned unchanged by the enclosing binding. Regenerate the spans with the pinned HOL parser using `Miz3_source_spans.write` on the original files listed in the table. [Supplemental parser spans](handoff/evidence/retained-call-exact-spans.tsv)
 
 Checkpoint part `native-142.zip` preserves the Integration timeout retry, including 22 exact automatic recoveries. [Replay evidence](handoff/evidence/integration-original-timeout-recoveries.json)
@@ -171,7 +179,9 @@ Checkpoint part `native-070.zip` preserves 165 independently checked elliptic-cu
 
 Checkpoint part `native-065.zip` preserves 68 independently checked proofs from the first `Tutorial/all.ml` session, one previously checked core prerequisite, and 92 additional measure proofs. It also retains the original load transcript for the later Tutorial notation conflict. The checkpoint manifest records the archive size and SHA-256.
 
-The latest source edition embeds 47,658 independently checked proofs across 463 original files and has 459 complete-file receipts. It adds 0 proofs. The original loading contexts returned the rewritten files after checking 22 embedded sequents in `EC/edwards.ml`. [Download the 47,658-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47658-ec-edwards-compact-archived-proof).
+The latest source edition embeds 47,662 independently checked proofs across 463 original files and has 459 complete-file receipts. It adds 4 proofs. The original loading contexts returned the rewritten files after checking 480 embedded sequents in `Multivariate/cauchy.ml`. [Download the 47,662-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47662).
+
+The prior source edition embeds 47,658 independently checked proofs across 463 original files and has 459 complete-file receipts. It adds 0 proofs. The original loading contexts returned the rewritten files after checking 22 embedded sequents in `EC/edwards.ml`. [Download the 47,658-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47658-ec-edwards-compact-archived-proof).
 
 The prior source edition embeds 47,658 independently checked proofs across 463 original files and has 459 complete-file receipts. It adds 0 proofs. The original loading contexts returned the rewritten files after checking 2,448 embedded sequents in `Multivariate/topology.ml`. [Download the 47,658-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47658-topology-ranked-archived-compaction).
 

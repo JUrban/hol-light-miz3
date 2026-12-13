@@ -70940,6 +70940,10 @@ Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:540:4:VALID_PATH_JOIN_EQ:
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:540:4:VALID_PATH_JOIN_EQ:0	x	6
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:540:4:VALID_PATH_JOIN_EQ:0	vec	4
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:540:4:VALID_PATH_JOIN_EQ:0	g2	1
+Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:5423:4:CAUCHY_THEOREM_HOMOTOPIC_PATHS:0	ee	3
+Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:5423:4:CAUCHY_THEOREM_HOMOTOPIC_PATHS:0	k	1
+Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:5617:4:CAUCHY_THEOREM_HOMOTOPIC_LOOPS:0	ee	3
+Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:5617:4:CAUCHY_THEOREM_HOMOTOPIC_LOOPS:0	k	1
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:5943:4:WINDING_NUMBER_PATHS_LINEAR_EQ:0	x	1
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:5954:4:WINDING_NUMBER_LOOPS_LINEAR_EQ:0	x	1
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:59:4:PIECEWISE_DIFFERENTIABLE_COMPOSE:0	f	1

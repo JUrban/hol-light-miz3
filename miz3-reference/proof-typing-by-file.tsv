@@ -25,7 +25,7 @@ Geometric_Algebra/geometricalgebra.ml	220	34432	125
 100/bertrand.ml	87	32697	68
 100/polyhedron.ml	53	31024	139
 Model/semantics.ml	30	28437	136
-Multivariate/cauchy.ml	476	26309	150
+Multivariate/cauchy.ml	480	26317	151
 IEEE/fixed_thms.hl	84	23956	95
 Rqe/asym.ml	128	23925	78
 Model/syntax.ml	33	20705	133

@@ -12457,6 +12457,8 @@ Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:16574:4:LANDAU_PICARD:0	4
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:24195:34:__miz3_local_1229829:0	4	2
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:350:4:NEGLIGIBLE_VALID_PATH_IMAGE:0	4	1
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:38:4:DIFFERENTIABLE_ON_IMP_PIECEWISE_DIFFERENTIABLE:0	4	1
+Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:5423:4:CAUCHY_THEOREM_HOMOTOPIC_PATHS:0	4	2
+Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:5617:4:CAUCHY_THEOREM_HOMOTOPIC_LOOPS:0	4	2
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:7021:4:HAS_PATH_INTEGRAL_BOUND_PARTCIRCLEPATH_STRONG:0	4	3
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:7310:4:WINDING_NUMBER_PARTCIRCLEPATH:0	4	1
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:7414:4:PATH_IMAGE_CIRCLEPATH:0	4	1
@@ -41247,6 +41249,7 @@ Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:1217:4:PATH_INTEGRAL_SUBP
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:12307:4:CAUCHY_INEQUALITY:0	0	0
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:12440:4:LIOUVILLE_THEOREM:0	0	0
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:12674:4:HOLOMORPHIC_FUNCTION_ENTIRE:0	0	0
+Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:12733:4:OPEN_MAPPING_THM:0	0	0
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:1298:4:PATH_INTEGRABLE_SUBPATH:0	0	0
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:13164:4:HOLOMORPHIC_CONSTANT_ON_FRONTIER:0	0	0
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:13176:4:HOLOMORPHIC_CONSTANT_NORM:0	0	0
@@ -41331,6 +41334,7 @@ Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:20907:4:WINDING_NUMBER_HO
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:20922:4:WINDING_NUMBER_HOMOTOPIC_PATHS_EQ:0	0	0
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:20949:4:WINDING_NUMBER_HOMOTOPIC_LOOPS_EQ:0	0	0
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:20987:4:HOMOTOPIC_LOOPS_PARTCIRCLEPATH:0	0	0
+Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:21224:4:TORHORST_CONFORMAL_EXTENSION_THEOREM:0	0	0
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:2122:4:NORM_SUM_LEMMA:0	0	0
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:21231:14:__miz3_local_1077087:0	0	0
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:2130:4:CAUCHY_THEOREM_QUADRISECTION:0	0	0
