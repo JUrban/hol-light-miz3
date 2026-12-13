@@ -1,0 +1,56 @@
+{
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47658-ec-edwards-compact-archived-proof",
+  "file": "EC/edwards.ml",
+  "independently_checked": 1,
+  "whole_original_sequents": 22,
+  "original_replay": {
+    "files": {
+      "EC/edwards.ml": "14441342f3d747fc696adb80fe4fb03ede9b09735c8b05ea5648ebaf34d842da"
+    },
+    "loads": [
+      "EC/edwards.ml"
+    ],
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+    "original_source_sha256": "03d8473d139d7ceec25fbb1b5868ac73857f8ee38898c17bbc5cef1580de66d1",
+    "original_loading_driver": "EC/make.ml",
+    "original_driver_prefix_sha256": "15762dc51a070dc426fd91f01c289ef7875a26056f119d6413b392a1ea867981",
+    "original_driver_prefix_bytes": 930,
+    "shared_needs_in_order": [
+      "Library/pocklington.ml",
+      "Library/primitive.ml",
+      "Library/grouptheory.ml",
+      "Library/ringtheory.ml"
+    ]
+  },
+  "comparison": [
+    {
+      "selector": "@binding:EC/edwards.ml:236:4:EDWARDS_ADD_ASSOC:0",
+      "before": 14753,
+      "after": 253,
+      "previous_sha256": "4e616a67421d1572e8d19a217aea09d993fe85a53063cbc75033ab6bf125feb7",
+      "proof_sha256": "231243af8235aa76f4edcecc72d875ddc7b867efff9b5c79f04b6bc399e1c640",
+      "original_sequent_sha256": "d70a3b1133f8195197598253bd27ecb214da9f03b1f01b29dbabda166ba08f27"
+    }
+  ],
+  "controls": {
+    "restored_original_with_forced_gc": {
+      "elapsed_seconds": 59.644,
+      "exit_code": -11,
+      "oom_kills_at_exit": null,
+      "oom_kills_at_wait_start": null,
+      "pid": 344142,
+      "source_loaded": false,
+      "state": "child exited"
+    },
+    "native_frames": [
+      "glibc malloc",
+      "DMTCP malloc wrapper",
+      "OCaml heap allocation"
+    ],
+    "with_debugger_and_same_checker": 22,
+    "previous_checker": 22,
+    "restored_original_without_forced_gc": 22
+  },
+  "checkpoint": "native-193.zip",
+  "archive": "ec-edwards-compact-archived-proof/archives/independently-checked-archived-reprints.zip"
+}
