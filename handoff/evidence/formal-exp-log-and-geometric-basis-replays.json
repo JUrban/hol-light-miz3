@@ -1,0 +1,90 @@
+{
+  "checkpoint": "native-206.zip",
+  "original_contexts": [
+    {
+      "source": "Formal_ineqs/trig/exp_log.hl",
+      "archive": "formal-exp-log-exact-archived-proofs/archives/exact-original-exp-log-recheck.zip",
+      "release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47694",
+      "selected": {
+        "@binding:Formal_ineqs/trig/exp_log.hl:25:4:Exp_log.exp_pos_poly_lower_bound:0": {
+          "sequent_sha256": "26ef08a26ece2930b4d758212696d00e284df306a92362d6b755d9810215255f",
+          "proof_sha256": "4a1136cff00f2af08dfdbce3691ea7a83b3638e3a04f6c46a3bb4ef4bf9e761b"
+        },
+        "@binding:Formal_ineqs/trig/exp_log.hl:55:4:Exp_log.neg_exp_series:0": {
+          "sequent_sha256": "a2dad346c15755c9e1a603d96bda5c59cf8e41dedd3e756cf891f6aaf1985ad7",
+          "proof_sha256": "ca4a02d3cddd9fbf73d7293edaa5a66c071bc79425478a8277d96d0ef8e3b165"
+        },
+        "@binding:Formal_ineqs/trig/exp_log.hl:121:4:Exp_log.exp_neg_poly_upper_bound:0": {
+          "sequent_sha256": "6491a62a27abd3efb565805f089b770db43439e81c563df5f6864145405a0e67",
+          "proof_sha256": "0a663fa17d25654a425c453aaa27f59a701aa11fc4a013c9402ee9051fc8c881"
+        },
+        "@binding:Formal_ineqs/trig/exp_log.hl:154:4:Exp_log.exp_neg_poly_lower_bound:0": {
+          "sequent_sha256": "71504ea58ad6e7e8ce8f7a6325ca49834326ba2e5c8f55ebad3aebd9aadff1c1",
+          "proof_sha256": "5e6c7a01ae5040550e9df2df52249a236928e70dd998319219aff24274aef6be"
+        },
+        "@binding:Formal_ineqs/trig/exp_log.hl:236:4:Exp_log.log_poly_upper_bound:0": {
+          "sequent_sha256": "9302202a4bb5ece1268a25d8d45f3f81aa9727bef2267e941099e35219426718",
+          "proof_sha256": "d53ddd5d52c81402ea6110416764b9426ecc18d515c0fc823e9eb116fe5eaa7f"
+        },
+        "@binding:Formal_ineqs/trig/exp_log.hl:275:4:Exp_log.log_poly_lower_bound:0": {
+          "sequent_sha256": "b5d45bf8281297b1f9cbb76c3140a6afe2d1ab77d25f47f0e9eebfded1cd0065",
+          "proof_sha256": "6ecdf412be229ef0dcc16f9eb016c413a75b34834c43d708db9dc2bba98e920d"
+        }
+      },
+      "original_replay": {
+        "files": {
+          "Formal_ineqs/trig/exp_log.hl": "b00c1158f5d2a36eff4465e489744a22a4603251253d9bf64c16bf5c2a734810"
+        },
+        "loads": [
+          "Formal_ineqs/make.ml",
+          "Formal_ineqs/examples.hl",
+          "Formal_ineqs/examples_poly.hl",
+          "Formal_ineqs/examples_flyspeck.hl"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+        "original_source_sha256": "9380092770416c2aea2dc0e1623cab05f54a07cdd94396f6016174de23171e23",
+        "shared_needs_in_order": [
+          "Multivariate/realanalysis.ml"
+        ]
+      },
+      "whole_original_sequents": 16
+    },
+    {
+      "source": "Geometric_Algebra/geometricalgebra.ml",
+      "archive": "geometric-algebra-basis-exact-original-tactics/archives/exact-original-basis-tactics.zip",
+      "release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47698",
+      "selected": {
+        "@binding:Geometric_Algebra/geometricalgebra.ml:18:4:GEOM_MBASIS_LID:0": {
+          "sequent_sha256": "f7c8ffac6aea8733ba8a369806ce2cf9d566aa9e00bc3bff40063e06fa0b13ca",
+          "proof_sha256": "d62bea86942765fc57bd248bca9502c4e3e75585eec9e099b9917cba6b818c6c"
+        },
+        "@binding:Geometric_Algebra/geometricalgebra.ml:25:4:GEOM_MBASIS_RID:0": {
+          "sequent_sha256": "e60450210f903c35befb7f8fc443ff3483930abe93e2dcd91faa1d9626caba73",
+          "proof_sha256": "89881e7275f59ec9c243f7f2937e5b90ccb44186ca73681e5e2cb8534f768722"
+        },
+        "@binding:Geometric_Algebra/geometricalgebra.ml:32:4:GEOM_MBASIS_SKEWSYM:0": {
+          "sequent_sha256": "a5fdce27ecaa1cd3f1a1baf3273fb49bc9b1622951eb1bbcb5fa78de63da9786",
+          "proof_sha256": "6aba0475d3538327303271a7ad63ac49aee464d5b5d0fa605bde27568714f4d4"
+        },
+        "@binding:Geometric_Algebra/geometricalgebra.ml:42:4:GEOM_MBASIS_REFL:0": {
+          "sequent_sha256": "29c10be0d827c93e006bba2e7ad2808d3536254f6ee2c900424f829d478d1200",
+          "proof_sha256": "4e4d1d9572c145cd884c348e7ed7bb39805be562f6dc3a8df1348460be1b02c2"
+        }
+      },
+      "original_replay": {
+        "files": {
+          "Geometric_Algebra/geometricalgebra.ml": "7bb0e3f397fab99375c72935b11726e6bee4179a0051d7eb098aaf62aabf1a9c"
+        },
+        "loads": [
+          "Geometric_Algebra/geometricalgebra.ml"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+        "original_source_sha256": "27701e92204be18dab829c527a94011ca663c8408eb852cdd9048d0f329073df",
+        "shared_needs_in_order": [
+          "Multivariate/clifford.ml"
+        ]
+      },
+      "whole_original_sequents": 224
+    }
+  ]
+}
