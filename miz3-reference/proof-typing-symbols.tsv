@@ -2,7 +2,7 @@ symbol	count
 x	326013
 real_of_num	144372
 f	126036
-s	124389
+s	124392
 n	122259
 a	109053
 y	108837
@@ -1739,6 +1739,7 @@ f_lo	25
 fixpoint	25
 iI	25
 interval_gt	25
+is	25
 lhs1	25
 mk_nadd	25
 montgomery_group	25
@@ -1764,7 +1765,6 @@ fy	24
 group_endomorphism	24
 hom_relmap	24
 idx	24
-is	24
 j''	24
 jordan'squc	24
 k0'	24

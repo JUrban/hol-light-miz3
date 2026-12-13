@@ -453,7 +453,7 @@ source/Tutorial/Semantics_of_programming_languages_shallow.ml	selected bindings 
 source/miz3/Samples/lagrange.ml	checked	miz3/Samples/lagrange.ml	runs/repair-wave-37-native-samples/90a3a4d1cb52dc41126b/|runs/repair-wave-63-lagrange-positions/90a3a4d1cb52dc41126b/|runs/repair-wave-65-lagrange-source-settings/90a3a4d1cb52dc41126b/|runs/repair-wave-73-native-original-witnesses/90a3a4d1cb52dc41126b/
 source/IEEE/fixed_thms.hl	loaded as dependency	IEEE/fixed_thms.hl	
 source/miz3/Samples/lagrange1.ml	checked	miz3/Samples/lagrange1.ml	runs/repair-wave-37-native-samples/e111f823e838d69caea0/|runs/repair-wave-67-native-samples-retest/e111f823e838d69caea0/
-source/Functionspaces/cfunspace.ml	source load observed; binding coverage pending	Functionspaces/cfunspace.ml	
+source/Functionspaces/cfunspace.ml	checked	Functionspaces/cfunspace.ml	runs/functionspaces-final-aligned-type-prefixes/0b1a5e1072589fab3308d475d1109317/|runs/functionspaces-final-aligned-type-prefixes/7715e62643e499d66182346863ab5b1a/|runs/functionspaces-final-aligned-type-prefixes/8c9f2042725efa9853abffd65f785fd4/|runs/functionspaces-final-aligned-type-prefixes/991e13967e49ed9c7a9827ad6d447e3f/
 source/pa_j/pa_j_4.xx_8.00.ml	HOL implementation or alternate kernel	pa_j/pa_j_4.xx_8.00.ml	
 source/pa_j/pa_j_4.xx_8.02.ml	HOL implementation or alternate kernel	pa_j/pa_j_4.xx_8.02.ml	
 source/100/sqrt.ml	checked	100/sqrt.ml	runs/repair-wave-43-small-developments/b80adbcb494a22efff11/

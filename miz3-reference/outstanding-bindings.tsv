@@ -212,10 +212,10 @@ selector	producer	independent_checker	run	detail
 @binding:Formal_ineqs/list/list_float.hl:105:4:List_float.LIST_SUM2_LE':0	source_failed		runs/repair-wave-280-private-rule-compositions/8a4d5a0a2a3da67967d1/	Unbound value MY_RULE_FLOAT
 @binding:Formal_ineqs/list/list_float.hl:105:4:List_float.LIST_SUM2_LE':0	source_failed		runs/repair-wave-284-visible-module-theorems/8a4d5a0a2a3da67967d1/	Failure("unsupported HOL theorem expression: o")
 @binding:Formal_ineqs/list/list_float.hl:105:4:List_float.LIST_SUM2_LE':0	source_failed		runs/repair-wave-288-module-proof-export/8a4d5a0a2a3da67967d1/	Failure("unsupported HOL theorem expression: o")
-@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1643:4:M_taylor_arith.float_neg1_eq:0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
 @binding:Formal_ineqs/taylor/m_taylor_arith.hl:1643:4:M_taylor_arith.float_neg1_eq:0	source_failed		runs/formal-taylor-arithmetic-original-private-module/d626138c705d06a67f18/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/taylor/m_taylor_arith.hl:722:4:M_taylor_arith.all_n1_raw:0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
+@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1643:4:M_taylor_arith.float_neg1_eq:0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
 @binding:Formal_ineqs/taylor/m_taylor_arith.hl:722:4:M_taylor_arith.all_n1_raw:0	source_failed		runs/formal-taylor-arithmetic-original-private-module/d626138c705d06a67f18/	Failure("unsupported HOL theorem expression: o")
+@binding:Formal_ineqs/taylor/m_taylor_arith.hl:722:4:M_taylor_arith.all_n1_raw:0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
 @binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:1164:4:Multivariate_taylor.mixed_second_partials:0	timeout		runs/taylor-original-driver/4b1475033ed031e5fa85/	360s
 @binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:1408:4:Multivariate_taylor.m_taylor_error_eq:0	checked	errors=1,0,0	runs/taylor-original-driver/4b1475033ed031e5fa85/	
 @binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:1655:4:Multivariate_taylor.mixed_second_partials:0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Failure("unsupported HOL theorem expression: ")
@@ -293,14 +293,6 @@ selector	producer	independent_checker	run	detail
 @binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:814:4:Taylor_interval.derivative_sum_numseg:0	source_failed		runs/taylor-original-driver/4b1475033ed031e5fa85/	Failure("derivative (\\x. f x + g x) x does not match any subterm in the goal")
 @binding:Functionspaces/L2.ml:42:4:FRECHET_REAL_DERIVATIVE_UNIQUE_WITHIN_CLOSED_INTERVAL:0	check_failed		runs/functionspaces-resumed-edition-inputs/4621c9b553b9f1481d71/	header=true errors=7,0,0
 @binding:Functionspaces/L2.ml:90:4:RINPROD_ALMOST_ZERO:0	check_failed		runs/functionspaces-resumed-edition-inputs/4621c9b553b9f1481d71/	header=true errors=0,1,0
-@binding:Functionspaces/cfunspace.ml:1552:4:NEG_SELF_ADJ:0	source_failed		runs/functionspaces-recovered-wrapper-original-driver/35e3ca39eacb59868c12/	Failure("CHANGED_TAC")
-@binding:Functionspaces/cfunspace.ml:1552:4:NEG_SELF_ADJ:0	source_failed		runs/functionspaces-resumed-edition-inputs/4621c9b553b9f1481d71/	Failure("unsupported HOL theorem expression: full_inner_space_prove")
-@binding:Functionspaces/cfunspace.ml:1601:4:DEVIATION_HERM:0	source_failed		runs/functionspaces-recovered-wrapper-original-driver/35e3ca39eacb59868c12/	Failure("CHANGED_TAC")
-@binding:Functionspaces/cfunspace.ml:1601:4:DEVIATION_HERM:0	source_failed		runs/functionspaces-resumed-edition-inputs/4621c9b553b9f1481d71/	Failure("unsupported HOL theorem expression: inner_space_prove")
-@binding:Functionspaces/cfunspace.ml:1608:4:VARIANCE_REAL:0	source_failed		runs/functionspaces-recovered-wrapper-original-driver/35e3ca39eacb59868c12/	Failure("bad goal")
-@binding:Functionspaces/cfunspace.ml:1608:4:VARIANCE_REAL:0	source_failed		runs/functionspaces-resumed-edition-inputs/4621c9b553b9f1481d71/	Failure("unsupported HOL theorem expression: inner_space_prove")
-@binding:Functionspaces/cfunspace.ml:565:4:INPROD_EQUV_SYM:0	check_failed		runs/functionspaces-recovered-wrapper-original-driver/35e3ca39eacb59868c12/	header=true errors=2,0,0
-@binding:Functionspaces/cfunspace.ml:565:4:INPROD_EQUV_SYM:0	source_failed		runs/functionspaces-resumed-edition-inputs/4621c9b553b9f1481d71/	Failure("unsupported HOL theorem expression: inner_space_prove")
 @binding:Geometric_Algebra/geometricalgebra.ml:1219:4:OUTER_GEOM_MVBASIS_LASSOC:0	check_failed		runs/geometric-algebra-driver/3bc1b698e28c417bd0d0/	header=true errors=41,17,0
 @binding:Geometric_Algebra/geometricalgebra.ml:1219:4:OUTER_GEOM_MVBASIS_LASSOC:0	check_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	header=true errors=0,18,0
 @binding:Geometric_Algebra/geometricalgebra.ml:1270:4:OUTER_GEOM_MVBASIS_RASSOC:0	check_failed		runs/geometric-algebra-driver/3bc1b698e28c417bd0d0/	header=true errors=41,17,0

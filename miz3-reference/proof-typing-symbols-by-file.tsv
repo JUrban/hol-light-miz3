@@ -7422,7 +7422,7 @@ Functionspaces/L2.ml	vector_add	2
 Functionspaces/L2.ml	cfun_zero	1
 Functionspaces/L2.ml	is_inner_space	1
 Functionspaces/cfunspace.ml	x	1019
-Functionspaces/cfunspace.ml	s	630
+Functionspaces/cfunspace.ml	s	633
 Functionspaces/cfunspace.ml	op1	372
 Functionspaces/cfunspace.ml	op2	296
 Functionspaces/cfunspace.ml	f	275
@@ -7462,8 +7462,8 @@ Functionspaces/cfunspace.ml	is_linear_cop	32
 Functionspaces/cfunspace.ml	is_unbounded_linear_cop	30
 Functionspaces/cfunspace.ml	from	29
 Functionspaces/cfunspace.ml	cop_zero	28
+Functionspaces/cfunspace.ml	is	25
 Functionspaces/cfunspace.ml	cfun_lim1	24
-Functionspaces/cfunspace.ml	is	24
 Functionspaces/cfunspace.ml	op3	24
 Functionspaces/cfunspace.ml	real_of_complex	18
 Functionspaces/cfunspace.ml	spc	18

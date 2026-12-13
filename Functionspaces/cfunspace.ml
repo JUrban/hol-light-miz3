@@ -763,11 +763,9 @@ let INPROD_ZERO_EQUV = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.m
 ==> inprod y x = Cx (&0)) by MESON_TAC [EQUV_ZERO; INPROD_ZERO_EQ];
 |miz});;
 
-let INPROD_EQUV_SYM = inner_space_prove
-        (`!x y. x IN s /\ y IN s ==>  ((x equv y) inprod <=> (y equv x) inprod):`,
-        REPEAT STRIP_TAC THEN EQ_TAC THEN REWRITE_TAC[are_equv] THEN DISCH_TAC
-        THEN TARGET_REWRITE_TAC[CFUN_ARITH `! x y. x-y = --(y-x)`]INPROD_NEG
-        THEN ASM_MESON_TAC[INNER_SPACE_SUB]);;
+let INPROD_EQUV_SYM = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:565:4:INPROD_EQUV_SYM:0" {miz|!(s:(?1831305->real^2)->bool) inprod x y. (is_inner_space (s,inprod) /\ x IN s /\ y IN s
+==> ((x equv y) inprod <=> (y equv x) inprod)) by exec_tactic "REPEAT STRIP_TAC THEN EQ_TAC THEN REWRITE_TAC[are_equv] THEN DISCH_TAC\n        THEN TARGET_REWRITE_TAC[CFUN_ARITH `! x y. x-y = --(y-x)`]INPROD_NEG\n        THEN ASM_MESON_TAC[INNER_SPACE_SUB]";
+|miz});;
 
 
 let INPROD_EQUV_RREPLACE =      Miz3_inline.prove
@@ -4372,10 +4370,9 @@ qed
 
 add_selfadjoint_thm ANTI_COMMUTATOR_SELF_ADJ;;
 
-let NEG_SELF_ADJ = full_inner_space_prove
-  (`!op. is_linear_cop op /\ is_self_adjoint1 is op
-    ==> is_self_adjoint1 is (--op):`,
-  ONCE_REWRITE_TAC[GSYM COP_SUB_LZERO] THEN SELF_ADJOINT_TAC);;
+let NEG_SELF_ADJ = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:1552:4:NEG_SELF_ADJ:0" {miz|!(is:((?1838467->real^2)->bool)#((?1838467->real^2)->(?1838467->real^2)->real^2)) op. (is_inner_space is /\ is_linear_cop op /\ is_self_adjoint1 is op
+==> is_self_adjoint1 is (--op)) by exec_tactic "ONCE_REWRITE_TAC[GSYM COP_SUB_LZERO] THEN SELF_ADJOINT_TAC";
+|miz});;
 
 add_selfadjoint_thm NEG_SELF_ADJ;;
 
@@ -4537,18 +4534,19 @@ state IN s
 
 add_real_thms [EXPEC_HERM_REAL; REWRITE_RULE[expectation] EXPEC_HERM_REAL];;
 
-let DEVIATION_HERM = inner_space_prove
-  (`!op state. is_self_adjoint1 (s,inprod) op /\ state IN s
-    ==> is_self_adjoint1 (s,inprod) (deviation inprod state op):`,
-  REWRITE_TAC[DEVIATION_ALT] THEN SELF_ADJOINT_TAC THEN ASM_MESON_TAC[]);;
+let DEVIATION_HERM = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:1601:4:DEVIATION_HERM:0" {miz|!(s:(?1838786->real^2)->bool) inprod op state. (is_inner_space (s,inprod) /\
+is_self_adjoint1 (s,inprod) op /\
+state IN s
+==> is_self_adjoint1 (s,inprod) (deviation inprod state op)) by exec_tactic "REWRITE_TAC[DEVIATION_ALT] THEN SELF_ADJOINT_TAC THEN ASM_MESON_TAC[]";
+|miz});;
 
 add_selfadjoint_thms [DEVIATION_HERM; REWRITE_RULE[deviation] DEVIATION_HERM];;
 
-let VARIANCE_REAL = inner_space_prove
-  (`!op state.  state IN s /\ is_self_adjoint1 (s,inprod) op
-    ==> real (variance inprod state op):`,
-  REWRITE_TAC[variance] THEN REAL_TAC THEN HINT_EXISTS_TAC
-  THEN SELF_ADJOINT_TAC);;
+let VARIANCE_REAL = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:1608:4:VARIANCE_REAL:0" {miz|!(s:(?1838801->real^2)->bool) inprod op state. (is_inner_space (s,inprod) /\
+state IN s /\
+is_self_adjoint1 (s,inprod) op
+==> real (variance inprod state op)) by exec_tactic "REWRITE_TAC[variance] THEN REAL_TAC THEN HINT_EXISTS_TAC\n  THEN SELF_ADJOINT_TAC";
+|miz});;
 
 add_real_thm VARIANCE_REAL;;
 

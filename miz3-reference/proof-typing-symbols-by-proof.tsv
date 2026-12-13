@@ -37941,12 +37941,15 @@ Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:1504:4:ZERO_SEL
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:1540:4:ANTI_COMMUTATOR_SELF_ADJ:0	s	12
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:1540:4:ANTI_COMMUTATOR_SELF_ADJ:0	y	12
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:1540:4:ANTI_COMMUTATOR_SELF_ADJ:0	is	1
+Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:1552:4:NEG_SELF_ADJ:0	is	1
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:1559:4:SCALAR_II_HERM:0	s	2
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:1569:4:COMMUTATOR_ANTI_HERM:0	s	1
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:1578:4:II_COMMUTATOR_HERM:0	s	4
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:1578:4:II_COMMUTATOR_HERM:0	is	1
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:157:4:CFUN_EQ:0	f	1
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:1593:4:EXPEC_HERM_REAL:0	s	1
+Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:1601:4:DEVIATION_HERM:0	s	1
+Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:1608:4:VARIANCE_REAL:0	s	1
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:161:4:CFUN_TO_COMPLEX:0	x	13
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:161:4:CFUN_TO_COMPLEX:0	f	9
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:161:4:CFUN_TO_COMPLEX:0	g	6
@@ -38432,6 +38435,7 @@ Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:542:4:INPROD_NE
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:549:4:EQUV_ZERO:0	x	1
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:553:4:INPROD_NOT_ZERO:0	s	1
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:561:4:INPROD_ZERO_EQUV:0	s	1
+Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:565:4:INPROD_EQUV_SYM:0	s	1
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:572:4:INPROD_EQUV_RREPLACE:0	x	4
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:572:4:INPROD_EQUV_RREPLACE:0	s	1
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:585:4:INPROD_EQUV_LREPLACE:0	s	1

@@ -970,11 +970,7 @@ Geometric_Algebra/make	@binding:Geometric_Algebra/geometricalgebra.ml:52:4:G_P_Q
 100/descartes	@binding:100/descartes.ml:143:4:ARTHAN_LEMMA:0	e55a36c4df9ae13ed86c942ed7a6670f
 Functionspaces/make	@binding:Functionspaces/L2.ml:42:4:FRECHET_REAL_DERIVATIVE_UNIQUE_WITHIN_CLOSED_INTERVAL:0	49548fc118f273a240d49f2b4be8fd27
 Functionspaces/make	@binding:Functionspaces/L2.ml:90:4:RINPROD_ALMOST_ZERO:0	96f5cf8331009d2867cb4eb6cd738f5a
-Functionspaces/make	@binding:Functionspaces/cfunspace.ml:1552:4:NEG_SELF_ADJ:0	e9148bf9786f703f3309091b4e4460d0
-Functionspaces/make	@binding:Functionspaces/cfunspace.ml:1601:4:DEVIATION_HERM:0	62c53ad08fc5ba10bfb8a4175918a4ac
-Functionspaces/make	@binding:Functionspaces/cfunspace.ml:1608:4:VARIANCE_REAL:0	780c6e431a30e5467756d46688bfaa9c
 Functionspaces/make	@binding:Functionspaces/cfunspace.ml:167:14:__miz3_local_6078:0	d74f9da026eefbed8b12ffae109cd8a9
-Functionspaces/make	@binding:Functionspaces/cfunspace.ml:565:4:INPROD_EQUV_SYM:0	76fe567467fff31db4c787918897fb21
 Functionspaces/make	@binding:Functionspaces/cfunspace.ml:807:14:__miz3_local_30155:0	7d9a084bfbf18ae770cbba3257f1ab9a
 100/fourier	@binding:100/fourier.ml:899:4:WEIERSTRASS_TRIG_POLYNOMIAL:0	73dbc76c016edf09dad1d5732229bd80
 Multivariate/flyspeck	@binding:Multivariate/flyspeck.ml:1005:4:AFF_GT_3_1:0	25f4b61476bba59ebde201633a5bd2d7
