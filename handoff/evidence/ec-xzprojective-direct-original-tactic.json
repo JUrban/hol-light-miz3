@@ -1,0 +1,42 @@
+{
+  "archives": [
+    "ec-xzprojective-direct-original-tactic/archives/19cafc8c8bdfdc65c31fd1599fb5c3e6.zip"
+  ],
+  "checkpoint": "native-238.zip",
+  "file": "EC/xzprojective.ml",
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47943",
+  "original_replay": {
+    "files": {
+      "EC/xzprojective.ml": "2eee1ffaf101c3c369fe590ea1ad28247980eb9bd54174f1832a5bbf51e6e77f"
+    },
+    "loads": [
+      "EC/xzprojective.ml"
+    ],
+    "original_driver": "EC/make.ml",
+    "original_driver_prefix_bytes": 1247,
+    "original_driver_prefix_sha256": "f361575c702b70e45cedef15d1c7b6a8069e9e7eca1dc7e4bd341d61f4a1389b",
+    "original_driver_sha256": "494ac7ca9d447b2ce75a0447fe7246b9948dd4c7c7dfa0438769dbacfde6c3f6",
+    "original_prefix_sha256": "f361575c702b70e45cedef15d1c7b6a8069e9e7eca1dc7e4bd341d61f4a1389b",
+    "original_source_sha256": "cd22224268448abb7f932a8e3bf4a9c85d350f19300b5c3ab415c462122ffe95",
+    "shared_needs_in_order": [
+      "Library/pocklington.ml",
+      "Library/primitive.ml",
+      "Library/grouptheory.ml",
+      "Library/ringtheory.ml"
+    ],
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+  },
+  "selected": {
+    "@binding:EC/xzprojective.ml:65:4:MONTGOMERY_XZDIFFADD:0": {
+      "original_call_range": [
+        2986,
+        4474
+      ],
+      "original_call_sha256": "d686fb1bf82c7297e33101c8838cc5cfdcb6ce9d3e64c78bde355b6e6dc1642a",
+      "proof_sha256": "9872dea77fc2edece245f272370c4c0ad2a75950e6fc4b1cc0a525bd6dae3b4c",
+      "sequent_sha256": "c8bd90d0557b97148d1603cc4ed61d1d50762b4dda135abd976212f3f3e98b4d"
+    }
+  },
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "whole_original_sequents": 9
+}
