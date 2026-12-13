@@ -245,7 +245,7 @@ Examples/bitblast_generic.ml	43	601	33
 Examples/holby.ml	47	598	28
 Autoformalization/three_squares.ml	89	581	54
 Quaternions/qderivative.hl	6	572	18
-100/pascal.ml	44	571	22
+100/pascal.ml	45	571	22
 Tutorial/Tactics_and_tacticals.ml	9	561	12
 Logic/fole.ml	49	538	43
 Mizarlight/duality_holby.ml	17	531	29

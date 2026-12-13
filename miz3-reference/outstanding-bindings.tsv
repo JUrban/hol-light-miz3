@@ -3,7 +3,7 @@ selector	producer	independent_checker	run	detail
 @binding:100/fourier.ml:899:4:WEIERSTRASS_TRIG_POLYNOMIAL:0	timeout		runs/fourier-series-original-context/b924ba577112a5ef0a46/	240s
 @binding:100/independence.ml:392:4:COLLINEAR_KLEINIFY_MOEBIUS:0	worker_failed		runs/cauchy-descendants-original-context/a6218768371f04c7beca/	worker received OCaml signal -10
 @binding:100/pascal.ml:317:4:HOMOGENEOUS_CONIC_BRACKET:0	timeout		runs/cross-archives/c076288c82f78b8db20e/	240s
-@binding:100/pascal.ml:494:4:COLLINEAR_PROJECTIVIZE:0	timeout		runs/cross-archives/c076288c82f78b8db20e/	240s
+@binding:100/pascal.ml:317:4:HOMOGENEOUS_CONIC_BRACKET:0	timeout		runs/100-pascal-original-prerequisites-retained-tactics-current-runtime/88b3c4f9dbcfc9dc70ec/	1200s
 @binding:100/platonic.ml:2175:4:ICOSAHEDRON_CONGRUENT_FACETS:0	timeout		runs/platonic-original-eager-local-proofs/cd9e807a8d1316593ce5/	420s
 @binding:100/platonic.ml:2175:4:ICOSAHEDRON_CONGRUENT_FACETS:0	timeout		runs/polyhedral-original-context/e7bcc933454599032d48/	240s
 @binding:100/platonic.ml:716:4:DODECAHEDRON_FACETS:0	worker_failed		runs/platonic-original-eager-local-proofs/cd9e807a8d1316593ce5/	worker received OCaml signal -10

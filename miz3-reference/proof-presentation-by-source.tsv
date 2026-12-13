@@ -43,7 +43,7 @@ file	proofs	with_branch_helper	with_context_helper	branch_helper_occurrences	med
 100/liouville.ml	19	18	16	279	10353	58918
 100/minkowski.ml	4	1	1	96	14159	168730
 100/morley.ml	18	3	2	133	1020	155682
-100/pascal.ml	44	8	1	78	315	265687
+100/pascal.ml	45	8	1	78	577	265687
 100/perfect.ml	16	14	13	199	3490	43009
 100/pick.ml	44	5	5	455	4748	510206
 100/piseries.ml	85	17	17	1123	3518	325872

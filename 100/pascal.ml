@@ -9022,26 +9022,53 @@ let affine_conic = new_definition
 (* Relationships between affine and projective notions.                      *)
 (* ------------------------------------------------------------------------- *)
 
-let COLLINEAR_PROJECTIVIZE = prove
+let COLLINEAR_PROJECTIVIZE = Miz3_inline.prove
  (`!a b c. collinear{a,b,c} <=>
            COLLINEAR{projectivize a,projectivize b,projectivize c}`,
-  REPEAT GEN_TAC THEN ONCE_REWRITE_TAC[COLLINEAR_3] THEN
-  REWRITE_TAC[GSYM DOT_CAUCHY_SCHWARZ_EQUAL] THEN
-  REWRITE_TAC[COLLINEAR_BRACKET; projectivize; o_THM; bracket] THEN
-  MATCH_MP_TAC EQ_TRANS THEN
-  EXISTS_TAC `det(vector[homogenize a; homogenize b; homogenize c]) = &0` THEN
-  CONJ_TAC THENL
-   [REWRITE_TAC[homogenize; DOT_2; VECTOR_SUB_COMPONENT; DET_3; VECTOR_3] THEN
-    CONV_TAC REAL_RING;
-    MAP_EVERY (MP_TAC o C SPEC PARALLEL_PROJP_HOMOP)
-     [`homogenize a`; `homogenize b`; `homogenize c`] THEN
-    MAP_EVERY (MP_TAC o C SPEC HOMOGENIZE_NONZERO)
-     [`a:real^2`; `b:real^2`; `c:real^2`] THEN
-    MAP_EVERY (MP_TAC o CONJUNCT1 o C SPEC homop)
-     [`projp(homogenize a)`; `projp(homogenize b)`; `projp(homogenize c)`] THEN
-    REWRITE_TAC[parallel; cross; CART_EQ; DIMINDEX_3; FORALL_3; VECTOR_3;
-                DET_3; VEC_COMPONENT] THEN
-    CONV_TAC REAL_RING]);;
+  ("@binding:100/pascal.ml:494:4:COLLINEAR_PROJECTIVIZE:0", {miz|forall a b c.
+    collinear {a, b, c} <=>
+    COLLINEAR {projectivize a, projectivize b, projectivize c} by thenl_
+  (then_
+     (then_
+        (then_
+           (then_
+              (then_
+                 (then_ (REPEAT GEN_TAC) (ONCE_REWRITE_TAC [COLLINEAR_3]))
+                 (REWRITE_TAC [GSYM DOT_CAUCHY_SCHWARZ_EQUAL]))
+              (REWRITE_TAC [COLLINEAR_BRACKET; projectivize; o_THM; bracket]))
+           (MATCH_MP_TAC EQ_TRANS))
+        (EXISTS_TAC
+           `det(vector[homogenize a; homogenize b; homogenize c]) = &0`))
+     CONJ_TAC)
+  [then_
+     (REWRITE_TAC [homogenize; DOT_2; VECTOR_SUB_COMPONENT; DET_3; VECTOR_3])
+     (CONV_TAC REAL_RING);
+  then_
+    (then_
+       (then_
+          (then_
+             (MAP_EVERY ((o) MP_TAC (C SPEC PARALLEL_PROJP_HOMOP))
+                [`homogenize a`;
+                `homogenize b`;
+                `homogenize c`])
+             (MAP_EVERY ((o) MP_TAC (C SPEC HOMOGENIZE_NONZERO))
+                [`a:real^2`;
+                `b:real^2`;
+                `c:real^2`]))
+          (MAP_EVERY ((o) ((o) MP_TAC CONJUNCT1) (C SPEC homop))
+             [`projp(homogenize a)`;
+             `projp(homogenize b)`;
+             `projp(homogenize c)`]))
+       (REWRITE_TAC
+          [parallel;
+          cross;
+          CART_EQ;
+          DIMINDEX_3;
+          FORALL_3;
+          VECTOR_3;
+          DET_3;
+          VEC_COMPONENT])) (CONV_TAC REAL_RING)];
+|miz}));;
 
 let AFFINE_PROJECTIVE_CONIC = Miz3_inline.prove
  (`!con. affine_conic con <=> ?con'. projective_conic con' /\
