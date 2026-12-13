@@ -36523,12 +36523,14 @@ Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:250:4:A
 Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:251:4:Arith_num.SYM_ZERO_EQ_ZERO:0	0	0
 Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:252:4:Arith_num.SYM_NUM_THM:0	0	0
 Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:312:4:Arith_num.SUC_NUM:0	0	0
+Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:316:4:Arith_num.SUC_0:0	0	0
 Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:365:4:Arith_num.EQ_0_NUM:0	0	0
 Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:368:4:Arith_num.EQ_B0_0:0	0	0
 Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:371:4:Arith_num.EQ_0_0:0	0	0
 Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:373:4:Arith_num.eq_0_lemma:0	0	0
 Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:409:4:Arith_num.PRE_NUM:0	0	0
 Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:413:4:Arith_num.PRE_0:0	0	0
+Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:416:4:Arith_num.PRE_B1_0:0	0	0
 Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:420:4:Arith_num.PRE_B0_n0:0	0	0
 Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:431:4:Arith_num.PRE_lemma:0	0	0
 Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:497:4:Arith_num.GT0_NUM:0	0	0

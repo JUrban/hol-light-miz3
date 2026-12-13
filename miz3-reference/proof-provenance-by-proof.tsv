@@ -9539,12 +9539,14 @@ Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:250:4:A
 Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:251:4:Arith_num.SYM_ZERO_EQ_ZERO:0	b37d59ad7f612275b1e8f6e74e25f020c38c69f9c5fe5d319b5012baf1f0dd6a	exporter_recorded	0	runs/formal-numeral-arithmetic-original-driver/efe4ef3b8048ddcf36b0/proofs/59a343d12eccfd3005392485c5c4125e.exported.tsv
 Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:252:4:Arith_num.SYM_NUM_THM:0	f656d02df08b5c235aae3e70daa8fafff2dc7b09bd0a673d327d2060c8b66312	unknown	0	
 Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:312:4:Arith_num.SUC_NUM:0	9bb30b25a4417191bfc1d7412cbf0a780b2a9b2a4a438469b1d9ca06944d5903	unknown	0	
+Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:316:4:Arith_num.SUC_0:0	97242c60c16b43f6312d817ff68babc358750f8c37ab4c6a6e86cbd45d51709f	exporter_recorded	0	runs/formal-numeral-arithmetic-raw-numeric-reduced/323837d7dde05626e9eb/proofs/ade5aa46b83c99d51de79cb4e3be964f.exported.tsv
 Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:365:4:Arith_num.EQ_0_NUM:0	f7aa490e9fe6741b53d0fe73fef7bbabc695918fc905a0fbaaa35d150b34f12f	unknown	0	
 Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:368:4:Arith_num.EQ_B0_0:0	6feaa1c458f7549eb9a8936fc06ca94cbf7566e1cff3b8a2496beb898b220f4c	unknown	0	
 Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:371:4:Arith_num.EQ_0_0:0	13efcf166a86bfdcb99c7eb2d53772fb6db73a090118e7afc7bae9f155603e7b	unknown	0	
 Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:373:4:Arith_num.eq_0_lemma:0	d1bfa81e48f6cfdb2d5e743930b5c29aa7e3bce60925f438a115c78785b00eac	unknown	0	
 Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:409:4:Arith_num.PRE_NUM:0	76bf6634237d59e27b72c8297e16c663b0b7fc5c2d378c415fc07fc01e34547c	unknown	0	
 Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:413:4:Arith_num.PRE_0:0	c0e67093676e35615542123504d7886a109830664a9ea33ac7fd4d8c3048173c	unknown	0	
+Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:416:4:Arith_num.PRE_B1_0:0	08933af6212e8b783b46fe2d92960f43b6a8984b4aa6c8a3f2403b77a063771f	exporter_recorded	0	runs/formal-numeral-arithmetic-raw-numeric-reduced/323837d7dde05626e9eb/proofs/762a0605ca3078de1516f5038cddfaa6.exported.tsv
 Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:420:4:Arith_num.PRE_B0_n0:0	a81b396a51d1791a784b4d3c37dc8ef7c10d9eb386726eaf4d8e4945117a6107	unknown	0	
 Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:431:4:Arith_num.PRE_lemma:0	27c8c1737e34c3da1b72ea91371138937ae6450fbf0ebfefd73bc548b99449f2	unknown	0	
 Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:497:4:Arith_num.GT0_NUM:0	feefdb843978f0e37bc285a7fc19fa337be5d7c50c9d001134c42151f51d539d	unknown	0	

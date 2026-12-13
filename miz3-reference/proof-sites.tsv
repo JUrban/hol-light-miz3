@@ -8787,7 +8787,7 @@ Formal_ineqs/arith/arith_num.hl	5552	5683	def_thm	original call retained		37ed6c
 Formal_ineqs/arith/arith_num.hl	5748	5872	B0_0	checked call	@binding:Formal_ineqs/arith/arith_num.hl:161:4:Arith_num.B0_0:0	a1f15b2f5c519ed99a00514db047ee9bfcf41e727079ba21c03fc7df9fcdb05a
 Formal_ineqs/arith/arith_num.hl	5894	6065	B0_EXPLICIT	checked call	@binding:Formal_ineqs/arith/arith_num.hl:164:4:Arith_num.B0_EXPLICIT:0	49bb6eacfb213ce20e97e8e57d3c2de825b051c25b5abfe10cf924be2a0ec927
 Formal_ineqs/arith/arith_num.hl	10638	10833	SUC_NUM	checked call	@binding:Formal_ineqs/arith/arith_num.hl:312:4:Arith_num.SUC_NUM:0	4be8de83ca19c07f8c37b0432583be4956d1ca2f29a91383a5104e6f1ca7e696
-Formal_ineqs/arith/arith_num.hl	10849	10996	SUC_0	original call retained		4afb6053547739a5910242ad1f0569989598271bf5450cf8c5869015711b10f7
+Formal_ineqs/arith/arith_num.hl	10849	10996	SUC_0	checked call	@binding:Formal_ineqs/arith/arith_num.hl:316:4:Arith_num.SUC_0:0	4afb6053547739a5910242ad1f0569989598271bf5450cf8c5869015711b10f7
 Formal_ineqs/arith/arith_num.hl	11376	11405	suc_th	original call retained		a02b6a7cec4d4023b5fe53671e79d15375307d076b72dbd9f84594b818d68eda
 Formal_ineqs/arith/arith_num.hl	12538	12644	EQ_0_NUM	checked call	@binding:Formal_ineqs/arith/arith_num.hl:365:4:Arith_num.EQ_0_NUM:0	663f49b6ceb2afb114718b5a255e1dbf45ac23841d170f45959a7a8f932f7171
 Formal_ineqs/arith/arith_num.hl	12662	12821	EQ_B0_0	checked call	@binding:Formal_ineqs/arith/arith_num.hl:368:4:Arith_num.EQ_B0_0:0	e65163504ada34481a40570fb2ef1ee26c3b177a1f2bde4317b18efe092e3d4a
@@ -8795,7 +8795,7 @@ Formal_ineqs/arith/arith_num.hl	12838	12883	EQ_0_0	checked call	@binding:Formal_
 Formal_ineqs/arith/arith_num.hl	13080	13151	eq_0_i	original call retained		511f3fc709d4f12048d1b7dd4fa7cd5b7bae51fccd4dc8e3921a705a0b7ccf0c
 Formal_ineqs/arith/arith_num.hl	13969	14164	PRE_NUM	checked call	@binding:Formal_ineqs/arith/arith_num.hl:409:4:Arith_num.PRE_NUM:0	effbe945b8f34d35dbe78789cc7e8edc72758ae15e14faa432f5988e4537121e
 Formal_ineqs/arith/arith_num.hl	14180	14254	PRE_0	checked call	@binding:Formal_ineqs/arith/arith_num.hl:413:4:Arith_num.PRE_0:0	f5ad30aed8f740e5aa1ad8ec54776de69b4a64131d7d8d4081e77ad1c22f6a0b
-Formal_ineqs/arith/arith_num.hl	14273	14426	PRE_B1_0	original call retained		989c6f28b7a6106dc5c2441fe644d4f4f4a56fb71ecd0e23f7167f579f7f481b
+Formal_ineqs/arith/arith_num.hl	14273	14426	PRE_B1_0	checked call	@binding:Formal_ineqs/arith/arith_num.hl:416:4:Arith_num.PRE_B1_0:0	989c6f28b7a6106dc5c2441fe644d4f4f4a56fb71ecd0e23f7167f579f7f481b
 Formal_ineqs/arith/arith_num.hl	17134	17179	gt0_0	checked call	@binding:Formal_ineqs/arith/arith_num.hl:499:4:Arith_num.gt0_0:0	44a96db1586c996929355ce22aed2fa4e0a1b7f8d3e5f70f61b5954eba610f28
 Formal_ineqs/arith/arith_num.hl	18477	19400	gen_bi_eq_bj/aux_th	checked call	@binding:Formal_ineqs/arith/arith_num.hl:541:15:Arith_num.__miz3_local_18477:0	5a896304a2f2a35b4b851b44467f97f9c1ff35fafde164dd0830846cd9642c1d
 Formal_ineqs/arith/arith_num.hl	19603	19707	gen_bi_eq_bj	original call retained		89246c83c777de944ff3bfa5f6d29648519f5aaba62f3cce61a3ef38671d821e

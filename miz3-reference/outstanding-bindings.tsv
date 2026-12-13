@@ -91,12 +91,8 @@ selector	producer	independent_checker	run	detail
 @binding:Examples/borsuk.ml:12:4:THEOREM_1:0	timeout		runs/geometry-moretop/214ba6fc6e5fba0b1e48/	240s
 @binding:Examples/division_algebras.ml:327:4:ALTERNATIVE_DIVISION_ALGEBRA_IS_QUADRATIC:0	timeout		runs/geometry-moretop/03d04b61691c3f11785e/	240s
 @binding:Examples/sylvester_gallai.ml:11:4:SYLVESTER_GALLAI_LEMMA:0	timeout		runs/repair-wave-215-geometry-entries/ed55c94c5132f16e4dd4/	600s
-@binding:Formal_ineqs/arith/arith_num.hl:316:4:Arith_num.SUC_0:0	source_failed		runs/formal-numeral-arithmetic-original-driver/efe4ef3b8048ddcf36b0/	Unbound value MUL_n_0 Hint: Did you mean MULT_0?
-@binding:Formal_ineqs/arith/arith_num.hl:316:4:Arith_num.SUC_0:0	source_failed		runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	Unbound value MUL_n_0 Hint: Did you mean MULT_0?
 @binding:Formal_ineqs/arith/arith_num.hl:335:4:Arith_num.SUC_MAX:0	source_failed		runs/formal-numeral-arithmetic-original-driver/efe4ef3b8048ddcf36b0/	Unbound value th_suc_array
 @binding:Formal_ineqs/arith/arith_num.hl:335:4:Arith_num.SUC_MAX:0	source_failed		runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	Unbound value th_suc_array
-@binding:Formal_ineqs/arith/arith_num.hl:416:4:Arith_num.PRE_B1_0:0	source_failed		runs/formal-numeral-arithmetic-original-driver/efe4ef3b8048ddcf36b0/	Unbound value MUL_n_0 Hint: Did you mean MULT_0?
-@binding:Formal_ineqs/arith/arith_num.hl:416:4:Arith_num.PRE_B1_0:0	source_failed		runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	Unbound value MUL_n_0 Hint: Did you mean MULT_0?
 @binding:Formal_ineqs/arith/arith_num.hl:426:4:Arith_num.PRE_B0_n1:0	source_failed		runs/formal-numeral-arithmetic-original-driver/efe4ef3b8048ddcf36b0/	Unbound value b0_const Hint: Did you mean f_const, is_const, mk_const or t_const?
 @binding:Formal_ineqs/arith/arith_num.hl:426:4:Arith_num.PRE_B0_n1:0	source_failed		runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	Unbound value b0_const Hint: Did you mean f_const, is_const, mk_const or t_const?
 @binding:Formal_ineqs/arith/arith_num.hl:454:4:Arith_num.b1_pre_thm:0	source_failed		runs/formal-numeral-arithmetic-original-driver/efe4ef3b8048ddcf36b0/	Unbound value th_pre_array

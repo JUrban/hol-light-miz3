@@ -1089,9 +1089,7 @@ Library/apery	@binding:Examples/apery.ml:2111:4:bdry_cert_eq:0	e4c4ea0313b9a5ed8
 Library/apery	@binding:Examples/apery.ml:2146:4:BDRY_CONNECT:0	054defc2fb6fc531991c1673cf259b4c
 Library/apery	@binding:Examples/apery.ml:2181:4:BOUNDARY:0	ac8578af184e2d0965eac3de301d9c25
 Library/apery	@binding:Examples/apery.ml:2226:4:PFLAT_WW:0	2a84dab45668bad4c676d51a17029023
-Formal_ineqs/make-ineqs	@binding:Formal_ineqs/arith/arith_num.hl:316:4:Arith_num.SUC_0:0	d53f24976076bd5b1428ecc64d1d42fe
 Formal_ineqs/make-ineqs	@binding:Formal_ineqs/arith/arith_num.hl:335:4:Arith_num.SUC_MAX:0	2368d7d7c6455e1b5160a90c77d49bf5
-Formal_ineqs/make-ineqs	@binding:Formal_ineqs/arith/arith_num.hl:416:4:Arith_num.PRE_B1_0:0	74b423fc2e94147e439e41af79b54845
 Formal_ineqs/make-ineqs	@binding:Formal_ineqs/arith/arith_num.hl:426:4:Arith_num.PRE_B0_n1:0	1dc6c8905d3e2b7ba148dad7ddf56b08
 Formal_ineqs/make-ineqs	@binding:Formal_ineqs/arith/arith_num.hl:454:4:Arith_num.b1_pre_thm:0	cc59b0f993d5e143e6f1aacaf3b90787
 Formal_ineqs/make-ineqs	@binding:Formal_ineqs/arith/float_pow.hl:126:4:Float_pow.float_pow0_lo:0	c5fbab379809bebb0c0a40f56a80d816
@@ -1218,9 +1216,7 @@ source/Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:67
 source/Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:683:4:partition_DEF:0	a1bf58c952f00952c08cc80608a49f67
 source/Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:7:4:min_num:0	d6ea3d6efb730159cb8ac4ce16fd2e51
 source/Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:805:4:COUNTABLE_UNIONS:0	d0517d9fbdcb96d9b9d7ae6e66f451a3
-source/Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:316:4:Arith_num.SUC_0:0	d53f24976076bd5b1428ecc64d1d42fe
 source/Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:335:4:Arith_num.SUC_MAX:0	2368d7d7c6455e1b5160a90c77d49bf5
-source/Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:416:4:Arith_num.PRE_B1_0:0	74b423fc2e94147e439e41af79b54845
 source/Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:426:4:Arith_num.PRE_B0_n1:0	1dc6c8905d3e2b7ba148dad7ddf56b08
 source/Formal_ineqs/arith/arith_num.hl	@binding:Formal_ineqs/arith/arith_num.hl:454:4:Arith_num.b1_pre_thm:0	cc59b0f993d5e143e6f1aacaf3b90787
 source/Formal_ineqs/lib/ssrbool.hl	@binding:Formal_ineqs/lib/ssrbool.hl:207:4:Ssrbool.isSome:0	bbbced9ec70a090ba93057fda26858c0

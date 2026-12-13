@@ -204,7 +204,7 @@ Examples/zolotarev.ml	13	0	0	0	0	0	13	0
 Formal_ineqs/arith/arith_cache.hl	0	0	0	0	0	0	0	0
 Formal_ineqs/arith/arith_float.hl	184	0	161	0	0	0	23	0
 Formal_ineqs/arith/arith_nat.hl	0	0	0	0	0	0	0	0
-Formal_ineqs/arith/arith_num.hl	66	6	0	0	0	0	60	0
+Formal_ineqs/arith/arith_num.hl	68	8	0	0	0	0	60	0
 Formal_ineqs/arith/eval_interval.hl	0	0	0	0	0	0	0	0
 Formal_ineqs/arith/float_pow.hl	20	4	0	0	0	0	16	0
 Formal_ineqs/arith/float_theory.hl	14	0	0	0	0	0	14	0
