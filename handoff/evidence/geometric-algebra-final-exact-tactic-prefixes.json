@@ -1,0 +1,62 @@
+{
+  "checkpoint": "native-215.zip",
+  "prior_source_edition": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47881",
+  "proofs": {
+    "@binding:Geometric_Algebra/geometricalgebra.ml:1219:4:OUTER_GEOM_MVBASIS_LASSOC:0": {
+      "archive": "geometric-algebra-final-exact-tactic-prefixes/archives/308eea841fcea22325eac7ae92633b80.zip",
+      "existing_local_placement": {
+        "original": [
+          64565,
+          64795
+        ],
+        "proof_sha256": "e56f499a30a67c0718725208abcf2dfc03722ec6f43076b0c8ae8537249581a9",
+        "selector": "@binding:Geometric_Algebra/geometricalgebra.ml:1230:13:__miz3_local_64564:0"
+      },
+      "original_expression_sha256": "5528821293b098cad4f892fa704c87cebb87b9ac25d0c16dc43bb73dc602bf44",
+      "original_sequent_sha256": "164e7dbd27d87cb4d1316f379575b618052031db10f29f83e956aa9b1f943316",
+      "proof_sha256": "43450999116ee45ed326e364b8c98a8a35430711447d8b4e216d3066e7f46ff6",
+      "source_range": [
+        64008,
+        66556
+      ]
+    },
+    "@binding:Geometric_Algebra/geometricalgebra.ml:1270:4:OUTER_GEOM_MVBASIS_RASSOC:0": {
+      "archive": "geometric-algebra-final-exact-tactic-prefixes/archives/4064b2be712287f00fde740ba1b5e082.zip",
+      "existing_local_placement": {
+        "original": [
+          67149,
+          67379
+        ],
+        "proof_sha256": "72747f0ec6a43fe5389b1e2ac98aca0a2b6e019021cc43097540773d55427ea5",
+        "selector": "@binding:Geometric_Algebra/geometricalgebra.ml:1281:13:__miz3_local_67148:0"
+      },
+      "original_expression_sha256": "34696a033bc5be7404f74b8f1e8d4c0601eda48c83e50684fdc72fb5afe9dc4d",
+      "original_sequent_sha256": "f3196d428f11852e627b73de01ca501c9f3a5912836289874a362440f970b209",
+      "proof_sha256": "3f90eda490dc8d3ec3bcac13f917dbef339c0ab9b50a6d735af089d18547f171",
+      "source_range": [
+        66592,
+        69140
+      ]
+    },
+    "@binding:Geometric_Algebra/geometricalgebra.ml:52:4:G_P_Q_R_WITH_G_N:0": {
+      "archive": "geometric-algebra-final-exact-tactic-prefixes/archives/8f812c6db20f7d4327f1c06c90c26f77.zip",
+      "existing_local_placement": {
+        "original": [
+          3289,
+          4759
+        ],
+        "proof_sha256": "0a6e71ae13624dee317b6b1a18ef26dc788ae95949816dff5e045f06e8938c47",
+        "selector": "@binding:Geometric_Algebra/geometricalgebra.ml:64:14:__miz3_local_3289:0"
+      },
+      "original_expression_sha256": "eaa7732c8796078dc51b1dfc4246f093af4b35adc989af09c400803ffd414cc0",
+      "original_sequent_sha256": "21bb57443b21e9a28925981e832367f2927a3494a839da2fc845d856f64fa7f3",
+      "proof_sha256": "0bc11a10684dc9f88098e005063de187c7a713f163bdf99f7ae97da333bf0e56",
+      "source_range": [
+        2590,
+        6378
+      ]
+    }
+  },
+  "source": "Geometric_Algebra/geometricalgebra.ml",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

@@ -164,6 +164,8 @@ The original Formal Inequalities driver matched all 74 Taylor arithmetic sequent
 
 A qualified conversion and a composed reflexivity rule both passed independent checking in Taylor arithmetic. The original driver matched all 76 rewritten sequents. [Replay evidence](evidence/formal-taylor-arithmetic-final-qualified-rules.json)
 
+Three additional Geometric Algebra proofs passed exact independent checks at their original source prefixes. Each original range contains a checked local proof placement. The archive records the nested ranges for a combined rewrite. [Replay evidence](evidence/geometric-algebra-final-exact-tactic-prefixes.json)
+
 ## Readability and the reported examples
 
 Six automatic Metric proof reprints reduced explicit type annotations from 56,829 to 399. All six passed independent checking. The complete original loader matched 2,464 rewritten sequents. [Replay evidence](evidence/metric-ranked-archived-compaction.json)
