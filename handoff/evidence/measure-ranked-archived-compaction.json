@@ -1,0 +1,72 @@
+{
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47668-measure-ranked-archived-compaction",
+  "checkpoint": "native-200.zip",
+  "original_contexts": {
+    "Multivariate/measure.ml": {
+      "original_replay": {
+        "files": {
+          "Multivariate/measure.ml": "84e058f22768246351c1fee764158db63d39bb6290fb71567ec34a7c24ecf5f3"
+        },
+        "loads": [
+          "Multivariate/measure.ml"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+        "original_source_sha256": "e65274cbbcb21ee112e1eef0233ac7a3c256239871be7e5b2759abd9eeac6383",
+        "shared_needs_in_order": [
+          "Library/card.ml",
+          "Library/permutations.ml",
+          "Multivariate/integration.ml",
+          "Multivariate/determinants.ml"
+        ]
+      },
+      "comparison": [
+        {
+          "selector": "@binding:Multivariate/measure.ml:2866:4:COVERING_LEMMA:0",
+          "status": "checked",
+          "before": 24204,
+          "after": 1879,
+          "old_bytes": 936237,
+          "new_bytes": 221258,
+          "previous_sha256": "73e664b47047677cd92d17381960d8d1e305c38460816b40b0efd82af4e21369",
+          "proof_sha256": "078a663dcf1e5d1d362f6d4d0265f3717e5ba5d1c5b256e0f03286c79e8eb82b",
+          "original_sequent_sha256": "d4312b5303a658ac64ef7bcd1910a9a77f24386e4c7376b1140cd834cb75b0c0"
+        },
+        {
+          "selector": "@binding:Multivariate/measure.ml:20612:4:SUBINTERVAL_MEAN_VALUE_THEOREM:0",
+          "status": "checked",
+          "before": 16157,
+          "after": 455,
+          "old_bytes": 727087,
+          "new_bytes": 128595,
+          "previous_sha256": "2ac65651765aeb93618934654db9dfe15a0c5a69eee22ed147a766619d0d2b09",
+          "proof_sha256": "6e5835af0ca4e5235ee584dc10924b53f450be1c6dbbf72f867a66f5382e1d33",
+          "original_sequent_sha256": "5968fdf79cee0efd5f3278fed09d1e13cf7626075d2e0d527bf8e62cffb51637"
+        },
+        {
+          "selector": "@binding:Multivariate/measure.ml:6405:4:INTEGRABLE_CCONTINUOUS_EXPLICIT_SYMMETRIC:0",
+          "status": "checked",
+          "before": 11813,
+          "after": 75,
+          "old_bytes": 944540,
+          "new_bytes": 172561,
+          "previous_sha256": "8eda8f0828371e057bc091112adc467d9a8454b9237934827cceb3e4ffccd15c",
+          "proof_sha256": "d0b71856d6062f163e1a32021e5c923673a6bea5c26b536c8753787ad946cc50",
+          "original_sequent_sha256": "a2ab5ae4bd517a08b03797b9778188118e95d2b70265ad5a6697c25c6e1ff37d"
+        },
+        {
+          "selector": "@binding:Multivariate/measure.ml:20116:4:CONTINUOUS_ON_ABSOLUTELY_INTEGRABLE_TRANSLATION_NORM:0",
+          "status": "checked",
+          "before": 9496,
+          "after": 17,
+          "old_bytes": 559278,
+          "new_bytes": 119039,
+          "previous_sha256": "c3f3c93d1271576905dd523f789c72cf3a7390eff9243c36ea79717c2b284a91",
+          "proof_sha256": "bcff1353cd3c115b40e731975fdab36e66b43be37d2ce060fff197eee52f1588",
+          "original_sequent_sha256": "a6ab703af2d3e43b03f486bbc699a130ffe3194f1cdba199dd95897ce5b2f119"
+        }
+      ],
+      "matched": 767,
+      "archive": "multivariate-measure-ranked-archived-compaction/archives/independently-checked-archived-reprints.zip"
+    }
+  }
+}
