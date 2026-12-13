@@ -54,10 +54,15 @@ module Miz3_hol_history = struct
     try
       let head,_=strip_comb(lhs(snd(strip_forall(concl theorem)))) in
       let name=fst(dest_const head) in
-      let original=Miz3_import_facts.definition name in
+      let original,lookup,args =
+        try Miz3_import_facts.definition name,"definition",[str name]
+        with Failure _ ->
+          let digest=Digest.to_hex (Digest.string (Miz3_source_inventory.sequent theorem)) in
+          Miz3_import_facts.definition_with_digest name digest,"definition_with_digest",
+          [str name;str digest] in
       if not(equals_thm original theorem) then primitive_definition theorem else
-      let lookup=Longident.Ldot(Longident.Lident "Miz3_import_facts","definition") in
-      Some(call (Ast_helper.Exp.ident(Location.mknoloc lookup)) [str name])
+      let lookup=Longident.Ldot(Longident.Lident "Miz3_import_facts",lookup) in
+      Some(call (Ast_helper.Exp.ident(Location.mknoloc lookup)) args)
     with Failure _ -> primitive_definition theorem
 
   let prepare h entry filename b =

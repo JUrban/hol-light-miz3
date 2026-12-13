@@ -9,6 +9,7 @@ needs "miz3/miz3_of_hol_input.ml";;
 needs "miz3/miz3_source_spans.ml";;
 needs "miz3/miz3_hol_recheck.ml";;
 needs "miz3/miz3_binding_log.ml";;
+needs "miz3/miz3_hol_history.ml";;
 
 let miz3_numeric_ring_source = NUM_RING `!n:num. (n+1) EXP 2 = n EXP 2 + 2*n + 1`;;
 let miz3_prove_numeral_reflexivity n = REFL (mk_small_numeral n);;
@@ -1015,4 +1016,18 @@ qed by REWRITE_TAC [SUBSET; IN_INTERS], sufficient;|} in
   let body = string_of_miz3_theorem (step_of_prooftree "" 1 [] tree) in
   if contains body "unused_source_search" then failwith "reproved a visible alpha-equivalent assumption";
   exact "visible quantified assumption" (prove(renamed,DISCH_THEN ACCEPT_TAC)) (thm_of_string body);
+  let name="review_definition_matching" in
+  let original=define `review_definition_matching = T` in
+  let prior= !the_definitions in
+  Fun.protect ~finally:(fun () -> the_definitions:=prior) (fun () ->
+    let competing=TRANS original (SYM (TAUT `(T /\ T) = T`)) in
+    the_definitions := competing :: prior;
+    let ambiguous=try ignore(Miz3_import_facts.definition name); false with Failure _ -> true in
+    if not ambiguous then failwith "unqualified ambiguous definition";
+    match Miz3_hol_history.original_definition original with
+    | Some reference ->
+        let text=Miz3_hol_input.text reference in
+        if not(contains text "definition_with_digest") then failwith "missing exact definition lookup";
+        exact "definition with a competing equation" original (exec_thm text)
+    | None -> failwith "lost the original definition among competing equations");
   print_endline "Miz3 HOL import regression passed";;

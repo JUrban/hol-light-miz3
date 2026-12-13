@@ -11,6 +11,8 @@ if miz3_holby_available () then
     type_invention_error := false;
     needs "Examples/holby.ml");;
 
+needs "miz3/miz3_source_inventory.ml";;
+
 let horizon = ref 1;;
 let timeout = ref 1;;
 let renumber_labels = ref true;;
@@ -2272,6 +2274,7 @@ let miz3_native_thm_of_string = thm o parse_proof;;
    the source. Keep these citations separate from OCaml toplevel names. *)
 module Miz3_import_facts : sig
   val definition : string -> thm
+  val definition_with_digest : string -> string -> thm
   val basic_definition : string -> thm
   val get : string -> thm
   val register : string -> thm -> unit
@@ -2284,14 +2287,22 @@ end = struct
     Fun.protect ~finally:(fun () -> facts := old) f
   let basic_definition name =
     List.find (fun th -> fst(dest_const(lhs(concl th)))=name) (definitions ())
-  let definition name =
+  let definitions_named name =
     let matches th =
       try let head=fst(strip_comb(lhs(snd(strip_forall(concl th))))) in
           hyp th=[] && fst(dest_const head)=name
       with Failure _ -> false in
-    match List.filter matches !the_definitions with
+    List.filter matches !the_definitions
+  let definition name =
+    match definitions_named name with
     | [th] -> th
     | _ -> failwith ("Missing or ambiguous HOL definition for " ^ name)
+  let definition_with_digest name digest =
+    let matches th =
+      Digest.to_hex (Digest.string (Miz3_source_inventory.sequent th)) = digest in
+    match List.filter matches (definitions_named name) with
+    | th::rest when List.for_all (fun other -> aconv (concl th) (concl other)) rest -> th
+    | _ -> failwith ("Missing or ambiguous original HOL definition for " ^ name)
   let get id = match Hashtbl.find_opt !facts id with
     | Some th -> th | None -> failwith ("Missing Miz3 proof dependency " ^ id)
   let register id th = match Hashtbl.find_opt !facts id with
