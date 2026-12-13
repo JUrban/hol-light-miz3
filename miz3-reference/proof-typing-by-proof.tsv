@@ -1,11 +1,8 @@
 file	selector	typed_symbols	distinct_symbols
-Multivariate/measure.ml	@binding:Multivariate/measure.ml:2866:4:COVERING_LEMMA:0	24204	80
 Autoformalization/fifteen_theorem.ml	@binding:Autoformalization/fifteen_theorem.ml:3289:4:IQ_111_CORNER_CASES:0	21553	9
 100/polyhedron.ml	@binding:100/polyhedron.ml:876:4:EULER_POLYHEDRAL_CONE:0	16236	88
-Multivariate/measure.ml	@binding:Multivariate/measure.ml:20612:4:SUBINTERVAL_MEAN_VALUE_THEOREM:0	16157	66
 IEEE/float_thms.hl	@binding:IEEE/float_thms.hl:1725:4:FLOAT_RD_NEAREST_CLOSEST:0	13307	40
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:34229:4:LOCALLY_FCCOVERABLE_SPACE_CHAIN:0	12804	67
-Multivariate/measure.ml	@binding:Multivariate/measure.ml:6405:4:INTEGRABLE_CCONTINUOUS_EXPLICIT_SYMMETRIC:0	11813	75
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:23498:4:ABSOLUTELY_CONTINUOUS_ON_INTERIOR:0	11515	55
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:37632:5:METRIZABLE_SPACE_PRODUCT_TOPOLOGY:0	11072	78
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:37633:5:COMPLETELY_METRIZABLE_SPACE_PRODUCT_TOPOLOGY:0	11072	78
@@ -14,7 +11,6 @@ IEEE/float_thms.hl	@binding:IEEE/float_thms.hl:1171:4:FLOAT_RD_IS_FLOAT:0	10839	
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:11333:4:DOMINATED_CONVERGENCE:0	10783	41
 Model/semantics.ml	@binding:Model/semantics.ml:469:4:SEMANTICS_VSUBST:0	10719	62
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:5321:19:__miz3_local_249990:0	9590	57
-Multivariate/measure.ml	@binding:Multivariate/measure.ml:20116:4:CONTINUOUS_ON_ABSOLUTELY_INTEGRABLE_TRANSLATION_NORM:0	9496	43
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:25753:4:PICARD_LINDELOF_RIGHT:0	9289	70
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:22446:4:CONNECTED_JACOBIAN_GRAPH:0	9160	80
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:25210:4:ABSOLUTELY_INTEGRABLE_INCREASING_DERIVATIVE:0	9140	46
@@ -481,6 +477,7 @@ IEEE/fixed_thms.hl	@binding:IEEE/fixed_thms.hl:810:4:FIXED_GLB_LUB_BOUNDS:0	1885
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:27720:4:POLY_CLEAR_DENOMINATORS:0	1885	26
 Library/multiplicative.ml	@binding:Library/multiplicative.ml:50:4:MULTIPLICATIVE_EXPAND:0	1882	32
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:26614:4:POLY_DERIV_MUL:0	1882	18
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:2866:4:COVERING_LEMMA:0	1879	48
 100/subsequence.ml	@binding:100/subsequence.ml:56:4:ERDOS_SZEKERES:0	1870	24
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:2408:4:REVERSION_OUTERGA:0	1870	32
 Probability/clt.ml	@binding:Probability/clt.ml:8269:4:THREE_SERIES_CONDITION2:0	1870	59
@@ -1873,6 +1870,7 @@ Permutation/permuted.ml	@binding:Permutation/permuted.ml:100:4:PERMUTED_COUNT:0	
 Probability/clt.ml	@binding:Probability/clt.ml:19556:4:EXPECTATION_SUMMABLE_CHEBYSHEV:0	456	31
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:323:4:LIMPT_OF_LIMPTS:0	456	10
 Library/binomial.ml	@binding:Library/binomial.ml:28:4:BINOM_FACT:0	455	5
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:20612:4:SUBINTERVAL_MEAN_VALUE_THEOREM:0	455	10
 IEEE/float_thms.hl	@binding:IEEE/float_thms.hl:431:4:FLOAT_GREATEST_M_NEG:0	454	16
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:29092:5:LOCALLY_CONTINUOUS_ON:0	454	11
 Library/prime.ml	@binding:Library/prime.ml:1034:4:PRIME_POWER_MULT:0	453	11
@@ -4417,6 +4415,7 @@ Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/tay
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:4716:4:ALGEBRAICALLY_INDEPENDENT_TRANS:0	75	24
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:1706:4:RING_PRODUCT_0:0	75	17
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:5207:4:HAS_INTEGRAL_RESTRICT_OPEN_SUBINTERVAL:0	75	29
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:6405:4:INTEGRABLE_CCONTINUOUS_EXPLICIT_SYMMETRIC:0	75	4
 Permutation/qsort.ml	@binding:Permutation/qsort.ml:21:4:ORDERED_CONS:0	75	8
 Probability/characteristic_functions.ml	@binding:Probability/characteristic_functions.ml:15245:4:INNER_INTEGRAL_T:0	75	18
 Unity/mk_state_logic.ml	@binding:Unity/mk_state_logic.ml:941:4:ALL_AND_lemma1:0	75	6
@@ -7138,6 +7137,7 @@ Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:3067:4:ONORM_
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:352:4:ROTATION_PLANE_HORIZONTAL:0	17	3
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:7168:4:DEFORMATION_RETRACTION_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISMS:0	17	2
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:12752:4:BOREL_MEASURABLE_IMP_MEASURABLE_ON:0	17	2
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:20116:4:CONTINUOUS_ON_ABSOLUTELY_INTEGRABLE_TRANSLATION_NORM:0	17	5
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:5690:4:MEASURE_SEMICONTINUOUS_WITH_HAUSDIST_BOUND:0	17	3
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:16560:4:REGULAR_SPACE_CONTINUOUS_PROPER_MAP_IMAGE:0	17	3
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:21425:4:CONTINUOUS_MAP_UPPER_LOWER_SEMICONTINUOUS_LE_GEN:0	17	1

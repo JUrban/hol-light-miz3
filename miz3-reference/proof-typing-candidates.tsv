@@ -52,7 +52,6 @@ Library/pratt.ml	@binding:Library/pratt.ml:341:4:FERMAT_LITTLE:0	323	1011	916
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:935:4:COFACTOR_COLUMN:0	318	886	7
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:10626:4:CCOT_CONVERGES:0	311	2049	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:2401:4:HOMEOMORPHIC_SIMPLE_PATH_IMAGE_CIRCLE_EQ:0	311	1426	27
-Multivariate/measure.ml	@binding:Multivariate/measure.ml:2866:4:COVERING_LEMMA:0	309	2517	2926
 Multivariate/transcendentals.ml	@binding:Multivariate/transcendentals.ml:109:4:HAS_COMPLEX_DERIVATIVE_CEXP:0	307	1251	4
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:4916:12:__miz3_local_229849:0	307	536	1
 GL/completeness.ml	@binding:GL/completeness.ml:576:4:ITF_MAXIMAL_CONSISTENT:0	306	702	62
@@ -167,7 +166,6 @@ Unity/mk_ensures.ml	@binding:Unity/mk_ensures.ml:241:4:EXIST_TRANSITION_thm6:0	1
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:10790:4:ABSOLUTELY_INTEGRABLE_ABS:0	136	520	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:19477:4:COFACTOR_EQ_0:0	135	395	34
 RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometry/from_topology.ml:13816:4:COFACTOR_EQ_0:0	135	395	34
-Multivariate/measure.ml	@binding:Multivariate/measure.ml:20612:4:SUBINTERVAL_MEAN_VALUE_THEOREM:0	134	824	3330
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:38572:4:VZETA_SUPERLEVEL_OPEN:0	133	546	19
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:5250:4:HAS_MEASURE_IMAGE_STD_SIMPLEX:0	133	519	1
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:979:4:CFOURIER_DIRICHLET_SUM:0	133	440	50
@@ -457,6 +455,7 @@ cart.ml	@binding:cart.ml:263:4:PASTECART_COMPONENT:0	48	134	1
 100/inclusion_exclusion.ml	@binding:100/inclusion_exclusion.ml:159:4:INCLUSION_EXCLUSION_REAL_INDEXED:0	48	111	28
 Unity/mk_comp_unity.ml	@binding:Unity/mk_comp_unity.ml:285:4:COMP_UNITY_cor3:0	48	107	1
 sets.ml	@binding:sets.ml:1695:4:FINITE_TRANSITIVITY_CHAIN:0	48	82	36
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:2866:4:COVERING_LEMMA:0	47	998	954
 100/platonic.ml	@binding:100/platonic.ml:1986:4:MATRIX_BY_CRAMER_LEMMA:0	47	263	17
 Examples/apery.ml	@binding:Examples/apery.ml:383:4:ZZ_SUMS:0	47	225	5
 Arithmetic/derived.ml	@binding:Arithmetic/derived.ml:643:4:FORMSUBST_TWICE:0	47	191	1
@@ -1652,6 +1651,7 @@ Logic/skolem.ml	@binding:Logic/skolem.ml:336:4:HOLDS_SKOLEMS_INDUCTION:0	0	963
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:16792:4:HOMOTOPIC_ON_CLOPEN_UNIONS:0	0	630	
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:23678:15:__miz3_local_1190932:0	0	610	
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:54600:4:no_k33_planar_graph_data:0	0	570	
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:20612:4:SUBINTERVAL_MEAN_VALUE_THEOREM:0	0	445	
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:9918:4:BOUNDED_SETVARIATION_ABSOLUTELY_INTEGRABLE_INTERVAL:0	0	422	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:479:4:SINGLETON_RING:0	0	386	
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:1396:4:SUBSET_HALFSPACES_IMP_COLLINEAR:0	0	384	
@@ -1801,6 +1801,7 @@ Multivariate/homology.ml	@binding:Multivariate/homology.ml:5232:4:HOMOLOGY_ADDIT
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:28895:4:LEBESGUE_MEASURABLE_FUNCTION_ORDINATE_SET_LT:0	0	71	
 EC/edwards.ml	@binding:EC/edwards.ml:216:4:EDWARDS_ADD_SYM:0	0	70	
 Library/wo.ml	@binding:Library/wo.ml:698:4:WQOSET_POINTWISE:0	0	70	
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:6405:4:INTEGRABLE_CCONTINUOUS_EXPLICIT_SYMMETRIC:0	0	70	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:17:12:__miz3_local_841:0	0	69	
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:11099:4:OPEN_SEGMENT_DESCALE:0	0	69	
 Multivariate/derivatives.ml	@binding:Multivariate/derivatives.ml:4934:4:INVERSE_FUNCTION_THEOREM_AFFINE:0	0	69	
@@ -3015,6 +3016,7 @@ Multivariate/homology.ml	@binding:Multivariate/homology.ml:3341:4:HOMOTOPIC_IMP_
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:6933:4:HOMOLOGY_EXACTNESS_REDUCED_1:0	0	12	
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:24185:4:PATH_LENGTH_JOIN:0	0	12	
 Multivariate/lpspaces.ml	@binding:Multivariate/lpspaces.ml:386:4:HOELDER_INEQUALITY:0	0	12	
+Multivariate/measure.ml	@binding:Multivariate/measure.ml:20116:4:CONTINUOUS_ON_ABSOLUTELY_INTEGRABLE_TRANSLATION_NORM:0	0	12	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:3919:4:QUOTIENT_MAP_FST:0	0	12	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:3928:4:QUOTIENT_MAP_SND:0	0	12	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:9131:4:HOMEOMORPHIC_IMP_PROPER_MAP:0	0	12	
