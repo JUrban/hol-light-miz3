@@ -144,9 +144,21 @@ let K_THM = Miz3_inline.prove
   ("@binding:Functionspaces/cfunspace.ml:108:4:K_THM:0", {miz|!(x:?1827865) (y:?1827868). (K x y = x) by REWRITE_TAC [K_DEF];
 |miz}));;
 
-let fun_map_defs = CONJS [K_DEF;o_DEF;fun_map2];;
+let fun_map_defs = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:112:4:fun_map_defs:0" {miz|(!(x:A). (K:A->B->A) (x:A) = (\(y:B). (x:A))) /\
+(!(f:B->C) (g:A->B).
+     (f:B->C) o (g:A->B) = (\(x:A). (f:B->C) ((g:A->B) (x:A)))) /\
+(!(f:B->C->D) (g1:A->B) (g2:A->C).
+     (fun_map2:(B->C->D)->(A->B)->(A->C)->A->D) (f:B->C->D) (g1:A->B)
+     (g2:A->C) =
+     (\(x:A). (f:B->C->D) ((g1:A->B) (x:A)) ((g2:A->C) (x:A)))) [1] by ACCEPT_TAC (CONJS [K_DEF; o_DEF; fun_map2]);
+|miz});;
 
-let FUN_MAP_THMS = CONJS [K_THM;o_THM;FUN_MAP2_THM];;
+let FUN_MAP_THMS = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:114:4:FUN_MAP_THMS:0" {miz|(!(x :?1827865). (!(y :?1827868). K x y = x)) /\
+(!(f :B->C). (!(g :A->B). !x. (f o g) x = f (g x))) /\
+(!(f :?1827846->?1827845->?1827834).
+ (!(g1 :?1827848->?1827846).
+  !g2 x. fun_map2 f g1 g2 x = f (g1 x) (g2 x))) [1] by MIZ3_HOL_RULE (CONJS [K_THM; o_THM; FUN_MAP2_THM]);
+|miz});;
 
 
 (* --------------------------------------------------------------------------- *)
@@ -175,7 +187,13 @@ let cfun_zero = new_definition
 let cfun_cnj = new_definition
   `cfun_cnj:cfun->cfun = (o) cnj`;;
 
-let cfun_defs = CONJS [cfun_add;cfun_sub;cfun_smul;cfun_neg;cfun_cnj;cfun_zero];;
+let cfun_defs = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:143:4:cfun_defs:0" {miz|(cfun_add :(A->real^2)->(A->real^2)->A->real^2) = fun_map2 vector_add /\
+(cfun_sub :(A->real^2)->(A->real^2)->A->real^2) = fun_map2 vector_sub /\
+(!a. (cfun_smul a :(A->real^2)->A->real^2) = (o) (complex_mul a)) /\
+(cfun_neg :(A->real^2)->A->real^2) = (o) vector_neg /\
+cfun_cnj = ((o) cnj :(A->real^2)->A->real^2) /\
+cfun_zero = (K :real^2->A->real^2) (Cx (real_of_num 0)) [1] by ACCEPT_TAC (CONJS [cfun_add; cfun_sub; cfun_smul; cfun_neg; cfun_cnj; cfun_zero]);
+|miz});;
 
 make_overloadable "%" `:A->B->B`;;
 parse_as_infix("%",(25,"left"));;
@@ -194,7 +212,42 @@ let CFUN_EQ = Miz3_inline.prove
   ("@binding:Functionspaces/cfunspace.ml:157:4:CFUN_EQ:0", {miz|!(f:A->real^2) g. (f = g <=> (forall x. f x = g x)) by REWRITE_TAC [FUN_EQ_THM];
 |miz}));;
 
-let CFUN_TO_COMPLEX = CONJS [FUN_MAP_THMS;cfun_defs;CFUN_EQ];;
+let CFUN_TO_COMPLEX = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:161:4:CFUN_TO_COMPLEX:0" {miz|((!(x:?1827865) (y:?1827868).
+      (K:?1827865->?1827868->?1827865) (x:?1827865) (y:?1827868) =
+      (x:?1827865)) /\
+ (!(f:B->C) (g:A->B) (x:A).
+      ((f:B->C) o (g:A->B)) (x:A) = (f:B->C) ((g:A->B) (x:A))) /\
+ (!(f:?1827846->?1827845->?1827834) (g1:?1827848->?1827846) (g2:?1827848->?1827845) 
+      (x:?1827848).
+      (fun_map2:(?1827846->?1827845->?1827834)->(?1827848->?1827846)->(?1827848->?1827845)->?1827848->?1827834)
+      (f:?1827846->?1827845->?1827834)
+      (g1:?1827848->?1827846)
+      (g2:?1827848->?1827845)
+      (x:?1827848) =
+      (f:?1827846->?1827845->?1827834)
+      ((g1:?1827848->?1827846) (x:?1827848))
+      ((g2:?1827848->?1827845) (x:?1827848)))) /\
+((cfun_add:(A->real^2)->(A->real^2)->A->real^2) =
+ (fun_map2:(real^2->real^2->real^2)->(A->real^2)->(A->real^2)->A->real^2)
+ (vector_add:real^2->real^2->real^2) /\
+ (cfun_sub:(A->real^2)->(A->real^2)->A->real^2) =
+ (fun_map2:(real^2->real^2->real^2)->(A->real^2)->(A->real^2)->A->real^2)
+ (vector_sub:real^2->real^2->real^2) /\
+ (!(a:real^2).
+      (cfun_smul:real^2->(A->real^2)->A->real^2) (a:real^2) =
+      ((o):(real^2->real^2)->(A->real^2)->A->real^2)
+      ((complex_mul:real^2->real^2->real^2) (a:real^2))) /\
+ (cfun_neg:(A->real^2)->A->real^2) =
+ ((o):(real^2->real^2)->(A->real^2)->A->real^2)
+ (vector_neg:real^2->real^2) /\
+ (cfun_cnj:(A->real^2)->A->real^2) =
+ ((o):(real^2->real^2)->(A->real^2)->A->real^2) (cnj:real^2->real^2) /\
+ (cfun_zero:A->real^2) =
+ (K:real^2->A->real^2) ((Cx:real->real^2) ((real_of_num:num->real) 0))) /\
+(!(f:A->real^2) (g:A->real^2).
+     ((f:A->real^2) = (g:A->real^2)) =
+     (!(x:A). (f:A->real^2) (x:A) = (g:A->real^2) (x:A))) [1] by MIZ3_HOL_RULE (CONJS [FUN_MAP_THMS; cfun_defs; CFUN_EQ]);
+|miz});;
 
 
 (* General tactic *)
@@ -268,7 +321,13 @@ let CFUN_SUB_REFL = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:2
 |miz});;
 
 let CFUN_ZERO_CLAUSES =
-  CONJS [CFUN_SUB_REFL;CFUN_ADD_RID;CFUN_SMUL_LZERO;CFUN_SMUL_RZERO];;
+  (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:215:4:CFUN_ZERO_CLAUSES:0" {miz|(!(x :?1828359->real^2). cfun_sub x x = cfun_zero) /\
+(!(x :?1828316->real^2). cfun_add x cfun_zero = x) /\
+(!(x :?1828287->real^2). cfun_smul (Cx (real_of_num 0)) x = cfun_zero) /\
+(!a.
+     cfun_smul a (cfun_zero :?1828344->real^2) =
+     (cfun_zero :?1828344->real^2)) [1] by MIZ3_HOL_RULE (CONJS [CFUN_SUB_REFL; CFUN_ADD_RID; CFUN_SMUL_LZERO; CFUN_SMUL_RZERO]);
+|miz});;
 
 let CFUN_SMUL_SYM = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:218:4:CFUN_SMUL_SYM:0" {miz|!a b (x:?1828388->real^2). (a % (b % x) = b % (a % x)) by CFUN_ARITH;
 |miz});;
@@ -549,134 +608,137 @@ let FORALL_INNER_SPACE_THM = Miz3_inline.prove
 |miz}));;
 
 
-let INNER_SPACE_IS_SUBSPACE = inner_space_prove
-  (`is_cfun_subspace s:`,
-  SIMP_TAC[is_inner_space]);;
+let INNER_SPACE_IS_SUBSPACE = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:418:4:INNER_SPACE_IS_SUBSPACE:0" {miz|!(s:(?1829893->real^2)->bool) inprod. (is_inner_space (s,inprod) ==> is_cfun_subspace s) by SIMP_TAC [is_inner_space];
+|miz});;
 
-  let INNER_SPACE_ZERO = inner_space_prove
-  (`cfun_zero IN s:`,
-  MESON_TAC[INNER_SPACE_IS_SUBSPACE;CFUN_SUBSPACE_ZERO]);;
+  let INNER_SPACE_ZERO = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:422:6:INNER_SPACE_ZERO:0" {miz|!(s:(?1829912->real^2)->bool) inprod. (is_inner_space (s,inprod) ==> cfun_zero IN s) by MESON_TAC [INNER_SPACE_IS_SUBSPACE; CFUN_SUBSPACE_ZERO];
+|miz});;
 
-let INNER_SPACE_SMUL = inner_space_prove
-  (`!x a. x IN s ==> a%x IN s:`,
-  MESON_TAC[INNER_SPACE_IS_SUBSPACE;CFUN_SUBSPACE_SMUL]);;
+let INNER_SPACE_SMUL = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:426:4:INNER_SPACE_SMUL:0" {miz|!(s:(?1829933->real^2)->bool) inprod x a. (is_inner_space (s,inprod) /\ x IN s ==> a % x IN s) by MESON_TAC [INNER_SPACE_IS_SUBSPACE; CFUN_SUBSPACE_SMUL];
+|miz});;
 
-let INNER_SPACE_ADD = inner_space_prove
-  (`!x y. x IN s /\ y IN s ==> x+y IN s:`,
-  MESON_TAC[INNER_SPACE_IS_SUBSPACE;CFUN_SUBSPACE_ADD]);;
+let INNER_SPACE_ADD = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:430:4:INNER_SPACE_ADD:0" {miz|!(s:(?1830000->real^2)->bool) inprod x y. (is_inner_space (s,inprod) /\ x IN s /\ y IN s ==> x + y IN s) by MESON_TAC [INNER_SPACE_IS_SUBSPACE; CFUN_SUBSPACE_ADD];
+|miz});;
 
-let INNER_SPACE_NEG = inner_space_prove
-  (`!x. x IN s ==> --x IN s:`,
-  MESON_TAC[INNER_SPACE_IS_SUBSPACE;CFUN_SUBSPACE_NEG]);;
+let INNER_SPACE_NEG = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:434:4:INNER_SPACE_NEG:0" {miz|!(s:(?1830033->real^2)->bool) inprod x. (is_inner_space (s,inprod) /\ x IN s ==> --x IN s) by MESON_TAC [INNER_SPACE_IS_SUBSPACE; CFUN_SUBSPACE_NEG];
+|miz});;
 
-let INNER_SPACE_SUB = inner_space_prove
-  (`!x y. x IN s /\ y IN s ==> x-y IN s:`,
-  MESON_TAC[INNER_SPACE_IS_SUBSPACE;CFUN_SUBSPACE_SUB]);;
+let INNER_SPACE_SUB = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:438:4:INNER_SPACE_SUB:0" {miz|!(s:(?1830076->real^2)->bool) inprod x y. (is_inner_space (s,inprod) /\ x IN s /\ y IN s ==> x - y IN s) by MESON_TAC [INNER_SPACE_IS_SUBSPACE; CFUN_SUBSPACE_SUB];
+|miz});;
 
-let INPROD_CNJ = inner_space_prove
-  (`!x y. x IN s /\ y IN s ==> cnj(inprod y x) = inprod x y:`,
-  SIMP_TAC[is_inner_space]);;
+let INPROD_CNJ = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:442:4:INPROD_CNJ:0" {miz|!(s:(?1830090->real^2)->bool) inprod x y. (is_inner_space (s,inprod) /\ x IN s /\ y IN s
+==> cnj (inprod y x) = inprod x y) by SIMP_TAC [is_inner_space];
+|miz});;
 
-let INPROD_SELF_REAL = inner_space_prove
-  (`!x. x IN s ==> real (inprod x x):`,
-  SIMP_TAC[is_inner_space]);;
+let INPROD_SELF_REAL = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:446:4:INPROD_SELF_REAL:0" {miz|!(s:(?1830133->real^2)->bool) inprod x. (is_inner_space (s,inprod) /\ x IN s ==> real (inprod x x)) by SIMP_TAC [is_inner_space];
+|miz});;
 
-let INPROD_SELF_POS = inner_space_prove
-  (`!x. x IN s ==> &0 <= real_of_complex (inprod x x):`,
-  SIMP_TAC[is_inner_space]);;
+let INPROD_SELF_POS = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:450:4:INPROD_SELF_POS:0" {miz|!(s:(?1830162->real^2)->bool) inprod x. (is_inner_space (s,inprod) /\ x IN s
+==> &0 <= real_of_complex (inprod x x)) by SIMP_TAC [is_inner_space];
+|miz});;
 
-let INPROD_RSMUL = inner_space_prove
-  (`!x y a. x IN s /\ y IN s ==> inprod x (a%y) = a * inprod x y:`,
-  SIMP_TAC[is_inner_space]);;
+let INPROD_RSMUL = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:454:4:INPROD_RSMUL:0" {miz|!(s:(?1830230->real^2)->bool) inprod x y a. (is_inner_space (s,inprod) /\ x IN s /\ y IN s
+==> inprod x (a % y) = a * inprod x y) by SIMP_TAC [is_inner_space];
+|miz});;
 
-let INPROD_ADD_RDIST = inner_space_prove
-  (`!x y z. x IN s /\ y IN s /\ z IN s
-      ==> inprod (x+y) z = inprod x z + inprod y z:`,
-  SIMP_TAC[is_inner_space]);;
+let INPROD_ADD_RDIST = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:458:4:INPROD_ADD_RDIST:0" {miz|!(s:(?1830297->real^2)->bool) inprod x y z. (is_inner_space (s,inprod) /\ x IN s /\ y IN s /\ z IN s
+==> inprod (x + y) z = inprod x z + inprod y z) by SIMP_TAC [is_inner_space];
+|miz});;
 
-let INPROD_ZERO_EQ = inner_space_prove
-  (`!x y. x IN s /\ y IN s ==> (inprod x x = Cx(&0) ==> inprod y x = Cx(&0)):`,
-  SIMP_TAC[is_inner_space]);;
+let INPROD_ZERO_EQ = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:463:4:INPROD_ZERO_EQ:0" {miz|!(s:(?1830313->real^2)->bool) inprod x y. (is_inner_space (s,inprod) /\ (x IN s /\ y IN s) /\ inprod x x = Cx (&0)
+==> inprod y x = Cx (&0)) by SIMP_TAC [is_inner_space];
+|miz});;
 
-let INPROD_LZERO_EQ = inner_space_prove
-  (`!x y. x IN s /\ y IN s ==> (inprod x x = Cx(&0) ==> inprod x y = Cx(&0)):`,
-  MESON_TAC[INPROD_ZERO_EQ;INPROD_CNJ]);;
+let INPROD_LZERO_EQ = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:467:4:INPROD_LZERO_EQ:0" {miz|!(s:(?1830366->real^2)->bool) inprod x y. (is_inner_space (s,inprod) /\ (x IN s /\ y IN s) /\ inprod x x = Cx (&0)
+==> inprod x y = Cx (&0)) by MESON_TAC [INPROD_ZERO_EQ; INPROD_CNJ];
+|miz});;
 
-let INPROD_NORM = inner_space_prove
-  (`!x. x IN s ==> real (inprod x x) /\ &0 <= real_of_complex (inprod x x):`,
-  SIMP_TAC[is_inner_space]);;
+let INPROD_NORM = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:471:4:INPROD_NORM:0" {miz|!(s:(?1830419->real^2)->bool) inprod x. (is_inner_space (s,inprod) /\ x IN s
+==> real (inprod x x) /\ &0 <= real_of_complex (inprod x x)) by SIMP_TAC [is_inner_space];
+|miz});;
 
 add_real_thm (MESON[INPROD_SELF_REAL]
   `!s inprod x. is_inner_space (s,inprod) /\ x IN s ==> real(inprod x x)`);;
 
 (* More involved properties *)
 
-let INPROD_LSMUL = inner_space_prove
-  (`!x y a. x IN s /\ y IN s ==> inprod (a%x) y = cnj a * inprod x y:`,
-  MESON_TAC[is_inner_space;is_cfun_subspace;CNJ_MUL]);;
+let INPROD_LSMUL = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:480:4:INPROD_LSMUL:0" {miz|!(s:(?1830521->real^2)->bool) inprod x y a. (is_inner_space (s,inprod) /\ x IN s /\ y IN s
+==> inprod (a % x) y = cnj a * inprod x y) by MESON_TAC [is_inner_space; is_cfun_subspace; CNJ_MUL];
+|miz});;
 
-let INPROD_LNEG = inner_space_prove
-  (`!x y. x IN s /\ y IN s ==> inprod (--x) y = --inprod x y:`,
-  MESON_TAC [GSYM CFUN_SMUL_LID_NEG;INPROD_LSMUL;CNJ_NEG;CNJ_CX;
-    COMPLEX_NEG_MINUS1]);;
+let INPROD_LNEG = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:484:4:INPROD_LNEG:0" {miz|!(s:(?1830576->real^2)->bool) inprod x y. (is_inner_space (s,inprod) /\ x IN s /\ y IN s
+==> inprod (--x) y = --inprod x y) by MESON_TAC
+  [GSYM CFUN_SMUL_LID_NEG; INPROD_LSMUL; CNJ_NEG; CNJ_CX; COMPLEX_NEG_MINUS1];
+|miz});;
 
-let INPROD_SUB_RDIST = inner_space_prove
-  (`!x y z. x IN s /\ y IN s /\ z IN s ==>
-      inprod (x-y) z = inprod x z - inprod y z:`,
-  IMP_REWRITE_TAC[CFUN_SUB_NEG;complex_sub;INPROD_ADD_RDIST;INPROD_LNEG;
-    CFUN_SUBSPACE_NEG;INNER_SPACE_IS_SUBSPACE]);;
+let INPROD_SUB_RDIST = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:489:4:INPROD_SUB_RDIST:0" {miz|!(s:(?1830639->real^2)->bool) inprod x y z. (is_inner_space (s,inprod) /\ x IN s /\ y IN s /\ z IN s
+==> inprod (x - y) z = inprod x z - inprod y z) by IMP_REWRITE_TAC
+  [CFUN_SUB_NEG;
+  complex_sub;
+  INPROD_ADD_RDIST;
+  INPROD_LNEG;
+  CFUN_SUBSPACE_NEG;
+  INNER_SPACE_IS_SUBSPACE];
+|miz});;
 
-let INPROD_RNEG = inner_space_prove
-  (`!x y. x IN s /\ y IN s ==> inprod x (--y) = --inprod x y:`,
-  MESON_TAC[GSYM CFUN_SMUL_LID_NEG;INPROD_RSMUL;COMPLEX_NEG_MINUS1]);;
+let INPROD_RNEG = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:495:4:INPROD_RNEG:0" {miz|!(s:(?1830689->real^2)->bool) inprod x y. (is_inner_space (s,inprod) /\ x IN s /\ y IN s
+==> inprod x (--y) = --inprod x y) by MESON_TAC [GSYM CFUN_SMUL_LID_NEG; INPROD_RSMUL; COMPLEX_NEG_MINUS1];
+|miz});;
 
-let INPROD_ADD_LDIST = inner_space_prove
-  (`!x y z. x IN s /\ y IN s /\ z IN s ==>
-      inprod z (x+y) = inprod z x + inprod z y:`,
-  MESON_TAC[INPROD_CNJ;INNER_SPACE_IS_SUBSPACE;CFUN_SUBSPACE_ADD;
-    INPROD_ADD_RDIST;CNJ_ADD]);;
+let INPROD_ADD_LDIST = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:499:4:INPROD_ADD_LDIST:0" {miz|!(s:(?1830752->real^2)->bool) inprod x y z. (is_inner_space (s,inprod) /\ x IN s /\ y IN s /\ z IN s
+==> inprod z (x + y) = inprod z x + inprod z y) by MESON_TAC
+  [INPROD_CNJ;
+  INNER_SPACE_IS_SUBSPACE;
+  CFUN_SUBSPACE_ADD;
+  INPROD_ADD_RDIST;
+  CNJ_ADD];
+|miz});;
 
-let INPROD_SUB_LDIST = inner_space_prove
-  (`!x y z. x IN s /\ y IN s /\ z IN s ==>
-    inprod z (x-y) = inprod z x - inprod z y:`,
-  IMP_REWRITE_TAC[CFUN_SUB_NEG;complex_sub;INPROD_ADD_LDIST;INPROD_RNEG;
-    CFUN_SUBSPACE_NEG;INNER_SPACE_IS_SUBSPACE]);;
+let INPROD_SUB_LDIST = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:505:4:INPROD_SUB_LDIST:0" {miz|!(s:(?1830815->real^2)->bool) inprod x y z. (is_inner_space (s,inprod) /\ x IN s /\ y IN s /\ z IN s
+==> inprod z (x - y) = inprod z x - inprod z y) by IMP_REWRITE_TAC
+  [CFUN_SUB_NEG;
+  complex_sub;
+  INPROD_ADD_LDIST;
+  INPROD_RNEG;
+  CFUN_SUBSPACE_NEG;
+  INNER_SPACE_IS_SUBSPACE];
+|miz});;
 
-let INPROD_RZERO = inner_space_prove
-  (`!x. x IN s ==> inprod x cfun_zero = Cx(&0):`,
-  IMP_REWRITE_TAC[GSYM CFUN_SMUL_LZERO;INPROD_RSMUL;COMPLEX_MUL_LZERO]);;
+let INPROD_RZERO = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:511:4:INPROD_RZERO:0" {miz|!(s:(?1830850->real^2)->bool) inprod x. (is_inner_space (s,inprod) /\ x IN s ==> inprod x cfun_zero = Cx (&0)) by IMP_REWRITE_TAC [GSYM CFUN_SMUL_LZERO; INPROD_RSMUL; COMPLEX_MUL_LZERO];
+|miz});;
 
-let INPROD_LZERO = inner_space_prove
-  (`!x. x IN s ==> inprod cfun_zero x = Cx(&0):`,
-  IMP_REWRITE_TAC[GSYM CFUN_SMUL_LZERO;INPROD_LSMUL;CNJ_CX;COMPLEX_MUL_LZERO]);;
+let INPROD_LZERO = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:515:4:INPROD_LZERO:0" {miz|!(s:(?1830885->real^2)->bool) inprod x. (is_inner_space (s,inprod) /\ x IN s ==> inprod cfun_zero x = Cx (&0)) by IMP_REWRITE_TAC
+  [GSYM CFUN_SMUL_LZERO; INPROD_LSMUL; CNJ_CX; COMPLEX_MUL_LZERO];
+|miz});;
 
-let INPROD_ZERO = inner_space_prove
-  (`inprod cfun_zero cfun_zero = Cx(&0):`,
-  MESON_TAC[INPROD_LZERO;INNER_SPACE_ZERO]);;
+let INPROD_ZERO = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:519:4:INPROD_ZERO:0" {miz|!(s:(?1830912->real^2)->bool) inprod. (is_inner_space (s,inprod) ==> inprod cfun_zero cfun_zero = Cx (&0)) by MESON_TAC [INPROD_LZERO; INNER_SPACE_ZERO];
+|miz});;
 
-let INPROD_SELF_CNJ = inner_space_prove
-  (`!x. x IN s ==> cnj (inprod x x) = inprod x x:`,
-  SIMP_TAC[GSYM REAL_CNJ;is_inner_space]);;
+let INPROD_SELF_CNJ = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:523:4:INPROD_SELF_CNJ:0" {miz|!(s:(?1830928->real^2)->bool) inprod x. (is_inner_space (s,inprod) /\ x IN s ==> cnj (inprod x x) = inprod x x) by SIMP_TAC [GSYM REAL_CNJ; is_inner_space];
+|miz});;
 
-let INPROD_ADD_CNJ = inner_space_prove
-  (`!x y. x IN s /\ y IN s ==> inprod x y + inprod y x =
-   Cx(&2 * Re (inprod x y)):`,
-  IMP_REWRITE_TAC[GSYM COMPLEX_ADD_CNJ;INPROD_CNJ]);;
+let INPROD_ADD_CNJ = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:527:4:INPROD_ADD_CNJ:0" {miz|!(s:(?1830962->real^2)->bool) inprod x y. (is_inner_space (s,inprod) /\ x IN s /\ y IN s
+==> inprod x y + inprod y x = Cx (&2 * Re (inprod x y))) by IMP_REWRITE_TAC [GSYM COMPLEX_ADD_CNJ; INPROD_CNJ];
+|miz});;
 
-let INPROD_SELF_NORM = inner_space_prove
-  (`!x. x IN s ==> norm (inprod x x) = real_of_complex (inprod x x):`,
-  MESON_TAC[is_inner_space;REAL_OF_COMPLEX;COMPLEX_NORM_CX;REAL_ABS_REFL]);;
+let INPROD_SELF_NORM = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:532:4:INPROD_SELF_NORM:0" {miz|!(s:(?1831018->real^2)->bool) inprod x. (is_inner_space (s,inprod) /\ x IN s
+==> norm (inprod x x) = real_of_complex (inprod x x)) by MESON_TAC [is_inner_space; REAL_OF_COMPLEX; COMPLEX_NORM_CX; REAL_ABS_REFL];
+|miz});;
 
-let INPROD_SELF_RE = inner_space_prove
-  (`!x. x IN s ==> real_of_complex (inprod x x) = Re (inprod x x):`,
-  MESON_TAC[is_inner_space;REAL_OF_COMPLEX_RE]);;
+let INPROD_SELF_RE = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:536:4:INPROD_SELF_RE:0" {miz|!(s:(?1831056->real^2)->bool) inprod x. (is_inner_space (s,inprod) /\ x IN s
+==> real_of_complex (inprod x x) = Re (inprod x x)) by MESON_TAC [is_inner_space; REAL_OF_COMPLEX_RE];
+|miz});;
 
 
 
-let INPROD_NEG = inner_space_prove
-  (`!x y. x IN s /\ y IN s ==> inprod (--x) (--y) = inprod x y:`,
-   IMP_REWRITE_TAC[CFUN_SUBSPACE_NEG;INNER_SPACE_IS_SUBSPACE;INPROD_RNEG
-   ;INPROD_LNEG;COMPLEX_NEG_NEG]);;
+let INPROD_NEG = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:542:4:INPROD_NEG:0" {miz|!(s:(?1831126->real^2)->bool) inprod x y. (is_inner_space (s,inprod) /\ x IN s /\ y IN s
+==> inprod (--x) (--y) = inprod x y) by IMP_REWRITE_TAC
+  [CFUN_SUBSPACE_NEG;
+  INNER_SPACE_IS_SUBSPACE;
+  INPROD_RNEG;
+  INPROD_LNEG;
+  COMPLEX_NEG_NEG];
+|miz});;
 (* TODO RIESZ *)
 
 
@@ -685,9 +747,9 @@ let EQUV_ZERO = Miz3_inline.prove
         ("@binding:Functionspaces/cfunspace.ml:549:4:EQUV_ZERO:0", {miz|!(x:?1831152->real^2) inprod. (inprod x x = Cx (&0) <=> (x equv cfun_zero) inprod) by REWRITE_TAC [are_equv; CFUN_SUB_RID];
 |miz}));;
 
-let INPROD_NOT_ZERO = inner_space_prove
- (`!x. x IN s /\ ~(x equv cfun_zero) inprod ==> ~(x = cfun_zero):`,
-   MESON_TAC[are_equv;INPROD_ZERO;CFUN_SUB_RID]);;
+let INPROD_NOT_ZERO = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:553:4:INPROD_NOT_ZERO:0" {miz|!(s:(?1831191->real^2)->bool) inprod x. (is_inner_space (s,inprod) /\ x IN s /\ ~(x equv cfun_zero) inprod
+==> ~(x = cfun_zero)) by MESON_TAC [are_equv; INPROD_ZERO; CFUN_SUB_RID];
+|miz});;
 
 let EQUV_SUB_ZERO = Miz3_inline.prove
    (`!x inprod.   (x equv y) inprod  <=> ((x - y) equv cfun_zero) inprod`,
@@ -695,9 +757,11 @@ let EQUV_SUB_ZERO = Miz3_inline.prove
 forall x inprod. (x equv y) inprod <=> ((x - y) equv cfun_zero) inprod by REWRITE_TAC [are_equv; CFUN_SUB_RID];
 |miz}));;
 
-let INPROD_ZERO_EQUV = inner_space_prove
- (`!x y. x IN s /\ y IN s ==> (x equv cfun_zero) inprod ==> inprod y x = Cx(&0):`,
-  MESON_TAC[EQUV_ZERO;INPROD_ZERO_EQ]);;
+let INPROD_ZERO_EQUV = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:561:4:INPROD_ZERO_EQUV:0" {miz|!(s:(?1831258->real^2)->bool) inprod x y. (is_inner_space (s,inprod) /\
+(x IN s /\ y IN s) /\
+(x equv cfun_zero) inprod
+==> inprod y x = Cx (&0)) by MESON_TAC [EQUV_ZERO; INPROD_ZERO_EQ];
+|miz});;
 
 let INPROD_EQUV_SYM = inner_space_prove
         (`!x y. x IN s /\ y IN s ==>  ((x equv y) inprod <=> (y equv x) inprod):`,
@@ -749,25 +813,58 @@ let INPROD_EQUV_LREPLACE =      Miz3_inline.prove
 ==> inprod x z = inprod y z) by MESON_TAC [GSYM INPROD_CNJ; INPROD_EQUV_RREPLACE];
 |miz}));;
 
-let INPROD_INJ_ALT = inner_space_prove
-  (`!x y. x IN s /\ y IN s
-    ==> ((x equv y) inprod  <=> (!z. z IN s ==> inprod x z = inprod y z)):`,
-  REPEAT STRIP_TAC THEN EQ_TAC THENL[ASM_MESON_TAC[INPROD_EQUV_LREPLACE];ALL_TAC] THEN
-  TARGET_REWRITE_TAC[GSYM COMPLEX_SUB_0] (GSYM INPROD_SUB_RDIST)
-  THEN ASM_MESON_TAC [are_equv;COMPLEX_SUB_0;CFUN_SUBSPACE_SUB;
-  INNER_SPACE_IS_SUBSPACE]);;
+let INPROD_INJ_ALT = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:595:4:INPROD_INJ_ALT:0" {miz|!(s:(?1831473->real^2)->bool) inprod x y. (is_inner_space (s,inprod) /\ x IN s /\ y IN s
+==> ((x equv y) inprod <=>
+     (forall z. z IN s ==> inprod x z = inprod y z)))
+proof
+  let s be (?1831473->real^2)->bool;
+  let inprod be (?1831473->real^2)->(?1831473->real^2)->real^2;
+  let x y be ?1831473->real^2;
+  assume is_inner_space (s,inprod) /\ x IN s /\ y IN s [hyp];
+  (x equv y) inprod ==> (forall z. z IN s ==> inprod x z = inprod y z) [forward] by ASM_MESON_TAC [INPROD_EQUV_LREPLACE], hyp;
+  (forall z. z IN s ==> inprod x z = inprod y z) ==> (x equv y) inprod [backward]
+  proof
+    (forall z.
+         z IN s
+         ==> y IN s /\ x IN s /\ is_inner_space (s,inprod)
+         ==> inprod (x - y) z = Cx (&0))
+    ==> (x equv y) inprod [sufficient] by ASM_MESON_TAC
+      [are_equv; COMPLEX_SUB_0; CFUN_SUBSPACE_SUB; INNER_SPACE_IS_SUBSPACE], hyp;
+  qed by TARGET_REWRITE_TAC [GSYM COMPLEX_SUB_0] (GSYM INPROD_SUB_RDIST), hyp, sufficient;
+qed by EQ_TAC, forward, backward;
+|miz});;
 
 let INPROD_EQUV_TAC ths = ASSUM_LIST(fun thl-> let mthl =  map  (fun th->
         try CONJ (MATCH_MP INPROD_EQUV_RREPLACE th)  (MATCH_MP INPROD_EQUV_LREPLACE th) with
                                 |Failure explanation -> th
                                 ) thl in  IMP_REWRITE_TAC (mthl@ths));;
 
-let INPROD_EQUV_TRANSTIVE = inner_space_prove
-        (`!x y z. x IN s /\ y IN s /\ z IN s ==> (x equv y) inprod /\
-          (y equv z) inprod ==> (x equv z) inprod:`,
-          REPEAT STRIP_TAC THEN
-          INPROD_EQUV_TAC[are_equv;INPROD_SUB_RDIST;INPROD_SUB_LDIST;INNER_SPACE_SUB;
-          COMPLEX_SUB_REFL]);;
+let INPROD_EQUV_TRANSTIVE = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:608:4:INPROD_EQUV_TRANSTIVE:0" {miz|!(s:(?1831530->real^2)->bool) inprod x y z. (is_inner_space (s,inprod) /\
+(x IN s /\ y IN s /\ z IN s) /\
+(x equv y) inprod /\
+(y equv z) inprod
+==> (x equv z) inprod)
+proof
+  let s be (?1831530->real^2)->bool;
+  let inprod be (?1831530->real^2)->(?1831530->real^2)->real^2;
+  let x y z be ?1831530->real^2;
+  assume is_inner_space (s,inprod) /\
+  (x IN s /\ y IN s /\ z IN s) /\
+  (x equv y) inprod /\
+  (y equv z) inprod [hyp];
+  is_inner_space (s,inprod) [part] by MESON_TAC, hyp;
+  x IN s [part2] by MESON_TAC, hyp;
+  y IN s [part3] by MESON_TAC, hyp;
+  z IN s [part4] by MESON_TAC, hyp;
+  (x equv y) inprod [part5] by MESON_TAC, hyp;
+  (y equv z) inprod [part6] by MESON_TAC, hyp;
+qed by INPROD_EQUV_TAC
+  [are_equv;
+  INPROD_SUB_RDIST;
+  INPROD_SUB_LDIST;
+  INNER_SPACE_SUB;
+  COMPLEX_SUB_REFL], part, part2, part3, part4, part5, part6;
+|miz});;
 
 (* ------------------------------------------------------------------------- *)
 (* ORTHOGONALITY                                                             *)
@@ -777,123 +874,580 @@ let are_orthogonal = new_definition
   `are_orthogonal1 ((s,inprod):inner_space) u v <=>
     is_inner_space (s,inprod) /\ u IN s /\ v IN s ==> inprod u v = Cx(&0)`;;
 
-let ARE_ORTHOGONAL = inner_space_prove
-  (`!u v. u IN s /\ v IN s ==>
-      (are_orthogonal1 (s,inprod) u v <=> inprod u v = Cx(&0)):`,
-  MESON_TAC [are_orthogonal]);;
+let ARE_ORTHOGONAL = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:623:4:ARE_ORTHOGONAL:0" {miz|!(s:(?1831626->real^2)->bool) inprod u v. (is_inner_space (s,inprod) /\ u IN s /\ v IN s
+==> (are_orthogonal1 (s,inprod) u v <=> inprod u v = Cx (&0))) by MESON_TAC [are_orthogonal];
+|miz});;
 
-let ARE_ORTHOGONAL_SYM = inner_space_prove
-  (`!u v. u IN s /\ v IN s
-      ==> (are_orthogonal1 (s,inprod) u v <=> are_orthogonal1 (s,inprod) v u):`,
-  SIMP_TAC[ARE_ORTHOGONAL] THEN REPEAT (STRIP_TAC ORELSE EQ_TAC)
-  THEN ONCE_REWRITE_TAC[GSYM CNJ_INJ] THEN ASM_MESON_TAC[CNJ_CX;INPROD_CNJ]);;
+let ARE_ORTHOGONAL_SYM = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:628:4:ARE_ORTHOGONAL_SYM:0" {miz|!(s:(?1831679->real^2)->bool) inprod u v. (is_inner_space (s,inprod) /\ u IN s /\ v IN s
+==> (are_orthogonal1 (s,inprod) u v <=> are_orthogonal1 (s,inprod) v u))
+proof
+  now [first]
+    let s be (?1831679->real^2)->bool;
+    let inprod be (?1831679->real^2)->(?1831679->real^2)->real^2;
+    let v u be ?1831679->real^2;
+    assume is_inner_space (s,inprod) [hyp];
+    assume u IN s [hyp2];
+    assume v IN s [hyp3];
+    assume inprod u v = Cx (&0) [hyp4];
+    thus inprod v u = Cx (&0) by (ONCE_REWRITE_TAC [GSYM CNJ_INJ] THEN ASM_MESON_TAC [CNJ_CX; INPROD_CNJ]), hyp, hyp2, hyp3, hyp4;
+  end;
+  now [second]
+    let s be (?1831679->real^2)->bool;
+    let inprod be (?1831679->real^2)->(?1831679->real^2)->real^2;
+    let u v be ?1831679->real^2;
+    assume is_inner_space (s,inprod) [hyp5];
+    assume u IN s [hyp6];
+    assume v IN s [hyp7];
+    assume inprod v u = Cx (&0) [hyp8];
+    thus inprod u v = Cx (&0) by (ONCE_REWRITE_TAC [GSYM CNJ_INJ] THEN ASM_MESON_TAC [CNJ_CX; INPROD_CNJ]), hyp5, hyp6, hyp7, hyp8;
+  end;
+  (!(s :(?1831679->real^2)->bool).
+   forall inprod u v.
+       is_inner_space (s,inprod) /\ u IN s /\ v IN s
+       ==> (inprod u v = Cx (&0) <=> inprod v u = Cx (&0))) [sufficient] by REPEAT (orelse_ STRIP_TAC EQ_TAC), first, second;
+qed by SIMP_TAC [ARE_ORTHOGONAL], sufficient;
+|miz});;
 
-let ARE_ORTHOGONAL_LSCALAR = inner_space_prove
-  (`!u v. u IN s /\ v IN s /\ are_orthogonal1 (s,inprod) u v
-      ==> !a. are_orthogonal1 (s,inprod) (a % u) v:`,
-  IMP_REWRITE_TAC[are_orthogonal;INPROD_LSMUL;COMPLEX_MUL_RZERO]);;
+let ARE_ORTHOGONAL_LSCALAR = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:634:4:ARE_ORTHOGONAL_LSCALAR:0" {miz|!(s:(?1831779->real^2)->bool) inprod u v a. (is_inner_space (s,inprod) /\
+u IN s /\
+v IN s /\
+are_orthogonal1 (s,inprod) u v
+==> are_orthogonal1 (s,inprod) (a % u) v) by IMP_REWRITE_TAC [are_orthogonal; INPROD_LSMUL; COMPLEX_MUL_RZERO];
+|miz});;
 
-let ORTHOGONAL_SUM_NORM = inner_space_prove
-  (`!u v. u IN s /\ v IN s /\ are_orthogonal1 (s,inprod) u v ==>
-    inprod (u+v) (u+v) = inprod u u + inprod v v:`,
-  IMP_REWRITE_TAC[are_orthogonal;INPROD_ADD_LDIST;INPROD_ADD_RDIST;
-    CFUN_SUBSPACE_ADD;INNER_SPACE_IS_SUBSPACE]
-  THEN ONCE_REWRITE_TAC[GSYM COMPLEX_SUB_0]
-  THEN (CONV_TAC o DEPTH_CONV o CHANGED_CONV) COMPLEX_POLY_CONV
-  THEN MESON_TAC[INPROD_CNJ;CNJ_CX]);;
+let ORTHOGONAL_SUM_NORM = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:639:4:ORTHOGONAL_SUM_NORM:0" {miz|!(s:(?1831846->real^2)->bool) inprod u v. (is_inner_space (s,inprod) /\
+u IN s /\
+v IN s /\
+are_orthogonal1 (s,inprod) u v
+==> inprod (u + v) (u + v) = inprod u u + inprod v v)
+proof
+  (!(s :(?1831846->real^2)->bool).
+   forall inprod u v.
+       is_inner_space (s,inprod) /\
+       u IN s /\
+       v IN s /\
+       inprod u v - Cx (&0) = Cx (&0)
+       ==> ((inprod u u + Cx (&0)) + inprod v u + inprod v v) -
+           (inprod u u + inprod v v) =
+           Cx (&0)) [sufficient2] by ((o) ((o) CONV_TAC DEPTH_CONV) CHANGED_CONV COMPLEX_POLY_CONV THEN MESON_TAC [INPROD_CNJ; CNJ_CX]);
+  (!(s :(?1831846->real^2)->bool).
+   forall inprod u v.
+       is_inner_space (s,inprod) /\
+       u IN s /\
+       v IN s /\
+       inprod u v = Cx (&0)
+       ==> (inprod u u + Cx (&0)) + inprod v u + inprod v v =
+           inprod u u + inprod v v) [sufficient] by ONCE_REWRITE_TAC [GSYM COMPLEX_SUB_0], sufficient2;
+qed by IMP_REWRITE_TAC
+  [are_orthogonal;
+  INPROD_ADD_LDIST;
+  INPROD_ADD_RDIST;
+  CFUN_SUBSPACE_ADD;
+  INNER_SPACE_IS_SUBSPACE], sufficient;
+|miz});;
 
-let ORTHOGONAL_DECOMPOS_WRT_CFUN = inner_space_prove
-  (`!u v. u IN s /\ v IN s ==>
-      let proj_v = inprod v u / inprod v v in
-      let orthogonal_component = u - proj_v % v in
-      u = proj_v % v + orthogonal_component
-      /\ are_orthogonal1 (s,inprod) v orthogonal_component:`,
-  REWRITE_TAC[LET_DEFS;CFUN_SUB_ADD2;are_orthogonal]
-  THEN IMP_REWRITE_TAC [INPROD_SUB_LDIST;INPROD_RSMUL;CFUN_SUBSPACE_SMUL;
-    INNER_SPACE_IS_SUBSPACE]
-  THEN REPEAT STRIP_TAC THEN Pa.ASM_CASES_TAC `(v equv cfun_zero) inprod:` THENL [
-    INPROD_EQUV_TAC [CFUN_SMUL_RZERO;INPROD_LZERO;CFUN_SUBSPACE_ZERO;
-    INNER_SPACE_IS_SUBSPACE];
-     IMP_REWRITE_TAC [COMPLEX_DIV_RMUL;INPROD_NOT_ZERO;EQUV_ZERO]
-  ] THEN SIMPLE_COMPLEX_ARITH_TAC);;
+let ORTHOGONAL_DECOMPOS_WRT_CFUN = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:648:4:ORTHOGONAL_DECOMPOS_WRT_CFUN:0" {miz|(!(s :(?1831936->real^2)->bool).
+ !inprod u v.
+     is_inner_space (s,inprod) /\ u IN s /\ v IN s
+     ==> (let proj_v = complex_div (inprod v u) (inprod v v) in
+          let orthogonal_component = cfun_sub u (cfun_smul proj_v v) in
+          u = cfun_add (cfun_smul proj_v v) orthogonal_component /\
+          are_orthogonal1 (s,inprod) v orthogonal_component)) [1]
+proof
+  !s (u :?1831936->real^2) v inprod.
+      cfun_sub (u :?1831936->real^2)
+      (cfun_smul
+       (complex_div (inprod v (u :?1831936->real^2)) (inprod v v))
+      v) IN
+      s
+      ==> v IN s
+      ==> (u :?1831936->real^2) IN s
+      ==> is_inner_space (s,inprod)
+      ==> vector_sub (inprod v (u :?1831936->real^2))
+          (complex_mul
+           (complex_div (inprod v (u :?1831936->real^2)) (inprod v v))
+          (inprod v v)) =
+          Cx (real_of_num 0) [2]
+  proof
+    let s be (?1831936->real^2)->bool;
+    let u v be ?1831936->real^2;
+    let inprod be (?1831936->real^2)->(?1831936->real^2)->real^2;
+    assume cfun_sub u
+           (cfun_smul (complex_div (inprod v u) (inprod v v)) v) IN
+           s [3];
+    assume v IN s [4];
+    assume u IN s [5];
+    assume is_inner_space (s,inprod) [6];
+    (v equv cfun_zero) inprod
+    ==> vector_sub (inprod v u)
+    (complex_mul (complex_div (inprod v u) (inprod v v)) (inprod v v)) =
+    Cx (real_of_num 0) [7]
+    proof
+      assume (v equv cfun_zero) inprod [8];
+      vector_sub (Cx (real_of_num 0))
+      (complex_mul
+       (complex_div (Cx (real_of_num 0)) (Cx (real_of_num 0)))
+      (Cx (real_of_num 0))) =
+      Cx (real_of_num 0) [9]
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (SIMPLE_COMPLEX_ARITH_TAC),6,5,4,3,8;
+    qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (INPROD_EQUV_TAC
+  [CFUN_SMUL_RZERO;
+  INPROD_LZERO;
+  CFUN_SUBSPACE_ZERO;
+  INNER_SPACE_IS_SUBSPACE]),6,5,4,3,8,9;
+    ~(v equv cfun_zero) inprod
+    ==> vector_sub (inprod v u)
+    (complex_mul (complex_div (inprod v u) (inprod v v)) (inprod v v)) =
+    Cx (real_of_num 0) [10]
+    proof
+      assume ~(v equv cfun_zero) inprod [11];
+      vector_sub (inprod v u) (inprod v u) = Cx (real_of_num 0) [12]
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (SIMPLE_COMPLEX_ARITH_TAC),6,5,4,3,11;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (IMP_REWRITE_TAC [COMPLEX_DIV_RMUL; INPROD_NOT_ZERO; EQUV_ZERO]),6,5,4,3,11,12;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (Pa.ASM_CASES_TAC "(v equv cfun_zero) inprod"),6,5,4,3,7,10;
+  (!(s :(?1831936->real^2)->bool).
+   !inprod u v.
+       is_inner_space (s,inprod) /\ u IN s /\ v IN s
+       ==> cfun_sub u
+           (cfun_smul (complex_div (inprod v u) (inprod v v)) v) IN
+           s
+       ==> vector_sub (inprod v u)
+           (complex_mul (complex_div (inprod v u) (inprod v v))
+           (inprod v v)) =
+           Cx (real_of_num 0)) [13]
+    by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+  (!(s :(?1831936->real^2)->bool).
+   !inprod u v.
+       is_inner_space (s,inprod) /\ u IN s /\ v IN s
+       ==> is_inner_space (s,inprod) /\
+           v IN s /\
+           cfun_sub u
+           (cfun_smul (complex_div (inprod v u) (inprod v v)) v) IN
+           s
+       ==> inprod v
+           (cfun_sub u
+           (cfun_smul (complex_div (inprod v u) (inprod v v)) v)) =
+           Cx (real_of_num 0)) [14] by MIZ3_HOL_BRANCHES [] 1 (IMP_REWRITE_TAC
+  [INPROD_SUB_LDIST;
+  INPROD_RSMUL;
+  CFUN_SUBSPACE_SMUL;
+  INNER_SPACE_IS_SUBSPACE]),13;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [LET_DEFS; CFUN_SUB_ADD2; are_orthogonal]),14;
+|miz});;
 
-let ORTHOGONAL_DECOMPOS_WRT_CFUN_DECOMPOSITION = inner_space_prove
-  (`!u v. u IN s /\ v IN s ==>
-      let proj_v = inprod v u / inprod v v in
-      let orthogonal_component = u - proj_v % v in
-      u = proj_v % v + orthogonal_component:`,
-  REWRITE_TAC [LET_DEFS]
-  THEN MESON_TAC[REWRITE_RULE [LET_DEFS] ORTHOGONAL_DECOMPOS_WRT_CFUN]);;
+let ORTHOGONAL_DECOMPOS_WRT_CFUN_DECOMPOSITION = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:663:4:ORTHOGONAL_DECOMPOS_WRT_CFUN_DECOMPOSITION:0" {miz|!(s:(?1832023->real^2)->bool) inprod u v. (is_inner_space (s,inprod) /\ u IN s /\ v IN s
+==> (let proj_v = inprod v u / inprod v v in
+     let orthogonal_component = u - proj_v % v in
+     u = proj_v % v + orthogonal_component)) by (REWRITE_TAC [LET_DEFS] THEN MESON_TAC [REWRITE_RULE [LET_DEFS] ORTHOGONAL_DECOMPOS_WRT_CFUN]);
+|miz});;
 
-let ORTHOGONAL_DECOMPOS_WRT_CFUN_ORTHOGONAL = inner_space_prove
-  (`!u v. u IN s /\ v IN s ==>
-      are_orthogonal1 (s,inprod) v (u - (inprod v u / inprod v v) % v):`,
-  REWRITE_TAC [LET_DEFS]
-  THEN MESON_TAC[REWRITE_RULE [LET_DEFS] ORTHOGONAL_DECOMPOS_WRT_CFUN]);;
+let ORTHOGONAL_DECOMPOS_WRT_CFUN_ORTHOGONAL = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:671:4:ORTHOGONAL_DECOMPOS_WRT_CFUN_ORTHOGONAL:0" {miz|!(s:(?1832085->real^2)->bool) inprod u v. (is_inner_space (s,inprod) /\ u IN s /\ v IN s
+==> are_orthogonal1 (s,inprod) v (u - (inprod v u / inprod v v) % v)) by MESON_TAC [REWRITE_RULE [LET_DEFS] ORTHOGONAL_DECOMPOS_WRT_CFUN];
+|miz});;
 
-let SCHWARZ_INEQUALITY = inner_space_prove
-  (`!x y. x IN s /\ y IN s
-      ==> norm (inprod x y) pow 2
-        <= real_of_complex (inprod x x) * real_of_complex (inprod y y):`,
-   IMP_REWRITE_TAC [GSYM INPROD_SELF_NORM;INPROD_SELF_RE]
-  THEN REWRITE_TAC[MATCH_MP (TAUT `(A ==> B) ==> ((A ==> C) <=> (A /\ B ==>
-    C))`) (SPEC_ALL (REWRITE_RULE [LET_DEFS] ORTHOGONAL_DECOMPOS_WRT_CFUN))]
-  THEN REPEAT STRIP_TAC
-  THEN FIRST_X_ASSUM (wrap (CHANGED_TAC o GEN_REWRITE_TAC (PATH_CONV "rl" o
-    ONCE_DEPTH_CONV)))
-  THEN IMP_REWRITE_TAC [ORTHOGONAL_SUM_NORM;ARE_ORTHOGONAL_LSCALAR;
-    CFUN_SUBSPACE_SUB;INPROD_RSMUL;CFUN_SUBSPACE_SMUL;INNER_SPACE_IS_SUBSPACE;
-    INPROD_LSMUL]
-  THEN REWRITE_TAC[complex_div;CNJ_MUL;CNJ_INV]
-  THEN IMP_REWRITE_TAC [INPROD_SELF_NORM]
-  THEN REWRITE_TAC[GSYM RE_MUL_CX]
-  THEN IMP_REWRITE_TAC [REAL_OF_COMPLEX;INPROD_SELF_REAL]
-  THEN IMP_REWRITE_TAC [INPROD_SELF_CNJ]
-  THEN REWRITE_TAC[COMPLEX_ADD_RDISTRIB;
-    Pa.COMPLEX_FIELD `((x*y)*(z*t)*u)*v = (x*z)*(u*t)*(v*y):`;
-    ONCE_REWRITE_RULE[GSYM COMPLEX_NORM_CNJ] COMPLEX_MUL_CNJ]
-  THEN CASES_REWRITE_TAC COMPLEX_MUL_RINV
-  THENL [
-    IMP_REWRITE_TAC [INPROD_CNJ]
-    THEN REWRITE_TAC[RE_ADD;RE_CX;COMPLEX_MUL_RID;GSYM CX_POW;REAL_LE_ADDR]
-    THEN IMP_REWRITE_TAC [GSYM REAL_OF_COMPLEX_RE;REAL_OF_COMPLEX_MUL;
-      REAL_LE_MUL;INPROD_SELF_POS;INPROD_SELF_POS;CFUN_SUBSPACE_SUB;
-      CFUN_SUBSPACE_SMUL;INNER_SPACE_IS_SUBSPACE ]
-    THEN REAL_TAC THEN HINT_EXISTS_TAC
-    THEN IMP_REWRITE_TAC
-      [CFUN_SUBSPACE_SUB;CFUN_SUBSPACE_SMUL;INNER_SPACE_IS_SUBSPACE]
-    THEN ASM_REWRITE_TAC[];
-    ASM_REWRITE_TAC[] THEN GCONV_TAC COMPLEX_POLY_CONV
-    THEN IMP_REWRITE_TAC [INPROD_ZERO_EQ]
-    THEN REWRITE_TAC[COMPLEX_NORM_0;RE_CX] THEN ARITH_TAC
-  ]);;
+let SCHWARZ_INEQUALITY = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:677:4:SCHWARZ_INEQUALITY:0" {miz|(!(s :(?1832158->real^2)->bool).
+ !inprod x y.
+     is_inner_space (s,inprod) /\ x IN s /\ y IN s
+     ==> real_le (real_pow (vector_norm (inprod x y)) 2)
+         (real_mul (real_of_complex (inprod x x))
+         (real_of_complex (inprod y y)))) [1]
+proof
+  (!(s :(?1832158->real^2)->bool).
+   !x y inprod.
+       are_orthogonal1 (s,inprod) y
+       (cfun_sub x
+       (cfun_smul (complex_div (inprod y x) (inprod y y)) y))
+       ==> x =
+           cfun_add
+           (cfun_smul (complex_div (inprod y x) (inprod y y)) y)
+           (cfun_sub x
+           (cfun_smul (complex_div (inprod y x) (inprod y y)) y))
+       ==> y IN s
+       ==> x IN s
+       ==> is_inner_space (s,inprod)
+       ==> real_le (real_pow (vector_norm (inprod x y)) 2)
+           (real_mul (Re (inprod x x)) (vector_norm (inprod y y)))) [2]
+  proof
+    let s be (?1832158->real^2)->bool;
+    let x y be ?1832158->real^2;
+    let inprod be (?1832158->real^2)->(?1832158->real^2)->real^2;
+    assume are_orthogonal1 (s,inprod) y
+           (cfun_sub x
+           (cfun_smul (complex_div (inprod y x) (inprod y y)) y)) [3];
+    assume x =
+           cfun_add
+           (cfun_smul (complex_div (inprod y x) (inprod y y)) y)
+           (cfun_sub x
+           (cfun_smul (complex_div (inprod y x) (inprod y y)) y)) [4];
+    assume y IN s [5];
+    assume x IN s [6];
+    assume is_inner_space (s,inprod) [7];
+    ~(inprod y y = Cx (real_of_num 0))
+    ==> real_le (real_pow (vector_norm (inprod x y)) 2)
+    (Re
+    (vector_add
+    (complex_mul (complex_pow (Cx (vector_norm (cnj (inprod y x)))) 2)
+    (complex_mul (Cx (real_of_num 1)) (Cx (real_of_num 1))))
+    (complex_mul
+    (inprod
+    (cfun_sub x
+    (cfun_smul (complex_mul (inprod y x) (complex_inv (inprod y y))) y))
+    (cfun_sub x
+    (cfun_smul (complex_mul (inprod y x) (complex_inv (inprod y y))) y)))
+    (inprod y y)))) [8]
+    proof
+      assume ~(inprod y y = Cx (real_of_num 0)) [9];
+      cfun_sub x
+      (cfun_smul (complex_mul (inprod y x) (complex_inv (inprod y y)))
+      y) IN
+      s [10]
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (IMP_REWRITE_TAC
+  [CFUN_SUBSPACE_SUB; CFUN_SUBSPACE_SMUL; INNER_SPACE_IS_SUBSPACE]),7,6,5,3,9;
+      ?s.
+          is_inner_space (s,inprod) /\
+          cfun_sub x
+          (cfun_smul
+           (complex_mul (inprod y x) (complex_inv (inprod y y)))
+          y) IN
+          s [11]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (HINT_EXISTS_TAC),7,6,5,3,9,10;
+      ?s. is_inner_space (s,inprod) /\ y IN s [12]
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (HINT_EXISTS_TAC),7,6,5,3,9;
+      (real
+       (inprod
+        (cfun_sub x
+        (cfun_smul
+         (complex_mul (inprod y x) (complex_inv (inprod y y)))
+        y))
+       (cfun_sub x
+       (cfun_smul (complex_mul (inprod y x) (complex_inv (inprod y y)))
+       y))) /\
+       real (inprod y y)) /\
+      real
+      (complex_mul
+       (inprod
+        (cfun_sub x
+        (cfun_smul
+         (complex_mul (inprod y x) (complex_inv (inprod y y)))
+        y))
+       (cfun_sub x
+       (cfun_smul (complex_mul (inprod y x) (complex_inv (inprod y y)))
+       y)))
+      (inprod y y)) [13]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 4 (REAL_TAC),7,6,5,3,9,11,12,11,12;
+      real_le (real_of_num 0)
+      (Re
+      (complex_mul
+       (inprod
+        (cfun_sub x
+        (cfun_smul
+         (complex_mul (inprod y x) (complex_inv (inprod y y)))
+        y))
+       (cfun_sub x
+       (cfun_smul (complex_mul (inprod y x) (complex_inv (inprod y y)))
+       y)))
+      (inprod y y))) [14] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (IMP_REWRITE_TAC
+  [GSYM REAL_OF_COMPLEX_RE;
+  REAL_OF_COMPLEX_MUL;
+  REAL_LE_MUL;
+  INPROD_SELF_POS;
+  INPROD_SELF_POS;
+  CFUN_SUBSPACE_SUB;
+  CFUN_SUBSPACE_SMUL;
+  INNER_SPACE_IS_SUBSPACE]),7,6,5,3,9,13;
+      real_le (real_pow (vector_norm (inprod x y)) 2)
+      (Re
+      (vector_add
+       (complex_mul (complex_pow (Cx (vector_norm (inprod x y))) 2)
+       (complex_mul (Cx (real_of_num 1)) (Cx (real_of_num 1))))
+      (complex_mul
+       (inprod
+        (cfun_sub x
+        (cfun_smul
+         (complex_mul (inprod y x) (complex_inv (inprod y y)))
+        y))
+       (cfun_sub x
+       (cfun_smul (complex_mul (inprod y x) (complex_inv (inprod y y)))
+       y)))
+      (inprod y y)))) [15]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [RE_ADD; RE_CX; COMPLEX_MUL_RID; GSYM CX_POW; REAL_LE_ADDR]),7,6,5,3,9,14;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (IMP_REWRITE_TAC [INPROD_CNJ]),7,6,5,3,9,15;
+    inprod y y = Cx (real_of_num 0)
+    ==> real_le (real_pow (vector_norm (inprod x y)) 2)
+    (Re
+    (vector_add
+    (complex_mul (complex_pow (Cx (vector_norm (cnj (inprod y x)))) 2)
+    (complex_mul (complex_mul (inprod y y) (complex_inv (inprod y y)))
+    (complex_mul (inprod y y) (complex_inv (inprod y y)))))
+    (complex_mul
+    (inprod
+    (cfun_sub x
+    (cfun_smul (complex_mul (inprod y x) (complex_inv (inprod y y))) y))
+    (cfun_sub x
+    (cfun_smul (complex_mul (inprod y x) (complex_inv (inprod y y))) y)))
+    (inprod y y)))) [16]
+    proof
+      assume inprod y y = Cx (real_of_num 0) [17];
+      real_le (real_pow (real_of_num 0) 2) (real_of_num 0) [18]
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ARITH_TAC),7,6,5,3,17;
+      real_le (real_pow (vector_norm (Cx (real_of_num 0))) 2)
+      (Re (Cx (real_of_num 0))) [19]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [COMPLEX_NORM_0; RE_CX]),7,6,5,3,17,18;
+      real_le (real_pow (vector_norm (inprod x y)) 2)
+      (Re (Cx (real_of_num 0))) [20]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (IMP_REWRITE_TAC [INPROD_ZERO_EQ]),7,6,5,3,17,19;
+      real_le (real_pow (vector_norm (inprod x y)) 2)
+      (Re
+      (vector_add
+       (complex_mul
+        (complex_pow (Cx (vector_norm (cnj (inprod y x)))) 2)
+       (complex_mul
+        (complex_mul (Cx (real_of_num 0))
+        (complex_inv (Cx (real_of_num 0))))
+       (complex_mul (Cx (real_of_num 0))
+       (complex_inv (Cx (real_of_num 0))))))
+      (complex_mul
+       (inprod
+        (cfun_sub x
+        (cfun_smul
+         (complex_mul (inprod y x) (complex_inv (Cx (real_of_num 0))))
+        y))
+       (cfun_sub x
+       (cfun_smul
+        (complex_mul (inprod y x) (complex_inv (Cx (real_of_num 0))))
+       y)))
+      (Cx (real_of_num 0))))) [21]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (GCONV_TAC COMPLEX_POLY_CONV),7,6,5,3,17,20;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),7,6,5,3,17,21;
+    real_le (real_pow (vector_norm (inprod x y)) 2)
+    (Re
+    (vector_add
+    (complex_mul (complex_pow (Cx (vector_norm (cnj (inprod y x)))) 2)
+    (complex_mul (complex_mul (inprod y y) (complex_inv (inprod y y)))
+    (complex_mul (inprod y y) (complex_inv (inprod y y)))))
+    (complex_mul
+    (inprod
+    (cfun_sub x
+    (cfun_smul (complex_mul (inprod y x) (complex_inv (inprod y y))) y))
+    (cfun_sub x
+    (cfun_smul (complex_mul (inprod y x) (complex_inv (inprod y y))) y)))
+    (inprod y y)))) [22]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (CASES_REWRITE_TAC COMPLEX_MUL_RINV),7,6,5,3,8,16;
+    real_le (real_pow (vector_norm (inprod x y)) 2)
+    (Re
+    (complex_mul
+    (vector_add
+    (complex_mul (complex_mul (cnj (inprod y x)) (complex_inv (inprod y y)))
+    (complex_mul (complex_mul (inprod y x) (complex_inv (inprod y y)))
+    (inprod y y)))
+    (inprod
+    (cfun_sub x
+    (cfun_smul (complex_mul (inprod y x) (complex_inv (inprod y y))) y))
+    (cfun_sub x
+    (cfun_smul (complex_mul (inprod y x) (complex_inv (inprod y y))) y))))
+    (inprod y y))) [23] by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC
+  [COMPLEX_ADD_RDISTRIB;
+  Pa.COMPLEX_FIELD "((x*y)*(z*t)*u)*v = (x*z)*(u*t)*(v*y)";
+  ONCE_REWRITE_RULE [GSYM COMPLEX_NORM_CNJ] COMPLEX_MUL_CNJ]),7,6,5,3,22;
+    real_le (real_pow (vector_norm (inprod x y)) 2)
+    (Re
+    (complex_mul
+    (vector_add
+    (complex_mul
+    (complex_mul (cnj (inprod y x)) (complex_inv (cnj (inprod y y))))
+    (complex_mul (complex_mul (inprod y x) (complex_inv (inprod y y)))
+    (inprod y y)))
+    (inprod
+    (cfun_sub x
+    (cfun_smul (complex_mul (inprod y x) (complex_inv (inprod y y))) y))
+    (cfun_sub x
+    (cfun_smul (complex_mul (inprod y x) (complex_inv (inprod y y))) y))))
+    (inprod y y))) [24]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (IMP_REWRITE_TAC [INPROD_SELF_CNJ]),7,6,5,3,23;
+    real_le (real_pow (vector_norm (inprod x y)) 2)
+    (Re
+    (complex_mul
+    (vector_add
+    (complex_mul
+    (complex_mul (cnj (inprod y x)) (complex_inv (cnj (inprod y y))))
+    (complex_mul (complex_mul (inprod y x) (complex_inv (inprod y y)))
+    (inprod y y)))
+    (inprod
+    (cfun_sub x
+    (cfun_smul (complex_mul (inprod y x) (complex_inv (inprod y y))) y))
+    (cfun_sub x
+    (cfun_smul (complex_mul (inprod y x) (complex_inv (inprod y y))) y))))
+    (Cx (real_of_complex (inprod y y))))) [25]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (IMP_REWRITE_TAC [REAL_OF_COMPLEX; INPROD_SELF_REAL]),7,6,5,3,24;
+    real_le (real_pow (vector_norm (inprod x y)) 2)
+    (real_mul
+    (Re
+    (vector_add
+    (complex_mul
+    (complex_mul (cnj (inprod y x)) (complex_inv (cnj (inprod y y))))
+    (complex_mul (complex_mul (inprod y x) (complex_inv (inprod y y)))
+    (inprod y y)))
+    (inprod
+    (cfun_sub x
+    (cfun_smul (complex_mul (inprod y x) (complex_inv (inprod y y))) y))
+    (cfun_sub x
+    (cfun_smul (complex_mul (inprod y x) (complex_inv (inprod y y))) y)))))
+    (real_of_complex (inprod y y))) [26]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [GSYM RE_MUL_CX]),7,6,5,3,25;
+    real_le (real_pow (vector_norm (inprod x y)) 2)
+    (real_mul
+    (Re
+    (vector_add
+    (complex_mul
+    (complex_mul (cnj (inprod y x)) (complex_inv (cnj (inprod y y))))
+    (complex_mul (complex_mul (inprod y x) (complex_inv (inprod y y)))
+    (inprod y y)))
+    (inprod
+    (cfun_sub x
+    (cfun_smul (complex_mul (inprod y x) (complex_inv (inprod y y))) y))
+    (cfun_sub x
+    (cfun_smul (complex_mul (inprod y x) (complex_inv (inprod y y))) y)))))
+    (vector_norm (inprod y y))) [27]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (IMP_REWRITE_TAC [INPROD_SELF_NORM]),7,6,5,3,26;
+    real_le (real_pow (vector_norm (inprod x y)) 2)
+    (real_mul
+    (Re
+    (vector_add
+    (complex_mul (cnj (complex_div (inprod y x) (inprod y y)))
+    (complex_mul (complex_div (inprod y x) (inprod y y)) (inprod y y)))
+    (inprod (cfun_sub x (cfun_smul (complex_div (inprod y x) (inprod y y)) y))
+    (cfun_sub x (cfun_smul (complex_div (inprod y x) (inprod y y)) y)))))
+    (vector_norm (inprod y y))) [28]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [complex_div; CNJ_MUL; CNJ_INV]),7,6,5,3,27;
+    real_le (real_pow (vector_norm (inprod x y)) 2)
+    (real_mul
+    (Re
+    (inprod
+    (cfun_add (cfun_smul (complex_div (inprod y x) (inprod y y)) y)
+    (cfun_sub x (cfun_smul (complex_div (inprod y x) (inprod y y)) y)))
+    (cfun_add (cfun_smul (complex_div (inprod y x) (inprod y y)) y)
+    (cfun_sub x (cfun_smul (complex_div (inprod y x) (inprod y y)) y)))))
+    (vector_norm (inprod y y))) [29] by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (IMP_REWRITE_TAC
+  [ORTHOGONAL_SUM_NORM;
+  ARE_ORTHOGONAL_LSCALAR;
+  CFUN_SUBSPACE_SUB;
+  INPROD_RSMUL;
+  CFUN_SUBSPACE_SMUL;
+  INNER_SPACE_IS_SUBSPACE;
+  INPROD_LSMUL]),7,6,5,3,28;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  (wrap
+     ((o) CHANGED_TAC
+        (GEN_REWRITE_TAC ((o) (PATH_CONV "rl") ONCE_DEPTH_CONV))))),7,6,5,4,3,29;
+  (!(s :(?1832158->real^2)->bool).
+   !inprod x y.
+       (is_inner_space (s,inprod) /\ x IN s /\ y IN s) /\
+       x =
+       cfun_add (cfun_smul (complex_div (inprod y x) (inprod y y)) y)
+       (cfun_sub x
+       (cfun_smul (complex_div (inprod y x) (inprod y y)) y)) /\
+       are_orthogonal1 (s,inprod) y
+       (cfun_sub x
+       (cfun_smul (complex_div (inprod y x) (inprod y y)) y))
+       ==> real_le (real_pow (vector_norm (inprod x y)) 2)
+           (real_mul (Re (inprod x x)) (vector_norm (inprod y y)))) [30]
+    by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+  (!(s :(?1832158->real^2)->bool).
+   !inprod x y.
+       is_inner_space (s,inprod) /\ x IN s /\ y IN s
+       ==> real_le (real_pow (vector_norm (inprod x y)) 2)
+           (real_mul (Re (inprod x x)) (vector_norm (inprod y y)))) [31]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC
+  [MATCH_MP
+     (TAUT (parse_term "(A ==> B) ==> ((A ==> C) <=> (A /\\ B ==>\n    C))"))
+     (SPEC_ALL (REWRITE_RULE [LET_DEFS] ORTHOGONAL_DECOMPOS_WRT_CFUN))]),30;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (IMP_REWRITE_TAC [GSYM INPROD_SELF_NORM; INPROD_SELF_RE]),31;
+|miz});;
 
-let SCHWARZ_INEQUALITY2 = inner_space_prove
-  (`!x y. x IN s /\ y IN s
-      ==> norm (inprod x y)
-        <= sqrt (real_of_complex (inprod x x)) *
-                        sqrt(real_of_complex (inprod y y)):`,
-  TARGET_REWRITE_TAC[GSYM (GEN_ALL (Pa.SPEC `norm z:` POW_2_SQRT));GSYM SQRT_MUL]
-   SQRT_MONO_LE_EQ THEN
-  IMP_REWRITE_TAC[ SCHWARZ_INEQUALITY;
-  INPROD_SELF_POS;NORM_POS_LE;REAL_LE_MUL;REAL_LE_POW_2]);;
+let SCHWARZ_INEQUALITY2 = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:714:4:SCHWARZ_INEQUALITY2:0" {miz|!(s:(?1832226->real^2)->bool) inprod x y. (is_inner_space (s,inprod) /\ x IN s /\ y IN s
+==> norm (inprod x y) <=
+    sqrt (real_of_complex (inprod x x)) *
+    sqrt (real_of_complex (inprod y y)))
+proof
+  (!(s :(?1832226->real^2)->bool).
+   forall inprod x y.
+       is_inner_space (s,inprod) /\ x IN s /\ y IN s
+       ==> norm (inprod x y) pow 2 <=
+           real_of_complex (inprod x x) * real_of_complex (inprod y y) /\
+           &0 <= norm (inprod x y)) [sufficient] by IMP_REWRITE_TAC
+    [SCHWARZ_INEQUALITY;
+    INPROD_SELF_POS;
+    NORM_POS_LE;
+    REAL_LE_MUL;
+    REAL_LE_POW_2];
+qed by TARGET_REWRITE_TAC
+  [GSYM (GEN_ALL (Pa.SPEC "norm z" POW_2_SQRT)); GSYM SQRT_MUL]
+  SQRT_MONO_LE_EQ, sufficient;
+|miz});;
 
-let SCHWARZ_INEQUALITY_ENHANCED = inner_space_prove
-  (`!x y. x IN s /\ y IN s ==>
-      real_of_complex ((inprod x y - inprod y x) / (Cx(&2) * ii)) pow 2
-        <= real_of_complex (inprod x x) * real_of_complex (inprod y y):`,
-  IMP_REWRITE_TAC [MATCH_MP (MESON[REAL_LE_TRANS]
-    `!f g. (P ==> f x y <= g x y) ==> P /\ z <= f x y ==> z <= g x y`)
-    (SPEC_ALL SCHWARZ_INEQUALITY);
-    MATCH_MP (REAL_ARITH `x=y+z ==> &0<=y /\ t=z ==> t<=x`) COMPLEX_SQNORM]
-  THEN REWRITE_TAC[REAL_LE_POW_2]
-  THEN IMP_REWRITE_TAC [MESON[] `(x:real) = y ==> x pow 2 = y pow 2`]
-  THEN ONCE_REWRITE_TAC[GSYM CX_INJ]
-  THEN REWRITE_TAC[CX_IM_CNJ;GSYM COMPLEX_INV_II;complex_div;COMPLEX_INV_MUL]
-  THEN IMP_REWRITE_TAC [INPROD_CNJ;REAL_OF_COMPLEX]
-  THEN REWRITE_TAC[SIMPLE_COMPLEX_ARITH `x*y*inv ii=inv ii*(x*y)`;
-    COMPLEX_INV_II;GSYM complex_div]
-  THEN MESON_TAC[INPROD_CNJ;CX_IM_CNJ;REAL_CX]);;
+let SCHWARZ_INEQUALITY_ENHANCED = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:724:4:SCHWARZ_INEQUALITY_ENHANCED:0" {miz|!(s:(?1832376->real^2)->bool) inprod x y. (is_inner_space (s,inprod) /\ x IN s /\ y IN s
+==> real_of_complex ((inprod x y - inprod y x) / (Cx (&2) * ii)) pow 2 <=
+    real_of_complex (inprod x x) * real_of_complex (inprod y y))
+proof
+  (!(s :(?1832376->real^2)->bool).
+   forall inprod x y.
+       is_inner_space (s,inprod) /\ x IN s /\ y IN s
+       ==> real (--ii * (inprod x y - inprod y x) / Cx (&2))) [sufficient7] by MESON_TAC [INPROD_CNJ; CX_IM_CNJ; REAL_CX];
+  (!(s :(?1832376->real^2)->bool).
+   forall inprod x y.
+       is_inner_space (s,inprod) /\ x IN s /\ y IN s
+       ==> (inprod x y - inprod y x) * inv (Cx (&2)) * inv ii =
+           inv ii * (inprod x y - inprod y x) * inv (Cx (&2)) /\
+           real (inv ii * (inprod x y - inprod y x) * inv (Cx (&2)))) [sufficient6] by REWRITE_TAC
+    [SIMPLE_COMPLEX_ARITH `x*y*inv ii=inv ii*(x*y)`;
+    COMPLEX_INV_II;
+    GSYM complex_div], sufficient7;
+  (!(s :(?1832376->real^2)->bool).
+   forall inprod x y.
+       is_inner_space (s,inprod) /\ x IN s /\ y IN s
+       ==> Cx
+           (real_of_complex
+           ((inprod x y - inprod y x) * inv (Cx (&2)) * inv ii)) =
+           inv ii * (inprod x y - cnj (inprod x y)) * inv (Cx (&2))) [sufficient5] by IMP_REWRITE_TAC [INPROD_CNJ; REAL_OF_COMPLEX], sufficient6;
+  (!(s :(?1832376->real^2)->bool).
+   forall inprod x y.
+       is_inner_space (s,inprod) /\ x IN s /\ y IN s
+       ==> Cx
+           (real_of_complex ((inprod x y - inprod y x) / (Cx (&2) * ii))) =
+           Cx (Im (inprod x y))) [sufficient4] by REWRITE_TAC [CX_IM_CNJ; GSYM COMPLEX_INV_II; complex_div; COMPLEX_INV_MUL], sufficient5;
+  (!(s :(?1832376->real^2)->bool).
+   forall inprod x y.
+       is_inner_space (s,inprod) /\ x IN s /\ y IN s
+       ==> real_of_complex ((inprod x y - inprod y x) / (Cx (&2) * ii)) =
+           Im (inprod x y)) [sufficient3] by ONCE_REWRITE_TAC [GSYM CX_INJ], sufficient4;
+  (!(s :(?1832376->real^2)->bool).
+   forall inprod x y.
+       is_inner_space (s,inprod) /\ x IN s /\ y IN s
+       ==> real_of_complex ((inprod x y - inprod y x) / (Cx (&2) * ii)) pow
+           2 =
+           Im (inprod x y) pow 2) [sufficient2] by IMP_REWRITE_TAC [MESON [] `(x:real) = y ==> x pow 2 = y pow 2`], sufficient3;
+  (!(s :(?1832376->real^2)->bool).
+   forall inprod x y.
+       is_inner_space (s,inprod) /\ x IN s /\ y IN s
+       ==> &0 <= Re (inprod x y) pow 2 /\
+           real_of_complex ((inprod x y - inprod y x) / (Cx (&2) * ii)) pow
+           2 =
+           Im (inprod x y) pow 2) [sufficient] by REWRITE_TAC [REAL_LE_POW_2], sufficient2;
+qed by IMP_REWRITE_TAC
+  [MATCH_MP
+     (MESON [REAL_LE_TRANS]
+        `!f g. (P ==> f x y <= g x y) ==> P /\ z <= f x y ==> z <= g x y`)
+     (SPEC_ALL SCHWARZ_INEQUALITY);
+  MATCH_MP (REAL_ARITH `x=y+z ==> &0<=y /\ t=z ==> t<=x`)
+    COMPLEX_SQNORM], sufficient;
+|miz});;
 
 
 (* ------------------------------------------------------------------------- *)
@@ -931,8 +1485,50 @@ let cop_pow = define
 let cop_cnj = new_definition
   `cop_cnj:cop->cop = (o) cfun_cnj`;;
 
-let cop_defs = CONJS
-  [cop_add;cop_sub;cop_neg;cop_mul;cop_smul;cop_zero;I_THM;cop_pow;cop_cnj];;
+let cop_defs = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:777:4:cop_defs:0" {miz|parameter op be (A->real^2)->A->real^2;
+parameter n be num;
+(cop_add:((B->real^2)->A->real^2)->((B->real^2)->A->real^2)->(B->real^2)->A->real^2) =
+(fun_map2:((A->real^2)->(A->real^2)->A->real^2)->((B->real^2)->A->real^2)->((B->real^2)->A->real^2)->(B->real^2)->A->real^2)
+(cfun_add:(A->real^2)->(A->real^2)->A->real^2) /\
+(cop_sub:((B->real^2)->A->real^2)->((B->real^2)->A->real^2)->(B->real^2)->A->real^2) =
+(fun_map2:((A->real^2)->(A->real^2)->A->real^2)->((B->real^2)->A->real^2)->((B->real^2)->A->real^2)->(B->real^2)->A->real^2)
+(cfun_sub:(A->real^2)->(A->real^2)->A->real^2) /\
+(cop_neg:((B->real^2)->A->real^2)->(B->real^2)->A->real^2) =
+((o):((A->real^2)->A->real^2)->((B->real^2)->A->real^2)->(B->real^2)->A->real^2)
+(cfun_neg:(A->real^2)->A->real^2) /\
+(cop_mul:((B->real^2)->A->real^2)->((C->real^2)->B->real^2)->(C->real^2)->A->real^2) =
+((o):((B->real^2)->A->real^2)->((C->real^2)->B->real^2)->(C->real^2)->A->real^2) /\
+(cop_smul:real^2->((B->real^2)->A->real^2)->(B->real^2)->A->real^2) =
+((o):((A->real^2)->A->real^2)->((B->real^2)->A->real^2)->(B->real^2)->A->real^2) o
+(cfun_smul:real^2->(A->real^2)->A->real^2) /\
+(cop_zero:(B->real^2)->A->real^2) =
+(K:(A->real^2)->(B->real^2)->A->real^2) (cfun_zero:A->real^2) /\
+(!(x:A). (I:A->A) (x:A) = (x:A)) /\
+((cop_pow:((A->real^2)->A->real^2)->num->(A->real^2)->A->real^2)
+ (op:(A->real^2)->A->real^2)
+ 0 =
+ (I:(A->real^2)->A->real^2) /\
+ (cop_pow:((A->real^2)->A->real^2)->num->(A->real^2)->A->real^2)
+ (op:(A->real^2)->A->real^2)
+ ((SUC:num->num) (n:num)) =
+ (cop_mul:((A->real^2)->A->real^2)->((A->real^2)->A->real^2)->(A->real^2)->A->real^2)
+ (op:(A->real^2)->A->real^2)
+ ((cop_pow:((A->real^2)->A->real^2)->num->(A->real^2)->A->real^2)
+  (op:(A->real^2)->A->real^2)
+ (n:num))) /\
+(cop_cnj:((B->real^2)->A->real^2)->(B->real^2)->A->real^2) =
+((o):((A->real^2)->A->real^2)->((B->real^2)->A->real^2)->(B->real^2)->A->real^2)
+(cfun_cnj:(A->real^2)->A->real^2) [1] by ACCEPT_TAC (CONJS
+  [cop_add;
+  cop_sub;
+  cop_neg;
+  cop_mul;
+  cop_smul;
+  cop_zero;
+  I_THM;
+  cop_pow;
+  cop_cnj]);
+|miz});;
 
 let prioritize_cop () =
   overload_interface("+",`cop_add:cop->cop->cop`);
@@ -950,7 +1546,63 @@ let COP_EQ = Miz3_inline.prove
   ("@binding:Functionspaces/cfunspace.ml:791:4:COP_EQ:0", {miz|!(f:(B->real^2)->A->real^2) g. (f = g <=> (forall x. f x = g x)) by REWRITE_TAC [FUN_EQ_THM];
 |miz}));;
 
-let COP_TO_CFUN = CONJS [FUN_MAP_THMS;o_THM;cop_defs;COP_EQ];;
+let COP_TO_CFUN = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:795:4:COP_TO_CFUN:0" {miz|parameter op be (A->real^2)->A->real^2;
+parameter n be num;
+((!(x:?1827865) (y:?1827868).
+      (K:?1827865->?1827868->?1827865) (x:?1827865) (y:?1827868) =
+      (x:?1827865)) /\
+ (!(f:B->C) (g:A->B) (x:A).
+      ((f:B->C) o (g:A->B)) (x:A) = (f:B->C) ((g:A->B) (x:A))) /\
+ (!(f:?1827846->?1827845->?1827834) (g1:?1827848->?1827846) (g2:?1827848->?1827845) 
+      (x:?1827848).
+      (fun_map2:(?1827846->?1827845->?1827834)->(?1827848->?1827846)->(?1827848->?1827845)->?1827848->?1827834)
+      (f:?1827846->?1827845->?1827834)
+      (g1:?1827848->?1827846)
+      (g2:?1827848->?1827845)
+      (x:?1827848) =
+      (f:?1827846->?1827845->?1827834)
+      ((g1:?1827848->?1827846) (x:?1827848))
+      ((g2:?1827848->?1827845) (x:?1827848)))) /\
+(!(f:B->C) (g:A->B) (x:A).
+     ((f:B->C) o (g:A->B)) (x:A) = (f:B->C) ((g:A->B) (x:A))) /\
+((cop_add:((B->real^2)->A->real^2)->((B->real^2)->A->real^2)->(B->real^2)->A->real^2) =
+ (fun_map2:((A->real^2)->(A->real^2)->A->real^2)->((B->real^2)->A->real^2)->((B->real^2)->A->real^2)->(B->real^2)->A->real^2)
+ (cfun_add:(A->real^2)->(A->real^2)->A->real^2) /\
+ (cop_sub:((B->real^2)->A->real^2)->((B->real^2)->A->real^2)->(B->real^2)->A->real^2) =
+ (fun_map2:((A->real^2)->(A->real^2)->A->real^2)->((B->real^2)->A->real^2)->((B->real^2)->A->real^2)->(B->real^2)->A->real^2)
+ (cfun_sub:(A->real^2)->(A->real^2)->A->real^2) /\
+ (cop_neg:((B->real^2)->A->real^2)->(B->real^2)->A->real^2) =
+ ((o):((A->real^2)->A->real^2)->((B->real^2)->A->real^2)->(B->real^2)->A->real^2)
+ (cfun_neg:(A->real^2)->A->real^2) /\
+ (cop_mul:((B->real^2)->A->real^2)->((C->real^2)->B->real^2)->(C->real^2)->A->real^2) =
+ ((o):((B->real^2)->A->real^2)->((C->real^2)->B->real^2)->(C->real^2)->A->real^2) /\
+ (cop_smul:real^2->((B->real^2)->A->real^2)->(B->real^2)->A->real^2) =
+ ((o):((A->real^2)->A->real^2)->((B->real^2)->A->real^2)->(B->real^2)->A->real^2) o
+ (cfun_smul:real^2->(A->real^2)->A->real^2) /\
+ (cop_zero:(B->real^2)->A->real^2) =
+ (K:(A->real^2)->(B->real^2)->A->real^2) (cfun_zero:A->real^2) /\
+ (!(x:A). (I:A->A) (x:A) = (x:A)) /\
+ ((cop_pow:((A->real^2)->A->real^2)->num->(A->real^2)->A->real^2)
+  (op:(A->real^2)->A->real^2)
+  0 =
+  (I:(A->real^2)->A->real^2) /\
+  (cop_pow:((A->real^2)->A->real^2)->num->(A->real^2)->A->real^2)
+  (op:(A->real^2)->A->real^2)
+  ((SUC:num->num) (n:num)) =
+  (cop_mul:((A->real^2)->A->real^2)->((A->real^2)->A->real^2)->(A->real^2)->A->real^2)
+  (op:(A->real^2)->A->real^2)
+  ((cop_pow:((A->real^2)->A->real^2)->num->(A->real^2)->A->real^2)
+   (op:(A->real^2)->A->real^2)
+  (n:num))) /\
+ (cop_cnj:((B->real^2)->A->real^2)->(B->real^2)->A->real^2) =
+ ((o):((A->real^2)->A->real^2)->((B->real^2)->A->real^2)->(B->real^2)->A->real^2)
+ (cfun_cnj:(A->real^2)->A->real^2)) /\
+(!(f:(B->real^2)->A->real^2) (g:(B->real^2)->A->real^2).
+     ((f:(B->real^2)->A->real^2) = (g:(B->real^2)->A->real^2)) =
+     (!(x:B->real^2).
+          (f:(B->real^2)->A->real^2) (x:B->real^2) =
+          (g:(B->real^2)->A->real^2) (x:B->real^2))) [1] by MIZ3_HOL_RULE (CONJS [FUN_MAP_THMS; o_THM; cop_defs; COP_EQ]);
+|miz});;
 
 let COP_POW_CONV =
   let th = REWRITE_CONV[cop_pow;cop_mul;I_O_ID] `cop_pow t (SUC 0)` in
@@ -1093,8 +1745,17 @@ let COP_NEG_ADD = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:879
 let COP_NEG_SUB = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:881:4:COP_NEG_SUB:0" {miz|!(op1:(?1833416->real^2)->?1833417->real^2) op2. (--(op1 - op2) = --op1 + op2) by COP_ARITH;
 |miz});;
 
-let COP_NEG_CLAUSES = CONJS [COP_NEG_NEG;COP_NEG_ADD;COP_NEG_SUB;
-  COP_SUB;COP_SUB_NEG];;
+let COP_NEG_CLAUSES = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:883:4:COP_NEG_CLAUSES:0" {miz|(!(op :(?1833338->real^2)->?1833339->real^2).
+ cop_neg (cop_neg op) = op) /\
+(!(op1 :(?1833376->real^2)->?1833377->real^2).
+ !op2. cop_neg (cop_add op1 op2) = cop_add (cop_neg op1) (cop_neg op2)) /\
+(!(op1 :(?1833416->real^2)->?1833417->real^2).
+ !op2. cop_neg (cop_sub op1 op2) = cop_add (cop_neg op1) op2) /\
+(!(op1 :(?1833284->real^2)->?1833285->real^2).
+ !op2. cop_sub op1 op2 = cop_add op1 (cop_neg op2)) /\
+(!(op1 :(?1833316->real^2)->?1833317->real^2).
+ !op2. cop_sub op1 op2 = cop_add op1 (cop_neg op2)) [1] by MIZ3_HOL_RULE (CONJS [COP_NEG_NEG; COP_NEG_ADD; COP_NEG_SUB; COP_SUB; COP_SUB_NEG]);
+|miz});;
 
 let COP_SMUL_ASSOC = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:886:4:COP_SMUL_ASSOC:0" {miz|!a b (op:(?1833461->real^2)->?1833462->real^2). (a % (b % op) = (a * b) % op) by COP_ARITH;
 |miz});;
@@ -1192,8 +1853,33 @@ let COP_SUB_RZERO = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:9
 let COP_SMUL_LZERO = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:949:4:COP_SMUL_LZERO:0" {miz|!(x:(?1834579->real^2)->?1834580->real^2). (Cx (&0) % x = cop_zero) by COP_ARITH;
 |miz});;
 
-let COP_ZERO_CLAUSES = CONJS
-  [COP_MUL_LZERO;COP_SUB_REFL;COP_ADD_RID;COP_ADD_LID;COP_SMUL_RZERO];;
+let COP_ZERO_CLAUSES = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:951:4:COP_ZERO_CLAUSES:0" {miz|parameter a be real^2;
+(!(op:(?1834394->real^2)->?1834393->real^2).
+     (cop_mul:((?1834393->real^2)->?1834395->real^2)->((?1834394->real^2)->?1834393->real^2)->(?1834394->real^2)->?1834395->real^2)
+     (cop_zero:(?1834393->real^2)->?1834395->real^2)
+     (op:(?1834394->real^2)->?1834393->real^2) =
+     (cop_zero:(?1834394->real^2)->?1834395->real^2)) /\
+(!(op:(?1834412->real^2)->?1834413->real^2).
+     (cop_sub:((?1834412->real^2)->?1834413->real^2)->((?1834412->real^2)->?1834413->real^2)->(?1834412->real^2)->?1834413->real^2)
+     (op:(?1834412->real^2)->?1834413->real^2)
+     (op:(?1834412->real^2)->?1834413->real^2) =
+     (cop_zero:(?1834412->real^2)->?1834413->real^2)) /\
+(!(op:(?1834462->real^2)->?1834463->real^2).
+     (cop_add:((?1834462->real^2)->?1834463->real^2)->((?1834462->real^2)->?1834463->real^2)->(?1834462->real^2)->?1834463->real^2)
+     (op:(?1834462->real^2)->?1834463->real^2)
+     (cop_zero:(?1834462->real^2)->?1834463->real^2) =
+     (op:(?1834462->real^2)->?1834463->real^2)) /\
+(!(op:(?1834479->real^2)->?1834480->real^2).
+     (cop_add:((?1834479->real^2)->?1834480->real^2)->((?1834479->real^2)->?1834480->real^2)->(?1834479->real^2)->?1834480->real^2)
+     (cop_zero:(?1834479->real^2)->?1834480->real^2)
+     (op:(?1834479->real^2)->?1834480->real^2) =
+     (op:(?1834479->real^2)->?1834480->real^2)) /\
+(!(op:?1834506).
+     (cop_smul:real^2->((?1834518->real^2)->?1834519->real^2)->(?1834518->real^2)->?1834519->real^2)
+     (a:real^2)
+     (cop_zero:(?1834518->real^2)->?1834519->real^2) =
+     (cop_zero:(?1834518->real^2)->?1834519->real^2)) [1] by MIZ3_HOL_RULE (CONJS [COP_MUL_LZERO; COP_SUB_REFL; COP_ADD_RID; COP_ADD_LID; COP_SMUL_RZERO]);
+|miz});;
 
 let COP_ADD_MUL_RDISTRIB =
   (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:954:4:COP_ADD_MUL_RDISTRIB:0" {miz|!(op1:(?1834630->real^2)->?1834632->real^2) op2 (op3:(?1834631->real^2)->?1834630->real^2). ((op1 + op2) ** op3 = op1 ** op3 + op2 ** op3) by COP_ARITH;
@@ -1330,8 +2016,38 @@ let LINCOP_MUL_RSMUL = Miz3_inline.prove
   ("@binding:Functionspaces/cfunspace.ml:1014:4:LINCOP_MUL_RSMUL:0", {miz|!a (op1:(?1835303->real^2)->?1835302->real^2) (op2:(?1835302->real^2)->?1835304->real^2). (is_linear_cop op2 ==> op2 ** a % op1 = a % (op2 ** op1)) by SIMP_TAC [is_linear_cop; COP_TO_CFUN];
 |miz}));;
 
-let LINCOP_SMUL_CLAUSES = CONJS [LINCOP_MUL_RSMUL;COP_ADD_LDISTRIB;
-  COP_SUB_LDISTRIB;COP_MUL_LSMUL;COP_MUL_ASSOC;COP_MUL_LID];;
+let LINCOP_SMUL_CLAUSES = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:1018:4:LINCOP_SMUL_CLAUSES:0" {miz|parameter a be real^2;
+(!a (op1 :(?1835303->real^2)->?1835302->real^2) (op2 :(?1835302->real^2)->?1835304->real^2).
+     is_linear_cop (op2 :(?1835302->real^2)->?1835304->real^2)
+     ==> cop_mul (op2 :(?1835302->real^2)->?1835304->real^2)
+         (cop_smul a (op1 :(?1835303->real^2)->?1835302->real^2)) =
+         cop_smul a
+         (cop_mul (op2 :(?1835302->real^2)->?1835304->real^2)
+         (op1 :(?1835303->real^2)->?1835302->real^2))) /\
+(!a (op1 :(?1833609->real^2)->?1833610->real^2) op2.
+     cop_smul a
+     (cop_add (op1 :(?1833609->real^2)->?1833610->real^2) op2) =
+     cop_add (cop_smul a (op1 :(?1833609->real^2)->?1833610->real^2))
+     (cop_smul a op2)) /\
+(!a (x :(?1833758->real^2)->?1833759->real^2) y.
+     cop_smul a (cop_sub (x :(?1833758->real^2)->?1833759->real^2) y) =
+     cop_sub (cop_smul a (x :(?1833758->real^2)->?1833759->real^2))
+     (cop_smul a y)) /\
+(!(op1 :(?1833554->real^2)->?1833556->real^2).
+ (!(op2 :(?1833555->real^2)->?1833554->real^2).
+  cop_mul (cop_smul a op1) op2 = cop_smul a (cop_mul op1 op2))) /\
+(!(x :(?1834115->real^2)->?1834112->real^2).
+ !y (z :(?1834114->real^2)->?1834113->real^2).
+     cop_mul (cop_mul x y) (z :(?1834114->real^2)->?1834113->real^2) =
+     cop_mul x (cop_mul y (z :(?1834114->real^2)->?1834113->real^2))) /\
+(!(op :(?1832929->real^2)->?1832930->real^2). cop_mul I op = op) [1] by MIZ3_HOL_RULE (CONJS
+  [LINCOP_MUL_RSMUL;
+  COP_ADD_LDISTRIB;
+  COP_SUB_LDISTRIB;
+  COP_MUL_LSMUL;
+  COP_MUL_ASSOC;
+  COP_MUL_LID]);
+|miz});;
 
 let LINCOP_MUL_RMUL = Miz3_inline.prove
   (`!op1 op2. is_linear_cop op2 ==> op2 ** (a % op1) = a % (op2 ** op1)`,
@@ -1352,8 +2068,39 @@ let LINCOP_SUB_MUL_LDISTRIB = Miz3_inline.prove
 |miz}));;
 
 let LINCOP_MUL_DISTRIB_CLAUSES =
-  CONJS[COP_ADD_MUL_RDISTRIB;COP_SUB_MUL_RDISTRIB;LINCOP_ADD_MUL_LDISTRIB;
-    LINCOP_SUB_MUL_LDISTRIB];;
+  (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:1035:4:LINCOP_MUL_DISTRIB_CLAUSES:0" {miz|(!(op1 :(?1834630->real^2)->?1834632->real^2).
+ !op2 (op3 :(?1834631->real^2)->?1834630->real^2).
+     cop_mul (cop_add op1 op2)
+     (op3 :(?1834631->real^2)->?1834630->real^2) =
+     cop_add (cop_mul op1 (op3 :(?1834631->real^2)->?1834630->real^2))
+     (cop_mul op2 (op3 :(?1834631->real^2)->?1834630->real^2))) /\
+(!(op1 :(?1834693->real^2)->?1834695->real^2).
+ !op2 (op3 :(?1834694->real^2)->?1834693->real^2).
+     cop_mul (cop_sub op1 op2)
+     (op3 :(?1834694->real^2)->?1834693->real^2) =
+     cop_sub (cop_mul op1 (op3 :(?1834694->real^2)->?1834693->real^2))
+     (cop_mul op2 (op3 :(?1834694->real^2)->?1834693->real^2))) /\
+(!(op1 :(?1835423->real^2)->?1835422->real^2).
+ !op2 (op3 :(?1835422->real^2)->?1835424->real^2).
+     is_linear_cop (op3 :(?1835422->real^2)->?1835424->real^2)
+     ==> cop_mul (op3 :(?1835422->real^2)->?1835424->real^2)
+         (cop_add op1 op2) =
+         cop_add
+         (cop_mul (op3 :(?1835422->real^2)->?1835424->real^2) op1)
+         (cop_mul (op3 :(?1835422->real^2)->?1835424->real^2) op2)) /\
+(!(op1 :(?1835491->real^2)->?1835490->real^2).
+ !op2 (op3 :(?1835490->real^2)->?1835492->real^2).
+     is_linear_cop (op3 :(?1835490->real^2)->?1835492->real^2)
+     ==> cop_mul (op3 :(?1835490->real^2)->?1835492->real^2)
+         (cop_sub op1 op2) =
+         cop_sub
+         (cop_mul (op3 :(?1835490->real^2)->?1835492->real^2) op1)
+         (cop_mul (op3 :(?1835490->real^2)->?1835492->real^2) op2)) [1] by MIZ3_HOL_RULE (CONJS
+  [COP_ADD_MUL_RDISTRIB;
+  COP_SUB_MUL_RDISTRIB;
+  LINCOP_ADD_MUL_LDISTRIB;
+  LINCOP_SUB_MUL_LDISTRIB]);
+|miz});;
 
 let LINCOP_CFUN_ZERO = Miz3_inline.prove
   (`!op. is_linear_cop op ==> op cfun_zero = cfun_zero`,
@@ -1558,8 +2305,23 @@ let MUL_LINCOP = Miz3_inline.prove
   ("@binding:Functionspaces/cfunspace.ml:1072:4:MUL_LINCOP:0", {miz|!(op1:(?1835736->real^2)->?1835738->real^2) (op2:(?1835737->real^2)->?1835736->real^2). (is_linear_cop op1 /\ is_linear_cop op2 ==> is_linear_cop (op1 ** op2)) by SIMP_TAC [is_linear_cop; COP_TO_CFUN];
 |miz}));;
 
-let ARITH_LINCOP_CLAUSES = CONJS
-  [ADD_LINCOP;SUB_LINCOP;SMUL_LINCOP;MUL_LINCOP];;
+let ARITH_LINCOP_CLAUSES = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:1078:4:ARITH_LINCOP_CLAUSES:0" {miz|(!(op1 :(?1835651->real^2)->?1835652->real^2).
+ !op2.
+     is_linear_cop op1 /\ is_linear_cop op2
+     ==> is_linear_cop (cop_add op1 op2)) /\
+(!(op1 :(?1835680->real^2)->?1835681->real^2).
+ !op2.
+     is_linear_cop op1 /\ is_linear_cop op2
+     ==> is_linear_cop (cop_sub op1 op2)) /\
+(!a (op :(?1835705->real^2)->?1835706->real^2).
+     is_linear_cop (op :(?1835705->real^2)->?1835706->real^2)
+     ==> is_linear_cop
+         (cop_smul a (op :(?1835705->real^2)->?1835706->real^2))) /\
+(!(op1 :(?1835736->real^2)->?1835738->real^2).
+ (!(op2 :(?1835737->real^2)->?1835736->real^2).
+  is_linear_cop op1 /\ is_linear_cop op2
+  ==> is_linear_cop (cop_mul op1 op2))) [1] by MIZ3_HOL_RULE (CONJS [ADD_LINCOP; SUB_LINCOP; SMUL_LINCOP; MUL_LINCOP]);
+|miz});;
 
 let linearity_thms = ref [];;
 let add_linearity_thm thm =
@@ -2009,9 +2771,8 @@ let IS_CLOSED_SCALAR = Miz3_inline.prove
   ("@binding:Functionspaces/cfunspace.ml:1315:4:IS_CLOSED_SCALAR:0", {miz|!(s:(?1837033->real^2)->bool) a. (is_cfun_subspace s ==> is_closed_by s (a % I)) by SIMP_TAC [is_closed_by; is_cfun_subspace; COP_TO_CFUN];
 |miz}));;
 
-let IS_CLOSED_INPROD_SCALAR = inner_space_prove
-  (`!a. is_closed_by s (a % I):`,
-  SIMP_TAC[is_closed_by;is_inner_space;IS_CLOSED_SCALAR]);;
+let IS_CLOSED_INPROD_SCALAR = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:1319:4:IS_CLOSED_INPROD_SCALAR:0" {miz|!(s:(?1837066->real^2)->bool) inprod a. (is_inner_space (s,inprod) ==> is_closed_by s (a % I)) by SIMP_TAC [is_closed_by; is_inner_space; IS_CLOSED_SCALAR];
+|miz});;
 
 let IS_CLOSED_BY_COP_SMUL = Miz3_inline.prove
   (`!s a op.
@@ -2041,74 +2802,1189 @@ let is_hermitian = new_definition
       /\ is_linear_cop op1 /\ is_linear_cop op2
       /\ !x y. x IN s /\ y IN s ==> inprod x (op1 y) = inprod (op2 x) y`;;
 
-let HERM_LINCOP = full_inner_space_prove
-  (`!op1 op2. is_hermitian is op1 op2 ==> is_linear_cop op1
-                /\ is_linear_cop op2:`,
-  SIMP_TAC[FORALL_INNER_SPACE_THM;is_hermitian]);;
+let HERM_LINCOP = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:1347:4:HERM_LINCOP:0" {miz|!(is:((?1837208->real^2)->bool)#((?1837208->real^2)->(?1837208->real^2)->real^2)) op1 op2. (is_inner_space is /\ is_hermitian is op1 op2
+==> is_linear_cop op1 /\ is_linear_cop op2) by SIMP_TAC [FORALL_INNER_SPACE_THM; is_hermitian];
+|miz});;
 
-let HERM_LINCOP_L = full_inner_space_prove
-  (`!op1 op2. is_hermitian is op1 op2 ==> is_linear_cop op1:`,
-  SIMP_TAC[FORALL_INNER_SPACE_THM;is_hermitian]);;
+let HERM_LINCOP_L = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:1352:4:HERM_LINCOP_L:0" {miz|!(is:((?1837239->real^2)->bool)#((?1837239->real^2)->(?1837239->real^2)->real^2)) op1 op2. (is_inner_space is /\ is_hermitian is op1 op2 ==> is_linear_cop op1) by SIMP_TAC [FORALL_INNER_SPACE_THM; is_hermitian];
+|miz});;
 
-let HERM_LINCOP_R = full_inner_space_prove
-  (`!op1 op2. is_hermitian is op1 op2 ==> is_linear_cop op2:`,
-  SIMP_TAC[FORALL_INNER_SPACE_THM;is_hermitian]);;
+let HERM_LINCOP_R = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:1356:4:HERM_LINCOP_R:0" {miz|!(is:((?1837265->real^2)->bool)#((?1837265->real^2)->(?1837265->real^2)->real^2)) op1 op2. (is_inner_space is /\ is_hermitian is op1 op2 ==> is_linear_cop op2) by SIMP_TAC [FORALL_INNER_SPACE_THM; is_hermitian];
+|miz});;
 
-let HERM_IS_CLOSED_BY_L = inner_space_prove
-  (`!op1 op2. is_hermitian (s,inprod) op1 op2 ==> is_closed_by s op1:`,
-  SIMP_TAC[is_hermitian]);;
+let HERM_IS_CLOSED_BY_L = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:1360:4:HERM_IS_CLOSED_BY_L:0" {miz|!(s:(?1837295->real^2)->bool) inprod op1 op2. (is_inner_space (s,inprod) /\ is_hermitian (s,inprod) op1 op2
+==> is_closed_by s op1) by SIMP_TAC [is_hermitian];
+|miz});;
 
-let HERM_IS_CLOSED_BY_R = inner_space_prove
-  (`!op1 op2. is_hermitian (s,inprod) op1 op2 ==> is_closed_by s op2:`,
-  SIMP_TAC[is_hermitian]);;
+let HERM_IS_CLOSED_BY_R = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:1364:4:HERM_IS_CLOSED_BY_R:0" {miz|!(s:(?1837333->real^2)->bool) inprod op1 op2. (is_inner_space (s,inprod) /\ is_hermitian (s,inprod) op1 op2
+==> is_closed_by s op2) by SIMP_TAC [is_hermitian];
+|miz});;
 
 
-let HERM_ITSELF = inner_space_prove
-  (`!op1 op2 x y. is_hermitian (s,inprod) op1 op2 /\ x IN s /\ y IN s ==>
-   inprod x (op1 y) = inprod (op2 x) y:`,
-  SIMP_TAC[is_hermitian]);;
+let HERM_ITSELF = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:1369:4:HERM_ITSELF:0" {miz|!(s:(?1837371->real^2)->bool) inprod op1 op2 x y. (is_inner_space (s,inprod) /\
+is_hermitian (s,inprod) op1 op2 /\
+x IN s /\
+y IN s
+==> inprod x (op1 y) = inprod (op2 x) y) by SIMP_TAC [is_hermitian];
+|miz});;
 
-let ADD_HERM = full_inner_space_prove
-  (`!op1 op2 op3 op4.
-    is_hermitian is op1 op2 /\ is_hermitian is op3 op4
-    ==> is_hermitian is (op1+op3) (op2+op4):`,
-  REWRITE_TAC[FORALL_INNER_SPACE_THM;is_hermitian;is_closed_by]
-  THEN SIMP_HORN_TAC THEN REPEAT STRIP_TAC THEN TRY LINEARITY_TAC
-  THEN IMP_REWRITE_TAC [COP_TO_CFUN;CFUN_SUBSPACE_ADD;INNER_SPACE_IS_SUBSPACE;
-    INPROD_ADD_LDIST;INPROD_ADD_RDIST]);;
+let ADD_HERM = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:1374:4:ADD_HERM:0" {miz|(!(is :((?1837471->real^2)->bool)#((?1837471->real^2)->(?1837471->real^2)->real^2)).
+ !op1 op2 op3 op4.
+     is_inner_space is /\
+     is_hermitian is op1 op2 /\
+     is_hermitian is op3 op4
+     ==> is_hermitian is (cop_add op1 op3) (cop_add op2 op4)) [1]
+proof
+  !op2 op4 op1 op3 inprod (x :?1837471->real^2) s.
+      (x :?1837471->real^2) IN s
+      ==> is_inner_space (s,inprod)
+      ==> (!(x :?1837471->real^2).
+           !y. x IN s /\ y IN s ==> inprod x (op1 y) = inprod (op2 x) y)
+      ==> is_linear_cop op2
+      ==> is_linear_cop op1
+      ==> (!(x :?1837471->real^2). x IN s ==> op2 x IN s)
+      ==> (!(x :?1837471->real^2). x IN s ==> op1 x IN s)
+      ==> (!(x :?1837471->real^2).
+           !y. x IN s /\ y IN s ==> inprod x (op3 y) = inprod (op4 x) y)
+      ==> is_linear_cop op4
+      ==> is_linear_cop op3
+      ==> (!(x :?1837471->real^2). x IN s ==> op4 x IN s)
+      ==> (!(x :?1837471->real^2). x IN s ==> op3 x IN s)
+      ==> cop_add op1 op3 (x :?1837471->real^2) IN s [2]
+  proof
+    let op2 op4 op1 op3 be (?1837471->real^2)->?1837471->real^2;
+    let inprod be (?1837471->real^2)->(?1837471->real^2)->real^2;
+    let x be ?1837471->real^2;
+    let s be (?1837471->real^2)->bool;
+    assume x IN s [3];
+    assume is_inner_space (s,inprod) [4];
+    assume !x y.
+               x IN s /\ y IN s ==> inprod x (op1 y) = inprod (op2 x) y [5];
+    assume is_linear_cop op2 [6];
+    assume is_linear_cop op1 [7];
+    assume !x. x IN s ==> op2 x IN s [8];
+    assume !x. x IN s ==> op1 x IN s [9];
+    assume !x y.
+               x IN s /\ y IN s ==> inprod x (op3 y) = inprod (op4 x) y [10];
+    assume is_linear_cop op4 [11];
+    assume is_linear_cop op3 [12];
+    assume !x. x IN s ==> op4 x IN s [13];
+    assume !x. x IN s ==> op3 x IN s [14];
+  qed by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (IMP_REWRITE_TAC
+  [COP_TO_CFUN;
+  CFUN_SUBSPACE_ADD;
+  INNER_SPACE_IS_SUBSPACE;
+  INPROD_ADD_LDIST;
+  INPROD_ADD_RDIST]),14,13,12,11,10,9,8,7,6,5,4,3;
+  !op1 op3 op2 op4 inprod (x :?1837471->real^2) s.
+      (x :?1837471->real^2) IN s
+      ==> is_inner_space (s,inprod)
+      ==> (!(x :?1837471->real^2).
+           !y. x IN s /\ y IN s ==> inprod x (op1 y) = inprod (op2 x) y)
+      ==> is_linear_cop op2
+      ==> is_linear_cop op1
+      ==> (!(x :?1837471->real^2). x IN s ==> op2 x IN s)
+      ==> (!(x :?1837471->real^2). x IN s ==> op1 x IN s)
+      ==> (!(x :?1837471->real^2).
+           !y. x IN s /\ y IN s ==> inprod x (op3 y) = inprod (op4 x) y)
+      ==> is_linear_cop op4
+      ==> is_linear_cop op3
+      ==> (!(x :?1837471->real^2). x IN s ==> op4 x IN s)
+      ==> (!(x :?1837471->real^2). x IN s ==> op3 x IN s)
+      ==> cop_add op2 op4 (x :?1837471->real^2) IN s [15]
+  proof
+    let op1 op3 op2 op4 be (?1837471->real^2)->?1837471->real^2;
+    let inprod be (?1837471->real^2)->(?1837471->real^2)->real^2;
+    let x be ?1837471->real^2;
+    let s be (?1837471->real^2)->bool;
+    assume x IN s [16];
+    assume is_inner_space (s,inprod) [17];
+    assume !x y.
+               x IN s /\ y IN s ==> inprod x (op1 y) = inprod (op2 x) y [18];
+    assume is_linear_cop op2 [19];
+    assume is_linear_cop op1 [20];
+    assume !x. x IN s ==> op2 x IN s [21];
+    assume !x. x IN s ==> op1 x IN s [22];
+    assume !x y.
+               x IN s /\ y IN s ==> inprod x (op3 y) = inprod (op4 x) y [23];
+    assume is_linear_cop op4 [24];
+    assume is_linear_cop op3 [25];
+    assume !x. x IN s ==> op4 x IN s [26];
+    assume !x. x IN s ==> op3 x IN s [27];
+  qed by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (IMP_REWRITE_TAC
+  [COP_TO_CFUN;
+  CFUN_SUBSPACE_ADD;
+  INNER_SPACE_IS_SUBSPACE;
+  INPROD_ADD_LDIST;
+  INPROD_ADD_RDIST]),27,26,25,24,23,22,21,20,19,18,17,16;
+  !op2 op4 op1 op3 inprod (s :(?1837471->real^2)->bool).
+      is_inner_space ((s :(?1837471->real^2)->bool),inprod)
+      ==> (!x y.
+               x IN (s :(?1837471->real^2)->bool) /\
+               y IN (s :(?1837471->real^2)->bool)
+               ==> inprod x (op1 y) = inprod (op2 x) y)
+      ==> is_linear_cop op2
+      ==> is_linear_cop op1
+      ==> (!x.
+               x IN (s :(?1837471->real^2)->bool)
+               ==> op2 x IN (s :(?1837471->real^2)->bool))
+      ==> (!x.
+               x IN (s :(?1837471->real^2)->bool)
+               ==> op1 x IN (s :(?1837471->real^2)->bool))
+      ==> (!x y.
+               x IN (s :(?1837471->real^2)->bool) /\
+               y IN (s :(?1837471->real^2)->bool)
+               ==> inprod x (op3 y) = inprod (op4 x) y)
+      ==> is_linear_cop op4
+      ==> is_linear_cop op3
+      ==> (!x.
+               x IN (s :(?1837471->real^2)->bool)
+               ==> op4 x IN (s :(?1837471->real^2)->bool))
+      ==> (!x.
+               x IN (s :(?1837471->real^2)->bool)
+               ==> op3 x IN (s :(?1837471->real^2)->bool))
+      ==> is_linear_cop (cop_add op1 op3) [28]
+  proof
+    let op2 op4 op1 op3 be (?1837471->real^2)->?1837471->real^2;
+    let inprod be (?1837471->real^2)->(?1837471->real^2)->real^2;
+    let s be (?1837471->real^2)->bool;
+    assume is_inner_space (s,inprod) [29];
+    assume !x y.
+               x IN s /\ y IN s ==> inprod x (op1 y) = inprod (op2 x) y [30];
+    assume is_linear_cop op2 [31];
+    assume is_linear_cop op1 [32];
+    assume !x. x IN s ==> op2 x IN s [33];
+    assume !x. x IN s ==> op1 x IN s [34];
+    assume !x y.
+               x IN s /\ y IN s ==> inprod x (op3 y) = inprod (op4 x) y [35];
+    assume is_linear_cop op4 [36];
+    assume is_linear_cop op3 [37];
+    assume !x. x IN s ==> op4 x IN s [38];
+    assume !x. x IN s ==> op3 x IN s [39];
+  qed
+    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (TRY LINEARITY_TAC),39,38,37,36,35,34,33,32,31,30,29;
+  !op1 op3 op2 op4 inprod (s :(?1837471->real^2)->bool).
+      is_inner_space ((s :(?1837471->real^2)->bool),inprod)
+      ==> (!x y.
+               x IN (s :(?1837471->real^2)->bool) /\
+               y IN (s :(?1837471->real^2)->bool)
+               ==> inprod x (op1 y) = inprod (op2 x) y)
+      ==> is_linear_cop op2
+      ==> is_linear_cop op1
+      ==> (!x.
+               x IN (s :(?1837471->real^2)->bool)
+               ==> op2 x IN (s :(?1837471->real^2)->bool))
+      ==> (!x.
+               x IN (s :(?1837471->real^2)->bool)
+               ==> op1 x IN (s :(?1837471->real^2)->bool))
+      ==> (!x y.
+               x IN (s :(?1837471->real^2)->bool) /\
+               y IN (s :(?1837471->real^2)->bool)
+               ==> inprod x (op3 y) = inprod (op4 x) y)
+      ==> is_linear_cop op4
+      ==> is_linear_cop op3
+      ==> (!x.
+               x IN (s :(?1837471->real^2)->bool)
+               ==> op4 x IN (s :(?1837471->real^2)->bool))
+      ==> (!x.
+               x IN (s :(?1837471->real^2)->bool)
+               ==> op3 x IN (s :(?1837471->real^2)->bool))
+      ==> is_linear_cop (cop_add op2 op4) [40]
+  proof
+    let op1 op3 op2 op4 be (?1837471->real^2)->?1837471->real^2;
+    let inprod be (?1837471->real^2)->(?1837471->real^2)->real^2;
+    let s be (?1837471->real^2)->bool;
+    assume is_inner_space (s,inprod) [41];
+    assume !x y.
+               x IN s /\ y IN s ==> inprod x (op1 y) = inprod (op2 x) y [42];
+    assume is_linear_cop op2 [43];
+    assume is_linear_cop op1 [44];
+    assume !x. x IN s ==> op2 x IN s [45];
+    assume !x. x IN s ==> op1 x IN s [46];
+    assume !x y.
+               x IN s /\ y IN s ==> inprod x (op3 y) = inprod (op4 x) y [47];
+    assume is_linear_cop op4 [48];
+    assume is_linear_cop op3 [49];
+    assume !x. x IN s ==> op4 x IN s [50];
+    assume !x. x IN s ==> op3 x IN s [51];
+  qed
+    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (TRY LINEARITY_TAC),51,50,49,48,47,46,45,44,43,42,41;
+  !s op1 op3 op2 op4 inprod x (y :?1837471->real^2).
+      (y :?1837471->real^2) IN s
+      ==> x IN s
+      ==> is_inner_space (s,inprod)
+      ==> (!x (y :?1837471->real^2).
+               x IN s /\ (y :?1837471->real^2) IN s
+               ==> inprod x (op1 (y :?1837471->real^2)) =
+                   inprod (op2 x) (y :?1837471->real^2))
+      ==> is_linear_cop op2
+      ==> is_linear_cop op1
+      ==> (!x. x IN s ==> op2 x IN s)
+      ==> (!x. x IN s ==> op1 x IN s)
+      ==> (!x (y :?1837471->real^2).
+               x IN s /\ (y :?1837471->real^2) IN s
+               ==> inprod x (op3 (y :?1837471->real^2)) =
+                   inprod (op4 x) (y :?1837471->real^2))
+      ==> is_linear_cop op4
+      ==> is_linear_cop op3
+      ==> (!x. x IN s ==> op4 x IN s)
+      ==> (!x. x IN s ==> op3 x IN s)
+      ==> inprod x (cop_add op1 op3 (y :?1837471->real^2)) =
+          inprod (cop_add op2 op4 x) (y :?1837471->real^2) [52]
+  proof
+    let s be (?1837471->real^2)->bool;
+    let op1 op3 op2 op4 be (?1837471->real^2)->?1837471->real^2;
+    let inprod be (?1837471->real^2)->(?1837471->real^2)->real^2;
+    let x y be ?1837471->real^2;
+    assume y IN s [53];
+    assume x IN s [54];
+    assume is_inner_space (s,inprod) [55];
+    assume !x y.
+               x IN s /\ y IN s ==> inprod x (op1 y) = inprod (op2 x) y [56];
+    assume is_linear_cop op2 [57];
+    assume is_linear_cop op1 [58];
+    assume !x. x IN s ==> op2 x IN s [59];
+    assume !x. x IN s ==> op1 x IN s [60];
+    assume !x y.
+               x IN s /\ y IN s ==> inprod x (op3 y) = inprod (op4 x) y [61];
+    assume is_linear_cop op4 [62];
+    assume is_linear_cop op3 [63];
+    assume !x. x IN s ==> op4 x IN s [64];
+    assume !x. x IN s ==> op3 x IN s [65];
+  qed by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (IMP_REWRITE_TAC
+  [COP_TO_CFUN;
+  CFUN_SUBSPACE_ADD;
+  INNER_SPACE_IS_SUBSPACE;
+  INPROD_ADD_LDIST;
+  INPROD_ADD_RDIST]),65,64,63,62,61,60,59,58,57,56,55,54,53;
+  !s inprod op1 op2 op3 op4.
+      (!(x :?1837471->real^2). x IN s ==> op3 x IN s) /\
+      (!(x :?1837471->real^2). x IN s ==> op4 x IN s) /\
+      is_linear_cop op3 /\
+      is_linear_cop op4 /\
+      (!(x :?1837471->real^2).
+       !y. x IN s /\ y IN s ==> inprod x (op3 y) = inprod (op4 x) y) /\
+      (!(x :?1837471->real^2). x IN s ==> op1 x IN s) /\
+      (!(x :?1837471->real^2). x IN s ==> op2 x IN s) /\
+      is_linear_cop op1 /\
+      is_linear_cop op2 /\
+      (!(x :?1837471->real^2).
+       !y. x IN s /\ y IN s ==> inprod x (op1 y) = inprod (op2 x) y) /\
+      is_inner_space (s,inprod)
+      ==> is_inner_space (s,inprod)
+      ==> (!(x :?1837471->real^2). x IN s ==> cop_add op1 op3 x IN s) /\
+          (!(x :?1837471->real^2). x IN s ==> cop_add op2 op4 x IN s) /\
+          is_linear_cop (cop_add op1 op3) /\
+          is_linear_cop (cop_add op2 op4) /\
+          (!(x :?1837471->real^2).
+           !y.
+               x IN s /\ y IN s
+               ==> inprod x (cop_add op1 op3 y) =
+                   inprod (cop_add op2 op4 x) y) [66]
+    by MIZ3_HOL_BRANCHES [] 5 (REPEAT STRIP_TAC),2,15,28,40,52;
+  (!(s :(?1837471->real^2)->bool).
+   !inprod op1 op2 op3 op4.
+       is_inner_space (s,inprod) /\
+       (is_inner_space (s,inprod)
+        ==> (!x. x IN s ==> op1 x IN s) /\
+            (!x. x IN s ==> op2 x IN s) /\
+            is_linear_cop op1 /\
+            is_linear_cop op2 /\
+            (!x y.
+                 x IN s /\ y IN s
+                 ==> inprod x (op1 y) = inprod (op2 x) y)) /\
+       (is_inner_space (s,inprod)
+        ==> (!x. x IN s ==> op3 x IN s) /\
+            (!x. x IN s ==> op4 x IN s) /\
+            is_linear_cop op3 /\
+            is_linear_cop op4 /\
+            (!x y.
+                 x IN s /\ y IN s
+                 ==> inprod x (op3 y) = inprod (op4 x) y))
+       ==> is_inner_space (s,inprod)
+       ==> (!x. x IN s ==> cop_add op1 op3 x IN s) /\
+           (!x. x IN s ==> cop_add op2 op4 x IN s) /\
+           is_linear_cop (cop_add op1 op3) /\
+           is_linear_cop (cop_add op2 op4) /\
+           (!x y.
+                x IN s /\ y IN s
+                ==> inprod x (cop_add op1 op3 y) =
+                    inprod (cop_add op2 op4 x) y)) [67]
+    by MIZ3_HOL_BRANCHES [] 1 (SIMP_HORN_TAC),66;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [FORALL_INNER_SPACE_THM; is_hermitian; is_closed_by]),67;
+|miz});;
 
-let SUB_HERM = full_inner_space_prove
-  (`!op1 op2 op3 op4.
-    is_hermitian is op1 op2 /\ is_hermitian is op3 op4
-      ==> is_hermitian is (op1-op3) (op2-op4):`,
-  REWRITE_TAC[FORALL_INNER_SPACE_THM;is_hermitian;is_closed_by]
-  THEN SIMP_HORN_TAC THEN REPEAT STRIP_TAC THEN TRY LINEARITY_TAC
-  THEN IMP_REWRITE_TAC [COP_TO_CFUN;CFUN_SUBSPACE_SUB;INNER_SPACE_IS_SUBSPACE;
-    INPROD_SUB_LDIST;INPROD_SUB_RDIST]);;
+let SUB_HERM = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:1383:4:SUB_HERM:0" {miz|(!(is :((?1837526->real^2)->bool)#((?1837526->real^2)->(?1837526->real^2)->real^2)).
+ !op1 op2 op3 op4.
+     is_inner_space is /\
+     is_hermitian is op1 op2 /\
+     is_hermitian is op3 op4
+     ==> is_hermitian is (cop_sub op1 op3) (cop_sub op2 op4)) [1]
+proof
+  !op2 op4 op1 op3 inprod (x :?1837526->real^2) s.
+      (x :?1837526->real^2) IN s
+      ==> is_inner_space (s,inprod)
+      ==> (!(x :?1837526->real^2).
+           !y. x IN s /\ y IN s ==> inprod x (op1 y) = inprod (op2 x) y)
+      ==> is_linear_cop op2
+      ==> is_linear_cop op1
+      ==> (!(x :?1837526->real^2). x IN s ==> op2 x IN s)
+      ==> (!(x :?1837526->real^2). x IN s ==> op1 x IN s)
+      ==> (!(x :?1837526->real^2).
+           !y. x IN s /\ y IN s ==> inprod x (op3 y) = inprod (op4 x) y)
+      ==> is_linear_cop op4
+      ==> is_linear_cop op3
+      ==> (!(x :?1837526->real^2). x IN s ==> op4 x IN s)
+      ==> (!(x :?1837526->real^2). x IN s ==> op3 x IN s)
+      ==> cop_sub op1 op3 (x :?1837526->real^2) IN s [2]
+  proof
+    let op2 op4 op1 op3 be (?1837526->real^2)->?1837526->real^2;
+    let inprod be (?1837526->real^2)->(?1837526->real^2)->real^2;
+    let x be ?1837526->real^2;
+    let s be (?1837526->real^2)->bool;
+    assume x IN s [3];
+    assume is_inner_space (s,inprod) [4];
+    assume !x y.
+               x IN s /\ y IN s ==> inprod x (op1 y) = inprod (op2 x) y [5];
+    assume is_linear_cop op2 [6];
+    assume is_linear_cop op1 [7];
+    assume !x. x IN s ==> op2 x IN s [8];
+    assume !x. x IN s ==> op1 x IN s [9];
+    assume !x y.
+               x IN s /\ y IN s ==> inprod x (op3 y) = inprod (op4 x) y [10];
+    assume is_linear_cop op4 [11];
+    assume is_linear_cop op3 [12];
+    assume !x. x IN s ==> op4 x IN s [13];
+    assume !x. x IN s ==> op3 x IN s [14];
+  qed by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (IMP_REWRITE_TAC
+  [COP_TO_CFUN;
+  CFUN_SUBSPACE_SUB;
+  INNER_SPACE_IS_SUBSPACE;
+  INPROD_SUB_LDIST;
+  INPROD_SUB_RDIST]),14,13,12,11,10,9,8,7,6,5,4,3;
+  !op1 op3 op2 op4 inprod (x :?1837526->real^2) s.
+      (x :?1837526->real^2) IN s
+      ==> is_inner_space (s,inprod)
+      ==> (!(x :?1837526->real^2).
+           !y. x IN s /\ y IN s ==> inprod x (op1 y) = inprod (op2 x) y)
+      ==> is_linear_cop op2
+      ==> is_linear_cop op1
+      ==> (!(x :?1837526->real^2). x IN s ==> op2 x IN s)
+      ==> (!(x :?1837526->real^2). x IN s ==> op1 x IN s)
+      ==> (!(x :?1837526->real^2).
+           !y. x IN s /\ y IN s ==> inprod x (op3 y) = inprod (op4 x) y)
+      ==> is_linear_cop op4
+      ==> is_linear_cop op3
+      ==> (!(x :?1837526->real^2). x IN s ==> op4 x IN s)
+      ==> (!(x :?1837526->real^2). x IN s ==> op3 x IN s)
+      ==> cop_sub op2 op4 (x :?1837526->real^2) IN s [15]
+  proof
+    let op1 op3 op2 op4 be (?1837526->real^2)->?1837526->real^2;
+    let inprod be (?1837526->real^2)->(?1837526->real^2)->real^2;
+    let x be ?1837526->real^2;
+    let s be (?1837526->real^2)->bool;
+    assume x IN s [16];
+    assume is_inner_space (s,inprod) [17];
+    assume !x y.
+               x IN s /\ y IN s ==> inprod x (op1 y) = inprod (op2 x) y [18];
+    assume is_linear_cop op2 [19];
+    assume is_linear_cop op1 [20];
+    assume !x. x IN s ==> op2 x IN s [21];
+    assume !x. x IN s ==> op1 x IN s [22];
+    assume !x y.
+               x IN s /\ y IN s ==> inprod x (op3 y) = inprod (op4 x) y [23];
+    assume is_linear_cop op4 [24];
+    assume is_linear_cop op3 [25];
+    assume !x. x IN s ==> op4 x IN s [26];
+    assume !x. x IN s ==> op3 x IN s [27];
+  qed by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (IMP_REWRITE_TAC
+  [COP_TO_CFUN;
+  CFUN_SUBSPACE_SUB;
+  INNER_SPACE_IS_SUBSPACE;
+  INPROD_SUB_LDIST;
+  INPROD_SUB_RDIST]),27,26,25,24,23,22,21,20,19,18,17,16;
+  !op2 op4 op1 op3 inprod (s :(?1837526->real^2)->bool).
+      is_inner_space ((s :(?1837526->real^2)->bool),inprod)
+      ==> (!x y.
+               x IN (s :(?1837526->real^2)->bool) /\
+               y IN (s :(?1837526->real^2)->bool)
+               ==> inprod x (op1 y) = inprod (op2 x) y)
+      ==> is_linear_cop op2
+      ==> is_linear_cop op1
+      ==> (!x.
+               x IN (s :(?1837526->real^2)->bool)
+               ==> op2 x IN (s :(?1837526->real^2)->bool))
+      ==> (!x.
+               x IN (s :(?1837526->real^2)->bool)
+               ==> op1 x IN (s :(?1837526->real^2)->bool))
+      ==> (!x y.
+               x IN (s :(?1837526->real^2)->bool) /\
+               y IN (s :(?1837526->real^2)->bool)
+               ==> inprod x (op3 y) = inprod (op4 x) y)
+      ==> is_linear_cop op4
+      ==> is_linear_cop op3
+      ==> (!x.
+               x IN (s :(?1837526->real^2)->bool)
+               ==> op4 x IN (s :(?1837526->real^2)->bool))
+      ==> (!x.
+               x IN (s :(?1837526->real^2)->bool)
+               ==> op3 x IN (s :(?1837526->real^2)->bool))
+      ==> is_linear_cop (cop_sub op1 op3) [28]
+  proof
+    let op2 op4 op1 op3 be (?1837526->real^2)->?1837526->real^2;
+    let inprod be (?1837526->real^2)->(?1837526->real^2)->real^2;
+    let s be (?1837526->real^2)->bool;
+    assume is_inner_space (s,inprod) [29];
+    assume !x y.
+               x IN s /\ y IN s ==> inprod x (op1 y) = inprod (op2 x) y [30];
+    assume is_linear_cop op2 [31];
+    assume is_linear_cop op1 [32];
+    assume !x. x IN s ==> op2 x IN s [33];
+    assume !x. x IN s ==> op1 x IN s [34];
+    assume !x y.
+               x IN s /\ y IN s ==> inprod x (op3 y) = inprod (op4 x) y [35];
+    assume is_linear_cop op4 [36];
+    assume is_linear_cop op3 [37];
+    assume !x. x IN s ==> op4 x IN s [38];
+    assume !x. x IN s ==> op3 x IN s [39];
+  qed
+    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (TRY LINEARITY_TAC),39,38,37,36,35,34,33,32,31,30,29;
+  !op1 op3 op2 op4 inprod (s :(?1837526->real^2)->bool).
+      is_inner_space ((s :(?1837526->real^2)->bool),inprod)
+      ==> (!x y.
+               x IN (s :(?1837526->real^2)->bool) /\
+               y IN (s :(?1837526->real^2)->bool)
+               ==> inprod x (op1 y) = inprod (op2 x) y)
+      ==> is_linear_cop op2
+      ==> is_linear_cop op1
+      ==> (!x.
+               x IN (s :(?1837526->real^2)->bool)
+               ==> op2 x IN (s :(?1837526->real^2)->bool))
+      ==> (!x.
+               x IN (s :(?1837526->real^2)->bool)
+               ==> op1 x IN (s :(?1837526->real^2)->bool))
+      ==> (!x y.
+               x IN (s :(?1837526->real^2)->bool) /\
+               y IN (s :(?1837526->real^2)->bool)
+               ==> inprod x (op3 y) = inprod (op4 x) y)
+      ==> is_linear_cop op4
+      ==> is_linear_cop op3
+      ==> (!x.
+               x IN (s :(?1837526->real^2)->bool)
+               ==> op4 x IN (s :(?1837526->real^2)->bool))
+      ==> (!x.
+               x IN (s :(?1837526->real^2)->bool)
+               ==> op3 x IN (s :(?1837526->real^2)->bool))
+      ==> is_linear_cop (cop_sub op2 op4) [40]
+  proof
+    let op1 op3 op2 op4 be (?1837526->real^2)->?1837526->real^2;
+    let inprod be (?1837526->real^2)->(?1837526->real^2)->real^2;
+    let s be (?1837526->real^2)->bool;
+    assume is_inner_space (s,inprod) [41];
+    assume !x y.
+               x IN s /\ y IN s ==> inprod x (op1 y) = inprod (op2 x) y [42];
+    assume is_linear_cop op2 [43];
+    assume is_linear_cop op1 [44];
+    assume !x. x IN s ==> op2 x IN s [45];
+    assume !x. x IN s ==> op1 x IN s [46];
+    assume !x y.
+               x IN s /\ y IN s ==> inprod x (op3 y) = inprod (op4 x) y [47];
+    assume is_linear_cop op4 [48];
+    assume is_linear_cop op3 [49];
+    assume !x. x IN s ==> op4 x IN s [50];
+    assume !x. x IN s ==> op3 x IN s [51];
+  qed
+    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (TRY LINEARITY_TAC),51,50,49,48,47,46,45,44,43,42,41;
+  !s op1 op3 op2 op4 inprod x (y :?1837526->real^2).
+      (y :?1837526->real^2) IN s
+      ==> x IN s
+      ==> is_inner_space (s,inprod)
+      ==> (!x (y :?1837526->real^2).
+               x IN s /\ (y :?1837526->real^2) IN s
+               ==> inprod x (op1 (y :?1837526->real^2)) =
+                   inprod (op2 x) (y :?1837526->real^2))
+      ==> is_linear_cop op2
+      ==> is_linear_cop op1
+      ==> (!x. x IN s ==> op2 x IN s)
+      ==> (!x. x IN s ==> op1 x IN s)
+      ==> (!x (y :?1837526->real^2).
+               x IN s /\ (y :?1837526->real^2) IN s
+               ==> inprod x (op3 (y :?1837526->real^2)) =
+                   inprod (op4 x) (y :?1837526->real^2))
+      ==> is_linear_cop op4
+      ==> is_linear_cop op3
+      ==> (!x. x IN s ==> op4 x IN s)
+      ==> (!x. x IN s ==> op3 x IN s)
+      ==> inprod x (cop_sub op1 op3 (y :?1837526->real^2)) =
+          inprod (cop_sub op2 op4 x) (y :?1837526->real^2) [52]
+  proof
+    let s be (?1837526->real^2)->bool;
+    let op1 op3 op2 op4 be (?1837526->real^2)->?1837526->real^2;
+    let inprod be (?1837526->real^2)->(?1837526->real^2)->real^2;
+    let x y be ?1837526->real^2;
+    assume y IN s [53];
+    assume x IN s [54];
+    assume is_inner_space (s,inprod) [55];
+    assume !x y.
+               x IN s /\ y IN s ==> inprod x (op1 y) = inprod (op2 x) y [56];
+    assume is_linear_cop op2 [57];
+    assume is_linear_cop op1 [58];
+    assume !x. x IN s ==> op2 x IN s [59];
+    assume !x. x IN s ==> op1 x IN s [60];
+    assume !x y.
+               x IN s /\ y IN s ==> inprod x (op3 y) = inprod (op4 x) y [61];
+    assume is_linear_cop op4 [62];
+    assume is_linear_cop op3 [63];
+    assume !x. x IN s ==> op4 x IN s [64];
+    assume !x. x IN s ==> op3 x IN s [65];
+  qed by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (IMP_REWRITE_TAC
+  [COP_TO_CFUN;
+  CFUN_SUBSPACE_SUB;
+  INNER_SPACE_IS_SUBSPACE;
+  INPROD_SUB_LDIST;
+  INPROD_SUB_RDIST]),65,64,63,62,61,60,59,58,57,56,55,54,53;
+  !s inprod op1 op2 op3 op4.
+      (!(x :?1837526->real^2). x IN s ==> op3 x IN s) /\
+      (!(x :?1837526->real^2). x IN s ==> op4 x IN s) /\
+      is_linear_cop op3 /\
+      is_linear_cop op4 /\
+      (!(x :?1837526->real^2).
+       !y. x IN s /\ y IN s ==> inprod x (op3 y) = inprod (op4 x) y) /\
+      (!(x :?1837526->real^2). x IN s ==> op1 x IN s) /\
+      (!(x :?1837526->real^2). x IN s ==> op2 x IN s) /\
+      is_linear_cop op1 /\
+      is_linear_cop op2 /\
+      (!(x :?1837526->real^2).
+       !y. x IN s /\ y IN s ==> inprod x (op1 y) = inprod (op2 x) y) /\
+      is_inner_space (s,inprod)
+      ==> is_inner_space (s,inprod)
+      ==> (!(x :?1837526->real^2). x IN s ==> cop_sub op1 op3 x IN s) /\
+          (!(x :?1837526->real^2). x IN s ==> cop_sub op2 op4 x IN s) /\
+          is_linear_cop (cop_sub op1 op3) /\
+          is_linear_cop (cop_sub op2 op4) /\
+          (!(x :?1837526->real^2).
+           !y.
+               x IN s /\ y IN s
+               ==> inprod x (cop_sub op1 op3 y) =
+                   inprod (cop_sub op2 op4 x) y) [66]
+    by MIZ3_HOL_BRANCHES [] 5 (REPEAT STRIP_TAC),2,15,28,40,52;
+  (!(s :(?1837526->real^2)->bool).
+   !inprod op1 op2 op3 op4.
+       is_inner_space (s,inprod) /\
+       (is_inner_space (s,inprod)
+        ==> (!x. x IN s ==> op1 x IN s) /\
+            (!x. x IN s ==> op2 x IN s) /\
+            is_linear_cop op1 /\
+            is_linear_cop op2 /\
+            (!x y.
+                 x IN s /\ y IN s
+                 ==> inprod x (op1 y) = inprod (op2 x) y)) /\
+       (is_inner_space (s,inprod)
+        ==> (!x. x IN s ==> op3 x IN s) /\
+            (!x. x IN s ==> op4 x IN s) /\
+            is_linear_cop op3 /\
+            is_linear_cop op4 /\
+            (!x y.
+                 x IN s /\ y IN s
+                 ==> inprod x (op3 y) = inprod (op4 x) y))
+       ==> is_inner_space (s,inprod)
+       ==> (!x. x IN s ==> cop_sub op1 op3 x IN s) /\
+           (!x. x IN s ==> cop_sub op2 op4 x IN s) /\
+           is_linear_cop (cop_sub op1 op3) /\
+           is_linear_cop (cop_sub op2 op4) /\
+           (!x y.
+                x IN s /\ y IN s
+                ==> inprod x (cop_sub op1 op3 y) =
+                    inprod (cop_sub op2 op4 x) y)) [67]
+    by MIZ3_HOL_BRANCHES [] 1 (SIMP_HORN_TAC),66;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [FORALL_INNER_SPACE_THM; is_hermitian; is_closed_by]),67;
+|miz});;
 
-let MUL_HERM = full_inner_space_prove
-  (`!op1 op2 op3 op4.
-    is_hermitian is op1 op2 /\ is_hermitian is op3 op4
-      ==> is_hermitian is (op1**op3) (op4**op2):`,
-  REWRITE_TAC[FORALL_INNER_SPACE_THM;is_hermitian;is_closed_by]
-  THEN SIMP_HORN_TAC THEN REPEAT STRIP_TAC THEN TRY LINEARITY_TAC
-  THEN REWRITE_TAC[COP_TO_CFUN;cop_mul;o_DEF] THEN ASM_MESON_TAC[]);;
+let MUL_HERM = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:1392:4:MUL_HERM:0" {miz|(!(is :((?1837586->real^2)->bool)#((?1837586->real^2)->(?1837586->real^2)->real^2)).
+ !op1 op2 op3 op4.
+     is_inner_space is /\
+     is_hermitian is op1 op2 /\
+     is_hermitian is op3 op4
+     ==> is_hermitian is (cop_mul op1 op3) (cop_mul op4 op2)) [1]
+proof
+  !op2 op4 op1 op3 inprod (x :?1837586->real^2) s.
+      (x :?1837586->real^2) IN s
+      ==> is_inner_space (s,inprod)
+      ==> (!(x :?1837586->real^2).
+           !y. x IN s /\ y IN s ==> inprod x (op1 y) = inprod (op2 x) y)
+      ==> is_linear_cop op2
+      ==> is_linear_cop op1
+      ==> (!(x :?1837586->real^2). x IN s ==> op2 x IN s)
+      ==> (!(x :?1837586->real^2). x IN s ==> op1 x IN s)
+      ==> (!(x :?1837586->real^2).
+           !y. x IN s /\ y IN s ==> inprod x (op3 y) = inprod (op4 x) y)
+      ==> is_linear_cop op4
+      ==> is_linear_cop op3
+      ==> (!(x :?1837586->real^2). x IN s ==> op4 x IN s)
+      ==> (!(x :?1837586->real^2). x IN s ==> op3 x IN s)
+      ==> cop_mul op1 op3 (x :?1837586->real^2) IN s [2]
+  proof
+    let op2 op4 op1 op3 be (?1837586->real^2)->?1837586->real^2;
+    let inprod be (?1837586->real^2)->(?1837586->real^2)->real^2;
+    let x be ?1837586->real^2;
+    let s be (?1837586->real^2)->bool;
+    assume x IN s [3];
+    assume is_inner_space (s,inprod) [4];
+    assume !x y.
+               x IN s /\ y IN s ==> inprod x (op1 y) = inprod (op2 x) y [5];
+    assume is_linear_cop op2 [6];
+    assume is_linear_cop op1 [7];
+    assume !x. x IN s ==> op2 x IN s [8];
+    assume !x. x IN s ==> op1 x IN s [9];
+    assume !x y.
+               x IN s /\ y IN s ==> inprod x (op3 y) = inprod (op4 x) y [10];
+    assume is_linear_cop op4 [11];
+    assume is_linear_cop op3 [12];
+    assume !x. x IN s ==> op4 x IN s [13];
+    assume !x. x IN s ==> op3 x IN s [14];
+    op1 (op3 x) IN s [15]
+      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),14,13,12,11,10,9,8,7,6,5,4,3;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [COP_TO_CFUN; cop_mul; o_DEF]),14,13,12,11,10,9,8,7,6,5,4,3,15;
+  !op1 op3 op4 op2 inprod (x :?1837586->real^2) s.
+      (x :?1837586->real^2) IN s
+      ==> is_inner_space (s,inprod)
+      ==> (!(x :?1837586->real^2).
+           !y. x IN s /\ y IN s ==> inprod x (op1 y) = inprod (op2 x) y)
+      ==> is_linear_cop op2
+      ==> is_linear_cop op1
+      ==> (!(x :?1837586->real^2). x IN s ==> op2 x IN s)
+      ==> (!(x :?1837586->real^2). x IN s ==> op1 x IN s)
+      ==> (!(x :?1837586->real^2).
+           !y. x IN s /\ y IN s ==> inprod x (op3 y) = inprod (op4 x) y)
+      ==> is_linear_cop op4
+      ==> is_linear_cop op3
+      ==> (!(x :?1837586->real^2). x IN s ==> op4 x IN s)
+      ==> (!(x :?1837586->real^2). x IN s ==> op3 x IN s)
+      ==> cop_mul op4 op2 (x :?1837586->real^2) IN s [16]
+  proof
+    let op1 op3 op4 op2 be (?1837586->real^2)->?1837586->real^2;
+    let inprod be (?1837586->real^2)->(?1837586->real^2)->real^2;
+    let x be ?1837586->real^2;
+    let s be (?1837586->real^2)->bool;
+    assume x IN s [17];
+    assume is_inner_space (s,inprod) [18];
+    assume !x y.
+               x IN s /\ y IN s ==> inprod x (op1 y) = inprod (op2 x) y [19];
+    assume is_linear_cop op2 [20];
+    assume is_linear_cop op1 [21];
+    assume !x. x IN s ==> op2 x IN s [22];
+    assume !x. x IN s ==> op1 x IN s [23];
+    assume !x y.
+               x IN s /\ y IN s ==> inprod x (op3 y) = inprod (op4 x) y [24];
+    assume is_linear_cop op4 [25];
+    assume is_linear_cop op3 [26];
+    assume !x. x IN s ==> op4 x IN s [27];
+    assume !x. x IN s ==> op3 x IN s [28];
+    op4 (op2 x) IN s [29]
+      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),28,27,26,25,24,23,22,21,20,19,18,17;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [COP_TO_CFUN; cop_mul; o_DEF]),28,27,26,25,24,23,22,21,20,19,18,17,29;
+  !op2 op4 op1 op3 inprod (s :(?1837586->real^2)->bool).
+      is_inner_space ((s :(?1837586->real^2)->bool),inprod)
+      ==> (!x y.
+               x IN (s :(?1837586->real^2)->bool) /\
+               y IN (s :(?1837586->real^2)->bool)
+               ==> inprod x (op1 y) = inprod (op2 x) y)
+      ==> is_linear_cop op2
+      ==> is_linear_cop op1
+      ==> (!x.
+               x IN (s :(?1837586->real^2)->bool)
+               ==> op2 x IN (s :(?1837586->real^2)->bool))
+      ==> (!x.
+               x IN (s :(?1837586->real^2)->bool)
+               ==> op1 x IN (s :(?1837586->real^2)->bool))
+      ==> (!x y.
+               x IN (s :(?1837586->real^2)->bool) /\
+               y IN (s :(?1837586->real^2)->bool)
+               ==> inprod x (op3 y) = inprod (op4 x) y)
+      ==> is_linear_cop op4
+      ==> is_linear_cop op3
+      ==> (!x.
+               x IN (s :(?1837586->real^2)->bool)
+               ==> op4 x IN (s :(?1837586->real^2)->bool))
+      ==> (!x.
+               x IN (s :(?1837586->real^2)->bool)
+               ==> op3 x IN (s :(?1837586->real^2)->bool))
+      ==> is_linear_cop (cop_mul op1 op3) [30]
+  proof
+    let op2 op4 op1 op3 be (?1837586->real^2)->?1837586->real^2;
+    let inprod be (?1837586->real^2)->(?1837586->real^2)->real^2;
+    let s be (?1837586->real^2)->bool;
+    assume is_inner_space (s,inprod) [31];
+    assume !x y.
+               x IN s /\ y IN s ==> inprod x (op1 y) = inprod (op2 x) y [32];
+    assume is_linear_cop op2 [33];
+    assume is_linear_cop op1 [34];
+    assume !x. x IN s ==> op2 x IN s [35];
+    assume !x. x IN s ==> op1 x IN s [36];
+    assume !x y.
+               x IN s /\ y IN s ==> inprod x (op3 y) = inprod (op4 x) y [37];
+    assume is_linear_cop op4 [38];
+    assume is_linear_cop op3 [39];
+    assume !x. x IN s ==> op4 x IN s [40];
+    assume !x. x IN s ==> op3 x IN s [41];
+  qed
+    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (TRY LINEARITY_TAC),41,40,39,38,37,36,35,34,33,32,31;
+  !op1 op3 op4 op2 inprod (s :(?1837586->real^2)->bool).
+      is_inner_space ((s :(?1837586->real^2)->bool),inprod)
+      ==> (!x y.
+               x IN (s :(?1837586->real^2)->bool) /\
+               y IN (s :(?1837586->real^2)->bool)
+               ==> inprod x (op1 y) = inprod (op2 x) y)
+      ==> is_linear_cop op2
+      ==> is_linear_cop op1
+      ==> (!x.
+               x IN (s :(?1837586->real^2)->bool)
+               ==> op2 x IN (s :(?1837586->real^2)->bool))
+      ==> (!x.
+               x IN (s :(?1837586->real^2)->bool)
+               ==> op1 x IN (s :(?1837586->real^2)->bool))
+      ==> (!x y.
+               x IN (s :(?1837586->real^2)->bool) /\
+               y IN (s :(?1837586->real^2)->bool)
+               ==> inprod x (op3 y) = inprod (op4 x) y)
+      ==> is_linear_cop op4
+      ==> is_linear_cop op3
+      ==> (!x.
+               x IN (s :(?1837586->real^2)->bool)
+               ==> op4 x IN (s :(?1837586->real^2)->bool))
+      ==> (!x.
+               x IN (s :(?1837586->real^2)->bool)
+               ==> op3 x IN (s :(?1837586->real^2)->bool))
+      ==> is_linear_cop (cop_mul op4 op2) [42]
+  proof
+    let op1 op3 op4 op2 be (?1837586->real^2)->?1837586->real^2;
+    let inprod be (?1837586->real^2)->(?1837586->real^2)->real^2;
+    let s be (?1837586->real^2)->bool;
+    assume is_inner_space (s,inprod) [43];
+    assume !x y.
+               x IN s /\ y IN s ==> inprod x (op1 y) = inprod (op2 x) y [44];
+    assume is_linear_cop op2 [45];
+    assume is_linear_cop op1 [46];
+    assume !x. x IN s ==> op2 x IN s [47];
+    assume !x. x IN s ==> op1 x IN s [48];
+    assume !x y.
+               x IN s /\ y IN s ==> inprod x (op3 y) = inprod (op4 x) y [49];
+    assume is_linear_cop op4 [50];
+    assume is_linear_cop op3 [51];
+    assume !x. x IN s ==> op4 x IN s [52];
+    assume !x. x IN s ==> op3 x IN s [53];
+  qed
+    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (TRY LINEARITY_TAC),53,52,51,50,49,48,47,46,45,44,43;
+  !s op1 op3 op4 op2 inprod x (y :?1837586->real^2).
+      (y :?1837586->real^2) IN s
+      ==> x IN s
+      ==> is_inner_space (s,inprod)
+      ==> (!x (y :?1837586->real^2).
+               x IN s /\ (y :?1837586->real^2) IN s
+               ==> inprod x (op1 (y :?1837586->real^2)) =
+                   inprod (op2 x) (y :?1837586->real^2))
+      ==> is_linear_cop op2
+      ==> is_linear_cop op1
+      ==> (!x. x IN s ==> op2 x IN s)
+      ==> (!x. x IN s ==> op1 x IN s)
+      ==> (!x (y :?1837586->real^2).
+               x IN s /\ (y :?1837586->real^2) IN s
+               ==> inprod x (op3 (y :?1837586->real^2)) =
+                   inprod (op4 x) (y :?1837586->real^2))
+      ==> is_linear_cop op4
+      ==> is_linear_cop op3
+      ==> (!x. x IN s ==> op4 x IN s)
+      ==> (!x. x IN s ==> op3 x IN s)
+      ==> inprod x (cop_mul op1 op3 (y :?1837586->real^2)) =
+          inprod (cop_mul op4 op2 x) (y :?1837586->real^2) [54]
+  proof
+    let s be (?1837586->real^2)->bool;
+    let op1 op3 op4 op2 be (?1837586->real^2)->?1837586->real^2;
+    let inprod be (?1837586->real^2)->(?1837586->real^2)->real^2;
+    let x y be ?1837586->real^2;
+    assume y IN s [55];
+    assume x IN s [56];
+    assume is_inner_space (s,inprod) [57];
+    assume !x y.
+               x IN s /\ y IN s ==> inprod x (op1 y) = inprod (op2 x) y [58];
+    assume is_linear_cop op2 [59];
+    assume is_linear_cop op1 [60];
+    assume !x. x IN s ==> op2 x IN s [61];
+    assume !x. x IN s ==> op1 x IN s [62];
+    assume !x y.
+               x IN s /\ y IN s ==> inprod x (op3 y) = inprod (op4 x) y [63];
+    assume is_linear_cop op4 [64];
+    assume is_linear_cop op3 [65];
+    assume !x. x IN s ==> op4 x IN s [66];
+    assume !x. x IN s ==> op3 x IN s [67];
+    inprod x (op1 (op3 y)) = inprod (op4 (op2 x)) y [68]
+      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),67,66,65,64,63,62,61,60,59,58,57,56,55;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [COP_TO_CFUN; cop_mul; o_DEF]),67,66,65,64,63,62,61,60,59,58,57,56,55,68;
+  !s inprod op1 op2 op3 op4.
+      (!(x :?1837586->real^2). x IN s ==> op3 x IN s) /\
+      (!(x :?1837586->real^2). x IN s ==> op4 x IN s) /\
+      is_linear_cop op3 /\
+      is_linear_cop op4 /\
+      (!(x :?1837586->real^2).
+       !y. x IN s /\ y IN s ==> inprod x (op3 y) = inprod (op4 x) y) /\
+      (!(x :?1837586->real^2). x IN s ==> op1 x IN s) /\
+      (!(x :?1837586->real^2). x IN s ==> op2 x IN s) /\
+      is_linear_cop op1 /\
+      is_linear_cop op2 /\
+      (!(x :?1837586->real^2).
+       !y. x IN s /\ y IN s ==> inprod x (op1 y) = inprod (op2 x) y) /\
+      is_inner_space (s,inprod)
+      ==> is_inner_space (s,inprod)
+      ==> (!(x :?1837586->real^2). x IN s ==> cop_mul op1 op3 x IN s) /\
+          (!(x :?1837586->real^2). x IN s ==> cop_mul op4 op2 x IN s) /\
+          is_linear_cop (cop_mul op1 op3) /\
+          is_linear_cop (cop_mul op4 op2) /\
+          (!(x :?1837586->real^2).
+           !y.
+               x IN s /\ y IN s
+               ==> inprod x (cop_mul op1 op3 y) =
+                   inprod (cop_mul op4 op2 x) y) [69]
+    by MIZ3_HOL_BRANCHES [] 5 (REPEAT STRIP_TAC),2,16,30,42,54;
+  (!(s :(?1837586->real^2)->bool).
+   !inprod op1 op2 op3 op4.
+       is_inner_space (s,inprod) /\
+       (is_inner_space (s,inprod)
+        ==> (!x. x IN s ==> op1 x IN s) /\
+            (!x. x IN s ==> op2 x IN s) /\
+            is_linear_cop op1 /\
+            is_linear_cop op2 /\
+            (!x y.
+                 x IN s /\ y IN s
+                 ==> inprod x (op1 y) = inprod (op2 x) y)) /\
+       (is_inner_space (s,inprod)
+        ==> (!x. x IN s ==> op3 x IN s) /\
+            (!x. x IN s ==> op4 x IN s) /\
+            is_linear_cop op3 /\
+            is_linear_cop op4 /\
+            (!x y.
+                 x IN s /\ y IN s
+                 ==> inprod x (op3 y) = inprod (op4 x) y))
+       ==> is_inner_space (s,inprod)
+       ==> (!x. x IN s ==> cop_mul op1 op3 x IN s) /\
+           (!x. x IN s ==> cop_mul op4 op2 x IN s) /\
+           is_linear_cop (cop_mul op1 op3) /\
+           is_linear_cop (cop_mul op4 op2) /\
+           (!x y.
+                x IN s /\ y IN s
+                ==> inprod x (cop_mul op1 op3 y) =
+                    inprod (cop_mul op4 op2 x) y)) [70]
+    by MIZ3_HOL_BRANCHES [] 1 (SIMP_HORN_TAC),69;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [FORALL_INNER_SPACE_THM; is_hermitian; is_closed_by]),70;
+|miz});;
 
-let SMUL_HERM = full_inner_space_prove
-  (`!a op1 op2 op3 op4.
-    is_hermitian is op1 op2 /\ is_hermitian is op3 op4
-      ==> is_hermitian is (a % op1) (cnj a % op2):`,
-  REWRITE_TAC[FORALL_INNER_SPACE_THM;is_hermitian;is_closed_by]
-  THEN SIMP_HORN_TAC THEN REPEAT STRIP_TAC THEN TRY LINEARITY_TAC
-  THEN IMP_REWRITE_TAC [COP_TO_CFUN;CFUN_SUBSPACE_SMUL;INNER_SPACE_IS_SUBSPACE;
-    INPROD_LSMUL;INPROD_RSMUL]
-  THEN ASM_MESON_TAC[CNJ_CNJ]);;
+let SMUL_HERM = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:1400:4:SMUL_HERM:0" {miz|(!(is :((?1837651->real^2)->bool)#((?1837651->real^2)->(?1837651->real^2)->real^2)).
+ !a op1 op2 op3 op4.
+     is_inner_space is /\
+     is_hermitian is op1 op2 /\
+     is_hermitian is op3 op4
+     ==> is_hermitian is (cop_smul a op1) (cop_smul (cnj a) op2)) [1]
+proof
+  !op2 op4 op3 op1 inprod a (x :?1837651->real^2) s.
+      (x :?1837651->real^2) IN s
+      ==> is_inner_space (s,inprod)
+      ==> (!(x :?1837651->real^2).
+           !y. x IN s /\ y IN s ==> inprod x (op1 y) = inprod (op2 x) y)
+      ==> is_linear_cop op2
+      ==> is_linear_cop op1
+      ==> (!(x :?1837651->real^2). x IN s ==> op2 x IN s)
+      ==> (!(x :?1837651->real^2). x IN s ==> op1 x IN s)
+      ==> (!(x :?1837651->real^2).
+           !y. x IN s /\ y IN s ==> inprod x (op3 y) = inprod (op4 x) y)
+      ==> is_linear_cop op4
+      ==> is_linear_cop op3
+      ==> (!(x :?1837651->real^2). x IN s ==> op4 x IN s)
+      ==> (!(x :?1837651->real^2). x IN s ==> op3 x IN s)
+      ==> cop_smul a op1 (x :?1837651->real^2) IN s [2]
+  proof
+    let op2 op4 op3 op1 be (?1837651->real^2)->?1837651->real^2;
+    let inprod be (?1837651->real^2)->(?1837651->real^2)->real^2;
+    let a be real^2;
+    let x be ?1837651->real^2;
+    let s be (?1837651->real^2)->bool;
+    assume x IN s [3];
+    assume is_inner_space (s,inprod) [4];
+    assume !x y.
+               x IN s /\ y IN s ==> inprod x (op1 y) = inprod (op2 x) y [5];
+    assume is_linear_cop op2 [6];
+    assume is_linear_cop op1 [7];
+    assume !x. x IN s ==> op2 x IN s [8];
+    assume !x. x IN s ==> op1 x IN s [9];
+    assume !x y.
+               x IN s /\ y IN s ==> inprod x (op3 y) = inprod (op4 x) y [10];
+    assume is_linear_cop op4 [11];
+    assume is_linear_cop op3 [12];
+    assume !x. x IN s ==> op4 x IN s [13];
+    assume !x. x IN s ==> op3 x IN s [14];
+  qed by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (IMP_REWRITE_TAC
+  [COP_TO_CFUN;
+  CFUN_SUBSPACE_SMUL;
+  INNER_SPACE_IS_SUBSPACE;
+  INPROD_LSMUL;
+  INPROD_RSMUL]),14,13,12,11,10,9,8,7,6,5,4,3;
+  !op1 op4 op3 op2 inprod a (x :?1837651->real^2) s.
+      (x :?1837651->real^2) IN s
+      ==> is_inner_space (s,inprod)
+      ==> (!(x :?1837651->real^2).
+           !y. x IN s /\ y IN s ==> inprod x (op1 y) = inprod (op2 x) y)
+      ==> is_linear_cop op2
+      ==> is_linear_cop op1
+      ==> (!(x :?1837651->real^2). x IN s ==> op2 x IN s)
+      ==> (!(x :?1837651->real^2). x IN s ==> op1 x IN s)
+      ==> (!(x :?1837651->real^2).
+           !y. x IN s /\ y IN s ==> inprod x (op3 y) = inprod (op4 x) y)
+      ==> is_linear_cop op4
+      ==> is_linear_cop op3
+      ==> (!(x :?1837651->real^2). x IN s ==> op4 x IN s)
+      ==> (!(x :?1837651->real^2). x IN s ==> op3 x IN s)
+      ==> cop_smul (cnj a) op2 (x :?1837651->real^2) IN s [15]
+  proof
+    let op1 op4 op3 op2 be (?1837651->real^2)->?1837651->real^2;
+    let inprod be (?1837651->real^2)->(?1837651->real^2)->real^2;
+    let a be real^2;
+    let x be ?1837651->real^2;
+    let s be (?1837651->real^2)->bool;
+    assume x IN s [16];
+    assume is_inner_space (s,inprod) [17];
+    assume !x y.
+               x IN s /\ y IN s ==> inprod x (op1 y) = inprod (op2 x) y [18];
+    assume is_linear_cop op2 [19];
+    assume is_linear_cop op1 [20];
+    assume !x. x IN s ==> op2 x IN s [21];
+    assume !x. x IN s ==> op1 x IN s [22];
+    assume !x y.
+               x IN s /\ y IN s ==> inprod x (op3 y) = inprod (op4 x) y [23];
+    assume is_linear_cop op4 [24];
+    assume is_linear_cop op3 [25];
+    assume !x. x IN s ==> op4 x IN s [26];
+    assume !x. x IN s ==> op3 x IN s [27];
+  qed by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (IMP_REWRITE_TAC
+  [COP_TO_CFUN;
+  CFUN_SUBSPACE_SMUL;
+  INNER_SPACE_IS_SUBSPACE;
+  INPROD_LSMUL;
+  INPROD_RSMUL]),27,26,25,24,23,22,21,20,19,18,17,16;
+  !op2 op4 op3 op1 inprod (s :(?1837651->real^2)->bool) a.
+      is_inner_space ((s :(?1837651->real^2)->bool),inprod)
+      ==> (!x y.
+               x IN (s :(?1837651->real^2)->bool) /\
+               y IN (s :(?1837651->real^2)->bool)
+               ==> inprod x (op1 y) = inprod (op2 x) y)
+      ==> is_linear_cop op2
+      ==> is_linear_cop op1
+      ==> (!x.
+               x IN (s :(?1837651->real^2)->bool)
+               ==> op2 x IN (s :(?1837651->real^2)->bool))
+      ==> (!x.
+               x IN (s :(?1837651->real^2)->bool)
+               ==> op1 x IN (s :(?1837651->real^2)->bool))
+      ==> (!x y.
+               x IN (s :(?1837651->real^2)->bool) /\
+               y IN (s :(?1837651->real^2)->bool)
+               ==> inprod x (op3 y) = inprod (op4 x) y)
+      ==> is_linear_cop op4
+      ==> is_linear_cop op3
+      ==> (!x.
+               x IN (s :(?1837651->real^2)->bool)
+               ==> op4 x IN (s :(?1837651->real^2)->bool))
+      ==> (!x.
+               x IN (s :(?1837651->real^2)->bool)
+               ==> op3 x IN (s :(?1837651->real^2)->bool))
+      ==> is_linear_cop (cop_smul a op1) [28]
+  proof
+    let op2 op4 op3 op1 be (?1837651->real^2)->?1837651->real^2;
+    let inprod be (?1837651->real^2)->(?1837651->real^2)->real^2;
+    let s be (?1837651->real^2)->bool;
+    let a be real^2;
+    assume is_inner_space (s,inprod) [29];
+    assume !x y.
+               x IN s /\ y IN s ==> inprod x (op1 y) = inprod (op2 x) y [30];
+    assume is_linear_cop op2 [31];
+    assume is_linear_cop op1 [32];
+    assume !x. x IN s ==> op2 x IN s [33];
+    assume !x. x IN s ==> op1 x IN s [34];
+    assume !x y.
+               x IN s /\ y IN s ==> inprod x (op3 y) = inprod (op4 x) y [35];
+    assume is_linear_cop op4 [36];
+    assume is_linear_cop op3 [37];
+    assume !x. x IN s ==> op4 x IN s [38];
+    assume !x. x IN s ==> op3 x IN s [39];
+  qed
+    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (TRY LINEARITY_TAC),39,38,37,36,35,34,33,32,31,30,29;
+  !op1 op4 op3 op2 inprod (s :(?1837651->real^2)->bool) a.
+      is_inner_space ((s :(?1837651->real^2)->bool),inprod)
+      ==> (!x y.
+               x IN (s :(?1837651->real^2)->bool) /\
+               y IN (s :(?1837651->real^2)->bool)
+               ==> inprod x (op1 y) = inprod (op2 x) y)
+      ==> is_linear_cop op2
+      ==> is_linear_cop op1
+      ==> (!x.
+               x IN (s :(?1837651->real^2)->bool)
+               ==> op2 x IN (s :(?1837651->real^2)->bool))
+      ==> (!x.
+               x IN (s :(?1837651->real^2)->bool)
+               ==> op1 x IN (s :(?1837651->real^2)->bool))
+      ==> (!x y.
+               x IN (s :(?1837651->real^2)->bool) /\
+               y IN (s :(?1837651->real^2)->bool)
+               ==> inprod x (op3 y) = inprod (op4 x) y)
+      ==> is_linear_cop op4
+      ==> is_linear_cop op3
+      ==> (!x.
+               x IN (s :(?1837651->real^2)->bool)
+               ==> op4 x IN (s :(?1837651->real^2)->bool))
+      ==> (!x.
+               x IN (s :(?1837651->real^2)->bool)
+               ==> op3 x IN (s :(?1837651->real^2)->bool))
+      ==> is_linear_cop (cop_smul (cnj a) op2) [40]
+  proof
+    let op1 op4 op3 op2 be (?1837651->real^2)->?1837651->real^2;
+    let inprod be (?1837651->real^2)->(?1837651->real^2)->real^2;
+    let s be (?1837651->real^2)->bool;
+    let a be real^2;
+    assume is_inner_space (s,inprod) [41];
+    assume !x y.
+               x IN s /\ y IN s ==> inprod x (op1 y) = inprod (op2 x) y [42];
+    assume is_linear_cop op2 [43];
+    assume is_linear_cop op1 [44];
+    assume !x. x IN s ==> op2 x IN s [45];
+    assume !x. x IN s ==> op1 x IN s [46];
+    assume !x y.
+               x IN s /\ y IN s ==> inprod x (op3 y) = inprod (op4 x) y [47];
+    assume is_linear_cop op4 [48];
+    assume is_linear_cop op3 [49];
+    assume !x. x IN s ==> op4 x IN s [50];
+    assume !x. x IN s ==> op3 x IN s [51];
+  qed
+    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (TRY LINEARITY_TAC),51,50,49,48,47,46,45,44,43,42,41;
+  !op4 op3 op1 op2 s inprod a x (y :?1837651->real^2).
+      (y :?1837651->real^2) IN s
+      ==> x IN s
+      ==> is_inner_space (s,inprod)
+      ==> (!x (y :?1837651->real^2).
+               x IN s /\ (y :?1837651->real^2) IN s
+               ==> inprod x (op1 (y :?1837651->real^2)) =
+                   inprod (op2 x) (y :?1837651->real^2))
+      ==> is_linear_cop op2
+      ==> is_linear_cop op1
+      ==> (!x. x IN s ==> op2 x IN s)
+      ==> (!x. x IN s ==> op1 x IN s)
+      ==> (!x (y :?1837651->real^2).
+               x IN s /\ (y :?1837651->real^2) IN s
+               ==> inprod x (op3 (y :?1837651->real^2)) =
+                   inprod (op4 x) (y :?1837651->real^2))
+      ==> is_linear_cop op4
+      ==> is_linear_cop op3
+      ==> (!x. x IN s ==> op4 x IN s)
+      ==> (!x. x IN s ==> op3 x IN s)
+      ==> inprod x (cop_smul a op1 (y :?1837651->real^2)) =
+          inprod (cop_smul (cnj a) op2 x) (y :?1837651->real^2) [52]
+  proof
+    let op4 op3 op1 op2 be (?1837651->real^2)->?1837651->real^2;
+    let s be (?1837651->real^2)->bool;
+    let inprod be (?1837651->real^2)->(?1837651->real^2)->real^2;
+    let a be real^2;
+    let x y be ?1837651->real^2;
+    assume y IN s [53];
+    assume x IN s [54];
+    assume is_inner_space (s,inprod) [55];
+    assume !x y.
+               x IN s /\ y IN s ==> inprod x (op1 y) = inprod (op2 x) y [56];
+    assume is_linear_cop op2 [57];
+    assume is_linear_cop op1 [58];
+    assume !x. x IN s ==> op2 x IN s [59];
+    assume !x. x IN s ==> op1 x IN s [60];
+    assume !x y.
+               x IN s /\ y IN s ==> inprod x (op3 y) = inprod (op4 x) y [61];
+    assume is_linear_cop op4 [62];
+    assume is_linear_cop op3 [63];
+    assume !x. x IN s ==> op4 x IN s [64];
+    assume !x. x IN s ==> op3 x IN s [65];
+    complex_mul a (inprod (op2 x) y) =
+    complex_mul (cnj (cnj a)) (inprod (op2 x) y) [66]
+      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [CNJ_CNJ]),65,64,63,62,61,60,59,58,57,56,55,54,53;
+  qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (IMP_REWRITE_TAC
+  [COP_TO_CFUN;
+  CFUN_SUBSPACE_SMUL;
+  INNER_SPACE_IS_SUBSPACE;
+  INPROD_LSMUL;
+  INPROD_RSMUL]),65,64,63,62,61,60,59,58,57,56,55,54,53,66;
+  !s inprod a op1 op2 op3 op4.
+      (!(x :?1837651->real^2). x IN s ==> op3 x IN s) /\
+      (!(x :?1837651->real^2). x IN s ==> op4 x IN s) /\
+      is_linear_cop op3 /\
+      is_linear_cop op4 /\
+      (!(x :?1837651->real^2).
+       !y. x IN s /\ y IN s ==> inprod x (op3 y) = inprod (op4 x) y) /\
+      (!(x :?1837651->real^2). x IN s ==> op1 x IN s) /\
+      (!(x :?1837651->real^2). x IN s ==> op2 x IN s) /\
+      is_linear_cop op1 /\
+      is_linear_cop op2 /\
+      (!(x :?1837651->real^2).
+       !y. x IN s /\ y IN s ==> inprod x (op1 y) = inprod (op2 x) y) /\
+      is_inner_space (s,inprod)
+      ==> is_inner_space (s,inprod)
+      ==> (!(x :?1837651->real^2). x IN s ==> cop_smul a op1 x IN s) /\
+          (!(x :?1837651->real^2).
+           x IN s ==> cop_smul (cnj a) op2 x IN s) /\
+          is_linear_cop (cop_smul a op1) /\
+          is_linear_cop (cop_smul (cnj a) op2) /\
+          (!(x :?1837651->real^2).
+           !y.
+               x IN s /\ y IN s
+               ==> inprod x (cop_smul a op1 y) =
+                   inprod (cop_smul (cnj a) op2 x) y) [67]
+    by MIZ3_HOL_BRANCHES [] 5 (REPEAT STRIP_TAC),2,15,28,40,52;
+  (!(s :(?1837651->real^2)->bool).
+   !inprod a op1 op2 op3 op4.
+       is_inner_space (s,inprod) /\
+       (is_inner_space (s,inprod)
+        ==> (!x. x IN s ==> op1 x IN s) /\
+            (!x. x IN s ==> op2 x IN s) /\
+            is_linear_cop op1 /\
+            is_linear_cop op2 /\
+            (!x y.
+                 x IN s /\ y IN s
+                 ==> inprod x (op1 y) = inprod (op2 x) y)) /\
+       (is_inner_space (s,inprod)
+        ==> (!x. x IN s ==> op3 x IN s) /\
+            (!x. x IN s ==> op4 x IN s) /\
+            is_linear_cop op3 /\
+            is_linear_cop op4 /\
+            (!x y.
+                 x IN s /\ y IN s
+                 ==> inprod x (op3 y) = inprod (op4 x) y))
+       ==> is_inner_space (s,inprod)
+       ==> (!x. x IN s ==> cop_smul a op1 x IN s) /\
+           (!x. x IN s ==> cop_smul (cnj a) op2 x IN s) /\
+           is_linear_cop (cop_smul a op1) /\
+           is_linear_cop (cop_smul (cnj a) op2) /\
+           (!x y.
+                x IN s /\ y IN s
+                ==> inprod x (cop_smul a op1 y) =
+                    inprod (cop_smul (cnj a) op2 x) y)) [68]
+    by MIZ3_HOL_BRANCHES [] 1 (SIMP_HORN_TAC),67;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [FORALL_INNER_SPACE_THM; is_hermitian; is_closed_by]),68;
+|miz});;
 
-let HERMITAIN_INPROD = inner_space_prove
-  (`!op1 op2 op3. is_hermitian (s,inprod) op1 op2 /\ is_closed_by s op3
-    ==> !x y. x IN s /\ y IN s
-      ==> inprod x ((op1 ** op3) y) = inprod (op2 x) (op3 y):`,
-   MESON_TAC[HERM_ITSELF;COP_MUL;is_closed_by]);;
+let HERMITAIN_INPROD = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:1410:4:HERMITAIN_INPROD:0" {miz|!(s:(?1837734->real^2)->bool) inprod op1 op2 op3 x y. (is_inner_space (s,inprod) /\
+(is_hermitian (s,inprod) op1 op2 /\ is_closed_by s op3) /\
+x IN s /\
+y IN s
+==> inprod x ((op1 ** op3) y) = inprod (op2 x) (op3 y)) by MESON_TAC [HERM_ITSELF; COP_MUL; is_closed_by];
+|miz});;
 
 let ZERO_HERM = Miz3_inline.prove
   (`!is. is_hermitian is cop_zero cop_zero`,
@@ -2149,7 +4025,31 @@ proof
 qed by REWRITE_TAC [FORALL_INNER_SPACE_THM; is_hermitian], sufficient;
 |miz}));;
 
-let ARITH_HERM_CLAUSES = CONJS [ADD_HERM;SUB_HERM;MUL_HERM;SMUL_HERM];;
+let ARITH_HERM_CLAUSES = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:1423:4:ARITH_HERM_CLAUSES:0" {miz|(!(is :((?1837471->real^2)->bool)#((?1837471->real^2)->(?1837471->real^2)->real^2)).
+ !op1 op2 op3 op4.
+     is_inner_space is /\
+     is_hermitian is op1 op2 /\
+     is_hermitian is op3 op4
+     ==> is_hermitian is (cop_add op1 op3) (cop_add op2 op4)) /\
+(!(is :((?1837526->real^2)->bool)#((?1837526->real^2)->(?1837526->real^2)->real^2)).
+ !op1 op2 op3 op4.
+     is_inner_space is /\
+     is_hermitian is op1 op2 /\
+     is_hermitian is op3 op4
+     ==> is_hermitian is (cop_sub op1 op3) (cop_sub op2 op4)) /\
+(!(is :((?1837586->real^2)->bool)#((?1837586->real^2)->(?1837586->real^2)->real^2)).
+ !op1 op2 op3 op4.
+     is_inner_space is /\
+     is_hermitian is op1 op2 /\
+     is_hermitian is op3 op4
+     ==> is_hermitian is (cop_mul op1 op3) (cop_mul op4 op2)) /\
+(!(is :((?1837651->real^2)->bool)#((?1837651->real^2)->(?1837651->real^2)->real^2)).
+ !a op1 op2 op3 op4.
+     is_inner_space is /\
+     is_hermitian is op1 op2 /\
+     is_hermitian is op3 op4
+     ==> is_hermitian is (cop_smul a op1) (cop_smul (cnj a) op2)) [1] by MIZ3_HOL_RULE (CONJS [ADD_HERM; SUB_HERM; MUL_HERM; SMUL_HERM]);
+|miz});;
 
 let HERM_SYM = Miz3_inline.prove
   (`!is op1 op2.
@@ -2179,13 +4079,13 @@ is_hermitian (s,inprod) op3 op1
 ==> (forall x. x IN s ==> (op2 x equv op3 x) inprod)) by MESON_TAC [HERM_SYM; HERM_UNIQUENESS];
 |miz}));;
 
-let HERM_PROP_ADVANCED = inner_space_prove
-  (`!a b op1 op2 op3 op4 op5.
-    is_hermitian (s,inprod) op1 op2 /\ is_hermitian (s,inprod) op3 op4
-    /\ is_hermitian (s,inprod) op5 (a % op1 + b % op3)
-      ==> !x. x IN s ==> (op5 x equv (cnj a % op2 + cnj b % op4) x) inprod:`,
-  IMP_REWRITE_TAC[COP_EQ;GIMP_IMP HERM_UNIQUENESS_ALT]
-  THEN MESON_TAC[ARITH_HERM_CLAUSES;CNJ_CNJ;HERM_SYM]);;
+let HERM_PROP_ADVANCED = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:1446:4:HERM_PROP_ADVANCED:0" {miz|!(s:(?1838028->real^2)->bool) inprod a b op1 op2 op3 op4 op5 x. (is_inner_space (s,inprod) /\
+(is_hermitian (s,inprod) op1 op2 /\
+ is_hermitian (s,inprod) op3 op4 /\
+ is_hermitian (s,inprod) op5 (a % op1 + b % op3)) /\
+x IN s
+==> (op5 x equv (cnj a % op2 + cnj b % op4) x) inprod) by (IMP_REWRITE_TAC [COP_EQ; GIMP_IMP HERM_UNIQUENESS_ALT] THEN MESON_TAC [ARITH_HERM_CLAUSES; CNJ_CNJ; HERM_SYM]);
+|miz});;
 
 
 (* ------------------------------------------------------------------------- *)
@@ -2206,39 +4106,38 @@ is_inner_space (s,inprod)
          x IN s /\ y IN s ==> inprod x (op y) = inprod (op x) y)) by REWRITE_RULE [FORALL_INNER_SPACE_THM; is_hermitian] is_self_adjoint;
 |miz});;
 
-let SELF_ADJ_IS_LINCOP = full_inner_space_prove
-  (`!op. is_self_adjoint1 is op ==> is_linear_cop op:`,
-  IMP_REWRITE_TAC[is_self_adjoint;HERM_LINCOP_L]);;
+let SELF_ADJ_IS_LINCOP = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:1465:4:SELF_ADJ_IS_LINCOP:0" {miz|!(is:((?1838058->real^2)->bool)#((?1838058->real^2)->(?1838058->real^2)->real^2)) op. (is_inner_space is /\ is_self_adjoint1 is op ==> is_linear_cop op) by IMP_REWRITE_TAC [is_self_adjoint; HERM_LINCOP_L];
+|miz});;
 
-let SELF_ADJ_IS_CLOSED_BY = inner_space_prove
-  (`!op. is_self_adjoint1 (s,inprod) op ==> is_closed_by s op:`,
-  IMP_REWRITE_TAC[is_self_adjoint;HERM_IS_CLOSED_BY_L]);;
+let SELF_ADJ_IS_CLOSED_BY = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:1469:4:SELF_ADJ_IS_CLOSED_BY:0" {miz|!(s:(?1838083->real^2)->bool) inprod op. (is_inner_space (s,inprod) /\ is_self_adjoint1 (s,inprod) op
+==> is_closed_by s op) by IMP_REWRITE_TAC [is_self_adjoint; HERM_IS_CLOSED_BY_L];
+|miz});;
 
-let SELF_ADJ_INPROD = inner_space_prove
-  (`!op1 op2. is_self_adjoint1 (s,inprod) op1 /\ is_closed_by s op2
-    ==> !x y. x IN s /\ y IN s
-      ==> inprod x ((op1 ** op2) y) = inprod (op1 x) (op2 y):`,
-  REWRITE_TAC[IS_SELF_ADJOINT;COP_MUL;is_closed_by] THEN MESON_TAC[]);;
+let SELF_ADJ_INPROD = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:1473:4:SELF_ADJ_INPROD:0" {miz|!(s:(?1838177->real^2)->bool) inprod op1 op2 x y. (is_inner_space (s,inprod) /\
+(is_self_adjoint1 (s,inprod) op1 /\ is_closed_by s op2) /\
+x IN s /\
+y IN s
+==> inprod x ((op1 ** op2) y) = inprod (op1 x) (op2 y)) by (REWRITE_TAC [IS_SELF_ADJOINT; COP_MUL; is_closed_by] THEN MESON_TAC []);
+|miz});;
 
-let ADD_SELF_ADJ = full_inner_space_prove
-  (`!op1 op2. is_self_adjoint1 is op1 /\ is_self_adjoint1 is op2
-    ==> is_self_adjoint1 is (op1 + op2):`,
-  IMP_REWRITE_TAC[is_self_adjoint;ADD_HERM]);;
+let ADD_SELF_ADJ = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:1479:4:ADD_SELF_ADJ:0" {miz|!(is:((?1838216->real^2)->bool)#((?1838216->real^2)->(?1838216->real^2)->real^2)) op1 op2. (is_inner_space is /\ is_self_adjoint1 is op1 /\ is_self_adjoint1 is op2
+==> is_self_adjoint1 is (op1 + op2)) by IMP_REWRITE_TAC [is_self_adjoint; ADD_HERM];
+|miz});;
 
-let SUB_SELF_ADJ = full_inner_space_prove
-  (`!op1 op2. is_self_adjoint1 is op1 /\ is_self_adjoint1 is op2
-    ==> is_self_adjoint1 is (op1 - op2):`,
-  IMP_REWRITE_TAC[is_self_adjoint;SUB_HERM]);;
+let SUB_SELF_ADJ = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:1484:4:SUB_SELF_ADJ:0" {miz|!(is:((?1838253->real^2)->bool)#((?1838253->real^2)->(?1838253->real^2)->real^2)) op1 op2. (is_inner_space is /\ is_self_adjoint1 is op1 /\ is_self_adjoint1 is op2
+==> is_self_adjoint1 is (op1 - op2)) by IMP_REWRITE_TAC [is_self_adjoint; SUB_HERM];
+|miz});;
 
-let SMUL_SELF_ADJ = full_inner_space_prove
-  (`!a op. real a /\ is_self_adjoint1 is op ==> is_self_adjoint1 is (a % op):`,
-  MESON_TAC[is_self_adjoint;SMUL_HERM;REAL_CNJ]);;
+let SMUL_SELF_ADJ = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:1489:4:SMUL_SELF_ADJ:0" {miz|!(is:((?1838289->real^2)->bool)#((?1838289->real^2)->(?1838289->real^2)->real^2)) a op. (is_inner_space is /\ real a /\ is_self_adjoint1 is op
+==> is_self_adjoint1 is (a % op)) by MESON_TAC [is_self_adjoint; SMUL_HERM; REAL_CNJ];
+|miz});;
 
-let MUL_SELF_ADJ = full_inner_space_prove
-  (`!op1 op2.
-    is_self_adjoint1 is op1 /\ is_self_adjoint1 is op2 /\ op1 ** op2 = op2 ** op1
-    ==> is_self_adjoint1 is (op1 ** op2):`,
-  MESON_TAC[is_self_adjoint;MUL_HERM]);;
+let MUL_SELF_ADJ = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:1493:4:MUL_SELF_ADJ:0" {miz|!(is:((?1838349->real^2)->bool)#((?1838349->real^2)->(?1838349->real^2)->real^2)) op1 op2. (is_inner_space is /\
+is_self_adjoint1 is op1 /\
+is_self_adjoint1 is op2 /\
+op1 ** op2 = op2 ** op1
+==> is_self_adjoint1 is (op1 ** op2)) by MESON_TAC [is_self_adjoint; MUL_HERM];
+|miz});;
 
 let I_SELF_ADJ = Miz3_inline.prove
   (`!is. is_self_adjoint1 is I`,
@@ -2283,15 +4182,193 @@ let REAL_TAC ?(alternatives=[]) =
 add_selfadjoint_thms [ADD_SELF_ADJ;SUB_SELF_ADJ;SMUL_SELF_ADJ;
   REWRITE_RULE[COP_SMUL] SMUL_SELF_ADJ;MUL_SELF_ADJ;I_SELF_ADJ;ZERO_SELF_ADJ];;
 
-let ANTI_COMMUTATOR_SELF_ADJ = full_inner_space_prove
-  (`!op1 op2. is_self_adjoint1 is op1 /\ is_self_adjoint1 is op2
-    ==> is_self_adjoint1 is (op1 ** op2 + op2 ** op1):`,
-  REWRITE_TAC[FORALL_INNER_SPACE_THM;IS_SELF_ADJOINT]
-  THEN SIMP_HORN_TAC THEN REPEAT STRIP_TAC THEN TRY LINEARITY_TAC
-  THEN ASM IMP_REWRITE_TAC[IS_CLOSED_BY_COP_ADD;IS_CLOSED_BY_COP_MUL;COP_MUL;
-    COP_ADD;IS_CLOSED_BY_COP_MUL;INNER_SPACE_IS_SUBSPACE;INPROD_ADD_LDIST;
-    INPROD_ADD_RDIST]
-  THEN ASM_MESON_TAC[COMPLEX_ADD_SYM;is_closed_by]);;
+let ANTI_COMMUTATOR_SELF_ADJ = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:1540:4:ANTI_COMMUTATOR_SELF_ADJ:0" {miz|(!(is :((?1838428->real^2)->bool)#((?1838428->real^2)->(?1838428->real^2)->real^2)).
+ !op1 op2.
+     is_inner_space is /\
+     is_self_adjoint1 is op1 /\
+     is_self_adjoint1 is op2
+     ==> is_self_adjoint1 is
+         (cop_add (cop_mul op1 op2) (cop_mul op2 op1))) [1]
+proof
+  !s inprod op2 op1 x (y :?1838428->real^2).
+      (y :?1838428->real^2) IN s
+      ==> x IN s
+      ==> is_closed_by s op2
+      ==> is_linear_cop op2
+      ==> (!x (y :?1838428->real^2).
+               x IN s /\ (y :?1838428->real^2) IN s
+               ==> inprod x (op2 (y :?1838428->real^2)) =
+                   inprod (op2 x) (y :?1838428->real^2))
+      ==> is_closed_by s op1
+      ==> is_linear_cop op1
+      ==> (!x (y :?1838428->real^2).
+               x IN s /\ (y :?1838428->real^2) IN s
+               ==> inprod x (op1 (y :?1838428->real^2)) =
+                   inprod (op1 x) (y :?1838428->real^2))
+      ==> is_inner_space (s,inprod)
+      ==> inprod x
+          (cop_add (cop_mul op1 op2) (cop_mul op2 op1)
+          (y :?1838428->real^2)) =
+          inprod (cop_add (cop_mul op1 op2) (cop_mul op2 op1) x)
+          (y :?1838428->real^2) [2]
+  proof
+    let s be (?1838428->real^2)->bool;
+    let inprod be (?1838428->real^2)->(?1838428->real^2)->real^2;
+    let op2 op1 be (?1838428->real^2)->?1838428->real^2;
+    let x y be ?1838428->real^2;
+    assume y IN s [3];
+    assume x IN s [4];
+    assume is_closed_by s op2 [5];
+    assume is_linear_cop op2 [6];
+    assume !x y.
+               x IN s /\ y IN s ==> inprod x (op2 y) = inprod (op2 x) y [7];
+    assume is_closed_by s op1 [8];
+    assume is_linear_cop op1 [9];
+    assume !x y.
+               x IN s /\ y IN s ==> inprod x (op1 y) = inprod (op1 x) y [10];
+    assume is_inner_space (s,inprod) [11];
+    (((((vector_add (inprod (op2 (op1 x)) y) (inprod (op1 (op2 x)) y) =
+    vector_add (inprod (op1 (op2 x)) y) (inprod (op2 (op1 x)) y) /\
+    op1 (op2 x) IN s /\
+    op2 (op1 x) IN s) /\
+    op2 x IN s) /\
+    op1 y IN s) /\
+    op1 x IN s) /\
+    op2 y IN s) /\
+    op1 (op2 y) IN s /\
+    op2 (op1 y) IN s [12]
+      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [COMPLEX_ADD_SYM; is_closed_by]),11,10,9,8,7,6,5,4,3;
+  qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM IMP_REWRITE_TAC
+  [IS_CLOSED_BY_COP_ADD;
+  IS_CLOSED_BY_COP_MUL;
+  COP_MUL;
+  COP_ADD;
+  IS_CLOSED_BY_COP_MUL;
+  INNER_SPACE_IS_SUBSPACE;
+  INPROD_ADD_LDIST;
+  INPROD_ADD_RDIST]),11,10,9,8,7,6,5,4,3,12;
+  (!(s :(?1838428->real^2)->bool).
+   !inprod op2 op1.
+       is_closed_by s op2
+       ==> is_linear_cop op2
+       ==> (!x y.
+                x IN s /\ y IN s
+                ==> inprod x (op2 y) = inprod (op2 x) y)
+       ==> is_closed_by s op1
+       ==> is_linear_cop op1
+       ==> (!x y.
+                x IN s /\ y IN s
+                ==> inprod x (op1 y) = inprod (op1 x) y)
+       ==> is_inner_space (s,inprod)
+       ==> is_linear_cop (cop_add (cop_mul op1 op2) (cop_mul op2 op1))) [13]
+  proof
+    let s be (?1838428->real^2)->bool;
+    let inprod be (?1838428->real^2)->(?1838428->real^2)->real^2;
+    let op2 op1 be (?1838428->real^2)->?1838428->real^2;
+    assume is_closed_by s op2 [14];
+    assume is_linear_cop op2 [15];
+    assume !x y.
+               x IN s /\ y IN s ==> inprod x (op2 y) = inprod (op2 x) y [16];
+    assume is_closed_by s op1 [17];
+    assume is_linear_cop op1 [18];
+    assume !x y.
+               x IN s /\ y IN s ==> inprod x (op1 y) = inprod (op1 x) y [19];
+    assume is_inner_space (s,inprod) [20];
+  qed
+    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (TRY LINEARITY_TAC),20,19,18,17,16,15,14;
+  !inprod (s :(?1838428->real^2)->bool) op2 op1.
+      is_closed_by (s :(?1838428->real^2)->bool) op2
+      ==> is_linear_cop op2
+      ==> (!x y.
+               x IN (s :(?1838428->real^2)->bool) /\
+               y IN (s :(?1838428->real^2)->bool)
+               ==> inprod x (op2 y) = inprod (op2 x) y)
+      ==> is_closed_by (s :(?1838428->real^2)->bool) op1
+      ==> is_linear_cop op1
+      ==> (!x y.
+               x IN (s :(?1838428->real^2)->bool) /\
+               y IN (s :(?1838428->real^2)->bool)
+               ==> inprod x (op1 y) = inprod (op1 x) y)
+      ==> is_inner_space ((s :(?1838428->real^2)->bool),inprod)
+      ==> is_closed_by (s :(?1838428->real^2)->bool)
+          (cop_add (cop_mul op1 op2) (cop_mul op2 op1)) [21]
+  proof
+    let inprod be (?1838428->real^2)->(?1838428->real^2)->real^2;
+    let s be (?1838428->real^2)->bool;
+    let op2 op1 be (?1838428->real^2)->?1838428->real^2;
+    assume is_closed_by s op2 [22];
+    assume is_linear_cop op2 [23];
+    assume !x y.
+               x IN s /\ y IN s ==> inprod x (op2 y) = inprod (op2 x) y [24];
+    assume is_closed_by s op1 [25];
+    assume is_linear_cop op1 [26];
+    assume !x y.
+               x IN s /\ y IN s ==> inprod x (op1 y) = inprod (op1 x) y [27];
+    assume is_inner_space (s,inprod) [28];
+  qed by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM IMP_REWRITE_TAC
+  [IS_CLOSED_BY_COP_ADD;
+  IS_CLOSED_BY_COP_MUL;
+  COP_MUL;
+  COP_ADD;
+  IS_CLOSED_BY_COP_MUL;
+  INNER_SPACE_IS_SUBSPACE;
+  INPROD_ADD_LDIST;
+  INPROD_ADD_RDIST]),28,27,26,25,24,23,22;
+  (!(s :(?1838428->real^2)->bool).
+   !inprod op1 op2.
+       is_inner_space (s,inprod) /\
+       (!x y. x IN s /\ y IN s ==> inprod x (op1 y) = inprod (op1 x) y) /\
+       is_linear_cop op1 /\
+       is_closed_by s op1 /\
+       (!x y. x IN s /\ y IN s ==> inprod x (op2 y) = inprod (op2 x) y) /\
+       is_linear_cop op2 /\
+       is_closed_by s op2
+       ==> is_inner_space (s,inprod)
+       ==> (!x y.
+                x IN s /\ y IN s
+                ==> inprod x
+                    (cop_add (cop_mul op1 op2) (cop_mul op2 op1) y) =
+                    inprod
+                    (cop_add (cop_mul op1 op2) (cop_mul op2 op1) x)
+                    y) /\
+           is_linear_cop (cop_add (cop_mul op1 op2) (cop_mul op2 op1)) /\
+           is_closed_by s (cop_add (cop_mul op1 op2) (cop_mul op2 op1))) [29]
+    by MIZ3_HOL_BRANCHES [] 3 (REPEAT STRIP_TAC),2,13,21;
+  (!(s :(?1838428->real^2)->bool).
+   !inprod op1 op2.
+       is_inner_space (s,inprod) /\
+       (is_inner_space (s,inprod)
+        ==> is_closed_by s op1 /\
+            is_closed_by s op1 /\
+            is_linear_cop op1 /\
+            is_linear_cop op1 /\
+            (!x y.
+                 x IN s /\ y IN s
+                 ==> inprod x (op1 y) = inprod (op1 x) y)) /\
+       (is_inner_space (s,inprod)
+        ==> is_closed_by s op2 /\
+            is_closed_by s op2 /\
+            is_linear_cop op2 /\
+            is_linear_cop op2 /\
+            (!x y.
+                 x IN s /\ y IN s
+                 ==> inprod x (op2 y) = inprod (op2 x) y))
+       ==> is_inner_space (s,inprod)
+       ==> is_closed_by s (cop_add (cop_mul op1 op2) (cop_mul op2 op1)) /\
+           is_closed_by s (cop_add (cop_mul op1 op2) (cop_mul op2 op1)) /\
+           is_linear_cop (cop_add (cop_mul op1 op2) (cop_mul op2 op1)) /\
+           is_linear_cop (cop_add (cop_mul op1 op2) (cop_mul op2 op1)) /\
+           (!x y.
+                x IN s /\ y IN s
+                ==> inprod x
+                    (cop_add (cop_mul op1 op2) (cop_mul op2 op1) y) =
+                    inprod
+                    (cop_add (cop_mul op1 op2) (cop_mul op2 op1) x)
+                    y)) [30]
+    by MIZ3_HOL_BRANCHES [] 1 (SIMP_HORN_TAC),29;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [FORALL_INNER_SPACE_THM; IS_SELF_ADJOINT]),30;
+|miz});;
 
 add_selfadjoint_thm ANTI_COMMUTATOR_SELF_ADJ;;
 
@@ -2302,45 +4379,161 @@ let NEG_SELF_ADJ = full_inner_space_prove
 
 add_selfadjoint_thm NEG_SELF_ADJ;;
 
-let SCALAR_II_HERM = inner_space_prove
-  (`!op. is_linear_cop op /\ (!x y. inprod (op x) y = -- (inprod x (op y)))
-      /\ is_closed_by s op
-        ==> is_self_adjoint1 (s,inprod) (ii % op):`,
-  IMP_REWRITE_TAC[IS_SELF_ADJOINT;COP_SMUL_THM;IS_CLOSED_BY_COP_SMUL;
-   is_closed_by;INNER_SPACE_IS_SUBSPACE;INPROD_LSMUL;INPROD_RSMUL;
-   CNJ_II;COMPLEX_NEG_MUL2] THEN LINEARITY_TAC);;
+let SCALAR_II_HERM = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:1559:4:SCALAR_II_HERM:0" {miz|!(s:(?1838537->real^2)->bool) inprod op. (is_inner_space (s,inprod) /\
+is_linear_cop op /\
+(forall x y. inprod (op x) y = --inprod x (op y)) /\
+is_closed_by s op
+==> is_self_adjoint1 (s,inprod) (ii % op))
+proof
+  (!(s :(?1838537->real^2)->bool).
+   forall inprod op.
+       is_inner_space (s,inprod) /\
+       is_linear_cop op /\
+       (forall x y. inprod (op x) y = --inprod x (op y)) /\
+       (forall x. x IN s ==> op x IN s)
+       ==> is_linear_cop (ii % op)) [sufficient] by LINEARITY_TAC;
+qed by IMP_REWRITE_TAC
+  [IS_SELF_ADJOINT;
+  COP_SMUL_THM;
+  IS_CLOSED_BY_COP_SMUL;
+  is_closed_by;
+  INNER_SPACE_IS_SUBSPACE;
+  INPROD_LSMUL;
+  INPROD_RSMUL;
+  CNJ_II;
+  COMPLEX_NEG_MUL2], sufficient;
+|miz});;
 
 add_selfadjoint_thm SCALAR_II_HERM;;
 
-let COMMUTATOR_ANTI_HERM = inner_space_prove
-  (`!op1 op2. is_self_adjoint1 (s,inprod) op1 /\ is_self_adjoint1 (s,inprod) op2
-    ==> !x y. x IN s /\ y IN s
-     ==> inprod (commutator op1 op2 x) y = --(inprod x (commutator op1 op2 y)):`,
-  IMP_REWRITE_TAC[commutator;IS_SELF_ADJOINT;COP_MUL_THM;COP_SUB_THM;
-  is_closed_by;INPROD_SUB_LDIST;INPROD_SUB_RDIST;COMPLEX_NEG_SUB]);;
+let COMMUTATOR_ANTI_HERM = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:1569:4:COMMUTATOR_ANTI_HERM:0" {miz|!(s:(?1838620->real^2)->bool) inprod op1 op2 x y. (is_inner_space (s,inprod) /\
+(is_self_adjoint1 (s,inprod) op1 /\ is_self_adjoint1 (s,inprod) op2) /\
+x IN s /\
+y IN s
+==> inprod ((op1 com op2) x) y = --inprod x ((op1 com op2) y)) by IMP_REWRITE_TAC
+  [commutator;
+  IS_SELF_ADJOINT;
+  COP_MUL_THM;
+  COP_SUB_THM;
+  is_closed_by;
+  INPROD_SUB_LDIST;
+  INPROD_SUB_RDIST;
+  COMPLEX_NEG_SUB];
+|miz});;
 
 add_selfadjoint_thm COMMUTATOR_ANTI_HERM;;
 
-let II_COMMUTATOR_HERM = full_inner_space_prove
-  (`!op1 op2. is_self_adjoint1 is op1 /\ is_self_adjoint1 is op2
-    ==> is_self_adjoint1 is (ii % commutator op1 op2):`,
-  REWRITE_TAC[FORALL_INNER_SPACE_THM;IS_SELF_ADJOINT] THEN
-  IMP_REWRITE_TAC[COP_SMUL_THM;INPROD_RSMUL;
-    INPROD_LSMUL;IS_CLOSED_BY_COMMUTATOR;IS_CLOSED_BY_COP_SMUL;CNJ_II;II_NZ;
-    INNER_SPACE_IS_SUBSPACE;COMPLEX_MUL_LNEG;GSYM COMPLEX_MUL_RNEG;
-    COMPLEX_EQ_MUL_LCANCEL;]
-  THEN ONCE_REWRITE_TAC[COMPLEX_FIELD `x = --y <=> y = --x:complex`]
-  THEN IMP_REWRITE_TAC [GIMP_IMP COMMUTATOR_ANTI_HERM;is_self_adjoint;
-  is_hermitian;REWRITE_RULE[is_closed_by] IS_CLOSED_BY_COMMUTATOR;
-  INNER_SPACE_IS_SUBSPACE;is_closed_by] THEN LINEARITY_TAC);;
+let II_COMMUTATOR_HERM = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:1578:4:II_COMMUTATOR_HERM:0" {miz|(!(is :((?1838690->real^2)->bool)#((?1838690->real^2)->(?1838690->real^2)->real^2)).
+ !op1 op2.
+     is_inner_space is /\
+     is_self_adjoint1 is op1 /\
+     is_self_adjoint1 is op2
+     ==> is_self_adjoint1 is (cop_smul ii (commutator op1 op2))) [1]
+proof
+  (!(s :(?1838690->real^2)->bool).
+   !inprod op1 op2.
+       is_inner_space (s,inprod) /\
+       ((!x. x IN s ==> op1 x IN s) /\
+        is_linear_cop op1 /\
+        (!x y.
+             x IN s /\ y IN s ==> inprod x (op1 y) = inprod (op1 x) y)) /\
+       (!x. x IN s ==> op2 x IN s) /\
+       is_linear_cop op2 /\
+       (!x y. x IN s /\ y IN s ==> inprod x (op2 y) = inprod (op2 x) y)
+       ==> is_linear_cop (cop_smul ii (commutator op1 op2))) [2]
+    by LINEARITY_TAC;
+  (!(s :(?1838690->real^2)->bool).
+   !inprod op1 op2.
+       is_inner_space (s,inprod) /\
+       (is_closed_by s op1 /\
+        is_linear_cop op1 /\
+        (!x y.
+             x IN s /\ y IN s ==> inprod x (op1 y) = inprod (op1 x) y)) /\
+       is_closed_by s op2 /\
+       is_linear_cop op2 /\
+       (!x y. x IN s /\ y IN s ==> inprod x (op2 y) = inprod (op2 x) y)
+       ==> is_linear_cop (cop_smul ii (commutator op1 op2)) /\
+           (!x y.
+                x IN s /\ y IN s
+                ==> (inprod (commutator op1 op2 x) y =
+                     vector_neg (inprod x (commutator op1 op2 y)) /\
+                     commutator op1 op2 x IN s) /\
+                    commutator op1 op2 y IN s)) [3] by MIZ3_HOL_BRANCHES [] 1 (IMP_REWRITE_TAC
+  [GIMP_IMP COMMUTATOR_ANTI_HERM;
+  is_self_adjoint;
+  is_hermitian;
+  REWRITE_RULE [is_closed_by] IS_CLOSED_BY_COMMUTATOR;
+  INNER_SPACE_IS_SUBSPACE;
+  is_closed_by]),2;
+  (!(s :(?1838690->real^2)->bool).
+   !inprod op1 op2.
+       is_inner_space (s,inprod) /\
+       (is_closed_by s op1 /\
+        is_linear_cop op1 /\
+        (!x y.
+             x IN s /\ y IN s ==> inprod x (op1 y) = inprod (op1 x) y)) /\
+       is_closed_by s op2 /\
+       is_linear_cop op2 /\
+       (!x y. x IN s /\ y IN s ==> inprod x (op2 y) = inprod (op2 x) y)
+       ==> is_linear_cop (cop_smul ii (commutator op1 op2)) /\
+           (!x y.
+                x IN s /\ y IN s
+                ==> (inprod x (commutator op1 op2 y) =
+                     vector_neg (inprod (commutator op1 op2 x) y) /\
+                     commutator op1 op2 x IN s) /\
+                    commutator op1 op2 y IN s)) [4]
+    by MIZ3_HOL_BRANCHES [] 1 (ONCE_REWRITE_TAC [COMPLEX_FIELD (parse_term "x = --y <=> y = --x:complex")]),3;
+  (!(s :(?1838690->real^2)->bool).
+   !inprod op1 op2.
+       is_inner_space (s,inprod) /\
+       (is_inner_space (s,inprod)
+        ==> is_closed_by s op1 /\
+            is_closed_by s op1 /\
+            is_linear_cop op1 /\
+            is_linear_cop op1 /\
+            (!x y.
+                 x IN s /\ y IN s
+                 ==> inprod x (op1 y) = inprod (op1 x) y)) /\
+       (is_inner_space (s,inprod)
+        ==> is_closed_by s op2 /\
+            is_closed_by s op2 /\
+            is_linear_cop op2 /\
+            is_linear_cop op2 /\
+            (!x y.
+                 x IN s /\ y IN s
+                 ==> inprod x (op2 y) = inprod (op2 x) y))
+       ==> is_inner_space (s,inprod)
+       ==> is_closed_by s (cop_smul ii (commutator op1 op2)) /\
+           is_closed_by s (cop_smul ii (commutator op1 op2)) /\
+           is_linear_cop (cop_smul ii (commutator op1 op2)) /\
+           is_linear_cop (cop_smul ii (commutator op1 op2)) /\
+           (!x y.
+                x IN s /\ y IN s
+                ==> inprod x (cop_smul ii (commutator op1 op2) y) =
+                    inprod (cop_smul ii (commutator op1 op2) x) y)) [5] by MIZ3_HOL_BRANCHES [] 1 (IMP_REWRITE_TAC
+  [COP_SMUL_THM;
+  INPROD_RSMUL;
+  INPROD_LSMUL;
+  IS_CLOSED_BY_COMMUTATOR;
+  IS_CLOSED_BY_COP_SMUL;
+  CNJ_II;
+  II_NZ;
+  INNER_SPACE_IS_SUBSPACE;
+  COMPLEX_MUL_LNEG;
+  GSYM COMPLEX_MUL_RNEG;
+  COMPLEX_EQ_MUL_LCANCEL]),4;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [FORALL_INNER_SPACE_THM; IS_SELF_ADJOINT]),5;
+|miz});;
 
 add_selfadjoint_thm II_COMMUTATOR_HERM;;
 
-let EXPEC_HERM_REAL = inner_space_prove
-  (`!op state. is_self_adjoint1 (s,inprod) op /\ state IN s
-    ==> real (expectation inprod state op):`,
-  IMP_REWRITE_TAC[IS_SELF_ADJOINT;expectation;is_closed_by
-  ;REAL_CNJ;INPROD_CNJ]);;
+let EXPEC_HERM_REAL = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:1593:4:EXPEC_HERM_REAL:0" {miz|!(s:(?1838705->real^2)->bool) inprod op state. (is_inner_space (s,inprod) /\
+is_self_adjoint1 (s,inprod) op /\
+state IN s
+==> real (expectation inprod state op)) by IMP_REWRITE_TAC
+  [IS_SELF_ADJOINT; expectation; is_closed_by; REAL_CNJ; INPROD_CNJ];
+|miz});;
 
 add_real_thms [EXPEC_HERM_REAL; REWRITE_RULE[expectation] EXPEC_HERM_REAL];;
 
@@ -3123,18 +5316,19 @@ is_hermitian_unbounded (s,inprod) s3 s4 op3 op4
 |miz}));;
 
 
-let HERM_ITSELF_UNBOUNDED = inner_space_prove
-  (`!op1 op2 s1 s2 x y.
-  is_hermitian_unbounded (s,inprod) s1 s2 op1 op2
-  /\ x IN s2 /\ y IN s1 ==>
-   inprod x (op1 y) = inprod (op2 x) y:`,
-  SIMP_TAC[is_hermitian_unbounded]);;
+let HERM_ITSELF_UNBOUNDED = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:1843:4:HERM_ITSELF_UNBOUNDED:0" {miz|!(s:(?1840359->real^2)->bool) inprod op1 op2 s1 s2 x y. (is_inner_space (s,inprod) /\
+is_hermitian_unbounded (s,inprod) s1 s2 op1 op2 /\
+x IN s2 /\
+y IN s1
+==> inprod x (op1 y) = inprod (op2 x) y) by SIMP_TAC [is_hermitian_unbounded];
+|miz});;
 
-let HERMITAIN_INPROD_UNBOUNDED = inner_space_prove
-  (`!op1 op2 op3 s1 s2. is_hermitian_unbounded (s,inprod) s1 s2 op1 op2
-    ==> !x y. x IN s2 /\ op3 y IN s1
-      ==> inprod x ((op1 ** op3) y) = inprod (op2 x) (op3 y):`,
-   MESON_TAC[HERM_ITSELF_UNBOUNDED;COP_MUL]);;
+let HERMITAIN_INPROD_UNBOUNDED = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:1850:4:HERMITAIN_INPROD_UNBOUNDED:0" {miz|!s inprod op1 op2 (op3:(?1840503->real^2)->?1840504->real^2) s1 s2 x y. (is_inner_space (s,inprod) /\
+is_hermitian_unbounded (s,inprod) s1 s2 op1 op2 /\
+x IN s2 /\
+op3 y IN s1
+==> inprod x ((op1 ** op3) y) = inprod (op2 x) (op3 y)) by MESON_TAC [HERM_ITSELF_UNBOUNDED; COP_MUL];
+|miz});;
 
 
 let HERM_SYM_UNBOUNDED = Miz3_inline.prove
@@ -4898,127 +7092,270 @@ is_eigen_pair_unbounded s op (y,v) /\
 let cfun_norm = new_definition
  `cfun_norm inprod (x:cfun) =  sqrt(real_of_complex (inprod x x))`;;
 
-let INPROD_SUB_SELF = inner_space_prove(
-  `!x y. x IN s /\ y IN s
-     ==> real_of_complex (inprod (x-y) (x-y)) = real_of_complex(inprod x x) +
-            real_of_complex(inprod y y) - &2*Re(inprod y x):`,
-  IMP_REWRITE_TAC[INNER_SPACE_SUB;INPROD_SUB_LDIST;INPROD_SUB_RDIST;
-  COMPLEX_FIELD  `x:complex - y - (z - h) = x + h - (z+y)`;INPROD_ADD_CNJ]
-  THEN IMP_REWRITE_TAC[REAL_OF_COMPLEX_ADD;REAL_OF_COMPLEX_CX;
-  REAL_OF_COMPLEX_SUB;INPROD_SELF_REAL;REAL_CX;REAL_SUB]);;
+let INPROD_SUB_SELF = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:2097:4:INPROD_SUB_SELF:0" {miz|!(s:(?1842184->real^2)->bool) inprod x y. (is_inner_space (s,inprod) /\ x IN s /\ y IN s
+==> real_of_complex (inprod (x - y) (x - y)) =
+    real_of_complex (inprod x x) +
+    real_of_complex (inprod y y) - &2 * Re (inprod y x))
+proof
+  (!(s :(?1842184->real^2)->bool).
+   forall inprod x y.
+       is_inner_space (s,inprod) /\ x IN s /\ y IN s
+       ==> real_of_complex
+           (inprod x x + inprod y y - Cx (&2 * Re (inprod y x))) =
+           real_of_complex (inprod x x) +
+           real_of_complex (inprod y y) - &2 * Re (inprod y x)) [sufficient] by IMP_REWRITE_TAC
+    [REAL_OF_COMPLEX_ADD;
+    REAL_OF_COMPLEX_CX;
+    REAL_OF_COMPLEX_SUB;
+    INPROD_SELF_REAL;
+    REAL_CX;
+    REAL_SUB];
+qed by IMP_REWRITE_TAC
+  [INNER_SPACE_SUB;
+  INPROD_SUB_LDIST;
+  INPROD_SUB_RDIST;
+  COMPLEX_FIELD `x:complex - y - (z - h) = x + h - (z+y)`;
+  INPROD_ADD_CNJ], sufficient;
+|miz});;
 
-let INPROD_ADD_SELF = inner_space_prove(
-  `!x y. x IN s /\ y IN s
-     ==> real_of_complex (inprod (x+y) (x+y)) = real_of_complex(inprod x x) +
-            real_of_complex(inprod y y) + &2*Re(inprod x y):`,
-  IMP_REWRITE_TAC[INNER_SPACE_ADD
-  ;INPROD_ADD_LDIST;INPROD_ADD_RDIST;
-  COMPLEX_FIELD  `((x:complex) + y) + z + h = x + h + (y+z)`;INPROD_ADD_CNJ]
-  THEN IMP_REWRITE_TAC[REAL_OF_COMPLEX_ADD;REAL_OF_COMPLEX_CX;
-  INPROD_SELF_REAL;REAL_CX;REAL_ADD]);;
+let INPROD_ADD_SELF = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:2106:4:INPROD_ADD_SELF:0" {miz|!(s:(?1842333->real^2)->bool) inprod x y. (is_inner_space (s,inprod) /\ x IN s /\ y IN s
+==> real_of_complex (inprod (x + y) (x + y)) =
+    real_of_complex (inprod x x) +
+    real_of_complex (inprod y y) +
+    &2 * Re (inprod x y))
+proof
+  (!(s :(?1842333->real^2)->bool).
+   forall inprod x y.
+       is_inner_space (s,inprod) /\ x IN s /\ y IN s
+       ==> real_of_complex
+           (inprod x x + inprod y y + Cx (&2 * Re (inprod x y))) =
+           real_of_complex (inprod x x) +
+           real_of_complex (inprod y y) +
+           &2 * Re (inprod x y)) [sufficient] by IMP_REWRITE_TAC
+    [REAL_OF_COMPLEX_ADD;
+    REAL_OF_COMPLEX_CX;
+    INPROD_SELF_REAL;
+    REAL_CX;
+    REAL_ADD];
+qed by IMP_REWRITE_TAC
+  [INNER_SPACE_ADD;
+  INPROD_ADD_LDIST;
+  INPROD_ADD_RDIST;
+  COMPLEX_FIELD `((x:complex) + y) + z + h = x + h + (y+z)`;
+  INPROD_ADD_CNJ], sufficient;
+|miz});;
 
-let INPROD_TRIANGLE_INEQ = inner_space_prove(
-  `!x y. x IN s /\ y IN s
-    ==> real_of_complex(inprod (x+y) (x+y)) <=
-          (sqrt(real_of_complex (inprod x x)) +
-          sqrt(real_of_complex (inprod y y))) pow 2:`,
-  REWRITE_TAC[REAL_POW_2] THEN
-  SIMP_TAC[REAL_ADD_LDISTRIB;REAL_ADD_RDISTRIB;REAL_MUL_SYM;GSYM REAL_ADD_ASSOC;
-  REAL_ARITH `x*x+x*y+x*y+y*y = x pow 2 + y pow 2 + &2*x*y`] THEN
-  IMP_REWRITE_TAC[SQRT_POW_2;INPROD_SELF_POS] THEN
-  IMP_REWRITE_TAC[INPROD_ADD_SELF;REAL_ADD_ASSOC;REAL_LE_LADD_IMP;
-  REAL_LE_LMUL_EQ] THEN
-  MESON_TAC[GEN_ALL (Pa.SPEC `Re z:` REAL_ABS_LE);COMPLEX_NORM_GE_RE_IM;
-  REAL_INT_LT_CONV  `&0 < &2`;SCHWARZ_INEQUALITY2;REAL_LE_TRANS]);;
+let INPROD_TRIANGLE_INEQ = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:2116:4:INPROD_TRIANGLE_INEQ:0" {miz|!(s:(?1842621->real^2)->bool) inprod x y. (is_inner_space (s,inprod) /\ x IN s /\ y IN s
+==> real_of_complex (inprod (x + y) (x + y)) <=
+    (sqrt (real_of_complex (inprod x x)) +
+     sqrt (real_of_complex (inprod y y))) pow
+    2)
+proof
+  (!(s :(?1842621->real^2)->bool).
+   forall inprod x y.
+       is_inner_space (s,inprod) /\ x IN s /\ y IN s
+       ==> Re (inprod x y) <=
+           sqrt (real_of_complex (inprod x x)) *
+           sqrt (real_of_complex (inprod y y)) /\
+           &0 < &2) [sufficient4] by MESON_TAC
+    [GEN_ALL (Pa.SPEC "Re z" REAL_ABS_LE);
+    COMPLEX_NORM_GE_RE_IM;
+    REAL_INT_LT_CONV `&0 < &2`;
+    SCHWARZ_INEQUALITY2;
+    REAL_LE_TRANS];
+  (!(s :(?1842621->real^2)->bool).
+   forall inprod x y.
+       is_inner_space (s,inprod) /\ x IN s /\ y IN s
+       ==> real_of_complex (inprod (x + y) (x + y)) <=
+           real_of_complex (inprod x x) +
+           real_of_complex (inprod y y) +
+           &2 *
+           sqrt (real_of_complex (inprod x x)) *
+           sqrt (real_of_complex (inprod y y))) [sufficient3] by IMP_REWRITE_TAC
+    [INPROD_ADD_SELF; REAL_ADD_ASSOC; REAL_LE_LADD_IMP; REAL_LE_LMUL_EQ], sufficient4;
+  (!(s :(?1842621->real^2)->bool).
+   forall inprod x y.
+       is_inner_space (s,inprod) /\ x IN s /\ y IN s
+       ==> real_of_complex (inprod (x + y) (x + y)) <=
+           sqrt (real_of_complex (inprod x x)) pow 2 +
+           sqrt (real_of_complex (inprod y y)) pow 2 +
+           &2 *
+           sqrt (real_of_complex (inprod x x)) *
+           sqrt (real_of_complex (inprod y y))) [sufficient2] by IMP_REWRITE_TAC [SQRT_POW_2; INPROD_SELF_POS], sufficient3;
+  (!(s :(?1842621->real^2)->bool).
+   forall inprod x y.
+       is_inner_space (s,inprod) /\ x IN s /\ y IN s
+       ==> real_of_complex (inprod (x + y) (x + y)) <=
+           (sqrt (real_of_complex (inprod x x)) +
+            sqrt (real_of_complex (inprod y y))) *
+           (sqrt (real_of_complex (inprod x x)) +
+            sqrt (real_of_complex (inprod y y)))) [sufficient] by SIMP_TAC
+    [REAL_ADD_LDISTRIB;
+    REAL_ADD_RDISTRIB;
+    REAL_MUL_SYM;
+    GSYM REAL_ADD_ASSOC;
+    REAL_ARITH `x*x+x*y+x*y+y*y = x pow 2 + y pow 2 + &2*x*y`], sufficient2;
+qed by REWRITE_TAC [REAL_POW_2], sufficient;
+|miz});;
 
-let INPROD_TRIANGLE_INEQ2 = inner_space_prove(
-  `!x y. x IN s /\ y IN s
-    ==> sqrt (real_of_complex(inprod (x+y) (x+y))) <=
-          sqrt(real_of_complex (inprod x x)) +
-          sqrt(real_of_complex (inprod y y)):`,
-  let REAL_MANOP =  GEN_ALL(Pa.SPECL[`sqrt x:`;`sqrt y + sqrt z:`]
-  (GEN_ALL(REAL_ARITH `&0 <= x /\ &0<= y ==> ( x <= y <=> abs x <= abs y)`))) in
-   IMP_REWRITE_TAC[REAL_MANOP;REAL_LE_SQUARE_ABS;SQRT_POW_2;INPROD_TRIANGLE_INEQ;
-   INPROD_SELF_POS;SQRT_POS_LE;INNER_SPACE_ADD;REAL_LE_ADD]);;
+let INPROD_TRIANGLE_INEQ2 = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:2130:4:INPROD_TRIANGLE_INEQ2:0" {miz|!(s:(?1842741->real^2)->bool) inprod x y. (is_inner_space (s,inprod) /\ x IN s /\ y IN s
+==> sqrt (real_of_complex (inprod (x + y) (x + y))) <=
+    sqrt (real_of_complex (inprod x x)) +
+    sqrt (real_of_complex (inprod y y))) by exec_tactic "let REAL_MANOP =\n  GEN_ALL\n    (Pa.SPECL [\"sqrt x\"; \"sqrt y + sqrt z\"]\n       (GEN_ALL\n          (REAL_ARITH\n             (parse_term\n                \"&0 <= x /\\\\ &0<= y ==> ( x <= y <=> abs x <= abs y)\")))) in\nIMP_REWRITE_TAC\n  [REAL_MANOP;\n  REAL_LE_SQUARE_ABS;\n  SQRT_POW_2;\n  INPROD_TRIANGLE_INEQ;\n  INPROD_SELF_POS;\n  SQRT_POS_LE;\n  INNER_SPACE_ADD;\n  REAL_LE_ADD]";
+|miz});;
 
-let CFUN_NORM_SUB = inner_space_prove(
-  `!x y. x IN s /\ y IN s
-     ==> cfun_norm inprod (x-y) = cfun_norm inprod (y-x):`,
-   IMP_REWRITE_TAC[cfun_norm;INPROD_SUB_SELF] THEN
-   ONCE_REWRITE_TAC[GSYM (Pa.SPEC `&2 *Re r:` RE_CX)] THEN
-   IMP_REWRITE_TAC[GSYM INPROD_ADD_CNJ] THEN
-   ONCE_SIMP_TAC[COMPLEX_ADD_SYM] THEN
-   REWRITE_TAC[REAL_ARITH `(x:real)+y-z = y+x-z`]);;
+let CFUN_NORM_SUB = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:2140:4:CFUN_NORM_SUB:0" {miz|(!(s :(?1842856->real^2)->bool).
+ !inprod x y.
+     is_inner_space (s,inprod) /\ x IN s /\ y IN s
+     ==> cfun_norm inprod (cfun_sub x y) =
+         cfun_norm inprod (cfun_sub y x)) [1]
+proof
+  (!(s :(?1842856->real^2)->bool).
+   !inprod x y.
+       is_inner_space (s,inprod) /\ x IN s /\ y IN s
+       ==> sqrt
+           (real_add (real_of_complex (inprod x x))
+           (real_sub (real_of_complex (inprod y y))
+           (Re (vector_add (inprod x y) (inprod y x))))) =
+           sqrt
+           (real_add (real_of_complex (inprod y y))
+           (real_sub (real_of_complex (inprod x x))
+           (Re (vector_add (inprod x y) (inprod y x)))))) [2]
+    by REWRITE_TAC [REAL_ARITH (parse_term "(x:real)+y-z = y+x-z")];
+  (!(s :(?1842856->real^2)->bool).
+   !inprod x y.
+       is_inner_space (s,inprod) /\ x IN s /\ y IN s
+       ==> sqrt
+           (real_add (real_of_complex (inprod x x))
+           (real_sub (real_of_complex (inprod y y))
+           (Re (vector_add (inprod y x) (inprod x y))))) =
+           sqrt
+           (real_add (real_of_complex (inprod y y))
+           (real_sub (real_of_complex (inprod x x))
+           (Re (vector_add (inprod x y) (inprod y x)))))) [3]
+    by MIZ3_HOL_BRANCHES [] 1 (ONCE_SIMP_TAC [COMPLEX_ADD_SYM]),2;
+  (!(s :(?1842856->real^2)->bool).
+   !inprod x y.
+       is_inner_space (s,inprod) /\ x IN s /\ y IN s
+       ==> sqrt
+           (real_add (real_of_complex (inprod x x))
+           (real_sub (real_of_complex (inprod y y))
+           (Re (Cx (real_mul (real_of_num 2) (Re (inprod y x))))))) =
+           sqrt
+           (real_add (real_of_complex (inprod y y))
+           (real_sub (real_of_complex (inprod x x))
+           (Re (Cx (real_mul (real_of_num 2) (Re (inprod x y)))))))) [4]
+    by MIZ3_HOL_BRANCHES [] 1 (IMP_REWRITE_TAC [GSYM INPROD_ADD_CNJ]),3;
+  (!(s :(?1842856->real^2)->bool).
+   !inprod x y.
+       is_inner_space (s,inprod) /\ x IN s /\ y IN s
+       ==> sqrt
+           (real_add (real_of_complex (inprod x x))
+           (real_sub (real_of_complex (inprod y y))
+           (real_mul (real_of_num 2) (Re (inprod y x))))) =
+           sqrt
+           (real_add (real_of_complex (inprod y y))
+           (real_sub (real_of_complex (inprod x x))
+           (real_mul (real_of_num 2) (Re (inprod x y)))))) [5]
+    by MIZ3_HOL_BRANCHES [] 1 (ONCE_REWRITE_TAC [GSYM (Pa.SPEC "&2 *Re r" RE_CX)]),4;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (IMP_REWRITE_TAC [cfun_norm; INPROD_SUB_SELF]),5;
+|miz});;
 
-let CFUN_NORM_SUB_INEQ = inner_space_prove(
-  `!x y. x IN s /\ y IN s
-     ==> cfun_norm inprod x - cfun_norm inprod y <= cfun_norm inprod (x-y):`,
-   let arrange =  MESON[CFUN_ARITH `x = (x:cfun) - y + y`]
-    `cfun_norm inprod x - cfun_norm inprod y =
-        cfun_norm inprod (x-y+y) - cfun_norm inprod y` in
-    ONCE_REWRITE_TAC[arrange] THEN
-        IMP_REWRITE_TAC[INPROD_TRIANGLE_INEQ2;REAL_LE_SUB_RADD;cfun_norm;
-        INNER_SPACE_SUB]);;
+let CFUN_NORM_SUB_INEQ = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:2149:4:CFUN_NORM_SUB_INEQ:0" {miz|!(s:(?1842995->real^2)->bool) inprod x y. (is_inner_space (s,inprod) /\ x IN s /\ y IN s
+==> cfun_norm inprod x - cfun_norm inprod y <= cfun_norm inprod (x - y))
+proof
+  (!(s :(?1842995->real^2)->bool).
+   forall inprod x y.
+       is_inner_space (s,inprod) /\ x IN s /\ y IN s
+       ==> cfun_norm inprod (x - y + y) - cfun_norm inprod y <=
+           cfun_norm inprod (x - y)) [sufficient] by IMP_REWRITE_TAC
+    [INPROD_TRIANGLE_INEQ2; REAL_LE_SUB_RADD; cfun_norm; INNER_SPACE_SUB];
+qed by exec_tactic "let arrange =\n  MESON [CFUN_ARITH (parse_term \"x = (x:cfun) - y + y\")]\n    (parse_term\n       \"cfun_norm inprod x - cfun_norm inprod y =\\n        cfun_norm inprod (x-y+y) - cfun_norm inprod y\") in\nONCE_REWRITE_TAC [arrange]", sufficient;
+|miz});;
 let cfun_dist = new_definition
  `cfun_dist (inprod:inprod) (x:cfun) (y:cfun) =
     sqrt (real_of_complex(inprod (x-y) (x-y)))`;;
 
-let CFUN_DIST_TRIANGLE_ADD = inner_space_prove(
-  `!x y x' y'. x IN s /\ y IN s /\ x' IN s /\ y' IN s
-     ==> cfun_dist inprod (x+y) (x'+y')
-           <= cfun_dist inprod x x' + cfun_dist inprod y y':`,
-   IMP_REWRITE_TAC[cfun_dist;CFUN_ARITH `((x:cfun)+y)-(x'+y') = x-x'+y-y'`;
-   INPROD_TRIANGLE_INEQ2;INNER_SPACE_SUB;INPROD_SELF_POS;SQRT_POS_LE;
-   SQRT_MONO_LE;REAL_ABS_REFL;SQRT_POW_2;POW_2_SQRT]);;
+let CFUN_DIST_TRIANGLE_ADD = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:2162:4:CFUN_DIST_TRIANGLE_ADD:0" {miz|!(s:(?1843171->real^2)->bool) inprod x y x' y'. (is_inner_space (s,inprod) /\ x IN s /\ y IN s /\ x' IN s /\ y' IN s
+==> cfun_dist inprod (x + y) (x' + y') <=
+    cfun_dist inprod x x' + cfun_dist inprod y y') by IMP_REWRITE_TAC
+  [cfun_dist;
+  CFUN_ARITH `((x:cfun)+y)-(x'+y') = x-x'+y-y'`;
+  INPROD_TRIANGLE_INEQ2;
+  INNER_SPACE_SUB;
+  INPROD_SELF_POS;
+  SQRT_POS_LE;
+  SQRT_MONO_LE;
+  REAL_ABS_REFL;
+  SQRT_POW_2;
+  POW_2_SQRT];
+|miz});;
 
-let CFUN_DIST_REFL =  inner_space_prove(
- `!x. cfun_dist inprod x x = &0:`,
- REWRITE_TAC[cfun_dist;CFUN_SUB_REFL] THEN
- MESON_TAC[INPROD_ZERO;SQRT_0;REAL_OF_COMPLEX_CX]);;
-let CFUN_NORM_0 = inner_space_prove(
-  `cfun_norm inprod cfun_zero = &0:`,
-  MESON_TAC[cfun_norm;INPROD_ZERO;REAL_OF_COMPLEX_CX;SQRT_0]);;
+let CFUN_DIST_REFL =  (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:2170:4:CFUN_DIST_REFL:0" {miz|!(s:(?1843196->real^2)->bool) inprod x. (is_inner_space (s,inprod) ==> cfun_dist inprod x x = &0) by (REWRITE_TAC [cfun_dist; CFUN_SUB_REFL] THEN MESON_TAC [INPROD_ZERO; SQRT_0; REAL_OF_COMPLEX_CX]);
+|miz});;
+let CFUN_NORM_0 = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:2174:4:CFUN_NORM_0:0" {miz|!(s:(?1843237->real^2)->bool) inprod. (is_inner_space (s,inprod) ==> cfun_norm inprod cfun_zero = &0) by MESON_TAC [cfun_norm; INPROD_ZERO; REAL_OF_COMPLEX_CX; SQRT_0];
+|miz});;
 
-let CFUN_NORM_EQ_0 = inner_space_prove(
-  `!x. x IN s ==> (cfun_norm inprod x = &0 <=> (x  equv cfun_zero) inprod):`,
-    MESON_TAC[cfun_norm;SQRT_EQ_0;REAL_OF_COMPLEX_ZERO;INPROD_NORM;GSYM EQUV_ZERO]);;
+let CFUN_NORM_EQ_0 = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:2178:4:CFUN_NORM_EQ_0:0" {miz|!(s:(?1843280->real^2)->bool) inprod x. (is_inner_space (s,inprod) /\ x IN s
+==> (cfun_norm inprod x = &0 <=> (x equv cfun_zero) inprod)) by MESON_TAC
+  [cfun_norm; SQRT_EQ_0; REAL_OF_COMPLEX_ZERO; INPROD_NORM; GSYM EQUV_ZERO];
+|miz});;
 
 
-let CFUN_NORM_POS_LE = inner_space_prove(
-  `!x. x IN s ==> &0 <= cfun_norm inprod x :`,
-  MESON_TAC[cfun_norm;SQRT_POS_LE;INPROD_SELF_POS]);;
+let CFUN_NORM_POS_LE = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:2183:4:CFUN_NORM_POS_LE:0" {miz|!(s:(?1843293->real^2)->bool) inprod x. (is_inner_space (s,inprod) /\ x IN s ==> &0 <= cfun_norm inprod x) by MESON_TAC [cfun_norm; SQRT_POS_LE; INPROD_SELF_POS];
+|miz});;
 
-let CFUN_NORM_POW2 = inner_space_prove(
-  `!x. x IN s ==> cfun_norm inprod x pow 2 = real_of_complex (inprod x x):`,
-  MESON_TAC[cfun_norm;SQRT_POW_2;INPROD_SELF_POS]);;
+let CFUN_NORM_POW2 = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:2187:4:CFUN_NORM_POW2:0" {miz|!(s:(?1843327->real^2)->bool) inprod x. (is_inner_space (s,inprod) /\ x IN s
+==> cfun_norm inprod x pow 2 = real_of_complex (inprod x x)) by MESON_TAC [cfun_norm; SQRT_POW_2; INPROD_SELF_POS];
+|miz});;
 
-let CFUN_NORM_INPROD_0 = inner_space_prove(
-  `!x. x IN s ==> (cfun_norm inprod x = &0 <=>
-                   real_of_complex(inprod x x) = &0):`,
-   MESON_TAC[cfun_norm;INPROD_SELF_POS;SQRT_EQ_0]);;
+let CFUN_NORM_INPROD_0 = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:2191:4:CFUN_NORM_INPROD_0:0" {miz|!(s:(?1843367->real^2)->bool) inprod x. (is_inner_space (s,inprod) /\ x IN s
+==> (cfun_norm inprod x = &0 <=> real_of_complex (inprod x x) = &0)) by MESON_TAC [cfun_norm; INPROD_SELF_POS; SQRT_EQ_0];
+|miz});;
 
-let CFUN_NORM_NZ = inner_space_prove(
-  `!x. x IN s ==> (~((x equv cfun_zero) inprod) <=> &0 < cfun_norm inprod x):`,
-   IMP_REWRITE_TAC[ GSYM CFUN_NORM_EQ_0] THEN
-   MESON_TAC[REAL_ARITH ` y <= x ==>  (~(x=y) <=> y < x)`;CFUN_NORM_POS_LE]
-   );;
+let CFUN_NORM_NZ = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:2196:4:CFUN_NORM_NZ:0" {miz|!(s:(?1843447->real^2)->bool) inprod x. (is_inner_space (s,inprod) /\ x IN s
+==> (~(x equv cfun_zero) inprod <=> &0 < cfun_norm inprod x)) by (IMP_REWRITE_TAC [GSYM CFUN_NORM_EQ_0] THEN MESON_TAC
+  [REAL_ARITH ` y <= x ==>  (~(x=y) <=> y < x)`;
+  CFUN_NORM_POS_LE]);
+|miz});;
 
-let CFUN_NORM_SMUL = inner_space_prove(
-  `!x a. x IN s ==> cfun_norm inprod (a%x) =  norm a * cfun_norm inprod x:`,
-  IMP_REWRITE_TAC[cfun_norm;INPROD_RSMUL;INPROD_LSMUL;INNER_SPACE_SMUL]
-  THEN REWRITE_TAC[COMPLEX_MUL_ASSOC;COMPLEX_MUL_CNJ;COMPLEX_POW_2;
-  GSYM CX_MUL;GSYM REAL_POW_2] THEN
-  IMP_REWRITE_TAC[REAL_CX; INPROD_SELF_REAL;
-  REAL_OF_COMPLEX_MUL;REAL_OF_COMPLEX_CX;
-  SQRT_MUL;INPROD_SELF_POS;REAL_LE_POW_2;POW_2_SQRT;NORM_POS_LE]);;
+let CFUN_NORM_SMUL = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:2202:4:CFUN_NORM_SMUL:0" {miz|!(s:(?1843506->real^2)->bool) inprod x a. (is_inner_space (s,inprod) /\ x IN s
+==> cfun_norm inprod (a % x) = norm a * cfun_norm inprod x)
+proof
+  forall s inprod x a.
+      (is_inner_space :((?1843506->real^2)->bool)#((?1843506->real^2)->(?1843506->real^2)->real^2)->bool)
+      (s,inprod) /\
+      x IN s
+      ==> sqrt
+          (real_of_complex
+          (Cx ((norm :real^2->real) a pow 2) * inprod x x)) =
+          (norm :real^2->real) a * sqrt (real_of_complex (inprod x x)) [sufficient2] by IMP_REWRITE_TAC
+    [REAL_CX;
+    INPROD_SELF_REAL;
+    REAL_OF_COMPLEX_MUL;
+    REAL_OF_COMPLEX_CX;
+    SQRT_MUL;
+    INPROD_SELF_POS;
+    REAL_LE_POW_2;
+    POW_2_SQRT;
+    NORM_POS_LE];
+  (!(s :(?1843506->real^2)->bool).
+   forall inprod x a.
+       is_inner_space (s,inprod) /\ x IN s
+       ==> sqrt (real_of_complex (cnj a * a * inprod x x)) =
+           norm a * sqrt (real_of_complex (inprod x x))) [sufficient] by REWRITE_TAC
+    [COMPLEX_MUL_ASSOC;
+    COMPLEX_MUL_CNJ;
+    COMPLEX_POW_2;
+    GSYM CX_MUL;
+    GSYM REAL_POW_2], sufficient2;
+qed by IMP_REWRITE_TAC [cfun_norm; INPROD_RSMUL; INPROD_LSMUL; INNER_SPACE_SMUL], sufficient;
+|miz});;
 
-let CFUN_DIST_NZ = inner_space_prove(
-  `!x y. x IN s /\ y IN s ==>
-    (~((x equv y) inprod) <=>  &0 < cfun_dist inprod x y):`,
-        ONCE_REWRITE_TAC[GSYM CFUN_SUB_0] THEN
-        REWRITE_TAC[cfun_dist;GSYM cfun_norm] THEN
-    MESON_TAC[CFUN_NORM_NZ;EQUV_SUB_ZERO;INNER_SPACE_SUB]
-        );;
+let CFUN_DIST_NZ = (Miz3_inline.theorem "@binding:Functionspaces/cfunspace.ml:2211:4:CFUN_DIST_NZ:0" {miz|!(s:(?1843524->real^2)->bool) inprod x y. (is_inner_space (s,inprod) /\ x IN s /\ y IN s
+==> (~(x equv y) inprod <=> &0 < cfun_dist inprod x y)) by (REWRITE_TAC [cfun_dist; GSYM cfun_norm] THEN MESON_TAC [CFUN_NORM_NZ; EQUV_SUB_ZERO; INNER_SPACE_SUB]);
+|miz});;
 (* ------------------------------------------------------------------------- *)
 (* FINITE/INFINITE summation of cfun                                         *)
 (* ------------------------------------------------------------------------- *)

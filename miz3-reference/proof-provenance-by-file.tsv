@@ -276,7 +276,7 @@ Formal_ineqs/verifier/m_verifier_build.hl	0	0	0	0	0	0	0	0
 Formal_ineqs/verifier/m_verifier_main.hl	0	0	0	0	0	0	0	0
 Formal_ineqs/verifier_options.hl	0	0	0	0	0	0	0	0
 Functionspaces/L2.ml	15	2	13	0	0	0	0	0
-Functionspaces/cfunspace.ml	310	1	308	0	0	0	1	0
+Functionspaces/cfunspace.ml	408	99	308	0	0	0	1	0
 Functionspaces/make.ml	0	0	0	0	0	0	0	0
 Functionspaces/utils.ml	3	0	3	0	0	0	0	0
 GL/completeness.ml	48	0	1	0	0	0	47	0

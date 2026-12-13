@@ -16,7 +16,7 @@
     "miz3_inline.ml": "2787d93f0c92e4accfbfcd9db6a274f51150542cc6e3e2ff9663fc578f395957",
     "miz3_native_positions.py": "83fb8f4dbff2c8a5852c25a05dafc799f12b5550164b3b3d784dfc2da6d0651c",
     "miz3_of_hol.ml": "36242e0b90393be723dac74d9f7dc8c8d8a40b2035f2565a4d57c8fbb45896c3",
-    "miz3_of_hol_input.ml": "5bd9f6f58a5b9860255029704c22c25d78e86fb7f6fd7ab407ba630151b6e354",
+    "miz3_of_hol_input.ml": "f864650ec1439a39b317d934efcae8c43fdf268a8c2a7a99e5cac88c7408b123",
     "miz3_parse_scope.ml": "7df2f977bcf899b8614752ac0996ec24e7b8e28d44643b506726ea50338be24c",
     "miz3_private_modules.ml": "abf091bc0c294627ab2c3d4f2e1d7e790420bbeabbcddbe6ff9d12c904fe8fc5",
     "miz3_proof_calls.ml": "a0a2621ea6bf9cccfdd802f3c6a44addcd3ad2443bf6a249e1d56e3f23d1f979",
@@ -45,8 +45,8 @@
     "verify_miz3_corpus.py": "ae6cc0fcad9f26e7ced062ac0d44ecd0b6c717bf91615e3463b830a9cb487f1e",
     "verify_miz3_sources.py": "2565bf09f25daa44e08dac0203add2e5e4aef4e0f989c48a3d73ccd7ccafc375"
   },
-  "importer_commit": "46ef08006cdf5317c93e9bf9a146a5981ef73da0",
+  "importer_commit": "8c5959f575b5eed90554f116206617083097d445",
   "native_import_regression": "passed",
   "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
-  "transcript_sha256": "8882f125e7c96650d310ef1cbfc94b63c620f651792f3df83097e3ee6af66034"
+  "transcript_sha256": "c2ec2b6c3cd16394081a2c42ff64dae2b2b1f8acdda165d9985cd4b9a185292e"
 }
