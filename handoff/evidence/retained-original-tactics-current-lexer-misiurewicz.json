@@ -1,0 +1,60 @@
+{
+  "checkpoint": "native-201.zip",
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47673",
+  "original_contexts": {
+    "Examples/misiurewicz.ml": {
+      "archives": [
+        "examples-misiurewicz-original-prerequisites-retained-tactics-current-lexer/archives/c0b67de1891d899b7f27.zip"
+      ],
+      "matched": 18,
+      "original_replay": {
+        "files": {
+          "Examples/misiurewicz.ml": "956c82856a076e02613b5affa906d31df3f4d1c67c6f05b20d2f6baf12506f9a"
+        },
+        "loads": [
+          "Examples/misiurewicz.ml"
+        ],
+        "original_source_sha256": "92a514a129fa21a62725be7d5f90a913e9bead7c64068efa3e8f67c7384d0938",
+        "shared_needs_in_order": [
+          "Multivariate/cauchy.ml"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "proofs": {
+        "@binding:Examples/misiurewicz.ml:195:4:LEMMA_3:0": {
+          "archive": "examples-misiurewicz-original-prerequisites-retained-tactics-current-lexer/archives/c0b67de1891d899b7f27.zip",
+          "original_sequent_sha256": "3933717e2f7f3371ef93dd3493ff84c033952e26a8702a37b92e4be8606e86cd",
+          "presentation": "readable-direct",
+          "proof_sha256": "83e8f2ba574835907745ee4c395710cb94e79653736047ff4d19fabd8e22e6d9"
+        },
+        "@binding:Examples/misiurewicz.ml:327:4:LEMMA_4:0": {
+          "archive": "examples-misiurewicz-original-prerequisites-retained-tactics-current-lexer/archives/c0b67de1891d899b7f27.zip",
+          "original_sequent_sha256": "dc232a544d8e66799ad6ce8689be1c469a7998cc510aadc127f47f22524ba328",
+          "presentation": "readable-direct",
+          "proof_sha256": "cb8949637180dc72b1b7f6f1e2701fbc898b265a74819df1c337a7075d35ac37"
+        },
+        "@binding:Examples/misiurewicz.ml:510:4:LEMMA_5:0": {
+          "archive": "examples-misiurewicz-original-prerequisites-retained-tactics-current-lexer/archives/c0b67de1891d899b7f27.zip",
+          "original_sequent_sha256": "44e1e4e6faa4b1099d5e4e5cdad8fbf64d6c77d73ddf0ea3940de04f6bb01d35",
+          "presentation": "readable-direct",
+          "proof_sha256": "1651a7094cfc01a3dc9885a6ed37ee473ea54905ee2cf54c31f0e59e7e0d25cc"
+        },
+        "@binding:Examples/misiurewicz.ml:723:4:LEMMA_6:0": {
+          "archive": "examples-misiurewicz-original-prerequisites-retained-tactics-current-lexer/archives/c0b67de1891d899b7f27.zip",
+          "original_sequent_sha256": "4720f31d64fa5330d3965cf4fda2dbe0bcaa097dca07768495838fb11de3822d",
+          "presentation": "readable-direct",
+          "proof_sha256": "03b3b775b3454cf75a86462ea2327c9640afe34d74154642d035a415c9d6a09f"
+        },
+        "@binding:Examples/misiurewicz.ml:926:4:THEOREM:0": {
+          "archive": "examples-misiurewicz-original-prerequisites-retained-tactics-current-lexer/archives/c0b67de1891d899b7f27.zip",
+          "original_sequent_sha256": "f877864e953bc2f4a3051b161de352a1dbf9c32f8bd7db9bad5d7b0dc09e5e04",
+          "presentation": "readable-direct",
+          "proof_sha256": "f13c4725e2a3605bafc4f06e7973204a6c313a6627f4fb8485cfdffac6278716"
+        }
+      },
+      "selected_outcomes": {
+        "checked": 5
+      }
+    }
+  }
+}
