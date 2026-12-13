@@ -31675,6 +31675,7 @@ wf.ml	@binding:wf.ml:60:4:WF_DHAIN_TRANSITIVE:0	1	1
 100/fourier.ml	@binding:100/fourier.ml:834:4:trigonometric_set:0	0	0
 100/fourier.ml	@binding:100/fourier.ml:844:4:TRIGONOMETRIC_SET_EVEN:0	0	0
 100/fourier.ml	@binding:100/fourier.ml:85:4:SQUARE_INTEGRABLE_LMUL:0	0	0
+100/fourier.ml	@binding:100/fourier.ml:899:4:WEIERSTRASS_TRIG_POLYNOMIAL:0	0	0
 100/fourier.ml	@binding:100/fourier.ml:906:15:__miz3_local_42416:0	0	0
 100/fourier.ml	@binding:100/fourier.ml:90:4:SQUARE_INTEGRABLE_RMUL:0	0	0
 100/fourier.ml	@binding:100/fourier.ml:947:15:__miz3_local_44476:0	0	0

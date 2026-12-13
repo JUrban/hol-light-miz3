@@ -956,7 +956,6 @@ Functionspaces/make	@binding:Functionspaces/L2.ml:42:4:FRECHET_REAL_DERIVATIVE_U
 Functionspaces/make	@binding:Functionspaces/L2.ml:90:4:RINPROD_ALMOST_ZERO:0	96f5cf8331009d2867cb4eb6cd738f5a
 Functionspaces/make	@binding:Functionspaces/cfunspace.ml:167:14:__miz3_local_6078:0	d74f9da026eefbed8b12ffae109cd8a9
 Functionspaces/make	@binding:Functionspaces/cfunspace.ml:807:14:__miz3_local_30155:0	7d9a084bfbf18ae770cbba3257f1ab9a
-100/fourier	@binding:100/fourier.ml:899:4:WEIERSTRASS_TRIG_POLYNOMIAL:0	73dbc76c016edf09dad1d5732229bd80
 Multivariate/flyspeck	@binding:Multivariate/flyspeck.ml:1005:4:AFF_GT_3_1:0	25f4b61476bba59ebde201633a5bd2d7
 Multivariate/flyspeck	@binding:Multivariate/flyspeck.ml:1015:4:AFF_LT_1_1:0	747b7f71bffa26f33ffa3de57d56e2e3
 Multivariate/flyspeck	@binding:Multivariate/flyspeck.ml:1025:4:AFF_LT_2_1:0	17f449b85969244c641e90ae6e0dc631

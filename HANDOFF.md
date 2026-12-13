@@ -188,7 +188,9 @@ Checkpoint part `native-070.zip` preserves 165 independently checked elliptic-cu
 
 Checkpoint part `native-065.zip` preserves 68 independently checked proofs from the first `Tutorial/all.ml` session, one previously checked core prerequisite, and 92 additional measure proofs. It also retains the original load transcript for the later Tutorial notation conflict. The checkpoint manifest records the archive size and SHA-256.
 
-The latest source edition embeds 47,910 independently checked proofs across 463 original files and has 459 complete-file receipts. It adds 11 proofs. The original loading contexts returned the rewritten files after checking 16 embedded sequents in `EC/curve25519.ml`. [Download the 47,910-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47910).
+The latest source edition embeds 47,911 independently checked proofs across 463 original files and has 459 complete-file receipts. It adds 1 proofs. The original loading contexts returned the rewritten files after checking 159 embedded sequents in `100/fourier.ml`. [Download the 47,911-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47911).
+
+The prior source edition embeds 47,910 independently checked proofs across 463 original files and has 459 complete-file receipts. It adds 11 proofs. The original loading contexts returned the rewritten files after checking 16 embedded sequents in `EC/curve25519.ml`. [Download the 47,910-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47910).
 
 The prior source edition embeds 47,899 independently checked proofs across 463 original files and has 459 complete-file receipts. It adds 0 proofs. The original loading contexts returned the rewritten files after checking 87 embedded sequents in `100/bertrand.ml`. [Download the 47,899-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47899-100-bertrand-original-prerequisites-fresh-automatic-origins-with-pari).
 

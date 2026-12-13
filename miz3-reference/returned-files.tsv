@@ -16,7 +16,7 @@ file	run	load_files	released_sha256	run_status
 100/e_is_transcendental.ml	extension-e-is-transcendental-original-type-renumbering-inline	100/e_is_transcendental.ml	21863c849865e2df370cd989d7dfb268dd41e4d1a90406e8d5f6e434bea7f604	completed
 100/feuerbach.ml	extension-feuerbach-inline	100/feuerbach.ml	e751e02640891b0fcb36bb1d3c70f726c877ca6bdc38d1ec76b38798907953ea	completed
 100/four_squares.ml	extension-100-four_squares-original-prerequisites-all-original-unclassified-origins-inline	100/four_squares.ml	fe8dce6c8990fcbb8e679fa5fa413ad1ed842d39ca439189f82a744db3e0cdc0	completed
-100/fourier.ml	extension-fourier-original-exact-retained-call-offsets-inline	100/fourier.ml	200dd7a4d8274bcea5dbeac7eb025d085fb6f4e819be105b3a30015a381dca0e	completed
+100/fourier.ml	extension-fourier-original-outer-theorem-with-local-dependencies-inline	100/fourier.ml	1c6268aae3e0b578f988706bf8d3b782b90a29390a53ebf08da156eefb203b3c	completed
 100/friendship.ml	extension-friendship-visible-edition-inline	100/friendship.ml	80012c81d88f7a38b0df5392a72dce477c61fcdd5fccc1ac97c301398d67761a	completed
 100/fta.ml	extension-fta-inline	100/fta.ml	a34a790e483cfe7b641549de6da6cb3df21fc893e0d80a444b73771a50a7fac4	completed
 100/green.ml	extension-green-nested-proof-original-dependencies-inline-prover-wrapper	100/green.ml	312f0b5ef403d9d288b44854029933fbf9747b43fd85e2aa45f02df35eb44fc7	completed
