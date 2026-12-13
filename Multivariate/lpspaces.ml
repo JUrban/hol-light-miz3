@@ -32,55 +32,49 @@ lspace s p =
 let LSPACE_ZERO = Miz3_inline.prove
  (`!s. lspace s (&0) =
           if measurable s then {f:real^M->real^N | f measurable_on s} else {}`,
-  ("@binding:Multivariate/lpspaces.ml:24:4:LSPACE_ZERO:0", {miz|!s. (lspace s (&0) =
-(if measurable s
- then {(f :real^M->real^N) | (f :real^M->real^N) measurable_on s}
- else {}))
-proof
-  (((!) :((real^M->bool)->bool)->bool)
-   (\(s :real^M->bool).
-    ((((=) :((real^M->real^N)->bool)->((real^M->real^N)->bool)->bool)
-      ((GSPEC :((real^M->real^N)->bool)->(real^M->real^N)->bool)
-       (\(v :real^M->real^N).
-        (((?) :((real^M->real^N)->bool)->bool)
-         (\(f :real^M->real^N).
-          ((((SETSPEC :(real^M->real^N)->bool->(real^M->real^N)->bool)
-             (v :real^M->real^N))
-            ((((/\) :bool->bool->bool)
-              ((((measurable_on) :(real^M->real^N)->(real^M->bool)->bool)
-                (f :real^M->real^N)) (s :real^M->bool)))
-             ((((integrable_on) :(real^M->real^1)->(real^M->bool)->bool)
-               (\(x :real^M).
-                ((vec :num->real^1)
-                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-              (s :real^M->bool)))) (f :real^M->real^N)))))))
-     ((((COND :bool->((real^M->real^N)->bool)->((real^M->real^N)->bool)->(real^M->real^N)->bool)
-        ((measurable :(real^M->bool)->bool) (s :real^M->bool)))
-       ((GSPEC :((real^M->real^N)->bool)->(real^M->real^N)->bool)
-        (\(v :real^M->real^N).
-         (((?) :((real^M->real^N)->bool)->bool)
-          (\(f :real^M->real^N).
-           ((((SETSPEC :(real^M->real^N)->bool->(real^M->real^N)->bool)
-              (v :real^M->real^N))
-             ((((measurable_on) :(real^M->real^N)->(real^M->bool)->bool)
-               (f :real^M->real^N)) (s :real^M->bool)))
-            (f :real^M->real^N))))))) (EMPTY :(real^M->real^N)->bool))))) [sufficient]
-  proof
-    let s be real^M->bool;
-    {(f :real^M->real^N) | (f :real^M->real^N) measurable_on s /\
-                           measurable s} =
+  ("@binding:Multivariate/lpspaces.ml:24:4:LSPACE_ZERO:0", {miz|!s.
+    lspace s (real_of_num 0) =
     (if measurable s
      then {(f :real^M->real^N) | (f :real^M->real^N) measurable_on s}
-     else {}) [sufficient2]
+     else {}) [1]
+proof
+  !s.
+      {(f :real^M->real^N) | (f :real^M->real^N) measurable_on s /\
+                             (\x. (vec 1 :real^1)) integrable_on s} =
+      (if measurable s
+       then {(f :real^M->real^N) | (f :real^M->real^N) measurable_on s}
+       else {}) [2]
+  proof
+    let s be real^M->bool;
+    measurable s
+    ==> {(f :real^M->real^N) | (f :real^M->real^N) measurable_on s /\
+                     measurable s} =
+    (if measurable s
+     then {(f :real^M->real^N) | (f :real^M->real^N) measurable_on s}
+     else {}) [3]
     proof
-      cases;
-      suppose measurable s [case_hyp];
-      qed by ASM_REWRITE_TAC [], case_hyp;
-      suppose ~measurable s [case_hyp2];
-      qed by (ASM_REWRITE_TAC [] THEN SET_TAC []), case_hyp2;
-    end;
-  qed by REWRITE_TAC [INTEGRABLE_ON_CONST; VEC_EQ; ARITH_EQ], sufficient2;
-qed by REWRITE_TAC [lspace; RPOW_POW; real_pow; NORM_0; LIFT_NUM], sufficient;
+      assume measurable s [4];
+    qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC []),4;
+    ~measurable s
+    ==> {(f :real^M->real^N) | (f :real^M->real^N) measurable_on s /\
+                     measurable s} =
+    (if measurable s
+     then {(f :real^M->real^N) | (f :real^M->real^N) measurable_on s}
+     else {}) [5]
+    proof
+      assume ~measurable s [6];
+      {(f :real^M->real^N) | F} = {} [7]
+        by MIZ3_HOL_CONTEXT [""] (SET_TAC []),6;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),6,7;
+    {(f :real^M->real^N) | (f :real^M->real^N) measurable_on s /\ measurable s} =
+    (if measurable s
+     then {(f :real^M->real^N) | (f :real^M->real^N) measurable_on s}
+     else {}) [8]
+      by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "measurable(s:real^M->bool)")),3,5;
+  qed
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [INTEGRABLE_ON_CONST; VEC_EQ; ARITH_EQ]),8;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [lspace; RPOW_POW; real_pow; NORM_0; LIFT_NUM]),2;
 |miz}));;
 
 let LSPACE_CONST = Miz3_inline.prove
@@ -342,12 +336,11 @@ let LSPACE_VSUM = Miz3_inline.prove
 proof
   forall s p.
       &0 < p
-      ==> (forall (f :A->real^M->real^N) t.
+      ==> (!(f :A->real^M->real^N).
+           forall t.
                FINITE t
-               ==> (forall i.
-                        i IN t ==> (f :A->real^M->real^N) i IN lspace s p)
-               ==> (\x. vsum t (\i. (f :A->real^M->real^N) i x)) IN
-                   lspace s p) [sufficient]
+               ==> (forall i. i IN t ==> f i IN lspace s p)
+               ==> (\x. vsum t (\i. f i x)) IN lspace s p) [sufficient]
   proof
     let s be real^M->bool;
     let p be real;
@@ -1170,11 +1163,11 @@ proof
       f measurable_on s /\
       (\a. lift g) IN lspace s p /\
       (forall x. x IN s ==> norm (f x) <= norm ((\a. lift g) x)) [sufficient2] by ASM_SIMP_TAC [LSPACE_CONST; NORM_LIFT], part, part2, part3, part4, sufficient3;
-  exists (g :real^M->real^1).
-      &0 < p /\
-      f measurable_on s /\
-      (g :real^M->real^1) IN lspace s p /\
-      (forall x. x IN s ==> norm (f x) <= norm ((g :real^M->real^1) x)) [sufficient] by MATCH_MP_TAC (MESON [] `(?x. P(\a. lift x)) ==> (?x. P x)`), sufficient2;
+  (?(g :real^M->real^1).
+   &0 < p /\
+   f measurable_on s /\
+   g IN lspace s p /\
+   (forall x. x IN s ==> norm (f x) <= norm (g x))) [sufficient] by MATCH_MP_TAC (MESON [] `(?x. P(\a. lift x)) ==> (?x. P x)`), sufficient2;
 qed by MATCH_MP_TAC
   (INST_TYPE [((parse_type "1"), (parse_type "P"))] LSPACE_BOUNDED_MEASURABLE), sufficient;
 |miz}));;
@@ -1290,354 +1283,174 @@ let LSPACE_MONO = Miz3_inline.prove
  (`!f:real^M->real^N s p q.
         f IN lspace s q /\ measurable s /\ &0 < p /\ p <= q
         ==> f IN lspace s p`,
-  ("@binding:Multivariate/lpspaces.ml:257:4:LSPACE_MONO:0", {miz|!(f:real^M->real^N) (s:real^M->bool) (p:real) (q:real).
-    (f:real^M->real^N) IN
-    (lspace:(real^M->bool)->real->(real^M->real^N)->bool)
-    (s:real^M->bool)
-    (q:real) /\
-    (measurable:(real^M->bool)->bool) (s:real^M->bool) /\
-    (real_lt:real->real->bool) ((real_of_num:num->real)0) (p:real) /\
-    (real_le:real->real->bool) (p:real) (q:real)
-    ==> (f:real^M->real^N) IN
-        (lspace:(real^M->bool)->real->(real^M->real^N)->bool)
-        (s:real^M->bool)
-        (p:real) [1]
+  ("@binding:Multivariate/lpspaces.ml:257:4:LSPACE_MONO:0", {miz|(!(f :real^M->real^N).
+ !s p q.
+     f IN lspace s q /\
+     measurable s /\
+     real_lt (real_of_num 0) p /\
+     real_le p q
+     ==> f IN lspace s p) [1]
 proof
-  !(p:real) (q:real) (f:real^M->real^N) (s:real^M->bool).
-      (real_le:real->real->bool) (p:real) (q:real)
-      ==> (real_lt:real->real->bool) ((real_of_num:num->real)0)
-          (p:real)
-      ==> (measurable:(real^M->bool)->bool) (s:real^M->bool)
-      ==> (\(x:real^M).
-               (lift:real->real^1)
-               ((vector_norm:real^N->real)
-                ((f:real^M->real^N) (x:real^M)) rpow
-                (q:real))) integrable_on
-          (s:real^M->bool)
-      ==> (f:real^M->real^N) measurable_on (s:real^M->bool)
-      ==> (f:real^M->real^N) measurable_on (s:real^M->bool) [2]
+  !p q (f :real^M->real^N) s.
+      real_le p q
+      ==> real_lt (real_of_num 0) p
+      ==> measurable s
+      ==> (\x. lift (vector_norm ((f :real^M->real^N) x) rpow q)) integrable_on
+          s
+      ==> (f :real^M->real^N) measurable_on s
+      ==> (f :real^M->real^N) measurable_on s [2]
   proof
     let p q be real;
     let f be real^M->real^N;
     let s be real^M->bool;
-    assume (real_le:real->real->bool) (p:real) (q:real) [3];
-    assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
-           (p:real) [4];
-    assume (measurable:(real^M->bool)->bool) (s:real^M->bool) [5];
-    assume (\(x:real^M).
-                (lift:real->real^1)
-                ((vector_norm:real^N->real)
-                 ((f:real^M->real^N) (x:real^M)) rpow
-                 (q:real))) integrable_on
-           (s:real^M->bool) [6];
-    assume (f:real^M->real^N) measurable_on (s:real^M->bool) [7];
+    assume real_le p q [3];
+    assume real_lt (real_of_num 0) p [4];
+    assume measurable s [5];
+    assume (\x. lift (vector_norm (f x) rpow q)) integrable_on s [6];
+    assume f measurable_on s [7];
   qed by ACCEPT_TAC,7;
-  !(q:real) (p:real) (f:real^M->real^N) (s:real^M->bool).
-      (real_le:real->real->bool) (p:real) (q:real)
-      ==> (real_lt:real->real->bool) ((real_of_num:num->real)0)
-          (p:real)
-      ==> (measurable:(real^M->bool)->bool) (s:real^M->bool)
-      ==> (\(x:real^M).
-               (lift:real->real^1)
-               ((vector_norm:real^N->real)
-                ((f:real^M->real^N) (x:real^M)) rpow
-                (q:real))) integrable_on
-          (s:real^M->bool)
-      ==> (f:real^M->real^N) measurable_on (s:real^M->bool)
-      ==> (\(x:real^M).
-               (lift:real->real^1)
-               ((vector_norm:real^N->real)
-                ((f:real^M->real^N) (x:real^M)) rpow
-                (p:real))) integrable_on
-          (s:real^M->bool) [8]
+  !q p (f :real^M->real^N) s.
+      real_le p q
+      ==> real_lt (real_of_num 0) p
+      ==> measurable s
+      ==> (\x. lift (vector_norm ((f :real^M->real^N) x) rpow q)) integrable_on
+          s
+      ==> (f :real^M->real^N) measurable_on s
+      ==> (\x. lift (vector_norm ((f :real^M->real^N) x) rpow p)) integrable_on
+          s [8]
   proof
     let q p be real;
     let f be real^M->real^N;
     let s be real^M->bool;
-    assume (real_le:real->real->bool) (p:real) (q:real) [9];
-    assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
-           (p:real) [10];
-    assume (measurable:(real^M->bool)->bool) (s:real^M->bool) [11];
-    assume (\(x:real^M).
-                (lift:real->real^1)
-                ((vector_norm:real^N->real)
-                 ((f:real^M->real^N) (x:real^M)) rpow
-                 (q:real))) integrable_on
-           (s:real^M->bool) [12];
-    assume (f:real^M->real^N) measurable_on (s:real^M->bool) [13];
-    !(x:real^M).
-    (x:real^M) IN (s:real^M->bool)
-    ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
-    ((real_of_num:num->real)1) [14]
+    assume real_le p q [9];
+    assume real_lt (real_of_num 0) p [10];
+    assume measurable s [11];
+    assume (\x. lift (vector_norm (f x) rpow q)) integrable_on s [12];
+    assume f measurable_on s [13];
+    !x. x IN s ==> real_le (real_of_num 0) (real_of_num 1) [14]
       by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (SIMP_TAC [RPOW_POS_LE; NORM_POS_LE; REAL_POS]),13,12,11,10,9;
-    !(x:real^M).
-    (x:real^M) IN (s:real^M->bool)
-    ==> (!(i:num).
-       1 <= (i:num)
-       ==> (i:num) <= (dimindex:(1->bool)->num) (:1)
-       ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
-           ((lift:real->real^1) ((real_of_num:num->real)1)$(i:num))) [15]
+    !x.
+    x IN s
+    ==> (!i.
+       1 <= i
+       ==> i <= dimindex (:1)
+       ==> real_le (real_of_num 0) (lift (real_of_num 1)$i)) [15]
       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [IMP_IMP; DIMINDEX_1; FORALL_1; GSYM drop; LIFT_DROP]),13,12,11,10,9,14;
-    (!(x:real^M) (i:num).
-    (x:real^M) IN (s:real^M->bool) /\
-    1 <= (i:num) /\
-    (i:num) <= (dimindex:(1->bool)->num) (:1)
-    ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
-    ((\(x:real^M). (lift:real->real^1) ((real_of_num:num->real)1))
-    (x:real^M)$
-    (i:num))) /\
-    (\(x:real^M). (lift:real->real^1) ((real_of_num:num->real)1)) integrable_on
-    (s:real^M->bool) [16]
+    (!x i.
+    x IN s /\ 1 <= i /\ i <= dimindex (:1)
+    ==> real_le (real_of_num 0) ((\x. lift (real_of_num 1)) x$i)) /\
+    (\x. lift (real_of_num 1)) integrable_on s [16]
       by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [IMP_CONJ; RIGHT_FORALL_IMP_THM; INTEGRABLE_ON_CONST])),13,12,11,10,9,15;
-    (\(x:real^M). (lift:real->real^1) ((real_of_num:num->real)1)) absolutely_integrable_on
-    (s:real^M->bool) [17]
+    (\x. lift (real_of_num 1)) absolutely_integrable_on s [17]
       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC NONNEGATIVE_ABSOLUTELY_INTEGRABLE),13,12,11,10,9,16;
-    !(x:real^M).
-    (x:real^M) IN (s:real^M->bool)
-    ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
-    ((vector_norm:real^N->real) ((f:real^M->real^N) (x:real^M)) rpow
-    (q:real)) [18]
+    !x. x IN s ==> real_le (real_of_num 0) (vector_norm (f x) rpow q) [18]
       by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (SIMP_TAC [RPOW_POS_LE; NORM_POS_LE; REAL_POS]),13,12,11,10,9;
-    !(x:real^M).
-    (x:real^M) IN (s:real^M->bool)
-    ==> (!(i:num).
-       1 <= (i:num)
-       ==> (i:num) <= (dimindex:(1->bool)->num) (:1)
-       ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
-           ((lift:real->real^1)
-            ((vector_norm:real^N->real) ((f:real^M->real^N) (x:real^M)) rpow
-             (q:real))$
-            (i:num))) [19]
+    !x.
+    x IN s
+    ==> (!i.
+       1 <= i
+       ==> i <= dimindex (:1)
+       ==> real_le (real_of_num 0) (lift (vector_norm (f x) rpow q)$i)) [19]
       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [IMP_IMP; DIMINDEX_1; FORALL_1; GSYM drop; LIFT_DROP]),13,12,11,10,9,18;
-    (!(x:real^M) (i:num).
-    (x:real^M) IN (s:real^M->bool) /\
-    1 <= (i:num) /\
-    (i:num) <= (dimindex:(1->bool)->num) (:1)
-    ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
-    ((\(x:real^M).
-         (lift:real->real^1)
-         ((vector_norm:real^N->real) ((f:real^M->real^N) (x:real^M)) rpow
-          (q:real)))
-    (x:real^M)$
-    (i:num))) /\
-    (\(x:real^M).
-    (lift:real->real^1)
-    ((vector_norm:real^N->real) ((f:real^M->real^N) (x:real^M)) rpow
-    (q:real))) integrable_on
-    (s:real^M->bool) [20]
+    (!x i.
+    x IN s /\ 1 <= i /\ i <= dimindex (:1)
+    ==> real_le (real_of_num 0) ((\x. lift (vector_norm (f x) rpow q)) x$i)) /\
+    (\x. lift (vector_norm (f x) rpow q)) integrable_on s [20]
       by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [IMP_CONJ; RIGHT_FORALL_IMP_THM; INTEGRABLE_ON_CONST])),13,12,11,10,9,19;
-    (\(x:real^M).
-    (lift:real->real^1)
-    ((vector_norm:real^N->real) ((f:real^M->real^N) (x:real^M)) rpow
-    (q:real))) absolutely_integrable_on
-    (s:real^M->bool) [21]
+    (\x. lift (vector_norm (f x) rpow q)) absolutely_integrable_on s [21]
       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC NONNEGATIVE_ABSOLUTELY_INTEGRABLE),13,12,11,10,9,20;
-    (\(x:real^M). (lift:real->real^1) ((real_of_num:num->real)1)) absolutely_integrable_on
-    (s:real^M->bool) /\
-    (\(x:real^M).
-    (lift:real->real^1)
-    ((vector_norm:real^N->real) ((f:real^M->real^N) (x:real^M)) rpow
-    (q:real))) absolutely_integrable_on
-    (s:real^M->bool) [22]
+    (\x. lift (real_of_num 1)) absolutely_integrable_on s /\
+    (\x. lift (vector_norm (f x) rpow q)) absolutely_integrable_on s [22]
       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (CONJ_TAC),13,12,11,10,9,17,21;
-    (\(x:real^M).
-    (lift:real->real^1)
-    ((real_max:real->real->real) ((real_of_num:num->real)1)
-    ((vector_norm:real^N->real) ((f:real^M->real^N) (x:real^M)) rpow
-    (q:real)))) absolutely_integrable_on
-    (s:real^M->bool) [23]
+    (\x. lift (real_max (real_of_num 1) (vector_norm (f x) rpow q))) absolutely_integrable_on
+    s [23]
       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC ABSOLUTELY_INTEGRABLE_MAX_1),13,12,11,10,9,22;
-    (\(x:real^M).
-    (lift:real->real^1)
-    ((real_max:real->real->real) ((real_of_num:num->real)1)
-    ((vector_norm:real^N->real) ((f:real^M->real^N) (x:real^M)) rpow
-    (q:real)))) integrable_on
-    (s:real^M->bool) [24]
+    (\x. lift (real_max (real_of_num 1) (vector_norm (f x) rpow q))) integrable_on
+    s [24]
       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC ABSOLUTELY_INTEGRABLE_IMP_INTEGRABLE),13,12,11,10,9,23;
-    !(x:real^M).
-    (x:real^M) IN (s:real^M->bool)
-    ==> (real_le:real->real->bool)
-    ((vector_norm:real^1->real)
-    ((lift:real->real^1)
-    ((vector_norm:real^N->real) ((f:real^M->real^N) (x:real^M)) rpow
-    (p:real))))
-    ((drop:real^1->real)
-    ((lift:real->real^1)
-    ((real_max:real->real->real) ((real_of_num:num->real)1)
-    ((vector_norm:real^N->real) ((f:real^M->real^N) (x:real^M)) rpow
-    (q:real))))) [25]
+    !x.
+    x IN s
+    ==> real_le (vector_norm (lift (vector_norm (f x) rpow p)))
+    (drop (lift (real_max (real_of_num 1) (vector_norm (f x) rpow q)))) [25]
     proof
       let x be real^M;
-      (x:real^M) IN (s:real^M->bool)
-      ==> (real_le:real->real->bool)
-          ((vector_norm:real^1->real)
-          ((lift:real->real^1)
-          ((vector_norm:real^N->real) ((f:real^M->real^N) (x:real^M)) rpow
-           (p:real))))
-          ((drop:real^1->real)
-          ((lift:real->real^1)
-          ((real_max:real->real->real) ((real_of_num:num->real)1)
-          ((vector_norm:real^N->real) ((f:real^M->real^N) (x:real^M)) rpow
-           (q:real))))) [26]
+      x IN s
+      ==> real_le (vector_norm (lift (vector_norm (f x) rpow p)))
+          (drop
+          (lift (real_max (real_of_num 1) (vector_norm (f x) rpow q)))) [26]
       proof
-        assume (x:real^M) IN (s:real^M->bool) [27];
-        (real_le:real->real->bool) ((real_of_num:num->real)1)
-        ((vector_norm:real^N->real) ((f:real^M->real^N) (x:real^M)))
-        ==> (real_le:real->real->bool)
-            ((vector_norm:real^N->real) ((f:real^M->real^N) (x:real^M)) rpow
-             (p:real))
-            ((real_max:real->real->real) ((real_of_num:num->real)1)
-            ((vector_norm:real^N->real) ((f:real^M->real^N) (x:real^M)) rpow
-             (q:real))) [28]
+        assume x IN s [27];
+        real_le (real_of_num 1) (vector_norm (f x))
+        ==> real_le (vector_norm (f x) rpow p)
+            (real_max (real_of_num 1) (vector_norm (f x) rpow q)) [28]
         proof
-          assume (real_le:real->real->bool) ((real_of_num:num->real)1)
-                 ((vector_norm:real^N->real)
-                 ((f:real^M->real^N) (x:real^M))) [29];
-          (real_le:real->real->bool) ((real_of_num:num->real)1)
-          ((vector_norm:real^N->real) ((f:real^M->real^N) (x:real^M))) /\
-          (real_le:real->real->bool) (p:real) (q:real) [30]
+          assume real_le (real_of_num 1) (vector_norm (f x)) [29];
+          real_le (real_of_num 1) (vector_norm (f x)) /\ real_le p q [30]
             by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),13,12,11,10,9,27,29;
-          (real_le:real->real->bool)
-          ((vector_norm:real^N->real) ((f:real^M->real^N) (x:real^M)) rpow
-           (p:real))
-          ((vector_norm:real^N->real) ((f:real^M->real^N) (x:real^M)) rpow
-           (q:real)) [31]
+          real_le (vector_norm (f x) rpow p) (vector_norm (f x) rpow q) [31]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC RPOW_MONO_LE),13,12,11,10,9,27,29,30;
         qed
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (REAL_ARITH (parse_term "x <= y ==> x <= max z y"))),13,12,11,10,9,27,29,31;
-        (real_le:real->real->bool)
-        ((vector_norm:real^N->real) ((f:real^M->real^N) (x:real^M)))
-        ((real_of_num:num->real)1)
-        ==> (real_le:real->real->bool)
-            ((vector_norm:real^N->real) ((f:real^M->real^N) (x:real^M)) rpow
-             (p:real))
-            ((real_max:real->real->real) ((real_of_num:num->real)1)
-            ((vector_norm:real^N->real) ((f:real^M->real^N) (x:real^M)) rpow
-             (q:real))) [32]
+        real_le (vector_norm (f x)) (real_of_num 1)
+        ==> real_le (vector_norm (f x) rpow p)
+            (real_max (real_of_num 1) (vector_norm (f x) rpow q)) [32]
         proof
-          assume (real_le:real->real->bool)
-                 ((vector_norm:real^N->real)
-                 ((f:real^M->real^N) (x:real^M)))
-                 ((real_of_num:num->real)1) [33];
-          (real_le:real->real->bool)
-          ((vector_norm:real^N->real) ((f:real^M->real^N) (x:real^M)))
-          ((real_of_num:num->real)1) /\
-          (real_le:real->real->bool) ((real_of_num:num->real)0)
-          (p:real) [34]
+          assume real_le (vector_norm (f x)) (real_of_num 1) [33];
+          real_le (vector_norm (f x)) (real_of_num 1) /\
+          real_le (real_of_num 0) p [34]
             by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),13,12,11,10,9,27,33;
-          (real_le:real->real->bool) ((real_of_num:num->real)0)
-          ((vector_norm:real^N->real) ((f:real^M->real^N) (x:real^M))) /\
-          (real_le:real->real->bool)
-          ((vector_norm:real^N->real) ((f:real^M->real^N) (x:real^M)))
-          ((real_of_num:num->real)1) /\
-          (real_le:real->real->bool) ((real_of_num:num->real)0)
-          (p:real) [35]
+          real_le (real_of_num 0) (vector_norm (f x)) /\
+          real_le (vector_norm (f x)) (real_of_num 1) /\
+          real_le (real_of_num 0) p [35]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [NORM_POS_LE]),13,12,11,10,9,27,33,34;
-          (real_le:real->real->bool)
-          ((vector_norm:real^N->real) ((f:real^M->real^N) (x:real^M)) rpow
-           (p:real))
-          ((real_of_num:num->real)1) [36]
+          real_le (vector_norm (f x) rpow p) (real_of_num 1) [36]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC RPOW_1_LE),13,12,11,10,9,27,33,35;
         qed
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (REAL_ARITH (parse_term "x <= y ==> x <= max y z"))),13,12,11,10,9,27,33,36;
-        (real_le:real->real->bool)
-        ((vector_norm:real^N->real) ((f:real^M->real^N) (x:real^M)) rpow
-         (p:real))
-        ((real_max:real->real->real) ((real_of_num:num->real)1)
-        ((vector_norm:real^N->real) ((f:real^M->real^N) (x:real^M)) rpow
-         (q:real))) [37] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (DISJ_CASES_TAC
+        real_le (vector_norm (f x) rpow p)
+        (real_max (real_of_num 1) (vector_norm (f x) rpow q)) [37] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (DISJ_CASES_TAC
   (ISPECL [parse_term "&1"; parse_term "norm((f:real^M->real^N) x)"]
      REAL_LE_TOTAL)),13,12,11,10,9,27,28,32;
       qed
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [NORM_LIFT; LIFT_DROP; REAL_ABS_RPOW; REAL_ABS_NORM]),13,12,11,10,9,27,37;
     qed
       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (DISCH_TAC),13,12,11,10,9,26;
-    (\(x:real^M).
-    (lift:real->real^1)
-    ((real_max:real->real->real) ((real_of_num:num->real)1)
-    ((vector_norm:real^N->real) ((f:real^M->real^N) (x:real^M)) rpow
-    (q:real)))) integrable_on
-    (s:real^M->bool) /\
-    (!(x:real^M).
-    (x:real^M) IN (s:real^M->bool)
-    ==> (real_le:real->real->bool)
-    ((vector_norm:real^1->real)
-    ((lift:real->real^1)
-    ((vector_norm:real^N->real) ((f:real^M->real^N) (x:real^M)) rpow
-    (p:real))))
-    ((drop:real^1->real)
-    ((lift:real->real^1)
-    ((real_max:real->real->real) ((real_of_num:num->real)1)
-    ((vector_norm:real^N->real) ((f:real^M->real^N) (x:real^M)) rpow
-    (q:real)))))) [38]
+    (\x. lift (real_max (real_of_num 1) (vector_norm (f x) rpow q))) integrable_on
+    s /\
+    (!x.
+    x IN s
+    ==> real_le (vector_norm (lift (vector_norm (f x) rpow p)))
+    (drop (lift (real_max (real_of_num 1) (vector_norm (f x) rpow q))))) [38]
       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (CONJ_TAC),13,12,11,10,9,24,25;
-    (\(x:real^M).
-    (lift:real->real^1)
-    ((vector_norm:real^N->real) ((f:real^M->real^N) (x:real^M)) rpow
-    (p:real))) measurable_on
-    (s:real^M->bool) /\
-    (\(x:real^M).
-    (lift:real->real^1)
-    ((real_max:real->real->real) ((real_of_num:num->real)1)
-    ((vector_norm:real^N->real) ((f:real^M->real^N) (x:real^M)) rpow
-    (q:real)))) integrable_on
-    (s:real^M->bool) /\
-    (!(x:real^M).
-    (x:real^M) IN (s:real^M->bool)
-    ==> (real_le:real->real->bool)
-    ((vector_norm:real^1->real)
-    ((\(x:real^M).
-         (lift:real->real^1)
-         ((vector_norm:real^N->real) ((f:real^M->real^N) (x:real^M)) rpow
-          (p:real)))
-    (x:real^M)))
-    ((drop:real^1->real)
-    ((\(x:real^M).
-         (lift:real->real^1)
-         ((real_max:real->real->real) ((real_of_num:num->real)1)
-         ((vector_norm:real^N->real) ((f:real^M->real^N) (x:real^M)) rpow
-          (q:real))))
-    (x:real^M)))) [39]
+    (\x. lift (vector_norm (f x) rpow p)) measurable_on s /\
+    (\x. lift (real_max (real_of_num 1) (vector_norm (f x) rpow q))) integrable_on
+    s /\
+    (!x.
+    x IN s
+    ==> real_le (vector_norm ((\x. lift (vector_norm (f x) rpow p)) x))
+    (drop
+    ((\x. lift (real_max (real_of_num 1) (vector_norm (f x) rpow q))) x))) [39]
       by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [MEASURABLE_ON_LIFT_RPOW; MEASURABLE_ON_NORM])),13,12,11,10,9,38;
-    ?(g:real^M->real^1).
-    (\(x:real^M).
-    (lift:real->real^1)
-    ((vector_norm:real^N->real) ((f:real^M->real^N) (x:real^M)) rpow
-    (p:real))) measurable_on
-    (s:real^M->bool) /\
-    (g:real^M->real^1) integrable_on (s:real^M->bool) /\
-    (!(x:real^M).
-    (x:real^M) IN (s:real^M->bool)
-    ==> (real_le:real->real->bool)
-       ((vector_norm:real^1->real)
-       ((\(x:real^M).
-             (lift:real->real^1)
-             ((vector_norm:real^N->real)
-              ((f:real^M->real^N) (x:real^M)) rpow
-              (p:real)))
-       (x:real^M)))
-       ((drop:real^1->real) ((g:real^M->real^1) (x:real^M)))) [40]
+    ?g.
+    (\x. lift (vector_norm (f x) rpow p)) measurable_on s /\
+    g integrable_on s /\
+    (!x.
+    x IN s
+    ==> real_le (vector_norm ((\x. lift (vector_norm (f x) rpow p)) x))
+       (drop (g x))) [40]
       by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (EXISTS_TAC
   (parse_term "\\x. lift(max (&1) (norm((f:real^M->real^N) x) rpow q))"))),13,12,11,10,9,39;
   qed
     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC MEASURABLE_BOUNDED_BY_INTEGRABLE_IMP_INTEGRABLE),13,12,11,10,9,40;
-  !(f:real^M->real^N) (s:real^M->bool) (p:real) (q:real).
-      ((f:real^M->real^N) measurable_on (s:real^M->bool) /\
-       (\(x:real^M).
-            (lift:real->real^1)
-            ((vector_norm:real^N->real) ((f:real^M->real^N) (x:real^M)) rpow
-             (q:real))) integrable_on
-       (s:real^M->bool)) /\
-      (measurable:(real^M->bool)->bool) (s:real^M->bool) /\
-      (real_lt:real->real->bool) ((real_of_num:num->real)0) (p:real) /\
-      (real_le:real->real->bool) (p:real) (q:real)
-      ==> (f:real^M->real^N) measurable_on (s:real^M->bool) /\
-          (\(x:real^M).
-               (lift:real->real^1)
-               ((vector_norm:real^N->real)
-                ((f:real^M->real^N) (x:real^M)) rpow
-                (p:real))) integrable_on
-          (s:real^M->bool) [41]
+  (!(f :real^M->real^N).
+   !s p q.
+       (f measurable_on s /\
+        (\x. lift (vector_norm (f x) rpow q)) integrable_on s) /\
+       measurable s /\
+       real_lt (real_of_num 0) p /\
+       real_le p q
+       ==> f measurable_on s /\
+           (\x. lift (vector_norm (f x) rpow p)) integrable_on s) [41]
     by MIZ3_HOL_BRANCHES [] 2 (REPEAT STRIP_TAC),2,8;
 qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [lspace; IN_ELIM_THM]),41;
 |miz}));;
@@ -1651,9 +1464,7 @@ let LSPACE_INCLUSION = Miz3_inline.prove
 proof
   forall s p q.
       measurable s /\ &0 < p /\ p <= q
-      ==> (forall (x :real^M->real^N).
-               (x :real^M->real^N) IN lspace s q
-               ==> (x :real^M->real^N) IN lspace s p) [sufficient]
+      ==> (!(x :real^M->real^N). x IN lspace s q ==> x IN lspace s p) [sufficient]
   proof
     let s be real^M->bool;
     let p q be real;
@@ -1696,15 +1507,14 @@ proof
       [MEASURABLE_ON_LEBESGUE_MEASURABLE_SUBSET;
       ABSOLUTELY_INTEGRABLE_ON_LEBESGUE_MEASURABLE_SUBSET], hyp5, hyp6, hyp7, hyp8;
   end;
-  forall (f :real^M->real^N) s t p.
-      ((f :real^M->real^N) measurable_on t /\
-       (\x. lift (norm ((f :real^M->real^N) x) rpow p)) absolutely_integrable_on
-       t) /\
-      lebesgue_measurable s /\
-      s SUBSET t
-      ==> (f :real^M->real^N) measurable_on s /\
-          (\x. lift (norm ((f :real^M->real^N) x) rpow p)) absolutely_integrable_on
-          s [sufficient] by REPEAT STRIP_TAC, first, second;
+  (!(f :real^M->real^N).
+   forall s t p.
+       (f measurable_on t /\
+        (\x. lift (norm (f x) rpow p)) absolutely_integrable_on t) /\
+       lebesgue_measurable s /\
+       s SUBSET t
+       ==> f measurable_on s /\
+           (\x. lift (norm (f x) rpow p)) absolutely_integrable_on s) [sufficient] by REPEAT STRIP_TAC, first, second;
 qed by REWRITE_TAC [LSPACE_ALT; IN_ELIM_THM], sufficient;
 |miz}));;
 
@@ -1737,11 +1547,11 @@ let LNORM_CONST = Miz3_inline.prove
   ("@binding:Multivariate/lpspaces.ml:310:4:LNORM_CONST:0", {miz|!(s:real^M->bool) p (c:real^N). (measurable s /\ &0 < p
 ==> lnorm s p (\x. c) = measure s rpow inv p * norm c)
 proof
-  forall (s :real^M->bool) p (c :real^N).
-      measurable (s :real^M->bool) /\ &0 < p
-      ==> (measure (s :real^M->bool) * norm (c :real^N) rpow p) rpow
-          inv p =
-          measure (s :real^M->bool) rpow inv p * norm (c :real^N) [sufficient] by SIMP_TAC [RPOW_RPOW; NORM_POS_LE; RPOW_MUL; REAL_MUL_RINV; REAL_LT_IMP_NZ; RPOW_POW; REAL_POW_1];
+  (!(s :real^M->bool).
+   forall p (c :real^N).
+       measurable s /\ &0 < p
+       ==> (measure s * norm (c :real^N) rpow p) rpow inv p =
+           measure s rpow inv p * norm (c :real^N)) [sufficient] by SIMP_TAC [RPOW_RPOW; NORM_POS_LE; RPOW_MUL; REAL_MUL_RINV; REAL_LT_IMP_NZ; RPOW_POW; REAL_POW_1];
 qed by SIMP_TAC [lnorm; INTEGRAL_CONST_GEN; DROP_CMUL; LIFT_DROP], sufficient;
 |miz}));;
 
@@ -1757,23 +1567,18 @@ negligible t /\
 (forall x. x IN s DIFF t ==> norm (f x) <= norm (g x))
 ==> lnorm s p f <= lnorm s p g)
 proof
-  forall (f :real^M->real^N) (g :real^M->real^P) s t p.
-      &0 <= p /\
-      ((f :real^M->real^N) measurable_on s /\
-       (\x. lift (norm ((f :real^M->real^N) x) rpow p)) integrable_on s) /\
-      ((g :real^M->real^P) measurable_on s /\
-       (\x. lift (norm ((g :real^M->real^P) x) rpow p)) integrable_on s) /\
-      negligible t /\
-      (forall x.
-           x IN s DIFF t
-           ==> norm ((f :real^M->real^N) x) <=
-               norm ((g :real^M->real^P) x))
-      ==> drop
-          (integral s (\x. lift (norm ((f :real^M->real^N) x) rpow p))) rpow
-          inv p <=
-          drop
-          (integral s (\x. lift (norm ((g :real^M->real^P) x) rpow p))) rpow
-          inv p [sufficient]
+  (!(f :real^M->real^N).
+   (!(g :real^M->real^P).
+    forall s t p.
+        &0 <= p /\
+        (f measurable_on s /\
+         (\x. lift (norm (f x) rpow p)) integrable_on s) /\
+        (g measurable_on s /\
+         (\x. lift (norm (g x) rpow p)) integrable_on s) /\
+        negligible t /\
+        (forall x. x IN s DIFF t ==> norm (f x) <= norm (g x))
+        ==> drop (integral s (\x. lift (norm (f x) rpow p))) rpow inv p <=
+            drop (integral s (\x. lift (norm (g x) rpow p))) rpow inv p)) [sufficient]
   proof
     let f be real^M->real^N;
     let g be real^M->real^P;
@@ -1864,160 +1669,24 @@ proof
     assume ~(p = &0) /\
     f measurable_on s /\
     (\x. lift (norm (f x) rpow p)) integrable_on s [hyp];
-    (((!) :(real^?1829337->bool)->bool)
-     (\(x :real^?1829337).
-      ((((=) :bool->bool->bool)
-        ((((/\) :bool->bool->bool)
-          ((((IN) :real^?1829337->(real^?1829337->bool)->bool)
-            (x :real^?1829337)) (s :real^?1829337->bool)))
-         (((~) :bool->bool)
-          (((!) :(num->bool)->bool)
-           (\(i :num).
-            ((((==>) :bool->bool->bool)
-              ((((/\) :bool->bool->bool)
-                ((((<=) :num->num->bool)
-                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                 (i :num)))
-               ((((<=) :num->num->bool) (i :num))
-                ((dimindex :(1->bool)->num) (UNIV :1->bool)))))
-             ((((=) :real->real->bool)
-               ((((rpow) :real->real->real)
-                 ((vector_norm :real^?1829376->real)
-                  ((f :real^?1829337->real^?1829376) (x :real^?1829337))))
-                (p :real)))
-              (((($) :real^1->num->real)
-                ((vec :num->real^1) ((NUMERAL :num->num) (_0 :num))))
-               (i :num)))))))))
-       ((((/\) :bool->bool->bool)
-         ((((IN) :real^?1829337->(real^?1829337->bool)->bool)
-           (x :real^?1829337)) (s :real^?1829337->bool)))
-        (((~) :bool->bool)
-         (((!) :(num->bool)->bool)
-          (\(i :num).
-           ((((==>) :bool->bool->bool)
-             ((((/\) :bool->bool->bool)
-               ((((<=) :num->num->bool)
-                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                (i :num)))
-              ((((<=) :num->num->bool) (i :num))
-               ((dimindex :(?1829376->bool)->num) (UNIV :?1829376->bool)))))
-            ((((=) :real->real->bool)
-              (((($) :real^?1829376->num->real)
-                ((f :real^?1829337->real^?1829376) (x :real^?1829337)))
-               (i :num)))
-             (((($) :real^?1829376->num->real)
-               ((vec :num->real^?1829376) ((NUMERAL :num->num) (_0 :num))))
-              (i :num))))))))))) [sufficient8] by (REWRITE_TAC [FORALL_1; DIMINDEX_1; VEC_COMPONENT] THEN ASM_REWRITE_TAC [RPOW_EQ_0; NORM_EQ_0; CART_EQ; VEC_COMPONENT]), hyp;
-    (((!) :(real^?1829337->bool)->bool)
-     (\(x :real^?1829337).
-      ((((=) :bool->bool->bool)
-        ((((IN) :real^?1829337->(real^?1829337->bool)->bool)
-          (x :real^?1829337))
-         ((GSPEC :(real^?1829337->bool)->real^?1829337->bool)
-          (\(v :real^?1829337).
-           (((?) :(real^?1829337->bool)->bool)
-            (\(x :real^?1829337).
-             ((((SETSPEC :real^?1829337->bool->real^?1829337->bool)
-                (v :real^?1829337))
-               ((((/\) :bool->bool->bool)
-                 ((((IN) :real^?1829337->(real^?1829337->bool)->bool)
-                   (x :real^?1829337)) (s :real^?1829337->bool)))
-                (((~) :bool->bool)
-                 ((((=) :real^1->real^1->bool)
-                   (((lambda) :(num->real)->real^1)
-                    (\(i :num).
-                     ((((rpow) :real->real->real)
-                       ((vector_norm :real^?1829376->real)
-                        ((f :real^?1829337->real^?1829376)
-                         (x :real^?1829337)))) (p :real)))))
-                  ((vec :num->real^1) ((NUMERAL :num->num) (_0 :num)))))))
-              (x :real^?1829337))))))))
-       ((((IN) :real^?1829337->(real^?1829337->bool)->bool)
-         (x :real^?1829337))
-        ((GSPEC :(real^?1829337->bool)->real^?1829337->bool)
-         (\(v :real^?1829337).
-          (((?) :(real^?1829337->bool)->bool)
-           (\(x :real^?1829337).
-            ((((SETSPEC :real^?1829337->bool->real^?1829337->bool)
-               (v :real^?1829337))
-              ((((/\) :bool->bool->bool)
-                ((((IN) :real^?1829337->(real^?1829337->bool)->bool)
-                  (x :real^?1829337)) (s :real^?1829337->bool)))
-               (((~) :bool->bool)
-                ((((=) :real^?1829376->real^?1829376->bool)
-                  ((f :real^?1829337->real^?1829376) (x :real^?1829337)))
-                 ((vec :num->real^?1829376)
-                  ((NUMERAL :num->num) (_0 :num))))))) (x :real^?1829337)))))))))) [sufficient7] by SIMP_TAC [IN_ELIM_THM; CART_EQ; LAMBDA_BETA], hyp, sufficient8;
-    ((((=) :(real^?1829337->bool)->(real^?1829337->bool)->bool)
-      ((GSPEC :(real^?1829337->bool)->real^?1829337->bool)
-       (\(v :real^?1829337).
-        (((?) :(real^?1829337->bool)->bool)
-         (\(x :real^?1829337).
-          ((((SETSPEC :real^?1829337->bool->real^?1829337->bool)
-             (v :real^?1829337))
-            ((((/\) :bool->bool->bool)
-              ((((IN) :real^?1829337->(real^?1829337->bool)->bool)
-                (x :real^?1829337)) (s :real^?1829337->bool)))
-             (((~) :bool->bool)
-              ((((=) :real^1->real^1->bool)
-                (((lambda) :(num->real)->real^1)
-                 (\(i :num).
-                  ((((rpow) :real->real->real)
-                    ((vector_norm :real^?1829376->real)
-                     ((f :real^?1829337->real^?1829376) (x :real^?1829337))))
-                   (p :real)))))
-               ((vec :num->real^1) ((NUMERAL :num->num) (_0 :num)))))))
-           (x :real^?1829337)))))))
-     ((GSPEC :(real^?1829337->bool)->real^?1829337->bool)
-      (\(v :real^?1829337).
-       (((?) :(real^?1829337->bool)->bool)
-        (\(x :real^?1829337).
-         ((((SETSPEC :real^?1829337->bool->real^?1829337->bool)
-            (v :real^?1829337))
-           ((((/\) :bool->bool->bool)
-             ((((IN) :real^?1829337->(real^?1829337->bool)->bool)
-               (x :real^?1829337)) (s :real^?1829337->bool)))
-            (((~) :bool->bool)
-             ((((=) :real^?1829376->real^?1829376->bool)
-               ((f :real^?1829337->real^?1829376) (x :real^?1829337)))
-              ((vec :num->real^?1829376) ((NUMERAL :num->num) (_0 :num)))))))
-          (x :real^?1829337))))))) [sufficient6] by GEN_REWRITE_TAC I [EXTENSION], hyp, sufficient7;
-    ((((=) :bool->bool->bool)
-      ((negligible :(real^?1829337->bool)->bool)
-       ((GSPEC :(real^?1829337->bool)->real^?1829337->bool)
-        (\(v :real^?1829337).
-         (((?) :(real^?1829337->bool)->bool)
-          (\(x :real^?1829337).
-           ((((SETSPEC :real^?1829337->bool->real^?1829337->bool)
-              (v :real^?1829337))
-             ((((/\) :bool->bool->bool)
-               ((((IN) :real^?1829337->(real^?1829337->bool)->bool)
-                 (x :real^?1829337)) (s :real^?1829337->bool)))
-              (((~) :bool->bool)
-               ((((=) :real^1->real^1->bool)
-                 (((lambda) :(num->real)->real^1)
-                  (\(i :num).
-                   ((((rpow) :real->real->real)
-                     ((vector_norm :real^?1829376->real)
-                      ((f :real^?1829337->real^?1829376)
-                       (x :real^?1829337)))) (p :real)))))
-                ((vec :num->real^1) ((NUMERAL :num->num) (_0 :num)))))))
-            (x :real^?1829337))))))))
-     ((negligible :(real^?1829337->bool)->bool)
-      ((GSPEC :(real^?1829337->bool)->real^?1829337->bool)
-       (\(v :real^?1829337).
-        (((?) :(real^?1829337->bool)->bool)
-         (\(x :real^?1829337).
-          ((((SETSPEC :real^?1829337->bool->real^?1829337->bool)
-             (v :real^?1829337))
-            ((((/\) :bool->bool->bool)
-              ((((IN) :real^?1829337->(real^?1829337->bool)->bool)
-                (x :real^?1829337)) (s :real^?1829337->bool)))
-             (((~) :bool->bool)
-              ((((=) :real^?1829376->real^?1829376->bool)
-                ((f :real^?1829337->real^?1829376) (x :real^?1829337)))
-               ((vec :num->real^?1829376) ((NUMERAL :num->num) (_0 :num)))))))
-           (x :real^?1829337)))))))) [sufficient5] by AP_TERM_TAC, sufficient6;
+    forall x.
+        x IN s /\
+        ~(forall i.
+              1 <= i /\ i <= dimindex (:1)
+              ==> norm (f x) rpow p = (vec 0 :real^1)$i) <=>
+        x IN s /\
+        ~(forall i.
+              1 <= i /\ i <= dimindex (:?1829376)
+              ==> f x$i = (vec 0 :real^?1829376)$i) [sufficient8] by (REWRITE_TAC [FORALL_1; DIMINDEX_1; VEC_COMPONENT] THEN ASM_REWRITE_TAC [RPOW_EQ_0; NORM_EQ_0; CART_EQ; VEC_COMPONENT]), hyp;
+    forall x.
+        x IN
+        {x | x IN s /\ ~((lambda i. norm (f x) rpow p) = (vec 0 :real^1))} <=>
+        x IN {x | x IN s /\ ~(f x = vec 0)} [sufficient7] by SIMP_TAC [IN_ELIM_THM; CART_EQ; LAMBDA_BETA], hyp, sufficient8;
+    {x | x IN s /\ ~((lambda i. norm (f x) rpow p) = (vec 0 :real^1))} =
+    {x | x IN s /\ ~(f x = vec 0)} [sufficient6] by GEN_REWRITE_TAC I [EXTENSION], hyp, sufficient7;
+    negligible
+    {x | x IN s /\ ~((lambda i. norm (f x) rpow p) = (vec 0 :real^1))} <=>
+    negligible {x | x IN s /\ ~(f x = vec 0)} [sufficient5] by AP_TERM_TAC, sufficient6;
     ((\x. lift (norm (f x) rpow p)) has_integral vec 0) s <=>
     negligible {x | x IN s /\ ~(f x = vec 0)} [sufficient4] by SIMP_TAC
       [HAS_INTEGRAL_NEGLIGIBLE_EQ; lift; LAMBDA_BETA; NORM_POS_LE; RPOW_POS_LE], hyp, sufficient5;
@@ -2456,13 +2125,8 @@ proof
   inv p + inv q = &1 /\
   f IN lspace s p /\
   g IN lspace s q [hyp];
-  now [sufficient]
-    assume (\x. lift (norm (f x) * norm (g x))) integrable_on s [hyp2];
-    thus (\x. lift (norm (f x) * norm (g x))) integrable_on s /\
-    drop (integral s (\x. lift (norm (f x) * norm (g x)))) <=
-    lnorm s p f * lnorm s q g by ASM_SIMP_TAC [HOELDER_INEQUALITY], hyp, hyp2;
-  end;
-qed by FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP LSPACE_INTEGRABLE_PRODUCT)), hyp, sufficient;
+  (\x. lift (norm (f x) * norm (g x))) integrable_on s [fact] by (FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP LSPACE_INTEGRABLE_PRODUCT)) THEN FIRST_ASSUM ACCEPT_TAC), hyp;
+qed by ASM_SIMP_TAC [HOELDER_INEQUALITY], hyp, fact;
 |miz}));;
 
 let LNORM_TRIANGLE = Miz3_inline.prove
@@ -3054,13 +2718,12 @@ let VSUM_LNORM = Miz3_inline.prove
 proof
   forall s p.
       &1 <= p
-      ==> (forall (f :A->real^M->real^N) t.
+      ==> (!(f :A->real^M->real^N).
+           forall t.
                FINITE t
-               ==> (forall i.
-                        i IN t ==> (f :A->real^M->real^N) i IN lspace s p)
-               ==> lnorm s p
-                   (\x. vsum t (\i. (f :A->real^M->real^N) i x)) <=
-                   sum t (\i. lnorm s p ((f :A->real^M->real^N) i))) [sufficient]
+               ==> (forall i. i IN t ==> f i IN lspace s p)
+               ==> lnorm s p (\x. vsum t (\i. f i x)) <=
+                   sum t (\i. lnorm s p (f i))) [sufficient]
   proof
     let s be real^M->bool;
     let p be real;
@@ -3163,343 +2826,373 @@ let HOELDER_BOUND = Miz3_inline.prove
             norm(integral s f) rpow p
             <= measure s rpow (p - &1) *
                norm(integral s (\x. lift(norm(f x) rpow p)))`,
-  ("@binding:Multivariate/lpspaces.ml:574:4:HOELDER_BOUND:0", {miz|!(f:real^M->real^N) s p. (&1 <= p /\ measurable s /\ f IN lspace s p
-==> f absolutely_integrable_on s /\
-    norm (integral s f) rpow p <=
-    measure s rpow (p - &1) *
-    norm (integral s (\x. lift (norm (f x) rpow p))))
+  ("@binding:Multivariate/lpspaces.ml:574:4:HOELDER_BOUND:0", {miz|(!(f :real^M->real^N).
+ !s p.
+     real_le (real_of_num 1) p /\ measurable s /\ f IN lspace s p
+     ==> f absolutely_integrable_on s /\
+         real_le (vector_norm (integral s f) rpow p)
+         (real_mul (measure s rpow real_sub p (real_of_num 1))
+         (vector_norm
+         (integral s (\x. lift (vector_norm (f x) rpow p)))))) [1]
 proof
-  let f be real^M->real^N;
-  let s be real^M->bool;
-  let p be real;
-  (p = &1 \/ &1 < p) /\ measurable s /\ f IN lspace s p
-  ==> f absolutely_integrable_on s /\
-      norm (integral s f) rpow p <=
-      measure s rpow (p - &1) *
-      norm (integral s (\x. lift (norm (f x) rpow p))) [sufficient]
+  !s (f :real^M->real^N) p.
+      real_le (real_of_num 1) p /\
+      measurable s /\
+      (f :real^M->real^N) IN lspace s p
+      ==> (f :real^M->real^N) absolutely_integrable_on s /\
+          real_le (vector_norm (integral s (f :real^M->real^N)) rpow p)
+          (real_mul (measure s rpow real_sub p (real_of_num 1))
+          (vector_norm
+          (integral s
+          (\x. lift (vector_norm ((f :real^M->real^N) x) rpow p))))) [2]
   proof
-    cases;
-    suppose p = &1 [case_hyp];
+    let s be real^M->bool;
+    let f be real^M->real^N;
+    let p be real;
+    p = (real_of_num 1)
+    ==> (p = (real_of_num 1) \/ real_lt (real_of_num 1) p) /\
+    measurable s /\
+    f IN lspace s p
+    ==> f absolutely_integrable_on s /\
+    real_le (vector_norm (integral s f) rpow p)
+    (real_mul (measure s rpow real_sub p (real_of_num 1))
+    (vector_norm (integral s (\x. lift (vector_norm (f x) rpow p))))) [3]
+    proof
+      assume p = (real_of_num 1) [4];
+      f absolutely_integrable_on s
+      ==> measurable s
+      ==> f absolutely_integrable_on s /\
+          real_le (vector_norm (integral s f))
+          (real_mul (real_pow (measure s) 0)
+          (vector_norm (integral s (\x. lift (vector_norm (f x)))))) [5]
+      proof
+        assume f absolutely_integrable_on s [6];
+        assume measurable s [7];
+        real_le (vector_norm (integral s f))
+        (drop (integral s (\x. lift (vector_norm (f x))))) [8]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC ABSOLUTELY_INTEGRABLE_LE),4,7,6,6;
+        real_le (vector_norm (integral s f))
+        (real_abs (drop (integral s (\x. lift (vector_norm (f x)))))) [9]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC (REAL_ARITH (parse_term "x <= a ==> x <= abs a"))),4,7,6,8;
+        real_le (vector_norm (integral s f))
+        (vector_norm (integral s (\x. lift (vector_norm (f x))))) [10]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [NORM_1]),4,7,6,9;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [real_pow; REAL_MUL_LID]),4,7,6,10;
       measurable s /\ f absolutely_integrable_on s
       ==> f absolutely_integrable_on s /\
-          norm (integral s f) <=
-          measure s pow 0 * norm (integral s (\x. lift (norm (f x)))) [sufficient3]
-      proof
-        assume measurable s /\ f absolutely_integrable_on s [hyp];
-        norm (integral s f) <= drop (integral s (\x. lift (norm (f x)))) [sufficient6] by MATCH_MP_TAC ABSOLUTELY_INTEGRABLE_LE, hyp;
-        norm (integral s f) <= abs (drop (integral s (\x. lift (norm (f x))))) [sufficient5] by MATCH_MP_TAC (REAL_ARITH `x <= a ==> x <= abs a`), sufficient6;
-        norm (integral s f) <= norm (integral s (\x. lift (norm (f x)))) [sufficient4] by REWRITE_TAC [NORM_1], sufficient5;
-      qed by ASM_REWRITE_TAC [real_pow; REAL_MUL_LID], case_hyp, hyp, sufficient4;
-      measurable s /\ f IN lspace s (&1)
+          real_le (vector_norm (integral s f))
+          (real_mul (real_pow (measure s) 0)
+          (vector_norm (integral s (\x. lift (vector_norm (f x)))))) [11]
+        by MIZ3_HOL_BRANCHES [""] 1 (STRIP_TAC),4,5;
+      measurable s /\ f IN lspace s (real_of_num 1)
       ==> f absolutely_integrable_on s /\
-          norm (integral s f) rpow &1 <=
-          measure s rpow (&1 - &1) *
-          norm (integral s (\x. lift (norm (f x) rpow &1))) [sufficient2] by REWRITE_TAC [LSPACE_1; RPOW_POW; REAL_POW_1; REAL_SUB_REFL], sufficient3;
-    qed by ASM_REWRITE_TAC [], case_hyp, sufficient2;
-    suppose ~(p = &1) [case_hyp2];
-      &1 < p /\ measurable s /\ f IN lspace s p
+          real_le (vector_norm (integral s f) rpow (real_of_num 1))
+          (real_mul
+           (measure s rpow real_sub (real_of_num 1) (real_of_num 1))
+          (vector_norm
+          (integral s
+          (\x. lift (vector_norm (f x) rpow (real_of_num 1)))))) [12]
+        by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [LSPACE_1; RPOW_POW; REAL_POW_1; REAL_SUB_REFL]),4,11;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),4,12;
+    ~(p = (real_of_num 1))
+    ==> (p = (real_of_num 1) \/ real_lt (real_of_num 1) p) /\
+    measurable s /\
+    f IN lspace s p
+    ==> f absolutely_integrable_on s /\
+    real_le (vector_norm (integral s f) rpow p)
+    (real_mul (measure s rpow real_sub p (real_of_num 1))
+    (vector_norm (integral s (\x. lift (vector_norm (f x) rpow p))))) [13]
+    proof
+      assume ~(p = (real_of_num 1)) [14];
+      f IN lspace s p
+      ==> measurable s
+      ==> real_lt (real_of_num 1) p
       ==> f absolutely_integrable_on s /\
-          norm (integral s f) rpow p <=
-          measure s rpow (p - &1) *
-          norm (integral s (\x. lift (norm (f x) rpow p))) [sufficient7]
+          real_le (vector_norm (integral s f) rpow p)
+          (real_mul (measure s rpow real_sub p (real_of_num 1))
+          (vector_norm
+          (integral s (\x. lift (vector_norm (f x) rpow p))))) [15]
       proof
-        assume &1 < p /\ measurable s /\ f IN lspace s p [hyp2];
+        assume f IN lspace s p [16];
+        assume measurable s [17];
+        assume real_lt (real_of_num 1) p [18];
+        real_lt (real_of_num 0) (real_of_num 1) /\
+        real_le (real_of_num 1) p [19]
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REAL_ARITH_TAC),14,18,17,16;
+        f IN lspace s p /\
+        measurable s /\
+        real_lt (real_of_num 0) (real_of_num 1) /\
+        real_le (real_of_num 1) p [20]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_SIMP_TAC []),14,18,17,16,19;
+        ?q.
+            f IN lspace s q /\
+            measurable s /\
+            real_lt (real_of_num 0) (real_of_num 1) /\
+            real_le (real_of_num 1) q [21]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "p:real")),14,18,17,16,20;
+        f IN lspace s (real_of_num 1) [22]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC LSPACE_MONO),14,18,17,16,21;
+        f absolutely_integrable_on s [23]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [GSYM LSPACE_1]),14,18,17,16,22;
+        f absolutely_integrable_on s
+        ==> real_le (vector_norm (integral s f) rpow p)
+            (real_mul (measure s rpow real_sub p (real_of_num 1))
+            (vector_norm
+            (integral s (\x. lift (vector_norm (f x) rpow p))))) [24]
+        proof
+          assume f absolutely_integrable_on s [25];
+          real_lt (real_of_num 1) p
+          ==> real_lt (real_of_num 0) p /\
+              real_lt (real_of_num 0) (real_sub p (real_of_num 1)) [26]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (CONV_TAC REAL_FIELD),14,17,16,25;
+          real_lt (real_of_num 0) p /\
+          real_lt (real_of_num 0) (real_sub p (real_of_num 1)) [27]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "&1 < p")),14,18,17,16,25,26;
+          real_lt (real_of_num 0)
+          (real_div p (real_sub p (real_of_num 1))) [28]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LT_DIV),14,18,17,16,25,27;
+          real_lt (real_of_num 1) p
+          ==> real_add
+              (real_inv (real_div p (real_sub p (real_of_num 1))))
+              (real_inv p) =
+              (real_of_num 1) [29]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (CONV_TAC REAL_FIELD),14,17,16,25;
+          real_add (real_inv (real_div p (real_sub p (real_of_num 1))))
+          (real_inv p) =
+          (real_of_num 1) [30]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "&1 < p")),14,18,17,16,25,29;
+          real_lt (real_of_num 0)
+          (real_div p (real_sub p (real_of_num 1))) /\
+          real_add (real_inv (real_div p (real_sub p (real_of_num 1))))
+          (real_inv p) =
+          (real_of_num 1) [31]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (CONJ_TAC),14,18,17,16,25,28,30;
+          (\x. lift (vector_norm (f x))) integrable_on s
+          ==> real_le
+              (drop (integral s (\x. lift (vector_norm (f x)))))
+              (real_mul
+               (measure s rpow
+                real_inv (real_div p (real_sub p (real_of_num 1))))
+              (lnorm s p f))
+          ==> real_le (vector_norm (integral s f) rpow p)
+              (real_mul (measure s rpow real_sub p (real_of_num 1))
+              (vector_norm
+              (integral s (\x. lift (vector_norm (f x) rpow p))))) [32]
+          proof
+            assume (\x. lift (vector_norm (f x))) integrable_on s [33];
+            real_le (vector_norm (integral s f))
+            (drop (integral s (\x. lift (vector_norm (f x))))) [34]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [ABSOLUTELY_INTEGRABLE_LE]),14,18,17,16,25,33;
+            real_le (real_of_num 0) (vector_norm (integral s f)) /\
+            real_le (vector_norm (integral s f))
+            (drop (integral s (\x. lift (vector_norm (f x))))) /\
+            real_le (real_of_num 0) p [35]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [NORM_POS_LE; REAL_ARITH (parse_term "&1 < p ==> &0 <= p")]),14,18,17,16,25,33,34;
+            real_le (vector_norm (integral s f) rpow p)
+            (drop (integral s (\x. lift (vector_norm (f x)))) rpow p) [36]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC RPOW_LE2),14,18,17,16,25,33,35;
+            real_le
+            (drop (integral s (\x. lift (vector_norm (f x) rpow p))))
+            (vector_norm
+            (integral s (\x. lift (vector_norm (f x) rpow p)))) [37]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (REWRITE_TAC [NORM_1; REAL_ABS_LE]),14,18,17,16,25,33;
+            real_le (real_of_num 0)
+            (measure s rpow real_sub p (real_of_num 1)) /\
+            real_le
+            (drop (integral s (\x. lift (vector_norm (f x) rpow p))))
+            (vector_norm
+            (integral s (\x. lift (vector_norm (f x) rpow p)))) [38]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [MEASURE_POS_LE; RPOW_POS_LE]),14,18,17,16,25,33,37;
+            real_le
+            (real_mul (measure s rpow real_sub p (real_of_num 1))
+            (drop (integral s (\x. lift (vector_norm (f x) rpow p)))))
+            (real_mul (measure s rpow real_sub p (real_of_num 1))
+            (vector_norm
+            (integral s (\x. lift (vector_norm (f x) rpow p))))) [39]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_LMUL),14,18,17,16,25,33,38;
+            real_le (vector_norm (integral s f) rpow p)
+            (drop (integral s (\x. lift (vector_norm (f x)))) rpow p) /\
+            real_le
+            (real_mul (measure s rpow real_sub p (real_of_num 1))
+            (drop (integral s (\x. lift (vector_norm (f x) rpow p)))))
+            (real_mul (measure s rpow real_sub p (real_of_num 1))
+            (vector_norm
+            (integral s (\x. lift (vector_norm (f x) rpow p))))) [40]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),14,18,17,16,25,33,36,39;
+            real_le
+            (drop (integral s (\x. lift (vector_norm (f x)))) rpow p)
+            (real_mul (measure s rpow real_sub p (real_of_num 1))
+            (drop (integral s (\x. lift (vector_norm (f x) rpow p)))))
+            ==> real_le (vector_norm (integral s f) rpow p)
+                (real_mul (measure s rpow real_sub p (real_of_num 1))
+                (vector_norm
+                (integral s (\x. lift (vector_norm (f x) rpow p))))) [41]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (REAL_ARITH (parse_term "a':real <= a /\\ b <= b' ==> a <= b ==> a' <= b'"))),14,18,17,16,25,33,40;
+            (real_le (real_of_num 0)
+             (drop (integral s (\x. lift (vector_norm (f x))))) /\
+             real_le (real_of_num 0) p
+             ==> real_le
+                 (drop (integral s (\x. lift (vector_norm (f x)))) rpow
+                  p)
+                 (real_mul
+                  (measure s rpow
+                   real_inv (real_div p (real_sub p (real_of_num 1))))
+                  (lnorm s p f) rpow
+                  p))
+            ==> real_le (vector_norm (integral s f) rpow p)
+                (real_mul (measure s rpow real_sub p (real_of_num 1))
+                (vector_norm
+                (integral s (\x. lift (vector_norm (f x) rpow p))))) [42] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC
+  [RPOW_MUL;
+  RPOW_RPOW;
+  MEASURE_POS_LE;
+  LNORM_RPOW;
+  REAL_ARITH (parse_term "&1 < p ==> &0 <= p /\\ ~(p = &0)");
+  REAL_FIELD (parse_term "&1 < p ==> inv(p / (p - &1)) * p = p - &1");
+  INTEGRAL_DROP_POS;
+  LIFT_DROP;
+  NORM_POS_LE]),14,18,17,16,25,33,41;
+          qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (DISCH_THEN
+  ((o) ((o) MP_TAC (SPEC (parse_term "p:real")))
+     (MATCH_MP
+        (REWRITE_RULE
+           [TAUT (parse_term "p /\\ q /\\ r ==> s <=> q ==> p /\\ r ==> s")]
+           RPOW_LE2)))),14,18,17,16,25,33,42;
+          (\x. lift (vector_norm (f x))) integrable_on s /\
+          real_le (drop (integral s (\x. lift (vector_norm (f x)))))
+          (real_mul
+           (measure s rpow
+            real_inv (real_div p (real_sub p (real_of_num 1))))
+          (lnorm s p f))
+          ==> real_le (vector_norm (integral s f) rpow p)
+              (real_mul (measure s rpow real_sub p (real_of_num 1))
+              (vector_norm
+              (integral s (\x. lift (vector_norm (f x) rpow p))))) [43]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC)),14,18,17,16,25,32;
+          (\x.
+               lift
+               (real_mul ((vector_norm :real^N->real) (basis 1))
+               ((vector_norm :real^N->real) (f x)))) integrable_on
+          s /\
+          real_le
+          (drop
+          (integral s
+          (\x.
+               lift
+               (real_mul ((vector_norm :real^N->real) (basis 1))
+               ((vector_norm :real^N->real) (f x))))))
+          (real_mul
+           (real_mul
+            (measure s rpow
+             real_inv (real_div p (real_sub p (real_of_num 1))))
+           ((vector_norm :real^N->real) (basis 1)))
+          (lnorm s p f))
+          ==> real_le
+              ((vector_norm :real^N->real) (integral s f) rpow p)
+              (real_mul (measure s rpow real_sub p (real_of_num 1))
+              (vector_norm
+              (integral s
+              (\x. lift ((vector_norm :real^N->real) (f x) rpow p))))) [44]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [NORM_BASIS_1; REAL_MUL_RID; REAL_MUL_LID]),14,18,17,16,25,43;
+          (real_lt (real_of_num 0)
+           (real_div p (real_sub p (real_of_num 1))) /\
+           real_add
+           (real_inv (real_div p (real_sub p (real_of_num 1))))
+           (real_inv p) =
+           (real_of_num 1)
+           ==> (\x.
+                    lift
+                    (real_mul (vector_norm (basis 1 :real^N))
+                    (vector_norm (f x)))) integrable_on
+               s /\
+               real_le
+               (drop
+               (integral s
+               (\x.
+                    lift
+                    (real_mul (vector_norm (basis 1 :real^N))
+                    (vector_norm (f x))))))
+               (real_mul
+                (real_mul
+                 (measure s rpow
+                  real_inv (real_div p (real_sub p (real_of_num 1))))
+                (vector_norm (basis 1 :real^N)))
+               (lnorm s p f)))
+          ==> real_le (vector_norm (integral s f) rpow p)
+              (real_mul (measure s rpow real_sub p (real_of_num 1))
+              (vector_norm
+              (integral s (\x. lift (vector_norm (f x) rpow p))))) [45]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (ANTS_TAC),14,18,17,16,25,31,44;
+          (real_lt (real_of_num 0)
+           (real_div p (real_sub p (real_of_num 1))) /\
+           real_lt (real_of_num 0) p /\
+           real_add
+           (real_inv (real_div p (real_sub p (real_of_num 1))))
+           (real_inv p) =
+           (real_of_num 1) /\
+           (\x. (basis 1 :real^N)) IN
+           lspace s (real_div p (real_sub p (real_of_num 1))) /\
+           f IN lspace s p
+           ==> (\x.
+                    lift
+                    (real_mul (vector_norm ((\x. (basis 1 :real^N)) x))
+                    (vector_norm (f x)))) integrable_on
+               s /\
+               real_le
+               (drop
+               (integral s
+               (\x.
+                    lift
+                    (real_mul (vector_norm ((\x. (basis 1 :real^N)) x))
+                    (vector_norm (f x))))))
+               (real_mul
+                (lnorm s (real_div p (real_sub p (real_of_num 1)))
+                (\x. (basis 1 :real^N)))
+               (lnorm s p f)))
+          ==> real_le (vector_norm (integral s f) rpow p)
+              (real_mul (measure s rpow real_sub p (real_of_num 1))
+              (vector_norm
+              (integral s (\x. lift (vector_norm (f x) rpow p))))) [46]
+            by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC
+  [LSPACE_CONST; LNORM_CONST; REAL_ARITH (parse_term "&1 < p ==> &0 < p")])),14,18,17,16,25,45;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "s:real^M->bool";
+     parse_term "p / (p - &1)";
+     parse_term "p:real";
+     parse_term "(\\x. basis 1):real^M->real^N";
+     parse_term "f:real^M->real^N"] HOELDER_INEQUALITY_FULL)),14,18,17,16,25,46;
         f absolutely_integrable_on s /\
         (f absolutely_integrable_on s
-         ==> norm (integral s f) rpow p <=
-             measure s rpow (p - &1) *
-             norm (integral s (\x. lift (norm (f x) rpow p)))) [sufficient8]
-        proof
-          thus f absolutely_integrable_on s
-          proof
-            exists q. f IN lspace s q /\ measurable s /\ &0 < &1 /\ &1 <= q [sufficient22]
-            proof
-              take p;
-            qed by (ASM_SIMP_TAC [] THEN ASM_REAL_ARITH_TAC), case_hyp2, hyp2;
-            f IN lspace s (&1) [sufficient21] by MATCH_MP_TAC LSPACE_MONO, sufficient22;
-          qed by REWRITE_TAC [GSYM LSPACE_1], sufficient21;
-          thus f absolutely_integrable_on s
-          ==> norm (integral s f) rpow p <=
-              measure s rpow (p - &1) *
-              norm (integral s (\x. lift (norm (f x) rpow p)))
-          proof
-            assume f absolutely_integrable_on s [hyp3];
-            &0 < p / (p - &1) /\ inv (p / (p - &1)) + inv p = &1 [first]
-            proof
-              thus &0 < p / (p - &1)
-              proof
-                &1 < p ==> &0 < p /\ &0 < p - &1 [sufficient13] by CONV_TAC REAL_FIELD, case_hyp2, hyp2, hyp3;
-                &0 < p /\ &0 < p - &1 [sufficient12] by MATCH_MP_TAC, sufficient13, hyp2;
-              qed by MATCH_MP_TAC REAL_LT_DIV, sufficient12;
-              thus inv (p / (p - &1)) + inv p = &1
-              proof
-                &1 < p ==> inv (p / (p - &1)) + inv p = &1 [sufficient11] by CONV_TAC REAL_FIELD, case_hyp2, hyp2, hyp3;
-              qed by MATCH_MP_TAC, sufficient11, hyp2;
-            end;
-            (\x.
-                 lift ((norm :real^N->real) (basis 1) * (norm :real^N->real) (f x))) integrable_on
-            s /\
-            drop
-            (integral s
-            (\x.
-                 lift ((norm :real^N->real) (basis 1) * (norm :real^N->real) (f x)))) <=
-            (measure s rpow inv (p / (p - &1)) * (norm :real^N->real) (basis 1)) *
-            lnorm s p f
-            ==> (norm :real^N->real) (integral s f) rpow p <=
-                measure s rpow (p - &1) *
-                norm (integral s (\x. lift ((norm :real^N->real) (f x) rpow p))) [second]
-            proof
-              now [sufficient15]
-                assume (\x. lift (norm (f x))) integrable_on s [hyp4];
-                thus drop (integral s (\x. lift (norm (f x)))) <=
-                measure s rpow inv (p / (p - &1)) * lnorm s p f
-                ==> norm (integral s f) rpow p <=
-                    measure s rpow (p - &1) *
-                    norm (integral s (\x. lift (norm (f x) rpow p)))
-                proof
-                  norm (integral s f) rpow p <=
-                  drop (integral s (\x. lift (norm (f x)))) rpow p /\
-                  measure s rpow (p - &1) *
-                  drop (integral s (\x. lift (norm (f x) rpow p))) <=
-                  measure s rpow (p - &1) *
-                  norm (integral s (\x. lift (norm (f x) rpow p))) [sufficient18]
-                  proof
-                    thus norm (integral s f) rpow p <=
-                    drop (integral s (\x. lift (norm (f x)))) rpow p
-                    proof
-                      &0 <= norm (integral s f) /\
-                      norm (integral s f) <= drop (integral s (\x. lift (norm (f x)))) /\
-                      &0 <= p [sufficient20] by ASM_SIMP_TAC [NORM_POS_LE; REAL_ARITH `&1 < p ==> &0 <= p`; ABSOLUTELY_INTEGRABLE_LE], case_hyp2, hyp2, hyp3, hyp4;
-                    qed by MATCH_MP_TAC RPOW_LE2, sufficient20;
-                    thus measure s rpow (p - &1) *
-                    drop (integral s (\x. lift (norm (f x) rpow p))) <=
-                    measure s rpow (p - &1) *
-                    norm (integral s (\x. lift (norm (f x) rpow p)))
-                    proof
-                      &0 <= measure s rpow (p - &1) /\
-                      drop (integral s (\x. lift (norm (f x) rpow p))) <=
-                      norm (integral s (\x. lift (norm (f x) rpow p))) [sufficient19] by (ASM_SIMP_TAC [MEASURE_POS_LE; RPOW_POS_LE] THEN REWRITE_TAC [NORM_1; REAL_ABS_LE]), case_hyp2, hyp2, hyp3, hyp4;
-                    qed by MATCH_MP_TAC REAL_LE_LMUL, sufficient19;
-                  end;
-                  drop (integral s (\x. lift (norm (f x)))) rpow p <=
-                  measure s rpow (p - &1) *
-                  drop (integral s (\x. lift (norm (f x) rpow p)))
-                  ==> norm (integral s f) rpow p <=
-                      measure s rpow (p - &1) *
-                      norm (integral s (\x. lift (norm (f x) rpow p))) [sufficient17] by MATCH_MP_TAC
-                    (REAL_ARITH `a':real <= a /\ b <= b' ==> a <= b ==> a' <= b'`), sufficient18;
-                  (&0 <= drop (integral s (\x. lift (norm (f x)))) /\ &0 <= p
-                   ==> drop (integral s (\x. lift (norm (f x)))) rpow p <=
-                       (measure s rpow inv (p / (p - &1)) * lnorm s p f) rpow p)
-                  ==> norm (integral s f) rpow p <=
-                      measure s rpow (p - &1) *
-                      norm (integral s (\x. lift (norm (f x) rpow p))) [sufficient16] by ASM_SIMP_TAC
-                    [RPOW_MUL;
-                    RPOW_RPOW;
-                    MEASURE_POS_LE;
-                    LNORM_RPOW;
-                    REAL_ARITH `&1 < p ==> &0 <= p /\ ~(p = &0)`;
-                    REAL_FIELD `&1 < p ==> inv(p / (p - &1)) * p = p - &1`;
-                    INTEGRAL_DROP_POS;
-                    LIFT_DROP;
-                    NORM_POS_LE], case_hyp2, hyp2, hyp3, hyp4, sufficient17;
-                qed by DISCH_THEN
-                  ((o) ((o) MP_TAC (SPEC `p:real`))
-                     (MATCH_MP
-                        (REWRITE_RULE
-                           [TAUT `p /\ q /\ r ==> s <=> q ==> p /\ r ==> s`]
-                           RPOW_LE2))), case_hyp2, hyp2, hyp3, hyp4, sufficient16;
-              end;
-              (\x. lift (norm (f x))) integrable_on s /\
-              drop (integral s (\x. lift (norm (f x)))) <=
-              measure s rpow inv (p / (p - &1)) * lnorm s p f
-              ==> norm (integral s f) rpow p <=
-                  measure s rpow (p - &1) *
-                  norm (integral s (\x. lift (norm (f x) rpow p))) [sufficient14] by DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC), case_hyp2, hyp2, hyp3, sufficient15;
-            qed by REWRITE_TAC [NORM_BASIS_1; REAL_MUL_RID; REAL_MUL_LID], sufficient14;
-            ((((==>) :bool->bool->bool)
-              ((((==>) :bool->bool->bool)
-                ((((/\) :bool->bool->bool)
-                  (((real_lt :real->real->bool)
-                    ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
-                   (((real_div :real->real->real) (p :real))
-                    (((real_sub :real->real->real) (p :real))
-                     ((real_of_num :num->real)
-                      ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))
-                 ((((=) :real->real->bool)
-                   (((real_add :real->real->real)
-                     ((real_inv :real->real)
-                      (((real_div :real->real->real) (p :real))
-                       (((real_sub :real->real->real) (p :real))
-                        ((real_of_num :num->real)
-                         ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))
-                    ((real_inv :real->real) (p :real))))
-                  ((real_of_num :num->real)
-                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-               ((((/\) :bool->bool->bool)
-                 ((((integrable_on) :(real^M->real^1)->(real^M->bool)->bool)
-                   (\(x :real^M).
-                    ((lift :real->real^1)
-                     (((real_mul :real->real->real)
-                       ((vector_norm :real^N->real)
-                        ((basis :num->real^N)
-                         ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-                      ((vector_norm :real^N->real)
-                       ((f :real^M->real^N) (x :real^M))))))) (s :real^M->bool)))
-                (((real_le :real->real->bool)
-                  ((drop :real^1->real)
-                   (((integral :(real^M->bool)->(real^M->real^1)->real^1)
-                     (s :real^M->bool))
-                    (\(x :real^M).
-                     ((lift :real->real^1)
-                      (((real_mul :real->real->real)
-                        ((vector_norm :real^N->real)
-                         ((basis :num->real^N)
-                          ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-                       ((vector_norm :real^N->real)
-                        ((f :real^M->real^N) (x :real^M)))))))))
-                 (((real_mul :real->real->real)
-                   (((real_mul :real->real->real)
-                     ((((rpow) :real->real->real)
-                       ((measure :(real^M->bool)->real) (s :real^M->bool)))
-                      ((real_inv :real->real)
-                       (((real_div :real->real->real) (p :real))
-                        (((real_sub :real->real->real) (p :real))
-                         ((real_of_num :num->real)
-                          ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))))
-                    ((vector_norm :real^N->real)
-                     ((basis :num->real^N)
-                      ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-                  ((((lnorm :(real^M->bool)->real->(real^M->real^N)->real)
-                     (s :real^M->bool)) (p :real)) (f :real^M->real^N)))))))
-             (((real_le :real->real->bool)
-               ((((rpow) :real->real->real)
-                 ((vector_norm :real^N->real)
-                  (((integral :(real^M->bool)->(real^M->real^N)->real^N)
-                    (s :real^M->bool)) (f :real^M->real^N)))) (p :real)))
-              (((real_mul :real->real->real)
-                ((((rpow) :real->real->real)
-                  ((measure :(real^M->bool)->real) (s :real^M->bool)))
-                 (((real_sub :real->real->real) (p :real))
-                  ((real_of_num :num->real)
-                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-               ((vector_norm :real^1->real)
-                (((integral :(real^M->bool)->(real^M->real^1)->real^1)
-                  (s :real^M->bool))
-                 (\(x :real^M).
-                  ((lift :real->real^1)
-                   ((((rpow) :real->real->real)
-                     ((vector_norm :real^N->real)
-                      ((f :real^M->real^N) (x :real^M)))) (p :real))))))))) [sufficient10] by ANTS_TAC, case_hyp2, hyp2, hyp3, first, second;
-            ((((==>) :bool->bool->bool)
-              ((((==>) :bool->bool->bool)
-                ((((/\) :bool->bool->bool)
-                  (((real_lt :real->real->bool)
-                    ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
-                   (((real_div :real->real->real) (p :real))
-                    (((real_sub :real->real->real) (p :real))
-                     ((real_of_num :num->real)
-                      ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))
-                 ((((/\) :bool->bool->bool)
-                   (((real_lt :real->real->bool)
-                     ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
-                    (p :real)))
-                  ((((/\) :bool->bool->bool)
-                    ((((=) :real->real->bool)
-                      (((real_add :real->real->real)
-                        ((real_inv :real->real)
-                         (((real_div :real->real->real) (p :real))
-                          (((real_sub :real->real->real) (p :real))
-                           ((real_of_num :num->real)
-                            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))
-                       ((real_inv :real->real) (p :real))))
-                     ((real_of_num :num->real)
-                      ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-                   ((((/\) :bool->bool->bool)
-                     ((((IN) :(real^M->real^N)->((real^M->real^N)->bool)->bool)
-                       (\(x :real^M).
-                        ((basis :num->real^N)
-                         ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-                      (((lspace :(real^M->bool)->real->(real^M->real^N)->bool)
-                        (s :real^M->bool))
-                       (((real_div :real->real->real) (p :real))
-                        (((real_sub :real->real->real) (p :real))
-                         ((real_of_num :num->real)
-                          ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))))
-                    ((((IN) :(real^M->real^N)->((real^M->real^N)->bool)->bool)
-                      (f :real^M->real^N))
-                     (((lspace :(real^M->bool)->real->(real^M->real^N)->bool)
-                       (s :real^M->bool)) (p :real))))))))
-               ((((/\) :bool->bool->bool)
-                 ((((integrable_on) :(real^M->real^1)->(real^M->bool)->bool)
-                   (\(x :real^M).
-                    ((lift :real->real^1)
-                     (((real_mul :real->real->real)
-                       ((vector_norm :real^N->real)
-                        ((\(x :real^M).
-                          ((basis :num->real^N)
-                           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-                         (x :real^M))))
-                      ((vector_norm :real^N->real)
-                       ((f :real^M->real^N) (x :real^M))))))) (s :real^M->bool)))
-                (((real_le :real->real->bool)
-                  ((drop :real^1->real)
-                   (((integral :(real^M->bool)->(real^M->real^1)->real^1)
-                     (s :real^M->bool))
-                    (\(x :real^M).
-                     ((lift :real->real^1)
-                      (((real_mul :real->real->real)
-                        ((vector_norm :real^N->real)
-                         ((\(x :real^M).
-                           ((basis :num->real^N)
-                            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-                          (x :real^M))))
-                       ((vector_norm :real^N->real)
-                        ((f :real^M->real^N) (x :real^M)))))))))
-                 (((real_mul :real->real->real)
-                   ((((lnorm :(real^M->bool)->real->(real^M->real^N)->real)
-                      (s :real^M->bool))
-                     (((real_div :real->real->real) (p :real))
-                      (((real_sub :real->real->real) (p :real))
-                       ((real_of_num :num->real)
-                        ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-                    (\(x :real^M).
-                     ((basis :num->real^N)
-                      ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-                  ((((lnorm :(real^M->bool)->real->(real^M->real^N)->real)
-                     (s :real^M->bool)) (p :real)) (f :real^M->real^N)))))))
-             (((real_le :real->real->bool)
-               ((((rpow) :real->real->real)
-                 ((vector_norm :real^N->real)
-                  (((integral :(real^M->bool)->(real^M->real^N)->real^N)
-                    (s :real^M->bool)) (f :real^M->real^N)))) (p :real)))
-              (((real_mul :real->real->real)
-                ((((rpow) :real->real->real)
-                  ((measure :(real^M->bool)->real) (s :real^M->bool)))
-                 (((real_sub :real->real->real) (p :real))
-                  ((real_of_num :num->real)
-                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-               ((vector_norm :real^1->real)
-                (((integral :(real^M->bool)->(real^M->real^1)->real^1)
-                  (s :real^M->bool))
-                 (\(x :real^M).
-                  ((lift :real->real^1)
-                   ((((rpow) :real->real->real)
-                     ((vector_norm :real^N->real)
-                      ((f :real^M->real^N) (x :real^M)))) (p :real))))))))) [sufficient9] by ASM_SIMP_TAC
-              [LSPACE_CONST; LNORM_CONST; REAL_ARITH `&1 < p ==> &0 < p`], case_hyp2, hyp2, hyp3, sufficient10;
-          qed by MP_TAC
-            (ISPECL
-               [`s:real^M->bool`;
-               `p / (p - &1)`;
-               `p:real`;
-               `(\x. basis 1):real^M->real^N`;
-               `f:real^M->real^N`] HOELDER_INEQUALITY_FULL), case_hyp2, hyp2, hyp3, sufficient9;
-        end;
-      qed by MATCH_MP_TAC (TAUT `p /\ (p ==> q) ==> p /\ q`), sufficient8;
-    qed by ASM_REWRITE_TAC [], case_hyp2, sufficient7;
-  end;
-qed by REWRITE_TAC [REAL_ARITH `&1 <= p <=> p = &1 \/ &1 < p`], sufficient;
+         ==> real_le (vector_norm (integral s f) rpow p)
+             (real_mul (measure s rpow real_sub p (real_of_num 1))
+             (vector_norm
+             (integral s (\x. lift (vector_norm (f x) rpow p)))))) [47]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (CONJ_TAC),14,18,17,16,23,24;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC (TAUT (parse_term "p /\\ (p ==> q) ==> p /\\ q"))),14,18,17,16,47;
+      real_lt (real_of_num 1) p /\ measurable s /\ f IN lspace s p
+      ==> f absolutely_integrable_on s /\
+          real_le (vector_norm (integral s f) rpow p)
+          (real_mul (measure s rpow real_sub p (real_of_num 1))
+          (vector_norm
+          (integral s (\x. lift (vector_norm (f x) rpow p))))) [48]
+        by MIZ3_HOL_BRANCHES [""] 1 (STRIP_TAC),14,15;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),14,48;
+    (p = (real_of_num 1) \/ real_lt (real_of_num 1) p) /\
+    measurable s /\
+    f IN lspace s p
+    ==> f absolutely_integrable_on s /\
+    real_le (vector_norm (integral s f) rpow p)
+    (real_mul (measure s rpow real_sub p (real_of_num 1))
+    (vector_norm (integral s (\x. lift (vector_norm (f x) rpow p))))) [49]
+      by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "p = &1")),3,13;
+  qed
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [REAL_ARITH (parse_term "&1 <= p <=> p = &1 \\/ &1 < p")]),49;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 |miz}));;
 
 (* ========================================================================= *)
@@ -3933,291 +3626,163 @@ qed by REWRITE_TAC [lspace; IN_ELIM_THM], sufficient;
 let MEASURABLE_ON_CNJ = Miz3_inline.prove
  (`!(g:real^N->complex) s. g measurable_on s
      ==> (\x. cnj(g x)) measurable_on s`,
-  ("@binding:Multivariate/lpspaces.ml:819:4:MEASURABLE_ON_CNJ:0", {miz|!(g:real^N->real^2) s. (g measurable_on s ==> (\x. cnj (g x)) measurable_on s)
+  ("@binding:Multivariate/lpspaces.ml:819:4:MEASURABLE_ON_CNJ:0", {miz|(!(g :real^N->real^2).
+ !s. g measurable_on s ==> (\x. cnj (g x)) measurable_on s) [1]
 proof
   let g be real^N->real^2;
   let s be real^N->bool;
-  assume g measurable_on s [hyp];
-  (\x. if x IN s then cnj (g x) else vec 0) =
-  cnj o (\x. if x IN s then g x else vec 0) [first]
+  assume g measurable_on s [2];
+  !x.
+      (if x IN s then cnj (g x) else vec 0) =
+      cnj (if x IN s then g x else vec 0) [3]
   proof
-    forall x.
-        (if x IN s then cnj (g x) else vec 0) =
-        cnj (if x IN s then g x else vec 0) [sufficient3]
+    let x be real^N;
+    x IN s ==> cnj (g x) = cnj (if T then g x else vec 0) [4]
     proof
-      let x be real^N;
-      cases;
-      suppose x IN s [case_hyp];
-      qed by REWRITE_TAC, case_hyp;
-      suppose ~(x IN s) [case_hyp2];
-      qed by (ASM_REWRITE_TAC [] THEN REWRITE_TAC [COMPLEX_VEC_0; CNJ_CX]), hyp, case_hyp2;
-    end;
-  qed by REWRITE_TAC [FUN_EQ_THM; o_THM], sufficient3;
-  cnj o (\x. if x IN s then g x else vec 0) measurable_on (:real^N) [second]
-  proof
-    linear cnj [sufficient6] by REWRITE_TAC [LINEAR_CNJ];
-    cnj continuous_on (:real^2) [sufficient5] by MATCH_MP_TAC LINEAR_CONTINUOUS_ON, sufficient6;
-    (\x. if x IN s then g x else vec 0) measurable_on (:real^N) /\
-    cnj continuous_on (:real^2) [sufficient4] by ASM_REWRITE_TAC [MEASURABLE_ON_UNIV], hyp, sufficient5;
-  qed by MATCH_MP_TAC MEASURABLE_ON_COMPOSE_CONTINUOUS, sufficient4;
-  (\x. if x IN s then cnj (g x) else vec 0) measurable_on (:real^N) [sufficient2] by SUBGOAL_THEN
-    `(\x. if x IN s then cnj((g:real^N->complex) x) else vec 0) =
-      cnj o (\x. if x IN s then g x else vec 0)`
-    SUBST1_TAC, hyp, first, second;
+      assume x IN s [5];
+    qed
+      by MIZ3_HOL_CONTEXT [""; ""] (REWRITE_TAC [COMPLEX_VEC_0; CNJ_CX]),2,5;
+    ~(x IN s) ==> vec 0 = cnj (if F then g x else vec 0) [6]
+    proof
+      assume ~(x IN s) [7];
+    qed
+      by MIZ3_HOL_CONTEXT [""; ""] (REWRITE_TAC [COMPLEX_VEC_0; CNJ_CX]),2,7;
+  qed by MIZ3_HOL_BRANCHES [""] 2 (COND_CASES_TAC),2,4,6;
+  (\x. if x IN s then cnj (g x) else vec 0) =
+  cnj o (\x. if x IN s then g x else vec 0) [8]
+    by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [FUN_EQ_THM; o_THM]),2,3;
+  linear cnj [9] by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [LINEAR_CNJ]),2;
+  cnj continuous_on (:real^2) [10]
+    by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC LINEAR_CONTINUOUS_ON),2,9;
+  (\x. if x IN s then g x else vec 0) measurable_on (:real^N) /\
+  cnj continuous_on (:real^2) [11]
+    by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [MEASURABLE_ON_UNIV]),2,10;
+  cnj o (\x. if x IN s then g x else vec 0) measurable_on (:real^N) [12]
+    by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC MEASURABLE_ON_COMPOSE_CONTINUOUS),2,11;
+  (\x. if x IN s then cnj (g x) else vec 0) measurable_on (:real^N) [13] by MIZ3_HOL_BRANCHES [""] 2 (SUBGOAL_THEN
+  (parse_term
+     "(\\x. if x IN s then cnj((g:real^N->complex) x) else vec 0) =\n    cnj o (\\x. if x IN s then g x else vec 0)")
+  SUBST1_TAC),2,8,12;
   (\x. if x IN s then (\x. cnj (g x)) x else vec 0) measurable_on
-  (:real^N) [sufficient] by REWRITE_TAC [], sufficient2;
-qed by ONCE_REWRITE_TAC [GSYM MEASURABLE_ON_UNIV], sufficient;
+  (:real^N) [14]
+    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [])),2,13;
+qed
+  by MIZ3_HOL_BRANCHES [""] 1 (ONCE_REWRITE_TAC [GSYM MEASURABLE_ON_UNIV]),2,14;
 |miz}));;
 
 let L2_CNJ_PRODUCT_INTEGRABLE = Miz3_inline.prove
  (`!s (f:real^N->complex) (g:real^N->complex).
      f IN lspace s (&2) /\ g IN lspace s (&2)
      ==> (\x. f x * cnj(g x)) integrable_on s`,
-  ("@binding:Multivariate/lpspaces.ml:834:4:L2_CNJ_PRODUCT_INTEGRABLE:0", {miz|!(s:real^N->bool) (f:real^N->real^2) (g:real^N->real^2).
-    (f:real^N->real^2) IN
-    (lspace:(real^N->bool)->real->(real^N->real^2)->bool)
-    (s:real^N->bool)
-    ((real_of_num:num->real)2) /\
-    (g:real^N->real^2) IN
-    (lspace:(real^N->bool)->real->(real^N->real^2)->bool)
-    (s:real^N->bool)
-    ((real_of_num:num->real)2)
-    ==> (\(x:real^N).
-             (complex_mul:real^2->real^2->real^2)
-             ((f:real^N->real^2) (x:real^N))
-             ((cnj:real^2->real^2) ((g:real^N->real^2) (x:real^N)))) integrable_on
-        (s:real^N->bool) [1]
+  ("@binding:Multivariate/lpspaces.ml:834:4:L2_CNJ_PRODUCT_INTEGRABLE:0", {miz|!s (f :real^N->real^2) g.
+    (f :real^N->real^2) IN lspace s (real_of_num 2) /\
+    g IN lspace s (real_of_num 2)
+    ==> (\x. complex_mul ((f :real^N->real^2) x) (cnj (g x))) integrable_on
+        s [1]
 proof
-  !(f:real^N->real^2) (g:real^N->real^2) (s:real^N->bool).
-      (g:real^N->real^2) IN
-      (lspace:(real^N->bool)->real->(real^N->real^2)->bool)
-      (s:real^N->bool)
-      ((real_of_num:num->real)2)
-      ==> (f:real^N->real^2) IN
-          (lspace:(real^N->bool)->real->(real^N->real^2)->bool)
-          (s:real^N->bool)
-          ((real_of_num:num->real)2)
-      ==> (\(x:real^N).
-               (complex_mul:real^2->real^2->real^2)
-               ((f:real^N->real^2) (x:real^N))
-               ((cnj:real^2->real^2) ((g:real^N->real^2) (x:real^N)))) integrable_on
-          (s:real^N->bool) [2]
+  !f (g :real^N->real^2) s.
+      (g :real^N->real^2) IN lspace s (real_of_num 2)
+      ==> f IN lspace s (real_of_num 2)
+      ==> (\x. complex_mul (f x) (cnj ((g :real^N->real^2) x))) integrable_on
+          s [2]
   proof
     let f g be real^N->real^2;
     let s be real^N->bool;
-    assume (g:real^N->real^2) IN
-           (lspace:(real^N->bool)->real->(real^N->real^2)->bool)
-           (s:real^N->bool)
-           ((real_of_num:num->real)2) [3];
-    assume (f:real^N->real^2) IN
-           (lspace:(real^N->bool)->real->(real^N->real^2)->bool)
-           (s:real^N->bool)
-           ((real_of_num:num->real)2) [4];
-    (g:real^N->real^2) measurable_on (s:real^N->bool) /\
-    (\(x:real^N).
-    (lift:real->real^1)
-    ((vector_norm:real^2->real) ((g:real^N->real^2) (x:real^N)) rpow
-    (real_of_num:num->real)2)) integrable_on
-    (s:real^N->bool)
-    ==> (f:real^N->real^2) measurable_on (s:real^N->bool) /\
-    (\(x:real^N).
-    (lift:real->real^1)
-    ((vector_norm:real^2->real) ((f:real^N->real^2) (x:real^N)) rpow
-    (real_of_num:num->real)2)) integrable_on
-    (s:real^N->bool)
-    ==> (f:real^N->real^2) measurable_on (s:real^N->bool) [5]
+    assume g IN lspace s (real_of_num 2) [3];
+    assume f IN lspace s (real_of_num 2) [4];
+    g measurable_on s /\
+    (\x. lift (vector_norm (g x) rpow (real_of_num 2))) integrable_on s
+    ==> f measurable_on s /\
+    (\x. lift (vector_norm (f x) rpow (real_of_num 2))) integrable_on s
+    ==> f measurable_on s [5]
     proof
-      assume (g:real^N->real^2) measurable_on (s:real^N->bool) /\
-             (\(x:real^N).
-                  (lift:real->real^1)
-                  ((vector_norm:real^2->real)
-                   ((g:real^N->real^2) (x:real^N)) rpow
-                   (real_of_num:num->real)2)) integrable_on
-             (s:real^N->bool) [6];
-      assume (f:real^N->real^2) measurable_on (s:real^N->bool) /\
-             (\(x:real^N).
-                  (lift:real->real^1)
-                  ((vector_norm:real^2->real)
-                   ((f:real^N->real^2) (x:real^N)) rpow
-                   (real_of_num:num->real)2)) integrable_on
-             (s:real^N->bool) [7];
+      assume g measurable_on s /\
+             (\x. lift (vector_norm (g x) rpow (real_of_num 2))) integrable_on
+             s [6];
+      assume f measurable_on s /\
+             (\x. lift (vector_norm (f x) rpow (real_of_num 2))) integrable_on
+             s [7];
     qed by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC []),7,6;
-    (f:real^N->real^2) measurable_on (s:real^N->bool) [8]
+    f measurable_on s [8]
       by MIZ3_HOL_BRANCHES [""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [lspace; IN_ELIM_THM])),4,3,5;
-    (g:real^N->real^2) measurable_on (s:real^N->bool) /\
-    (\(x:real^N).
-    (lift:real->real^1)
-    ((vector_norm:real^2->real) ((g:real^N->real^2) (x:real^N)) rpow
-    (real_of_num:num->real)2)) integrable_on
-    (s:real^N->bool)
-    ==> (f:real^N->real^2) measurable_on (s:real^N->bool) /\
-    (\(x:real^N).
-    (lift:real->real^1)
-    ((vector_norm:real^2->real) ((f:real^N->real^2) (x:real^N)) rpow
-    (real_of_num:num->real)2)) integrable_on
-    (s:real^N->bool)
-    ==> (g:real^N->real^2) measurable_on (s:real^N->bool) [9]
+    g measurable_on s /\
+    (\x. lift (vector_norm (g x) rpow (real_of_num 2))) integrable_on s
+    ==> f measurable_on s /\
+    (\x. lift (vector_norm (f x) rpow (real_of_num 2))) integrable_on s
+    ==> g measurable_on s [9]
     proof
-      assume (g:real^N->real^2) measurable_on (s:real^N->bool) /\
-             (\(x:real^N).
-                  (lift:real->real^1)
-                  ((vector_norm:real^2->real)
-                   ((g:real^N->real^2) (x:real^N)) rpow
-                   (real_of_num:num->real)2)) integrable_on
-             (s:real^N->bool) [10];
-      assume (f:real^N->real^2) measurable_on (s:real^N->bool) /\
-             (\(x:real^N).
-                  (lift:real->real^1)
-                  ((vector_norm:real^2->real)
-                   ((f:real^N->real^2) (x:real^N)) rpow
-                   (real_of_num:num->real)2)) integrable_on
-             (s:real^N->bool) [11];
+      assume g measurable_on s /\
+             (\x. lift (vector_norm (g x) rpow (real_of_num 2))) integrable_on
+             s [10];
+      assume f measurable_on s /\
+             (\x. lift (vector_norm (f x) rpow (real_of_num 2))) integrable_on
+             s [11];
     qed by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC []),11,10;
-    (g:real^N->real^2) measurable_on (s:real^N->bool) [12]
+    g measurable_on s [12]
       by MIZ3_HOL_BRANCHES [""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [lspace; IN_ELIM_THM])),4,3,9;
-    (\(x:real^N). (cnj:real^2->real^2) ((g:real^N->real^2) (x:real^N))) measurable_on
-    (s:real^N->bool) [13]
+    (\x. cnj (g x)) measurable_on s [13]
       by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC MEASURABLE_ON_CNJ),4,3,12;
-    (f:real^N->real^2) measurable_on (s:real^N->bool) /\
-    (\(x:real^N). (cnj:real^2->real^2) ((g:real^N->real^2) (x:real^N))) measurable_on
-    (s:real^N->bool) [14]
+    f measurable_on s /\ (\x. cnj (g x)) measurable_on s [14]
       by MIZ3_HOL_BRANCHES [""; ""] 2 (CONJ_TAC),4,3,8,13;
-    (\(x:real^N).
-    (complex_mul:real^2->real^2->real^2) ((f:real^N->real^2) (x:real^N))
-    ((cnj:real^2->real^2) ((g:real^N->real^2) (x:real^N)))) measurable_on
-    (s:real^N->bool) [15]
+    (\x. complex_mul (f x) (cnj (g x))) measurable_on s [15]
       by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC MEASURABLE_ON_COMPLEX_MUL),4,3,14;
-    ((real_lt:real->real->bool) ((real_of_num:num->real)0)
-    ((real_of_num:num->real)2) /\
-    (real_lt:real->real->bool) ((real_of_num:num->real)0)
-    ((real_of_num:num->real)2) /\
-    (real_add:real->real->real)
-    ((real_inv:real->real) ((real_of_num:num->real)2))
-    ((real_inv:real->real) ((real_of_num:num->real)2)) =
-    (real_of_num:num->real)1 /\
-    (f:real^N->real^2) IN
-    (lspace:(real^N->bool)->real->(real^N->real^2)->bool) (s:real^N->bool)
-    ((real_of_num:num->real)2) /\
-    (g:real^N->real^2) IN
-    (lspace:(real^N->bool)->real->(real^N->real^2)->bool) (s:real^N->bool)
-    ((real_of_num:num->real)2)
-    ==> (\(x:real^N).
-    (lift:real->real^1)
-    ((real_mul:real->real->real)
-     ((vector_norm:real^2->real) ((f:real^N->real^2) (x:real^N)))
-    ((vector_norm:real^2->real) ((g:real^N->real^2) (x:real^N))))) integrable_on
-    (s:real^N->bool))
-    ==> (\(x:real^N).
-    (lift:real->real^1)
-    ((real_mul:real->real->real)
-    ((vector_norm:real^2->real) ((f:real^N->real^2) (x:real^N)))
-    ((vector_norm:real^2->real) ((g:real^N->real^2) (x:real^N))))) integrable_on
-    (s:real^N->bool) [16] by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC
+    (real_lt (real_of_num 0) (real_of_num 2) /\
+    real_lt (real_of_num 0) (real_of_num 2) /\
+    real_add (real_inv (real_of_num 2)) (real_inv (real_of_num 2)) =
+    (real_of_num 1) /\
+    f IN lspace s (real_of_num 2) /\
+    g IN lspace s (real_of_num 2)
+    ==> (\x. lift (real_mul (vector_norm (f x)) (vector_norm (g x)))) integrable_on
+    s)
+    ==> (\x. lift (real_mul (vector_norm (f x)) (vector_norm (g x)))) integrable_on
+    s [16] by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC
   [REAL_ARITH (parse_term "&0 < &2");
   REAL_ARITH (parse_term "inv(&2)+inv(&2)= &1")]),4,3;
-    (\(x:real^N).
-    (lift:real->real^1)
-    ((real_mul:real->real->real)
-    ((vector_norm:real^2->real) ((f:real^N->real^2) (x:real^N)))
-    ((vector_norm:real^2->real) ((g:real^N->real^2) (x:real^N))))) integrable_on
-    (s:real^N->bool) [17] by MIZ3_HOL_BRANCHES [""; ""] 1 (MP_TAC
+    (\x. lift (real_mul (vector_norm (f x)) (vector_norm (g x)))) integrable_on s [17] by MIZ3_HOL_BRANCHES [""; ""] 1 (MP_TAC
   (ISPECL
      [parse_term "s:real^N->bool";
      parse_term "&2";
      parse_term "&2";
      parse_term "f:real^N->complex";
      parse_term "g:real^N->complex"] LSPACE_INTEGRABLE_PRODUCT)),4,3,16;
-    !(x:real^N).
-    (x:real^N) IN (s:real^N->bool)
-    ==> (real_le:real->real->bool)
-    ((vector_norm:real^2->real)
-    ((\(x:real^N).
-        (complex_mul:real^2->real^2->real^2)
-        ((f:real^N->real^2) (x:real^N))
-        ((cnj:real^2->real^2) ((g:real^N->real^2) (x:real^N))))
-    (x:real^N)))
-    ((drop:real^1->real)
-    ((\(x:real^N).
-        (lift:real->real^1)
-        ((real_mul:real->real->real)
-         ((vector_norm:real^2->real) ((f:real^N->real^2) (x:real^N)))
-        ((vector_norm:real^2->real) ((g:real^N->real^2) (x:real^N)))))
-    (x:real^N))) [18]
+    !x.
+    x IN s
+    ==> real_le (vector_norm ((\x. complex_mul (f x) (cnj (g x))) x))
+    (drop
+    ((\x. lift (real_mul (vector_norm (f x)) (vector_norm (g x)))) x)) [18]
     proof
       let x be real^N;
-      (x:real^N) IN (s:real^N->bool)
-      ==> (real_le:real->real->bool)
-          ((vector_norm:real^2->real)
-          ((\(x:real^N).
-                (complex_mul:real^2->real^2->real^2)
-                ((f:real^N->real^2) (x:real^N))
-                ((cnj:real^2->real^2) ((g:real^N->real^2) (x:real^N))))
-          (x:real^N)))
-          ((drop:real^1->real)
-          ((\(x:real^N).
-                (lift:real->real^1)
-                ((real_mul:real->real->real)
-                 ((vector_norm:real^2->real)
-                 ((f:real^N->real^2) (x:real^N)))
-                ((vector_norm:real^2->real)
-                ((g:real^N->real^2) (x:real^N)))))
-          (x:real^N))) [19]
+      x IN s
+      ==> real_le (vector_norm ((\x. complex_mul (f x) (cnj (g x))) x))
+          (drop
+          ((\x.
+                lift (real_mul (vector_norm (f x)) (vector_norm (g x))))
+          x)) [19]
       proof
-        assume (x:real^N) IN (s:real^N->bool) [20];
+        assume x IN s [20];
       qed
         by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""; ""; ""] (REWRITE_TAC [LIFT_DROP; COMPLEX_NORM_MUL; COMPLEX_NORM_CNJ; REAL_LE_REFL])),4,3,20;
     qed
       by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_TAC)),4,3,19;
-    (\(x:real^N).
-    (complex_mul:real^2->real^2->real^2) ((f:real^N->real^2) (x:real^N))
-    ((cnj:real^2->real^2) ((g:real^N->real^2) (x:real^N)))) measurable_on
-    (s:real^N->bool) /\
-    (\(x:real^N).
-    (lift:real->real^1)
-    ((real_mul:real->real->real)
-    ((vector_norm:real^2->real) ((f:real^N->real^2) (x:real^N)))
-    ((vector_norm:real^2->real) ((g:real^N->real^2) (x:real^N))))) integrable_on
-    (s:real^N->bool) /\
-    (!(x:real^N).
-    (x:real^N) IN (s:real^N->bool)
-    ==> (real_le:real->real->bool)
-    ((vector_norm:real^2->real)
-    ((\(x:real^N).
-         (complex_mul:real^2->real^2->real^2)
-         ((f:real^N->real^2) (x:real^N))
-         ((cnj:real^2->real^2) ((g:real^N->real^2) (x:real^N))))
-    (x:real^N)))
-    ((drop:real^1->real)
-    ((\(x:real^N).
-         (lift:real->real^1)
-         ((real_mul:real->real->real)
-          ((vector_norm:real^2->real) ((f:real^N->real^2) (x:real^N)))
-         ((vector_norm:real^2->real) ((g:real^N->real^2) (x:real^N)))))
-    (x:real^N)))) [21]
+    (\x. complex_mul (f x) (cnj (g x))) measurable_on s /\
+    (\x. lift (real_mul (vector_norm (f x)) (vector_norm (g x)))) integrable_on s /\
+    (!x.
+    x IN s
+    ==> real_le (vector_norm ((\x. complex_mul (f x) (cnj (g x))) x))
+    (drop
+    ((\x. lift (real_mul (vector_norm (f x)) (vector_norm (g x)))) x))) [21]
       by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""] 3 (REPEAT CONJ_TAC)),4,3,15,17,18;
-    ?(g':real^N->real^1).
-    (\(x:real^N).
-    (complex_mul:real^2->real^2->real^2) ((f:real^N->real^2) (x:real^N))
-    ((cnj:real^2->real^2) ((g:real^N->real^2) (x:real^N)))) measurable_on
-    (s:real^N->bool) /\
-    (g':real^N->real^1) integrable_on (s:real^N->bool) /\
-    (!(x:real^N).
-    (x:real^N) IN (s:real^N->bool)
-    ==> (real_le:real->real->bool)
-       ((vector_norm:real^2->real)
-       ((\(x:real^N).
-             (complex_mul:real^2->real^2->real^2)
-             ((f:real^N->real^2) (x:real^N))
-             ((cnj:real^2->real^2) ((g:real^N->real^2) (x:real^N))))
-       (x:real^N)))
-       ((drop:real^1->real) ((g':real^N->real^1) (x:real^N)))) [22]
+    ?g'.
+    (\x. complex_mul (f x) (cnj (g x))) measurable_on s /\
+    g' integrable_on s /\
+    (!x.
+    x IN s
+    ==> real_le (vector_norm ((\x. complex_mul (f x) (cnj (g x))) x))
+       (drop (g' x))) [22]
       by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""] 1 (EXISTS_TAC
   (parse_term
      "\\x:real^N. lift(norm((f:real^N->complex) x) * norm((g:real^N->complex) x))"))),4,3,21;
-    (\(x:real^N).
-    (complex_mul:real^2->real^2->real^2) ((f:real^N->real^2) (x:real^N))
-    ((cnj:real^2->real^2) ((g:real^N->real^2) (x:real^N)))) absolutely_integrable_on
-    (s:real^N->bool) [23]
+    (\x. complex_mul (f x) (cnj (g x))) absolutely_integrable_on s [23]
       by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC MEASURABLE_BOUNDED_BY_INTEGRABLE_IMP_ABSOLUTELY_INTEGRABLE),4,3,22;
   qed
     by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC ABSOLUTELY_INTEGRABLE_IMP_INTEGRABLE),4,3,23;
@@ -4227,81 +3792,48 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
 let LSPACE_CNJ = Miz3_inline.prove
  (`!(f:real^N->complex) s. f IN lspace s (&2)
      ==> (\x. cnj(f x)) IN lspace s (&2)`,
-  ("@binding:Multivariate/lpspaces.ml:854:4:LSPACE_CNJ:0", {miz|!(f:real^N->real^2) (s:real^N->bool).
-    (f:real^N->real^2) IN
-    (lspace:(real^N->bool)->real->(real^N->real^2)->bool)
-    (s:real^N->bool)
-    ((real_of_num:num->real)2)
-    ==> (\(x:real^N).
-             (cnj:real^2->real^2) ((f:real^N->real^2) (x:real^N))) IN
-        (lspace:(real^N->bool)->real->(real^N->real^2)->bool)
-        (s:real^N->bool)
-        ((real_of_num:num->real)2) [1]
+  ("@binding:Multivariate/lpspaces.ml:854:4:LSPACE_CNJ:0", {miz|(!(f :real^N->real^2).
+ !s.
+     f IN lspace s (real_of_num 2)
+     ==> (\x. cnj (f x)) IN lspace s (real_of_num 2)) [1]
 proof
-  !(f:real^N->real^2) (s:real^N->bool).
-      (\(x:real^N).
-           (lift:real->real^1)
-           ((vector_norm:real^2->real) ((f:real^N->real^2) (x:real^N)) rpow
-            (real_of_num:num->real)2)) integrable_on
-      (s:real^N->bool)
-      ==> (f:real^N->real^2) measurable_on (s:real^N->bool)
-      ==> (\(x:real^N).
-               (cnj:real^2->real^2) ((f:real^N->real^2) (x:real^N))) measurable_on
-          (s:real^N->bool) [2]
+  (!(f :real^N->real^2).
+   !s.
+       (\x. lift (vector_norm (f x) rpow (real_of_num 2))) integrable_on
+       s
+       ==> f measurable_on s
+       ==> (\x. cnj (f x)) measurable_on s) [2]
   proof
     let f be real^N->real^2;
     let s be real^N->bool;
-    assume (\(x:real^N).
-                (lift:real->real^1)
-                ((vector_norm:real^2->real)
-                 ((f:real^N->real^2) (x:real^N)) rpow
-                 (real_of_num:num->real)2)) integrable_on
-           (s:real^N->bool) [3];
-    assume (f:real^N->real^2) measurable_on (s:real^N->bool) [4];
+    assume (\x. lift (vector_norm (f x) rpow (real_of_num 2))) integrable_on
+           s [3];
+    assume f measurable_on s [4];
   qed
     by MIZ3_HOL_CONTEXT [""; ""] (ASM_SIMP_TAC [MEASURABLE_ON_CNJ; COMPLEX_NORM_CNJ]),4,3;
-  !(f:real^N->real^2) (s:real^N->bool).
-      (\(x:real^N).
-           (lift:real->real^1)
-           ((vector_norm:real^2->real) ((f:real^N->real^2) (x:real^N)) rpow
-            (real_of_num:num->real)2)) integrable_on
-      (s:real^N->bool)
-      ==> (f:real^N->real^2) measurable_on (s:real^N->bool)
-      ==> (\(x:real^N).
-               (lift:real->real^1)
-               ((vector_norm:real^2->real)
-                ((cnj:real^2->real^2) ((f:real^N->real^2) (x:real^N))) rpow
-                (real_of_num:num->real)2)) integrable_on
-          (s:real^N->bool) [5]
+  (!(f :real^N->real^2).
+   !s.
+       (\x. lift (vector_norm (f x) rpow (real_of_num 2))) integrable_on
+       s
+       ==> f measurable_on s
+       ==> (\x. lift (vector_norm (cnj (f x)) rpow (real_of_num 2))) integrable_on
+           s) [5]
   proof
     let f be real^N->real^2;
     let s be real^N->bool;
-    assume (\(x:real^N).
-                (lift:real->real^1)
-                ((vector_norm:real^2->real)
-                 ((f:real^N->real^2) (x:real^N)) rpow
-                 (real_of_num:num->real)2)) integrable_on
-           (s:real^N->bool) [6];
-    assume (f:real^N->real^2) measurable_on (s:real^N->bool) [7];
+    assume (\x. lift (vector_norm (f x) rpow (real_of_num 2))) integrable_on
+           s [6];
+    assume f measurable_on s [7];
   qed
     by MIZ3_HOL_CONTEXT [""; ""] (ASM_SIMP_TAC [MEASURABLE_ON_CNJ; COMPLEX_NORM_CNJ]),7,6;
-  !(f:real^N->real^2) (s:real^N->bool).
-      (f:real^N->real^2) measurable_on (s:real^N->bool) /\
-      (\(x:real^N).
-           (lift:real->real^1)
-           ((vector_norm:real^2->real) ((f:real^N->real^2) (x:real^N)) rpow
-            (real_of_num:num->real)2)) integrable_on
-      (s:real^N->bool)
-      ==> (\(x:real^N).
-               (cnj:real^2->real^2) ((f:real^N->real^2) (x:real^N))) measurable_on
-          (s:real^N->bool) /\
-          (\(x:real^N).
-               (lift:real->real^1)
-               ((vector_norm:real^2->real)
-                ((cnj:real^2->real^2) ((f:real^N->real^2) (x:real^N))) rpow
-                (real_of_num:num->real)2)) integrable_on
-          (s:real^N->bool) [8]
-    by MIZ3_HOL_BRANCHES [] 2 (REPEAT STRIP_TAC),2,5;
+  (!(f :real^N->real^2).
+   !s.
+       f measurable_on s /\
+       (\x. lift (vector_norm (f x) rpow (real_of_num 2))) integrable_on
+       s
+       ==> (\x. cnj (f x)) measurable_on s /\
+           (\x. lift (vector_norm (cnj (f x)) rpow (real_of_num 2))) integrable_on
+           s) [8] by MIZ3_HOL_BRANCHES [] 2 (REPEAT STRIP_TAC),2,5;
 qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [lspace; IN_ELIM_THM]),8;
 |miz}));;
 
@@ -9251,44 +8783,42 @@ let LSPACE_DOMINATED_CONVERGENCE = Miz3_inline.prove
         (!x. x IN s DIFF k ==> ((\n. f n x) --> g(x)) sequentially)
         ==> g IN lspace s p /\
             ((\n. lnorm s p (\x. f n x - g x)) ---> &0) sequentially`,
-  ("@binding:Multivariate/lpspaces.ml:1348:4:LSPACE_DOMINATED_CONVERGENCE:0", {miz|!(f :num->real^M->real^N) g (h :real^M->real^N) s p k.
-    real_lt (real_of_num 0) p /\
-    (!n. (f :num->real^M->real^N) n IN lspace s p) /\
-    (h :real^M->real^N) IN lspace s p /\
-    (!n x.
-         x IN s
-         ==> real_le (vector_norm ((f :num->real^M->real^N) n x))
-             (vector_norm ((h :real^M->real^N) x))) /\
-    negligible k /\
-    (!x.
-         x IN s DIFF k
-         ==> ((\n. (f :num->real^M->real^N) n x) --> g x) sequentially)
-    ==> g IN lspace s p /\
-        ((\n.
-              lnorm s p
-              (\x. vector_sub ((f :num->real^M->real^N) n x) (g x))) --->
-         (real_of_num 0))
-        sequentially [1]
+  ("@binding:Multivariate/lpspaces.ml:1348:4:LSPACE_DOMINATED_CONVERGENCE:0", {miz|(!(f :num->real^M->real^N).
+ !g (h :real^M->real^N) s p k.
+     real_lt (real_of_num 0) p /\
+     (!n. f n IN lspace s p) /\
+     (h :real^M->real^N) IN lspace s p /\
+     (!n x.
+          x IN s
+          ==> real_le (vector_norm (f n x))
+              (vector_norm ((h :real^M->real^N) x))) /\
+     negligible k /\
+     (!x. x IN s DIFF k ==> ((\n. f n x) --> g x) sequentially)
+     ==> g IN lspace s p /\
+         ((\n. lnorm s p (\x. vector_sub (f n x) (g x))) --->
+          (real_of_num 0))
+         sequentially) [1]
 proof
-  !(h :real^M->real^N) g k s p (f :num->real^M->real^N).
-      real_lt (real_of_num 0) p /\
-      (!n. (f :num->real^M->real^N) n IN lspace s p) /\
-      (h :real^M->real^N) IN lspace s p /\
-      (!n x.
-           x IN s
-           ==> real_le (vector_norm ((f :num->real^M->real^N) n x))
-               (vector_norm ((h :real^M->real^N) x))) /\
-      negligible k /\
-      (!x.
-           x IN s DIFF k
-           ==> ((\n. (f :num->real^M->real^N) n x) --> g x)
-               sequentially)
-      ==> g IN lspace s p /\
-          ((\n.
-                lnorm s p
-                (\x. vector_sub ((f :num->real^M->real^N) n x) (g x))) --->
-           (real_of_num 0))
-          sequentially [2]
+  (!(h :real^M->real^N).
+   !g k s p (f :num->real^M->real^N).
+       real_lt (real_of_num 0) p /\
+       (!n. (f :num->real^M->real^N) n IN lspace s p) /\
+       h IN lspace s p /\
+       (!n x.
+            x IN s
+            ==> real_le (vector_norm ((f :num->real^M->real^N) n x))
+                (vector_norm (h x))) /\
+       negligible k /\
+       (!x.
+            x IN s DIFF k
+            ==> ((\n. (f :num->real^M->real^N) n x) --> g x)
+                sequentially)
+       ==> g IN lspace s p /\
+           ((\n.
+                 lnorm s p
+                 (\x. vector_sub ((f :num->real^M->real^N) n x) (g x))) --->
+            (real_of_num 0))
+           sequentially) [2]
   proof
     let h g be real^M->real^N;
     let k s be real^M->bool;
@@ -9317,13 +8847,17 @@ proof
           s DIFF k [10]
       proof
         let k be num;
-        s DIFF (s DIFF (k :real^M->bool)) UNION s DIFF (k :real^M->bool) DIFF s SUBSET (k :real^M->bool) [11]
+        s DIFF (s DIFF (k :real^M->bool)) UNION
+        s DIFF (k :real^M->bool) DIFF s SUBSET
+        (k :real^M->bool) [11]
           by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (SET_TAC []),9,8,7,6,4;
-        negligible (s DIFF (s DIFF (k :real^M->bool)) UNION s DIFF (k :real^M->bool) DIFF s) [12]
+        negligible
+        (s DIFF (s DIFF (k :real^M->bool)) UNION
+         s DIFF (k :real^M->bool) DIFF s) [12]
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
   ((o) MATCH_MP_TAC (MATCH_MP (REWRITE_RULE [IMP_CONJ] NEGLIGIBLE_SUBSET)))),9,8,7,6,5,4,11;
-        (\x. lift (vector_norm (f k x) rpow p)) integrable_on s
-        ==> (\x. lift (vector_norm (f k x) rpow p)) integrable_on
+        (\x. lift (vector_norm (f (k :num) x) rpow p)) integrable_on s
+        ==> (\x. lift (vector_norm (f (k :num) x) rpow p)) integrable_on
             s DIFF (k :real^M->bool) [13]
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC INTEGRABLE_SPIKE_SET),9,8,7,6,5,4,12;
       qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM
@@ -9347,42 +8881,27 @@ proof
       proof
         let k be num;
         let x be real^M;
-        ~((x:real^M) IN (k:real^M->bool))
-        ==> (x:real^M) IN (s:real^M->bool)
-        ==> (real_le:real->real->bool)
-            ((vector_norm:real^1->real)
-            ((lift:real->real^1)
-            ((vector_norm:real^N->real)
-             ((f:num->real^M->real^N) (k:num) (x:real^M)) rpow
-             (p:real))))
-            ((drop:real^1->real)
-            ((lift:real->real^1)
-            ((vector_norm:real^N->real) ((h:real^M->real^N) (x:real^M)) rpow
-             (p:real)))) [19]
+        ~(x IN (k :real^M->bool))
+        ==> x IN s
+        ==> real_le
+            (vector_norm (lift (vector_norm (f (k :num) x) rpow p)))
+            (drop (lift (vector_norm (h x) rpow p))) [19]
         proof
           assume ~(x IN (k :real^M->bool)) [20];
           assume x IN s [21];
-          real_le (real_of_num 0) (vector_norm (f k x)) /\
-          real_le (vector_norm (f k x)) (vector_norm (h x)) /\
+          real_le (real_of_num 0) (vector_norm (f (k :num) x)) /\
+          real_le (vector_norm (f (k :num) x)) (vector_norm (h x)) /\
           real_le (real_of_num 0) p [22]
             by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [NORM_POS_LE; REAL_LT_IMP_LE]),9,8,7,6,5,4,21,20;
-          real_le (vector_norm (f k x) rpow p)
+          real_le (vector_norm (f (k :num) x) rpow p)
           (vector_norm (h x) rpow p) [23]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC RPOW_LE2),9,8,7,6,5,4,21,20,22;
         qed
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [NORM_LIFT; REAL_ABS_RPOW; REAL_ABS_NORM; LIFT_DROP]),9,8,7,6,5,4,21,20,23;
-        (x:real^M) IN (s:real^M->bool) /\
-        ~((x:real^M) IN (k:real^M->bool))
-        ==> (real_le:real->real->bool)
-            ((vector_norm:real^1->real)
-            ((lift:real->real^1)
-            ((vector_norm:real^N->real)
-             ((f:num->real^M->real^N) (k:num) (x:real^M)) rpow
-             (p:real))))
-            ((drop:real^1->real)
-            ((lift:real->real^1)
-            ((vector_norm:real^N->real) ((h:real^M->real^N) (x:real^M)) rpow
-             (p:real)))) [24]
+        x IN s /\ ~(x IN (k :real^M->bool))
+        ==> real_le
+            (vector_norm (lift (vector_norm (f (k :num) x) rpow p)))
+            (drop (lift (vector_norm (h x) rpow p))) [24]
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),9,8,7,6,5,4,19;
       qed
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_DIFF]),9,8,7,6,5,4,24;
@@ -9678,30 +9197,36 @@ proof
                 s DIFF k [78]
             proof
               let k be num;
-              (\x. vector_sub (f k x) (g x)) IN lspace s p [79]
+              (\x. vector_sub (f (k :num) x) (g x)) IN lspace s p [79]
                 by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [LSPACE_SUB; REAL_LT_IMP_LE; ETA_AX]),9,8,7,6,5,4,42,41,62,77;
               (\x.
-                   lift (vector_norm (vector_sub (f k x) (g x)) rpow p)) integrable_on
-              s
-              ==> (\x.
-                       lift
-                       (vector_norm (vector_sub (f k x) (g x)) rpow p)) integrable_on
-                  s DIFF (k :real^M->bool) [80]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC INTEGRABLE_SPIKE_SET),9,8,7,6,5,4,42,41,62,77,15;
-              (\x.
                    lift
-                   (vector_norm ((\x. vector_sub (f k x) (g x)) x) rpow
+                   (vector_norm (vector_sub (f (k :num) x) (g x)) rpow
                     p)) integrable_on
               s
               ==> (\x.
                        lift
-                       (vector_norm (vector_sub (f k x) (g x)) rpow p)) integrable_on
-                  s DIFF (k :real^M->bool) [81]
-                by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [])),9,8,7,6,5,4,42,41,62,77,80;
-              (\x. vector_sub (f k x) (g x)) IN lspace s p
+                       (vector_norm (vector_sub (f (k :num) x) (g x)) rpow
+                        p)) integrable_on
+                  s DIFF (k :real^M->bool) [80]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC INTEGRABLE_SPIKE_SET),9,8,7,6,5,4,42,41,62,77,15;
+              (\x.
+                   lift
+                   (vector_norm
+                    ((\x. vector_sub (f (k :num) x) (g x)) x) rpow
+                    p)) integrable_on
+              s
               ==> (\x.
                        lift
-                       (vector_norm (vector_sub (f k x) (g x)) rpow p)) integrable_on
+                       (vector_norm (vector_sub (f (k :num) x) (g x)) rpow
+                        p)) integrable_on
+                  s DIFF (k :real^M->bool) [81]
+                by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [])),9,8,7,6,5,4,42,41,62,77,80;
+              (\x. vector_sub (f (k :num) x) (g x)) IN lspace s p
+              ==> (\x.
+                       lift
+                       (vector_norm (vector_sub (f (k :num) x) (g x)) rpow
+                        p)) integrable_on
                   s DIFF (k :real^M->bool) [82]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (MATCH_MP LSPACE_IMP_INTEGRABLE))),9,8,7,6,5,4,42,41,62,77,81;
             qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
@@ -9726,61 +9251,48 @@ proof
             proof
               let k be num;
               let x be real^M;
-              ~((x:real^M) IN (k:real^M->bool))
-              ==> (x:real^M) IN (s:real^M->bool)
-              ==> (real_le:real->real->bool)
-                  ((vector_norm:real^1->real)
-                  ((lift:real->real^1)
-                  ((vector_norm:real^N->real)
-                   ((vector_sub:real^N->real^N->real^N)
-                    ((f:num->real^M->real^N) (k:num) (x:real^M))
-                   ((g:real^M->real^N) (x:real^M))) rpow
-                   (p:real))))
-                  ((drop:real^1->real)
-                  ((lift:real->real^1)
-                  ((vector_norm:real^N->real)
-                   (((real_of_num:num->real) 2) %
-                    (h:real^M->real^N) (x:real^M)) rpow
-                   (p:real)))) [86]
+              ~(x IN (k :real^M->bool))
+              ==> x IN s
+              ==> real_le
+                  (vector_norm
+                  (lift
+                  (vector_norm (vector_sub (f (k :num) x) (g x)) rpow
+                   p)))
+                  (drop
+                  (lift (vector_norm ((real_of_num 2) % h x) rpow p))) [86]
               proof
                 assume ~(x IN (k :real^M->bool)) [87];
                 assume x IN s [88];
-                real_le (vector_norm (f k x)) (vector_norm (h x)) /\
+                real_le (vector_norm (f (k :num) x))
+                (vector_norm (h x)) /\
                 real_le (vector_norm (g x)) (vector_norm (h x)) [89]
                   by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [IN_DIFF]),9,8,7,6,5,4,42,41,62,77,88,87;
-                real_le (vector_norm (vector_sub (f k x) (g x)))
+                real_le (vector_norm (vector_sub (f (k :num) x) (g x)))
                 (vector_norm ((real_of_num 2) % h x)) [90]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
   (NORM_ARITH
      (parse_term
         "norm(x:real^N) <= norm(z) /\\ norm(y) <= norm z\n         ==> norm(x - y) <= norm(&2 % z:real^N)"))),9,8,7,6,5,4,42,41,62,77,88,87,89;
                 real_le (real_of_num 0)
-                (vector_norm (vector_sub (f k x) (g x))) /\
-                real_le (vector_norm (vector_sub (f k x) (g x)))
+                (vector_norm (vector_sub (f (k :num) x) (g x))) /\
+                real_le (vector_norm (vector_sub (f (k :num) x) (g x)))
                 (vector_norm ((real_of_num 2) % h x)) /\
                 real_le (real_of_num 0) p [91]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [NORM_POS_LE; REAL_LT_IMP_LE]),9,8,7,6,5,4,42,41,62,77,88,87,90;
-                real_le (vector_norm (vector_sub (f k x) (g x)) rpow p)
+                real_le
+                (vector_norm (vector_sub (f (k :num) x) (g x)) rpow p)
                 (vector_norm ((real_of_num 2) % h x) rpow p) [92]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC RPOW_LE2),9,8,7,6,5,4,42,41,62,77,88,87,91;
               qed
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [NORM_LIFT; REAL_ABS_RPOW; REAL_ABS_NORM; LIFT_DROP]),9,8,7,6,5,4,42,41,62,77,88,87,92;
-              (x:real^M) IN (s:real^M->bool) /\
-              ~((x:real^M) IN (k:real^M->bool))
-              ==> (real_le:real->real->bool)
-                  ((vector_norm:real^1->real)
-                  ((lift:real->real^1)
-                  ((vector_norm:real^N->real)
-                   ((vector_sub:real^N->real^N->real^N)
-                    ((f:num->real^M->real^N) (k:num) (x:real^M))
-                   ((g:real^M->real^N) (x:real^M))) rpow
-                   (p:real))))
-                  ((drop:real^1->real)
-                  ((lift:real->real^1)
-                  ((vector_norm:real^N->real)
-                   (((real_of_num:num->real) 2) %
-                    (h:real^M->real^N) (x:real^M)) rpow
-                   (p:real)))) [93]
+              x IN s /\ ~(x IN (k :real^M->bool))
+              ==> real_le
+                  (vector_norm
+                  (lift
+                  (vector_norm (vector_sub (f (k :num) x) (g x)) rpow
+                   p)))
+                  (drop
+                  (lift (vector_norm ((real_of_num 2) % h x) rpow p))) [93]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),9,8,7,6,5,4,42,41,62,77,86;
             qed
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_DIFF]),9,8,7,6,5,4,42,41,62,77,93;
@@ -9999,116 +9511,76 @@ proof
                 k' [116]
             proof
               let k be num;
-              (integral:(real^M->bool)->(real^M->real^1)->real^1)
-              ((s:real^M->bool) DIFF (k:real^M->bool))
-              (\(x:real^M).
-                   (lift:real->real^1)
-                   ((vector_norm:real^N->real)
-                    ((vector_sub:real^N->real^N->real^N)
-                     ((f:num->real^M->real^N) (k:num) (x:real^M))
-                    ((g:real^M->real^N) (x:real^M))) rpow
-                    (p:real))) =
-              (integral:(real^M->bool)->(real^M->real^1)->real^1)
-              (s:real^M->bool)
-              (\(x:real^M).
-                   (lift:real->real^1)
-                   ((vector_norm:real^N->real)
-                    ((vector_sub:real^N->real^N->real^N)
-                     ((f:num->real^M->real^N) (k:num) (x:real^M))
-                    ((g:real^M->real^N) (x:real^M))) rpow
-                    (p:real))) [117]
+              integral (s DIFF (k :real^M->bool))
+              (\x.
+                   lift
+                   (vector_norm (vector_sub (f (k :num) x) (g x)) rpow
+                    p)) =
+              integral s
+              (\x.
+                   lift
+                   (vector_norm (vector_sub (f (k :num) x) (g x)) rpow
+                    p)) [117]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC INTEGRAL_SPIKE_SET),9,8,7,6,5,4,42,41,62,77,57;
-              (drop:real^1->real)
-              ((integral:(real^M->bool)->(real^M->real^1)->real^1)
-               ((s:real^M->bool) DIFF (k:real^M->bool))
-              (\(x:real^M).
-                   (lift:real->real^1)
-                   ((vector_norm:real^N->real)
-                    ((vector_sub:real^N->real^N->real^N)
-                     ((f:num->real^M->real^N) (k:num) (x:real^M))
-                    ((g:real^M->real^N) (x:real^M))) rpow
-                    (p:real)))) =
-              (drop:real^1->real)
-              ((integral:(real^M->bool)->(real^M->real^1)->real^1)
-               (s:real^M->bool)
-              (\(x:real^M).
-                   (lift:real->real^1)
-                   ((vector_norm:real^N->real)
-                    ((vector_sub:real^N->real^N->real^N)
-                     ((f:num->real^M->real^N) (k:num) (x:real^M))
-                    ((g:real^M->real^N) (x:real^M))) rpow
-                    (p:real)))) [118]
+              drop
+              (integral (s DIFF (k :real^M->bool))
+              (\x.
+                   lift
+                   (vector_norm (vector_sub (f (k :num) x) (g x)) rpow
+                    p))) =
+              drop
+              (integral s
+              (\x.
+                   lift
+                   (vector_norm (vector_sub (f (k :num) x) (g x)) rpow
+                    p))) [118]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (AP_TERM_TAC),9,8,7,6,5,4,42,41,62,77,117;
-              ((rpow):real->real->real)
-              ((drop:real^1->real)
-              ((integral:(real^M->bool)->(real^M->real^1)->real^1)
-               ((s:real^M->bool) DIFF (k:real^M->bool))
-              (\(x:real^M).
-                   (lift:real->real^1)
-                   ((vector_norm:real^N->real)
-                    ((vector_sub:real^N->real^N->real^N)
-                     ((f:num->real^M->real^N) (k:num) (x:real^M))
-                    ((g:real^M->real^N) (x:real^M))) rpow
-                    (p:real))))) =
-              ((rpow):real->real->real)
-              ((drop:real^1->real)
-              ((integral:(real^M->bool)->(real^M->real^1)->real^1)
-               (s:real^M->bool)
-              (\(x:real^M).
-                   (lift:real->real^1)
-                   ((vector_norm:real^N->real)
-                    ((vector_sub:real^N->real^N->real^N)
-                     ((f:num->real^M->real^N) (k:num) (x:real^M))
-                    ((g:real^M->real^N) (x:real^M))) rpow
-                    (p:real))))) [119]
+              (rpow)
+              (drop
+              (integral (s DIFF (k :real^M->bool))
+              (\x.
+                   lift
+                   (vector_norm (vector_sub (f (k :num) x) (g x)) rpow
+                    p)))) =
+              (rpow)
+              (drop
+              (integral s
+              (\x.
+                   lift
+                   (vector_norm (vector_sub (f (k :num) x) (g x)) rpow
+                    p)))) [119]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (AP_TERM_TAC),9,8,7,6,5,4,42,41,62,77,118;
-              (drop:real^1->real)
-              ((integral:(real^M->bool)->(real^M->real^1)->real^1)
-               ((s:real^M->bool) DIFF (k:real^M->bool))
-              (\(x:real^M).
-                   (lift:real->real^1)
-                   ((vector_norm:real^N->real)
-                    ((vector_sub:real^N->real^N->real^N)
-                     ((f:num->real^M->real^N) (k:num) (x:real^M))
-                    ((g:real^M->real^N) (x:real^M))) rpow
-                    (p:real)))) rpow
-              (real_inv:real->real) (p:real) =
-              (drop:real^1->real)
-              ((integral:(real^M->bool)->(real^M->real^1)->real^1)
-               (s:real^M->bool)
-              (\(x:real^M).
-                   (lift:real->real^1)
-                   ((vector_norm:real^N->real)
-                    ((vector_sub:real^N->real^N->real^N)
-                     ((f:num->real^M->real^N) (k:num) (x:real^M))
-                    ((g:real^M->real^N) (x:real^M))) rpow
-                    (p:real)))) rpow
-              (real_inv:real->real) (p:real) [120]
+              drop
+              (integral (s DIFF (k :real^M->bool))
+              (\x.
+                   lift
+                   (vector_norm (vector_sub (f (k :num) x) (g x)) rpow
+                    p))) rpow
+              real_inv p =
+              drop
+              (integral s
+              (\x.
+                   lift
+                   (vector_norm (vector_sub (f (k :num) x) (g x)) rpow
+                    p))) rpow
+              real_inv p [120]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (AP_THM_TAC),9,8,7,6,5,4,42,41,62,77,119;
-              (lift:real->real^1)
-              ((drop:real^1->real)
-               ((integral:(real^M->bool)->(real^M->real^1)->real^1)
-                ((s:real^M->bool) DIFF (k:real^M->bool))
-               (\(x:real^M).
-                    (lift:real->real^1)
-                    ((vector_norm:real^N->real)
-                     ((vector_sub:real^N->real^N->real^N)
-                      ((f:num->real^M->real^N) (k:num) (x:real^M))
-                     ((g:real^M->real^N) (x:real^M))) rpow
-                     (p:real)))) rpow
-               (real_inv:real->real) (p:real)) =
-              (lift:real->real^1)
-              ((drop:real^1->real)
-               ((integral:(real^M->bool)->(real^M->real^1)->real^1)
-                (s:real^M->bool)
-               (\(x:real^M).
-                    (lift:real->real^1)
-                    ((vector_norm:real^N->real)
-                     ((vector_sub:real^N->real^N->real^N)
-                      ((f:num->real^M->real^N) (k:num) (x:real^M))
-                     ((g:real^M->real^N) (x:real^M))) rpow
-                     (p:real)))) rpow
-               (real_inv:real->real) (p:real)) [121]
+              lift
+              (drop
+               (integral (s DIFF (k :real^M->bool))
+               (\x.
+                    lift
+                    (vector_norm (vector_sub (f (k :num) x) (g x)) rpow
+                     p))) rpow
+               real_inv p) =
+              lift
+              (drop
+               (integral s
+               (\x.
+                    lift
+                    (vector_norm (vector_sub (f (k :num) x) (g x)) rpow
+                     p))) rpow
+               real_inv p) [121]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (AP_TERM_TAC),9,8,7,6,5,4,42,41,62,77,120;
             qed
               by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [VECTOR_SUB_EQ])),9,8,7,6,5,4,42,41,62,77,121;

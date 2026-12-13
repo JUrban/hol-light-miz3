@@ -308,10 +308,10 @@ Multivariate/derivatives.ml	201	19	18	1066	848	553670
 Multivariate/determinants.ml	321	22	21	612	639	181106
 Multivariate/flyspeck.ml	293	27	26	1338	913	336039
 Multivariate/gamma.ml	100	15	15	1779	1698	380654
-Multivariate/geom.ml	104	11	11	214	463	220357
+Multivariate/geom.ml	104	13	13	252	432	220357
 Multivariate/homology.ml	329	28	28	3614	1685	1188665
 Multivariate/integration.ml	892	142	127	9307	1680	1467470
-Multivariate/lpspaces.ml	59	8	8	454	1627	212690
+Multivariate/lpspaces.ml	59	11	11	501	1626	212690
 Multivariate/measure.ml	767	118	117	12657	2484	944540
 Multivariate/metric.ml	2464	232	223	12513	1031	2117213
 Multivariate/misc.ml	180	18	16	819	431	214024

@@ -525,176 +525,353 @@ let CONTINUOUS_WITHIN_CX_VECTOR_ANGLE_COMPOSE = Miz3_inline.prove
      f continuous (at x within s) /\
      g continuous (at x within s)
      ==> (\x. Cx(vector_angle (f x) (g x))) continuous (at x within s)`,
-  ("@binding:Multivariate/geom.ml:216:4:CONTINUOUS_WITHIN_CX_VECTOR_ANGLE_COMPOSE:0", {miz|!(f:real^M->real^N) g x s. (~(f x = vec 0) /\
-~(g x = vec 0) /\
-f continuous at x within s /\
-g continuous at x within s
-==> (\x. Cx (vector_angle (f x) (g x))) continuous at x within s)
+  ("@binding:Multivariate/geom.ml:216:4:CONTINUOUS_WITHIN_CX_VECTOR_ANGLE_COMPOSE:0", {miz|(!(f :real^M->real^N).
+ !g x s.
+     ~(f x = vec 0) /\
+     ~(g x = vec 0) /\
+     f continuous at x within s /\
+     g continuous at x within s
+     ==> (\x. Cx (vector_angle (f x) (g x))) continuous at x within s) [1]
 proof
-  let f g be real^M->real^N;
-  let x be real^M;
-  let s be real^M->bool;
-  assume ~(f x = vec 0) /\
-  ~(g x = vec 0) /\
-  f continuous at x within s /\
-  g continuous at x within s [hyp];
-  cases;
-  suppose trivial_limit (at x within s) [case_hyp];
-  qed by ASM_SIMP_TAC [CONTINUOUS_TRIVIAL_LIMIT; vector_angle], case_hyp;
-  suppose ~trivial_limit (at x within s) [case_hyp2];
-    cacs o (\x. Cx ((f x dot g x) / (norm (f x) * norm (g x)))) continuous
-    at x within s [first]
+  !f (g :real^M->real^N) x s.
+      (g :real^M->real^N) continuous at x within s
+      ==> f continuous at x within s
+      ==> ~((g :real^M->real^N) x = vec 0)
+      ==> ~(f x = vec 0)
+      ==> (\x. Cx (vector_angle (f x) ((g :real^M->real^N) x))) continuous
+          at x within s [2]
+  proof
+    let f g be real^M->real^N;
+    let x be real^M;
+    let s be real^M->bool;
+    assume g continuous at x within s [3];
+    assume f continuous at x within s [4];
+    assume ~(g x = vec 0) [5];
+    assume ~(f x = vec 0) [6];
+    trivial_limit (at x within s)
+    ==> (\x. Cx (vector_angle (f x) (g x))) continuous at x within s [7]
     proof
-      (\x. Cx ((f x dot g x) / (norm (f x) * norm (g x)))) continuous
+      assume trivial_limit (at x within s) [8];
+    qed
+      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_SIMP_TAC [CONTINUOUS_TRIVIAL_LIMIT; vector_angle]),6,5,4,3,8;
+    ~trivial_limit (at x within s)
+    ==> (\x. Cx (vector_angle (f x) (g x))) continuous at x within s [9]
+    proof
+      assume ~trivial_limit (at x within s) [10];
+      lift o (\x. vector_norm (f x)) continuous at x within s /\
+      (\x. lift (vector_norm (g x))) continuous at x within s [11]
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_SIMP_TAC [CONTINUOUS_LIFT_NORM_COMPOSE; o_DEF]),6,5,4,3,10;
+      (\x. vector_norm (f x) % lift (vector_norm (g x))) continuous
+      at x within s [12]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC CONTINUOUS_MUL),6,5,4,3,10,11;
+      (\x. lift (f x dot g x)) continuous at x within s /\
+      (\x. vector_norm (f x) % lift (vector_norm (g x))) continuous
+      at x within s [13]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [CONTINUOUS_LIFT_DOT2]),6,5,4,3,10,12;
+      (\x. Cx (f x dot g x)) continuous at x within s /\
+      (\x.
+           complex_mul (Cx (vector_norm (f x)))
+           (Cx (vector_norm (g x)))) continuous
+      at x within s [14]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [CONTINUOUS_CX_LIFT; GSYM CX_MUL; LIFT_CMUL]),6,5,4,3,10,13;
+      (\x. Cx (f x dot g x)) continuous at x within s /\
+      (\x.
+           complex_mul (Cx (vector_norm (f x)))
+           (Cx (vector_norm (g x)))) continuous
+      at x within s /\
+      ~(complex_mul (Cx (vector_norm (f (netlimit (at x within s)))))
+        (Cx (vector_norm (g (netlimit (at x within s))))) =
+        Cx (real_of_num 0)) [15]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [NETLIMIT_WITHIN; COMPLEX_ENTIRE; CX_INJ; NORM_EQ_0]),6,5,4,3,10,14;
+      (\x.
+           complex_div (Cx (f x dot g x))
+           (complex_mul (Cx (vector_norm (f x)))
+           (Cx (vector_norm (g x))))) continuous
+      at x within s [16]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC CONTINUOUS_COMPLEX_DIV),6,5,4,3,10,15;
+      (\x.
+           Cx
+           (real_div (f x dot g x)
+           (real_mul (vector_norm (f x)) (vector_norm (g x))))) continuous
+      at x within s [17]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [CX_DIV; CX_MUL]),6,5,4,3,10,16;
+      !x.
+          x IN s
+          ==> real
+              (Cx
+              (real_div (f x dot g x)
+              (real_mul (vector_norm (f x)) (vector_norm (g x))))) /\
+              real_le
+              (real_abs
+              (Re
+              (Cx
+              (real_div (f x dot g x)
+              (real_mul (vector_norm (f x)) (vector_norm (g x)))))))
+              (real_of_num 1) [18]
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (REWRITE_TAC [REAL_CX; RE_CX; NORM_CAUCHY_SCHWARZ_DIV]),6,5,4,3,10;
+      IMAGE
+      (\x.
+           Cx
+           (real_div (f x dot g x)
+           (real_mul (vector_norm (f x)) (vector_norm (g x)))))
+      s SUBSET
+      {z | real z /\ real_le (real_abs (Re z)) (real_of_num 1)} [19]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSET; FORALL_IN_IMAGE; IN_UNIV; IN_ELIM_THM]),6,5,4,3,10,18;
+      cacs continuous
+      at
+      ((\x.
+            Cx
+            (real_div (f x dot g x)
+            (real_mul (vector_norm (f x)) (vector_norm (g x)))))
+      x) within
+      {z | real z /\ real_le (real_abs (Re z)) (real_of_num 1)} /\
+      IMAGE
+      (\x.
+           Cx
+           (real_div (f x dot g x)
+           (real_mul (vector_norm (f x)) (vector_norm (g x)))))
+      s SUBSET
+      {z | real z /\ real_le (real_abs (Re z)) (real_of_num 1)} [20]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [CONTINUOUS_WITHIN_CACS_REAL])),6,5,4,3,10,19;
+      ?s'.
+          cacs continuous
+          at
+          ((\x.
+                Cx
+                (real_div (f x dot g x)
+                (real_mul (vector_norm (f x)) (vector_norm (g x)))))
+          x) within
+          s' /\
+          IMAGE
+          (\x.
+               Cx
+               (real_div (f x dot g x)
+               (real_mul (vector_norm (f x)) (vector_norm (g x)))))
+          s SUBSET
+          s' [21]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "{z | real z /\\ abs(Re z) <= &1}"))),6,5,4,3,10,20;
+      cacs continuous
+      at
+      ((\x.
+            Cx
+            (real_div (f x dot g x)
+            (real_mul (vector_norm (f x)) (vector_norm (g x)))))
+      x) within
+      IMAGE
+      (\x.
+           Cx
+           (real_div (f x dot g x)
+           (real_mul (vector_norm (f x)) (vector_norm (g x)))))
+      s [22]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC CONTINUOUS_WITHIN_SUBSET)),6,5,4,3,10,21;
+      (\x.
+           Cx
+           (real_div (f x dot g x)
+           (real_mul (vector_norm (f x)) (vector_norm (g x))))) continuous
       at x within s /\
       cacs continuous
-      at ((\x. Cx ((f x dot g x) / (norm (f x) * norm (g x)))) x) within
-      IMAGE (\x. Cx ((f x dot g x) / (norm (f x) * norm (g x)))) s [sufficient2]
-      proof
-        thus (\x. Cx ((f x dot g x) / (norm (f x) * norm (g x)))) continuous
-        at x within s
-        proof
-          lift o (\x. norm (f x)) continuous at x within s /\
-          (\x. lift (norm (g x))) continuous at x within s [sufficient10] by ASM_SIMP_TAC [CONTINUOUS_LIFT_NORM_COMPOSE; o_DEF], hyp;
-          (\x. norm (f x) % lift (norm (g x))) continuous at x within s [sufficient9] by MATCH_MP_TAC CONTINUOUS_MUL, sufficient10;
-          (\x. lift (f x dot g x)) continuous at x within s /\
-          (\x. norm (f x) % lift (norm (g x))) continuous at x within s [sufficient8] by ASM_SIMP_TAC [CONTINUOUS_LIFT_DOT2], hyp, case_hyp2, sufficient9;
-          (\x. Cx (f x dot g x)) continuous at x within s /\
-          (\x. Cx (norm (f x)) * Cx (norm (g x))) continuous at x within s [sufficient7] by REWRITE_TAC [CONTINUOUS_CX_LIFT; GSYM CX_MUL; LIFT_CMUL], sufficient8;
-          (\x. Cx (f x dot g x)) continuous at x within s /\
-          (\x. Cx (norm (f x)) * Cx (norm (g x))) continuous at x within s /\
-          ~(Cx (norm (f (netlimit (at x within s)))) *
-            Cx (norm (g (netlimit (at x within s)))) =
-            Cx (&0)) [sufficient6] by ASM_SIMP_TAC [NETLIMIT_WITHIN; COMPLEX_ENTIRE; CX_INJ; NORM_EQ_0], hyp, case_hyp2, sufficient7;
-          (\x. Cx (f x dot g x) / (Cx (norm (f x)) * Cx (norm (g x)))) continuous
-          at x within s [sufficient5] by MATCH_MP_TAC CONTINUOUS_COMPLEX_DIV, sufficient6;
-        qed by REWRITE_TAC [CX_DIV; CX_MUL], sufficient5;
-        thus cacs continuous
-        at ((\x. Cx ((f x dot g x) / (norm (f x) * norm (g x)))) x) within
-        IMAGE (\x. Cx ((f x dot g x) / (norm (f x) * norm (g x)))) s
-        proof
-          exists s'.
-              cacs continuous
-              at ((\x. Cx ((f x dot g x) / (norm (f x) * norm (g x)))) x) within
-              s' /\
-              IMAGE (\x. Cx ((f x dot g x) / (norm (f x) * norm (g x)))) s SUBSET
-              s' [sufficient3]
-          proof
-            take {z | real z /\ abs (Re z) <= &1};
-            IMAGE (\x. Cx ((f x dot g x) / (norm (f x) * norm (g x)))) s SUBSET
-            {z | real z /\ abs (Re z) <= &1} [sufficient4] by REWRITE_TAC [SUBSET; FORALL_IN_IMAGE; IN_UNIV; IN_ELIM_THM; REAL_CX; RE_CX; NORM_CAUCHY_SCHWARZ_DIV];
-          qed by REWRITE_TAC [CONTINUOUS_WITHIN_CACS_REAL], sufficient4;
-        qed by MATCH_MP_TAC CONTINUOUS_WITHIN_SUBSET, sufficient3;
-      end;
-    qed by MATCH_MP_TAC CONTINUOUS_WITHIN_COMPOSE, sufficient2;
-    cacs o (\x. Cx ((f x dot g x) / (norm (f x) * norm (g x)))) continuous
-    at x within s
-    ==> (\x.
-             Cx
-             (if f x = vec 0 \/ g x = vec 0
-              then pi / &2
-              else acs ((f x dot g x) / (norm (f x) * norm (g x))))) continuous
-        at x within s [second]
-    proof
-      eventually (\y. ~(f y = vec 0) /\ ~(g y = vec 0)) (at x within s) [first2]
-      proof
-        eventually (\y. ~(f y = vec 0)) (at x within s) /\
-        eventually (\y. ~(g y = vec 0)) (at x within s) [sufficient13]
-        proof
-          thus eventually (\y. ~(f y = vec 0)) (at x within s)
-          proof
-            forall x'.
-                (\x'. dist (f x',f x) < norm (f x)) x' ==> (\y. ~(f y = vec 0)) x' [sufficient23] by (REWRITE_TAC [] THEN CONV_TAC NORM_ARITH), hyp, case_hyp2;
-            eventually (\x'. dist (f x',f x) < norm (f x)) (at x within s)
-            ==> eventually (\y. ~(f y = vec 0)) (at x within s) [sufficient22] by MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ] EVENTUALLY_MONO), sufficient23;
-            (&0 < norm (f x)
-             ==> eventually (\x'. dist (f x',f x) < norm (f x)) (at x within s))
-            ==> eventually (\y. ~(f y = vec 0)) (at x within s) [sufficient21] by ASM_REWRITE_TAC [NORM_POS_LT], hyp, case_hyp2, sufficient22;
-            (forall e.
-                 &0 < e ==> eventually (\x'. dist (f x',f x) < e) (at x within s))
-            ==> eventually (\y. ~(f y = vec 0)) (at x within s) [sufficient20] by DISCH_THEN ((o) MP_TAC (SPEC `norm((f:real^M->real^N) x)`)), hyp, case_hyp2, sufficient21;
-            f continuous at x within s
-            ==> eventually (\y. ~(f y = vec 0)) (at x within s) [sufficient19] by REWRITE_TAC [CONTINUOUS_WITHIN; tendsto], sufficient20;
-          qed by MATCH_MP_TAC, sufficient19, hyp;
-          thus eventually (\y. ~(g y = vec 0)) (at x within s)
-          proof
-            forall x'.
-                (\x'. dist (g x',g x) < norm (g x)) x' ==> (\y. ~(g y = vec 0)) x' [sufficient18] by (REWRITE_TAC [] THEN CONV_TAC NORM_ARITH), hyp, case_hyp2;
-            eventually (\x'. dist (g x',g x) < norm (g x)) (at x within s)
-            ==> eventually (\y. ~(g y = vec 0)) (at x within s) [sufficient17] by MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ] EVENTUALLY_MONO), sufficient18;
-            (&0 < norm (g x)
-             ==> eventually (\x'. dist (g x',g x) < norm (g x)) (at x within s))
-            ==> eventually (\y. ~(g y = vec 0)) (at x within s) [sufficient16] by ASM_REWRITE_TAC [NORM_POS_LT], hyp, case_hyp2, sufficient17;
-            (forall e.
-                 &0 < e ==> eventually (\x'. dist (g x',g x) < e) (at x within s))
-            ==> eventually (\y. ~(g y = vec 0)) (at x within s) [sufficient15] by DISCH_THEN ((o) MP_TAC (SPEC `norm((g:real^M->real^N) x)`)), hyp, case_hyp2, sufficient16;
-            g continuous at x within s
-            ==> eventually (\y. ~(g y = vec 0)) (at x within s) [sufficient14] by REWRITE_TAC [CONTINUOUS_WITHIN; tendsto], sufficient15;
-          qed by MATCH_MP_TAC, sufficient14, hyp;
-        end;
-      qed by REWRITE_TAC [EVENTUALLY_AND], sufficient13;
+      at
+      ((\x.
+            Cx
+            (real_div (f x dot g x)
+            (real_mul (vector_norm (f x)) (vector_norm (g x)))))
+      x) within
+      IMAGE
+      (\x.
+           Cx
+           (real_div (f x dot g x)
+           (real_mul (vector_norm (f x)) (vector_norm (g x)))))
+      s [23]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (CONJ_TAC)),6,5,4,3,10,17,22;
+      cacs o
+      (\x.
+           Cx
+           (real_div (f x dot g x)
+           (real_mul (vector_norm (f x)) (vector_norm (g x))))) continuous
+      at x within s [24]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC CONTINUOUS_WITHIN_COMPOSE),6,5,4,3,10,23;
+      !x'.
+          real_lt (distance (f x',f x)) (vector_norm (f x))
+          ==> ~(f x' = vec 0) [25]
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (CONV_TAC NORM_ARITH),6,5,3,10;
+      !x'.
+          (\x'. real_lt (distance (f x',f x)) (vector_norm (f x))) x'
+          ==> (\y. ~(f y = vec 0)) x' [26]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [])),6,5,3,10,25;
+      eventually
+      (\x'. real_lt (distance (f x',f x)) (vector_norm (f x)))
+      (at x within s)
+      ==> eventually (\y. ~(f y = vec 0)) (at x within s) [27]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ] EVENTUALLY_MONO)),6,5,3,10,26;
+      (real_lt (real_of_num 0) (vector_norm (f x))
+       ==> eventually
+           (\x'. real_lt (distance (f x',f x)) (vector_norm (f x)))
+           (at x within s))
+      ==> eventually (\y. ~(f y = vec 0)) (at x within s) [28]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [NORM_POS_LT]),6,5,3,10,27;
+      (!e.
+           real_lt (real_of_num 0) e
+           ==> eventually (\x'. real_lt (distance (f x',f x)) e)
+               (at x within s))
+      ==> eventually (\y. ~(f y = vec 0)) (at x within s) [29]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "norm((f:real^M->real^N) x)")))),6,5,3,10,28;
+      f continuous at x within s
+      ==> eventually (\y. ~(f y = vec 0)) (at x within s) [30]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [CONTINUOUS_WITHIN; tendsto]),6,5,3,10,29;
+      eventually (\y. ~(f y = vec 0)) (at x within s) [31]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "(f:real^M->real^N) continuous (at x within s)")),6,5,4,3,10,30;
+      !x'.
+          real_lt (distance (g x',g x)) (vector_norm (g x))
+          ==> ~(g x' = vec 0) [32]
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (CONV_TAC NORM_ARITH),6,5,4,10;
+      !x'.
+          (\x'. real_lt (distance (g x',g x)) (vector_norm (g x))) x'
+          ==> (\y. ~(g y = vec 0)) x' [33]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [])),6,5,4,10,32;
+      eventually
+      (\x'. real_lt (distance (g x',g x)) (vector_norm (g x)))
+      (at x within s)
+      ==> eventually (\y. ~(g y = vec 0)) (at x within s) [34]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ] EVENTUALLY_MONO)),6,5,4,10,33;
+      (real_lt (real_of_num 0) (vector_norm (g x))
+       ==> eventually
+           (\x'. real_lt (distance (g x',g x)) (vector_norm (g x)))
+           (at x within s))
+      ==> eventually (\y. ~(g y = vec 0)) (at x within s) [35]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [NORM_POS_LT]),6,5,4,10,34;
+      (!e.
+           real_lt (real_of_num 0) e
+           ==> eventually (\x'. real_lt (distance (g x',g x)) e)
+               (at x within s))
+      ==> eventually (\y. ~(g y = vec 0)) (at x within s) [36]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "norm((g:real^M->real^N) x)")))),6,5,4,10,35;
+      g continuous at x within s
+      ==> eventually (\y. ~(g y = vec 0)) (at x within s) [37]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [CONTINUOUS_WITHIN; tendsto]),6,5,4,10,36;
+      eventually (\y. ~(g y = vec 0)) (at x within s) [38]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "(g:real^M->real^N) continuous (at x within s)")),6,5,4,3,10,37;
+      eventually (\y. ~(f y = vec 0)) (at x within s) /\
+      eventually (\y. ~(g y = vec 0)) (at x within s) [39]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (CONJ_TAC),6,5,4,3,10,31,38;
+      eventually (\y. ~(f y = vec 0) /\ ~(g y = vec 0)) (at x within s) [40]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [EVENTUALLY_AND]),6,5,4,3,10,39;
+      !x.
+          (\y. ~(f y = vec 0) /\ ~(g y = vec 0)) x
+          ==> (\x.
+                   (\x.
+                        cacs
+                        (Cx
+                        (real_div (f x dot g x)
+                        (real_mul (vector_norm (f x))
+                        (vector_norm (g x))))))
+                   x =
+                   (\x.
+                        Cx
+                        (if f x = vec 0 \/ g x = vec 0
+                         then real_div pi (real_of_num 2)
+                         else acs
+                              (real_div (f x dot g x)
+                              (real_mul (vector_norm (f x))
+                              (vector_norm (g x))))))
+                   x)
+              x [41]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (SIMP_TAC [CX_ACS; NORM_CAUCHY_SCHWARZ_DIV])),6,5,4,3,10;
       eventually (\y. ~(f y = vec 0) /\ ~(g y = vec 0)) (at x within s)
       ==> eventually
           (\x.
-               (\x. cacs (Cx ((f x dot g x) / (norm (f x) * norm (g x))))) x =
+               (\x.
+                    cacs
+                    (Cx
+                    (real_div (f x dot g x)
+                    (real_mul (vector_norm (f x)) (vector_norm (g x))))))
+               x =
                (\x.
                     Cx
                     (if f x = vec 0 \/ g x = vec 0
-                     then pi / &2
-                     else acs ((f x dot g x) / (norm (f x) * norm (g x)))))
+                     then real_div pi (real_of_num 2)
+                     else acs
+                          (real_div (f x dot g x)
+                          (real_mul (vector_norm (f x))
+                          (vector_norm (g x))))))
                x)
-          (at x within s) [second2]
-      proof
-        forall x.
-            (\y. ~(f y = vec 0) /\ ~(g y = vec 0)) x
-            ==> (\x.
-                     (\x.
-                          cacs (Cx ((f x dot g x) / (norm (f x) * norm (g x)))))
-                     x =
-                     (\x.
-                          Cx
-                          (if f x = vec 0 \/ g x = vec 0
-                           then pi / &2
-                           else acs ((f x dot g x) / (norm (f x) * norm (g x)))))
-                     x)
-                x [sufficient24] by SIMP_TAC [CX_ACS; NORM_CAUCHY_SCHWARZ_DIV];
-      qed by MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ] EVENTUALLY_MONO), sufficient24;
+          (at x within s) [42]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ] EVENTUALLY_MONO))),6,5,4,3,10,41;
       eventually
       (\x.
-           (\x. cacs (Cx ((f x dot g x) / (norm (f x) * norm (g x))))) x =
+           (\x.
+                cacs
+                (Cx
+                (real_div (f x dot g x)
+                (real_mul (vector_norm (f x)) (vector_norm (g x))))))
+           x =
            (\x.
                 Cx
                 (if f x = vec 0 \/ g x = vec 0
-                 then pi / &2
-                 else acs ((f x dot g x) / (norm (f x) * norm (g x)))))
+                 then real_div pi (real_of_num 2)
+                 else acs
+                      (real_div (f x dot g x)
+                      (real_mul (vector_norm (f x))
+                      (vector_norm (g x))))))
            x)
-      (at x within s) [sufficient12] by SUBGOAL_THEN
-        `eventually (\y. ~((f:real^M->real^N) y = vec 0) /\
-                             ~((g:real^M->real^N) y = vec 0))
-                        (at x within s)`
-        MP_TAC, hyp, case_hyp2, first2, second2;
-      ((\x. cacs (Cx ((f x dot g x) / (norm (f x) * norm (g x))))) -->
-       cacs (Cx ((f x dot g x) / (norm (f x) * norm (g x)))))
+      (at x within s) [43] by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "eventually (\\y. ~((f:real^M->real^N) y = vec 0) /\\\n                       ~((g:real^M->real^N) y = vec 0))\n                  (at x within s)")
+  MP_TAC)),6,5,4,3,10,40,42;
+      ((\x.
+            cacs
+            (Cx
+            (real_div (f x dot g x)
+            (real_mul (vector_norm (f x)) (vector_norm (g x)))))) -->
+       cacs
+       (Cx
+       (real_div (f x dot g x)
+       (real_mul (vector_norm (f x)) (vector_norm (g x))))))
       (at x within s)
       ==> ((\x.
                 Cx
                 (if f x = vec 0 \/ g x = vec 0
-                 then pi / &2
-                 else acs ((f x dot g x) / (norm (f x) * norm (g x))))) -->
-           cacs (Cx ((f x dot g x) / (norm (f x) * norm (g x)))))
-          (at x within s) [sufficient11] by MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ] LIM_TRANSFORM_EVENTUALLY), sufficient12;
-    qed by ASM_SIMP_TAC [CONTINUOUS_WITHIN; CX_ACS; o_DEF; NORM_CAUCHY_SCHWARZ_DIV], hyp, case_hyp2, sufficient11;
-    (\x.
-         Cx
-         (if f x = vec 0 \/ g x = vec 0
-          then pi / &2
-          else acs ((f x dot g x) / (norm (f x) * norm (g x))))) continuous
-    at x within s [sufficient] by SUBGOAL_THEN
-      `(cacs o (\x. Cx(((f x:real^N) dot g x) / (norm(f x) * norm(g x)))))
-        continuous (at (x:real^M) within s)`
-      MP_TAC, hyp, case_hyp2, first, second;
-  qed by ASM_SIMP_TAC [CONTINUOUS_TRIVIAL_LIMIT; vector_angle], hyp, case_hyp2, sufficient;
-end;
+                 then real_div pi (real_of_num 2)
+                 else acs
+                      (real_div (f x dot g x)
+                      (real_mul (vector_norm (f x))
+                      (vector_norm (g x)))))) -->
+           cacs
+           (Cx
+           (real_div (f x dot g x)
+           (real_mul (vector_norm (f x)) (vector_norm (g x))))))
+          (at x within s) [44]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ] LIM_TRANSFORM_EVENTUALLY)),6,5,4,3,10,43;
+      cacs o
+      (\x.
+           Cx
+           (real_div (f x dot g x)
+           (real_mul (vector_norm (f x)) (vector_norm (g x))))) continuous
+      at x within s
+      ==> (\x.
+               Cx
+               (if f x = vec 0 \/ g x = vec 0
+                then real_div pi (real_of_num 2)
+                else acs
+                     (real_div (f x dot g x)
+                     (real_mul (vector_norm (f x)) (vector_norm (g x)))))) continuous
+          at x within s [45]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [CONTINUOUS_WITHIN; CX_ACS; o_DEF; NORM_CAUCHY_SCHWARZ_DIV]),6,5,4,3,10,44;
+      (\x.
+           Cx
+           (if f x = vec 0 \/ g x = vec 0
+            then real_div pi (real_of_num 2)
+            else acs
+                 (real_div (f x dot g x)
+                 (real_mul (vector_norm (f x)) (vector_norm (g x)))))) continuous
+      at x within s [46] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "(cacs o (\\x. Cx(((f x:real^N) dot g x) / (norm(f x) * norm(g x)))))\n    continuous (at (x:real^M) within s)")
+  MP_TAC),6,5,4,3,10,24,45;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [CONTINUOUS_TRIVIAL_LIMIT; vector_angle]),6,5,4,3,10,46;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "trivial_limit(at (x:real^M) within s)")),6,5,4,3,7,9;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
 |miz}));;
 
 let CONTINUOUS_AT_CX_VECTOR_ANGLE = Miz3_inline.prove
@@ -865,21 +1042,19 @@ let VECTOR_ANGLE_EQ = Miz3_inline.prove
 ==> (vector_angle u v = vector_angle x y <=>
      (x dot y) * norm u * norm v = (u dot v) * norm x * norm y))
 proof
-  forall (u :real^?1829206) v (x :real^?1829220) y.
-      ~((u :real^?1829206) = vec 0) /\
-      ~(v = vec 0) /\
-      ~((x :real^?1829220) = vec 0) /\
-      ~(y = vec 0)
-      ==> (acs
-           (((u :real^?1829206) dot v) /
-            (norm (u :real^?1829206) * norm v)) =
-           acs
-           (((x :real^?1829220) dot y) /
-            (norm (x :real^?1829220) * norm y)) <=>
-           ((x :real^?1829220) dot y) /
-           (norm (x :real^?1829220) * norm y) =
-           ((u :real^?1829206) dot v) /
-           (norm (u :real^?1829206) * norm v)) [sufficient]
+  (!(u :real^?1829206).
+   forall v (x :real^?1829220) y.
+       ~(u = vec 0) /\
+       ~(v = vec 0) /\
+       ~((x :real^?1829220) = vec 0) /\
+       ~(y = vec 0)
+       ==> (acs ((u dot v) / (norm u * norm v)) =
+            acs
+            (((x :real^?1829220) dot y) /
+             (norm (x :real^?1829220) * norm y)) <=>
+            ((x :real^?1829220) dot y) /
+            (norm (x :real^?1829220) * norm y) =
+            (u dot v) / (norm u * norm v))) [sufficient]
   proof
     let u v be real^?1829206;
     let x y be real^?1829220;
@@ -915,17 +1090,14 @@ let COLLINEAR_VECTOR_ANGLE = Miz3_inline.prove
 ==> (collinear {vec 0, x, y} <=>
      vector_angle x y = &0 \/ vector_angle x y = pi))
 proof
-  forall (x :real^?1829332) y.
-      ~((x :real^?1829332) = vec 0) /\ ~(y = vec 0)
-      ==> (norm (x :real^?1829332) % y = norm y % (x :real^?1829332) \/
-           norm (x :real^?1829332) % y = --norm y % (x :real^?1829332) <=>
-           ~((x :real^?1829332) = vec 0) /\
-           ~(y = vec 0) /\
-           norm (x :real^?1829332) % y = norm y % (x :real^?1829332) \/
-           ~((x :real^?1829332) = vec 0) /\
-           ~(y = vec 0) /\
-           norm (x :real^?1829332) % y + norm y % (x :real^?1829332) =
-           vec 0) [sufficient]
+  (!(x :real^?1829332).
+   forall y.
+       ~(x = vec 0) /\ ~(y = vec 0)
+       ==> (norm x % y = norm y % x \/ norm x % y = --norm y % x <=>
+            ~(x = vec 0) /\ ~(y = vec 0) /\ norm x % y = norm y % x \/
+            ~(x = vec 0) /\
+            ~(y = vec 0) /\
+            norm x % y + norm y % x = vec 0)) [sufficient]
   proof
     let x y be real^?1829332;
     assume ~(x = vec 0) /\ ~(y = vec 0) [hyp];
@@ -951,17 +1123,8 @@ let COLLINEAR_SIN_VECTOR_ANGLE = Miz3_inline.prove
 let COLLINEAR_SIN_VECTOR_ANGLE_IMP = Miz3_inline.prove
  (`!x y. sin(vector_angle x y) = &0
          ==> ~(x = vec 0) /\ ~(y = vec 0) /\ collinear {vec 0,x,y}`,
-  ("@binding:Multivariate/geom.ml:339:4:COLLINEAR_SIN_VECTOR_ANGLE_IMP:0", {miz|!(x:real^?1829450) (y:real^?1829450).
-    (sin:real->real)
-    ((vector_angle:real^?1829450->real^?1829450->real)
-     (x:real^?1829450)
-    (y:real^?1829450)) =
-    (real_of_num:num->real)0
-    ==> ~((x:real^?1829450) = (vec:num->real^?1829450) 0) /\
-        ~((y:real^?1829450) = (vec:num->real^?1829450) 0) /\
-        (collinear:(real^?1829450->bool)->bool)
-        {(vec:num->real^?1829450) 0, (x:real^?1829450),
-         (y:real^?1829450)} [1] by MESON_TAC
+  ("@binding:Multivariate/geom.ml:339:4:COLLINEAR_SIN_VECTOR_ANGLE_IMP:0", {miz|!(x:real^?1829450) y. (sin (vector_angle x y) = &0
+==> ~(x = vec 0) /\ ~(y = vec 0) /\ collinear {vec 0, x, y}) by MESON_TAC
   [COLLINEAR_SIN_VECTOR_ANGLE;
   SIN_VECTOR_ANGLE_EQ_0;
   VECTOR_ANGLE_EQ_0_DIST;
@@ -973,11 +1136,10 @@ let VECTOR_ANGLE_EQ_0_RIGHT = Miz3_inline.prove
                   ==> (vector_angle x z = vector_angle y z)`,
   ("@binding:Multivariate/geom.ml:345:4:VECTOR_ANGLE_EQ_0_RIGHT:0", {miz|!(x:real^N) y z. (vector_angle x y = &0 ==> vector_angle x z = vector_angle y z)
 proof
-  forall (x :real^N) y z.
-      ~((x :real^N) = vec 0) /\
-      ~(y = vec 0) /\
-      norm (x :real^N) % y = norm y % (x :real^N)
-      ==> vector_angle (x :real^N) z = vector_angle y z [sufficient]
+  (!(x :real^N).
+   forall y z.
+       ~(x = vec 0) /\ ~(y = vec 0) /\ norm x % y = norm y % x
+       ==> vector_angle x z = vector_angle y z) [sufficient]
   proof
     let x y z be real^N;
     assume ~(x = vec 0) /\ ~(y = vec 0) /\ norm x % y = norm y % x [hyp];
@@ -1044,35 +1206,73 @@ let SIN_VECTOR_ANGLE = Miz3_inline.prove
         sin(vector_angle x y) =
             if x = vec 0 \/ y = vec 0 then &1
             else sqrt(&1 - ((x dot y) / (norm x * norm y)) pow 2)`,
-  ("@binding:Multivariate/geom.ml:386:4:SIN_VECTOR_ANGLE:0", {miz|!(x:real^N) y. (sin (vector_angle x y) =
-(if x = vec 0 \/ y = vec 0
- then &1
- else sqrt (&1 - ((x dot y) / (norm x * norm y)) pow 2)))
+  ("@binding:Multivariate/geom.ml:386:4:SIN_VECTOR_ANGLE:0", {miz|(!(x :real^N).
+ !y.
+     sin (vector_angle x y) =
+     (if x = vec 0 \/ y = vec 0
+      then (real_of_num 1)
+      else sqrt
+           (real_sub (real_of_num 1)
+           (real_pow
+            (real_div (x dot y)
+            (real_mul (vector_norm x) (vector_norm y)))
+           2)))) [1]
 proof
-  forall (x :real^N) y.
-      sqrt
-      (&1 -
-       (if (x :real^N) = vec 0 \/ y = vec 0
-        then &0
-        else ((x :real^N) dot y) / (norm (x :real^N) * norm y)) pow
-       2) =
-      (if (x :real^N) = vec 0 \/ y = vec 0
-       then &1
-       else sqrt
-            (&1 -
-             (((x :real^N) dot y) / (norm (x :real^N) * norm y)) pow 2)) [sufficient]
+  (!(x :real^N).
+   !y.
+       sqrt
+       (real_sub (real_of_num 1)
+       (real_pow
+        (if x = vec 0 \/ y = vec 0
+         then (real_of_num 0)
+         else real_div (x dot y)
+              (real_mul (vector_norm x) (vector_norm y)))
+       2)) =
+       (if x = vec 0 \/ y = vec 0
+        then (real_of_num 1)
+        else sqrt
+             (real_sub (real_of_num 1)
+             (real_pow
+              (real_div (x dot y)
+              (real_mul (vector_norm x) (vector_norm y)))
+             2)))) [2]
   proof
     let x y be real^N;
-    cases;
-    suppose x = vec 0 \/ y = vec 0 [case_hyp];
-      sqrt (&1 - &0 pow 2) = &1 [sufficient2] by (CONV_TAC REAL_RAT_REDUCE_CONV THEN REWRITE_TAC [SQRT_1]), case_hyp;
-      sqrt (&1 - &0 pow 2) =
-      (if true then &1 else sqrt (&1 - ((x dot y) / (norm x * norm y)) pow 2)) [reduced] by ASM_REWRITE_TAC [], case_hyp, sufficient2;
-    qed by REWRITE_TAC, case_hyp, reduced;
-    suppose ~(x = vec 0 \/ y = vec 0) [case_hyp2];
-    qed by REWRITE_TAC, case_hyp2;
-  end;
-qed by SIMP_TAC [SIN_COS_SQRT; SIN_VECTOR_ANGLE_POS; COS_VECTOR_ANGLE], sufficient;
+    x = vec 0 \/ y = vec 0
+    ==> sqrt (real_sub (real_of_num 1) (real_pow (real_of_num 0) 2)) =
+    (if T
+     then (real_of_num 1)
+     else sqrt
+    (real_sub (real_of_num 1)
+    (real_pow
+     (real_div (x dot y) (real_mul (vector_norm x) (vector_norm y)))
+    2))) [3]
+    proof
+      assume x = vec 0 \/ y = vec 0 [4];
+      sqrt (real_of_num 1) = (real_of_num 1) [5]
+        by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [SQRT_1]),4;
+      sqrt (real_sub (real_of_num 1) (real_pow (real_of_num 0) 2)) =
+      (real_of_num 1) [6]
+        by MIZ3_HOL_BRANCHES [""] 1 (CONV_TAC REAL_RAT_REDUCE_CONV),4,5;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),4,6;
+    ~(x = vec 0 \/ y = vec 0)
+    ==> sqrt
+    (real_sub (real_of_num 1)
+    (real_pow (real_div (x dot y) (real_mul (vector_norm x) (vector_norm y)))
+    2)) =
+    (if F
+     then (real_of_num 1)
+     else sqrt
+    (real_sub (real_of_num 1)
+    (real_pow
+     (real_div (x dot y) (real_mul (vector_norm x) (vector_norm y)))
+    2))) [7]
+    proof
+      assume ~(x = vec 0 \/ y = vec 0) [8];
+    qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC []),8;
+  qed by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),3,7;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [SIN_COS_SQRT; SIN_VECTOR_ANGLE_POS; COS_VECTOR_ANGLE]),2;
 |miz}));;
 
 let SIN_SQUARED_VECTOR_ANGLE = Miz3_inline.prove
@@ -1185,289 +1385,137 @@ let VECTOR_ANGLE_ARG = Miz3_inline.prove
  (`!w z. ~(w = Cx(&0)) /\ ~(z = Cx(&0))
          ==> vector_angle w z = if &0 <= Im(z / w) then Arg(z / w)
                                 else &2 * pi - Arg(z / w)`,
-  ("@binding:Multivariate/geom.ml:446:4:VECTOR_ANGLE_ARG:0", {miz|!(w:real^2) (z:real^2).
-    ~((w:real^2) = (Cx:real->real^2) ((real_of_num:num->real)0)) /\
-    ~((z:real^2) = (Cx:real->real^2) ((real_of_num:num->real)0))
-    ==> (vector_angle:real^2->real^2->real) (w:real^2) (z:real^2) =
-        (if (real_le:real->real->bool) ((real_of_num:num->real)0)
-            ((Im:real^2->real)
-            ((complex_div:real^2->real^2->real^2) (z:real^2)
-            (w:real^2)))
-         then (Arg:real^2->real)
-              ((complex_div:real^2->real^2->real^2) (z:real^2)
-              (w:real^2))
-         else (real_sub:real->real->real)
-              ((real_mul:real->real->real) ((real_of_num:num->real)2)
-              (pi:real))
-              ((Arg:real^2->real)
-              ((complex_div:real^2->real^2->real^2) (z:real^2)
-              (w:real^2)))) [1]
+  ("@binding:Multivariate/geom.ml:446:4:VECTOR_ANGLE_ARG:0", {miz|!w z.
+    ~(w = Cx (real_of_num 0)) /\ ~(z = Cx (real_of_num 0))
+    ==> vector_angle w z =
+        (if real_le (real_of_num 0) (Im (complex_div z w))
+         then Arg (complex_div z w)
+         else real_sub (real_mul (real_of_num 2) pi)
+              (Arg (complex_div z w))) [1]
 proof
-  !(z:real^2) (w:real^2).
-      ~((z:real^2) = (Cx:real->real^2) ((real_of_num:num->real)0))
-      ==> ~((w:real^2) = (Cx:real->real^2) ((real_of_num:num->real)0))
-      ==> (vector_angle:real^2->real^2->real) (w:real^2) (z:real^2) =
-          (if (real_le:real->real->bool) ((real_of_num:num->real)0)
-              ((Im:real^2->real)
-              ((complex_div:real^2->real^2->real^2) (z:real^2)
-              (w:real^2)))
-           then (Arg:real^2->real)
-                ((complex_div:real^2->real^2->real^2) (z:real^2)
-                (w:real^2))
-           else (real_sub:real->real->real)
-                ((real_mul:real->real->real) ((real_of_num:num->real)2)
-                (pi:real))
-                ((Arg:real^2->real)
-                ((complex_div:real^2->real^2->real^2) (z:real^2)
-                (w:real^2)))) [2]
+  !z w.
+      ~(z = Cx (real_of_num 0))
+      ==> ~(w = Cx (real_of_num 0))
+      ==> vector_angle w z =
+          (if real_le (real_of_num 0) (Im (complex_div z w))
+           then Arg (complex_div z w)
+           else real_sub (real_mul (real_of_num 2) pi)
+                (Arg (complex_div z w))) [2]
   proof
     let z w be real^2;
-    assume ~((z:real^2) = (Cx:real->real^2) ((real_of_num:num->real)0)) [3];
-    assume ~((w:real^2) = (Cx:real->real^2) ((real_of_num:num->real)0)) [4];
-    (real_le:real->real->bool) ((real_of_num:num->real)0)
-    ((Im:real^2->real)
-    ((complex_div:real^2->real^2->real^2) (z:real^2) (w:real^2)))
-    ==> (vector_angle:real^2->real^2->real) (w:real^2) (z:real^2) =
-    (Arg:real^2->real)
-    ((complex_div:real^2->real^2->real^2) (z:real^2) (w:real^2)) [5]
+    assume ~(z = Cx (real_of_num 0)) [3];
+    assume ~(w = Cx (real_of_num 0)) [4];
+    real_le (real_of_num 0) (Im (complex_div z w))
+    ==> vector_angle w z = Arg (complex_div z w) [5]
     proof
-      assume (real_le:real->real->bool) ((real_of_num:num->real)0)
-             ((Im:real^2->real)
-             ((complex_div:real^2->real^2->real^2) (z:real^2)
-             (w:real^2))) [6];
-      ~((w:real^2) = (Cx:real->real^2) ((real_of_num:num->real)0))
-      ==> ~((z:real^2) = (Cx:real->real^2) ((real_of_num:num->real)0))
-      ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
-          ((Im:real^2->real)
-          ((complex_div:real^2->real^2->real^2) (z:real^2) (w:real^2)))
-      ==> (z:real^2) =
-          (complex_mul:real^2->real^2->real^2) (w:real^2)
-          ((complex_div:real^2->real^2->real^2) (z:real^2) (w:real^2)) /\
-          (w:real^2) =
-          (complex_mul:real^2->real^2->real^2) (w:real^2)
-          ((Cx:real->real^2) ((real_of_num:num->real)1)) [7]
+      assume real_le (real_of_num 0) (Im (complex_div z w)) [6];
+      ~(w = Cx (real_of_num 0))
+      ==> ~(z = Cx (real_of_num 0))
+      ==> real_le (real_of_num 0) (Im (complex_div z w))
+      ==> z = complex_mul w (complex_div z w) /\
+          w = complex_mul w (Cx (real_of_num 1)) [7]
         from CONV_TAC COMPLEX_FIELD;
-      (z:real^2) =
-      (complex_mul:real^2->real^2->real^2) (w:real^2)
-      ((complex_div:real^2->real^2->real^2) (z:real^2) (w:real^2)) /\
-      (w:real^2) =
-      (complex_mul:real^2->real^2->real^2) (w:real^2)
-      ((Cx:real->real^2) ((real_of_num:num->real)1)) [8]
+      z = complex_mul w (complex_div z w) /\
+      w = complex_mul w (Cx (real_of_num 1)) [8]
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REPEAT (POP_ASSUM MP_TAC)),4,3,6,7;
-      ~((w:real^2) = (Cx:real->real^2) ((real_of_num:num->real)0))
-      ==> ~((z:real^2) = (Cx:real->real^2) ((real_of_num:num->real)0))
-      ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
-          ((Im:real^2->real)
-          ((complex_div:real^2->real^2->real^2) (z:real^2) (w:real^2)))
-      ==> ~((complex_div:real^2->real^2->real^2) (z:real^2) (w:real^2) =
-            (Cx:real->real^2) ((real_of_num:num->real)0)) [9]
+      ~(w = Cx (real_of_num 0))
+      ==> ~(z = Cx (real_of_num 0))
+      ==> real_le (real_of_num 0) (Im (complex_div z w))
+      ==> ~(complex_div z w = Cx (real_of_num 0)) [9]
         from CONV_TAC COMPLEX_FIELD;
-      ~((complex_div:real^2->real^2->real^2) (z:real^2) (w:real^2) =
-        (Cx:real->real^2) ((real_of_num:num->real)0)) [10]
+      ~(complex_div z w = Cx (real_of_num 0)) [10]
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REPEAT (POP_ASSUM MP_TAC)),4,3,6,9;
-      ~((complex_div:real^2->real^2->real^2) (z:real^2) (w:real^2) =
-        (Cx:real->real^2) ((real_of_num:num->real)0)) /\
-      (real_le:real->real->bool) ((real_of_num:num->real)0)
-      ((Im:real^2->real)
-      ((complex_div:real^2->real^2->real^2) (z:real^2) (w:real^2))) [11]
+      ~(complex_div z w = Cx (real_of_num 0)) /\
+      real_le (real_of_num 0) (Im (complex_div z w)) [11]
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC []),4,3,6,10;
-      (Arg:real^2->real)
-      ((complex_div:real^2->real^2->real^2) (z:real^2) (w:real^2)) =
-      (vector_angle:real^2->real^2->real)
-      ((complex_div:real^2->real^2->real^2) (z:real^2) (w:real^2))
-      ((Cx:real->real^2) ((real_of_num:num->real)1)) [12]
+      Arg (complex_div z w) =
+      vector_angle (complex_div z w) (Cx (real_of_num 1)) [12]
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC ARG_EQ_VECTOR_ANGLE_1),4,3,6,11;
-      (vector_angle:real^2->real^2->real)
-      ((complex_div:real^2->real^2->real^2) (z:real^2) (w:real^2))
-      ((Cx:real->real^2) ((real_of_num:num->real)1)) =
-      (Arg:real^2->real)
-      ((complex_div:real^2->real^2->real^2) (z:real^2) (w:real^2)) [13]
+      vector_angle (complex_div z w) (Cx (real_of_num 1)) =
+      Arg (complex_div z w) [13]
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (CONV_TAC SYM_CONV),4,3,6,12;
-      (vector_angle:real^2->real^2->real)
-      ((Cx:real->real^2) ((real_of_num:num->real)1))
-      ((complex_div:real^2->real^2->real^2) (z:real^2) (w:real^2)) =
-      (Arg:real^2->real)
-      ((complex_div:real^2->real^2->real^2) (z:real^2) (w:real^2)) [14]
+      vector_angle (Cx (real_of_num 1)) (complex_div z w) =
+      Arg (complex_div z w) [14]
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ONCE_REWRITE_TAC [VECTOR_ANGLE_SYM]),4,3,6,13;
-      (vector_angle:real^2->real^2->real)
-      ((complex_mul:real^2->real^2->real^2) (w:real^2)
-      ((Cx:real->real^2) ((real_of_num:num->real)1)))
-      ((complex_mul:real^2->real^2->real^2) (w:real^2)
-      ((complex_div:real^2->real^2->real^2) (z:real^2) (w:real^2))) =
-      (Arg:real^2->real)
-      ((complex_div:real^2->real^2->real^2) (z:real^2) (w:real^2)) [15]
+      vector_angle (complex_mul w (Cx (real_of_num 1)))
+      (complex_mul w (complex_div z w)) =
+      Arg (complex_div z w) [15]
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC [VECTOR_ANGLE_COMPLEX_LMUL]),4,3,6,14;
-      (z:real^2) =
-      (complex_mul:real^2->real^2->real^2) (w:real^2)
-      ((complex_div:real^2->real^2->real^2) (z:real^2) (w:real^2)) /\
-      (w:real^2) =
-      (complex_mul:real^2->real^2->real^2) (w:real^2)
-      ((Cx:real->real^2) ((real_of_num:num->real)1))
-      ==> (vector_angle:real^2->real^2->real) (w:real^2) (z:real^2) =
-          (Arg:real^2->real)
-          ((complex_div:real^2->real^2->real^2) (z:real^2) (w:real^2)) [16]
+      z = complex_mul w (complex_div z w) /\
+      w = complex_mul w (Cx (real_of_num 1))
+      ==> vector_angle w z = Arg (complex_div z w) [16]
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN (fun th -> GEN_REWRITE_TAC ((o) LAND_CONV ONCE_DEPTH_CONV) [th])),4,3,6,15;
     qed
       by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (SUBGOAL_THEN (parse_term "z = w * (z / w) /\\ w = w * Cx(&1)") MP_TAC),4,3,6,8,16;
-    ~(real_le:real->real->bool) ((real_of_num:num->real)0)
-    ((Im:real^2->real)
-    ((complex_div:real^2->real^2->real^2) (z:real^2) (w:real^2)))
-    ==> (vector_angle:real^2->real^2->real) (w:real^2) (z:real^2) =
-    (real_sub:real->real->real)
-    ((real_mul:real->real->real) ((real_of_num:num->real)2) (pi:real))
-    ((Arg:real^2->real)
-    ((complex_div:real^2->real^2->real^2) (z:real^2) (w:real^2))) [17]
+    ~real_le (real_of_num 0) (Im (complex_div z w))
+    ==> vector_angle w z =
+    real_sub (real_mul (real_of_num 2) pi) (Arg (complex_div z w)) [17]
     proof
-      assume ~(real_le:real->real->bool) ((real_of_num:num->real)0)
-              ((Im:real^2->real)
-              ((complex_div:real^2->real^2->real^2) (z:real^2)
-              (w:real^2))) [18];
-      ~((w:real^2) = (Cx:real->real^2) ((real_of_num:num->real)0))
-      ==> ~((z:real^2) = (Cx:real->real^2) ((real_of_num:num->real)0))
-      ==> ~(real_le:real->real->bool) ((real_of_num:num->real)0)
-           ((Im:real^2->real)
-           ((complex_div:real^2->real^2->real^2) (z:real^2) (w:real^2)))
-      ==> (w:real^2) =
-          (complex_mul:real^2->real^2->real^2) (z:real^2)
-          ((complex_div:real^2->real^2->real^2) (w:real^2) (z:real^2)) /\
-          (z:real^2) =
-          (complex_mul:real^2->real^2->real^2) (z:real^2)
-          ((Cx:real->real^2) ((real_of_num:num->real)1)) [19]
+      assume ~real_le (real_of_num 0) (Im (complex_div z w)) [18];
+      ~(w = Cx (real_of_num 0))
+      ==> ~(z = Cx (real_of_num 0))
+      ==> ~real_le (real_of_num 0) (Im (complex_div z w))
+      ==> w = complex_mul z (complex_div w z) /\
+          z = complex_mul z (Cx (real_of_num 1)) [19]
         from CONV_TAC COMPLEX_FIELD;
-      (w:real^2) =
-      (complex_mul:real^2->real^2->real^2) (z:real^2)
-      ((complex_div:real^2->real^2->real^2) (w:real^2) (z:real^2)) /\
-      (z:real^2) =
-      (complex_mul:real^2->real^2->real^2) (z:real^2)
-      ((Cx:real->real^2) ((real_of_num:num->real)1)) [20]
+      w = complex_mul z (complex_div w z) /\
+      z = complex_mul z (Cx (real_of_num 1)) [20]
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REPEAT (POP_ASSUM MP_TAC)),4,3,18,19;
-      ~((real:real^2->bool)
-        ((complex_div:real^2->real^2->real^2) (z:real^2) (w:real^2)) /\
-        (real_le:real->real->bool) ((real_of_num:num->real)0)
-        ((Re:real^2->real)
-        ((complex_div:real^2->real^2->real^2) (z:real^2) (w:real^2)))) [21]
+      ~(real (complex_div z w) /\
+        real_le (real_of_num 0) (Re (complex_div z w))) [21]
         by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC [real; REAL_LE_REFL]),4,3,18;
-      ~((w:real^2) = (Cx:real->real^2) ((real_of_num:num->real)0))
-      ==> ~((z:real^2) = (Cx:real->real^2) ((real_of_num:num->real)0))
-      ==> ~(real_le:real->real->bool) ((real_of_num:num->real)0)
-           ((Im:real^2->real)
-           ((complex_div:real^2->real^2->real^2) (z:real^2) (w:real^2)))
-      ==> ~((complex_div:real^2->real^2->real^2) (w:real^2) (z:real^2) =
-            (Cx:real->real^2) ((real_of_num:num->real)0)) [22]
+      ~(w = Cx (real_of_num 0))
+      ==> ~(z = Cx (real_of_num 0))
+      ==> ~real_le (real_of_num 0) (Im (complex_div z w))
+      ==> ~(complex_div w z = Cx (real_of_num 0)) [22]
         from CONV_TAC COMPLEX_FIELD;
-      ~((complex_div:real^2->real^2->real^2) (w:real^2) (z:real^2) =
-        (Cx:real->real^2) ((real_of_num:num->real)0)) [23]
+      ~(complex_div w z = Cx (real_of_num 0)) [23]
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REPEAT (POP_ASSUM MP_TAC)),4,3,18,22;
-      (real_le:real->real->bool)
-      ((Im:real^2->real)
-      ((complex_div:real^2->real^2->real^2) (z:real^2) (w:real^2)))
-      ((real_of_num:num->real)0) [24]
+      real_le (Im (complex_div z w)) (real_of_num 0) [24]
         by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REAL_ARITH_TAC),4,3,18;
-      (real_le:real->real->bool) ((real_of_num:num->real)0)
-      ((Im:real^2->real)
-      ((complex_inv:real^2->real^2)
-      ((complex_div:real^2->real^2->real^2) (z:real^2) (w:real^2)))) [25]
+      real_le (real_of_num 0) (Im (complex_inv (complex_div z w))) [25]
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [IM_COMPLEX_INV_GE_0]),4,3,18,24;
-      (real_le:real->real->bool) ((real_of_num:num->real)0)
-      ((Im:real^2->real)
-      ((complex_div:real^2->real^2->real^2) (w:real^2) (z:real^2))) [26]
+      real_le (real_of_num 0) (Im (complex_div w z)) [26]
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ONCE_REWRITE_TAC [GSYM COMPLEX_INV_DIV]),4,3,18,25;
-      ~((complex_div:real^2->real^2->real^2) (w:real^2) (z:real^2) =
-        (Cx:real->real^2) ((real_of_num:num->real)0)) /\
-      (real_le:real->real->bool) ((real_of_num:num->real)0)
-      ((Im:real^2->real)
-      ((complex_div:real^2->real^2->real^2) (w:real^2) (z:real^2))) [27]
+      ~(complex_div w z = Cx (real_of_num 0)) /\
+      real_le (real_of_num 0) (Im (complex_div w z)) [27]
         by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (CONJ_TAC),4,3,18,23,26;
-      (Arg:real^2->real)
-      ((complex_div:real^2->real^2->real^2) (w:real^2) (z:real^2)) =
-      (vector_angle:real^2->real^2->real)
-      ((complex_div:real^2->real^2->real^2) (w:real^2) (z:real^2))
-      ((Cx:real->real^2) ((real_of_num:num->real)1)) [28]
+      Arg (complex_div w z) =
+      vector_angle (complex_div w z) (Cx (real_of_num 1)) [28]
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC ARG_EQ_VECTOR_ANGLE_1),4,3,18,27;
-      (vector_angle:real^2->real^2->real)
-      ((complex_div:real^2->real^2->real^2) (w:real^2) (z:real^2))
-      ((Cx:real->real^2) ((real_of_num:num->real)1)) =
-      (Arg:real^2->real)
-      ((complex_div:real^2->real^2->real^2) (w:real^2) (z:real^2)) [29]
+      vector_angle (complex_div w z) (Cx (real_of_num 1)) =
+      Arg (complex_div w z) [29]
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (CONV_TAC SYM_CONV),4,3,18,28;
-      (vector_angle:real^2->real^2->real)
-      ((complex_div:real^2->real^2->real^2) (w:real^2) (z:real^2))
-      ((Cx:real->real^2) ((real_of_num:num->real)1)) =
-      (Arg:real^2->real)
-      ((complex_inv:real^2->real^2)
-      ((complex_div:real^2->real^2->real^2) (z:real^2) (w:real^2))) [30]
+      vector_angle (complex_div w z) (Cx (real_of_num 1)) =
+      Arg (complex_inv (complex_div z w)) [30]
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [COMPLEX_INV_DIV]),4,3,18,29;
-      (Arg:real^2->real)
-      ((complex_inv:real^2->real^2)
-      ((complex_div:real^2->real^2->real^2) (z:real^2) (w:real^2))) =
-      (real_sub:real->real->real)
-      ((real_mul:real->real->real) ((real_of_num:num->real)2)
-      (pi:real))
-      ((Arg:real^2->real)
-      ((complex_div:real^2->real^2->real^2) (z:real^2) (w:real^2)))
-      ==> (vector_angle:real^2->real^2->real)
-          ((complex_div:real^2->real^2->real^2) (w:real^2) (z:real^2))
-          ((Cx:real->real^2) ((real_of_num:num->real)1)) =
-          (real_sub:real->real->real)
-          ((real_mul:real->real->real) ((real_of_num:num->real)2)
-          (pi:real))
-          ((Arg:real^2->real)
-          ((complex_div:real^2->real^2->real^2) (z:real^2) (w:real^2))) [31]
+      Arg (complex_inv (complex_div z w)) =
+      real_sub (real_mul (real_of_num 2) pi) (Arg (complex_div z w))
+      ==> vector_angle (complex_div w z) (Cx (real_of_num 1)) =
+          real_sub (real_mul (real_of_num 2) pi)
+          (Arg (complex_div z w)) [31]
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN ((o) SUBST1_TAC SYM)),4,3,18,30;
-      (~((real:real^2->bool)
-         ((complex_div:real^2->real^2->real^2) (z:real^2) (w:real^2)) /\
-         (real_le:real->real->bool) ((real_of_num:num->real)0)
-         ((Re:real^2->real)
-         ((complex_div:real^2->real^2->real^2) (z:real^2) (w:real^2))))
-       ==> (Arg:real^2->real)
-           ((complex_inv:real^2->real^2)
-           ((complex_div:real^2->real^2->real^2) (z:real^2) (w:real^2))) =
-           (real_sub:real->real->real)
-           ((real_mul:real->real->real) ((real_of_num:num->real)2)
-           (pi:real))
-           ((Arg:real^2->real)
-           ((complex_div:real^2->real^2->real^2) (z:real^2) (w:real^2))))
-      ==> (vector_angle:real^2->real^2->real)
-          ((complex_div:real^2->real^2->real^2) (w:real^2) (z:real^2))
-          ((Cx:real->real^2) ((real_of_num:num->real)1)) =
-          (real_sub:real->real->real)
-          ((real_mul:real->real->real) ((real_of_num:num->real)2)
-          (pi:real))
-          ((Arg:real^2->real)
-          ((complex_div:real^2->real^2->real^2) (z:real^2) (w:real^2))) [32]
+      (~(real (complex_div z w) /\
+         real_le (real_of_num 0) (Re (complex_div z w)))
+       ==> Arg (complex_inv (complex_div z w)) =
+           real_sub (real_mul (real_of_num 2) pi)
+           (Arg (complex_div z w)))
+      ==> vector_angle (complex_div w z) (Cx (real_of_num 1)) =
+          real_sub (real_mul (real_of_num 2) pi)
+          (Arg (complex_div z w)) [32]
         by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ANTS_TAC),4,3,18,21,31;
-      (vector_angle:real^2->real^2->real)
-      ((complex_div:real^2->real^2->real^2) (w:real^2) (z:real^2))
-      ((Cx:real->real^2) ((real_of_num:num->real)1)) =
-      (real_sub:real->real->real)
-      ((real_mul:real->real->real) ((real_of_num:num->real)2)
-      (pi:real))
-      ((Arg:real^2->real)
-      ((complex_div:real^2->real^2->real^2) (z:real^2) (w:real^2))) [33]
+      vector_angle (complex_div w z) (Cx (real_of_num 1)) =
+      real_sub (real_mul (real_of_num 2) pi) (Arg (complex_div z w)) [33]
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MP_TAC (ISPEC (parse_term "z / w:complex") ARG_INV)),4,3,18,32;
-      (vector_angle:real^2->real^2->real)
-      ((complex_mul:real^2->real^2->real^2) (z:real^2)
-      ((complex_div:real^2->real^2->real^2) (w:real^2) (z:real^2)))
-      ((complex_mul:real^2->real^2->real^2) (z:real^2)
-      ((Cx:real->real^2) ((real_of_num:num->real)1))) =
-      (real_sub:real->real->real)
-      ((real_mul:real->real->real) ((real_of_num:num->real)2)
-      (pi:real))
-      ((Arg:real^2->real)
-      ((complex_div:real^2->real^2->real^2) (z:real^2) (w:real^2))) [34]
+      vector_angle (complex_mul z (complex_div w z))
+      (complex_mul z (Cx (real_of_num 1))) =
+      real_sub (real_mul (real_of_num 2) pi) (Arg (complex_div z w)) [34]
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC [VECTOR_ANGLE_COMPLEX_LMUL]),4,3,18,33;
-      (w:real^2) =
-      (complex_mul:real^2->real^2->real^2) (z:real^2)
-      ((complex_div:real^2->real^2->real^2) (w:real^2) (z:real^2)) /\
-      (z:real^2) =
-      (complex_mul:real^2->real^2->real^2) (z:real^2)
-      ((Cx:real->real^2) ((real_of_num:num->real)1))
-      ==> (vector_angle:real^2->real^2->real) (w:real^2) (z:real^2) =
-          (real_sub:real->real->real)
-          ((real_mul:real->real->real) ((real_of_num:num->real)2)
-          (pi:real))
-          ((Arg:real^2->real)
-          ((complex_div:real^2->real^2->real^2) (z:real^2) (w:real^2))) [35]
+      w = complex_mul z (complex_div w z) /\
+      z = complex_mul z (Cx (real_of_num 1))
+      ==> vector_angle w z =
+          real_sub (real_mul (real_of_num 2) pi)
+          (Arg (complex_div z w)) [35]
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN (fun th -> GEN_REWRITE_TAC ((o) LAND_CONV ONCE_DEPTH_CONV) [th])),4,3,18,34;
     qed
       by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (SUBGOAL_THEN (parse_term "w = z * (w / z) /\\ z = z * Cx(&1)") MP_TAC),4,3,18,20,35;
@@ -1479,236 +1527,132 @@ let VECTOR_ANGLE_PRESERVING_EQ_SIMILARITY = Miz3_inline.prove
  (`!f:real^N->real^N.
       linear f /\ (!x y. vector_angle (f x) (f y) = vector_angle x y) <=>
       ?c g. ~(c = &0) /\ orthogonal_transformation g /\ f = \z. c % g z`,
-  ("@binding:Multivariate/geom.ml:468:4:VECTOR_ANGLE_PRESERVING_EQ_SIMILARITY:0", {miz|!(f:real^N->real^N).
-    ((linear:(real^N->real^N)->bool) (f:real^N->real^N) /\
-     (!(x:real^N) (y:real^N).
-          (vector_angle:real^N->real^N->real)
-          ((f:real^N->real^N) (x:real^N))
-          ((f:real^N->real^N) (y:real^N)) =
-          (vector_angle:real^N->real^N->real) (x:real^N) (y:real^N))) =
-    (?(c:real) (g:real^N->real^N).
-         ~((c:real) = (real_of_num:num->real)0) /\
-         (orthogonal_transformation:(real^N->real^N)->bool)
-         (g:real^N->real^N) /\
-         (f:real^N->real^N) =
-         (\(z:real^N). (c:real) % (g:real^N->real^N) (z:real^N))) [1]
+  ("@binding:Multivariate/geom.ml:468:4:VECTOR_ANGLE_PRESERVING_EQ_SIMILARITY:0", {miz|(!(f :real^N->real^N).
+ (linear f /\ (!x y. vector_angle (f x) (f y) = vector_angle x y)) =
+ (?c g.
+      ~(c = (real_of_num 0)) /\
+      orthogonal_transformation g /\
+      f = (\z. c % g z))) [1]
 proof
   let f be real^N->real^N;
-  (!(x:real^N) (y:real^N).
-       (vector_angle:real^N->real^N->real)
-       ((f:real^N->real^N) (x:real^N))
-       ((f:real^N->real^N) (y:real^N)) =
-       (vector_angle:real^N->real^N->real) (x:real^N) (y:real^N))
-  ==> (linear:(real^N->real^N)->bool) (f:real^N->real^N)
-  ==> (?(c:real) (g:real^N->real^N).
-           ~((c:real) = (real_of_num:num->real)0) /\
-           (orthogonal_transformation:(real^N->real^N)->bool)
-           (g:real^N->real^N) /\
-           (f:real^N->real^N) =
-           (\(z:real^N). (c:real) % (g:real^N->real^N) (z:real^N))) [2]
+  (!x y. vector_angle (f x) (f y) = vector_angle x y)
+  ==> linear f
+  ==> (?c g.
+           ~(c = (real_of_num 0)) /\
+           orthogonal_transformation g /\
+           f = (\z. c % g z)) [2]
   proof
-    assume !(x:real^N) (y:real^N).
-               (vector_angle:real^N->real^N->real)
-               ((f:real^N->real^N) (x:real^N))
-               ((f:real^N->real^N) (y:real^N)) =
-               (vector_angle:real^N->real^N->real) (x:real^N)
-               (y:real^N) [3];
-    assume (linear:(real^N->real^N)->bool) (f:real^N->real^N) [4];
-    !(c:real).
-    (?(g:real^N->real^N).
-    (orthogonal_transformation:(real^N->real^N)->bool)
-    (g:real^N->real^N) /\
-    (f:real^N->real^N) =
-    (\(z:real^N). (c:real) % (g:real^N->real^N) (z:real^N)))
-    ==> (?(g:real^N->real^N).
-       ~((c:real) = (real_of_num:num->real)0) /\
-       (orthogonal_transformation:(real^N->real^N)->bool)
-       (g:real^N->real^N) /\
-       (f:real^N->real^N) =
-       (\(z:real^N). (c:real) % (g:real^N->real^N) (z:real^N))) [5]
+    assume !x y. vector_angle (f x) (f y) = vector_angle x y [3];
+    assume linear f [4];
+    !c.
+    (?g. orthogonal_transformation g /\ f = (\z. c % g z))
+    ==> (?g.
+       ~(c = (real_of_num 0)) /\
+       orthogonal_transformation g /\
+       f = (\z. c % g z)) [5]
     proof
       let c be real;
-      !(g:real^N->real^N).
-          (orthogonal_transformation:(real^N->real^N)->bool)
-          (g:real^N->real^N) /\
-          (f:real^N->real^N) =
-          (\(z:real^N). (c:real) % (g:real^N->real^N) (z:real^N))
-          ==> ~((c:real) = (real_of_num:num->real)0) /\
-              (orthogonal_transformation:(real^N->real^N)->bool)
-              (g:real^N->real^N) /\
-              (f:real^N->real^N) =
-              (\(z:real^N). (c:real) % (g:real^N->real^N) (z:real^N)) [6]
+      !g.
+          orthogonal_transformation g /\ f = (\z. c % g z)
+          ==> ~(c = (real_of_num 0)) /\
+              orthogonal_transformation g /\
+              f = (\z. c % g z) [6]
       proof
         let g be real^N->real^N;
-        (c:real) = (real_of_num:num->real)0
-        ==> (f:real^N->real^N) =
-            (\(z:real^N). (c:real) % (g:real^N->real^N) (z:real^N))
-        ==> (orthogonal_transformation:(real^N->real^N)->bool)
-            (g:real^N->real^N)
-        ==> (F:bool) [7]
+        c = (real_of_num 0)
+        ==> f = (\z. c % g z)
+        ==> orthogonal_transformation g
+        ==> F [7]
         proof
-          assume (c:real) = (real_of_num:num->real)0 [8];
-          assume (f:real^N->real^N) =
-                 (\(z:real^N).
-                      (c:real) % (g:real^N->real^N) (z:real^N)) [9];
-          assume (orthogonal_transformation:(real^N->real^N)->bool)
-                 (g:real^N->real^N) [10];
-          (real_lt:real->real->bool) ((real_of_num:num->real)0)
-          (pi:real)
-          ==> ~((real_div:real->real->real) (pi:real)
-                ((real_of_num:num->real)2) =
-                (real_of_num:num->real)0) [11]
+          assume c = (real_of_num 0) [8];
+          assume f = (\z. c % g z) [9];
+          assume orthogonal_transformation g [10];
+          real_lt (real_of_num 0) pi
+          ==> ~(real_div pi (real_of_num 2) = (real_of_num 0)) [11]
             by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (REAL_ARITH_TAC),4,10,9,8;
-          ~((real_div:real->real->real) (pi:real)
-            ((real_of_num:num->real)2) =
-            (real_of_num:num->real)0) [12]
+          ~(real_div pi (real_of_num 2) = (real_of_num 0)) [12]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MP_TAC PI_POS),4,10,9,8,11;
-          ~((real_div:real->real->real) (pi:real)
-            ((real_of_num:num->real)2) =
-            (if (basis:num->real^N) 1 = (vec:num->real^N) 0
-             then (real_div:real->real->real) (pi:real)
-                  ((real_of_num:num->real)2)
-             else (real_of_num:num->real)0)) [13]
+          ~(real_div pi (real_of_num 2) =
+            (if (basis :num->real^N) 1 = vec 0
+             then real_div pi (real_of_num 2)
+             else (real_of_num 0))) [13]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (SIMP_TAC [BASIS_NONZERO; DIMINDEX_GE_1; LE_REFL]),4,10,9,8,12;
-          (vector_angle:real^N->real^N->real)
-          ((f:real^N->real^N) ((basis:num->real^N) 1))
-          ((f:real^N->real^N) ((basis:num->real^N) 1)) =
-          (vector_angle:real^N->real^N->real) ((basis:num->real^N) 1)
-          ((basis:num->real^N) 1)
-          ==> (F:bool) [14]
+          (vector_angle :real^N->real^N->real) (f (basis 1))
+          (f (basis 1)) =
+          (vector_angle :real^N->real^N->real) (basis 1) (basis 1)
+          ==> F [14]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [VECTOR_ANGLE_REFL; VECTOR_MUL_LZERO]),4,10,9,8,13;
         qed
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
   ((o) MP_TAC
      (SPECL [parse_term "basis 1:real^N"; parse_term "basis 1:real^N"]))),4,3,10,9,8,14;
-        (f:real^N->real^N) =
-        (\(z:real^N). (c:real) % (g:real^N->real^N) (z:real^N))
-        ==> (orthogonal_transformation:(real^N->real^N)->bool)
-            (g:real^N->real^N)
-        ==> (orthogonal_transformation:(real^N->real^N)->bool)
-            (g:real^N->real^N) [15]
+        f = (\z. c % g z)
+        ==> orthogonal_transformation g
+        ==> orthogonal_transformation g [15]
         proof
-          assume (f:real^N->real^N) =
-                 (\(z:real^N).
-                      (c:real) % (g:real^N->real^N) (z:real^N)) [16];
-          assume (orthogonal_transformation:(real^N->real^N)->bool)
-                 (g:real^N->real^N) [17];
+          assume f = (\z. c % g z) [16];
+          assume orthogonal_transformation g [17];
         qed by ACCEPT_TAC,17;
-        (f:real^N->real^N) =
-        (\(z:real^N). (c:real) % (g:real^N->real^N) (z:real^N))
-        ==> (orthogonal_transformation:(real^N->real^N)->bool)
-            (g:real^N->real^N)
-        ==> (f:real^N->real^N) =
-            (\(z:real^N). (c:real) % (g:real^N->real^N) (z:real^N)) [18]
+        f = (\z. c % g z)
+        ==> orthogonal_transformation g
+        ==> f = (\z. c % g z) [18]
         proof
-          assume (f:real^N->real^N) =
-                 (\(z:real^N).
-                      (c:real) % (g:real^N->real^N) (z:real^N)) [19];
-          assume (orthogonal_transformation:(real^N->real^N)->bool)
-                 (g:real^N->real^N) [20];
+          assume f = (\z. c % g z) [19];
+          assume orthogonal_transformation g [20];
         qed by ACCEPT_TAC,19;
       qed by MIZ3_HOL_BRANCHES [""; ""] 3 (REPEAT STRIP_TAC),4,3,7,15,18;
     qed by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC MONO_EXISTS),4,3,6;
-    (?(c:real) (g:real^N->real^N).
-    (orthogonal_transformation:(real^N->real^N)->bool) (g:real^N->real^N) /\
-    (f:real^N->real^N) =
-    (\(z:real^N). (c:real) % (g:real^N->real^N) (z:real^N)))
-    ==> (?(c:real) (g:real^N->real^N).
-    ~((c:real) = (real_of_num:num->real)0) /\
-    (orthogonal_transformation:(real^N->real^N)->bool)
-    (g:real^N->real^N) /\
-    (f:real^N->real^N) =
-    (\(z:real^N). (c:real) % (g:real^N->real^N) (z:real^N))) [21]
+    (?c g. orthogonal_transformation g /\ f = (\z. c % g z))
+    ==> (?c g.
+    ~(c = (real_of_num 0)) /\
+    orthogonal_transformation g /\
+    f = (\z. c % g z)) [21]
       by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC MONO_EXISTS),4,3,5;
-    ((linear:(real^N->real^N)->bool) (f:real^N->real^N) /\
-    (!(x:real^N) (y:real^N).
-    (orthogonal:real^N->real^N->bool) (x:real^N) (y:real^N)
-    ==> (orthogonal:real^N->real^N->bool) ((f:real^N->real^N) (x:real^N))
-    ((f:real^N->real^N) (y:real^N)))) =
-    (?(c:real) (g:real^N->real^N).
-    (orthogonal_transformation:(real^N->real^N)->bool) (g:real^N->real^N) /\
-    (f:real^N->real^N) =
-    (\(z:real^N). (c:real) % (g:real^N->real^N) (z:real^N)))
-    ==> (?(c:real) (g:real^N->real^N).
-    ~((c:real) = (real_of_num:num->real)0) /\
-    (orthogonal_transformation:(real^N->real^N)->bool)
-    (g:real^N->real^N) /\
-    (f:real^N->real^N) =
-    (\(z:real^N). (c:real) % (g:real^N->real^N) (z:real^N))) [22]
+    (linear f /\ (!x y. orthogonal x y ==> orthogonal (f x) (f y))) =
+    (?c g. orthogonal_transformation g /\ f = (\z. c % g z))
+    ==> (?c g.
+    ~(c = (real_of_num 0)) /\
+    orthogonal_transformation g /\
+    f = (\z. c % g z)) [22]
       by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [ORTHOGONAL_VECTOR_ANGLE]),4,3,21;
   qed by MIZ3_HOL_BRANCHES [""; ""] 1 (MP_TAC
   (ISPEC (parse_term "f:real^N->real^N")
      ORTHOGONALITY_PRESERVING_EQ_SIMILARITY)),4,3,22;
-  (linear:(real^N->real^N)->bool) (f:real^N->real^N) /\
-  (!(x:real^N) (y:real^N).
-       (vector_angle:real^N->real^N->real)
-       ((f:real^N->real^N) (x:real^N))
-       ((f:real^N->real^N) (y:real^N)) =
-       (vector_angle:real^N->real^N->real) (x:real^N) (y:real^N))
-  ==> (?(c:real) (g:real^N->real^N).
-           ~((c:real) = (real_of_num:num->real)0) /\
-           (orthogonal_transformation:(real^N->real^N)->bool)
-           (g:real^N->real^N) /\
-           (f:real^N->real^N) =
-           (\(z:real^N). (c:real) % (g:real^N->real^N) (z:real^N))) [23]
+  linear f /\ (!x y. vector_angle (f x) (f y) = vector_angle x y)
+  ==> (?c g.
+           ~(c = (real_of_num 0)) /\
+           orthogonal_transformation g /\
+           f = (\z. c % g z)) [23]
     by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),2;
-  !(g:real^N->real^N) (c:real).
-      (f:real^N->real^N) =
-      (\(z:real^N). (c:real) % (g:real^N->real^N) (z:real^N))
-      ==> (orthogonal_transformation:(real^N->real^N)->bool)
-          (g:real^N->real^N)
-      ==> ~((c:real) = (real_of_num:num->real)0)
-      ==> (linear:(real^N->real^N)->bool) (f:real^N->real^N) /\
-          (!(x:real^N) (y:real^N).
-               (vector_angle:real^N->real^N->real)
-               ((f:real^N->real^N) (x:real^N))
-               ((f:real^N->real^N) (y:real^N)) =
-               (vector_angle:real^N->real^N->real) (x:real^N)
-               (y:real^N)) [24]
+  !g c.
+      f = (\z. c % g z)
+      ==> orthogonal_transformation g
+      ==> ~(c = (real_of_num 0))
+      ==> linear f /\
+          (!x y. vector_angle (f x) (f y) = vector_angle x y) [24]
   proof
     let g be real^N->real^N;
     let c be real;
-    assume (f:real^N->real^N) =
-           (\(z:real^N). (c:real) % (g:real^N->real^N) (z:real^N)) [25];
-    assume (orthogonal_transformation:(real^N->real^N)->bool)
-           (g:real^N->real^N) [26];
-    assume ~((c:real) = (real_of_num:num->real)0) [27];
-    !(x:real^N) (y:real^N).
-    (vector_angle:real^N->real^N->real) ((g:real^N->real^N) (x:real^N))
-    ((g:real^N->real^N) (y:real^N)) =
-    (vector_angle:real^N->real^N->real) (x:real^N) (y:real^N) [28]
+    assume f = (\z. c % g z) [25];
+    assume orthogonal_transformation g [26];
+    assume ~(c = (real_of_num 0)) [27];
+    !x y. vector_angle (g x) (g y) = vector_angle x y [28]
       by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC [VECTOR_ANGLE_ORTHOGONAL_TRANSFORMATION]),27,26,25;
-    !(x:real^N) (y:real^N).
-    (if (real_le:real->real->bool) ((real_of_num:num->real)0) (c:real)
-     then (vector_angle:real^N->real^N->real) ((g:real^N->real^N) (x:real^N))
-    ((g:real^N->real^N) (y:real^N))
-     else (real_sub:real->real->real) (pi:real)
-    ((real_sub:real->real->real) (pi:real)
-    ((vector_angle:real^N->real^N->real)
-     ((g:real^N->real^N) (x:real^N))
-    ((g:real^N->real^N) (y:real^N))))) =
-    (vector_angle:real^N->real^N->real) (x:real^N) (y:real^N) [29]
+    !x y.
+    (if real_le (real_of_num 0) c
+     then vector_angle (g x) (g y)
+     else real_sub pi (real_sub pi (vector_angle (g x) (g y)))) =
+    vector_angle x y [29]
       by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [REAL_ARITH (parse_term "pi - (pi - x) = x"); COND_ID]),27,26,25,28;
-    !(x:real^N) (y:real^N).
-    (vector_angle:real^N->real^N->real)
-    ((c:real) % (g:real^N->real^N) (x:real^N))
-    ((c:real) % (g:real^N->real^N) (y:real^N)) =
-    (vector_angle:real^N->real^N->real) (x:real^N) (y:real^N) [30]
+    !x y. vector_angle (c % g x) (c % g y) = vector_angle x y [30]
       by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC [VECTOR_ANGLE_LMUL; VECTOR_ANGLE_RMUL]),27,26,25,29;
   qed
     by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC [ORTHOGONAL_TRANSFORMATION_LINEAR; LINEAR_COMPOSE_CMUL]),27,26,25,30;
-  (?(c:real) (g:real^N->real^N).
-       ~((c:real) = (real_of_num:num->real)0) /\
-       (orthogonal_transformation:(real^N->real^N)->bool)
-       (g:real^N->real^N) /\
-       (f:real^N->real^N) =
-       (\(z:real^N). (c:real) % (g:real^N->real^N) (z:real^N)))
-  ==> (linear:(real^N->real^N)->bool) (f:real^N->real^N) /\
-      (!(x:real^N) (y:real^N).
-           (vector_angle:real^N->real^N->real)
-           ((f:real^N->real^N) (x:real^N))
-           ((f:real^N->real^N) (y:real^N)) =
-           (vector_angle:real^N->real^N->real) (x:real^N) (y:real^N)) [31]
+  (?c g.
+       ~(c = (real_of_num 0)) /\
+       orthogonal_transformation g /\
+       f = (\z. c % g z))
+  ==> linear f /\ (!x y. vector_angle (f x) (f y) = vector_angle x y) [31]
     by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),24;
 qed by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),23,31;
 |miz}));;
@@ -2077,10 +2021,10 @@ let SIN_OPPOSITE_OVER_HYPOTENUSE = Miz3_inline.prove
   ("@binding:Multivariate/geom.ml:688:4:SIN_OPPOSITE_OVER_HYPOTENUSE:0", {miz|!(A:real^N) B C. (orthogonal (A - B) (C - B) /\ ~(A = C)
 ==> sin (angle (B,A,C)) = dist (C,B) / dist (A,C))
 proof
-  forall (A :real^N) B C.
-      orthogonal ((A :real^N) - B) (C - B) /\ ~((A :real^N) = C)
-      ==> sin (angle (B,(A :real^N),C)) * dist ((A :real^N),C) =
-          dist (C,B) [sufficient] by (ONCE_REWRITE_TAC [REAL_MUL_SYM] THEN SIMP_TAC [SIN_OPPOSITE_HYPOTENUSE]);
+  (!(A :real^N).
+   forall B C.
+       orthogonal (A - B) (C - B) /\ ~(A = C)
+       ==> sin (angle (B,A,C)) * dist (A,C) = dist (C,B)) [sufficient] by (ONCE_REWRITE_TAC [REAL_MUL_SYM] THEN SIMP_TAC [SIN_OPPOSITE_HYPOTENUSE]);
 qed by SIMP_TAC [REAL_EQ_RDIV_EQ; DIST_POS_LT], sufficient;
 |miz}));;
 
@@ -2159,374 +2103,148 @@ qed by (REWRITE_TAC
 let LAW_OF_SINES = Miz3_inline.prove
  (`!A B C:real^N.
       sin(angle(A,B,C)) * dist(B,C) = sin(angle(B,A,C)) * dist(A,C)`,
-  ("@binding:Multivariate/geom.ml:736:4:LAW_OF_SINES:0", {miz|!(A:real^N) (B:real^N) (C:real^N).
-    (real_mul:real->real->real)
-    ((sin:real->real)
-    ((angle:real^N#real^N#real^N->real)
-    ((A:real^N),(B:real^N),(C:real^N))))
-    ((distance:real^N#real^N->real) ((B:real^N),(C:real^N))) =
-    (real_mul:real->real->real)
-    ((sin:real->real)
-    ((angle:real^N#real^N#real^N->real)
-    ((B:real^N),(A:real^N),(C:real^N))))
-    ((distance:real^N#real^N->real) ((A:real^N),(C:real^N))) [1]
+  ("@binding:Multivariate/geom.ml:736:4:LAW_OF_SINES:0", {miz|(!(A :real^N).
+ !B C.
+     real_mul (sin (angle (A,B,C))) (distance (B,C)) =
+     real_mul (sin (angle (B,A,C))) (distance (A,C))) [1]
 proof
-  !(B:real^N) (A:real^N) (C:real^N).
-      (real_mul:real->real->real)
-      ((sin:real->real)
-      ((angle:real^N#real^N#real^N->real)
-      ((A:real^N),(B:real^N),(C:real^N))))
-      ((distance:real^N#real^N->real) ((B:real^N),(C:real^N))) =
-      (real_mul:real->real->real)
-      ((sin:real->real)
-      ((angle:real^N#real^N#real^N->real)
-      ((B:real^N),(A:real^N),(C:real^N))))
-      ((distance:real^N#real^N->real) ((A:real^N),(C:real^N))) [2]
+  !B (A :real^N) C.
+      real_mul (sin (angle ((A :real^N),B,C))) (distance (B,C)) =
+      real_mul (sin (angle (B,(A :real^N),C)))
+      (distance ((A :real^N),C)) [2]
   proof
     let B A C be real^N;
-    (A:real^N) = (B:real^N)
-    ==> (real_mul:real->real->real)
-    ((real_sub:real->real->real) ((real_of_num:num->real)1)
-    ((real_pow:real->num->real)
-    ((cos:real->real)
-    ((angle:real^N#real^N#real^N->real) ((A:real^N),(B:real^N),(C:real^N))))
-    2))
-    ((real_pow:real->num->real)
-    ((distance:real^N#real^N->real) ((B:real^N),(C:real^N)))
-    2) =
-    (real_mul:real->real->real)
-    ((real_sub:real->real->real) ((real_of_num:num->real)1)
-    ((real_pow:real->num->real)
-    ((cos:real->real)
-    ((angle:real^N#real^N#real^N->real) ((B:real^N),(A:real^N),(C:real^N))))
-    2))
-    ((real_pow:real->num->real)
-    ((distance:real^N#real^N->real) ((A:real^N),(C:real^N)))
-    2) [3]
+    A = B
+    ==> real_mul (real_sub (real_of_num 1) (real_pow (cos (angle (A,B,C))) 2))
+    (real_pow (distance (B,C)) 2) =
+    real_mul (real_sub (real_of_num 1) (real_pow (cos (angle (B,A,C))) 2))
+    (real_pow (distance (A,C)) 2) [3]
     proof
-      assume (A:real^N) = (B:real^N) [4];
+      assume A = B [4];
     qed
       by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [ANGLE_REFL; COS_PI2]),4;
-    ~((A:real^N) = (B:real^N))
-    ==> (real_mul:real->real->real)
-    ((real_sub:real->real->real) ((real_of_num:num->real)1)
-    ((real_pow:real->num->real)
-    ((cos:real->real)
-    ((angle:real^N#real^N#real^N->real) ((A:real^N),(B:real^N),(C:real^N))))
-    2))
-    ((real_pow:real->num->real)
-    ((distance:real^N#real^N->real) ((B:real^N),(C:real^N)))
-    2) =
-    (real_mul:real->real->real)
-    ((real_sub:real->real->real) ((real_of_num:num->real)1)
-    ((real_pow:real->num->real)
-    ((cos:real->real)
-    ((angle:real^N#real^N#real^N->real) ((B:real^N),(A:real^N),(C:real^N))))
-    2))
-    ((real_pow:real->num->real)
-    ((distance:real^N#real^N->real) ((A:real^N),(C:real^N)))
-    2) [5]
+    ~(A = B)
+    ==> real_mul (real_sub (real_of_num 1) (real_pow (cos (angle (A,B,C))) 2))
+    (real_pow (distance (B,C)) 2) =
+    real_mul (real_sub (real_of_num 1) (real_pow (cos (angle (B,A,C))) 2))
+    (real_pow (distance (A,C)) 2) [5]
     proof
-      assume ~((A:real^N) = (B:real^N)) [6];
-      ~((vector_sub:real^N->real^N->real^N) (A:real^N) (B:real^N) =
-        (vec:num->real^N) 0)
-      ==> (real_mul:real->real->real)
-          ((real_sub:real->real->real) ((real_of_num:num->real)1)
-          ((real_pow:real->num->real)
-           ((cos:real->real)
-           ((angle:real^N#real^N#real^N->real)
-           ((A:real^N),(B:real^N),(C:real^N))))
-          2))
-          ((real_pow:real->num->real)
-           ((distance:real^N#real^N->real) ((B:real^N),(C:real^N)))
-          2) =
-          (real_mul:real->real->real)
-          ((real_sub:real->real->real) ((real_of_num:num->real)1)
-          ((real_pow:real->num->real)
-           ((cos:real->real)
-           ((angle:real^N#real^N#real^N->real)
-           ((B:real^N),(A:real^N),(C:real^N))))
-          2))
-          ((real_pow:real->num->real)
-           ((distance:real^N#real^N->real) ((A:real^N),(C:real^N)))
-          2) [7]
+      assume ~(A = B) [6];
+      ~(vector_sub A B = vec 0)
+      ==> real_mul
+          (real_sub (real_of_num 1) (real_pow (cos (angle (A,B,C))) 2))
+          (real_pow (distance (B,C)) 2) =
+          real_mul
+          (real_sub (real_of_num 1) (real_pow (cos (angle (B,A,C))) 2))
+          (real_pow (distance (A,C)) 2) [7]
       proof
-        assume ~((vector_sub:real^N->real^N->real^N) (A:real^N)
-                 (B:real^N) =
-                 (vec:num->real^N) 0) [8];
-        ~((vector_norm:real^N->real)
-          ((vector_sub:real^N->real^N->real^N) (A:real^N) (B:real^N)) =
-          (real_of_num:num->real)0)
-        ==> (real_mul:real->real->real)
-            ((real_sub:real->real->real) ((real_of_num:num->real)1)
-            ((real_pow:real->num->real)
-             ((cos:real->real)
-             ((angle:real^N#real^N#real^N->real)
-             ((A:real^N),(B:real^N),(C:real^N))))
-            2))
-            ((real_pow:real->num->real)
-             ((distance:real^N#real^N->real) ((B:real^N),(C:real^N)))
-            2) =
-            (real_mul:real->real->real)
-            ((real_sub:real->real->real) ((real_of_num:num->real)1)
-            ((real_pow:real->num->real)
-             ((cos:real->real)
-             ((angle:real^N#real^N#real^N->real)
-             ((B:real^N),(A:real^N),(C:real^N))))
-            2))
-            ((real_pow:real->num->real)
-             ((distance:real^N#real^N->real) ((A:real^N),(C:real^N)))
-            2) [9]
+        assume ~(vector_sub A B = vec 0) [8];
+        ~(vector_norm (vector_sub A B) = (real_of_num 0))
+        ==> real_mul
+            (real_sub (real_of_num 1)
+            (real_pow (cos (angle (A,B,C))) 2))
+            (real_pow (distance (B,C)) 2) =
+            real_mul
+            (real_sub (real_of_num 1)
+            (real_pow (cos (angle (B,A,C))) 2))
+            (real_pow (distance (A,C)) 2) [9]
         proof
-          assume ~((vector_norm:real^N->real)
-                   ((vector_sub:real^N->real^N->real^N) (A:real^N)
-                   (B:real^N)) =
-                   (real_of_num:num->real)0) [10];
-          (real_sub:real->real->real)
-          ((real_mul:real->real->real)
-           ((real_sub:real->real->real)
-            ((real_sub:real->real->real) ((A:real^N) dot (A:real^N))
-            ((A:real^N) dot (B:real^N)))
-           ((real_sub:real->real->real) ((A:real^N) dot (B:real^N))
-           ((B:real^N) dot (B:real^N))))
-          ((real_sub:real->real->real)
-           ((real_sub:real->real->real) ((C:real^N) dot (C:real^N))
-           ((B:real^N) dot (C:real^N)))
-          ((real_sub:real->real->real) ((B:real^N) dot (C:real^N))
-          ((B:real^N) dot (B:real^N)))))
-          ((real_pow:real->num->real)
-           ((real_sub:real->real->real)
-            ((real_sub:real->real->real) ((A:real^N) dot (C:real^N))
-            ((A:real^N) dot (B:real^N)))
-           ((real_sub:real->real->real) ((B:real^N) dot (C:real^N))
-           ((B:real^N) dot (B:real^N))))
+          assume ~(vector_norm (vector_sub A B) = (real_of_num 0)) [10];
+          real_sub
+          (real_mul
+           (real_sub (real_sub (A dot A) (A dot B))
+           (real_sub (A dot B) (B dot B)))
+          (real_sub (real_sub (C dot C) (B dot C))
+          (real_sub (B dot C) (B dot B))))
+          (real_pow
+           (real_sub (real_sub (A dot C) (A dot B))
+           (real_sub (B dot C) (B dot B)))
           2) =
-          (real_sub:real->real->real)
-          ((real_mul:real->real->real)
-           ((real_sub:real->real->real)
-            ((real_sub:real->real->real) ((B:real^N) dot (B:real^N))
-            ((A:real^N) dot (B:real^N)))
-           ((real_sub:real->real->real) ((A:real^N) dot (B:real^N))
-           ((A:real^N) dot (A:real^N))))
-          ((real_sub:real->real->real)
-           ((real_sub:real->real->real) ((C:real^N) dot (C:real^N))
-           ((A:real^N) dot (C:real^N)))
-          ((real_sub:real->real->real) ((A:real^N) dot (C:real^N))
-          ((A:real^N) dot (A:real^N)))))
-          ((real_pow:real->num->real)
-           ((real_sub:real->real->real)
-            ((real_sub:real->real->real) ((B:real^N) dot (C:real^N))
-            ((A:real^N) dot (B:real^N)))
-           ((real_sub:real->real->real) ((A:real^N) dot (C:real^N))
-           ((A:real^N) dot (A:real^N))))
+          real_sub
+          (real_mul
+           (real_sub (real_sub (B dot B) (A dot B))
+           (real_sub (A dot B) (A dot A)))
+          (real_sub (real_sub (C dot C) (A dot C))
+          (real_sub (A dot C) (A dot A))))
+          (real_pow
+           (real_sub (real_sub (B dot C) (A dot B))
+           (real_sub (A dot C) (A dot A)))
           2) [11] from CONV_TAC REAL_RING;
-          (real_sub:real->real->real)
-          ((real_mul:real->real->real)
-           ((vector_sub:real^N->real^N->real^N) (A:real^N) (B:real^N) dot
-            (vector_sub:real^N->real^N->real^N) (A:real^N) (B:real^N))
-          ((vector_sub:real^N->real^N->real^N) (C:real^N) (B:real^N) dot
-           (vector_sub:real^N->real^N->real^N) (C:real^N) (B:real^N)))
-          ((real_pow:real->num->real)
-           ((vector_sub:real^N->real^N->real^N) (A:real^N) (B:real^N) dot
-            (vector_sub:real^N->real^N->real^N) (C:real^N) (B:real^N))
-          2) =
-          (real_sub:real->real->real)
-          ((real_mul:real->real->real)
-           ((vector_sub:real^N->real^N->real^N) (B:real^N) (A:real^N) dot
-            (vector_sub:real^N->real^N->real^N) (B:real^N) (A:real^N))
-          ((vector_sub:real^N->real^N->real^N) (C:real^N) (A:real^N) dot
-           (vector_sub:real^N->real^N->real^N) (C:real^N) (A:real^N)))
-          ((real_pow:real->num->real)
-           ((vector_sub:real^N->real^N->real^N) (B:real^N) (A:real^N) dot
-            (vector_sub:real^N->real^N->real^N) (C:real^N) (A:real^N))
-          2) [12]
+          real_sub
+          (real_mul (vector_sub A B dot vector_sub A B)
+          (vector_sub C B dot vector_sub C B))
+          (real_pow (vector_sub A B dot vector_sub C B) 2) =
+          real_sub
+          (real_mul (vector_sub B A dot vector_sub B A)
+          (vector_sub C A dot vector_sub C A))
+          (real_pow (vector_sub B A dot vector_sub C A) 2) [12]
             by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [DOT_LSUB; DOT_RSUB; DOT_SYM]),11;
-          (real_sub:real->real->real)
-          ((real_pow:real->num->real)
-           ((real_mul:real->real->real)
-            ((distance:real^N#real^N->real) ((A:real^N),(B:real^N)))
-           ((distance:real^N#real^N->real) ((C:real^N),(B:real^N))))
-          2)
-          ((real_pow:real->num->real)
-           ((vector_sub:real^N->real^N->real^N) (A:real^N) (B:real^N) dot
-            (vector_sub:real^N->real^N->real^N) (C:real^N) (B:real^N))
-          2) =
-          (real_sub:real->real->real)
-          ((real_pow:real->num->real)
-           ((real_mul:real->real->real)
-            ((distance:real^N#real^N->real) ((B:real^N),(A:real^N)))
-           ((distance:real^N#real^N->real) ((C:real^N),(A:real^N))))
-          2)
-          ((real_pow:real->num->real)
-           ((vector_sub:real^N->real^N->real^N) (B:real^N) (A:real^N) dot
-            (vector_sub:real^N->real^N->real^N) (C:real^N) (A:real^N))
-          2) [13]
+          real_sub
+          (real_pow (real_mul (distance (A,B)) (distance (C,B))) 2)
+          (real_pow (vector_sub A B dot vector_sub C B) 2) =
+          real_sub
+          (real_pow (real_mul (distance (B,A)) (distance (C,A))) 2)
+          (real_pow (vector_sub B A dot vector_sub C A) 2) [13]
             by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [REAL_POW_MUL; dist; NORM_POW_2]),12;
-          (real_sub:real->real->real)
-          ((real_mul:real->real->real)
-           ((real_pow:real->num->real)
-            ((distance:real^N#real^N->real) ((A:real^N),(B:real^N)))
-           2)
-          ((real_pow:real->num->real)
-           ((distance:real^N#real^N->real) ((C:real^N),(B:real^N)))
-          2))
-          ((real_mul:real->real->real)
-           ((real_pow:real->num->real)
-            ((distance:real^N#real^N->real) ((A:real^N),(B:real^N)))
-           2)
-          ((real_mul:real->real->real)
-           ((real_pow:real->num->real)
-            ((distance:real^N#real^N->real) ((C:real^N),(B:real^N)))
-           2)
-          ((real_pow:real->num->real)
-           ((cos:real->real)
-           ((angle:real^N#real^N#real^N->real)
-           ((A:real^N),(B:real^N),(C:real^N))))
-          2))) =
-          (real_sub:real->real->real)
-          ((real_mul:real->real->real)
-           ((real_pow:real->num->real)
-            ((distance:real^N#real^N->real) ((B:real^N),(A:real^N)))
-           2)
-          ((real_pow:real->num->real)
-           ((distance:real^N#real^N->real) ((C:real^N),(A:real^N)))
-          2))
-          ((real_mul:real->real->real)
-           ((real_pow:real->num->real)
-            ((distance:real^N#real^N->real) ((B:real^N),(A:real^N)))
-           2)
-          ((real_mul:real->real->real)
-           ((real_pow:real->num->real)
-            ((distance:real^N#real^N->real) ((C:real^N),(A:real^N)))
-           2)
-          ((real_pow:real->num->real)
-           ((cos:real->real)
-           ((angle:real^N#real^N#real^N->real)
-           ((B:real^N),(A:real^N),(C:real^N))))
-          2))) [14]
+          real_sub
+          (real_mul (real_pow (distance (A,B)) 2)
+          (real_pow (distance (C,B)) 2))
+          (real_mul (real_pow (distance (A,B)) 2)
+          (real_mul (real_pow (distance (C,B)) 2)
+          (real_pow (cos (angle (A,B,C))) 2))) =
+          real_sub
+          (real_mul (real_pow (distance (B,A)) 2)
+          (real_pow (distance (C,A)) 2))
+          (real_mul (real_pow (distance (B,A)) 2)
+          (real_mul (real_pow (distance (C,A)) 2)
+          (real_pow (cos (angle (B,A,C))) 2))) [14]
             by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [GSYM REAL_POW_MUL; GSYM ANGLE]),13;
-          (real_mul:real->real->real)
-          ((real_pow:real->num->real)
-           ((distance:real^N#real^N->real) ((A:real^N),(B:real^N)))
-          2)
-          ((real_mul:real->real->real)
-           ((real_sub:real->real->real) ((real_of_num:num->real)1)
-           ((real_pow:real->num->real)
-            ((cos:real->real)
-            ((angle:real^N#real^N#real^N->real)
-            ((A:real^N),(B:real^N),(C:real^N))))
-           2))
-          ((real_pow:real->num->real)
-           ((distance:real^N#real^N->real) ((C:real^N),(B:real^N)))
-          2)) =
-          (real_mul:real->real->real)
-          ((real_pow:real->num->real)
-           ((distance:real^N#real^N->real) ((B:real^N),(A:real^N)))
-          2)
-          ((real_mul:real->real->real)
-           ((real_sub:real->real->real) ((real_of_num:num->real)1)
-           ((real_pow:real->num->real)
-            ((cos:real->real)
-            ((angle:real^N#real^N#real^N->real)
-            ((B:real^N),(A:real^N),(C:real^N))))
-           2))
-          ((real_pow:real->num->real)
-           ((distance:real^N#real^N->real) ((C:real^N),(A:real^N)))
-          2)) [15]
+          real_mul (real_pow (distance (A,B)) 2)
+          (real_mul
+           (real_sub (real_of_num 1)
+           (real_pow (cos (angle (A,B,C))) 2))
+          (real_pow (distance (C,B)) 2)) =
+          real_mul (real_pow (distance (B,A)) 2)
+          (real_mul
+           (real_sub (real_of_num 1)
+           (real_pow (cos (angle (B,A,C))) 2))
+          (real_pow (distance (C,A)) 2)) [15]
             by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC
   [REAL_RING
      (parse_term
         "a * (&1 - x) * b = c * (&1 - y) * d <=>\n    a * b - a * b * x = c * d - c * d * y")]),14;
-          (real_mul:real->real->real)
-          ((real_pow:real->num->real)
-           ((distance:real^N#real^N->real) ((A:real^N),(B:real^N)))
-          2)
-          ((real_mul:real->real->real)
-           ((real_sub:real->real->real) ((real_of_num:num->real)1)
-           ((real_pow:real->num->real)
-            ((cos:real->real)
-            ((angle:real^N#real^N#real^N->real)
-            ((A:real^N),(B:real^N),(C:real^N))))
-           2))
-          ((real_pow:real->num->real)
-           ((distance:real^N#real^N->real) ((C:real^N),(B:real^N)))
-          2)) =
-          (real_mul:real->real->real)
-          ((real_pow:real->num->real)
-           ((distance:real^N#real^N->real) ((A:real^N),(B:real^N)))
-          2)
-          ((real_mul:real->real->real)
-           ((real_sub:real->real->real) ((real_of_num:num->real)1)
-           ((real_pow:real->num->real)
-            ((cos:real->real)
-            ((angle:real^N#real^N#real^N->real)
-            ((B:real^N),(A:real^N),(C:real^N))))
-           2))
-          ((real_pow:real->num->real)
-           ((distance:real^N#real^N->real) ((C:real^N),(A:real^N)))
-          2)) [16]
+          real_mul (real_pow (distance (A,B)) 2)
+          (real_mul
+           (real_sub (real_of_num 1)
+           (real_pow (cos (angle (A,B,C))) 2))
+          (real_pow (distance (C,B)) 2)) =
+          real_mul (real_pow (distance (A,B)) 2)
+          (real_mul
+           (real_sub (real_of_num 1)
+           (real_pow (cos (angle (B,A,C))) 2))
+          (real_pow (distance (C,A)) 2)) [16]
             by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC ((o) ((o) RAND_CONV LAND_CONV) ONCE_DEPTH_CONV) [DIST_SYM]),15;
-          (real_mul:real->real->real)
-          ((real_pow:real->num->real)
-           ((vector_norm:real^N->real)
-           ((vector_sub:real^N->real^N->real^N) (A:real^N) (B:real^N)))
-          2)
-          ((real_mul:real->real->real)
-           ((real_sub:real->real->real) ((real_of_num:num->real)1)
-           ((real_pow:real->num->real)
-            ((cos:real->real)
-            ((angle:real^N#real^N#real^N->real)
-            ((A:real^N),(B:real^N),(C:real^N))))
-           2))
-          ((real_pow:real->num->real)
-           ((distance:real^N#real^N->real) ((C:real^N),(B:real^N)))
-          2)) =
-          (real_mul:real->real->real)
-          ((real_pow:real->num->real)
-           ((vector_norm:real^N->real)
-           ((vector_sub:real^N->real^N->real^N) (A:real^N) (B:real^N)))
-          2)
-          ((real_mul:real->real->real)
-           ((real_sub:real->real->real) ((real_of_num:num->real)1)
-           ((real_pow:real->num->real)
-            ((cos:real->real)
-            ((angle:real^N#real^N#real^N->real)
-            ((B:real^N),(A:real^N),(C:real^N))))
-           2))
-          ((real_pow:real->num->real)
-           ((distance:real^N#real^N->real) ((C:real^N),(A:real^N)))
-          2)) [17]
+          real_mul (real_pow (vector_norm (vector_sub A B)) 2)
+          (real_mul
+           (real_sub (real_of_num 1)
+           (real_pow (cos (angle (A,B,C))) 2))
+          (real_pow (distance (C,B)) 2)) =
+          real_mul (real_pow (vector_norm (vector_sub A B)) 2)
+          (real_mul
+           (real_sub (real_of_num 1)
+           (real_pow (cos (angle (B,A,C))) 2))
+          (real_pow (distance (C,A)) 2)) [17]
             by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [GSYM dist]),16;
-          (real_mul:real->real->real)
-          ((real_pow:real->num->real)
-           ((vector_norm:real^N->real)
-           ((vector_sub:real^N->real^N->real^N) (A:real^N) (B:real^N)))
-          2)
-          ((real_mul:real->real->real)
-           ((real_sub:real->real->real) ((real_of_num:num->real)1)
-           ((real_pow:real->num->real)
-            ((cos:real->real)
-            ((angle:real^N#real^N#real^N->real)
-            ((A:real^N),(B:real^N),(C:real^N))))
-           2))
-          ((real_pow:real->num->real)
-           ((distance:real^N#real^N->real) ((B:real^N),(C:real^N)))
-          2)) =
-          (real_mul:real->real->real)
-          ((real_pow:real->num->real)
-           ((vector_norm:real^N->real)
-           ((vector_sub:real^N->real^N->real^N) (A:real^N) (B:real^N)))
-          2)
-          ((real_mul:real->real->real)
-           ((real_sub:real->real->real) ((real_of_num:num->real)1)
-           ((real_pow:real->num->real)
-            ((cos:real->real)
-            ((angle:real^N#real^N#real^N->real)
-            ((B:real^N),(A:real^N),(C:real^N))))
-           2))
-          ((real_pow:real->num->real)
-           ((distance:real^N#real^N->real) ((A:real^N),(C:real^N)))
-          2)) [18]
+          real_mul (real_pow (vector_norm (vector_sub A B)) 2)
+          (real_mul
+           (real_sub (real_of_num 1)
+           (real_pow (cos (angle (A,B,C))) 2))
+          (real_pow (distance (B,C)) 2)) =
+          real_mul (real_pow (vector_norm (vector_sub A B)) 2)
+          (real_mul
+           (real_sub (real_of_num 1)
+           (real_pow (cos (angle (B,A,C))) 2))
+          (real_pow (distance (A,C)) 2)) [18]
             by MIZ3_HOL_BRANCHES [] 1 (ONCE_REWRITE_TAC [DIST_SYM]),17;
         qed
           by MIZ3_HOL_BRANCHES [""] 1 (FIRST_X_ASSUM
@@ -2538,88 +2256,28 @@ proof
         by MIZ3_HOL_BRANCHES [""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [GSYM NORM_EQ_0])),8,9;
     qed
       by MIZ3_HOL_BRANCHES [""] 1 (RULE_ASSUM_TAC (ONCE_REWRITE_RULE [GSYM VECTOR_SUB_EQ])),6,7;
-    (real_mul:real->real->real)
-    ((real_sub:real->real->real) ((real_of_num:num->real)1)
-    ((real_pow:real->num->real)
-    ((cos:real->real)
-    ((angle:real^N#real^N#real^N->real) ((A:real^N),(B:real^N),(C:real^N))))
-    2))
-    ((real_pow:real->num->real)
-    ((distance:real^N#real^N->real) ((B:real^N),(C:real^N)))
-    2) =
-    (real_mul:real->real->real)
-    ((real_sub:real->real->real) ((real_of_num:num->real)1)
-    ((real_pow:real->num->real)
-    ((cos:real->real)
-    ((angle:real^N#real^N#real^N->real) ((B:real^N),(A:real^N),(C:real^N))))
-    2))
-    ((real_pow:real->num->real)
-    ((distance:real^N#real^N->real) ((A:real^N),(C:real^N)))
-    2) [19]
+    real_mul (real_sub (real_of_num 1) (real_pow (cos (angle (A,B,C))) 2))
+    (real_pow (distance (B,C)) 2) =
+    real_mul (real_sub (real_of_num 1) (real_pow (cos (angle (B,A,C))) 2))
+    (real_pow (distance (A,C)) 2) [19]
       by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "A:real^N = B")),3,5;
-    (real_pow:real->num->real)
-    ((real_mul:real->real->real)
-    ((sin:real->real)
-    ((angle:real^N#real^N#real^N->real) ((A:real^N),(B:real^N),(C:real^N))))
-    ((distance:real^N#real^N->real) ((B:real^N),(C:real^N))))
-    2 =
-    (real_pow:real->num->real)
-    ((real_mul:real->real->real)
-    ((sin:real->real)
-    ((angle:real^N#real^N#real^N->real) ((B:real^N),(A:real^N),(C:real^N))))
-    ((distance:real^N#real^N->real) ((A:real^N),(C:real^N))))
-    2 [20] by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC
+    real_pow (real_mul (sin (angle (A,B,C))) (distance (B,C))) 2 =
+    real_pow (real_mul (sin (angle (B,A,C))) (distance (A,C))) 2 [20] by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC
   [REAL_POW_MUL;
   MATCH_MP (REAL_ARITH (parse_term "x + y = &1 ==> x = &1 - y"))
     (SPEC_ALL SIN_CIRCLE)]),19;
     ~(2 = 0) /\
-    (real_le:real->real->bool) ((real_of_num:num->real)0)
-    ((real_mul:real->real->real)
-    ((sin:real->real)
-    ((angle:real^N#real^N#real^N->real) ((A:real^N),(B:real^N),(C:real^N))))
-    ((distance:real^N#real^N->real) ((B:real^N),(C:real^N)))) /\
-    (real_le:real->real->bool) ((real_of_num:num->real)0)
-    ((real_mul:real->real->real)
-    ((sin:real->real)
-    ((angle:real^N#real^N#real^N->real) ((B:real^N),(A:real^N),(C:real^N))))
-    ((distance:real^N#real^N->real) ((A:real^N),(C:real^N)))) /\
-    (real_pow:real->num->real)
-    ((real_mul:real->real->real)
-    ((sin:real->real)
-    ((angle:real^N#real^N#real^N->real) ((A:real^N),(B:real^N),(C:real^N))))
-    ((distance:real^N#real^N->real) ((B:real^N),(C:real^N))))
-    2 =
-    (real_pow:real->num->real)
-    ((real_mul:real->real->real)
-    ((sin:real->real)
-    ((angle:real^N#real^N#real^N->real) ((B:real^N),(A:real^N),(C:real^N))))
-    ((distance:real^N#real^N->real) ((A:real^N),(C:real^N))))
-    2 [21]
+    real_le (real_of_num 0) (real_mul (sin (angle (A,B,C))) (distance (B,C))) /\
+    real_le (real_of_num 0) (real_mul (sin (angle (B,A,C))) (distance (A,C))) /\
+    real_pow (real_mul (sin (angle (A,B,C))) (distance (B,C))) 2 =
+    real_pow (real_mul (sin (angle (B,A,C))) (distance (A,C))) 2 [21]
       by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [SIN_ANGLE_POS; DIST_POS_LE; REAL_LE_MUL; ARITH]),20;
-    ?(n:num).
-    ~((n:num) = 0) /\
-    (real_le:real->real->bool) ((real_of_num:num->real)0)
-    ((real_mul:real->real->real)
-    ((sin:real->real)
-    ((angle:real^N#real^N#real^N->real) ((A:real^N),(B:real^N),(C:real^N))))
-    ((distance:real^N#real^N->real) ((B:real^N),(C:real^N)))) /\
-    (real_le:real->real->bool) ((real_of_num:num->real)0)
-    ((real_mul:real->real->real)
-    ((sin:real->real)
-    ((angle:real^N#real^N#real^N->real) ((B:real^N),(A:real^N),(C:real^N))))
-    ((distance:real^N#real^N->real) ((A:real^N),(C:real^N)))) /\
-    (real_pow:real->num->real)
-    ((real_mul:real->real->real)
-    ((sin:real->real)
-    ((angle:real^N#real^N#real^N->real) ((A:real^N),(B:real^N),(C:real^N))))
-    ((distance:real^N#real^N->real) ((B:real^N),(C:real^N))))
-    (n:num) =
-    (real_pow:real->num->real)
-    ((real_mul:real->real->real)
-    ((sin:real->real)
-    ((angle:real^N#real^N#real^N->real) ((B:real^N),(A:real^N),(C:real^N))))
-    ((distance:real^N#real^N->real) ((A:real^N),(C:real^N))))
-    (n:num) [22]
+    ?n.
+    ~(n = 0) /\
+    real_le (real_of_num 0) (real_mul (sin (angle (A,B,C))) (distance (B,C))) /\
+    real_le (real_of_num 0) (real_mul (sin (angle (B,A,C))) (distance (A,C))) /\
+    real_pow (real_mul (sin (angle (A,B,C))) (distance (B,C))) n =
+    real_pow (real_mul (sin (angle (B,A,C))) (distance (A,C))) n [22]
       by MIZ3_HOL_BRANCHES [] 1 (EXISTS_TAC (parse_term "2")),21;
   qed by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC REAL_POW_EQ),22;
 qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
@@ -2793,239 +2451,147 @@ qed by ONCE_REWRITE_TAC [GSYM VECTOR_SUB_EQ], sufficient;
 
 let COS_MINUS1_LEMMA = Miz3_inline.prove
  (`!x. cos(x) = -- &1 /\ &0 <= x /\ x < &3 * pi ==> x = pi`,
-  ("@binding:Multivariate/geom.ml:777:4:COS_MINUS1_LEMMA:0", {miz|!(x:real).
-    (cos:real->real) (x:real) =
-    (real_neg:real->real) ((real_of_num:num->real)1) /\
-    (real_le:real->real->bool) ((real_of_num:num->real)0) (x:real) /\
-    (real_lt:real->real->bool) (x:real)
-    ((real_mul:real->real->real) ((real_of_num:num->real)3) (pi:real))
-    ==> (x:real) = (pi:real) [1]
+  ("@binding:Multivariate/geom.ml:777:4:COS_MINUS1_LEMMA:0", {miz|!x.
+    cos x = real_neg (real_of_num 1) /\
+    real_le (real_of_num 0) x /\
+    real_lt x (real_mul (real_of_num 3) pi)
+    ==> x = pi [1]
 proof
-  !(x:real).
-      (real_lt:real->real->bool) (x:real)
-      ((real_mul:real->real->real) ((real_of_num:num->real)3)
-      (pi:real))
-      ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
-          (x:real)
-      ==> (cos:real->real) (x:real) =
-          (real_neg:real->real) ((real_of_num:num->real)1)
-      ==> (x:real) = (pi:real) [2]
+  !x.
+      real_lt x (real_mul (real_of_num 3) pi)
+      ==> real_le (real_of_num 0) x
+      ==> cos x = real_neg (real_of_num 1)
+      ==> x = pi [2]
   proof
     let x be real;
-    assume (real_lt:real->real->bool) (x:real)
-           ((real_mul:real->real->real) ((real_of_num:num->real)3)
-           (pi:real)) [3];
-    assume (real_le:real->real->bool) ((real_of_num:num->real)0)
-           (x:real) [4];
-    assume (cos:real->real) (x:real) =
-           (real_neg:real->real) ((real_of_num:num->real)1) [5];
-    (real_add:real->real->real)
-    ((real_pow:real->num->real) ((sin:real->real) (x:real)) 2)
-    ((real_pow:real->num->real)
-    ((real_neg:real->real) ((real_of_num:num->real)1))
-    2) =
-    (real_of_num:num->real)1
-    ==> (sin:real->real) (x:real) = (real_of_num:num->real)0 [6]
+    assume real_lt x (real_mul (real_of_num 3) pi) [3];
+    assume real_le (real_of_num 0) x [4];
+    assume cos x = real_neg (real_of_num 1) [5];
+    real_add (real_pow (sin x) 2) (real_pow (real_neg (real_of_num 1)) 2) =
+    (real_of_num 1)
+    ==> sin x = (real_of_num 0) [6]
       by MIZ3_HOL_CONTEXT [""; ""; ""] (CONV_TAC REAL_RING),5,4,3;
-    (real_add:real->real->real)
-    ((real_pow:real->num->real) ((sin:real->real) (x:real)) 2)
-    ((real_pow:real->num->real) ((cos:real->real) (x:real)) 2) =
-    (real_of_num:num->real)1
-    ==> (sin:real->real) (x:real) = (real_of_num:num->real)0 [7]
+    real_add (real_pow (sin x) 2) (real_pow (cos x) 2) = (real_of_num 1)
+    ==> sin x = (real_of_num 0) [7]
       by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC []),5,4,3,6;
-    (sin:real->real) (x:real) = (real_of_num:num->real)0 [8]
+    sin x = (real_of_num 0) [8]
       by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MP_TAC (SPEC (parse_term "x:real") SIN_CIRCLE)),5,4,3,7;
-    ?(n:real).
-    (integer:real->bool) (n:real) /\
-    (x:real) = (real_mul:real->real->real) (n:real) (pi:real) [9]
+    ?n. integer n /\ x = real_mul n pi [9]
       by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [GSYM SIN_EQ_0]),5,4,3,8;
-    !(nn:real).
-    (integer:real->bool) (nn:real)
-    ==> (real_lt:real->real->bool)
-    ((real_mul:real->real->real) (nn:real) (pi:real))
-    ((real_mul:real->real->real) ((real_of_num:num->real)3) (pi:real))
-    ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
-    ((real_mul:real->real->real) (nn:real) (pi:real))
-    ==> (cos:real->real) ((real_mul:real->real->real) (nn:real) (pi:real)) =
-    (real_neg:real->real) ((real_of_num:num->real)1)
-    ==> (real_mul:real->real->real) (nn:real) (pi:real) = (pi:real) [10]
+    !nn.
+    integer nn
+    ==> real_lt (real_mul nn pi) (real_mul (real_of_num 3) pi)
+    ==> real_le (real_of_num 0) (real_mul nn pi)
+    ==> cos (real_mul nn pi) = real_neg (real_of_num 1)
+    ==> real_mul nn pi = pi [10]
     proof
       let nn be real;
-      assume (integer:real->bool) (nn:real) [11];
-      assume (real_lt:real->real->bool)
-             ((real_mul:real->real->real) (nn:real) (pi:real))
-             ((real_mul:real->real->real) ((real_of_num:num->real)3)
-             (pi:real)) [12];
-      assume (real_le:real->real->bool) ((real_of_num:num->real)0)
-             ((real_mul:real->real->real) (nn:real) (pi:real)) [13];
-      assume (cos:real->real)
-             ((real_mul:real->real->real) (nn:real) (pi:real)) =
-             (real_neg:real->real) ((real_of_num:num->real)1) [14];
-      (nn:real) = (real_of_num:num->real)0 \/
-      (real_lt:real->real->bool) ((real_of_num:num->real)0) (nn:real)
-      ==> (?(n:num). (nn:real) = (real_of_num:num->real)(n:num)) [15]
+      assume integer nn [11];
+      assume real_lt (real_mul nn pi) (real_mul (real_of_num 3) pi) [12];
+      assume real_le (real_of_num 0) (real_mul nn pi) [13];
+      assume cos (real_mul nn pi) = real_neg (real_of_num 1) [14];
+      nn = (real_of_num 0) \/ real_lt (real_of_num 0) nn
+      ==> (?n. nn = (real_of_num n)) [15]
         by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC [INTEGER_POS; REAL_LT_LE]),14,12,11;
-      (nn:real) = (real_of_num:num->real)0 \/
-      (pi:real) = (real_of_num:num->real)0 \/
-      (real_lt:real->real->bool) ((real_of_num:num->real)0) (nn:real) /\
-      (real_lt:real->real->bool) ((real_of_num:num->real)0) (pi:real) \/
-      (real_lt:real->real->bool) (nn:real) ((real_of_num:num->real)0) /\
-      (real_lt:real->real->bool) (pi:real) ((real_of_num:num->real)0)
-      ==> (?(n:num). (nn:real) = (real_of_num:num->real)(n:num)) [16]
+      nn = (real_of_num 0) \/
+      pi = (real_of_num 0) \/
+      real_lt (real_of_num 0) nn /\ real_lt (real_of_num 0) pi \/
+      real_lt nn (real_of_num 0) /\ real_lt pi (real_of_num 0)
+      ==> (?n. nn = (real_of_num n)) [16]
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (SIMP_TAC
   [PI_POS; REAL_ARITH (parse_term "&0 < p ==> ~(p < &0) /\\ ~(p = &0)")]),14,12,11,15;
-      ?(n:num). (nn:real) = (real_of_num:num->real)(n:num) [17]
+      ?n. nn = (real_of_num n) [17]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [REAL_MUL_POS_LE]))),14,13,12,11,16;
-      !(n:num).
-          (integer:real->bool) ((real_of_num:num->real)(n:num))
-          ==> (real_lt:real->real->bool)
-              ((real_mul:real->real->real)
-               ((real_of_num:num->real)(n:num))
-              (pi:real))
-              ((real_mul:real->real->real) ((real_of_num:num->real)3)
-              (pi:real))
-          ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
-              ((real_mul:real->real->real)
-               ((real_of_num:num->real)(n:num))
-              (pi:real))
-          ==> (cos:real->real)
-              ((real_mul:real->real->real)
-               ((real_of_num:num->real)(n:num))
-              (pi:real)) =
-              (real_neg:real->real) ((real_of_num:num->real)1)
-          ==> (real_mul:real->real->real)
-              ((real_of_num:num->real)(n:num))
-              (pi:real) =
-              (pi:real) [18]
+      !n.
+          integer (real_of_num n)
+          ==> real_lt (real_mul (real_of_num n) pi)
+              (real_mul (real_of_num 3) pi)
+          ==> real_le (real_of_num 0) (real_mul (real_of_num n) pi)
+          ==> cos (real_mul (real_of_num n) pi) =
+              real_neg (real_of_num 1)
+          ==> real_mul (real_of_num n) pi = pi [18]
       proof
         let n be num;
-        assume (integer:real->bool) ((real_of_num:num->real)(n:num)) [19];
-        assume (real_lt:real->real->bool)
-               ((real_mul:real->real->real)
-                ((real_of_num:num->real)(n:num))
-               (pi:real))
-               ((real_mul:real->real->real) ((real_of_num:num->real)3)
-               (pi:real)) [20];
-        assume (real_le:real->real->bool) ((real_of_num:num->real)0)
-               ((real_mul:real->real->real)
-                ((real_of_num:num->real)(n:num))
-               (pi:real)) [21];
-        assume (cos:real->real)
-               ((real_mul:real->real->real)
-                ((real_of_num:num->real)(n:num))
-               (pi:real)) =
-               (real_neg:real->real) ((real_of_num:num->real)1) [22];
-        (integer:real->bool) ((real_of_num:num->real)(n:num))
-        ==> (n:num) < 3
-        ==> (n:num) < 3 /\ ~((n:num) = 0) /\ ~((n:num) = 2) [23]
+        assume integer (real_of_num n) [19];
+        assume real_lt (real_mul (real_of_num n) pi)
+               (real_mul (real_of_num 3) pi) [20];
+        assume real_le (real_of_num 0) (real_mul (real_of_num n) pi) [21];
+        assume cos (real_mul (real_of_num n) pi) =
+               real_neg (real_of_num 1) [22];
+        integer (real_of_num n)
+        ==> n < 3
+        ==> n < 3 /\ ~(n = 0) /\ ~(n = 2) [23]
         proof
-          assume (integer:real->bool) ((real_of_num:num->real)(n:num)) [24];
-          assume (n:num) < 3 [25];
-          (integer:real->bool) ((real_of_num:num->real)0)
+          assume integer (real_of_num n) [24];
+          assume n < 3 [25];
+          integer (real_of_num 0)
           ==> 0 < 3
-          ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
-              ((real_mul:real->real->real) ((real_of_num:num->real)0)
-              (pi:real))
-          ==> (cos:real->real)
-              ((real_mul:real->real->real) ((real_of_num:num->real)0)
-              (pi:real)) =
-              (real_neg:real->real) ((real_of_num:num->real)1)
-          ==> (F:bool) [26]
+          ==> real_le (real_of_num 0) (real_mul (real_of_num 0) pi)
+          ==> cos (real_mul (real_of_num 0) pi) =
+              real_neg (real_of_num 1)
+          ==> F [26]
           proof
-            assume (integer:real->bool) ((real_of_num:num->real)0) [27];
+            assume integer (real_of_num 0) [27];
             assume 0 < 3 [28];
-            assume (real_le:real->real->bool)
-                   ((real_of_num:num->real)0)
-                   ((real_mul:real->real->real)
-                    ((real_of_num:num->real)0)
-                   (pi:real)) [29];
-            assume (cos:real->real)
-                   ((real_mul:real->real->real)
-                    ((real_of_num:num->real)0)
-                   (pi:real)) =
-                   (real_neg:real->real) ((real_of_num:num->real)1) [30];
-            (real_pow:real->num->real)
-            ((real_neg:real->real) ((real_of_num:num->real)1))
-            0 =
-            (real_neg:real->real) ((real_of_num:num->real)1)
-            ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
-                ((real_of_num:num->real)0)
+            assume real_le (real_of_num 0)
+                   (real_mul (real_of_num 0) pi) [29];
+            assume cos (real_mul (real_of_num 0) pi) =
+                   real_neg (real_of_num 1) [30];
+            real_pow (real_neg (real_of_num 1)) 0 =
+            real_neg (real_of_num 1)
+            ==> real_le (real_of_num 0) (real_of_num 0)
             ==> 0 < 3
-            ==> ~(integer:real->bool) ((real_of_num:num->real)0) [31]
-              from REAL_ARITH_TAC;
-            (cos:real->real)
-            ((real_mul:real->real->real) ((real_of_num:num->real)0)
-            (pi:real)) =
-            (real_neg:real->real) ((real_of_num:num->real)1)
-            ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
-                ((real_mul:real->real->real) ((real_of_num:num->real)0)
-                (pi:real))
+            ==> ~integer (real_of_num 0) [31] from REAL_ARITH_TAC;
+            cos (real_mul (real_of_num 0) pi) =
+            real_neg (real_of_num 1)
+            ==> real_le (real_of_num 0) (real_mul (real_of_num 0) pi)
             ==> 0 < 3
-            ==> (integer:real->bool) ((real_of_num:num->real)0)
-            ==> (F:bool) [32]
+            ==> integer (real_of_num 0)
+            ==> F [32]
               by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [COS_0; REAL_MUL_LZERO; COS_NPI]),31;
           qed
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (POP_ASSUM MP_TAC)),30,29,28,27,32;
-          ~((n:num) = 0) [33]
+          ~(n = 0) [33]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_THEN SUBST_ALL_TAC),22,21,25,24,26;
-          (integer:real->bool) ((real_of_num:num->real)2)
+          integer (real_of_num 2)
           ==> 2 < 3
-          ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
-              ((real_mul:real->real->real) ((real_of_num:num->real)2)
-              (pi:real))
-          ==> (cos:real->real)
-              ((real_mul:real->real->real) ((real_of_num:num->real)2)
-              (pi:real)) =
-              (real_neg:real->real) ((real_of_num:num->real)1)
-          ==> (F:bool) [34]
+          ==> real_le (real_of_num 0) (real_mul (real_of_num 2) pi)
+          ==> cos (real_mul (real_of_num 2) pi) =
+              real_neg (real_of_num 1)
+          ==> F [34]
           proof
-            assume (integer:real->bool) ((real_of_num:num->real)2) [35];
+            assume integer (real_of_num 2) [35];
             assume 2 < 3 [36];
-            assume (real_le:real->real->bool)
-                   ((real_of_num:num->real)0)
-                   ((real_mul:real->real->real)
-                    ((real_of_num:num->real)2)
-                   (pi:real)) [37];
-            assume (cos:real->real)
-                   ((real_mul:real->real->real)
-                    ((real_of_num:num->real)2)
-                   (pi:real)) =
-                   (real_neg:real->real) ((real_of_num:num->real)1) [38];
-            (real_pow:real->num->real)
-            ((real_neg:real->real) ((real_of_num:num->real)1))
-            2 =
-            (real_neg:real->real) ((real_of_num:num->real)1)
-            ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
-                ((real_mul:real->real->real) ((real_of_num:num->real)2)
-                (pi:real))
+            assume real_le (real_of_num 0)
+                   (real_mul (real_of_num 2) pi) [37];
+            assume cos (real_mul (real_of_num 2) pi) =
+                   real_neg (real_of_num 1) [38];
+            real_pow (real_neg (real_of_num 1)) 2 =
+            real_neg (real_of_num 1)
+            ==> real_le (real_of_num 0) (real_mul (real_of_num 2) pi)
             ==> 2 < 3
-            ==> ~(integer:real->bool) ((real_of_num:num->real)2) [39]
-              from REAL_ARITH_TAC;
-            (cos:real->real)
-            ((real_mul:real->real->real) ((real_of_num:num->real)2)
-            (pi:real)) =
-            (real_neg:real->real) ((real_of_num:num->real)1)
-            ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
-                ((real_mul:real->real->real) ((real_of_num:num->real)2)
-                (pi:real))
+            ==> ~integer (real_of_num 2) [39] from REAL_ARITH_TAC;
+            cos (real_mul (real_of_num 2) pi) =
+            real_neg (real_of_num 1)
+            ==> real_le (real_of_num 0) (real_mul (real_of_num 2) pi)
             ==> 2 < 3
-            ==> (integer:real->bool) ((real_of_num:num->real)2)
-            ==> (F:bool) [40]
+            ==> integer (real_of_num 2)
+            ==> F [40]
               by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [COS_0; REAL_MUL_LZERO; COS_NPI]),39;
           qed
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (POP_ASSUM MP_TAC)),38,37,36,35,40;
-          ~((n:num) = 2) [41]
+          ~(n = 2) [41]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_THEN SUBST_ALL_TAC),22,21,25,24,34;
-          ~((n:num) = 0) /\ ~((n:num) = 2) [42]
+          ~(n = 0) /\ ~(n = 2) [42]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (CONJ_TAC),22,21,25,24,33,41;
         qed
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),22,21,25,24,42;
-        (n:num) < 3 /\ ~((n:num) = 0) /\ ~((n:num) = 2) [43]
+        n < 3 /\ ~(n = 0) /\ ~(n = 2) [43]
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (RULE_ASSUM_TAC (SIMP_RULE [REAL_LT_RMUL_EQ; PI_POS; REAL_OF_NUM_LT])),22,21,20,19,23;
-        (n:num) = 1 [44]
+        n = 1 [44]
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC
   (ARITH_RULE (parse_term "n < 3 /\\ ~(n = 0) /\\ ~(n = 2) ==> n = 1"))),22,21,20,19,43;
-        (real_of_num:num->real)(n:num) = (real_of_num:num->real)1 [45]
+        (real_of_num n) = (real_of_num 1) [45]
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [REAL_OF_NUM_EQ]),22,21,20,19,44;
       qed
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC (REAL_RING (parse_term "n = &1 ==> n * p = p"))),22,21,20,19,45;
@@ -3040,503 +2606,261 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
 let TRIANGLE_ANGLE_SUM = Miz3_inline.prove
  (`!A B C:real^N. ~(A = B /\ B = C /\ A = C)
                   ==> angle(B,A,C) + angle(A,B,C) + angle(B,C,A) = pi`,
-  ("@binding:Multivariate/geom.ml:799:4:TRIANGLE_ANGLE_SUM:0", {miz|!(A:real^N) (B:real^N) (C:real^N).
-    ~((A:real^N) = (B:real^N) /\
-      (B:real^N) = (C:real^N) /\
-      (A:real^N) = (C:real^N))
-    ==> (real_add:real->real->real)
-        ((angle:real^N#real^N#real^N->real)
-        ((B:real^N),(A:real^N),(C:real^N)))
-        ((real_add:real->real->real)
-         ((angle:real^N#real^N#real^N->real)
-         ((A:real^N),(B:real^N),(C:real^N)))
-        ((angle:real^N#real^N#real^N->real)
-        ((B:real^N),(C:real^N),(A:real^N)))) =
-        (pi:real) [1]
+  ("@binding:Multivariate/geom.ml:799:4:TRIANGLE_ANGLE_SUM:0", {miz|(!(A :real^N).
+ !B C.
+     ~(A = B /\ B = C /\ A = C)
+     ==> real_add (angle (B,A,C))
+         (real_add (angle (A,B,C)) (angle (B,C,A))) =
+         pi) [1]
 proof
-  !(B:real^N) (C:real^N) (A:real^N).
-      ~((A:real^N) = (B:real^N) /\
-        (B:real^N) = (C:real^N) /\
-        (A:real^N) = (C:real^N))
-      ==> (real_add:real->real->real)
-          ((angle:real^N#real^N#real^N->real)
-          ((B:real^N),(A:real^N),(C:real^N)))
-          ((real_add:real->real->real)
-           ((angle:real^N#real^N#real^N->real)
-           ((A:real^N),(B:real^N),(C:real^N)))
-          ((angle:real^N#real^N#real^N->real)
-          ((B:real^N),(C:real^N),(A:real^N)))) =
-          (pi:real) [2]
+  !B C (A :real^N).
+      ~((A :real^N) = B /\ B = C /\ (A :real^N) = C)
+      ==> real_add (angle (B,(A :real^N),C))
+          (real_add (angle ((A :real^N),B,C))
+          (angle (B,C,(A :real^N)))) =
+          pi [2]
   proof
     let B C A be real^N;
-    (A:real^N) = (C:real^N)
-    ==> (B:real^N) = (C:real^N)
-    ==> (A:real^N) = (B:real^N)
-    ==> ~((A:real^N) = (B:real^N) /\
-    (B:real^N) = (C:real^N) /\
-    (A:real^N) = (C:real^N))
-    ==> (real_add:real->real->real)
-    ((angle:real^N#real^N#real^N->real) ((B:real^N),(A:real^N),(C:real^N)))
-    ((real_add:real->real->real)
-    ((angle:real^N#real^N#real^N->real) ((A:real^N),(B:real^N),(C:real^N)))
-    ((angle:real^N#real^N#real^N->real) ((B:real^N),(C:real^N),(A:real^N)))) =
-    (pi:real) [3]
+    A = C
+    ==> B = C
+    ==> A = B
+    ==> ~(A = B /\ B = C /\ A = C)
+    ==> real_add (angle (B,A,C)) (real_add (angle (A,B,C)) (angle (B,C,A))) = pi [3]
     proof
-      assume (A:real^N) = (C:real^N) [4];
-      assume (B:real^N) = (C:real^N) [5];
-      assume (A:real^N) = (B:real^N) [6];
+      assume A = C [4];
+      assume B = C [5];
+      assume A = B [6];
     qed
       by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_SIMP_TAC [ANGLE_REFL_MID; ANGLE_REFL; REAL_HALF; REAL_ADD_RID]),6,5,4;
-    ~((A:real^N) = (C:real^N))
-    ==> (B:real^N) = (C:real^N)
-    ==> (A:real^N) = (B:real^N)
-    ==> ~((A:real^N) = (B:real^N) /\
-    (B:real^N) = (C:real^N) /\
-    (A:real^N) = (C:real^N))
-    ==> (real_add:real->real->real)
-    ((angle:real^N#real^N#real^N->real) ((B:real^N),(A:real^N),(C:real^N)))
-    ((real_add:real->real->real)
-    ((angle:real^N#real^N#real^N->real) ((A:real^N),(B:real^N),(C:real^N)))
-    ((angle:real^N#real^N#real^N->real) ((B:real^N),(C:real^N),(A:real^N)))) =
-    (pi:real) [7]
+    ~(A = C)
+    ==> B = C
+    ==> A = B
+    ==> ~(A = B /\ B = C /\ A = C)
+    ==> real_add (angle (B,A,C)) (real_add (angle (A,B,C)) (angle (B,C,A))) = pi [7]
     proof
-      assume ~((A:real^N) = (C:real^N)) [8];
-      assume (B:real^N) = (C:real^N) [9];
-      assume (A:real^N) = (B:real^N) [10];
-      ~((C:real^N) = (C:real^N))
-      ==> (real_add:real->real->real)
-          ((real_div:real->real->real) (pi:real)
-          ((real_of_num:num->real)2))
-          (pi:real) =
-          (pi:real) [11]
+      assume ~(A = C) [8];
+      assume B = C [9];
+      assume A = B [10];
+      ~(C = C) ==> real_add (real_div pi (real_of_num 2)) pi = pi [11]
       proof
-        assume ~((C:real^N) = (C:real^N)) [12];
-        ~((C:real^N) = (C:real^N))
-        ==> (real_add:real->real->real)
-            ((real_div:real->real->real) (pi:real)
-            ((real_of_num:num->real)2))
-            (pi:real) =
-            (pi:real) [13] from REWRITE_TAC [REAL_ADD_LID; REAL_HALF];
+        assume ~(C = C) [12];
+        ~(C = C) ==> real_add (real_div pi (real_of_num 2)) pi = pi [13]
+          from REWRITE_TAC [REAL_ADD_LID; REAL_HALF];
       qed by MIZ3_HOL_BRANCHES [""] 1 (REPEAT (POP_ASSUM MP_TAC)),12,13;
-      (real_add:real->real->real)
-      ((real_div:real->real->real) (pi:real)
-      ((real_of_num:num->real)2))
-      (pi:real) =
-      (pi:real) [14]
+      real_add (real_div pi (real_of_num 2)) pi = pi [14]
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),10,9,8,11;
     qed
       by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC [ANGLE_REFL_MID; ANGLE_REFL; REAL_HALF; REAL_ADD_RID]),10,9,8,14;
-    (A:real^N) = (C:real^N)
-    ==> ~((B:real^N) = (C:real^N))
-    ==> (A:real^N) = (B:real^N)
-    ==> ~((A:real^N) = (B:real^N) /\
-    (B:real^N) = (C:real^N) /\
-    (A:real^N) = (C:real^N))
-    ==> (real_add:real->real->real)
-    ((angle:real^N#real^N#real^N->real) ((B:real^N),(A:real^N),(C:real^N)))
-    ((real_add:real->real->real)
-    ((angle:real^N#real^N#real^N->real) ((A:real^N),(B:real^N),(C:real^N)))
-    ((angle:real^N#real^N#real^N->real) ((B:real^N),(C:real^N),(A:real^N)))) =
-    (pi:real) [15]
+    A = C
+    ==> ~(B = C)
+    ==> A = B
+    ==> ~(A = B /\ B = C /\ A = C)
+    ==> real_add (angle (B,A,C)) (real_add (angle (A,B,C)) (angle (B,C,A))) = pi [15]
     proof
-      assume (A:real^N) = (C:real^N) [16];
-      assume ~((B:real^N) = (C:real^N)) [17];
-      assume (A:real^N) = (B:real^N) [18];
+      assume A = C [16];
+      assume ~(B = C) [17];
+      assume A = B [18];
     qed
       by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_SIMP_TAC [ANGLE_REFL_MID; ANGLE_REFL; REAL_HALF; REAL_ADD_RID]),18,17,16;
-    ~((A:real^N) = (C:real^N))
-    ==> ~((B:real^N) = (C:real^N))
-    ==> (A:real^N) = (B:real^N)
-    ==> ~((A:real^N) = (B:real^N) /\
-    (B:real^N) = (C:real^N) /\
-    (A:real^N) = (C:real^N))
-    ==> (real_add:real->real->real)
-    ((angle:real^N#real^N#real^N->real) ((B:real^N),(A:real^N),(C:real^N)))
-    ((real_add:real->real->real)
-    ((angle:real^N#real^N#real^N->real) ((A:real^N),(B:real^N),(C:real^N)))
-    ((angle:real^N#real^N#real^N->real) ((B:real^N),(C:real^N),(A:real^N)))) =
-    (pi:real) [19]
+    ~(A = C)
+    ==> ~(B = C)
+    ==> A = B
+    ==> ~(A = B /\ B = C /\ A = C)
+    ==> real_add (angle (B,A,C)) (real_add (angle (A,B,C)) (angle (B,C,A))) = pi [19]
     proof
-      assume ~((A:real^N) = (C:real^N)) [20];
-      assume ~((B:real^N) = (C:real^N)) [21];
-      assume (A:real^N) = (B:real^N) [22];
+      assume ~(A = C) [20];
+      assume ~(B = C) [21];
+      assume A = B [22];
     qed
       by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_SIMP_TAC [ANGLE_REFL_MID; ANGLE_REFL; REAL_HALF; REAL_ADD_RID]),22,21,20;
-    (A:real^N) = (C:real^N)
-    ==> (B:real^N) = (C:real^N)
-    ==> ~((A:real^N) = (B:real^N))
-    ==> ~((A:real^N) = (B:real^N) /\
-    (B:real^N) = (C:real^N) /\
-    (A:real^N) = (C:real^N))
-    ==> (real_add:real->real->real)
-    ((angle:real^N#real^N#real^N->real) ((B:real^N),(A:real^N),(C:real^N)))
-    ((real_add:real->real->real)
-    ((angle:real^N#real^N#real^N->real) ((A:real^N),(B:real^N),(C:real^N)))
-    ((angle:real^N#real^N#real^N->real) ((B:real^N),(C:real^N),(A:real^N)))) =
-    (pi:real) [23]
+    A = C
+    ==> B = C
+    ==> ~(A = B)
+    ==> ~(A = B /\ B = C /\ A = C)
+    ==> real_add (angle (B,A,C)) (real_add (angle (A,B,C)) (angle (B,C,A))) = pi [23]
     proof
-      assume (A:real^N) = (C:real^N) [24];
-      assume (B:real^N) = (C:real^N) [25];
-      assume ~((A:real^N) = (B:real^N)) [26];
-      ~((C:real^N) = (C:real^N))
-      ==> (real_add:real->real->real)
-          ((real_div:real->real->real) (pi:real)
-          ((real_of_num:num->real)2))
-          (pi:real) =
-          (pi:real) [27]
+      assume A = C [24];
+      assume B = C [25];
+      assume ~(A = B) [26];
+      ~(C = C) ==> real_add (real_div pi (real_of_num 2)) pi = pi [27]
       proof
-        assume ~((C:real^N) = (C:real^N)) [28];
-        ~((C:real^N) = (C:real^N))
-        ==> (real_add:real->real->real)
-            ((real_div:real->real->real) (pi:real)
-            ((real_of_num:num->real)2))
-            (pi:real) =
-            (pi:real) [29] from REWRITE_TAC [REAL_ADD_LID; REAL_HALF];
+        assume ~(C = C) [28];
+        ~(C = C) ==> real_add (real_div pi (real_of_num 2)) pi = pi [29]
+          from REWRITE_TAC [REAL_ADD_LID; REAL_HALF];
       qed by MIZ3_HOL_BRANCHES [""] 1 (REPEAT (POP_ASSUM MP_TAC)),28,29;
-      (real_add:real->real->real)
-      ((real_div:real->real->real) (pi:real)
-      ((real_of_num:num->real)2))
-      (pi:real) =
-      (pi:real) [30]
+      real_add (real_div pi (real_of_num 2)) pi = pi [30]
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),26,25,24,27;
     qed
       by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC [ANGLE_REFL_MID; ANGLE_REFL; REAL_HALF; REAL_ADD_RID]),26,25,24,30;
-    ~((A:real^N) = (C:real^N))
-    ==> (B:real^N) = (C:real^N)
-    ==> ~((A:real^N) = (B:real^N))
-    ==> ~((A:real^N) = (B:real^N) /\
-    (B:real^N) = (C:real^N) /\
-    (A:real^N) = (C:real^N))
-    ==> (real_add:real->real->real)
-    ((angle:real^N#real^N#real^N->real) ((B:real^N),(A:real^N),(C:real^N)))
-    ((real_add:real->real->real)
-    ((angle:real^N#real^N#real^N->real) ((A:real^N),(B:real^N),(C:real^N)))
-    ((angle:real^N#real^N#real^N->real) ((B:real^N),(C:real^N),(A:real^N)))) =
-    (pi:real) [31]
+    ~(A = C)
+    ==> B = C
+    ==> ~(A = B)
+    ==> ~(A = B /\ B = C /\ A = C)
+    ==> real_add (angle (B,A,C)) (real_add (angle (A,B,C)) (angle (B,C,A))) = pi [31]
     proof
-      assume ~((A:real^N) = (C:real^N)) [32];
-      assume (B:real^N) = (C:real^N) [33];
-      assume ~((A:real^N) = (B:real^N)) [34];
-      ~((A:real^N) = (C:real^N))
-      ==> ~((A:real^N) = (C:real^N))
-      ==> (real_add:real->real->real) ((real_of_num:num->real)0)
-          (pi:real) =
-          (pi:real) [35] from REWRITE_TAC [REAL_ADD_LID; REAL_HALF];
-      (real_add:real->real->real) ((real_of_num:num->real)0) (pi:real) =
-      (pi:real) [36]
+      assume ~(A = C) [32];
+      assume B = C [33];
+      assume ~(A = B) [34];
+      ~(A = C) ==> ~(A = C) ==> real_add (real_of_num 0) pi = pi [35]
+        from REWRITE_TAC [REAL_ADD_LID; REAL_HALF];
+      real_add (real_of_num 0) pi = pi [36]
         by MIZ3_HOL_BRANCHES [""; ""] 1 (REPEAT (POP_ASSUM MP_TAC)),32,32,35;
     qed
       by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC [ANGLE_REFL_MID; ANGLE_REFL; REAL_HALF; REAL_ADD_RID]),34,33,32,36;
-    (A:real^N) = (C:real^N)
-    ==> ~((B:real^N) = (C:real^N))
-    ==> ~((A:real^N) = (B:real^N))
-    ==> ~((A:real^N) = (B:real^N) /\
-    (B:real^N) = (C:real^N) /\
-    (A:real^N) = (C:real^N))
-    ==> (real_add:real->real->real)
-    ((angle:real^N#real^N#real^N->real) ((B:real^N),(A:real^N),(C:real^N)))
-    ((real_add:real->real->real)
-    ((angle:real^N#real^N#real^N->real) ((A:real^N),(B:real^N),(C:real^N)))
-    ((angle:real^N#real^N#real^N->real) ((B:real^N),(C:real^N),(A:real^N)))) =
-    (pi:real) [37]
+    A = C
+    ==> ~(B = C)
+    ==> ~(A = B)
+    ==> ~(A = B /\ B = C /\ A = C)
+    ==> real_add (angle (B,A,C)) (real_add (angle (A,B,C)) (angle (B,C,A))) = pi [37]
     proof
-      assume (A:real^N) = (C:real^N) [38];
-      assume ~((B:real^N) = (C:real^N)) [39];
-      assume ~((A:real^N) = (B:real^N)) [40];
-      ~((B:real^N) = (C:real^N))
-      ==> ~((C:real^N) = (B:real^N))
-      ==> (real_add:real->real->real)
-          ((real_div:real->real->real) (pi:real)
-          ((real_of_num:num->real)2))
-          ((real_add:real->real->real) ((real_of_num:num->real)0)
-          ((real_div:real->real->real) (pi:real)
-          ((real_of_num:num->real)2))) =
-          (pi:real) [41]
+      assume A = C [38];
+      assume ~(B = C) [39];
+      assume ~(A = B) [40];
+      ~(B = C)
+      ==> ~(C = B)
+      ==> real_add (real_div pi (real_of_num 2))
+          (real_add (real_of_num 0) (real_div pi (real_of_num 2))) =
+          pi [41]
       proof
-        assume ~((B:real^N) = (C:real^N)) [42];
-        assume ~((C:real^N) = (B:real^N)) [43];
-        ~((C:real^N) = (B:real^N))
-        ==> ~((B:real^N) = (C:real^N))
-        ==> (real_add:real->real->real)
-            ((real_div:real->real->real) (pi:real)
-            ((real_of_num:num->real)2))
-            ((real_add:real->real->real) ((real_of_num:num->real)0)
-            ((real_div:real->real->real) (pi:real)
-            ((real_of_num:num->real)2))) =
-            (pi:real) [44] from REWRITE_TAC [REAL_ADD_LID; REAL_HALF];
+        assume ~(B = C) [42];
+        assume ~(C = B) [43];
+        ~(C = B)
+        ==> ~(B = C)
+        ==> real_add (real_div pi (real_of_num 2))
+            (real_add (real_of_num 0) (real_div pi (real_of_num 2))) =
+            pi [44] from REWRITE_TAC [REAL_ADD_LID; REAL_HALF];
       qed
         by MIZ3_HOL_BRANCHES [""; ""] 1 (REPEAT (POP_ASSUM MP_TAC)),43,42,44;
-      (real_add:real->real->real)
-      ((real_div:real->real->real) (pi:real)
-      ((real_of_num:num->real)2))
-      ((real_add:real->real->real) ((real_of_num:num->real)0)
-      ((real_div:real->real->real) (pi:real)
-      ((real_of_num:num->real)2))) =
-      (pi:real) [45]
+      real_add (real_div pi (real_of_num 2))
+      (real_add (real_of_num 0) (real_div pi (real_of_num 2))) =
+      pi [45]
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM SUBST_ALL_TAC)),40,39,38,41;
     qed
       by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC [ANGLE_REFL_MID; ANGLE_REFL; REAL_HALF; REAL_ADD_RID]),40,39,38,45;
-    ~((A:real^N) = (C:real^N))
-    ==> ~((B:real^N) = (C:real^N))
-    ==> ~((A:real^N) = (B:real^N))
-    ==> ~((A:real^N) = (B:real^N) /\
-    (B:real^N) = (C:real^N) /\
-    (A:real^N) = (C:real^N))
-    ==> (real_add:real->real->real)
-    ((angle:real^N#real^N#real^N->real) ((B:real^N),(A:real^N),(C:real^N)))
-    ((real_add:real->real->real)
-    ((angle:real^N#real^N#real^N->real) ((A:real^N),(B:real^N),(C:real^N)))
-    ((angle:real^N#real^N#real^N->real) ((B:real^N),(C:real^N),(A:real^N)))) =
-    (pi:real) [46]
+    ~(A = C)
+    ==> ~(B = C)
+    ==> ~(A = B)
+    ==> ~(A = B /\ B = C /\ A = C)
+    ==> real_add (angle (B,A,C)) (real_add (angle (A,B,C)) (angle (B,C,A))) = pi [46]
     proof
-      assume ~((A:real^N) = (C:real^N)) [47];
-      assume ~((B:real^N) = (C:real^N)) [48];
-      assume ~((A:real^N) = (B:real^N)) [49];
-      ~((A:real^N) = (C:real^N))
-      ==> ~((B:real^N) = (C:real^N))
-      ==> ~((A:real^N) = (B:real^N))
-      ==> (real_add:real->real->real)
-          ((angle:real^N#real^N#real^N->real)
-          ((B:real^N),(A:real^N),(C:real^N)))
-          ((real_add:real->real->real)
-           ((angle:real^N#real^N#real^N->real)
-           ((A:real^N),(B:real^N),(C:real^N)))
-          ((angle:real^N#real^N#real^N->real)
-          ((B:real^N),(C:real^N),(A:real^N)))) =
-          (pi:real) [50]
+      assume ~(A = C) [47];
+      assume ~(B = C) [48];
+      assume ~(A = B) [49];
+      ~(A = C)
+      ==> ~(B = C)
+      ==> ~(A = B)
+      ==> real_add (angle (B,A,C))
+          (real_add (angle (A,B,C)) (angle (B,C,A))) =
+          pi [50]
       proof
-        assume ~((A:real^N) = (C:real^N)) [51];
-        assume ~((B:real^N) = (C:real^N)) [52];
-        assume ~((A:real^N) = (B:real^N)) [53];
-        (angle:real^N#real^N#real^N->real)
-        ((B:real^N),(C:real^N),(A:real^N)) =
-        (pi:real)
-        ==> (angle:real^N#real^N#real^N->real)
-            ((A:real^N),(B:real^N),(C:real^N)) =
-            (pi:real)
-        ==> (angle:real^N#real^N#real^N->real)
-            ((B:real^N),(A:real^N),(C:real^N)) =
-            (pi:real)
-        ==> (F:bool) [54]
+        assume ~(A = C) [51];
+        assume ~(B = C) [52];
+        assume ~(A = B) [53];
+        angle (B,C,A) = pi
+        ==> angle (A,B,C) = pi
+        ==> angle (B,A,C) = pi
+        ==> F [54]
         proof
-          assume (angle:real^N#real^N#real^N->real)
-                 ((B:real^N),(C:real^N),(A:real^N)) =
-                 (pi:real) [55];
-          assume (angle:real^N#real^N#real^N->real)
-                 ((A:real^N),(B:real^N),(C:real^N)) =
-                 (pi:real) [56];
-          assume (angle:real^N#real^N#real^N->real)
-                 ((B:real^N),(A:real^N),(C:real^N)) =
-                 (pi:real) [57];
-          ~((vector_norm:real^N->real)
-            ((vector_sub:real^N->real^N->real^N) (A:real^N) (B:real^N)) =
-            (real_of_num:num->real)0)
-          ==> ~((vector_norm:real^N->real)
-                ((vector_sub:real^N->real^N->real^N) (B:real^N)
-                (C:real^N)) =
-                (real_of_num:num->real)0)
-          ==> ~((vector_norm:real^N->real)
-                ((vector_sub:real^N->real^N->real^N) (A:real^N)
-                (C:real^N)) =
-                (real_of_num:num->real)0)
-          ==> ~((B:real^N) = (A:real^N)) /\
-              ~((C:real^N) = (A:real^N)) /\
-              (vector_norm:real^N->real)
-              ((vector_sub:real^N->real^N->real^N) (B:real^N)
-              (C:real^N)) =
-              (real_add:real->real->real)
-              ((vector_norm:real^N->real)
-              ((vector_sub:real^N->real^N->real^N) (A:real^N)
-              (B:real^N)))
-              ((vector_norm:real^N->real)
-              ((vector_sub:real^N->real^N->real^N) (A:real^N)
-              (C:real^N)))
-          ==> ~((A:real^N) = (B:real^N)) /\
-              ~((C:real^N) = (B:real^N)) /\
-              (vector_norm:real^N->real)
-              ((vector_sub:real^N->real^N->real^N) (A:real^N)
-              (C:real^N)) =
-              (real_add:real->real->real)
-              ((vector_norm:real^N->real)
-              ((vector_sub:real^N->real^N->real^N) (A:real^N)
-              (B:real^N)))
-              ((vector_norm:real^N->real)
-              ((vector_sub:real^N->real^N->real^N) (B:real^N)
-              (C:real^N)))
-          ==> ~(~((B:real^N) = (C:real^N)) /\
-                ~((A:real^N) = (C:real^N)) /\
-                (vector_norm:real^N->real)
-                ((vector_sub:real^N->real^N->real^N) (A:real^N)
-                (B:real^N)) =
-                (real_add:real->real->real)
-                ((vector_norm:real^N->real)
-                ((vector_sub:real^N->real^N->real^N) (B:real^N)
-                (C:real^N)))
-                ((vector_norm:real^N->real)
-                ((vector_sub:real^N->real^N->real^N) (A:real^N)
-                (C:real^N)))) [58] from REAL_ARITH_TAC;
-          ~((vector_sub:real^N->real^N->real^N) (A:real^N) (B:real^N) =
-            (vec:num->real^N) 0)
-          ==> ~((vector_sub:real^N->real^N->real^N) (B:real^N)
-                (C:real^N) =
-                (vec:num->real^N) 0)
-          ==> ~((vector_sub:real^N->real^N->real^N) (A:real^N)
-                (C:real^N) =
-                (vec:num->real^N) 0)
-          ==> ~((B:real^N) = (A:real^N)) /\
-              ~((C:real^N) = (A:real^N)) /\
-              (distance:real^N#real^N->real) ((B:real^N),(C:real^N)) =
-              (real_add:real->real->real)
-              ((distance:real^N#real^N->real) ((B:real^N),(A:real^N)))
-              ((distance:real^N#real^N->real) ((A:real^N),(C:real^N)))
-          ==> ~((A:real^N) = (B:real^N)) /\
-              ~((C:real^N) = (B:real^N)) /\
-              (distance:real^N#real^N->real) ((A:real^N),(C:real^N)) =
-              (real_add:real->real->real)
-              ((distance:real^N#real^N->real) ((A:real^N),(B:real^N)))
-              ((distance:real^N#real^N->real) ((B:real^N),(C:real^N)))
-          ==> ~((B:real^N) = (C:real^N)) /\
-              ~((A:real^N) = (C:real^N)) /\
-              (distance:real^N#real^N->real) ((B:real^N),(A:real^N)) =
-              (real_add:real->real->real)
-              ((distance:real^N#real^N->real) ((B:real^N),(C:real^N)))
-              ((distance:real^N#real^N->real) ((C:real^N),(A:real^N)))
-          ==> (F:bool) [59]
+          assume angle (B,C,A) = pi [55];
+          assume angle (A,B,C) = pi [56];
+          assume angle (B,A,C) = pi [57];
+          ~(vector_norm (vector_sub A B) = (real_of_num 0))
+          ==> ~(vector_norm (vector_sub B C) = (real_of_num 0))
+          ==> ~(vector_norm (vector_sub A C) = (real_of_num 0))
+          ==> ~(B = A) /\
+              ~(C = A) /\
+              vector_norm (vector_sub B C) =
+              real_add (vector_norm (vector_sub A B))
+              (vector_norm (vector_sub A C))
+          ==> ~(A = B) /\
+              ~(C = B) /\
+              vector_norm (vector_sub A C) =
+              real_add (vector_norm (vector_sub A B))
+              (vector_norm (vector_sub B C))
+          ==> ~(~(B = C) /\
+                ~(A = C) /\
+                vector_norm (vector_sub A B) =
+                real_add (vector_norm (vector_sub B C))
+                (vector_norm (vector_sub A C))) [58] from REAL_ARITH_TAC;
+          ~(vector_sub A B = vec 0)
+          ==> ~(vector_sub B C = vec 0)
+          ==> ~(vector_sub A C = vec 0)
+          ==> ~(B = A) /\
+              ~(C = A) /\
+              distance (B,C) =
+              real_add (distance (B,A)) (distance (A,C))
+          ==> ~(A = B) /\
+              ~(C = B) /\
+              distance (A,C) =
+              real_add (distance (A,B)) (distance (B,C))
+          ==> ~(B = C) /\
+              ~(A = C) /\
+              distance (B,A) =
+              real_add (distance (B,C)) (distance (C,A))
+          ==> F [59]
             by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [GSYM NORM_EQ_0; dist; NORM_SUB]),58;
-          ~((B:real^N) = (A:real^N)) /\
-          ~((C:real^N) = (A:real^N)) /\
-          (distance:real^N#real^N->real) ((B:real^N),(C:real^N)) =
-          (real_add:real->real->real)
-          ((distance:real^N#real^N->real) ((B:real^N),(A:real^N)))
-          ((distance:real^N#real^N->real) ((A:real^N),(C:real^N)))
-          ==> ~((A:real^N) = (B:real^N)) /\
-              ~((C:real^N) = (B:real^N)) /\
-              (distance:real^N#real^N->real) ((A:real^N),(C:real^N)) =
-              (real_add:real->real->real)
-              ((distance:real^N#real^N->real) ((A:real^N),(B:real^N)))
-              ((distance:real^N#real^N->real) ((B:real^N),(C:real^N)))
-          ==> ~((B:real^N) = (C:real^N)) /\
-              ~((A:real^N) = (C:real^N)) /\
-              (distance:real^N#real^N->real) ((B:real^N),(A:real^N)) =
-              (real_add:real->real->real)
-              ((distance:real^N#real^N->real) ((B:real^N),(C:real^N)))
-              ((distance:real^N#real^N->real) ((C:real^N),(A:real^N)))
-          ==> (F:bool) [60]
+          ~(B = A) /\
+          ~(C = A) /\
+          distance (B,C) = real_add (distance (B,A)) (distance (A,C))
+          ==> ~(A = B) /\
+              ~(C = B) /\
+              distance (A,C) =
+              real_add (distance (A,B)) (distance (B,C))
+          ==> ~(B = C) /\
+              ~(A = C) /\
+              distance (B,A) =
+              real_add (distance (B,C)) (distance (C,A))
+          ==> F [60]
             by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REPEAT
   (FIRST_X_ASSUM
      ((o) MP_TAC (GEN_REWRITE_RULE RAND_CONV [GSYM VECTOR_SUB_EQ])))),53,52,51,59;
         qed
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [ANGLE_EQ_PI_DIST])))),53,52,51,57,56,55,60;
-        ~((angle:real^N#real^N#real^N->real)
-          ((B:real^N),(A:real^N),(C:real^N)) =
-          (pi:real) /\
-          (angle:real^N#real^N#real^N->real)
-          ((A:real^N),(B:real^N),(C:real^N)) =
-          (pi:real) /\
-          (angle:real^N#real^N#real^N->real)
-          ((B:real^N),(C:real^N),(A:real^N)) =
-          (pi:real)) [61]
+        ~(angle (B,A,C) = pi /\
+          angle (A,B,C) = pi /\
+          angle (B,C,A) = pi) [61]
           by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REPEAT STRIP_TAC),53,52,51,54;
-        (real_le:real->real->bool) ((real_of_num:num->real)0)
-        ((angle:real^N#real^N#real^N->real)
-        ((B:real^N),(A:real^N),(C:real^N))) /\
-        (real_le:real->real->bool)
-        ((angle:real^N#real^N#real^N->real)
-        ((B:real^N),(A:real^N),(C:real^N)))
-        (pi:real) /\
-        (real_le:real->real->bool) ((real_of_num:num->real)0)
-        ((angle:real^N#real^N#real^N->real)
-        ((A:real^N),(B:real^N),(C:real^N))) /\
-        (real_le:real->real->bool)
-        ((angle:real^N#real^N#real^N->real)
-        ((A:real^N),(B:real^N),(C:real^N)))
-        (pi:real) /\
-        (real_le:real->real->bool) ((real_of_num:num->real)0)
-        ((angle:real^N#real^N#real^N->real)
-        ((B:real^N),(C:real^N),(A:real^N))) /\
-        (real_le:real->real->bool)
-        ((angle:real^N#real^N#real^N->real)
-        ((B:real^N),(C:real^N),(A:real^N)))
-        (pi:real) /\
-        ~((angle:real^N#real^N#real^N->real)
-          ((B:real^N),(A:real^N),(C:real^N)) =
-          (pi:real) /\
-          (angle:real^N#real^N#real^N->real)
-          ((A:real^N),(B:real^N),(C:real^N)) =
-          (pi:real) /\
-          (angle:real^N#real^N#real^N->real)
-          ((B:real^N),(C:real^N),(A:real^N)) =
-          (pi:real)) [62]
+        real_le (real_of_num 0) (angle (B,A,C)) /\
+        real_le (angle (B,A,C)) pi /\
+        real_le (real_of_num 0) (angle (A,B,C)) /\
+        real_le (angle (A,B,C)) pi /\
+        real_le (real_of_num 0) (angle (B,C,A)) /\
+        real_le (angle (B,C,A)) pi /\
+        ~(angle (B,A,C) = pi /\
+          angle (A,B,C) = pi /\
+          angle (B,C,A) = pi) [62]
           by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC [ANGLE_RANGE]),53,52,51,61;
-        (real_lt:real->real->bool)
-        ((real_add:real->real->real)
-         ((angle:real^N#real^N#real^N->real)
-         ((B:real^N),(A:real^N),(C:real^N)))
-        ((real_add:real->real->real)
-         ((angle:real^N#real^N#real^N->real)
-         ((A:real^N),(B:real^N),(C:real^N)))
-        ((angle:real^N#real^N#real^N->real)
-        ((B:real^N),(C:real^N),(A:real^N)))))
-        ((real_mul:real->real->real) ((real_of_num:num->real)3)
-        (pi:real)) [63]
+        real_lt
+        (real_add (angle (B,A,C))
+        (real_add (angle (A,B,C)) (angle (B,C,A))))
+        (real_mul (real_of_num 3) pi) [63]
           by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC
   (REAL_ARITH
      (parse_term
         "&0 <= x /\\ x <= p /\\ &0 <= y /\\ y <= p /\\ &0 <= z /\\ z <= p /\\\n    ~(x = p /\\ y = p /\\ z = p)\n    ==> x + y + z < &3 * p"))),53,52,51,62;
-        (cos:real->real)
-        ((real_add:real->real->real)
-         ((angle:real^N#real^N#real^N->real)
-         ((B:real^N),(A:real^N),(C:real^N)))
-        ((real_add:real->real->real)
-         ((angle:real^N#real^N#real^N->real)
-         ((A:real^N),(B:real^N),(C:real^N)))
-        ((angle:real^N#real^N#real^N->real)
-        ((B:real^N),(C:real^N),(A:real^N))))) =
-        (real_neg:real->real) ((real_of_num:num->real)1) /\
-        (real_le:real->real->bool) ((real_of_num:num->real)0)
-        ((real_add:real->real->real)
-         ((angle:real^N#real^N#real^N->real)
-         ((B:real^N),(A:real^N),(C:real^N)))
-        ((real_add:real->real->real)
-         ((angle:real^N#real^N#real^N->real)
-         ((A:real^N),(B:real^N),(C:real^N)))
-        ((angle:real^N#real^N#real^N->real)
-        ((B:real^N),(C:real^N),(A:real^N))))) /\
-        (real_lt:real->real->bool)
-        ((real_add:real->real->real)
-         ((angle:real^N#real^N#real^N->real)
-         ((B:real^N),(A:real^N),(C:real^N)))
-        ((real_add:real->real->real)
-         ((angle:real^N#real^N#real^N->real)
-         ((A:real^N),(B:real^N),(C:real^N)))
-        ((angle:real^N#real^N#real^N->real)
-        ((B:real^N),(C:real^N),(A:real^N)))))
-        ((real_mul:real->real->real) ((real_of_num:num->real)3)
-        (pi:real)) [64]
+        cos
+        (real_add (angle (B,A,C))
+        (real_add (angle (A,B,C)) (angle (B,C,A)))) =
+        real_neg (real_of_num 1) /\
+        real_le (real_of_num 0)
+        (real_add (angle (B,A,C))
+        (real_add (angle (A,B,C)) (angle (B,C,A)))) /\
+        real_lt
+        (real_add (angle (B,A,C))
+        (real_add (angle (A,B,C)) (angle (B,C,A))))
+        (real_mul (real_of_num 3) pi) [64]
           by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC [TRIANGLE_ANGLE_SUM_LEMMA; REAL_LE_ADD; ANGLE_RANGE]),53,52,51,63;
       qed
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC COS_MINUS1_LEMMA),53,52,51,64;
-      ~((A:real^N) = (B:real^N))
-      ==> ~((B:real^N) = (C:real^N))
-      ==> ~((A:real^N) = (C:real^N))
-      ==> (real_add:real->real->real)
-          ((angle:real^N#real^N#real^N->real)
-          ((B:real^N),(A:real^N),(C:real^N)))
-          ((real_add:real->real->real)
-           ((angle:real^N#real^N#real^N->real)
-           ((A:real^N),(B:real^N),(C:real^N)))
-          ((angle:real^N#real^N#real^N->real)
-          ((B:real^N),(C:real^N),(A:real^N)))) =
-          (pi:real) [65] by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),50;
-      (real_add:real->real->real)
-      ((angle:real^N#real^N#real^N->real)
-      ((B:real^N),(A:real^N),(C:real^N)))
-      ((real_add:real->real->real)
-       ((angle:real^N#real^N#real^N->real)
-       ((A:real^N),(B:real^N),(C:real^N)))
-      ((angle:real^N#real^N#real^N->real)
-      ((B:real^N),(C:real^N),(A:real^N)))) =
-      (pi:real) [66]
+      ~(A = B)
+      ==> ~(B = C)
+      ==> ~(A = C)
+      ==> real_add (angle (B,A,C))
+          (real_add (angle (A,B,C)) (angle (B,C,A))) =
+          pi [65] by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),50;
+      real_add (angle (B,A,C))
+      (real_add (angle (A,B,C)) (angle (B,C,A))) =
+      pi [66]
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REPEAT (POP_ASSUM MP_TAC)),49,48,47,65;
     qed
       by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC [ANGLE_REFL_MID; ANGLE_REFL; REAL_HALF; REAL_ADD_RID]),49,48,47,66;
@@ -3772,463 +3096,231 @@ let CONGRUENT_TRIANGLES_SSS = Miz3_inline.prove
         dist(B,C) = dist(B',C') /\
         dist(C,A) = dist(C',A')
         ==> angle(A,B,C) = angle(A',B',C')`,
-  ("@binding:Multivariate/geom.ml:885:4:CONGRUENT_TRIANGLES_SSS:0", {miz|!(A:real^M) (B:real^M) (C:real^M) (A':real^N) (B':real^N) (C':real^N).
-    (distance:real^M#real^M->real) ((A:real^M),(B:real^M)) =
-    (distance:real^N#real^N->real) ((A':real^N),(B':real^N)) /\
-    (distance:real^M#real^M->real) ((B:real^M),(C:real^M)) =
-    (distance:real^N#real^N->real) ((B':real^N),(C':real^N)) /\
-    (distance:real^M#real^M->real) ((C:real^M),(A:real^M)) =
-    (distance:real^N#real^N->real) ((C':real^N),(A':real^N))
-    ==> (angle:real^M#real^M#real^M->real)
-        ((A:real^M),(B:real^M),(C:real^M)) =
-        (angle:real^N#real^N#real^N->real)
-        ((A':real^N),(B':real^N),(C':real^N)) [1]
+  ("@binding:Multivariate/geom.ml:885:4:CONGRUENT_TRIANGLES_SSS:0", {miz|(!(A :real^M).
+ !B C (A' :real^N) B' C'.
+     distance (A,B) = distance ((A' :real^N),B') /\
+     distance (B,C) = distance (B',C') /\
+     distance (C,A) = distance (C',(A' :real^N))
+     ==> angle (A,B,C) = angle ((A' :real^N),B',C')) [1]
 proof
   let A B C be real^M;
   let A' B' C' be real^N;
-  (distance:real^N#real^N->real) ((B':real^N),(C':real^N)) =
-  (real_of_num:num->real)0
-  ==> (distance:real^N#real^N->real) ((A':real^N),(B':real^N)) =
-      (real_of_num:num->real)0
-  ==> (distance:real^M#real^M->real) ((A:real^M),(B:real^M)) =
-      (distance:real^N#real^N->real) ((A':real^N),(B':real^N)) /\
-      (distance:real^M#real^M->real) ((B:real^M),(C:real^M)) =
-      (distance:real^N#real^N->real) ((B':real^N),(C':real^N)) /\
-      (distance:real^M#real^M->real) ((C:real^M),(A:real^M)) =
-      (distance:real^N#real^N->real) ((C':real^N),(A':real^N))
-  ==> (angle:real^M#real^M#real^M->real)
-      ((A:real^M),(B:real^M),(C:real^M)) =
-      (angle:real^N#real^N#real^N->real)
-      ((A':real^N),(B':real^N),(C':real^N)) [2]
+  distance (B',C') = (real_of_num 0)
+  ==> distance (A',B') = (real_of_num 0)
+  ==> distance (A,B) = distance (A',B') /\
+      distance (B,C) = distance (B',C') /\
+      distance (C,A) = distance (C',A')
+  ==> angle (A,B,C) = angle (A',B',C') [2]
   proof
-    assume (distance:real^N#real^N->real) ((B':real^N),(C':real^N)) =
-           (real_of_num:num->real)0 [3];
-    assume (distance:real^N#real^N->real) ((A':real^N),(B':real^N)) =
-           (real_of_num:num->real)0 [4];
-    (distance:real^M#real^M->real) ((C:real^M),(A:real^M)) =
-    (distance:real^N#real^N->real) ((C':real^N),(A':real^N))
-    ==> (distance:real^M#real^M->real) ((B:real^M),(C:real^M)) =
-    (real_of_num:num->real)0
-    ==> (distance:real^M#real^M->real) ((A:real^M),(B:real^M)) =
-    (real_of_num:num->real)0
-    ==> (angle:real^M#real^M#real^M->real) ((A:real^M),(B:real^M),(C:real^M)) =
-    (angle:real^N#real^N#real^N->real) ((A':real^N),(B':real^N),(C':real^N)) [5]
+    assume distance (B',C') = (real_of_num 0) [3];
+    assume distance (A',B') = (real_of_num 0) [4];
+    distance (C,A) = distance (C',A')
+    ==> distance (B,C) = (real_of_num 0)
+    ==> distance (A,B) = (real_of_num 0)
+    ==> angle (A,B,C) = angle (A',B',C') [5]
     proof
-      assume (distance:real^M#real^M->real) ((C:real^M),(A:real^M)) =
-             (distance:real^N#real^N->real) ((C':real^N),(A':real^N)) [6];
-      assume (distance:real^M#real^M->real) ((B:real^M),(C:real^M)) =
-             (real_of_num:num->real)0 [7];
-      assume (distance:real^M#real^M->real) ((A:real^M),(B:real^M)) =
-             (real_of_num:num->real)0 [8];
-      (distance:real^M#real^M->real) ((C:real^M),(A:real^M)) =
-      (distance:real^N#real^N->real) ((C':real^N),(A':real^N))
-      ==> (B:real^M) = (C:real^M)
-      ==> (A:real^M) = (B:real^M)
-      ==> (B':real^N) = (C':real^N)
-      ==> (A':real^N) = (B':real^N)
-      ==> (angle:real^M#real^M#real^M->real)
-          ((A:real^M),(B:real^M),(C:real^M)) =
-          (angle:real^N#real^N#real^N->real)
-          ((A':real^N),(B':real^N),(C':real^N)) [9]
+      assume distance (C,A) = distance (C',A') [6];
+      assume distance (B,C) = (real_of_num 0) [7];
+      assume distance (A,B) = (real_of_num 0) [8];
+      distance (C,A) = distance (C',A')
+      ==> B = C
+      ==> A = B
+      ==> B' = C'
+      ==> A' = B'
+      ==> angle (A,B,C) = angle (A',B',C') [9]
       proof
-        assume (distance:real^M#real^M->real) ((C:real^M),(A:real^M)) =
-               (distance:real^N#real^N->real) ((C':real^N),(A':real^N)) [10];
-        assume (B:real^M) = (C:real^M) [11];
-        assume (A:real^M) = (B:real^M) [12];
-        assume (B':real^N) = (C':real^N) [13];
-        assume (A':real^N) = (B':real^N) [14];
+        assume distance (C,A) = distance (C',A') [10];
+        assume B = C [11];
+        assume A = B [12];
+        assume B' = C' [13];
+        assume A' = B' [14];
       qed
         by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_SIMP_TAC [ANGLE_REFL_MID; ANGLE_REFL]),14,13,12,11,10;
     qed
       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [DIST_EQ_0])),4,3,8,7,6,9;
-    (distance:real^M#real^M->real) ((A:real^M),(B:real^M)) =
-    (real_of_num:num->real)0 /\
-    (distance:real^M#real^M->real) ((B:real^M),(C:real^M)) =
-    (real_of_num:num->real)0 /\
-    (distance:real^M#real^M->real) ((C:real^M),(A:real^M)) =
-    (distance:real^N#real^N->real) ((C':real^N),(A':real^N))
-    ==> (angle:real^M#real^M#real^M->real) ((A:real^M),(B:real^M),(C:real^M)) =
-    (angle:real^N#real^N#real^N->real) ((A':real^N),(B':real^N),(C':real^N)) [15]
+    distance (A,B) = (real_of_num 0) /\
+    distance (B,C) = (real_of_num 0) /\
+    distance (C,A) = distance (C',A')
+    ==> angle (A,B,C) = angle (A',B',C') [15]
       by MIZ3_HOL_BRANCHES [""; ""] 1 (STRIP_TAC),4,3,5;
   qed by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC []),4,3,15;
-  ~((distance:real^N#real^N->real) ((B':real^N),(C':real^N)) =
-    (real_of_num:num->real)0)
-  ==> (distance:real^N#real^N->real) ((A':real^N),(B':real^N)) =
-      (real_of_num:num->real)0
-  ==> (distance:real^M#real^M->real) ((A:real^M),(B:real^M)) =
-      (distance:real^N#real^N->real) ((A':real^N),(B':real^N)) /\
-      (distance:real^M#real^M->real) ((B:real^M),(C:real^M)) =
-      (distance:real^N#real^N->real) ((B':real^N),(C':real^N)) /\
-      (distance:real^M#real^M->real) ((C:real^M),(A:real^M)) =
-      (distance:real^N#real^N->real) ((C':real^N),(A':real^N))
-  ==> (angle:real^M#real^M#real^M->real)
-      ((A:real^M),(B:real^M),(C:real^M)) =
-      (angle:real^N#real^N#real^N->real)
-      ((A':real^N),(B':real^N),(C':real^N)) [16]
+  ~(distance (B',C') = (real_of_num 0))
+  ==> distance (A',B') = (real_of_num 0)
+  ==> distance (A,B) = distance (A',B') /\
+      distance (B,C) = distance (B',C') /\
+      distance (C,A) = distance (C',A')
+  ==> angle (A,B,C) = angle (A',B',C') [16]
   proof
-    assume ~((distance:real^N#real^N->real) ((B':real^N),(C':real^N)) =
-             (real_of_num:num->real)0) [17];
-    assume (distance:real^N#real^N->real) ((A':real^N),(B':real^N)) =
-           (real_of_num:num->real)0 [18];
-    (distance:real^M#real^M->real) ((C:real^M),(A:real^M)) =
-    (distance:real^N#real^N->real) ((C':real^N),(A':real^N))
-    ==> (distance:real^M#real^M->real) ((B:real^M),(C:real^M)) =
-    (distance:real^N#real^N->real) ((B':real^N),(C':real^N))
-    ==> (distance:real^M#real^M->real) ((A:real^M),(B:real^M)) =
-    (real_of_num:num->real)0
-    ==> (angle:real^M#real^M#real^M->real) ((A:real^M),(B:real^M),(C:real^M)) =
-    (angle:real^N#real^N#real^N->real) ((A':real^N),(B':real^N),(C':real^N)) [19]
+    assume ~(distance (B',C') = (real_of_num 0)) [17];
+    assume distance (A',B') = (real_of_num 0) [18];
+    distance (C,A) = distance (C',A')
+    ==> distance (B,C) = distance (B',C')
+    ==> distance (A,B) = (real_of_num 0)
+    ==> angle (A,B,C) = angle (A',B',C') [19]
     proof
-      assume (distance:real^M#real^M->real) ((C:real^M),(A:real^M)) =
-             (distance:real^N#real^N->real) ((C':real^N),(A':real^N)) [20];
-      assume (distance:real^M#real^M->real) ((B:real^M),(C:real^M)) =
-             (distance:real^N#real^N->real) ((B':real^N),(C':real^N)) [21];
-      assume (distance:real^M#real^M->real) ((A:real^M),(B:real^M)) =
-             (real_of_num:num->real)0 [22];
-      (distance:real^M#real^M->real) ((C:real^M),(A:real^M)) =
-      (distance:real^N#real^N->real) ((C':real^N),(A':real^N))
-      ==> (distance:real^M#real^M->real) ((B:real^M),(C:real^M)) =
-          (distance:real^N#real^N->real) ((B':real^N),(C':real^N))
-      ==> (A:real^M) = (B:real^M)
-      ==> ~((B':real^N) = (C':real^N))
-      ==> (A':real^N) = (B':real^N)
-      ==> (angle:real^M#real^M#real^M->real)
-          ((A:real^M),(B:real^M),(C:real^M)) =
-          (angle:real^N#real^N#real^N->real)
-          ((A':real^N),(B':real^N),(C':real^N)) [23]
+      assume distance (C,A) = distance (C',A') [20];
+      assume distance (B,C) = distance (B',C') [21];
+      assume distance (A,B) = (real_of_num 0) [22];
+      distance (C,A) = distance (C',A')
+      ==> distance (B,C) = distance (B',C')
+      ==> A = B
+      ==> ~(B' = C')
+      ==> A' = B'
+      ==> angle (A,B,C) = angle (A',B',C') [23]
       proof
-        assume (distance:real^M#real^M->real) ((C:real^M),(A:real^M)) =
-               (distance:real^N#real^N->real) ((C':real^N),(A':real^N)) [24];
-        assume (distance:real^M#real^M->real) ((B:real^M),(C:real^M)) =
-               (distance:real^N#real^N->real) ((B':real^N),(C':real^N)) [25];
-        assume (A:real^M) = (B:real^M) [26];
-        assume ~((B':real^N) = (C':real^N)) [27];
-        assume (A':real^N) = (B':real^N) [28];
+        assume distance (C,A) = distance (C',A') [24];
+        assume distance (B,C) = distance (B',C') [25];
+        assume A = B [26];
+        assume ~(B' = C') [27];
+        assume A' = B' [28];
       qed
         by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_SIMP_TAC [ANGLE_REFL_MID; ANGLE_REFL]),28,27,26,25,24;
     qed
       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [DIST_EQ_0])),18,17,22,21,20,23;
-    (distance:real^M#real^M->real) ((A:real^M),(B:real^M)) =
-    (real_of_num:num->real)0 /\
-    (distance:real^M#real^M->real) ((B:real^M),(C:real^M)) =
-    (distance:real^N#real^N->real) ((B':real^N),(C':real^N)) /\
-    (distance:real^M#real^M->real) ((C:real^M),(A:real^M)) =
-    (distance:real^N#real^N->real) ((C':real^N),(A':real^N))
-    ==> (angle:real^M#real^M#real^M->real) ((A:real^M),(B:real^M),(C:real^M)) =
-    (angle:real^N#real^N#real^N->real) ((A':real^N),(B':real^N),(C':real^N)) [29]
+    distance (A,B) = (real_of_num 0) /\
+    distance (B,C) = distance (B',C') /\
+    distance (C,A) = distance (C',A')
+    ==> angle (A,B,C) = angle (A',B',C') [29]
       by MIZ3_HOL_BRANCHES [""; ""] 1 (STRIP_TAC),18,17,19;
   qed by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC []),18,17,29;
-  (distance:real^N#real^N->real) ((B':real^N),(C':real^N)) =
-  (real_of_num:num->real)0
-  ==> ~((distance:real^N#real^N->real) ((A':real^N),(B':real^N)) =
-        (real_of_num:num->real)0)
-  ==> (distance:real^M#real^M->real) ((A:real^M),(B:real^M)) =
-      (distance:real^N#real^N->real) ((A':real^N),(B':real^N)) /\
-      (distance:real^M#real^M->real) ((B:real^M),(C:real^M)) =
-      (distance:real^N#real^N->real) ((B':real^N),(C':real^N)) /\
-      (distance:real^M#real^M->real) ((C:real^M),(A:real^M)) =
-      (distance:real^N#real^N->real) ((C':real^N),(A':real^N))
-  ==> (angle:real^M#real^M#real^M->real)
-      ((A:real^M),(B:real^M),(C:real^M)) =
-      (angle:real^N#real^N#real^N->real)
-      ((A':real^N),(B':real^N),(C':real^N)) [30]
+  distance (B',C') = (real_of_num 0)
+  ==> ~(distance (A',B') = (real_of_num 0))
+  ==> distance (A,B) = distance (A',B') /\
+      distance (B,C) = distance (B',C') /\
+      distance (C,A) = distance (C',A')
+  ==> angle (A,B,C) = angle (A',B',C') [30]
   proof
-    assume (distance:real^N#real^N->real) ((B':real^N),(C':real^N)) =
-           (real_of_num:num->real)0 [31];
-    assume ~((distance:real^N#real^N->real) ((A':real^N),(B':real^N)) =
-             (real_of_num:num->real)0) [32];
-    (distance:real^M#real^M->real) ((C:real^M),(A:real^M)) =
-    (distance:real^N#real^N->real) ((C':real^N),(A':real^N))
-    ==> (distance:real^M#real^M->real) ((B:real^M),(C:real^M)) =
-    (real_of_num:num->real)0
-    ==> (distance:real^M#real^M->real) ((A:real^M),(B:real^M)) =
-    (distance:real^N#real^N->real) ((A':real^N),(B':real^N))
-    ==> (angle:real^M#real^M#real^M->real) ((A:real^M),(B:real^M),(C:real^M)) =
-    (angle:real^N#real^N#real^N->real) ((A':real^N),(B':real^N),(C':real^N)) [33]
+    assume distance (B',C') = (real_of_num 0) [31];
+    assume ~(distance (A',B') = (real_of_num 0)) [32];
+    distance (C,A) = distance (C',A')
+    ==> distance (B,C) = (real_of_num 0)
+    ==> distance (A,B) = distance (A',B')
+    ==> angle (A,B,C) = angle (A',B',C') [33]
     proof
-      assume (distance:real^M#real^M->real) ((C:real^M),(A:real^M)) =
-             (distance:real^N#real^N->real) ((C':real^N),(A':real^N)) [34];
-      assume (distance:real^M#real^M->real) ((B:real^M),(C:real^M)) =
-             (real_of_num:num->real)0 [35];
-      assume (distance:real^M#real^M->real) ((A:real^M),(B:real^M)) =
-             (distance:real^N#real^N->real) ((A':real^N),(B':real^N)) [36];
-      (distance:real^M#real^M->real) ((C:real^M),(A:real^M)) =
-      (distance:real^N#real^N->real) ((C':real^N),(A':real^N))
-      ==> (B:real^M) = (C:real^M)
-      ==> (distance:real^M#real^M->real) ((A:real^M),(B:real^M)) =
-          (distance:real^N#real^N->real) ((A':real^N),(B':real^N))
-      ==> (B':real^N) = (C':real^N)
-      ==> ~((A':real^N) = (B':real^N))
-      ==> (angle:real^M#real^M#real^M->real)
-          ((A:real^M),(B:real^M),(C:real^M)) =
-          (angle:real^N#real^N#real^N->real)
-          ((A':real^N),(B':real^N),(C':real^N)) [37]
+      assume distance (C,A) = distance (C',A') [34];
+      assume distance (B,C) = (real_of_num 0) [35];
+      assume distance (A,B) = distance (A',B') [36];
+      distance (C,A) = distance (C',A')
+      ==> B = C
+      ==> distance (A,B) = distance (A',B')
+      ==> B' = C'
+      ==> ~(A' = B')
+      ==> angle (A,B,C) = angle (A',B',C') [37]
       proof
-        assume (distance:real^M#real^M->real) ((C:real^M),(A:real^M)) =
-               (distance:real^N#real^N->real) ((C':real^N),(A':real^N)) [38];
-        assume (B:real^M) = (C:real^M) [39];
-        assume (distance:real^M#real^M->real) ((A:real^M),(B:real^M)) =
-               (distance:real^N#real^N->real) ((A':real^N),(B':real^N)) [40];
-        assume (B':real^N) = (C':real^N) [41];
-        assume ~((A':real^N) = (B':real^N)) [42];
+        assume distance (C,A) = distance (C',A') [38];
+        assume B = C [39];
+        assume distance (A,B) = distance (A',B') [40];
+        assume B' = C' [41];
+        assume ~(A' = B') [42];
       qed
         by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_SIMP_TAC [ANGLE_REFL_MID; ANGLE_REFL]),42,41,40,39,38;
     qed
       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [DIST_EQ_0])),32,31,36,35,34,37;
-    (distance:real^M#real^M->real) ((A:real^M),(B:real^M)) =
-    (distance:real^N#real^N->real) ((A':real^N),(B':real^N)) /\
-    (distance:real^M#real^M->real) ((B:real^M),(C:real^M)) =
-    (real_of_num:num->real)0 /\
-    (distance:real^M#real^M->real) ((C:real^M),(A:real^M)) =
-    (distance:real^N#real^N->real) ((C':real^N),(A':real^N))
-    ==> (angle:real^M#real^M#real^M->real) ((A:real^M),(B:real^M),(C:real^M)) =
-    (angle:real^N#real^N#real^N->real) ((A':real^N),(B':real^N),(C':real^N)) [43]
+    distance (A,B) = distance (A',B') /\
+    distance (B,C) = (real_of_num 0) /\
+    distance (C,A) = distance (C',A')
+    ==> angle (A,B,C) = angle (A',B',C') [43]
       by MIZ3_HOL_BRANCHES [""; ""] 1 (STRIP_TAC),32,31,33;
   qed by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC []),32,31,43;
-  ~((distance:real^N#real^N->real) ((B':real^N),(C':real^N)) =
-    (real_of_num:num->real)0)
-  ==> ~((distance:real^N#real^N->real) ((A':real^N),(B':real^N)) =
-        (real_of_num:num->real)0)
-  ==> (distance:real^M#real^M->real) ((A:real^M),(B:real^M)) =
-      (distance:real^N#real^N->real) ((A':real^N),(B':real^N)) /\
-      (distance:real^M#real^M->real) ((B:real^M),(C:real^M)) =
-      (distance:real^N#real^N->real) ((B':real^N),(C':real^N)) /\
-      (distance:real^M#real^M->real) ((C:real^M),(A:real^M)) =
-      (distance:real^N#real^N->real) ((C':real^N),(A':real^N))
-  ==> (angle:real^M#real^M#real^M->real)
-      ((A:real^M),(B:real^M),(C:real^M)) =
-      (angle:real^N#real^N#real^N->real)
-      ((A':real^N),(B':real^N),(C':real^N)) [44]
+  ~(distance (B',C') = (real_of_num 0))
+  ==> ~(distance (A',B') = (real_of_num 0))
+  ==> distance (A,B) = distance (A',B') /\
+      distance (B,C) = distance (B',C') /\
+      distance (C,A) = distance (C',A')
+  ==> angle (A,B,C) = angle (A',B',C') [44]
   proof
-    assume ~((distance:real^N#real^N->real) ((B':real^N),(C':real^N)) =
-             (real_of_num:num->real)0) [45];
-    assume ~((distance:real^N#real^N->real) ((A':real^N),(B':real^N)) =
-             (real_of_num:num->real)0) [46];
-    (distance:real^M#real^M->real) ((C:real^M),(A:real^M)) =
-    (distance:real^N#real^N->real) ((C':real^N),(A':real^N))
-    ==> (distance:real^M#real^M->real) ((B:real^M),(C:real^M)) =
-    (distance:real^N#real^N->real) ((B':real^N),(C':real^N))
-    ==> (distance:real^M#real^M->real) ((A:real^M),(B:real^M)) =
-    (distance:real^N#real^N->real) ((A':real^N),(B':real^N))
-    ==> (angle:real^M#real^M#real^M->real) ((A:real^M),(B:real^M),(C:real^M)) =
-    (angle:real^N#real^N#real^N->real) ((A':real^N),(B':real^N),(C':real^N)) [47]
+    assume ~(distance (B',C') = (real_of_num 0)) [45];
+    assume ~(distance (A',B') = (real_of_num 0)) [46];
+    distance (C,A) = distance (C',A')
+    ==> distance (B,C) = distance (B',C')
+    ==> distance (A,B) = distance (A',B')
+    ==> angle (A,B,C) = angle (A',B',C') [47]
     proof
-      assume (distance:real^M#real^M->real) ((C:real^M),(A:real^M)) =
-             (distance:real^N#real^N->real) ((C':real^N),(A':real^N)) [48];
-      assume (distance:real^M#real^M->real) ((B:real^M),(C:real^M)) =
-             (distance:real^N#real^N->real) ((B':real^N),(C':real^N)) [49];
-      assume (distance:real^M#real^M->real) ((A:real^M),(B:real^M)) =
-             (distance:real^N#real^N->real) ((A':real^N),(B':real^N)) [50];
-      (distance:real^M#real^M->real) ((C:real^M),(A:real^M)) =
-      (distance:real^N#real^N->real) ((C':real^N),(A':real^N))
-      ==> (distance:real^M#real^M->real) ((B:real^M),(C:real^M)) =
-          (distance:real^N#real^N->real) ((B':real^N),(C':real^N))
-      ==> (distance:real^M#real^M->real) ((A:real^M),(B:real^M)) =
-          (distance:real^N#real^N->real) ((A':real^N),(B':real^N))
-      ==> ~((B':real^N) = (C':real^N))
-      ==> ~((A':real^N) = (B':real^N))
-      ==> (angle:real^M#real^M#real^M->real)
-          ((A:real^M),(B:real^M),(C:real^M)) =
-          (angle:real^N#real^N#real^N->real)
-          ((A':real^N),(B':real^N),(C':real^N)) [51]
+      assume distance (C,A) = distance (C',A') [48];
+      assume distance (B,C) = distance (B',C') [49];
+      assume distance (A,B) = distance (A',B') [50];
+      distance (C,A) = distance (C',A')
+      ==> distance (B,C) = distance (B',C')
+      ==> distance (A,B) = distance (A',B')
+      ==> ~(B' = C')
+      ==> ~(A' = B')
+      ==> angle (A,B,C) = angle (A',B',C') [51]
       proof
-        assume (distance:real^M#real^M->real) ((C:real^M),(A:real^M)) =
-               (distance:real^N#real^N->real) ((C':real^N),(A':real^N)) [52];
-        assume (distance:real^M#real^M->real) ((B:real^M),(C:real^M)) =
-               (distance:real^N#real^N->real) ((B':real^N),(C':real^N)) [53];
-        assume (distance:real^M#real^M->real) ((A:real^M),(B:real^M)) =
-               (distance:real^N#real^N->real) ((A':real^N),(B':real^N)) [54];
-        assume ~((B':real^N) = (C':real^N)) [55];
-        assume ~((A':real^N) = (B':real^N)) [56];
-        ~((distance:real^N#real^N->real) ((A':real^N),(B':real^N)) =
-          (real_of_num:num->real)0)
-        ==> ~((distance:real^N#real^N->real) ((B':real^N),(C':real^N)) =
-              (real_of_num:num->real)0)
-        ==> (distance:real^M#real^M->real) ((A:real^M),(B:real^M)) =
-            (distance:real^N#real^N->real) ((A':real^N),(B':real^N))
-        ==> (distance:real^M#real^M->real) ((B:real^M),(C:real^M)) =
-            (distance:real^N#real^N->real) ((B':real^N),(C':real^N))
-        ==> (distance:real^M#real^M->real) ((A:real^M),(C:real^M)) =
-            (distance:real^N#real^N->real) ((A':real^N),(C':real^N))
-        ==> (real_pow:real->num->real)
-            ((distance:real^N#real^N->real) ((A':real^N),(C':real^N)))
-            2 =
-            (real_sub:real->real->real)
-            ((real_add:real->real->real)
-             ((real_pow:real->num->real)
-              ((distance:real^N#real^N->real)
-              ((A':real^N),(B':real^N)))
-             2)
-            ((real_pow:real->num->real)
-             ((distance:real^N#real^N->real) ((B':real^N),(C':real^N)))
-            2))
-            ((real_mul:real->real->real) ((real_of_num:num->real)2)
-            ((real_mul:real->real->real)
-             ((distance:real^N#real^N->real) ((A':real^N),(B':real^N)))
-            ((real_mul:real->real->real)
-             ((distance:real^N#real^N->real) ((B':real^N),(C':real^N)))
-            ((cos:real->real)
-            ((angle:real^N#real^N#real^N->real)
-            ((A':real^N),(B':real^N),(C':real^N)))))))
-        ==> (real_pow:real->num->real)
-            ((distance:real^M#real^M->real) ((A:real^M),(C:real^M)))
-            2 =
-            (real_sub:real->real->real)
-            ((real_add:real->real->real)
-             ((real_pow:real->num->real)
-              ((distance:real^M#real^M->real) ((A:real^M),(B:real^M)))
-             2)
-            ((real_pow:real->num->real)
-             ((distance:real^M#real^M->real) ((B:real^M),(C:real^M)))
-            2))
-            ((real_mul:real->real->real) ((real_of_num:num->real)2)
-            ((real_mul:real->real->real)
-             ((distance:real^M#real^M->real) ((A:real^M),(B:real^M)))
-            ((real_mul:real->real->real)
-             ((distance:real^M#real^M->real) ((B:real^M),(C:real^M)))
-            ((cos:real->real)
-            ((angle:real^M#real^M#real^M->real)
-            ((A:real^M),(B:real^M),(C:real^M)))))))
-        ==> (cos:real->real)
-            ((angle:real^M#real^M#real^M->real)
-            ((A:real^M),(B:real^M),(C:real^M))) =
-            (cos:real->real)
-            ((angle:real^N#real^N#real^N->real)
-            ((A':real^N),(B':real^N),(C':real^N))) [57]
+        assume distance (C,A) = distance (C',A') [52];
+        assume distance (B,C) = distance (B',C') [53];
+        assume distance (A,B) = distance (A',B') [54];
+        assume ~(B' = C') [55];
+        assume ~(A' = B') [56];
+        ~(distance (A',B') = (real_of_num 0))
+        ==> ~(distance (B',C') = (real_of_num 0))
+        ==> distance (A,B) = distance (A',B')
+        ==> distance (B,C) = distance (B',C')
+        ==> distance (A,C) = distance (A',C')
+        ==> real_pow (distance (A',C')) 2 =
+            real_sub
+            (real_add (real_pow (distance (A',B')) 2)
+            (real_pow (distance (B',C')) 2))
+            (real_mul (real_of_num 2)
+            (real_mul (distance (A',B'))
+            (real_mul (distance (B',C')) (cos (angle (A',B',C'))))))
+        ==> real_pow (distance (A,C)) 2 =
+            real_sub
+            (real_add (real_pow (distance (A,B)) 2)
+            (real_pow (distance (B,C)) 2))
+            (real_mul (real_of_num 2)
+            (real_mul (distance (A,B))
+            (real_mul (distance (B,C)) (cos (angle (A,B,C))))))
+        ==> cos (angle (A,B,C)) = cos (angle (A',B',C')) [57]
           from CONV_TAC REAL_FIELD;
-        ~((A':real^N) = (B':real^N))
-        ==> ~((B':real^N) = (C':real^N))
-        ==> (distance:real^M#real^M->real) ((A:real^M),(B:real^M)) =
-            (distance:real^N#real^N->real) ((A':real^N),(B':real^N))
-        ==> (distance:real^M#real^M->real) ((B:real^M),(C:real^M)) =
-            (distance:real^N#real^N->real) ((B':real^N),(C':real^N))
-        ==> (distance:real^M#real^M->real) ((C:real^M),(A:real^M)) =
-            (distance:real^N#real^N->real) ((C':real^N),(A':real^N))
-        ==> (real_pow:real->num->real)
-            ((distance:real^N#real^N->real) ((A':real^N),(C':real^N)))
-            2 =
-            (real_sub:real->real->real)
-            ((real_add:real->real->real)
-             ((real_pow:real->num->real)
-              ((distance:real^N#real^N->real)
-              ((B':real^N),(A':real^N)))
-             2)
-            ((real_pow:real->num->real)
-             ((distance:real^N#real^N->real) ((B':real^N),(C':real^N)))
-            2))
-            ((real_mul:real->real->real) ((real_of_num:num->real)2)
-            ((real_mul:real->real->real)
-             ((distance:real^N#real^N->real) ((B':real^N),(A':real^N)))
-            ((real_mul:real->real->real)
-             ((distance:real^N#real^N->real) ((B':real^N),(C':real^N)))
-            ((cos:real->real)
-            ((angle:real^N#real^N#real^N->real)
-            ((A':real^N),(B':real^N),(C':real^N)))))))
-        ==> (real_pow:real->num->real)
-            ((distance:real^M#real^M->real) ((A:real^M),(C:real^M)))
-            2 =
-            (real_sub:real->real->real)
-            ((real_add:real->real->real)
-             ((real_pow:real->num->real)
-              ((distance:real^M#real^M->real) ((B:real^M),(A:real^M)))
-             2)
-            ((real_pow:real->num->real)
-             ((distance:real^M#real^M->real) ((B:real^M),(C:real^M)))
-            2))
-            ((real_mul:real->real->real) ((real_of_num:num->real)2)
-            ((real_mul:real->real->real)
-             ((distance:real^M#real^M->real) ((B:real^M),(A:real^M)))
-            ((real_mul:real->real->real)
-             ((distance:real^M#real^M->real) ((B:real^M),(C:real^M)))
-            ((cos:real->real)
-            ((angle:real^M#real^M#real^M->real)
-            ((A:real^M),(B:real^M),(C:real^M)))))))
-        ==> (cos:real->real)
-            ((angle:real^M#real^M#real^M->real)
-            ((A:real^M),(B:real^M),(C:real^M))) =
-            (cos:real->real)
-            ((angle:real^N#real^N#real^N->real)
-            ((A':real^N),(B':real^N),(C':real^N))) [58]
+        ~(A' = B')
+        ==> ~(B' = C')
+        ==> distance (A,B) = distance (A',B')
+        ==> distance (B,C) = distance (B',C')
+        ==> distance (C,A) = distance (C',A')
+        ==> real_pow (distance (A',C')) 2 =
+            real_sub
+            (real_add (real_pow (distance (B',A')) 2)
+            (real_pow (distance (B',C')) 2))
+            (real_mul (real_of_num 2)
+            (real_mul (distance (B',A'))
+            (real_mul (distance (B',C')) (cos (angle (A',B',C'))))))
+        ==> real_pow (distance (A,C)) 2 =
+            real_sub
+            (real_add (real_pow (distance (B,A)) 2)
+            (real_pow (distance (B,C)) 2))
+            (real_mul (real_of_num 2)
+            (real_mul (distance (B,A))
+            (real_mul (distance (B,C)) (cos (angle (A,B,C))))))
+        ==> cos (angle (A,B,C)) = cos (angle (A',B',C')) [58]
           by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [GSYM DIST_EQ_0; DIST_SYM]),57;
-        (real_pow:real->num->real)
-        ((distance:real^N#real^N->real) ((A':real^N),(C':real^N)))
-        2 =
-        (real_sub:real->real->real)
-        ((real_add:real->real->real)
-         ((real_pow:real->num->real)
-          ((distance:real^N#real^N->real) ((B':real^N),(A':real^N)))
-         2)
-        ((real_pow:real->num->real)
-         ((distance:real^N#real^N->real) ((B':real^N),(C':real^N)))
-        2))
-        ((real_mul:real->real->real) ((real_of_num:num->real)2)
-        ((real_mul:real->real->real)
-         ((distance:real^N#real^N->real) ((B':real^N),(A':real^N)))
-        ((real_mul:real->real->real)
-         ((distance:real^N#real^N->real) ((B':real^N),(C':real^N)))
-        ((cos:real->real)
-        ((angle:real^N#real^N#real^N->real)
-        ((A':real^N),(B':real^N),(C':real^N)))))))
-        ==> (real_pow:real->num->real)
-            ((distance:real^M#real^M->real) ((A:real^M),(C:real^M)))
-            2 =
-            (real_sub:real->real->real)
-            ((real_add:real->real->real)
-             ((real_pow:real->num->real)
-              ((distance:real^M#real^M->real) ((B:real^M),(A:real^M)))
-             2)
-            ((real_pow:real->num->real)
-             ((distance:real^M#real^M->real) ((B:real^M),(C:real^M)))
-            2))
-            ((real_mul:real->real->real) ((real_of_num:num->real)2)
-            ((real_mul:real->real->real)
-             ((distance:real^M#real^M->real) ((B:real^M),(A:real^M)))
-            ((real_mul:real->real->real)
-             ((distance:real^M#real^M->real) ((B:real^M),(C:real^M)))
-            ((cos:real->real)
-            ((angle:real^M#real^M#real^M->real)
-            ((A:real^M),(B:real^M),(C:real^M)))))))
-        ==> (cos:real->real)
-            ((angle:real^M#real^M#real^M->real)
-            ((A:real^M),(B:real^M),(C:real^M))) =
-            (cos:real->real)
-            ((angle:real^N#real^N#real^N->real)
-            ((A':real^N),(B':real^N),(C':real^N))) [59]
+        real_pow (distance (A',C')) 2 =
+        real_sub
+        (real_add (real_pow (distance (B',A')) 2)
+        (real_pow (distance (B',C')) 2))
+        (real_mul (real_of_num 2)
+        (real_mul (distance (B',A'))
+        (real_mul (distance (B',C')) (cos (angle (A',B',C'))))))
+        ==> real_pow (distance (A,C)) 2 =
+            real_sub
+            (real_add (real_pow (distance (B,A)) 2)
+            (real_pow (distance (B,C)) 2))
+            (real_mul (real_of_num 2)
+            (real_mul (distance (B,A))
+            (real_mul (distance (B,C)) (cos (angle (A,B,C))))))
+        ==> cos (angle (A,B,C)) = cos (angle (A',B',C')) [59]
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REPEAT (POP_ASSUM MP_TAC)),56,55,54,53,52,58;
-        (real_pow:real->num->real)
-        ((distance:real^M#real^M->real) ((A:real^M),(C:real^M)))
-        2 =
-        (real_sub:real->real->real)
-        ((real_add:real->real->real)
-         ((real_pow:real->num->real)
-          ((distance:real^M#real^M->real) ((B:real^M),(A:real^M)))
-         2)
-        ((real_pow:real->num->real)
-         ((distance:real^M#real^M->real) ((B:real^M),(C:real^M)))
-        2))
-        ((real_mul:real->real->real) ((real_of_num:num->real)2)
-        ((real_mul:real->real->real)
-         ((distance:real^M#real^M->real) ((B:real^M),(A:real^M)))
-        ((real_mul:real->real->real)
-         ((distance:real^M#real^M->real) ((B:real^M),(C:real^M)))
-        ((cos:real->real)
-        ((angle:real^M#real^M#real^M->real)
-        ((A:real^M),(B:real^M),(C:real^M)))))))
-        ==> (cos:real->real)
-            ((angle:real^M#real^M#real^M->real)
-            ((A:real^M),(B:real^M),(C:real^M))) =
-            (cos:real->real)
-            ((angle:real^N#real^N#real^N->real)
-            ((A':real^N),(B':real^N),(C':real^N))) [60] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MP_TAC
+        real_pow (distance (A,C)) 2 =
+        real_sub
+        (real_add (real_pow (distance (B,A)) 2)
+        (real_pow (distance (B,C)) 2))
+        (real_mul (real_of_num 2)
+        (real_mul (distance (B,A))
+        (real_mul (distance (B,C)) (cos (angle (A,B,C))))))
+        ==> cos (angle (A,B,C)) = cos (angle (A',B',C')) [60] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MP_TAC
   (ISPECL
      [parse_term "B':real^N"; parse_term "A':real^N"; parse_term "C':real^N"]
      LAW_OF_COSINES)),56,55,54,53,52,59;
-        (cos:real->real)
-        ((angle:real^M#real^M#real^M->real)
-        ((A:real^M),(B:real^M),(C:real^M))) =
-        (cos:real->real)
-        ((angle:real^N#real^N#real^N->real)
-        ((A':real^N),(B':real^N),(C':real^N))) [61] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MP_TAC
+        cos (angle (A,B,C)) = cos (angle (A',B',C')) [61] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MP_TAC
   (ISPECL
      [parse_term "B:real^M"; parse_term "A:real^M"; parse_term "C:real^M"]
      LAW_OF_COSINES)),56,55,54,53,52,60;
@@ -4529,37 +3621,18 @@ let CONGRUENT_TRIANGLES_ASA_FULL = Miz3_inline.prove
             angle(A,B,C) = angle(A',B',C') /\
             angle(B,C,A) = angle(B',C',A') /\
             angle(C,A,B) = angle(C',A',B')`,
-  ("@binding:Multivariate/geom.ml:1008:4:CONGRUENT_TRIANGLES_ASA_FULL:0", {miz|!(A:real^M) (B:real^M) (C:real^M) (A':real^N) (B':real^N) (C':real^N).
-    (angle:real^M#real^M#real^M->real)
-    ((A:real^M),(B:real^M),(C:real^M)) =
-    (angle:real^N#real^N#real^N->real)
-    ((A':real^N),(B':real^N),(C':real^N)) /\
-    (distance:real^M#real^M->real) ((A:real^M),(B:real^M)) =
-    (distance:real^N#real^N->real) ((A':real^N),(B':real^N)) /\
-    (angle:real^M#real^M#real^M->real)
-    ((B:real^M),(A:real^M),(C:real^M)) =
-    (angle:real^N#real^N#real^N->real)
-    ((B':real^N),(A':real^N),(C':real^N)) /\
-    ~(collinear:(real^M->bool)->bool)
-     {(A:real^M), (B:real^M), (C:real^M)}
-    ==> (distance:real^M#real^M->real) ((A:real^M),(B:real^M)) =
-        (distance:real^N#real^N->real) ((A':real^N),(B':real^N)) /\
-        (distance:real^M#real^M->real) ((B:real^M),(C:real^M)) =
-        (distance:real^N#real^N->real) ((B':real^N),(C':real^N)) /\
-        (distance:real^M#real^M->real) ((C:real^M),(A:real^M)) =
-        (distance:real^N#real^N->real) ((C':real^N),(A':real^N)) /\
-        (angle:real^M#real^M#real^M->real)
-        ((A:real^M),(B:real^M),(C:real^M)) =
-        (angle:real^N#real^N#real^N->real)
-        ((A':real^N),(B':real^N),(C':real^N)) /\
-        (angle:real^M#real^M#real^M->real)
-        ((B:real^M),(C:real^M),(A:real^M)) =
-        (angle:real^N#real^N#real^N->real)
-        ((B':real^N),(C':real^N),(A':real^N)) /\
-        (angle:real^M#real^M#real^M->real)
-        ((C:real^M),(A:real^M),(B:real^M)) =
-        (angle:real^N#real^N#real^N->real)
-        ((C':real^N),(A':real^N),(B':real^N)) [1] by MESON_TAC
+  ("@binding:Multivariate/geom.ml:1008:4:CONGRUENT_TRIANGLES_ASA_FULL:0", {miz|(!(A :real^M).
+ !B C (A' :real^N) B' C'.
+     angle (A,B,C) = angle ((A' :real^N),B',C') /\
+     distance (A,B) = distance ((A' :real^N),B') /\
+     angle (B,A,C) = angle (B',(A' :real^N),C') /\
+     ~collinear {A, B, C}
+     ==> distance (A,B) = distance ((A' :real^N),B') /\
+         distance (B,C) = distance (B',C') /\
+         distance (C,A) = distance (C',(A' :real^N)) /\
+         angle (A,B,C) = angle ((A' :real^N),B',C') /\
+         angle (B,C,A) = angle (B',C',(A' :real^N)) /\
+         angle (C,A,B) = angle (C',(A' :real^N),B')) [1] by MESON_TAC
   [CONGRUENT_TRIANGLES_ASA;
   CONGRUENT_TRIANGLES_SAS_FULL;
   DIST_SYM;

@@ -62,7 +62,6 @@ Library/multiplicative.ml	33	11232	89
 Formal_ineqs/trig/series.hl	64	11203	93
 Library/calc_real.ml	66	11005	39
 Unity/mk_unless.ml	54	10606	49
-Multivariate/geom.ml	104	9570	157
 Arithmetic/definability.ml	35	9496	81
 Unity/mk_ensures.ml	36	9085	38
 realax.ml	186	9017	65
@@ -90,6 +89,7 @@ Library/poly.ml	118	6556	83
 Logic/positive.ml	53	6515	45
 Model/modelset.ml	64	6510	101
 100/ramsey.ml	96	5954	47
+Multivariate/geom.ml	104	5952	134
 RichterHilbertAxiomGeometry/Topology.ml	407	5952	65
 Jordan/misc_defs_and_lemmas.ml	86	5728	88
 100/konigsberg.ml	8	5563	48
@@ -167,7 +167,6 @@ Examples/harmonicsum.ml	2	2138	30
 cart.ml	92	2120	57
 EC/edwards448.ml	20	2067	52
 Examples/ste.ml	11	2064	36
-Multivariate/lpspaces.ml	59	2017	65
 100/pnt.ml	89	1945	79
 Quaternions/qanal.hl	58	1880	32
 Multivariate/moretop.ml	144	1848	45
@@ -263,6 +262,7 @@ Library/bitmatch.ml	24	496	39
 Formal_ineqs/arith/num_exp_theory.hl	23	484	6
 100/thales.ml	4	482	16
 Library/matroids.ml	156	481	7
+Multivariate/lpspaces.ml	59	463	22
 Examples/safetyliveness.ml	3	454	17
 WZ/wz.ml	71	442	23
 Probability/martingales.ml	82	439	11

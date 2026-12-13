@@ -1,0 +1,48 @@
+{
+  "tag": "miz3-migration-47662-realanalysis-descendants-exact-automatic-origins-qualified-loader",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_files": 677,
+  "source_positions": 47662,
+  "files_with_proofs": 463,
+  "complete_file_receipts": 459,
+  "positions_with_original_inventory": 47418,
+  "original_call_digests": 41537,
+  "positions_with_source_window_checks": 199,
+  "proof_provenance": {
+    "proofs": 47662,
+    "exporter_recorded": 9644,
+    "archived_automatic": 31484,
+    "hand_edited": 13,
+    "upstream_miz3": 210,
+    "changed_after_export": 0,
+    "unknown": 6311,
+    "repaired_source_context": 408
+  },
+  "importer_runtime_commit": "3a71803aec212cc4ae21ff2a8edf82d6b2af1d00",
+  "ocaml": "4.14.1",
+  "camlp5": "8.02.01",
+  "zarith": "1.14",
+  "native_import_regression": "passed",
+  "updated_sources": {
+    "Multivariate/geom.ml": 104,
+    "Multivariate/lpspaces.ml": 59
+  },
+  "assets": {
+    "hol-light-miz3-source-release.zip": {
+      "bytes": 75860762,
+      "sha256": "ea7c477826ecec483feaf7a87c669289b18f3578d01b358f3775ed393cc4d007"
+    },
+    "hol-light-miz3-checked-corpus.zip": {
+      "bytes": 260714461,
+      "sha256": "cc77da2a9a26481438564cca6820d4f681bbbef4e740177377b10491bbe5f558"
+    },
+    "hol-light-miz3-original-file-coverage-47662.csv": {
+      "bytes": 79434,
+      "sha256": "1ee1b440a2758aa2647af91e764f8d04f0383a233d20be8b8f68ee3a8b68f37e"
+    },
+    "hol-light-miz3-file-evidence-47662.jsonl.gz": {
+      "bytes": 3321544,
+      "sha256": "1d2e428a43e2ff07b02accd2ca43bfe84efdd1fce074c8a501fdcea3ad154570"
+    }
+  }
+}
