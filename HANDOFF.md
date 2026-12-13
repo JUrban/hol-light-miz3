@@ -53,14 +53,14 @@ python3 handoff/audit_edition.py --stock /path/to/stock-hol-light \
 
 Pass the supplemental parser spans to `--evidence-spans` when producing the file ledger. They link exact original calls in Divstep, Paths, Convex, Topology, and Apéry to existing original-sequent receipts and archived attempts. The Divstep row for `latticetheorem` identifies the final local proof whose result is returned unchanged by the enclosing binding. Regenerate the spans with the pinned HOL parser using `Miz3_source_spans.write` on the original files listed in the table. [Supplemental parser spans](handoff/evidence/retained-call-exact-spans.tsv)
 
-Run the [original-prefix proof reader](handoff/replay_original_prefix_proofs.py) on a sealed prefix archive to recheck its saved Miz3 texts with the archived reader. It verifies the pinned source bytes and original prefix before loading HOL, then compares each complete sequent. For the first four Cross124 checks, use the archive recorded in the [finite-base proof receipts](handoff/evidence/fifteen-cross124-early-finite-base-checks.json).
+The original-prefix proof reader verifies the pinned source bytes and prefix before loading HOL. It reads the saved Miz3 texts with the archived reader and compares each complete sequent. Set `ARCHIVE` to the archive recorded for all twelve Cross124 finite bases. [Original-prefix proof reader](handoff/replay_original_prefix_proofs.py) · [Complete finite-base receipts](handoff/evidence/fifteen-cross124-complete-finite-base-checks.json)
 
 ```sh
 python3 handoff/replay_original_prefix_proofs.py --stock /path/to/built-stock-hol-light \
   --state "$STATE" --archive "$ARCHIVE" --out cross124-replay
 ```
 
-Use `--prepare-only` to write the driver for a HOL session that has already loaded the recorded prerequisites. Load `native-reproduction.ml`, save the transcript to `native.log` in the output directory, and use `--verify-only` to check the resulting receipts.
+Use `--prepare-only` to write the driver for a HOL session that has loaded the recorded prerequisites and is at the start of the source file. Load `native-reproduction.ml`, save the transcript to `native.log` in the output directory, and use `--verify-only` to check the resulting receipts.
 
 Checkpoint part `native-142.zip` preserves the Integration timeout retry, including 22 exact automatic recoveries. [Replay evidence](handoff/evidence/integration-original-timeout-recoveries.json)
 
@@ -188,7 +188,9 @@ Checkpoint part `native-070.zip` preserves 165 independently checked elliptic-cu
 
 Checkpoint part `native-065.zip` preserves 68 independently checked proofs from the first `Tutorial/all.ml` session, one previously checked core prerequisite, and 92 additional measure proofs. It also retains the original load transcript for the later Tutorial notation conflict. The checkpoint manifest records the archive size and SHA-256.
 
-The latest source edition embeds 47,834 independently checked proofs across 463 original files and has 459 complete-file receipts. It adds 32 proofs. The original loading contexts returned the rewritten files after checking 96 embedded sequents in `Multivariate/clifford.ml`. [Download the 47,834-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47834).
+The latest source edition embeds 47,877 independently checked proofs across 463 original files and has 459 complete-file receipts. It adds 43 proofs. The original loading contexts returned the rewritten files after checking 74 embedded sequents in `Formal_ineqs/taylor/m_taylor_arith.hl`. [Download the 47,877-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47877).
+
+The prior source edition embeds 47,834 independently checked proofs across 463 original files and has 459 complete-file receipts. It adds 32 proofs. The original loading contexts returned the rewritten files after checking 96 embedded sequents in `Multivariate/clifford.ml`. [Download the 47,834-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47834).
 
 The prior source edition embeds 47,802 independently checked proofs across 463 original files and has 459 complete-file receipts. It adds 98 proofs. The original loading contexts returned the rewritten files after checking 408 embedded sequents in `Functionspaces/cfunspace.ml`. [Download the 47,802-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47802).
 

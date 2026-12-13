@@ -940,6 +940,8 @@ Examples/multiwf.ml	@binding:Examples/multiwf.ml:179:4:MULTISET_INDUCT:0	16	25	3
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:489:4:subset_preimage:0	16	19	3
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:478:4:IMAGE_SURJ:0	16	19	3
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:86:4:SIGMA1_COMPLETE_MUL:0	15	126	1
+Formal_ineqs/taylor/m_taylor_arith.hl	@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1474:4:M_taylor_arith.MK_M_TAYLOR_ACS':0	15	95	7
+Formal_ineqs/taylor/m_taylor_arith.hl	@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1558:4:M_taylor_arith.MK_M_TAYLOR_ASN':0	15	93	7
 Multivariate/transcendentals.ml	@binding:Multivariate/transcendentals.ml:6996:4:SUMMABLE_ZETA_INTEGER:0	15	91	1
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:556:4:REAL_SERIES_FROM:0	15	87	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:22013:4:SERIES_FROM:0	15	87	1
@@ -1096,6 +1098,7 @@ Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:9372:4:HOLOMORPHIC_IFF_PO
 Probability/distributions.ml	@binding:Probability/distributions.ml:5670:4:CHAR_FN_RE_GEOMETRIC_DIST:0	11	87	43
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:50718:4:CX_INVA_WOUTER_MEASURABLE:0	11	85	4
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:5039:4:HAS_MEASURE_ISOMETRY:0	11	82	135
+Formal_ineqs/taylor/m_taylor_arith.hl	@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1645:4:M_taylor_arith.MK_M_TAYLOR_MATAN':0	11	65	7
 100/buffon.ml	@binding:100/buffon.ml:124:4:HAS_REAL_INTEGRAL_SIN_0_PI:0	11	61	6
 Unity/mk_comp_unity.ml	@binding:Unity/mk_comp_unity.ml:524:4:COMP_UNITY_cor13:0	11	57	1
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:5262:4:HAS_REAL_DERIVATIVE_INVERSE_STRONG_X:0	11	49	34

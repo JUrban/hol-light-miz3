@@ -263,6 +263,7 @@ Formal_ineqs/arith/num_exp_theory.hl	23	484	6
 Library/matroids.ml	156	481	7
 Multivariate/lpspaces.ml	59	463	22
 Examples/safetyliveness.ml	3	454	17
+Formal_ineqs/taylor/m_taylor_arith.hl	74	443	52
 WZ/wz.ml	71	442	23
 Probability/martingales.ml	82	439	11
 Library/wo.ml	146	436	20
@@ -478,7 +479,6 @@ Formal_ineqs/make.ml	0	0	0
 Formal_ineqs/misc/misc_functions.hl	0	0	0
 Formal_ineqs/misc/misc_vars.hl	0	0	0
 Formal_ineqs/misc/report.hl	0	0	0
-Formal_ineqs/taylor/m_taylor_arith.hl	31	0	0
 Formal_ineqs/taylor/m_taylor_arith2.hl	0	0	0
 Formal_ineqs/tests/float_data.hl	0	0	0
 Formal_ineqs/tests/log.hl	0	0	0
