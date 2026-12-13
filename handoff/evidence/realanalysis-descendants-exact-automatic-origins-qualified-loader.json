@@ -1,0 +1,800 @@
+{
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47662-realanalysis-descendants-exact-automatic-origins-qualified-loader",
+  "checkpoint": "native-197.zip",
+  "archives": [
+    "realanalysis-descendants-exact-automatic-origins-qualified-loader/archives/453a24aae9c09ceb49e4.zip",
+    "realanalysis-descendants-exact-automatic-origins-qualified-loader/archives/675afec661026e1c1242.zip"
+  ],
+  "original_contexts": {
+    "Multivariate/geom.ml": {
+      "requested": 97,
+      "selected": {
+        "@binding:Multivariate/geom.ml:1008:4:CONGRUENT_TRIANGLES_ASA_FULL:0": {
+          "before": 74,
+          "after": 10,
+          "original_sequent_sha256": "cd77028fabdce7d0086bb98660aad4533fc4aa6372b2e69eaf64fcca0a47ee29",
+          "proof_sha256": "610da196895db9ec7206fbf2a7c3ef34da6e48220a46da2d92e97f08c82ca221"
+        },
+        "@binding:Multivariate/geom.ml:1027:4:ANGLE_BETWEEN:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "a5ccd455c25c57d2ae2e067248ea76235e4d37f47403c8c7ef9f82814089c7ba",
+          "proof_sha256": "ea1bfadc81f72151dfc0122694a81b08fc14f98c75a585b4d3a447ac15382175"
+        },
+        "@binding:Multivariate/geom.ml:1032:4:BETWEEN_ANGLE:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "07c0daddca80fdb73bb12c0d788d70b1e5381cd871394f01aab0a40ed3322f65",
+          "proof_sha256": "37ae863b04bf9d4c7b2f3b24906f6d0700513f040e65594ad896b6ed8a5a18eb"
+        },
+        "@binding:Multivariate/geom.ml:1037:4:ANGLES_ALONG_LINE:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "7a61c50646ce72cbd6f60075085189deec5c762b5dfc3505e443d4cd8843d586",
+          "proof_sha256": "288cb013a5a7ebdf0eb0b2acac72a8754fb1c1345cca1ef9eb70eacc166bcc99"
+        },
+        "@binding:Multivariate/geom.ml:106:4:SIN_VECTOR_ANGLE_RMUL:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "6f41f09755b31945a18911f8bcf209b811c098b9cd2318806f54ffbbc4ee6e08",
+          "proof_sha256": "a3b1666dd45758a2fec55fe2c234f74abf77771b9751543d347499508e399563"
+        },
+        "@binding:Multivariate/geom.ml:13:4:PYTHAGORAS:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "67a4b7138e7f57bf8e093317fec2947f99583deb60225066e52aa436f0dd5037",
+          "proof_sha256": "0674d91b246e0e317ee92a4a3deee5f5c7b88720e8b61f1376e8a90cf14f1151"
+        },
+        "@binding:Multivariate/geom.ml:156:4:VECTOR_ANGLE_EQ_PI:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "b7e7e67d538532cd680d7004ccb9df8abd47151594c196510b6932a4d6bd74f0",
+          "proof_sha256": "2034039f169834551ffa7e80596e3af5ce059e07d9957a2a698bb15a9e362b3b"
+        },
+        "@binding:Multivariate/geom.ml:167:4:VECTOR_ANGLE_EQ_0_DIST:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "bb8742186751aaca8dc7e7d945910efbc4d42028e32c6833d31656a72ab78149",
+          "proof_sha256": "a575c4c0ce80a3d304472a1e098605ada97056f7fe1a08279f9fa879093c8383"
+        },
+        "@binding:Multivariate/geom.ml:172:4:VECTOR_ANGLE_EQ_PI_DIST:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "85035d6ea0a84be206ab7f5c8bf7bdee3a5bb497697f9df8aece4c39e0f8d699",
+          "proof_sha256": "655c52b192b3025eec5f2199306ae68bb52cd84e6f7df540b82b91f4e3549b4b"
+        },
+        "@binding:Multivariate/geom.ml:180:4:SIN_VECTOR_ANGLE_POS:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "0065a6b41e959a3e4b6e1e2055587da2b118ca0e3437a292088f0478288af952",
+          "proof_sha256": "3aefd8cbcaedcda2a772203b2cc9439bc23938e7ece1f10836822e9954bda2e6"
+        },
+        "@binding:Multivariate/geom.ml:184:4:SIN_VECTOR_ANGLE_EQ_0:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "72d902a882c0dafa5cf6604cda64c0a92d06b00251981e8f85346227c7c02e46",
+          "proof_sha256": "9de989fb38b3522c7ef708114388e52ff64b2033f25dd0032524fb026a5c4a17"
+        },
+        "@binding:Multivariate/geom.ml:205:4:SIN_VECTOR_ANGLE_EQ:0": {
+          "before": 2,
+          "after": 2,
+          "original_sequent_sha256": "79a3c2602cde65f5e9b97f30c84fbf08c00d7301426b3e235cd4539c4a9f6539",
+          "proof_sha256": "fb90ef2c3d3ca573e4ab2a6963f90919eca3689d2c8f3069fae1864696de6ae7"
+        },
+        "@binding:Multivariate/geom.ml:216:4:CONTINUOUS_WITHIN_CX_VECTOR_ANGLE_COMPOSE:0": {
+          "before": 6,
+          "after": 5,
+          "original_sequent_sha256": "199e0a44e088967e9487ebde58d3cc15dea5c3d6b7fa838f92068833bd10b874",
+          "proof_sha256": "52c3355f0ca60493972d35e9f04a260d1745a20c15a77762d2e822d0a067399f"
+        },
+        "@binding:Multivariate/geom.ml:288:4:CONTINUOUS_WITHIN_CX_VECTOR_ANGLE:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "d51a44860e42bb68be0baa2df328bfd6d2417c7c6e59e4683c926c26d7070e7c",
+          "proof_sha256": "819547d443bada62f21b89ef11f20121356be7d43aaed850b19802140ae15283"
+        },
+        "@binding:Multivariate/geom.ml:28:4:VECTOR_ANGLE_LINEAR_IMAGE_EQ:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "1b80f01a7a7dac92fc9d2867837fd6ed7343d465f569d6a137059a2985bf3d2c",
+          "proof_sha256": "70c215482bb448b39b420bd3043a5aae778e362e8f2a09232b7f8f93b01a819c"
+        },
+        "@binding:Multivariate/geom.ml:293:4:REAL_CONTINUOUS_AT_VECTOR_ANGLE:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "0b9f76eb64744bc873ff00f72f1be4e7adfc281b43c506fc0dfa5a62c6a6ae53",
+          "proof_sha256": "c11043cf4bdb153f615755461af29d6ac7d9024facab709ce795b6ffe985fc8f"
+        },
+        "@binding:Multivariate/geom.ml:297:4:REAL_CONTINUOUS_WITHIN_VECTOR_ANGLE:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "0b173e9fbcb818b404cdb38243e63fef627a6004e67bb00d6337fb651e88b3cb",
+          "proof_sha256": "996ff0a46ec84b3ddbb4315c1080d2b5898e4f570ea4ed5b552c927970c52bc2"
+        },
+        "@binding:Multivariate/geom.ml:302:4:CONTINUOUS_ON_CX_VECTOR_ANGLE:0": {
+          "before": 0,
+          "after": 0,
+          "original_sequent_sha256": "f8158df46cd39c7111caebbbefd74053cffe061a90838a67c0f95a2ecb125206",
+          "proof_sha256": "8b7f7c69437ba985c77b5c3fb2471a8ef85e9d3865f6e6d6df9faaf6a8cf90d6"
+        },
+        "@binding:Multivariate/geom.ml:307:4:VECTOR_ANGLE_EQ:0": {
+          "before": 14,
+          "after": 9,
+          "original_sequent_sha256": "b64b2b188c8b5b40fbdbb99a913d5f0a630a2d6c54d86edd5dc51b108d694ff8",
+          "proof_sha256": "46a6c6f20aa37e869d0f35981639ffc2bc202213512ec2548a986db377dc901e"
+        },
+        "@binding:Multivariate/geom.ml:319:4:COS_VECTOR_ANGLE_EQ:0": {
+          "before": 2,
+          "after": 2,
+          "original_sequent_sha256": "1a4fc57ea13d972a729a99b87d921c8eb89497d2db3d54b3771284b5b663bd88",
+          "proof_sha256": "3ec5e4e8fe9b48cf2429a8a79ab157cb943d334b203420a862af7f2100bf4951"
+        },
+        "@binding:Multivariate/geom.ml:325:4:COLLINEAR_VECTOR_ANGLE:0": {
+          "before": 13,
+          "after": 2,
+          "original_sequent_sha256": "ae4df00d3a5cdf790b95fe7672f7edad2cf58473fc8aeee8bd7dd10657e9a519",
+          "proof_sha256": "32fb91a3aeb18b29b438049eb40a667e82ffded27894da07f4991a2742729847"
+        },
+        "@binding:Multivariate/geom.ml:334:4:COLLINEAR_SIN_VECTOR_ANGLE:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "a7caefd8316733fd7c036d386d6e9244023532dd13c195f8362223d042c53ed8",
+          "proof_sha256": "478caa6adc41d2956db6c0737e67567f3f91b029252fec43a64b6b002510c99f"
+        },
+        "@binding:Multivariate/geom.ml:339:4:COLLINEAR_SIN_VECTOR_ANGLE_IMP:0": {
+          "before": 15,
+          "after": 1,
+          "original_sequent_sha256": "eb0f8a1b64c9832127dcb67a2fbe27fb6e9e999b591f22b971e8e2ce51dbc8a1",
+          "proof_sha256": "4ee0345c1d2f0958f7e84af25bf4b8aba7b56983691762ef4078ae715b702b2e"
+        },
+        "@binding:Multivariate/geom.ml:345:4:VECTOR_ANGLE_EQ_0_RIGHT:0": {
+          "before": 6,
+          "after": 2,
+          "original_sequent_sha256": "6b8fba2e2ef18ae9fd54f9ec8ccb3dba51ded2a6ac24d54515881c8f741757cc",
+          "proof_sha256": "3dc528c7bc9633cf52ecf15835428d44d5f258aef88eaaf5ad10a193d2d92112"
+        },
+        "@binding:Multivariate/geom.ml:356:4:VECTOR_ANGLE_EQ_0_LEFT:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "4b9e4c01145bc848c64e1e958777177045569d63683b070eccc747ed31c35d7c",
+          "proof_sha256": "fa641e32fa473d40b075237e3700ee5fd9144421879d8307f77e9a7cf92fab5b"
+        },
+        "@binding:Multivariate/geom.ml:361:4:VECTOR_ANGLE_EQ_PI_RIGHT:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "1f00855e5f46df8bcb9c15a5d0a3bd8d150ad14984747f86348e0c0850dd3441",
+          "proof_sha256": "338b0788bf20a8c87f0bd317ab4d30176947cd0600dcc050bf72dcce661b2c11"
+        },
+        "@binding:Multivariate/geom.ml:369:4:VECTOR_ANGLE_EQ_PI_LEFT:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "ddf8c5197cb8cd4144db6abee3df716ebd6eb71ba9d3e61f4cb3ef8b64782e5f",
+          "proof_sha256": "523f157d2f5e8470f017090b7c7a29a81e257efc1a9a53b318d66e3d5f98a4fa"
+        },
+        "@binding:Multivariate/geom.ml:36:4:VECTOR_ANGLE_ORTHOGONAL_TRANSFORMATION:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "b56160e0f73a2071aae5dc3e497c6be6dd8e9d2d89a6b011f5042a3547f085f3",
+          "proof_sha256": "e8c12816d1a7e88e864e6fadb88584c44698e86902eedc5ec41e9f628394f43e"
+        },
+        "@binding:Multivariate/geom.ml:386:4:SIN_VECTOR_ANGLE:0": {
+          "before": 8,
+          "after": 2,
+          "original_sequent_sha256": "f6509b317136426062b3fb4c32cf79825a0ff5e43972ae372f11b41262026aab",
+          "proof_sha256": "656e8c24f2be9d836dd066ef9e0aefabf4ca7ecbbfc57ea1994e684527ff36b5"
+        },
+        "@binding:Multivariate/geom.ml:395:4:SIN_SQUARED_VECTOR_ANGLE:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "b851b21eed722409aad3ba0c645257453428dc4408b50fc99c234b104469c195",
+          "proof_sha256": "0c025918c463ce84d5ca0a2b7a29558a299534bfe1dbe717ffb8bf15d194edd4"
+        },
+        "@binding:Multivariate/geom.ml:435:4:ARG_EQ_VECTOR_ANGLE_1:0": {
+          "before": 0,
+          "after": 0,
+          "original_sequent_sha256": "8abe675413a3f508fd4984f729093334a2f2a49a68a410dc1346bbac3aba417f",
+          "proof_sha256": "3b20754fce037075221b0daca0872a2cd3fa74f1a086305bac409a3b3b300ed5"
+        },
+        "@binding:Multivariate/geom.ml:446:4:VECTOR_ANGLE_ARG:0": {
+          "before": 480,
+          "after": 0,
+          "original_sequent_sha256": "7e7939c055dec71602a46f3024e02c66b37cf2083b1bc112008c39589c369113",
+          "proof_sha256": "c65e0ae24fab4edaa4766655100ea81320ac60977f0798836dd19dea62998751"
+        },
+        "@binding:Multivariate/geom.ml:468:4:VECTOR_ANGLE_PRESERVING_EQ_SIMILARITY:0": {
+          "before": 352,
+          "after": 4,
+          "original_sequent_sha256": "dd6ddd9e689cddf45f375ce8a37e70b17643a1458eb38ad28b2faa8b3b5f2f8e",
+          "proof_sha256": "c0c5767e8fd0ddbc6959d7a48904296a48a7d663d446d213bb1fcd7adb3081d2"
+        },
+        "@binding:Multivariate/geom.ml:488:4:VECTOR_ANGLE_PRESERVING_EQ_SIMILARITY_ALT:0": {
+          "before": 2,
+          "after": 2,
+          "original_sequent_sha256": "ca790b7fe5b07789aa0d92cc4384494d59637ce735c5e06ff6fb42152f50a2dd",
+          "proof_sha256": "27cae2a1d77589fc94c029d46c3ff9d86378d3d1fb2ad0835591fc3ab43a1ab7"
+        },
+        "@binding:Multivariate/geom.ml:509:4:ANGLE_LINEAR_IMAGE_EQ:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "71aa09584129727268471d34324515995f6a1a983fec1a12f27b8b791a436a2e",
+          "proof_sha256": "c2f256829dc864b8df8578db5a339efeaefae93a1c4481bcae9ded7598db1f09"
+        },
+        "@binding:Multivariate/geom.ml:517:4:ANGLE_TRANSLATION_EQ:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "d5b93b1e10e9e46560ca2f5eab3e292bc8c6b94be5ae19c385004b4d9656ab12",
+          "proof_sha256": "92583775f3587102663b68ee1e0faebcf5620c103f73dc010a1db52059d276b9"
+        },
+        "@binding:Multivariate/geom.ml:524:4:VECTOR_ANGLE_ANGLE:0": {
+          "before": 0,
+          "after": 0,
+          "original_sequent_sha256": "581a05c552a758bcff4ecc5c2c57e97ec12b51b06d6d477b04dcb485265d476e",
+          "proof_sha256": "9a8b4acd5017ddac55f719072a7fddf3811832689d6e7fa0a17f073464885639"
+        },
+        "@binding:Multivariate/geom.ml:528:4:ANGLE_EQ_PI_DIST:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "c7bbff44d2c458e44aa928fd66d5b8547c306ed0c9108fb7dd5b461a01c5eb64",
+          "proof_sha256": "5a4b06784b865f2ba8c53872ea043a72bcacbd11becdfe99f73270af96e8a8e7"
+        },
+        "@binding:Multivariate/geom.ml:52:4:VECTOR_ANGLE_SYM:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "94743056d5a6fda87408b481c51f45d63d1bb6a4f7ea702c25572a9917e1a222",
+          "proof_sha256": "1a06c31db994fef959903c72d19a3d06992e167067950d457a6d9b5da31c8bea"
+        },
+        "@binding:Multivariate/geom.ml:534:4:SIN_ANGLE_POS:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "209be8c97206db9c196d5eacd49042903f97d20c65a433fa7cdfe017b9f75ebb",
+          "proof_sha256": "50e35816762d5961e6b01e3534739b67f75019d7380348e3cc757e9fc617f32c"
+        },
+        "@binding:Multivariate/geom.ml:538:4:ANGLE:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "1b2b5e8602ae845990f2fbdd2a948c7b19e6071dd30fc73ba71bff86a76cd30d",
+          "proof_sha256": "ab454f87d5a60fa7d8be8658765bc1ec4866ada9fbbfe9074f2399669cf2685a"
+        },
+        "@binding:Multivariate/geom.ml:542:4:ANGLE_REFL:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "cdee8e6b5c5e0a0e6c623e57e7e2324607e3c1beab8d99530febe050a355e135",
+          "proof_sha256": "64e53f5ea8c0ecc5d45b93a46387c79cb3cdec028b1918d235ae6b3019b872b2"
+        },
+        "@binding:Multivariate/geom.ml:546:4:ANGLE_REFL_MID:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "4914b6885fd6688bea088d7c5660d093ac55e0beee24a3dd19b9bf056d42be06",
+          "proof_sha256": "f2eb75825cf12c7d2277d2a29fa4df019c947189b71b8362ead649ae70ef8ece"
+        },
+        "@binding:Multivariate/geom.ml:551:4:ANGLE_SYM:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "6d7ecef2fce83a5c90f8733b59575421da1caaa9336b13f7a3efdbce0b63b3a3",
+          "proof_sha256": "3e8eb2bdb150dd44e7f5383464bf6596c2418be6d2f090aaab0e1b1935a18023"
+        },
+        "@binding:Multivariate/geom.ml:556:4:ANGLE_RANGE:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "45de3134252ea06cb3ae82066264890a5ff5519eebf1244e6a70ab83ab591e08",
+          "proof_sha256": "19bfb7a9ecedf33a54fa14938c221283f5ca548f1b78639ff70591f63018dcb4"
+        },
+        "@binding:Multivariate/geom.ml:560:4:COS_ANGLE_EQ:0": {
+          "before": 2,
+          "after": 2,
+          "original_sequent_sha256": "581ce0953640e5927ea832f535ae9f447fed84bdd448a593a64b5808b3f327f6",
+          "proof_sha256": "828b73a78458f460a649737d1c6b0e09cf838d2c2f7cc359114c689b8d39eab7"
+        },
+        "@binding:Multivariate/geom.ml:566:4:ANGLE_EQ:0": {
+          "before": 2,
+          "after": 2,
+          "original_sequent_sha256": "3bbed271c241468c5d31c6cdd4dbb596fb577d002b0c6cb8b0cf99b57c4313d2",
+          "proof_sha256": "6de6059b1340feb003e097e59439a8c22466b51d8c104c8280ae60b98459e7a6"
+        },
+        "@binding:Multivariate/geom.ml:574:4:SIN_ANGLE_EQ_0:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "48618d154550b6181b0af7256af88b7ea1ef696005f12fd5c6be4b29b17c51b1",
+          "proof_sha256": "2d20abae123b3a84c312479b345d5778a264f3bb69756e83ad93f9be876e2165"
+        },
+        "@binding:Multivariate/geom.ml:578:4:SIN_ANGLE_EQ:0": {
+          "before": 2,
+          "after": 2,
+          "original_sequent_sha256": "1949ff877d1705717fab04b8faa2bd74387ff26c05cc11d9fa390f3307319796",
+          "proof_sha256": "1acc7595c776480977fe3395e200c3a995828c93e61c00080fe116ccbb399758"
+        },
+        "@binding:Multivariate/geom.ml:584:4:COLLINEAR_ANGLE:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "a0fd70cec463f01d495b1e7a2f184cb701584872ee71ad63f4439f4711233af3",
+          "proof_sha256": "6964608dd4fc47f2e7d89b34024970cc35e6f50dbea606893734f91771d079c9"
+        },
+        "@binding:Multivariate/geom.ml:590:4:COLLINEAR_SIN_ANGLE:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "2aa58c5363e57ca256ca042288441320338db8b30356f377b3daf77f175b282a",
+          "proof_sha256": "2b296e989c22d9468af6e5fa5c555247aba9c8f06509ff7a34c85da1d203f087"
+        },
+        "@binding:Multivariate/geom.ml:595:4:COLLINEAR_SIN_ANGLE_IMP:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "cf7cfb04f532aa51946a83be3bfe7340f23d6fcfc06fd7f09d46f5336709635a",
+          "proof_sha256": "88f2ff9998cb2bd85e170a76be8c094f274a9625e99de3ea85f0e8d902bb9eac"
+        },
+        "@binding:Multivariate/geom.ml:603:4:ANGLE_EQ_0_RIGHT:0": {
+          "before": 0,
+          "after": 0,
+          "original_sequent_sha256": "813cfcc015a5b7c0b81b1af66c91e149d55a880717710494f553f2e170e24f02",
+          "proof_sha256": "b001c9dd99aef145cf5ee1153fcb26799be0f8399564a3f8505a016696e6d394"
+        },
+        "@binding:Multivariate/geom.ml:607:4:ANGLE_EQ_0_LEFT:0": {
+          "before": 0,
+          "after": 0,
+          "original_sequent_sha256": "fa6c541483b06812e10395bd63f9d6ab0a18e340af72c4f4e69ec5ef0a61186e",
+          "proof_sha256": "bead3679acaa8151b035f1c346d5f0f735d9630afd6be3eabff27e83bb5a65e6"
+        },
+        "@binding:Multivariate/geom.ml:611:4:ANGLE_EQ_PI_RIGHT:0": {
+          "before": 0,
+          "after": 0,
+          "original_sequent_sha256": "13c90ddeb2e5745b91223d869c53038c5f11221f7da50e1704f4141968334ff8",
+          "proof_sha256": "a46f969f4411bbe3f888f8573080a71f9e5e161ba8912dbf54301d4379a07cb2"
+        },
+        "@binding:Multivariate/geom.ml:615:4:ANGLE_EQ_PI_LEFT:0": {
+          "before": 0,
+          "after": 0,
+          "original_sequent_sha256": "d3b2756fbb78b0025ccc51ec3577ed74f424a35ecda2cfbb733d47807bac18d2",
+          "proof_sha256": "856e4071d2d9962195dee8948774be409e44be286a3c3a48ff8a5e12e9b5c523"
+        },
+        "@binding:Multivariate/geom.ml:619:4:COS_ANGLE:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "fd8f8de92a0fe48ad2ce64a017e70702aa2f1d7315e7f3febe87c56f17698866",
+          "proof_sha256": "137b55a1f28daa7ce8dd14161f743893b4f473400402d9465368058edff59e0f"
+        },
+        "@binding:Multivariate/geom.ml:625:4:SIN_ANGLE:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "95993a712024e21e8f971df71eaa806c33132b3d70a345647e8c704be18dd8bd",
+          "proof_sha256": "db35980e711768e99734929ddd4da96f17c05c002db4027eb6e1e8169d19fd6b"
+        },
+        "@binding:Multivariate/geom.ml:632:4:SIN_SQUARED_ANGLE:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "d13daf68d346447de70a396d38c0757b23158ea6c769670b89a6a1f99b5c51da",
+          "proof_sha256": "2f543293bb692630fd171637418d645c0e7601a5d75fa3458a17e1223244bfa6"
+        },
+        "@binding:Multivariate/geom.ml:688:4:SIN_OPPOSITE_OVER_HYPOTENUSE:0": {
+          "before": 6,
+          "after": 2,
+          "original_sequent_sha256": "394f61a999d4fdceb017778df4a29b5f2097e9a4381173400f679887ad992fce",
+          "proof_sha256": "cf7239f85891c75b7de8c585b49cb28517f39a466c44c4198e11fb7234fb2f47"
+        },
+        "@binding:Multivariate/geom.ml:723:4:LAW_OF_COSINES:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "136989c148a918592f835d190c9961eace4891afb49e25c98db0f98f00f6c098",
+          "proof_sha256": "8fe86ab6768374ac6fba8bb1f895644993d0098d39bc35105cfbd3dafcbbd9e3"
+        },
+        "@binding:Multivariate/geom.ml:736:4:LAW_OF_SINES:0": {
+          "before": 652,
+          "after": 5,
+          "original_sequent_sha256": "1f54728306a6200c2277b4d4249fa2c47cef7c7e478fb7e6f413bac828718740",
+          "proof_sha256": "5265acb51647c001548a022cf60be29f1b7906000ead494ad97605cefb63dc54"
+        },
+        "@binding:Multivariate/geom.ml:75:4:VECTOR_ANGLE_RMUL:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "8ae3eb4f62d3ddf88087ea45bde4d8ba53c7a4b1588a1e218bfff50504f18a7b",
+          "proof_sha256": "31bcadd2bc4fc745e6de0efb7266768b390959fe4635791314b85a28ab7b1d53"
+        },
+        "@binding:Multivariate/geom.ml:761:4:TRIANGLE_ANGLE_SUM_LEMMA:0": {
+          "before": 4,
+          "after": 4,
+          "original_sequent_sha256": "b3b7ba6281324048568a82e5ad6646c980baa242e932cd32cd4e21f6bdb7a72d",
+          "proof_sha256": "fdcfa7579f2514574ef3acfd13b16aeea2d6b29913d24c025bcb29563bde1890"
+        },
+        "@binding:Multivariate/geom.ml:777:4:COS_MINUS1_LEMMA:0": {
+          "before": 332,
+          "after": 0,
+          "original_sequent_sha256": "23cfc2063a953ccc073d2aa2258242ecbe5e58d3b0a7a9b05c69ef1c63d80e90",
+          "proof_sha256": "ae95c48ebc77d63a6becfa986dafb6b8ac3d273b9f0a59a113c472de059cd08a"
+        },
+        "@binding:Multivariate/geom.ml:799:4:TRIANGLE_ANGLE_SUM:0": {
+          "before": 807,
+          "after": 7,
+          "original_sequent_sha256": "76412a987c177af445475f1916bfca762e6d8f27d4f6b62d5fb3da2f2a8625cc",
+          "proof_sha256": "42eee9f66c981a3874f64dd7d94ad8d575d841da741ed1d085fea9770d9eb000"
+        },
+        "@binding:Multivariate/geom.ml:823:4:ANGLE_EQ_PI_OTHERS:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "3608d9a3b49084d097627f2b0a795573cc4676885e428763b868d2a05474068b",
+          "proof_sha256": "60c50e992e25a888d5f4e018a283ffb46ad8a14446cc6c688b2aa9e5aca0bfea"
+        },
+        "@binding:Multivariate/geom.ml:84:4:VECTOR_ANGLE_LNEG:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "23a2615ac0df28aae60df631492adf5cf3182128de98b36c61e7b57ffaff275b",
+          "proof_sha256": "9df4a51194f57fa85cd3db920481c167fd55e679ff3acb7590bf42b0a61b64bc"
+        },
+        "@binding:Multivariate/geom.ml:872:4:ANGLE_EQ_0_DIST_ABS:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "3d57e875ab1c69cbd113f2bddf724e125b71ee69f5f84cd23b54a49bbb368378",
+          "proof_sha256": "8ac837d18c1f17cf4132664590165713cc9474d3c23517c711693cd4fdec1610"
+        },
+        "@binding:Multivariate/geom.ml:885:4:CONGRUENT_TRIANGLES_SSS:0": {
+          "before": 907,
+          "after": 5,
+          "original_sequent_sha256": "630ac12e24640779a21270363f57c73ab6f57cbaf4ced3a519db28a6f1579ff4",
+          "proof_sha256": "3bbef547cd3454fb1fb0f948f40d658b3eea3ef5e5ff26425c36b85d18b4b981"
+        },
+        "@binding:Multivariate/geom.ml:89:4:VECTOR_ANGLE_RNEG:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "f420bae062d24d567aa50124dc165c9a137101628e9f202be280633e52aa1a90",
+          "proof_sha256": "b59ea031b4fa77cf72b8dd19e3076955690c13b421d422b1cf83e90e29925b72"
+        },
+        "@binding:Multivariate/geom.ml:902:4:CONGRUENT_TRIANGLES_SAS:0": {
+          "before": 2,
+          "after": 2,
+          "original_sequent_sha256": "8fe3e1105105c5ba3e1e603dff217f4cf47b595ec72d5df3b961927dc202e89e",
+          "proof_sha256": "f297208a224c74df003be25dfdf782af079bc24c21e579886d0434da4ed7be4f"
+        },
+        "@binding:Multivariate/geom.ml:93:4:VECTOR_ANGLE_NEG2:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "cf2144e7432b650be4519370265b0117ebc0d0881168393ecfffd8318c883d2a",
+          "proof_sha256": "b6af2eac4ebd420e055f1b83bc698740f11cf23103645b89879d1ae074253c56"
+        },
+        "@binding:Multivariate/geom.ml:966:4:CONGRUENT_TRIANGLES_SSS_FULL:0": {
+          "before": 2,
+          "after": 2,
+          "original_sequent_sha256": "d44109843da22ce4de6eb996d3c5259be8021b53ae05c9a92d3deb81b403fca8",
+          "proof_sha256": "d261234b47c63a4a63c6fb68392bdc0bf72a70b9a7ae9be55266a34fa659768c"
+        },
+        "@binding:Multivariate/geom.ml:979:4:CONGRUENT_TRIANGLES_SAS_FULL:0": {
+          "before": 2,
+          "after": 2,
+          "original_sequent_sha256": "8341e119af41c767df31676c5f878586bc848fce43b6778c23489f9f15d99e23",
+          "proof_sha256": "d91c478c61589da769d0a5500385663e4e8dd76a7fb5c6ad8704cc40dae289d8"
+        },
+        "@binding:Multivariate/geom.ml:993:4:CONGRUENT_TRIANGLES_AAS_FULL:0": {
+          "before": 2,
+          "after": 2,
+          "original_sequent_sha256": "e73fb95014814c25584044e48c7dcb1e2e3b33ac4e9a67074de79403617df2f5",
+          "proof_sha256": "3542ea6a717a919528ff16c970addc259dd1a82b28d420db45da6c10cabd9cb4"
+        }
+      },
+      "whole_original_sequents": 104,
+      "original_context": {
+        "files": {
+          "Multivariate/geom.ml": "cd7cf2abec1cece3a144d231f30ade007c9b8fd5f3e502480fcb256bc65945ed"
+        },
+        "loads": [
+          "Multivariate/geom.ml"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+        "original_source_sha256": "79ad38905886419d5eff97162f4d1100af8f93b9834e3dd96b139522fbee40f2",
+        "shared_needs_in_order": [
+          "Multivariate/realanalysis.ml"
+        ],
+        "original_dependency_sha256": "5aaf80ec83038d29072ed399f02af50cc5def0de3c41b18b3cff1b1da2ae47ac"
+      }
+    },
+    "Multivariate/lpspaces.ml": {
+      "requested": 50,
+      "selected": {
+        "@binding:Multivariate/lpspaces.ml:103:4:LSPACE_SUB:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "4c5c5e7b1fd1f099e7e7c4e298b64a7aa30adb502738e6e1e2d243f9b8bc4151",
+          "proof_sha256": "36aa3c60303a93ea61bfc7ba89bed045c19103c2768e7fceae055ab3c2b2cc4c"
+        },
+        "@binding:Multivariate/lpspaces.ml:109:4:LSPACE_IMP_INTEGRABLE:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "81379ddd553be902683b397dec1c538a2c754a3db18b3c095dd04854cc737d57",
+          "proof_sha256": "b9045eee7e432b7b3f6dc8168ec1daa81819d48acb321112e4cbd907b0f2d19a"
+        },
+        "@binding:Multivariate/lpspaces.ml:113:4:LSPACE_NORM:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "765a5b0fdc5444e41368ea465fb79b6e29d4aa2fa1af96da20590e049d1110c6",
+          "proof_sha256": "380881b42346210c5be1472251da05af3998b5596dc9b135a5629719e9440fe7"
+        },
+        "@binding:Multivariate/lpspaces.ml:118:4:LSPACE_VSUM:0": {
+          "before": 4,
+          "after": 2,
+          "original_sequent_sha256": "2589941b9d3286d44b2ba9dc0bf4353a7a4f8ba96bfa7bfa767f1ba399d1faf1",
+          "proof_sha256": "c44ec42229cc3cc9b8e6989d340da628bc30103ae55af36a27c6cca0fa2159df"
+        },
+        "@binding:Multivariate/lpspaces.ml:1348:4:LSPACE_DOMINATED_CONVERGENCE:0": {
+          "before": 259,
+          "after": 68,
+          "original_sequent_sha256": "18deacb38185881ea73a27c912255a18fe7e678c6c7608b90dea5be5a7e5e6b0",
+          "proof_sha256": "9fdcc918f958b8514fccf2688b55a715887a243744dbfa47421ea9f7687fd0d2"
+        },
+        "@binding:Multivariate/lpspaces.ml:16:4:LSPACE_ALT:0": {
+          "before": 3,
+          "after": 3,
+          "original_sequent_sha256": "c709a7dfb00ab7dda1a5d67c112415c00c62109bb8fda56c27821c81acf567ef",
+          "proof_sha256": "02e59b1dfe53abf517f735f3626bc12e839993d81429ead7046ea8fe2ca1a915"
+        },
+        "@binding:Multivariate/lpspaces.ml:202:4:LSPACE_BOUNDED_MEASURABLE:0": {
+          "before": 2,
+          "after": 2,
+          "original_sequent_sha256": "2e87ef88c4a22beeb7f2e47bf09536a8a0ff53dc0b7b2323491d3aceba077a89",
+          "proof_sha256": "d277c534eb08386a617d8f76ae70fbf40d91afe7aca04944b544f0528f46bc8b"
+        },
+        "@binding:Multivariate/lpspaces.ml:216:4:LSPACE_BOUNDED_MEASURABLE_SIMPLE:0": {
+          "before": 4,
+          "after": 2,
+          "original_sequent_sha256": "b7ed1559d4774c0cdf698c225af1edd606d097ecd8606907f9f75508d67c052b",
+          "proof_sha256": "73e110f0ed0590d06112b6a966df3d11afe02ad4a2dd6cf39b8c1d2e1ab60622"
+        },
+        "@binding:Multivariate/lpspaces.ml:228:4:LSPACE_INTEGRABLE_PRODUCT:0": {
+          "before": 10,
+          "after": 10,
+          "original_sequent_sha256": "90343c50b1088b709aab21fb3dd78f9cbfacf853963a28c7d0ce9ce82f3e81d8",
+          "proof_sha256": "2f0aa326a663b49fd35fd97df6493133839fc5a81b6946fd269d81818359c0af"
+        },
+        "@binding:Multivariate/lpspaces.ml:24:4:LSPACE_ZERO:0": {
+          "before": 41,
+          "after": 19,
+          "original_sequent_sha256": "a6ddac9acb6b2a1825309e5bf6436616bd1793f901be74f7605a6c16762d50cb",
+          "proof_sha256": "d827ba25d80fa20a45b755f6165899dd47c33d52d5d8f8af73bb20b174e93f80"
+        },
+        "@binding:Multivariate/lpspaces.ml:252:4:LSPACE_1:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "19ca7ca9a7ca53316c8fba315183df832b40dec7cda5f75b94ad95273604ef06",
+          "proof_sha256": "bea99f58c524df8c787eabffb25a1b355d63cde35f200f3b1c7626810be50ca8"
+        },
+        "@binding:Multivariate/lpspaces.ml:257:4:LSPACE_MONO:0": {
+          "before": 483,
+          "after": 10,
+          "original_sequent_sha256": "d483e1b2749a1f9dd7592544a173c8f96c64796cdce3bbc2ec790e6642279072",
+          "proof_sha256": "fe5a57199e48ebdb82e057dac931a3901bc2748242f75d20e76cb8f6b52378e0"
+        },
+        "@binding:Multivariate/lpspaces.ml:282:4:LSPACE_INCLUSION:0": {
+          "before": 5,
+          "after": 3,
+          "original_sequent_sha256": "de7bc1f465e2040267feb59c6c50dde971b7d0d0c354544a7cdd4e51aba10334",
+          "proof_sha256": "15bde6d8c3c4ba6e722b064ea3a318c78e33a0051fd7729a7a38fb00dc839388"
+        },
+        "@binding:Multivariate/lpspaces.ml:289:4:LSPACE_SUBSET:0": {
+          "before": 6,
+          "after": 2,
+          "original_sequent_sha256": "807f5c38505256ae563d08fdb77516d3fd38b53691aac2dfd668f8d554012229",
+          "proof_sha256": "e60942677cb64ed4280f8adffecb4ca51ac0b40ef51c22f8507ba4dab1ad0759"
+        },
+        "@binding:Multivariate/lpspaces.ml:304:4:LNORM_0:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "ceeccbdb40280b42fafa20873fec15fd52d39feac43a46f72b046de3df14f029",
+          "proof_sha256": "24dc8a5f23676937ba12324839b553abdb24460f3da469cf392d42a878ec4abd"
+        },
+        "@binding:Multivariate/lpspaces.ml:310:4:LNORM_CONST:0": {
+          "before": 9,
+          "after": 6,
+          "original_sequent_sha256": "836753c6d90177dab5af98b765fb37f1369df566c727fd32aa31aac063687ad1",
+          "proof_sha256": "f3de27bca4cb171b4b082d3f546d5e5f7e99fc48482325566128ce34411b843f"
+        },
+        "@binding:Multivariate/lpspaces.ml:318:4:LNORM_MONO:0": {
+          "before": 12,
+          "after": 4,
+          "original_sequent_sha256": "8dbd6bc2e3841b20a50e4c2266cb52633723b93dac4b6141ab28c4e2e521c12e",
+          "proof_sha256": "c46847ebfba4dd4f6cb05d21e083c1d5482340b16a735faa1201fe7e065ae777"
+        },
+        "@binding:Multivariate/lpspaces.ml:32:4:LSPACE_CONST:0": {
+          "before": 2,
+          "after": 2,
+          "original_sequent_sha256": "9af54b6393788ca1902c592b213ba7d0083d9fb1d60543034b64930174e2587b",
+          "proof_sha256": "a88537455d003fbd0a8b5c897c49382c25bfbd0521fbe227038035ec4827876f"
+        },
+        "@binding:Multivariate/lpspaces.ml:330:4:LNORM_NEG:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "7b0c8f487fd6f8fec0a7d34b5f7a0b06aea4cdcebdabf0f1d6951737af8bc228",
+          "proof_sha256": "60a64f174d30068247e5430fcc5ace26892250dee656b3c2b313118a78b9774b"
+        },
+        "@binding:Multivariate/lpspaces.ml:334:4:LNORM_MUL:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "94cadaf5079df5fd13ae3ae4688e3331d2c9e765104dfdef30f8f12db773d301",
+          "proof_sha256": "1d7430ef2aeb0aba414d8ad9a01606d8b240b488b7a20db3765acccea640e473"
+        },
+        "@binding:Multivariate/lpspaces.ml:344:4:LNORM_EQ_0:0": {
+          "before": 200,
+          "after": 6,
+          "original_sequent_sha256": "20b26c3a6475cedc571c2b0f98b5e867d8e365d26eac843462f8553e6cece64a",
+          "proof_sha256": "826dbb1bca5934b3a37ad770f265bf635f52282baa3c2471eb43b70cb85bd98f"
+        },
+        "@binding:Multivariate/lpspaces.ml:359:4:LNORM_POS_LE:0": {
+          "before": 5,
+          "after": 5,
+          "original_sequent_sha256": "91e0efccb29bf371bb8eb72c2d8d6d7ece3c05644f4b067ab3c583cb2d6195d4",
+          "proof_sha256": "94b05128873376240e42e6ba5b0d57ef97b387f53b491aeb5f5a420bcfa084bf"
+        },
+        "@binding:Multivariate/lpspaces.ml:365:4:LNORM_NORM:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "e0899b642f5ac6265430fbf6878d2afc9e7a6f9fe46f9e23cbd2c2ac5fd097e2",
+          "proof_sha256": "99cca11a91724a55669e44c62a8d9c9060ed6c0f19761d167170f80fec3004a0"
+        },
+        "@binding:Multivariate/lpspaces.ml:369:4:LNORM_RPOW:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "cecca2d1d73f16b6cf752a7ef49cb18550855531d23cb1be1f7e3f9e7719ca4b",
+          "proof_sha256": "605bb93044ded582594dc949d66ebf2d900361203fe69003753be09b17768116"
+        },
+        "@binding:Multivariate/lpspaces.ml:379:4:INTEGRAL_LNORM_RPOW:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "4acc2cbb2dd3983596681e3b2d476d0a894f9623f09f447afcccbc96195c272b",
+          "proof_sha256": "cfcbc3429f6cf5d3a9bc575a07e45de7c0e81bafeb315c8ee8fcd115826b0658"
+        },
+        "@binding:Multivariate/lpspaces.ml:37:4:LSPACE_0:0": {
+          "before": 2,
+          "after": 2,
+          "original_sequent_sha256": "6df25ca531640476b2fca381f706b10bfb0eb521ea9e95434cc84c18ccc34bc4",
+          "proof_sha256": "e2645497b7003cd68574923ce6fafa71c8d0d43416a3583a25eb292248d0e9b6"
+        },
+        "@binding:Multivariate/lpspaces.ml:386:4:HOELDER_INEQUALITY:0": {
+          "before": 18,
+          "after": 18,
+          "original_sequent_sha256": "d4a4411ab79e955ed57c2cc22096abfa7be6c668589e0bf7a580457cae9cdcfd",
+          "proof_sha256": "5f36d1c4203b1225cf8767aeacf787653b45a61c2466c304d151960099170398"
+        },
+        "@binding:Multivariate/lpspaces.ml:42:4:LSPACE_CMUL:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "2688846d1f54a5aebd6bc4ee2c21f7e01b5b66ba7155418f737aefb766eba6bb",
+          "proof_sha256": "daf086df0c89d4d490861ff09226528594aea5e54069bb7ad806b096b478fdca"
+        },
+        "@binding:Multivariate/lpspaces.ml:448:4:HOELDER_INEQUALITY_FULL:0": {
+          "before": 2,
+          "after": 2,
+          "original_sequent_sha256": "5c1c728ad50709ebb6f93a772fae0ff7d22e354cfb004a19d52ecfa9b5bc7b8e",
+          "proof_sha256": "9a480817f0052621644b6d064a35d7a4cd6f101e25defc51bbcbc596ab65d0ed"
+        },
+        "@binding:Multivariate/lpspaces.ml:49:4:LSPACE_NEG:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "ee98210ee8ee65ed49bb417c394e49cd191a6e89d29865a9701403bf8f08ba87",
+          "proof_sha256": "5a6bc9a7a7104a668a2e7258353895dde3ae4695335c1079b2182246418deb45"
+        },
+        "@binding:Multivariate/lpspaces.ml:553:4:VSUM_LNORM:0": {
+          "before": 5,
+          "after": 2,
+          "original_sequent_sha256": "01d479de098208756cce8ec570fb350b233fc3c3155e7ef8f70ea024f437b43f",
+          "proof_sha256": "a10ec52c8a7ad6db25c52e4e2bbbcf1e271c8b21bbb0e53b41c2bc062885591b"
+        },
+        "@binding:Multivariate/lpspaces.ml:574:4:HOELDER_BOUND:0": {
+          "before": 260,
+          "after": 13,
+          "original_sequent_sha256": "20c86ebd9f887f4f22ed709426b2806dd32575631d8a01ff619b0eea735a711a",
+          "proof_sha256": "bbc06403816ae3f7b1f1610fc404e9011d27143e6203986b1ac105d5f041984c"
+        },
+        "@binding:Multivariate/lpspaces.ml:635:4:LPRODUCT_SYM:0": {
+          "before": 3,
+          "after": 3,
+          "original_sequent_sha256": "69d4364bf6f3531dcda640590d8323b9ae4161a890f07f07ef4bfbccb12ff56e",
+          "proof_sha256": "3ac690334689ebc40bb4aa88914f06071bf4a0476c74ba0f7e66a84a4bae26a8"
+        },
+        "@binding:Multivariate/lpspaces.ml:654:4:CXDROP_LINEAR:0": {
+          "before": 0,
+          "after": 0,
+          "original_sequent_sha256": "729c0ab130b092005ce61ceb9a180bbe8543528a54449bfa59b4af29b391b904",
+          "proof_sha256": "265d309eda1de8f476381d855170df440c1000fbca2ba66ba3992c9717e611d3"
+        },
+        "@binding:Multivariate/lpspaces.ml:659:4:CX_DROP_INTEGRAL:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "a6ff7c52bee11c59a6db790939e0a03488df2d6ba93e91c5eca8376fe35190ba",
+          "proof_sha256": "c5cfa16b83e4c0bfa560f0e1cce8d2cbd90e7c4abd85de178530adede1a16eb2"
+        },
+        "@binding:Multivariate/lpspaces.ml:671:4:LPRODUCT_SELF:0": {
+          "before": 2,
+          "after": 2,
+          "original_sequent_sha256": "826d481270172fbe35dddab6021658505308b211a01894fbf64cd5de8b76b821",
+          "proof_sha256": "d438731c9a788895854e996a28402a83c5a96b509180764195252ed6a4cdfd8c"
+        },
+        "@binding:Multivariate/lpspaces.ml:683:4:LPRODUCT_SELF_LNORM:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "7c93e585ac28cdda6215c9644575c4e2ca4a602029b46b87d26fd77711e4156e",
+          "proof_sha256": "dbe81ed39cf0ecd82cbad12a68ef42ae50c152744f884d1e621cfcdc17046b67"
+        },
+        "@binding:Multivariate/lpspaces.ml:702:4:LPRODUCT_CAUCHY_SCHWARZ:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "053070938d35517b9ca872f30752689259f8bb648a68e4414095bfa9649482ff",
+          "proof_sha256": "8a9ce7c00b5999877f16ba2b77b336d69ae24757544da735ad0d4017884ee872"
+        },
+        "@binding:Multivariate/lpspaces.ml:734:4:LPRODUCT_RMUL:0": {
+          "before": 2,
+          "after": 2,
+          "original_sequent_sha256": "185d9c7c866410f20cfedf13fa567a97eaa736b7405f2cda6bf2264dba81e9b1",
+          "proof_sha256": "744399550e424eace3e5649b78b228f8e2e0a29f343e7151c800f54df884340b"
+        },
+        "@binding:Multivariate/lpspaces.ml:745:4:LPRODUCT_RSUM:0": {
+          "before": 6,
+          "after": 6,
+          "original_sequent_sha256": "7d4a62f9d90f27ef01d6fec2dc29ba6af8b4c4606a6c74cbfa0d805720093cce",
+          "proof_sha256": "6a99572ad02ed58a38af47edd0e377c1c477399bfc83e5d79837a9651b04c634"
+        },
+        "@binding:Multivariate/lpspaces.ml:767:4:LPRODUCT_LMUL:0": {
+          "before": 2,
+          "after": 2,
+          "original_sequent_sha256": "aad514d4d4c68baacd388f255b13b2838b7e2ff22db6d80a37140b1480140d56",
+          "proof_sha256": "5a9fa9ac28e2fc0aaf7dac5e98878a7802e5a1240d6fae45ec0a75d971dcb8f9"
+        },
+        "@binding:Multivariate/lpspaces.ml:778:4:LPRODUCT_LSUM:0": {
+          "before": 5,
+          "after": 5,
+          "original_sequent_sha256": "53f4a27ea7f4d91c85ece7fb4d59f3f2f7a1db21cf54a77a84bccdaa31027a05",
+          "proof_sha256": "c162412ef84364087d27c23b23cee89590a1d73bae5b101324366301ab841688"
+        },
+        "@binding:Multivariate/lpspaces.ml:802:4:LSPACE_COMPLEX_LMUL:0": {
+          "before": 2,
+          "after": 2,
+          "original_sequent_sha256": "8968ab30e412d9df89de640e278bd86df5a876a48c32a19b5eddac9ea0c26753",
+          "proof_sha256": "00e7193df04cc711c496369cf4628357cc6025a785b5f4afc3520f7e696b2369"
+        },
+        "@binding:Multivariate/lpspaces.ml:819:4:MEASURABLE_ON_CNJ:0": {
+          "before": 2,
+          "after": 1,
+          "original_sequent_sha256": "01ac922d62676a050ceed4a5b19c62006683913238dda361b7a7d909c7b4283e",
+          "proof_sha256": "6f5d36c9fe52d9fbec731c7b1593ba461aca64468c108895843cf8c37b1b3eb7"
+        },
+        "@binding:Multivariate/lpspaces.ml:834:4:L2_CNJ_PRODUCT_INTEGRABLE:0": {
+          "before": 322,
+          "after": 6,
+          "original_sequent_sha256": "7d8fe7f5c55e10f0da2b39fbc00c87a1492f7fa71fc6092e2c95fb44225a3981",
+          "proof_sha256": "6a2d0973b9f30c91d406c5eaa49f0ad5fbaeafb53e1e6097d20307ba0b23fbb3"
+        },
+        "@binding:Multivariate/lpspaces.ml:854:4:LSPACE_CNJ:0": {
+          "before": 90,
+          "after": 4,
+          "original_sequent_sha256": "d2cc1dd4dcda75fd1a18f6f0f5fab68bb8db62f2947cf373e824f6210d72c36e",
+          "proof_sha256": "6ee463ed6c0778f5173ef0c9e6bc40f79eecadfb7f19ffdc1d49027d111212d6"
+        },
+        "@binding:Multivariate/lpspaces.ml:864:4:LPRODUCT_LSUB:0": {
+          "before": 1,
+          "after": 1,
+          "original_sequent_sha256": "8f1d4c5f591a8b810cc4fe276ce4b28c53368ac2554ea0a41e5e64c69fa077eb",
+          "proof_sha256": "b6997a134f68aac595bcf484f7f35a739feac27acfd73cd9f73dbf7542c0fedf"
+        },
+        "@binding:Multivariate/lpspaces.ml:885:4:LPRODUCT_L2LIM:0": {
+          "before": 4,
+          "after": 4,
+          "original_sequent_sha256": "06687c1603f24539335c6efafa24266aedf7c428b990981bebac69674b7f3815",
+          "proof_sha256": "e187a95afd0fdd2b2c2562ea8fd70d769517162a2f1a2fd28eedc3cd23616cbe"
+        },
+        "@binding:Multivariate/lpspaces.ml:939:4:LPRODUCT_L2LIM_RSLOT:0": {
+          "before": 3,
+          "after": 3,
+          "original_sequent_sha256": "97a38f8468df31e0c9af38c366614f26ca083736fe3124836897af68f903d4ce",
+          "proof_sha256": "76da08fd9254fdd032340e1627e75f928ab88d5939da2c0c0f05601586b42ed1"
+        }
+      },
+      "whole_original_sequents": 59,
+      "original_context": {
+        "files": {
+          "Multivariate/lpspaces.ml": "a2770c05b9a6c2f90a30c3494daf1551203967123d688cc381f7a85b1c508198"
+        },
+        "loads": [
+          "Multivariate/lpspaces.ml"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+        "original_source_sha256": "ad3e52c6a907ec36623c8c79c82853254482578e6d91247f9e113e0c3d34075b",
+        "shared_needs_in_order": [
+          "Multivariate/realanalysis.ml"
+        ],
+        "original_dependency_sha256": "5aaf80ec83038d29072ed399f02af50cc5def0de3c41b18b3cff1b1da2ae47ac"
+      }
+    }
+  }
+}
