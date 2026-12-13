@@ -1,0 +1,34 @@
+{
+  "archives": [
+    "100-descartes-direct-original-tactic/archives/445a9b849d228faae0dfa11453b8f8a9.zip"
+  ],
+  "checkpoint": "native-229.zip",
+  "file": "100/descartes.ml",
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47928",
+  "original_replay": {
+    "files": {
+      "100/descartes.ml": "d8e868073bb2813af3f3f08fae87df5791f2da6a7380ab548a83dfde2ba84f94"
+    },
+    "loads": [
+      "100/descartes.ml"
+    ],
+    "original_source_sha256": "880cdfb592db39eecdd150aa1cb4544c3e122556ff8dbe2b4fe95c5e43128d72",
+    "shared_needs_in_order": [
+      "Multivariate/realanalysis.ml"
+    ],
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+  },
+  "selected": {
+    "@binding:100/descartes.ml:143:4:ARTHAN_LEMMA:0": {
+      "original_call_range": [
+        6930,
+        14064
+      ],
+      "original_call_sha256": "628714282c5d28cba6a5e1bc7dfd52d9dbd7726393c3ad609b2d8f406f3a2ebc",
+      "proof_sha256": "56695f1787b66ac0fbda4f5cd9947c69e831e79eceaaf261de5abc0ae1d85260",
+      "sequent_sha256": "5e9045cdc806fc6ce21acdc81f6f104b4fd2c62c8911d2d8d55feb194a287edc"
+    }
+  },
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "whole_original_sequents": 22
+}
