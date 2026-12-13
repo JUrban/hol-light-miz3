@@ -1,0 +1,196 @@
+{
+  "archive": "formal-taylor-arithmetic-original-private-module/archives/d626138c705d06a67f18.zip",
+  "checkpoint": "native-212.zip",
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47877",
+  "importer_commit": "46ef08006cdf5317c93e9bf9a146a5981ef73da0",
+  "original_context": {
+    "files": {
+      "Formal_ineqs/taylor/m_taylor_arith.hl": "35802d43c7b9c365fcbcbac5534e32bdfe70b8d8425ec38b8e0c6166b355bf3d"
+    },
+    "loads": [
+      "Formal_ineqs/make.ml"
+    ],
+    "original_driver": "Formal_ineqs/make.ml",
+    "original_driver_sha256": "33436ce0ed242c0e0ec1995db0f5b327edcf16b8df0f1dea3704789fa3390efc",
+    "original_source_sha256": "ec1127d9154f2ebdfa4592a900865343c0937030550fc44222b48e60393e94e2",
+    "shared_needs_in_order": [
+      "Multivariate/realanalysis.ml"
+    ],
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+  },
+  "selected": {
+    "@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1020:4:M_taylor_arith.MK_M_TAYLOR_INV':0": {
+      "original_sequent_sha256": "c0eaad3eed012c102ba4834c87c54ec57e4968dd28c76098a11b50890dbeb94a",
+      "proof_sha256": "a0ab2e40fdd7168f56655229869bafca37a6ba378fadd2d44bf55910ec07b70d"
+    },
+    "@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1103:4:M_taylor_arith.MK_M_TAYLOR_SQRT':0": {
+      "original_sequent_sha256": "32629290ec1813fc18a6d2f31378eee9afb85b5a7923110e9e613d77f5bd9897",
+      "proof_sha256": "15e2f5e6a3f27f734818da65468fa75f4fd5f57668455e443389deec4d88371a"
+    },
+    "@binding:Formal_ineqs/taylor/m_taylor_arith.hl:112:4:M_taylor_arith.ALL_N_EMPTY':0": {
+      "original_sequent_sha256": "8d474f359cb288d12d0f08008b0d795a3ece59f2cc83858dacdd078f3777366c",
+      "proof_sha256": "90150aab73ccde659ebd5af7a3d205b9bdb03afb241e9d34ec9d2c9e27dc9f12"
+    },
+    "@binding:Formal_ineqs/taylor/m_taylor_arith.hl:113:4:M_taylor_arith.ALL_N_CONS_IMP':0": {
+      "original_sequent_sha256": "07b5936cc70fcdd88a4f948c0781d7577dc35ba8aa1195fc517735ebbed2dbb0",
+      "proof_sha256": "adb55f6199788ba2b472047d38a9cacd435b2fa175c1efa3105ebfa098d9d3ce"
+    },
+    "@binding:Formal_ineqs/taylor/m_taylor_arith.hl:115:4:M_taylor_arith.ALL_N_CONS_EQ':0": {
+      "original_sequent_sha256": "4d477f1e40ac619122318e29952c2a152f72acb75b56be2f822701387c2e0dd4",
+      "proof_sha256": "b872388470ace4b41e61ab45a2ceca237a7669c021ffd25a184666e7b60250cb"
+    },
+    "@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1192:4:M_taylor_arith.MK_M_TAYLOR_EXP':0": {
+      "original_sequent_sha256": "3a2b28e9b6edee10ff9cdaf46fa90052bbb3938903c0e9f97f0427f62455e0f1",
+      "proof_sha256": "c3597aef2ec2450b29cfaae558e64148611c03adcdd816cd0d1e7dbfce0018a8"
+    },
+    "@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1242:4:M_taylor_arith.MK_M_TAYLOR_LOG':0": {
+      "original_sequent_sha256": "f0455dc61ddb070c9bea4a6193b5b40cc9e3d90275fa0fde5687efac400b920c",
+      "proof_sha256": "277584fe6f28ff6377f9e1f825121c3810ee038b0c2729f573af6921b6e4fae7"
+    },
+    "@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1323:4:M_taylor_arith.MK_M_TAYLOR_ATN':0": {
+      "original_sequent_sha256": "f94106aa167fdb43f045a7ce1036e9f73423f992defa18cbd2ef34ec65763be1",
+      "proof_sha256": "890c844f80b96c6fd8bcc2cc73e10f158cd155ece020cd8607355eb56fe8c129"
+    },
+    "@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1375:4:M_taylor_arith.MK_M_TAYLOR_COS':0": {
+      "original_sequent_sha256": "8bb524629a0b28d7436ae8897043db16539a5042ce3d125bcf7b4d32bdc37f72",
+      "proof_sha256": "38ceb1e0feb89fbe4f23a5abb4712e37b0b8492aada2cde0289f0c10c36ff334"
+    },
+    "@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1424:4:M_taylor_arith.MK_M_TAYLOR_SIN':0": {
+      "original_sequent_sha256": "03c8e5fa859c969ceb444c61c18a916605b81be373d8ce658060c243f9a29ae4",
+      "proof_sha256": "a682b5e7eb6e431b444754bc0e6896c1826bf6c81e934df619ea90fa558f79b5"
+    },
+    "@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1472:4:M_taylor_arith.iabs_lemma:0": {
+      "original_sequent_sha256": "68713ef08e8805c6dd8c07c700bbdd113f77dc956e6b0344a15ea4109a02d27a",
+      "proof_sha256": "8a3e62a34c91f0d7d132f34e203a51742050eb79f01640a842f0dc01a4dab7c3"
+    },
+    "@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1474:4:M_taylor_arith.MK_M_TAYLOR_ACS':0": {
+      "original_sequent_sha256": "6cc9703541656055740eed2e7ed24833d879656f7386a06e9e01c0485539222d",
+      "proof_sha256": "1eaab08b2734cb5201b03e18eb424deeede56191770cd4f2e6696deaa0e52744"
+    },
+    "@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1558:4:M_taylor_arith.MK_M_TAYLOR_ASN':0": {
+      "original_sequent_sha256": "c9865f2a5d1bb8bb2a59b50814ea43497e1648bdd9d56bbcda85d14489add0c5",
+      "proof_sha256": "84b834f38f0c214dd080c0bd391d45ed0df01c836e68514b9b25ff82715b8ad4"
+    },
+    "@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1645:4:M_taylor_arith.MK_M_TAYLOR_MATAN':0": {
+      "original_sequent_sha256": "8faf25e63bb994086ed444de592769821c861ef54c12b39f0c790e55e40220b4",
+      "proof_sha256": "b96f931f96743842a511305775f424ca890edab8c3c92e8451262fa3bb2b8b4c"
+    },
+    "@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1740:4:M_taylor_arith.pow2_second_lemma'':0": {
+      "original_sequent_sha256": "3a67eed988e3ad9b1601c48ee987d4f59d580b7f34dd4590d1bdbd3dad4499cb",
+      "proof_sha256": "6eac900a2640122312bc4fd9f6cdf5a02e1f88636cbd4840402242492a34e382"
+    },
+    "@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1863:4:M_taylor_arith.pow_second_lemma'':0": {
+      "original_sequent_sha256": "f0a4e36d4047fe6546711efa3fb9de3b57aaddeda02e557df3e71ad0e6a50c44",
+      "proof_sha256": "9937e7f9a7e46e82af3af859f641f78aabed94e54b1b19a553522e063dc9f56c"
+    },
+    "@binding:Formal_ineqs/taylor/m_taylor_arith.hl:2009:4:M_taylor_arith.inv_second_lemma'':0": {
+      "original_sequent_sha256": "f254763bf9d00cc3cfad106b30ee27e293ba945b1a88e8c8bdccf092333a4d85",
+      "proof_sha256": "6b1ac3caf7f9638eab382763b4db8ad7be363367a28671e82d4d66792771cd0e"
+    },
+    "@binding:Formal_ineqs/taylor/m_taylor_arith.hl:2150:4:M_taylor_arith.sqrt_second_lemma'':0": {
+      "original_sequent_sha256": "cd780baf7a7f6a023ce9e0e0ea72ec1456995349875aac3d48f6998f0f4f4480",
+      "proof_sha256": "3740391ec37d454935d3dca1f2b03b7a62be32449cca10fea48bc95f700a75d5"
+    },
+    "@binding:Formal_ineqs/taylor/m_taylor_arith.hl:2288:4:M_taylor_arith.exp_second_lemma'':0": {
+      "original_sequent_sha256": "bf1b123711c97d089db4476655e71206de2246aaef4d1bde3a033bce93ba5dbd",
+      "proof_sha256": "d0389dbe07219b8ceddaad68fd5d9c0ec02139ecbc2f58f3262e0132fb734ca9"
+    },
+    "@binding:Formal_ineqs/taylor/m_taylor_arith.hl:240:4:M_taylor_arith.SECOND_BOUNDED':0": {
+      "original_sequent_sha256": "3d22c947df18676ee08e1344a9820b893376079ab78876981ffc50a9ed7c575f",
+      "proof_sha256": "e24673eb3e5e17139769c1262a858d46e6d30705af8b7413d0f95a2e0efd8a80"
+    },
+    "@binding:Formal_ineqs/taylor/m_taylor_arith.hl:2419:4:M_taylor_arith.log_second_lemma'':0": {
+      "original_sequent_sha256": "464a58dff4be7111cc5edc38477ce29b6ff6ac89c54daacb79b7e7d25c7777b8",
+      "proof_sha256": "29165834d4c0310dbf5d73e7106aef974e094d8629e679bde30b6e49919d4438"
+    },
+    "@binding:Formal_ineqs/taylor/m_taylor_arith.hl:2556:4:M_taylor_arith.atn_second_lemma'':0": {
+      "original_sequent_sha256": "d85619da2e09b0cb51aa096212b34fe8bf01d7bf4a3e8e0f4171812057b66023",
+      "proof_sha256": "c5ff248bcf863ae8d62ac126a6fdb0c052e64a044b80f6e6b4b129eed1848e14"
+    },
+    "@binding:Formal_ineqs/taylor/m_taylor_arith.hl:258:4:M_taylor_arith.MK_M_TAYLOR_ADD':0": {
+      "original_sequent_sha256": "e8f7bfaba467d70d06d36433a2634e71b251b8bbe91669c53069e4565edd9d8f",
+      "proof_sha256": "64ccda65602630e383bd5ddfbe3c414566d06585fe0f4af3621dfb3e146cd31f"
+    },
+    "@binding:Formal_ineqs/taylor/m_taylor_arith.hl:2692:4:M_taylor_arith.cos_second_lemma'':0": {
+      "original_sequent_sha256": "b3e645ba6552b4dd335eee83187a33ecc74a1ffb249b2b652aac071e8d4aa546",
+      "proof_sha256": "f177f989d07a3f64683841f8ca872e86c67ef5e9985667c2ee42537f1990c3cc"
+    },
+    "@binding:Formal_ineqs/taylor/m_taylor_arith.hl:2823:4:M_taylor_arith.sin_second_lemma'':0": {
+      "original_sequent_sha256": "d4af1443ffd9df9d5dc66b128cf0de437a9ce0c80bcdf8c351a10ff0667a1bce",
+      "proof_sha256": "aaaca0be30450ba7b05660fad6e633862ad2571c068b426cc98f0e284dcbb7a7"
+    },
+    "@binding:Formal_ineqs/taylor/m_taylor_arith.hl:2953:4:M_taylor_arith.asn_second_lemma'':0": {
+      "original_sequent_sha256": "973e2993d7bdbb5064d9d13dbc94f0d1e19ddea6e800e1c1b57896e2e3069080",
+      "proof_sha256": "7180843915d3796bd0e87c9ec25c9f91397368168511b96f36a0ba16c2f721e7"
+    },
+    "@binding:Formal_ineqs/taylor/m_taylor_arith.hl:308:4:M_taylor_arith.add_second_lemma'':0": {
+      "original_sequent_sha256": "594da8ff34f688a628db2115c121e7a41130d58a04d28e9eeee5f350a2c93794",
+      "proof_sha256": "2c4548efd8375ef849f6bc34ea9e2a8cc4efe3ed2ccf013f0b93055094d0cdc1"
+    },
+    "@binding:Formal_ineqs/taylor/m_taylor_arith.hl:3091:4:M_taylor_arith.acs_second_lemma'':0": {
+      "original_sequent_sha256": "02c7923a013d5f578ae017e96179df6f7fde128394957b156f2cac75d93910b9",
+      "proof_sha256": "0249a10673d3816f5de74120f3ef92783a6e93b964f2d29d15751171220be95f"
+    },
+    "@binding:Formal_ineqs/taylor/m_taylor_arith.hl:3230:4:M_taylor_arith.matan_second_lemma'':0": {
+      "original_sequent_sha256": "e1fdff79545f1e9ae197e540b28d6dec2586d3becb80f537eb1d263e1ee745e6",
+      "proof_sha256": "9047aac4f730af78ea65c0a536a5cdb0d27b2716dd5215c1192bc80837a34af1"
+    },
+    "@binding:Formal_ineqs/taylor/m_taylor_arith.hl:398:4:M_taylor_arith.MK_M_TAYLOR_SUB':0": {
+      "original_sequent_sha256": "caa08dea746743b04baf60218453b3cf2b6d1fb05baf2c1c5aa03a13c89b0a87",
+      "proof_sha256": "791737f1a607fbcc827336723d0a53910b347f24a1e60c63820c19af1ed314bf"
+    },
+    "@binding:Formal_ineqs/taylor/m_taylor_arith.hl:448:4:M_taylor_arith.sub_second_lemma'':0": {
+      "original_sequent_sha256": "f75af9ae7839691648603235244437674b2097823a747dc701447f351a5af3a5",
+      "proof_sha256": "75aca2fe3d8d8f672e66cf5649e143e9a439cbf87b9e0681c7501de05c3e2324"
+    },
+    "@binding:Formal_ineqs/taylor/m_taylor_arith.hl:540:4:M_taylor_arith.MK_M_TAYLOR_MUL':0": {
+      "original_sequent_sha256": "b66913bac0472e6438017f15c639d41f0a3cf5ef70bc3af4c92360bd8a99ac57",
+      "proof_sha256": "1fa4c9acedfe36dfa56950dc6286b6e3b5b19acd0f2becb4dcee1978627888b6"
+    },
+    "@binding:Formal_ineqs/taylor/m_taylor_arith.hl:594:4:M_taylor_arith.mul_second_lemma'':0": {
+      "original_sequent_sha256": "73ae362df2c003e018260e5bedadc6e5cc10e5d30f471cae5793ee5746474632",
+      "proof_sha256": "bc2b0eafaf508d0e1ab29832f489c7a9399dde6d004120f0b59b206213f9008f"
+    },
+    "@binding:Formal_ineqs/taylor/m_taylor_arith.hl:716:4:M_taylor_arith.partial_uni_compose':0": {
+      "original_sequent_sha256": "afe2ec88a77dc72b851d9a6626db4d022b0c30e76b9bb54d22ec52d806f404c6",
+      "proof_sha256": "cd0588c4ca821803519b2f23dbb8fe623050080ecc3a5a560b55cc204ad5430a"
+    },
+    "@binding:Formal_ineqs/taylor/m_taylor_arith.hl:719:4:M_taylor_arith.second_partial_uni_compose':0": {
+      "original_sequent_sha256": "2f03d2714f4b7adcd83f7f8f7e8a14b307a85b15712c1d09d106885885a83b90",
+      "proof_sha256": "734bf6f0c8c09e0b5addf2a0bd254e72c22d5d5fe37290c40789268eedab93d0"
+    },
+    "@binding:Formal_ineqs/taylor/m_taylor_arith.hl:727:4:M_taylor_arith.MK_M_TAYLOR_NEG':0": {
+      "original_sequent_sha256": "86b4f6d001370666a67707532f78ca4bb22cda9b9495a1a7824bbee80c13817a",
+      "proof_sha256": "ae5acab7ceaa820030171a88ce1635c1d1327a20ba119c89dd77e55193ea4643"
+    },
+    "@binding:Formal_ineqs/taylor/m_taylor_arith.hl:764:4:M_taylor_arith.MK_M_TAYLOR_ABS_POS':0": {
+      "original_sequent_sha256": "febf3bb0a77b5d86d254d7672b95340b10567174eac9db04e4a4fe68a6d7aaba",
+      "proof_sha256": "5d97aab4fa21201c82274586548cb7b74a8563aa3a7e83152d16bf1740f0b383"
+    },
+    "@binding:Formal_ineqs/taylor/m_taylor_arith.hl:830:4:M_taylor_arith.MK_M_TAYLOR_ABS_NEG':0": {
+      "original_sequent_sha256": "f88d5f4d3d630e75fec5e465d0fdbe3b09e84eca9285690f25439c4417e5f7ee",
+      "proof_sha256": "8cdedb073ec4257a32d57d2f09c34279981f3d025ad347ab1e876490c6b588af"
+    },
+    "@binding:Formal_ineqs/taylor/m_taylor_arith.hl:91:4:M_taylor_arith.MK_M_LIN_APPROX':0": {
+      "original_sequent_sha256": "5a9396a6fbcc57337a63d8e68dc78f2ac3bd6596c1a8397dfc832ac5a442ed76",
+      "proof_sha256": "d607cd532f0c1e5303cc8351f8cbeb90e1ac8702902c74beacb42c8cf67f8992"
+    },
+    "@binding:Formal_ineqs/taylor/m_taylor_arith.hl:926:4:M_taylor_arith.MK_M_TAYLOR_POW:0": {
+      "original_sequent_sha256": "8b12e4d8a7c2578cf71875842e2d9e6b7fc29d4f3ee14bf37293aeb83afd74f4",
+      "proof_sha256": "2f5de046aff293b0af367ab2a83db0e77efd8504d2ff767f227f44c1b9228b4c"
+    },
+    "@binding:Formal_ineqs/taylor/m_taylor_arith.hl:92:4:M_taylor_arith.DEST_M_LIN_APPROX':0": {
+      "original_sequent_sha256": "002b8740ea15bc5c6a38ea6ff909e1d18aefae06ff760bb91e9b092427335c62",
+      "proof_sha256": "e6e7870054f5a4ba242c543c14110ae08b114e77c3fc011d1e1a6a3683b6424d"
+    },
+    "@binding:Formal_ineqs/taylor/m_taylor_arith.hl:975:4:M_taylor_arith.MK_M_TAYLOR_POW2':0": {
+      "original_sequent_sha256": "23138bc560ae0f668a58ffda933dd0da00f826b4cd27386a83d6e4212daab9b9",
+      "proof_sha256": "5a7b4dcefbec5aacefd8672ea068c8ff1d93ea1a2c2a054bbb75ef61063028f5"
+    },
+    "@binding:Formal_ineqs/taylor/m_taylor_arith.hl:989:4:M_taylor_arith.MK_M_TAYLOR_POW':0": {
+      "original_sequent_sha256": "ac3570b394152c096f41aaf10a119d2aef208d76568a867ed9863e299c7d45ee",
+      "proof_sha256": "2a4cfe29b32b584ce91951e29f4fd495759688da434ab9c5853a71476be58f73"
+    }
+  },
+  "whole_original_sequents": 74
+}

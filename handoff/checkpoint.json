@@ -4,8 +4,8 @@
   "base_commit": "60ea90417c2f1c8600e1d5c5ea5eb976a7a6fb10",
   "checked_positions": 19254,
   "files_with_positions": 334,
-  "raw_archives": 1543,
-  "member_count": 12594,
+  "raw_archives": 1544,
+  "member_count": 12595,
   "queues": [
     "continue-readable-sweep.py",
     "repair-wave-275-elliptic-curve-driver/run-articles.py",
@@ -1096,6 +1096,11 @@
       "file": "native-211.zip",
       "bytes": 155141,
       "sha256": "93daedc68f6ca4a7b7d758f544f20eb43c1599afda312831c3656a0e0a885af7"
+    },
+    {
+      "file": "native-212.zip",
+      "bytes": 145142,
+      "sha256": "574cdf9d526b3612e845629656e8ffa4370af6e479f522c48aae6b6892a0417a"
     }
   ],
   "migration_checkpoint": {
@@ -4332,6 +4337,15 @@
         "Autoformalization/fifteen_theorem": {
           "archives": 1,
           "independently_checked_positions": 12
+        }
+      }
+    },
+    {
+      "part": "native-212.zip",
+      "native_runs": {
+        "source/Formal_ineqs/taylor/m_taylor_arith.hl": {
+          "archives": 1,
+          "independently_checked_positions": 43
         }
       }
     }
