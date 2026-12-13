@@ -140,6 +140,8 @@ The original Jordan Float article supplied 94 automatic re-exports. The original
 
 The original-tactic retry supplied 5 more automatic proofs in `Examples/misiurewicz.ml`. The full original article replays matched 18 sequents. [Replay evidence](evidence/retained-original-tactics-current-lexer-misiurewicz.json)
 
+4 finite-base proofs passed independent checks from one saved original Fifteen Theorem prefix. [Finite-base proof receipts](evidence/fifteen-cross124-early-finite-base-checks.json)
+
 ## Readability and the reported examples
 
 Four automatic Measure proof reprints reduced explicit type annotations from 61,670 to 2,426. All four passed independent checking. The complete original loader matched 767 rewritten sequents. [Replay evidence](evidence/measure-ranked-archived-compaction.json)

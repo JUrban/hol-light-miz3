@@ -1,0 +1,50 @@
+{
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "source": "Autoformalization/fifteen_theorem.ml",
+  "original_prefix_bytes": 1019953,
+  "original_prefix_sha256": "71983854b5b6a450c8facaf83bb45c83bc798a2b5c35b1ef29bdba801d922856",
+  "archive": "fifteen-cross124-finite-bases-exact-replay-early-checks/archives/independent-early-cross124-checks.zip",
+  "checkpoint": "native-202.zip",
+  "proofs": {
+    "@binding:Autoformalization/fifteen_theorem.ml:27087:4:CROSS124_10_2_BASE:0": {
+      "original_range": [
+        1020623,
+        1020824
+      ],
+      "original_call_sha256": "25cdc99af8c3f23bb88d17f6e684a1763ba988abccf870618bc2993d450bb8a5",
+      "original_sequent_sha256": "5fbbf0e5c3521cd76bdb6a52757193904727fb3c66180008b632bd5eb6858839",
+      "proof_sha256": "56ba6ec081a2eeaa99e0dd1fc9b6d9d932fe1b19446563e5a612871e019484c4",
+      "original_sequent_md5": "704acded55f4bdd06dfbbdf808701599"
+    },
+    "@binding:Autoformalization/fifteen_theorem.ml:27105:4:CROSS124_1_NEG1_3_BASE:0": {
+      "original_range": [
+        1021248,
+        1021455
+      ],
+      "original_call_sha256": "9788c2e5a08ccd62e0d6afff7d1917bbff5cd3c6d5002358cbbfef3c9a37ea51",
+      "original_sequent_sha256": "dbc62cf012523df5db2b1474f1d1070b7219b6d7b34dffee9a806ebcd21acfd7",
+      "proof_sha256": "ca89894babdf3551983445594a185c41f3ee5c1fb2686a37ae371a5fc0a3c87a",
+      "original_sequent_md5": "fb30a90f69aa1306a0c6b1bb041cc28d"
+    },
+    "@binding:Autoformalization/fifteen_theorem.ml:27123:4:CROSS124_10_3_BASE:0": {
+      "original_range": [
+        1021889,
+        1022090
+      ],
+      "original_call_sha256": "019d44c55e2041bd1cc082eeaefea4a1bc8f38c3036dcecd7e67d12f31c7886a",
+      "original_sequent_sha256": "782258e35b06e12c3f89eeda594b9d702d6a5da989beabf481f93ab33de5291e",
+      "proof_sha256": "fd67f29b92f3bf1aae70b809367670c539936312468833df30d6755d3946f0b2",
+      "original_sequent_md5": "c062731a43c80ecdceaef648f7d69d9a"
+    },
+    "@binding:Autoformalization/fifteen_theorem.ml:27159:4:CROSS124_0_NEG1_3_BASE:0": {
+      "original_range": [
+        1023287,
+        1023496
+      ],
+      "original_call_sha256": "c157d9cae4bb62487ede40842955e97d9b70c1b57504bcf4c39ad385677ca51f",
+      "original_sequent_sha256": "d9390e973674b1b3ea34770d60c8d846d602c8790aff403e39ccbd236e2b4e91",
+      "proof_sha256": "e4ab4f69265f56a15721e7c863dfca060f8718fd1ae3a0cdc2df19c903f8009a",
+      "original_sequent_md5": "1471d54294e98fcc2dbcfbb92e38508b"
+    }
+  }
+}
