@@ -18,6 +18,7 @@ from run_hol_miz3 import session, ml_string
 
 
 RETAINED_TACTIC_SUFFIX = b'\n  |> (fun (_:tactic) -> (Miz3_inline.tactic'
+RETAINED_TACTIC_PROVER = b'(fun (goal, (_:tactic)) -> Miz3_inline.prove'
 
 
 def key(i):
@@ -461,8 +462,8 @@ def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=(),stated_s
                         if not all(proofs.get(d) for d in local_sites.values()):
                             continue
                         if tail is None or tail[2]!=local_sites.keys():
-                            if (first[0] not in retained_tactic_selectors or
-                                    proof_constructor(original,start,first[1])[1]!=b'prove'):
+                            head,constructor=proof_constructor(original,start,first[1])
+                            if first[0] not in retained_tactic_selectors or constructor!=b'prove':
                                 continue
                             # The original tactic expression registers checked eager
                             # local dependencies when it is constructed.
@@ -484,7 +485,7 @@ def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=(),stated_s
                     if derived_goal is None:continue
                 a,b=tail[:2] if tail is not None else (first[1],first[2]) if direct else (start,stop)
                 if retain_tactic:
-                    a=b-1
+                    a,b=head,head+len(constructor)
                 if direct and tail is None and not retain_tactic:
                     head,constructor=proof_constructor(original,start,a)
                     if constructor==b'prove' and (path in stated_files or '*' in stated_files or
@@ -520,7 +521,7 @@ def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=(),stated_s
                     new=re.sub(rb"[A-Za-z_][A-Za-z_0-9']*",replace_name,shape.encode())
                 if direct:
                     if retain_tactic:
-                        new=original[a:b]+RETAINED_TACTIC_SUFFIX+scope_arg(first[0])+b' '+new+b'))'
+                        new=RETAINED_TACTIC_PROVER+scope_arg(first[0])+b' (goal, '+new+b'))'
                     elif tail is not None:
                         new=b'(Miz3_inline.tactic'+scope_arg(first[0])+b' '+new+b')'
                     elif constructor==b'prove':
