@@ -1,0 +1,67 @@
+{
+  "checkpoint": "native-198.zip",
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47668",
+  "original_contexts": {
+    "Multivariate/paths.ml": {
+      "archives": [
+        "multivariate-paths-original-prerequisites-retained-tactics-after-lexer-fix/archives/703d8ded8d0e34fc4d5e.zip"
+      ],
+      "matched": 1064,
+      "original_replay": {
+        "files": {
+          "Multivariate/paths.ml": "9b446b4915cbdb2fd9828c4dd2c3095709f8bfc62c3604fee134a49877306fb4"
+        },
+        "loads": [
+          "Multivariate/paths.ml"
+        ],
+        "original_source_sha256": "5cb131e630d60b7f0436395d26a3c7c4e2b0fe27f813b3a1f569c654091e8076",
+        "shared_needs_in_order": [
+          "Multivariate/homology.ml",
+          "Multivariate/convex.ml"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "proofs": {
+        "@binding:Multivariate/paths.ml:10305:4:COMPONENT_INTERMEDIATE_CLOPEN:0": {
+          "archive": "multivariate-paths-original-prerequisites-retained-tactics-after-lexer-fix/archives/703d8ded8d0e34fc4d5e.zip",
+          "original_sequent_sha256": "7ce04943212e31104f8d6f1bace7338ca4f06490631f5fb64bd4fc5f2d595f54",
+          "presentation": "readable-direct,source-and-reader-grammar",
+          "proof_sha256": "bab589bdc92a1492231b3125002461e103f9c207b50caa4bc37296c978f21bed"
+        },
+        "@binding:Multivariate/paths.ml:14262:4:HOMEOMORPHISM_GROUPING_POINTS_EXISTS:0": {
+          "archive": "multivariate-paths-original-prerequisites-retained-tactics-after-lexer-fix/archives/703d8ded8d0e34fc4d5e.zip",
+          "original_sequent_sha256": "8da0404335685db98d651242f6f0165d0c720c6bd91b3b94a9a3c974ddfc5e37",
+          "presentation": "readable-direct,source-and-reader-grammar",
+          "proof_sha256": "6d2f4f91d776153e5e2620bd363170f98873f6d7d943ce35af344853276ec426"
+        },
+        "@binding:Multivariate/paths.ml:14732:4:HOMEOMORPHISM_MOVING_DENSE_COUNTABLE_SUBSETS_EXISTS:0": {
+          "archive": "multivariate-paths-original-prerequisites-retained-tactics-after-lexer-fix/archives/703d8ded8d0e34fc4d5e.zip",
+          "original_sequent_sha256": "af21a473d37f657877fef14c83abc334029ae8ef1efd0b1d22c6eb407be28f28",
+          "presentation": "readable-direct,source-and-reader-grammar",
+          "proof_sha256": "426413f639857c5c1f67450e7aede949916291b2b68ef6db8edc610d50f1f07c"
+        },
+        "@binding:Multivariate/paths.ml:14739:14:__miz3_local_727799:0": {
+          "archive": "multivariate-paths-original-prerequisites-retained-tactics-after-lexer-fix/archives/703d8ded8d0e34fc4d5e.zip",
+          "original_sequent_sha256": "287d5dc489e42d3a9ebb7547b191b881b8e66add73da49bf6ebecaa1625fd70b",
+          "presentation": "readable-direct,source-and-reader-grammar",
+          "proof_sha256": "afd09502134bd538f443f207ed68b0475c755e1403ad0ae4f4955dcb035992c1"
+        },
+        "@binding:Multivariate/paths.ml:19629:4:NULLHOMOTOPIC_FROM_SPHERE_EXTENSION:0": {
+          "archive": "multivariate-paths-original-prerequisites-retained-tactics-after-lexer-fix/archives/703d8ded8d0e34fc4d5e.zip",
+          "original_sequent_sha256": "c0e544697ad735e81b54c7b3fd014a67e34796f369c4124fd58b071c38accfb0",
+          "presentation": "readable-direct,source-and-reader-grammar",
+          "proof_sha256": "0a44a4832865330498e4c5082a8ceb4aa79aa29d4d6225f85a94eee04c54847e"
+        },
+        "@binding:Multivariate/paths.ml:4576:4:HOMEOMORPHIC_MONOTONE_IMAGE_INTERVAL:0": {
+          "archive": "multivariate-paths-original-prerequisites-retained-tactics-after-lexer-fix/archives/703d8ded8d0e34fc4d5e.zip",
+          "original_sequent_sha256": "bfeaa144014156435dd5c920608f931f7d2d52b1bbb7369bb82346f2ac866857",
+          "presentation": "readable-direct,source-and-reader-grammar",
+          "proof_sha256": "24b35951feb6bbdcc22b46ff9770aaded7d1efd79ecd40de08e3409843294fab"
+        }
+      },
+      "selected_outcomes": {
+        "checked": 6
+      }
+    }
+  }
+}
