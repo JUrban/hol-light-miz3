@@ -99,7 +99,7 @@ Divstep/hull_light.ml	796	13	9	509	2555	1807989
 Divstep/idivstep.ml	45	10	10	183	1368	130593
 EC/ccsm2.ml	14	1	0	4	349	16109
 EC/computegroup.ml	2	0	0	0	167	188
-EC/curve25519.ml	5	0	0	0	105	433
+EC/curve25519.ml	16	1	0	4	325	4515
 EC/edmont.ml	16	5	5	246	3844	1541615
 EC/edwards.ml	22	1	1	44	2458	102806
 EC/edwards25519.ml	5	0	0	0	107	449

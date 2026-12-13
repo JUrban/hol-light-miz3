@@ -1,0 +1,20 @@
+{
+  "files": {
+    "EC/curve25519.ml": "8885c3ab00f3da21c3a762112fbf863ac3ef7ca0591152c040207e00dbfec907"
+  },
+  "loads": [
+    "EC/make.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_driver": "EC/make.ml",
+  "original_driver_sha256": "494ac7ca9d447b2ce75a0447fe7246b9948dd4c7c7dfa0438769dbacfde6c3f6",
+  "original_driver_prefix_sha256": "94227104e94dc5c861566837fedcd034bd3d33661448dbc91d300ae11d83e59d",
+  "original_driver_prefix_bytes": 3198,
+  "original_driver_continuation_sha256": "ea73da334945aeed371cfaab8873bc1e71d2be984bc1f8b328d1d998bc3a72ec",
+  "shared_needs_in_order": [
+    "Library/pocklington.ml",
+    "Library/primitive.ml",
+    "Library/grouptheory.ml",
+    "Library/ringtheory.ml"
+  ]
+}

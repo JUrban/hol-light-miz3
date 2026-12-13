@@ -435,17 +435,6 @@ Jordan/make	@binding:Jordan/tactics_ext2.ml:1419:4:unify_exists_example:0	bd8578
 Jordan/make	@binding:Jordan/tactics_ext2.ml:613:4:tagb:0	665134e7a6946a5165c4c3bf2beced20
 Jordan/make	@binding:Jordan/tactics_ext2.ml:887:4:mark_term:0	d51c31b3ec59cd227153e1d12336dfb1
 Multivariate/paracompact	@binding:Multivariate/paracompact.ml:4684:4:MICHAEL_PARACOMPACT:0	e8526b7fccbc10cec501d66ab9622d52
-EC/make	@binding:EC/curve25519.ml:101:4:CURVE25519_GROUP:0	0e3413cf6f469f2e3ee0605b5a177558
-EC/make	@binding:EC/curve25519.ml:118:4:FINITE_GROUP_CARRIER_CURVE25519:0	6a8bd7e3facc01cd9df01041844de92e
-EC/make	@binding:EC/curve25519.ml:129:4:GROUP_ELEMENT_ORDER_CURVE25519_C25519:0	10459349a4b5d82f8c138692e8723f16
-EC/make	@binding:EC/curve25519.ml:142:4:GROUP_ELEMENT_ORDER_CURVE25519_CC25519:0	f54f20cb8ea63574e1b7f2d2e3189887
-EC/make	@binding:EC/curve25519.ml:177:4:SIZE_CURVE25519_GROUP:0	f6a6417efdc4923149ea323c80b69ba8
-EC/make	@binding:EC/curve25519.ml:34:4:P_25519:0	f51f9a0a27984218dc67acdc17b1364a
-EC/make	@binding:EC/curve25519.ml:38:4:N_25519:0	9621c4ddd23546e1ad8c8ecedc0fc2c2
-EC/make	@binding:EC/curve25519.ml:42:4:PRIME_P25519:0	c1c86e1aeb8ee246409ad3ec002c4bfb
-EC/make	@binding:EC/curve25519.ml:55:4:PRIME_N25519:0	8efa0de8494bd1175192f5bec4da7c42
-EC/make	@binding:EC/curve25519.ml:73:4:MONTGOMERY_STRONGLY_NONSINGULAR_CURVE25519:0	29307739f2ec54eda15820411a229c02
-EC/make	@binding:EC/curve25519.ml:86:4:MONTGOMERY_NONSINGULAR_CURVE25519:0	8f5da5beb30126dead5d70119aa83ec1
 EC/make	@binding:EC/edwards25519.ml:109:4:FINITE_GROUP_CARRIER_EDWARDS25519:0	4b3988a8f43d23c4f2001c1eae230ac9
 EC/make	@binding:EC/edwards25519.ml:120:4:GROUP_ELEMENT_ORDER_EDWARDS25519_E25519:0	f924248cc142cee34d300d31781603c2
 EC/make	@binding:EC/edwards25519.ml:133:4:GROUP_ELEMENT_ORDER_EDWARDS25519_EE25519:0	84db691d862cd2bd6c08e1a63893fd8b

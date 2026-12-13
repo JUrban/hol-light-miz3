@@ -31,64 +31,168 @@ let curve25519 = define
 (* Primality of the field characteristic and (sub)group order.               *)
 (* ------------------------------------------------------------------------- *)
 
-let P_25519 = prove
+let P_25519 = Miz3_inline.prove
  (`p_25519 = 2 EXP 255 - 19`,
-  REWRITE_TAC[p_25519] THEN ARITH_TAC);;
+  ("@binding:EC/curve25519.ml:34:4:P_25519:0", {miz|p_25519 = 2 EXP 255 - 19 by then_ (REWRITE_TAC [p_25519]) ARITH_TAC;
+|miz}));;
 
-let N_25519 = prove
+let N_25519 = Miz3_inline.prove
  (`n_25519 = 2 EXP 252 + 27742317777372353535851937790883648493`,
-  REWRITE_TAC[n_25519] THEN ARITH_TAC);;
+  ("@binding:EC/curve25519.ml:38:4:N_25519:0", {miz|n_25519 = 2 EXP 252 + 27742317777372353535851937790883648493 by then_ (REWRITE_TAC [n_25519]) ARITH_TAC;
+|miz}));;
 
-let PRIME_P25519 = prove
+let PRIME_P25519 = Miz3_inline.prove
  (`prime p_25519`,
-  REWRITE_TAC[p_25519] THEN (CONV_TAC o PRIME_RULE)
-   ["2"; "3"; "5"; "7"; "11"; "13"; "17"; "19"; "23"; "29"; "31"; "37"; "41";
-    "43"; "47"; "53"; "59"; "83"; "97"; "103"; "107"; "127"; "131"; "173";
-    "223"; "239"; "353"; "419"; "479"; "487"; "991"; "1723"; "2437"; "3727";
-    "4153"; "9463"; "32573"; "37853"; "57467"; "65147"; "75707"; "132049";
-    "430751"; "569003"; "1923133"; "8574133"; "2773320623"; "72106336199";
-    "1919519569386763"; "31757755568855353";
-    "75445702479781427272750846543864801";
-    "74058212732561358302231226437062788676166966415465897661863160754340907";
-    "57896044618658097711785492504343953926634992332820282019728792003956564819949"]);;
+  ("@binding:EC/curve25519.ml:42:4:PRIME_P25519:0", {miz|prime p_25519 by then_ (REWRITE_TAC [p_25519])
+  ((o) CONV_TAC PRIME_RULE
+     ["2";
+     "3";
+     "5";
+     "7";
+     "11";
+     "13";
+     "17";
+     "19";
+     "23";
+     "29";
+     "31";
+     "37";
+     "41";
+     "43";
+     "47";
+     "53";
+     "59";
+     "83";
+     "97";
+     "103";
+     "107";
+     "127";
+     "131";
+     "173";
+     "223";
+     "239";
+     "353";
+     "419";
+     "479";
+     "487";
+     "991";
+     "1723";
+     "2437";
+     "3727";
+     "4153";
+     "9463";
+     "32573";
+     "37853";
+     "57467";
+     "65147";
+     "75707";
+     "132049";
+     "430751";
+     "569003";
+     "1923133";
+     "8574133";
+     "2773320623";
+     "72106336199";
+     "1919519569386763";
+     "31757755568855353";
+     "75445702479781427272750846543864801";
+     "74058212732561358302231226437062788676166966415465897661863160754340907";
+     "57896044618658097711785492504343953926634992332820282019728792003956564819949"]);
+|miz}));;
 
-let PRIME_N25519 = prove
+let PRIME_N25519 = Miz3_inline.prove
  (`prime n_25519`,
-  REWRITE_TAC[n_25519] THEN (CONV_TAC o PRIME_RULE)
-  ["2"; "3"; "5"; "7"; "11"; "13"; "17"; "19"; "23"; "41"; "43"; "47"; "67";
-   "73"; "79"; "113"; "269"; "307"; "1361"; "1723"; "2551"; "2851"; "2939";
-   "3797"; "5879"; "17231"; "22111"; "30703"; "34123"; "41081"; "82163";
-   "132667"; "137849"; "409477"; "531581"; "1224481"; "14741173"; "58964693";
-   "292386187"; "213441916511"; "1257559732178653"; "4434155615661930479";
-   "3044861653679985063343"; "172054593956031949258510691";
-   "198211423230930754013084525763697";
-   "19757330305831588566944191468367130476339";
-   "276602624281642239937218680557139826668747";
-   "7237005577332262213973186563042994240857116359379907606001950938285454250989"]);;
+  ("@binding:EC/curve25519.ml:55:4:PRIME_N25519:0", {miz|prime n_25519 by then_ (REWRITE_TAC [n_25519])
+  ((o) CONV_TAC PRIME_RULE
+     ["2";
+     "3";
+     "5";
+     "7";
+     "11";
+     "13";
+     "17";
+     "19";
+     "23";
+     "41";
+     "43";
+     "47";
+     "67";
+     "73";
+     "79";
+     "113";
+     "269";
+     "307";
+     "1361";
+     "1723";
+     "2551";
+     "2851";
+     "2939";
+     "3797";
+     "5879";
+     "17231";
+     "22111";
+     "30703";
+     "34123";
+     "41081";
+     "82163";
+     "132667";
+     "137849";
+     "409477";
+     "531581";
+     "1224481";
+     "14741173";
+     "58964693";
+     "292386187";
+     "213441916511";
+     "1257559732178653";
+     "4434155615661930479";
+     "3044861653679985063343";
+     "172054593956031949258510691";
+     "198211423230930754013084525763697";
+     "19757330305831588566944191468367130476339";
+     "276602624281642239937218680557139826668747";
+     "7237005577332262213973186563042994240857116359379907606001950938285454250989"]);
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Strong nonsingularity.                                                    *)
 (* ------------------------------------------------------------------------- *)
 
-let MONTGOMERY_STRONGLY_NONSINGULAR_CURVE25519 = prove
+let MONTGOMERY_STRONGLY_NONSINGULAR_CURVE25519 = Miz3_inline.prove
  (`montgomery_strongly_nonsingular curve25519`,
-  REWRITE_TAC[montgomery_strongly_nonsingular; curve25519] THEN
-  REWRITE_TAC[A_25519; p_25519] THEN
-  CONV_TAC(DEPTH_CONV INTEGER_MOD_RING_RED_CONV) THEN
-  REWRITE_TAC[INTEGER_MOD_RING_ROOT_EXISTS] THEN
-  REWRITE_TAC[INT_OF_NUM_CLAUSES] THEN CONV_TAC NUM_REDUCE_CONV THEN
-  SIMP_TAC[EULER_CRITERION; REWRITE_RULE[p_25519] PRIME_P25519] THEN
-  CONV_TAC(DEPTH_CONV
-   (NUM_SUB_CONV ORELSEC NUM_DIV_CONV ORELSEC DIVIDES_CONV)) THEN
-  REWRITE_TAC[CONG] THEN CONV_TAC(ONCE_DEPTH_CONV EXP_MOD_CONV) THEN
-  CONV_TAC NUM_REDUCE_CONV);;
+  ("@binding:EC/curve25519.ml:73:4:MONTGOMERY_STRONGLY_NONSINGULAR_CURVE25519:0", {miz|montgomery_strongly_nonsingular curve25519 by then_
+  (then_
+     (then_
+        (then_
+           (then_
+              (then_
+                 (then_
+                    (then_
+                       (then_
+                          (then_
+                             (REWRITE_TAC
+                                [montgomery_strongly_nonsingular; curve25519])
+                             (REWRITE_TAC [A_25519; p_25519]))
+                          (CONV_TAC (DEPTH_CONV INTEGER_MOD_RING_RED_CONV)))
+                       (REWRITE_TAC [INTEGER_MOD_RING_ROOT_EXISTS]))
+                    (REWRITE_TAC [INT_OF_NUM_CLAUSES]))
+                 (CONV_TAC NUM_REDUCE_CONV))
+              (SIMP_TAC
+                 [EULER_CRITERION; REWRITE_RULE [p_25519] PRIME_P25519]))
+           (CONV_TAC
+              (DEPTH_CONV
+                 (orelsec_ (orelsec_ NUM_SUB_CONV NUM_DIV_CONV) DIVIDES_CONV))))
+        (REWRITE_TAC [CONG])) (CONV_TAC (ONCE_DEPTH_CONV EXP_MOD_CONV)))
+  (CONV_TAC NUM_REDUCE_CONV);
+|miz}));;
 
-let MONTGOMERY_NONSINGULAR_CURVE25519 = prove
+let MONTGOMERY_NONSINGULAR_CURVE25519 = Miz3_inline.prove
  (`montgomery_nonsingular curve25519`,
-  REWRITE_TAC[montgomery_nonsingular; curve25519; p_25519] THEN
-  REWRITE_TAC[A_25519; p_25519; IN_INTEGER_MOD_RING_CARRIER] THEN
-  CONV_TAC(DEPTH_CONV
-   (INTEGER_MOD_RING_RED_CONV ORELSEC INT_RED_CONV)));;
+  ("@binding:EC/curve25519.ml:86:4:MONTGOMERY_NONSINGULAR_CURVE25519:0", {miz|montgomery_nonsingular curve25519 by then_
+  (then_ (REWRITE_TAC [montgomery_nonsingular; curve25519; p_25519])
+     (REWRITE_TAC [A_25519; p_25519; IN_INTEGER_MOD_RING_CARRIER]))
+  (CONV_TAC (DEPTH_CONV (orelsec_ INTEGER_MOD_RING_RED_CONV INT_RED_CONV)));
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Definition of the curve group and proof of its key properties.            *)
@@ -98,7 +202,7 @@ let curve25519_group = define
  `curve25519_group =
     montgomery_group(integer_mod_ring p_25519,&A_25519,&1)`;;
 
-let CURVE25519_GROUP = prove
+let CURVE25519_GROUP = Miz3_inline.prove
  (`group_carrier curve25519_group =
      montgomery_curve(integer_mod_ring p_25519,&A_25519,&1) /\
    group_id curve25519_group =
@@ -107,99 +211,227 @@ let CURVE25519_GROUP = prove
      montgomery_neg(integer_mod_ring p_25519,&A_25519,&1) /\
    group_mul curve25519_group =
      montgomery_add(integer_mod_ring p_25519,&A_25519,&1)`,
-  REWRITE_TAC[curve25519_group] THEN MATCH_MP_TAC MONTGOMERY_GROUP THEN
-  REWRITE_TAC[FIELD_INTEGER_MOD_RING; INTEGER_MOD_RING_CHAR; PRIME_P25519] THEN
-  REWRITE_TAC[A_25519; B_25519; p_25519; montgomery_nonsingular] THEN
-  SIMP_TAC[INTEGER_MOD_RING_CLAUSES; ARITH; IN_ELIM_THM] THEN
-  CONV_TAC INT_REDUCE_CONV);;
+  ("@binding:EC/curve25519.ml:101:4:CURVE25519_GROUP:0", {miz|group_carrier curve25519_group =
+montgomery_curve (integer_mod_ring p_25519,&A_25519,&1) /\
+group_id curve25519_group = NONE /\
+group_inv curve25519_group =
+montgomery_neg (integer_mod_ring p_25519,&A_25519,&1) /\
+group_mul curve25519_group =
+montgomery_add (integer_mod_ring p_25519,&A_25519,&1) by then_
+  (then_
+     (then_
+        (then_
+           (then_ (REWRITE_TAC [curve25519_group])
+              (MATCH_MP_TAC MONTGOMERY_GROUP))
+           (REWRITE_TAC
+              [FIELD_INTEGER_MOD_RING; INTEGER_MOD_RING_CHAR; PRIME_P25519]))
+        (REWRITE_TAC [A_25519; B_25519; p_25519; montgomery_nonsingular]))
+     (SIMP_TAC [INTEGER_MOD_RING_CLAUSES; ARITH; IN_ELIM_THM]))
+  (CONV_TAC INT_REDUCE_CONV);
+|miz}));;
 
 add_ecgroup [A_25519; B_25519; p_25519] CURVE25519_GROUP;;
 
-let FINITE_GROUP_CARRIER_CURVE25519 = prove
+let FINITE_GROUP_CARRIER_CURVE25519 = Miz3_inline.prove
  (`FINITE(group_carrier curve25519_group)`,
-  REWRITE_TAC[CURVE25519_GROUP] THEN MATCH_MP_TAC FINITE_MONTGOMERY_CURVE THEN
-  REWRITE_TAC[FINITE_INTEGER_MOD_RING;
-              FIELD_INTEGER_MOD_RING; PRIME_P25519] THEN
-  REWRITE_TAC[p_25519] THEN CONV_TAC NUM_REDUCE_CONV);;
+  ("@binding:EC/curve25519.ml:118:4:FINITE_GROUP_CARRIER_CURVE25519:0", {miz|FINITE (group_carrier curve25519_group) by then_
+  (then_
+     (then_
+        (then_ (REWRITE_TAC [CURVE25519_GROUP])
+           (MATCH_MP_TAC FINITE_MONTGOMERY_CURVE))
+        (REWRITE_TAC
+           [FINITE_INTEGER_MOD_RING; FIELD_INTEGER_MOD_RING; PRIME_P25519]))
+     (REWRITE_TAC [p_25519])) (CONV_TAC NUM_REDUCE_CONV);
+|miz}));;
 
 let GENERATOR_IN_GROUP_CARRIER_CURVE25519 = Miz3_inline.prove
  (`C_25519 IN group_carrier curve25519_group`,
   ("@binding:EC/curve25519.ml:125:4:GENERATOR_IN_GROUP_CARRIER_CURVE25519:0", {miz|C_25519 IN group_carrier curve25519_group by (REWRITE_TAC [C_25519] THEN CONV_TAC ECGROUP_CARRIER_CONV);
 |miz}));;
 
-let GROUP_ELEMENT_ORDER_CURVE25519_C25519 = prove
+let GROUP_ELEMENT_ORDER_CURVE25519_C25519 = Miz3_inline.prove
  (`group_element_order curve25519_group C_25519 = n_25519`,
-  SIMP_TAC[GROUP_ELEMENT_ORDER_UNIQUE_PRIME;
-           GENERATOR_IN_GROUP_CARRIER_CURVE25519; PRIME_N25519] THEN
-  REWRITE_TAC[C_25519; el 1 (CONJUNCTS CURVE25519_GROUP);
-              option_DISTINCT] THEN
-  REWRITE_TAC[n_25519] THEN CONV_TAC(LAND_CONV ECGROUP_POW_CONV) THEN
-  REFL_TAC);;
+  ("@binding:EC/curve25519.ml:129:4:GROUP_ELEMENT_ORDER_CURVE25519_C25519:0", {miz|group_element_order curve25519_group C_25519 = n_25519 [1]
+proof
+  (NONE :(int#int)option) = (NONE :(int#int)option) [2] by REFL_TAC;
+  group_pow curve25519_group
+  (SOME
+  ((int_of_num 9),
+   (int_of_num 14781619447589544791020593568409986887264606134616475288964881837755586237401)))
+  7237005577332262213973186563042994240857116359379907606001950938285454250989 =
+  NONE [3]
+    by MIZ3_HOL_BRANCHES [] 1 (CONV_TAC (LAND_CONV ECGROUP_POW_CONV)),2;
+  group_pow curve25519_group
+  (SOME
+  ((int_of_num 9),
+   (int_of_num 14781619447589544791020593568409986887264606134616475288964881837755586237401)))
+  n_25519 =
+  NONE [4] by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [n_25519]),3;
+  ~(C_25519 = group_id curve25519_group) /\
+  group_pow curve25519_group C_25519 n_25519 =
+  group_id curve25519_group [5]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [C_25519; el 1 (CONJUNCTS CURVE25519_GROUP); option_DISTINCT]),4;
+qed by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC
+  [GROUP_ELEMENT_ORDER_UNIQUE_PRIME;
+  GENERATOR_IN_GROUP_CARRIER_CURVE25519;
+  PRIME_N25519]),5;
+|miz}));;
 
 let FULLGENERATOR_IN_GROUP_CARRIER_CURVE25519 = Miz3_inline.prove
  (`CC_25519 IN group_carrier curve25519_group`,
   ("@binding:EC/curve25519.ml:138:4:FULLGENERATOR_IN_GROUP_CARRIER_CURVE25519:0", {miz|CC_25519 IN group_carrier curve25519_group by (REWRITE_TAC [CC_25519] THEN CONV_TAC ECGROUP_CARRIER_CONV);
 |miz}));;
 
-let GROUP_ELEMENT_ORDER_CURVE25519_CC25519 = prove
+let GROUP_ELEMENT_ORDER_CURVE25519_CC25519 = Miz3_inline.prove
  (`group_element_order curve25519_group CC_25519 = 8 * n_25519`,
-  ABBREV_TAC
-   `h = SOME
+  ("@binding:EC/curve25519.ml:142:4:GROUP_ELEMENT_ORDER_CURVE25519_CC25519:0", {miz|group_element_order curve25519_group CC_25519 = 8 * n_25519 by thenl_
+  (then_
+     (then_
+        (then_
+           (then_
+              (then_
+                 (thenl_
+                    (then_
+                       (thenl_
+                          (then_
+                             (ABBREV_TAC
+                                `h = SOME
      (&39382357235489614581723060781553021112529911719440698176882885853963445705823,
       &10506421237558716435988711236408671798265365380393424752549290025458740468278)
-    :(int#int)option` THEN
-  SUBGOAL_THEN
-   `h IN group_carrier curve25519_group /\
+    :(int#int)option`)
+                             (SUBGOAL_THEN
+                                `h IN group_carrier curve25519_group /\
     group_element_order curve25519_group h = 8`
-  STRIP_ASSUME_TAC THENL
-   [EXPAND_TAC "h" THEN
-    MATCH_MP_TAC(TAUT `p /\ (p ==> q) ==> p /\ q`) THEN CONJ_TAC THENL
-     [CONV_TAC ECGROUP_CARRIER_CONV;
-      SIMP_TAC[GROUP_ELEMENT_ORDER_UNIQUE_ALT; ARITH]] THEN
-    DISCH_TAC THEN REWRITE_TAC[CURVE25519_GROUP] THEN CONJ_TAC THENL
-     [CONV_TAC(LAND_CONV ECGROUP_POW_CONV) THEN REFL_TAC; ALL_TAC] THEN
-    REWRITE_TAC[IMP_CONJ_ALT] THEN CONV_TAC EXPAND_CASES_CONV THEN
-    CONV_TAC NUM_REDUCE_CONV THEN REPEAT CONJ_TAC THEN
-    CONV_TAC(RAND_CONV(LAND_CONV ECGROUP_POW_CONV)) THEN
-    REWRITE_TAC[option_DISTINCT];
-    ALL_TAC] THEN
-  SUBGOAL_THEN `CC_25519 = group_mul curve25519_group h C_25519` SUBST1_TAC THENL
-   [EXPAND_TAC "h" THEN REWRITE_TAC[C_25519; CC_25519] THEN
-    CONV_TAC(RAND_CONV ECGROUP_MUL_CONV) THEN REFL_TAC;
-    ALL_TAC] THEN
-  W(MP_TAC o PART_MATCH (lhand o rand) GROUP_ELEMENT_ORDER_MUL_EQ o
-    lhand o snd) THEN
-  ASM_REWRITE_TAC[GROUP_ELEMENT_ORDER_CURVE25519_C25519] THEN
-  DISCH_THEN MATCH_MP_TAC THEN
-  REWRITE_TAC[GENERATOR_IN_GROUP_CARRIER_CURVE25519] THEN CONJ_TAC THENL
-   [EXPAND_TAC "h" THEN REWRITE_TAC[C_25519] THEN
-    CONV_TAC(BINOP_CONV ECGROUP_MUL_CONV) THEN REFL_TAC;
-    REWRITE_TAC[n_25519] THEN CONV_TAC COPRIME_CONV]);;
+                                STRIP_ASSUME_TAC))
+                          [then_
+                             (then_
+                                (then_
+                                   (then_
+                                      (then_
+                                         (then_
+                                            (thenl_
+                                               (then_
+                                                  (then_
+                                                     (then_
+                                                        (thenl_
+                                                           (then_
+                                                              (then_
+                                                                 (EXPAND_TAC
+                                                                    "h")
+                                                                 (MATCH_MP_TAC
+                                                                    (
+                                                                    TAUT
+                                                                    `p /\ (p ==> q) ==> p /\ q`)))
+                                                              CONJ_TAC)
+                                                           [CONV_TAC
+                                                              ECGROUP_CARRIER_CONV;
+                                                           SIMP_TAC
+                                                             [GROUP_ELEMENT_ORDER_UNIQUE_ALT;
+                                                             ARITH]])
+                                                        DISCH_TAC)
+                                                     (REWRITE_TAC
+                                                        [CURVE25519_GROUP]))
+                                                  CONJ_TAC)
+                                               [then_
+                                                  (CONV_TAC
+                                                     (LAND_CONV
+                                                        ECGROUP_POW_CONV))
+                                                  REFL_TAC;
+                                               ALL_TAC])
+                                            (REWRITE_TAC [IMP_CONJ_ALT]))
+                                         (CONV_TAC EXPAND_CASES_CONV))
+                                      (CONV_TAC NUM_REDUCE_CONV))
+                                   (REPEAT CONJ_TAC))
+                                (CONV_TAC
+                                   (RAND_CONV (LAND_CONV ECGROUP_POW_CONV))))
+                             (REWRITE_TAC [option_DISTINCT]);
+                          ALL_TAC])
+                       (SUBGOAL_THEN
+                          `CC_25519 = group_mul curve25519_group h C_25519`
+                          SUBST1_TAC))
+                    [then_
+                       (then_
+                          (then_ (EXPAND_TAC "h")
+                             (REWRITE_TAC [C_25519; CC_25519]))
+                          (CONV_TAC (RAND_CONV ECGROUP_MUL_CONV))) REFL_TAC;
+                    ALL_TAC])
+                 (W
+                    ((o)
+                       ((o)
+                          ((o) MP_TAC
+                             (PART_MATCH ((o) lhand rand)
+                                GROUP_ELEMENT_ORDER_MUL_EQ)) lhand) snd)))
+              (ASM_REWRITE_TAC [GROUP_ELEMENT_ORDER_CURVE25519_C25519]))
+           (DISCH_THEN MATCH_MP_TAC))
+        (REWRITE_TAC [GENERATOR_IN_GROUP_CARRIER_CURVE25519])) CONJ_TAC)
+  [then_
+     (then_ (then_ (EXPAND_TAC "h") (REWRITE_TAC [C_25519]))
+        (CONV_TAC (BINOP_CONV ECGROUP_MUL_CONV))) REFL_TAC;
+  then_ (REWRITE_TAC [n_25519]) (CONV_TAC COPRIME_CONV)];
+|miz}));;
 
-let SIZE_CURVE25519_GROUP = prove
+let SIZE_CURVE25519_GROUP = Miz3_inline.prove
  (`group_carrier curve25519_group HAS_SIZE (8 * n_25519)`,
-  REWRITE_TAC[HAS_SIZE; FINITE_GROUP_CARRIER_CURVE25519] THEN
-  MP_TAC(ISPECL [`curve25519_group`; `CC_25519`]
-    GROUP_ELEMENT_ORDER_DIVIDES_GROUP_ORDER) THEN
-  REWRITE_TAC[FINITE_GROUP_CARRIER_CURVE25519;
-              FULLGENERATOR_IN_GROUP_CARRIER_CURVE25519] THEN
-  REWRITE_TAC[divides; LEFT_IMP_EXISTS_THM;
-               GROUP_ELEMENT_ORDER_CURVE25519_CC25519] THEN
-  X_GEN_TAC `d:num` THEN REPEAT_TCL DISJ_CASES_THEN ASSUME_TAC
-   (ARITH_RULE `d = 0 \/ d = 1 \/ 2 <= d`) THEN
-  ASM_SIMP_TAC[CARD_EQ_0; FINITE_GROUP_CARRIER_CURVE25519;
-               MULT_CLAUSES; GROUP_CARRIER_NONEMPTY] THEN
-  MATCH_MP_TAC(ARITH_RULE
-   `s < 16 * n /\ 2 * n <= d * n ==> s = (8 * n) * d ==> x = 8 * n`) THEN
-  REWRITE_TAC[LE_MULT_RCANCEL; n_25519; ARITH_EQ] THEN
-  ASM_REWRITE_TAC[GSYM n_25519; CURVE25519_GROUP] THEN
-  W(MP_TAC o PART_MATCH (lhand o rand) CARD_BOUND_MONTGOMERY_CURVE o
-    lhand o snd) THEN
-  REWRITE_TAC[FIELD_INTEGER_MOD_RING; PRIME_P25519] THEN
-  SIMP_TAC[FINITE_INTEGER_MOD_RING; CARD_INTEGER_MOD_RING;
-           IN_INTEGER_MOD_RING_CARRIER; n_25519; p_25519;
-           INTEGER_MOD_RING; A_25519; INT_OF_NUM_CLAUSES; ARITH_EQ] THEN
-  ARITH_TAC);;
+  ("@binding:EC/curve25519.ml:177:4:SIZE_CURVE25519_GROUP:0", {miz|group_carrier curve25519_group HAS_SIZE 8 * n_25519 by then_
+  (then_
+     (then_
+        (then_
+           (then_
+              (then_
+                 (then_
+                    (then_
+                       (then_
+                          (then_
+                             (then_
+                                (then_
+                                   (then_
+                                      (REWRITE_TAC
+                                         [HAS_SIZE;
+                                         FINITE_GROUP_CARRIER_CURVE25519])
+                                      (MP_TAC
+                                         (ISPECL
+                                            [`curve25519_group`;
+                                            `CC_25519`]
+                                            GROUP_ELEMENT_ORDER_DIVIDES_GROUP_ORDER)))
+                                   (REWRITE_TAC
+                                      [FINITE_GROUP_CARRIER_CURVE25519;
+                                      FULLGENERATOR_IN_GROUP_CARRIER_CURVE25519]))
+                                (REWRITE_TAC
+                                   [divides;
+                                   LEFT_IMP_EXISTS_THM;
+                                   GROUP_ELEMENT_ORDER_CURVE25519_CC25519]))
+                             (X_GEN_TAC `d:num`))
+                          (REPEAT_TCL DISJ_CASES_THEN ASSUME_TAC
+                             (ARITH_RULE
+                                `d = 0 \/ d = 1 \/ 2 <= d`)))
+                       (ASM_SIMP_TAC
+                          [CARD_EQ_0;
+                          FINITE_GROUP_CARRIER_CURVE25519;
+                          MULT_CLAUSES;
+                          GROUP_CARRIER_NONEMPTY]))
+                    (MATCH_MP_TAC
+                       (ARITH_RULE
+                          `s < 16 * n /\ 2 * n <= d * n ==> s = (8 * n) * d ==> x = 8 * n`)))
+                 (REWRITE_TAC [LE_MULT_RCANCEL; n_25519; ARITH_EQ]))
+              (ASM_REWRITE_TAC [GSYM n_25519; CURVE25519_GROUP]))
+           (W
+              ((o)
+                 ((o)
+                    ((o) MP_TAC
+                       (PART_MATCH ((o) lhand rand)
+                          CARD_BOUND_MONTGOMERY_CURVE)) lhand) snd)))
+        (REWRITE_TAC [FIELD_INTEGER_MOD_RING; PRIME_P25519]))
+     (SIMP_TAC
+        [FINITE_INTEGER_MOD_RING;
+        CARD_INTEGER_MOD_RING;
+        IN_INTEGER_MOD_RING_CARRIER;
+        n_25519;
+        p_25519;
+        INTEGER_MOD_RING;
+        A_25519;
+        INT_OF_NUM_CLAUSES;
+        ARITH_EQ])) ARITH_TAC;
+|miz}));;
 
 let GENERATED_CURVE25519_GROUP = Miz3_inline.prove
  (`subgroup_generated curve25519_group {CC_25519} = curve25519_group`,

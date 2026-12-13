@@ -64,8 +64,7 @@ EC/ccsm2.ml	extension-ec-concrete-original-driver-steps-600-checked-10	EC/make.m
 EC/ccsm2.ml	extension-ec-concrete-original-driver-steps-600-checked-11	EC/make.ml	0d652edfbd80c6f14ffeeedb64e23375d6d831e9d87b04f64daf1525b40b688f	completed
 EC/ccsm2.ml	extension-ec-concrete-original-driver-steps-600-checked-6	EC/make.ml	0d652edfbd80c6f14ffeeedb64e23375d6d831e9d87b04f64daf1525b40b688f	file returned before driver completion
 EC/computegroup.ml	extension-ec-computegroup-recovered-local-spans-inline	EC/computegroup.ml	15d7df52a269a077ac715d42fb027e25d40710046a6c114712245d908bd9c795	completed
-EC/curve25519.ml	extension-ec-concrete-original-driver-steps-600-checked-10	EC/make.ml	637c08700b04d6209a947167366054b7644c418340d9adc09ac4cc41fabe0744	file returned before driver completion
-EC/curve25519.ml	extension-ec-concrete-original-driver-steps-600-checked-11	EC/make.ml	637c08700b04d6209a947167366054b7644c418340d9adc09ac4cc41fabe0744	completed
+EC/curve25519.ml	extension-ec-25519-original-ordered-driver-from-saved-prefix-inline	EC/make.ml	8885c3ab00f3da21c3a762112fbf863ac3ef7ca0591152c040207e00dbfec907	completed
 EC/edmont.ml	extension-ec-structural-original-prefix-inline	EC/make.ml	0ab7d83e119e151af43afe2920c7024ea3decf5c316a8de090b09bbcc3832c83	file returned before driver completion
 EC/edwards.ml	extension-ec-edwards-compact-archived-proof-inline-no-forced-gc	EC/edwards.ml	14441342f3d747fc696adb80fe4fb03ede9b09735c8b05ea5648ebaf34d842da	completed
 EC/edwards25519.ml	extension-ec-concrete-original-driver-steps-600-checked-10	EC/make.ml	86e44a1a50ad13ae6b81651b24bdf4dbb4e703091ce637a2d5703e0d10c70087	file returned before driver completion

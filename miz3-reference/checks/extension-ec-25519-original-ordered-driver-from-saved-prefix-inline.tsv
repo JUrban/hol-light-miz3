@@ -1,0 +1,16 @@
+@binding:EC/curve25519.ml:34:4:P_25519:0	checked
+@binding:EC/curve25519.ml:38:4:N_25519:0	checked
+@binding:EC/curve25519.ml:42:4:PRIME_P25519:0	checked
+@binding:EC/curve25519.ml:55:4:PRIME_N25519:0	checked
+@binding:EC/curve25519.ml:73:4:MONTGOMERY_STRONGLY_NONSINGULAR_CURVE25519:0	checked
+@binding:EC/curve25519.ml:86:4:MONTGOMERY_NONSINGULAR_CURVE25519:0	checked
+@binding:EC/curve25519.ml:101:4:CURVE25519_GROUP:0	checked
+@binding:EC/curve25519.ml:118:4:FINITE_GROUP_CARRIER_CURVE25519:0	checked
+@binding:EC/curve25519.ml:125:4:GENERATOR_IN_GROUP_CARRIER_CURVE25519:0	checked
+@binding:EC/curve25519.ml:129:4:GROUP_ELEMENT_ORDER_CURVE25519_C25519:0	checked
+@binding:EC/curve25519.ml:138:4:FULLGENERATOR_IN_GROUP_CARRIER_CURVE25519:0	checked
+@binding:EC/curve25519.ml:142:4:GROUP_ELEMENT_ORDER_CURVE25519_CC25519:0	checked
+@binding:EC/curve25519.ml:177:4:SIZE_CURVE25519_GROUP:0	checked
+@binding:EC/curve25519.ml:202:4:GENERATED_CURVE25519_GROUP:0	checked
+@binding:EC/curve25519.ml:210:4:CYCLIC_CURVE25519_GROUP:0	checked
+@binding:EC/curve25519.ml:214:4:ABELIAN_CURVE25519_GROUP:0	checked

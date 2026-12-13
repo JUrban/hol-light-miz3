@@ -122,7 +122,7 @@ Divstep/idivstep.ml	45	0	0	0	0	0	45	0
 Divstep/make.ml	0	0	0	0	0	0	0	0
 EC/ccsm2.ml	14	0	14	0	0	0	0	0
 EC/computegroup.ml	2	0	2	0	0	0	0	0
-EC/curve25519.ml	5	0	5	0	0	0	0	0
+EC/curve25519.ml	16	11	5	0	0	0	0	0
 EC/edmont.ml	16	0	16	0	0	0	0	0
 EC/edwards.ml	22	2	20	0	0	0	0	0
 EC/edwards25519.ml	5	0	5	0	0	0	0	0

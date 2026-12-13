@@ -1061,6 +1061,7 @@ dn	103
 resolve	103
 has_integral	102
 stirling	102
+NONE	101
 lin_approx	101
 locally_compact_space	101
 seg	101
@@ -1071,7 +1072,6 @@ isum	100
 jordan'segment	100
 ring_span	100
 C3	99
-NONE	99
 preimage	99
 z2	99
 a'''	98
