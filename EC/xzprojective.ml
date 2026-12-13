@@ -464,7 +464,7 @@ proof
 qed by REWRITE_TAC [FIELD_CHAR_NOT2], sufficient;
 |miz}));;
 
-let MONTGOMERY_XZDIFFADD = prove
+let MONTGOMERY_XZDIFFADD = Miz3_inline.prove
  (`!f (a:A) b p q pm qm pn qn.
         field f /\ ~(ring_char f = 2) /\ ~(ring_char f = 3) /\
         a IN ring_carrier f /\ b IN ring_carrier f /\
@@ -479,20 +479,21 @@ let MONTGOMERY_XZDIFFADD = prove
         montgomery_add (f,a,b) pm (montgomery_neg (f,a,b) pn) = p
         ==> montgomery_xz f (montgomery_add(f,a,b) pm pn)
                             (montgomery_xzdiffadd(f,a,b) q qm qn)`,
-  REWRITE_TAC[FIELD_CHAR_NOT23] THEN REPEAT GEN_TAC THEN ASM_CASES_TAC
-   `p = montgomery_add (f,a:A,b) pm (montgomery_neg (f,a,b) pn)` THEN
-  ASM_REWRITE_TAC[] THEN POP_ASSUM(K ALL_TAC) THEN
-  W(fun (asl,w) -> MAP_EVERY (fun t -> SPEC_TAC(t,t)) (frees w)) THEN
-  REWRITE_TAC[FORALL_OPTION_THM; FORALL_PAIR_THM] THEN
-  REWRITE_TAC[montgomery_curve; montgomery_add; montgomery_xz; montgomery_neg;
-    LET_DEF; LET_END_DEF; montgomery_xzdiffadd; montgomery_nonsingular] THEN
-  REPEAT(GEN_TAC ORELSE CONJ_TAC) THEN
-  REWRITE_TAC[COND_SWAP; option_DISTINCT; option_INJ; PAIR_EQ] THEN
-  REPEAT(COND_CASES_TAC THEN
-   ASM_REWRITE_TAC[option_DISTINCT; option_INJ; PAIR_EQ; montgomery_add;
-                   LET_DEF; LET_END_DEF; montgomery_xz]) THEN
-  REPEAT STRIP_TAC THEN TRY RING_CARRIER_TAC THEN
-  FIELD_TAC THEN NOT_RING_CHAR_DIVIDES_TAC);;
+  ("@binding:EC/xzprojective.ml:65:4:MONTGOMERY_XZDIFFADD:0", {miz|!f (a:A) b p q pm qm pn qn.
+        field f /\ ~(ring_char f = 2) /\ ~(ring_char f = 3) /\
+        a IN ring_carrier f /\ b IN ring_carrier f /\
+        montgomery_nonsingular(f,a,b) /\
+        montgomery_curve(f,a,b) p /\
+        montgomery_curve(f,a,b) pm /\
+        montgomery_curve(f,a,b) pn /\
+        montgomery_xz f p q /\
+        montgomery_xz f pm qm /\
+        montgomery_xz f pn qn /\
+        ~(FST q = ring_0 f) /\ ~(SND q = ring_0 f) /\
+        montgomery_add (f,a,b) pm (montgomery_neg (f,a,b) pn) = p
+        ==> montgomery_xz f (montgomery_add(f,a,b) pm pn)
+                            (montgomery_xzdiffadd(f,a,b) q qm qn) by exec_tactic "REWRITE_TAC[FIELD_CHAR_NOT23] THEN REPEAT GEN_TAC THEN ASM_CASES_TAC\n   `p = montgomery_add (f,a:A,b) pm (montgomery_neg (f,a,b) pn)` THEN\n  ASM_REWRITE_TAC[] THEN POP_ASSUM(K ALL_TAC) THEN\n  W(fun (asl,w) -> MAP_EVERY (fun t -> SPEC_TAC(t,t)) (frees w)) THEN\n  REWRITE_TAC[FORALL_OPTION_THM; FORALL_PAIR_THM] THEN\n  REWRITE_TAC[montgomery_curve; montgomery_add; montgomery_xz; montgomery_neg;\n    LET_DEF; LET_END_DEF; montgomery_xzdiffadd; montgomery_nonsingular] THEN\n  REPEAT(GEN_TAC ORELSE CONJ_TAC) THEN\n  REWRITE_TAC[COND_SWAP; option_DISTINCT; option_INJ; PAIR_EQ] THEN\n  REPEAT(COND_CASES_TAC THEN\n   ASM_REWRITE_TAC[option_DISTINCT; option_INJ; PAIR_EQ; montgomery_add;\n                   LET_DEF; LET_END_DEF; montgomery_xz]) THEN\n  REPEAT STRIP_TAC THEN TRY RING_CARRIER_TAC THEN\n  FIELD_TAC THEN NOT_RING_CHAR_DIVIDES_TAC";
+|miz}));;
 
 let MONTGOMERY_XZDOUBLE_GROUP = Miz3_inline.prove
  (`!f (a:A) b p n q.

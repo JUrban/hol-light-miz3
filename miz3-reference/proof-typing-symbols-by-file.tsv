@@ -4788,6 +4788,7 @@ EC/x25519.ml	IN	1
 EC/x25519.ml	num_coprime	1
 EC/x25519.ml	sqintmod_field	1
 EC/xzprojective.ml	f	276
+EC/xzprojective.ml	a	1
 Examples/apery.ml	BIT1	194
 Examples/apery.ml	NUMERAL	143
 Examples/apery.ml	_0	143

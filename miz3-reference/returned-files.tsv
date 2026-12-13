@@ -107,7 +107,7 @@ EC/wei25519.ml	extension-ec-concrete-original-driver-steps-600-checked-11	EC/mak
 EC/weierstrass.ml	extension-ec-weierstrass-associativity-current-exporter-inline	EC/weierstrass.ml	23195288c1e316bcd4a93b1c42dc6f684580c22ff7e423312ab816ec227033f0	completed
 EC/x25519.ml	extension-ec-concrete-original-driver-steps-600-checked-10	EC/make.ml	cdccc7a690e4f241de665f3da690ace094355f9010495e4a79275e39ac950f8d	file returned before driver completion
 EC/x25519.ml	extension-ec-concrete-original-driver-steps-600-checked-11	EC/make.ml	cdccc7a690e4f241de665f3da690ace094355f9010495e4a79275e39ac950f8d	completed
-EC/xzprojective.ml	extension-ec-structural-original-prefix-inline	EC/make.ml	ac2939ffe700eaf185f508f29c34d10084e290cfd83bc06ed2aa92bccce62c4a	file returned before driver completion
+EC/xzprojective.ml	extension-ec-xzprojective-direct-original-tactic-inline	EC/xzprojective.ml	2eee1ffaf101c3c369fe590ea1ad28247980eb9bd54174f1832a5bbf51e6e77f	completed
 Examples/apery.ml	extension-apery-native-whole-inline	Examples/apery.ml	67b938fd5218e8a1ab917851afb80f91a3aef7a6265741dff541230abb5b3c1e	completed
 Examples/bitblast.ml	n6b2d7ca0ec89e3-e62fb606c0cbd9	Examples/bitblast.ml	788c6060409b673a0595e17cf32115dc9f773537be277c4341d36d307383eb98	completed
 Examples/borsuk.ml	extension-examples-borsuk-direct-original-tactic-inline	Examples/borsuk.ml	5c2eb146f4d0f8cbc4b0385288c93615949aa5404838ce9da249a24aecb41319	completed

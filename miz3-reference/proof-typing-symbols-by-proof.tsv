@@ -24284,6 +24284,7 @@ EC/xzprojective.ml	@binding:EC/xzprojective.ml:153:4:MONTGOMERY_XMAP_EQ_0:0	f	31
 EC/xzprojective.ml	@binding:EC/xzprojective.ml:174:4:MONTGOMERY_XMAP_EQ_0_POW:0	f	1
 EC/xzprojective.ml	@binding:EC/xzprojective.ml:203:4:MONTGOMERY_ADD_YRECOVERY:0	f	87
 EC/xzprojective.ml	@binding:EC/xzprojective.ml:46:4:MONTGOMERY_XZDOUBLE:0	f	135
+EC/xzprojective.ml	@binding:EC/xzprojective.ml:65:4:MONTGOMERY_XZDIFFADD:0	a	1
 EC/xzprojective.ml	@binding:EC/xzprojective.ml:95:4:MONTGOMERY_XZDOUBLE_GROUP:0	f	1
 Examples/apery.ml	@binding:Examples/apery.ml:2392:4:APPROXIMATION_BOUND:0	BIT1	64
 Examples/apery.ml	@binding:Examples/apery.ml:2392:4:APPROXIMATION_BOUND:0	NUMERAL	48

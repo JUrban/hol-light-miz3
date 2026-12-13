@@ -126,7 +126,7 @@ EC/secp256k1.ml	17	2	1	15	382	14685
 EC/wei25519.ml	14	1	0	4	417	19349
 EC/weierstrass.ml	14	6	6	395	6776	511195
 EC/x25519.ml	27	6	5	228	1978	416700
-EC/xzprojective.ml	8	1	1	10	3914	22229
+EC/xzprojective.ml	9	1	1	10	3914	22229
 Examples/apery.ml	104	12	10	261	1473	64160
 Examples/bdd_examples.ml	3	0	0	0	743	749
 Examples/bitblast.ml	58	0	0	0	699	1935

@@ -18236,6 +18236,7 @@ EC/x25519.ml	@binding:EC/x25519.ml:49:4:MONTGOMERY_NONSINGULAR_CURVE25519X:0	1	1
 EC/x25519.ml	@binding:EC/x25519.ml:628:4:RFCX25519_BASE_NONZERO:0	1	1
 EC/xzprojective.ml	@binding:EC/xzprojective.ml:110:4:MONTGOMERY_XZDIFFADD_GROUP:0	1	1
 EC/xzprojective.ml	@binding:EC/xzprojective.ml:174:4:MONTGOMERY_XMAP_EQ_0_POW:0	1	1
+EC/xzprojective.ml	@binding:EC/xzprojective.ml:65:4:MONTGOMERY_XZDIFFADD:0	1	1
 EC/xzprojective.ml	@binding:EC/xzprojective.ml:95:4:MONTGOMERY_XZDOUBLE_GROUP:0	1	1
 Examples/brunn_minkowski.ml	@binding:Examples/brunn_minkowski.ml:1054:4:BRUNN_MINKOWSKI_CONVEX:0	1	1
 Examples/brunn_minkowski.ml	@binding:Examples/brunn_minkowski.ml:11:4:BRUNN_MINKOWSKI_INTERVAL:0	1	1

@@ -144,7 +144,7 @@ Multivariate/tarski	selected bindings checked	Multivariate/tarski.ml	runs/tarski
 100/cayley_hamilton	selected bindings checked	100/cayley_hamilton.ml	runs/geometry-complexes/2840a4279e5d100a9ad9/
 Multivariate/cvectors	selected bindings checked	Multivariate/cvectors.ml	runs/cvectors-early-prefix/e3d261d95808d4052503/|runs/cvectors-remaining-prefix/1c58a3fae162c977331e/|runs/cvectors-retries/04e2994f470517cf1f1e/|runs/geometry-complexes/198347ab4d43fd56bf07/
 100/polyhedron	selected bindings checked	100/polyhedron.ml	runs/geometry-polytope/469ffc473820c1cc626e/
-100/platonic	checked	100/platonic.ml	runs/100-platonic-original-prerequisites-cramer-original-prefix/45da06f921534b40eaa2/|runs/100-platonic-original-prerequisites-retained-tactics-current-runtime/c0d93e6a7e5a76d2a28a/|runs/platonic-compact-cramer-complete/checked-original-tactic/|runs/platonic-original-eager-local-proofs/cd9e807a8d1316593ce5/|runs/polyhedral-original-context/e7bcc933454599032d48/|runs/100-platonic-direct-original-tactic-complete/73996ef06c37e5e87a6949f4da7e3a2e/
+100/platonic	checked	100/platonic.ml	runs/100-platonic-direct-original-tactic-complete/73996ef06c37e5e87a6949f4da7e3a2e/|runs/100-platonic-original-prerequisites-cramer-original-prefix/45da06f921534b40eaa2/|runs/100-platonic-original-prerequisites-retained-tactics-current-runtime/c0d93e6a7e5a76d2a28a/|runs/platonic-compact-cramer-complete/checked-original-tactic/|runs/platonic-original-eager-local-proofs/cd9e807a8d1316593ce5/|runs/polyhedral-original-context/e7bcc933454599032d48/
 Quaternions/make	selected bindings checked	Quaternions/make.ml	runs/quaternions/1281530de4b439e6b1bf/
 Geometric_Algebra/make	selected bindings partial	Geometric_Algebra/make.ml	runs/geometric-algebra-driver/3bc1b698e28c417bd0d0/
 100/cubedissection	selected bindings partial	100/cubedissection.ml	runs/100-cubedissection-original-prerequisites-coherent-runtime/37e6af77707ea87b505e/|runs/cubedissection-checker-first-integration-valley-face/selected-original-proofs/|runs/cubedissection-checker-first-integration/selected-original-proofs/
@@ -516,7 +516,7 @@ source/Multivariate/metric.ml	selected bindings checked	Multivariate/metric.ml	r
 source/EC/weierstrass.ml	selected bindings checked	EC/weierstrass.ml	runs/ec-weierstrass-associativity-current-exporter/1b3e75a40739e64014b3/
 source/EC/montgomery.ml	checked	EC/montgomery.ml	runs/ec-montgomery-original-exact-tactic-argument/27662888827a68297e3c/|runs/montgomery-original-tactic-with-saved-local-proof/16e07223aa24d4d8116f6589a0cb3608/
 source/EC/edwards.ml	selected bindings checked	EC/edwards.ml	runs/ec-edwards-compact-archived-proof/independently-checked-archived-reprints/|runs/ec-edwards-original-exact-tactic-argument/3bb993f5c3f6bc25b679/
-source/EC/xzprojective.ml	source load observed; binding coverage pending	EC/xzprojective.ml	
+source/EC/xzprojective.ml	checked	EC/xzprojective.ml	runs/ec-xzprojective-direct-original-tactic/19cafc8c8bdfdc65c31fd1599fb5c3e6/
 source/EC/projective.ml	loaded as dependency	EC/projective.ml	
 source/EC/formulary_xzprojective.ml	loaded as dependency	EC/formulary_xzprojective.ml	
 source/EC/jacobian.ml	selected bindings checked	EC/jacobian.ml	runs/ec-jacobian-addition-current-exporter/2ec400141a556f021473/
@@ -563,7 +563,7 @@ source/Formal_ineqs/trig/matan.hl	selected bindings checked	Formal_ineqs/trig/ma
 source/Probability/measure.ml	selected bindings checked	Probability/measure.ml	runs/probability-measure-original-context/10545d5d9902ff01c5ed/|runs/probability-measure-original-context/87374acd61e9579c7b01/
 source/Probability/random_variables.ml	loaded as dependency	Probability/random_variables.ml	
 source/Probability/independence.ml	loaded as dependency	Probability/independence.ml	
-source/Multivariate/moretop.ml	checked	Multivariate/moretop.ml	runs/moretop-from-realanalysis-image/7d9d881784ae87996895/|runs/moretop-original-exact-retained-call-offsets/b11bcbbc9902fa9d06e9/|runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/|runs/moretop-affine-extension-direct-original-tactic-complete/302c45af11784b8a8a993feb48f06ebe/
+source/Multivariate/moretop.ml	checked	Multivariate/moretop.ml	runs/moretop-affine-extension-direct-original-tactic-complete/302c45af11784b8a8a993feb48f06ebe/|runs/moretop-from-realanalysis-image/7d9d881784ae87996895/|runs/moretop-original-exact-retained-call-offsets/b11bcbbc9902fa9d06e9/|runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/
 source/Formal_ineqs/trig/atn_eval.hl	source load observed; binding coverage pending	Formal_ineqs/trig/atn_eval.hl	
 source/Formal_ineqs/trig/test.hl	upstream source error reproduced	Formal_ineqs/trig/test.hl	runs/bootstrap-tactics-and-float-generator-evidence/formal-trig-missing-float-atn/|runs/formal-exp-log-retry/71f1d437f904727ae6c5/
 source/Formal_ineqs/trig/exp_eval.hl	selected bindings checked	Formal_ineqs/trig/exp_eval.hl	runs/trig-exp-log/b2de741d49db5bb1b2c1/

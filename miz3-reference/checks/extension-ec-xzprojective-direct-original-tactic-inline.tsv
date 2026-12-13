@@ -1,0 +1,9 @@
+@binding:EC/xzprojective.ml:19:4:MONTGOMERY_XZ_IN_CARRIER:0	checked
+@binding:EC/xzprojective.ml:46:4:MONTGOMERY_XZDOUBLE:0	checked
+@binding:EC/xzprojective.ml:65:4:MONTGOMERY_XZDIFFADD:0	checked
+@binding:EC/xzprojective.ml:95:4:MONTGOMERY_XZDOUBLE_GROUP:0	checked
+@binding:EC/xzprojective.ml:110:4:MONTGOMERY_XZDIFFADD_GROUP:0	checked
+@binding:EC/xzprojective.ml:145:4:MONTGOMERY_XZ_XMAP:0	checked
+@binding:EC/xzprojective.ml:153:4:MONTGOMERY_XMAP_EQ_0:0	checked
+@binding:EC/xzprojective.ml:174:4:MONTGOMERY_XMAP_EQ_0_POW:0	checked
+@binding:EC/xzprojective.ml:203:4:MONTGOMERY_ADD_YRECOVERY:0	checked

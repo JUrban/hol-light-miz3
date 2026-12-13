@@ -1,0 +1,21 @@
+{
+  "files": {
+    "EC/xzprojective.ml": "2eee1ffaf101c3c369fe590ea1ad28247980eb9bd54174f1832a5bbf51e6e77f"
+  },
+  "loads": [
+    "EC/xzprojective.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_source_sha256": "cd22224268448abb7f932a8e3bf4a9c85d350f19300b5c3ab415c462122ffe95",
+  "shared_needs_in_order": [
+    "Library/pocklington.ml",
+    "Library/primitive.ml",
+    "Library/grouptheory.ml",
+    "Library/ringtheory.ml"
+  ],
+  "original_prefix_sha256": "f361575c702b70e45cedef15d1c7b6a8069e9e7eca1dc7e4bd341d61f4a1389b",
+  "original_driver": "EC/make.ml",
+  "original_driver_sha256": "494ac7ca9d447b2ce75a0447fe7246b9948dd4c7c7dfa0438769dbacfde6c3f6",
+  "original_driver_prefix_sha256": "f361575c702b70e45cedef15d1c7b6a8069e9e7eca1dc7e4bd341d61f4a1389b",
+  "original_driver_prefix_bytes": 1247
+}

@@ -283,7 +283,7 @@ Logic/lpo.ml	45	292	21
 Model/modelset.ml	64	292	31
 Library/isum.ml	96	283	12
 nums.ml	12	283	23
-EC/xzprojective.ml	8	276	1
+EC/xzprojective.ml	9	277	2
 RichterHilbertAxiomGeometry/UniversalPropCartProd.ml	15	271	26
 EC/secp256k1.ml	17	252	25
 Logic/resolution.ml	38	250	26
