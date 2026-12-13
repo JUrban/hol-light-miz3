@@ -176,7 +176,15 @@ The Bertrand run independently checked 86 of 87 selected automatic re-exports, w
 
 Ten high-annotation Topology proofs were re-exported automatically, reducing their explicit annotations from 9,802 to 160. The complete original article matched all 2,450 sequents. The original elliptic curve contexts matched all 14 Edwards25519 and 17 Montgomery sequents. The three archived Hashek proofs independently matched the original bootstrap theorem values. [Replay evidence](evidence/combined-verified-native-source-replays.json)
 
+The complete rewritten `Rqe/examples.ml` invocation reached a 14,400-second load budget. Its last returned theorem was the quintic example at original line 461. The next original example, the sextic at line 485, has the same source bytes in the rewritten file and independently reached a 180-second budget from the saved original Rqe driver. The converted theorem has an original source-window receipt. [File evidence ledger](https://github.com/JUrban/hol-light-miz3/releases/download/miz3-migration-47940/hol-light-miz3-file-evidence-47940.jsonl.gz)
+
 ## Readability and the reported examples
+
+Five proofs in `IEEE/float_thms.hl` went from 47,775 explicit symbol type annotations to zero. The reprints passed independent checking, and the original IEEE driver returned with all 78 rewritten sequents matching. [IEEE native replay](evidence/ieee-float_thms-ranked-typing-original-driver.json)
+
+
+Three Integration proofs kept their declarative blocks and reduced explicit annotations from 31,587 to 232. The original Integration file matched all 892 rewritten sequents. The IEEE fixed-point article matched all 84 rewritten sequents and includes 79 shorter automatic proof texts. [Integration and IEEE original replays](evidence/integration-measure-ieee-and-projective-replays.json)
+
 
 Six automatic Metric proof reprints reduced explicit type annotations from 56,829 to 399. All six passed independent checking. The complete original loader matched 2,464 rewritten sequents. [Replay evidence](evidence/metric-ranked-archived-compaction.json)
 
