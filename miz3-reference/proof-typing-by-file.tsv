@@ -22,7 +22,6 @@ Multivariate/determinants.ml	321	42552	165
 Library/primitive.ml	57	40733	114
 Autoformalization/fifteen_theorem.ml	963	36869	65
 Geometric_Algebra/geometricalgebra.ml	227	34456	126
-100/bertrand.ml	87	32697	68
 100/polyhedron.ml	53	31024	139
 Multivariate/cauchy.ml	480	26317	151
 IEEE/fixed_thms.hl	84	23956	95
@@ -178,6 +177,7 @@ Formal_ineqs/trig/exp_log.hl	16	1484	45
 Examples/cong.ml	20	1470	24
 Multivariate/gamma.ml	100	1435	92
 int.ml	501	1421	45
+100/bertrand.ml	87	1419	25
 Examples/vitali.ml	1	1404	36
 Multivariate/polytope.ml	352	1384	43
 calc_num.ml	28	1297	20

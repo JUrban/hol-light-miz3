@@ -1,0 +1,18 @@
+{
+  "files": {
+    "100/bertrand.ml": "e0e0e075c2a2514d86e95c7f774ccdfe42b5636956842c3240f302a1cfbd44f9"
+  },
+  "loads": [
+    "100/bertrand.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Library/prime.ml",
+    "Library/pocklington.ml",
+    "Library/analysis.ml",
+    "Library/transc.ml",
+    "Library/calc_real.ml",
+    "Library/floor.ml"
+  ],
+  "original_source_sha256": "05ab9af1a8ab4419d80548ef12488321823fb063e140633d7f45c2a681a894f0"
+}

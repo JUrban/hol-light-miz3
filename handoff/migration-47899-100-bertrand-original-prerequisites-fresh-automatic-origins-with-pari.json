@@ -1,0 +1,47 @@
+{
+  "tag": "miz3-migration-47899-100-bertrand-original-prerequisites-fresh-automatic-origins-with-pari",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_files": 677,
+  "source_positions": 47899,
+  "files_with_proofs": 463,
+  "complete_file_receipts": 459,
+  "positions_with_original_inventory": 47655,
+  "original_call_digests": 41537,
+  "positions_with_source_window_checks": 199,
+  "proof_provenance": {
+    "proofs": 47899,
+    "exporter_recorded": 10191,
+    "archived_automatic": 31479,
+    "hand_edited": 13,
+    "upstream_miz3": 210,
+    "changed_after_export": 0,
+    "unknown": 6006,
+    "repaired_source_context": 408
+  },
+  "importer_runtime_commit": "09e30544a022fda2b20121d6690fabc60be2894c",
+  "ocaml": "4.14.1",
+  "camlp5": "8.02.01",
+  "zarith": "1.14",
+  "native_import_regression": "passed",
+  "updated_sources": {
+    "100/bertrand.ml": 87
+  },
+  "assets": {
+    "hol-light-miz3-source-release.zip": {
+      "bytes": 76152467,
+      "sha256": "cd354a478b0c10472cda802c63468b8ed2e8777365fa467992232f375428d549"
+    },
+    "hol-light-miz3-checked-corpus.zip": {
+      "bytes": 266647510,
+      "sha256": "d5eabc8d01059757657ac16e14acd1d0b62fd09ec70ddb76b33fa0d502753b4b"
+    },
+    "hol-light-miz3-original-file-coverage-47899.csv": {
+      "bytes": 79436,
+      "sha256": "89522208d0061fe65a63905dd4436a9fd6d576d6a1a900780fb2783fb71fb007"
+    },
+    "hol-light-miz3-file-evidence-47899.jsonl.gz": {
+      "bytes": 3263652,
+      "sha256": "c5f7fcebfa351c55451985eb143f87d8005695aae4c4c97f8fff47bbf14ea593"
+    }
+  }
+}
