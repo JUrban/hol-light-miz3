@@ -1,0 +1,423 @@
+{
+  "archive": [
+    "functionspaces-inner-space-wrapper-original-driver/archives/3eb1527e567248003693.zip",
+    "functionspaces-recovered-wrapper-original-driver/archives/35e3ca39eacb59868c12.zip"
+  ],
+  "checkpoint": "native-208.zip",
+  "importer_commit": "8c5959f575b5eed90554f116206617083097d445",
+  "independently_checked": 98,
+  "original_context": {
+    "files": {
+      "Functionspaces/cfunspace.ml": "1371ef1331a95632b7d32f73e6c4e978619bedeab00f7dcf1eef7b9648ac7e9d"
+    },
+    "loads": [
+      "Functionspaces/make.ml"
+    ],
+    "original_driver": "Functionspaces/make.ml",
+    "original_driver_prefix_sha256": "ce31aa41d8020e98e823b9d19d777699789f966ae2b0bfb058e48e2a43ad2bba",
+    "original_source_sha256": "c70702e6e7bb5f6e7363207418ef6c6622243a59dcfdf662824349fe72bb7bc3",
+    "shared_needs_in_order": [
+      "Multivariate/realanalysis.ml",
+      "Library/q.ml",
+      "Functionspaces/utils.ml"
+    ],
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+  },
+  "release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47802",
+  "selected": {
+    "@binding:Functionspaces/cfunspace.ml:1018:4:LINCOP_SMUL_CLAUSES:0": {
+      "original_sequent_sha256": "395a2161dfc9d3268dd31547e006ca31daf76efb6caf89d35c96040d32291014",
+      "proof_sha256": "ae84aa6ce72bed2fe6f7a17a60605b82d2c5514d379c6a238ae56de967d52b5b"
+    },
+    "@binding:Functionspaces/cfunspace.ml:1035:4:LINCOP_MUL_DISTRIB_CLAUSES:0": {
+      "original_sequent_sha256": "7ef78137aa3078d7a40f1f77c7d62665e79e44c4629f2e02722337c8506597a7",
+      "proof_sha256": "3516917fe3f9aeff9317b2502c3d7d8a0ef1dac537b218ba6ca641c4240e19c5"
+    },
+    "@binding:Functionspaces/cfunspace.ml:1078:4:ARITH_LINCOP_CLAUSES:0": {
+      "original_sequent_sha256": "dc4e918bbcdb6e33f61115dcac86b70a2a26f83271f2ef6c3561685a3aaf772e",
+      "proof_sha256": "2e6847eb9948a79c8d6e8c4da895b31f5a8e56e04262d592f3de997abc2ff1f4"
+    },
+    "@binding:Functionspaces/cfunspace.ml:112:4:fun_map_defs:0": {
+      "original_sequent_sha256": "78436b97e291642108d32ed260dff08fc524cc65e5d6e1edad2711cc0ae7d1a6",
+      "proof_sha256": "859b5d745d4b70b7e8837a944f753104f2356dee9fac804842d891ae989535e7"
+    },
+    "@binding:Functionspaces/cfunspace.ml:114:4:FUN_MAP_THMS:0": {
+      "original_sequent_sha256": "20d2bd85fa57b8b81693b6db2626a6897c74c4a6bcc68e3a73743d9a83a0051d",
+      "proof_sha256": "81989cc936dc0b9e44fdb4b25711880c2d2db95603f92cf0bf90bdc1a522cd6e"
+    },
+    "@binding:Functionspaces/cfunspace.ml:1319:4:IS_CLOSED_INPROD_SCALAR:0": {
+      "original_sequent_sha256": "9ce5015dcde65d0605b765afd19ca661b91d166461b9495f6ab6480a163c35a2",
+      "proof_sha256": "112c8f58821eb75f748b48d873c7526d151dd1c42a40cfbab0eb955cf112f554"
+    },
+    "@binding:Functionspaces/cfunspace.ml:1347:4:HERM_LINCOP:0": {
+      "original_sequent_sha256": "1af363d49fee9868af6f590320e5a3f94978dafacf03e0b33d1baad4b20d603c",
+      "proof_sha256": "889ed3f22e5e7948582647380147c700a1b5f8811359677561113fc1abc40497"
+    },
+    "@binding:Functionspaces/cfunspace.ml:1352:4:HERM_LINCOP_L:0": {
+      "original_sequent_sha256": "c82ea72395970ecc98bb781b6858fe40e793c1fdf7e0f7a1eabf3364f6e653c4",
+      "proof_sha256": "cb422c3a8e892ba93745a7dd77901152a87d24a79640db73b5e7722a45cb4668"
+    },
+    "@binding:Functionspaces/cfunspace.ml:1356:4:HERM_LINCOP_R:0": {
+      "original_sequent_sha256": "4983d5c5f7131c31c21a85007941194b2aac72e282e29e224537799cbbfecbe2",
+      "proof_sha256": "58bdb52714c3b197ba8ce43b1d29c56c11d9eb239bfec11af5ff3d9d78597365"
+    },
+    "@binding:Functionspaces/cfunspace.ml:1360:4:HERM_IS_CLOSED_BY_L:0": {
+      "original_sequent_sha256": "f9e39d90a9f3635447447e7f9a775ad0e0818836e44e6dcab14631e9f804e28b",
+      "proof_sha256": "1c9fedf622ebcdae4f96ad29bb0a9ce15e2341eef734a6e80adfec7709ff6e76"
+    },
+    "@binding:Functionspaces/cfunspace.ml:1364:4:HERM_IS_CLOSED_BY_R:0": {
+      "original_sequent_sha256": "1660d0017f4e2f7de13261dac8167937d34c5cb4f04ec8334ce0aee198e1cb46",
+      "proof_sha256": "b881be221d62dee04187aea093709d8d18a5547ce7d891a0d60402281baac005"
+    },
+    "@binding:Functionspaces/cfunspace.ml:1369:4:HERM_ITSELF:0": {
+      "original_sequent_sha256": "f7a187b1838cee37e9d60fbd9a0abae325f734b8144937fb0ddee5c0ee303f23",
+      "proof_sha256": "fa261f393c2c62bd4a8a90e2dc231cbab0b7b83b696146e6ab6e3493c9136174"
+    },
+    "@binding:Functionspaces/cfunspace.ml:1374:4:ADD_HERM:0": {
+      "original_sequent_sha256": "be8f99c8c06de6815f675d0845061ea05c653c63c5a1ce22ad8d21a063594a66",
+      "proof_sha256": "24b0adb4685e5aaf8a5812724eb38d8108055db77c8cb968f357c7bd06310e15"
+    },
+    "@binding:Functionspaces/cfunspace.ml:1383:4:SUB_HERM:0": {
+      "original_sequent_sha256": "3b8495cdfc1bc7b2a5895f2cd9a4415693c19977cd5f83d15dd4a6940444fe5f",
+      "proof_sha256": "bb82ba0be1b0f4181172f6f3bc7539e264c50c6b2fbf727f5382055413222e03"
+    },
+    "@binding:Functionspaces/cfunspace.ml:1392:4:MUL_HERM:0": {
+      "original_sequent_sha256": "814b55a7f26b8485a4b114bd45075e7e8788817930d95589b81e48c0cc59d916",
+      "proof_sha256": "c2f3d9706ecbbd8c4aef4c0a274d1e0f7e146bbaa87ee95fa5fcaadb22ad1281"
+    },
+    "@binding:Functionspaces/cfunspace.ml:1400:4:SMUL_HERM:0": {
+      "original_sequent_sha256": "c48954a77e342c5805164fbbcbf5054ce6422ba5f4ea55f5af862a0df6b1f075",
+      "proof_sha256": "c5952f9a0d9591ac376d4c975a04a980ad90374c4f3aaf1f2ac57578091eab99"
+    },
+    "@binding:Functionspaces/cfunspace.ml:1410:4:HERMITAIN_INPROD:0": {
+      "original_sequent_sha256": "d3a18e442a49a033f6e0d97107b44710788f2c0c4773b6cf78ef20a2f003ae2a",
+      "proof_sha256": "9835328a3bccbf2401929b1ccc03425d40f907cc242a8c0dee01ff25242ae62f"
+    },
+    "@binding:Functionspaces/cfunspace.ml:1423:4:ARITH_HERM_CLAUSES:0": {
+      "original_sequent_sha256": "59c17e3300036b65603207e20c0529af29176d89b512229a4b1ecce1f6a79ef9",
+      "proof_sha256": "f8203f1be5cca29859fdea59127cfdfb3d9418e729635d587268a2b403596f4e"
+    },
+    "@binding:Functionspaces/cfunspace.ml:143:4:cfun_defs:0": {
+      "original_sequent_sha256": "bdc76cc80de7d0a56070b48f6873ea34c8532ebe32f39fff53dd366265cfbce0",
+      "proof_sha256": "2c56adccdaba10aa10f21dea778bfc2cfe10d1482881bf2ff06839248d8d6444"
+    },
+    "@binding:Functionspaces/cfunspace.ml:1446:4:HERM_PROP_ADVANCED:0": {
+      "original_sequent_sha256": "f716c0192e640a9ec2d93dc1ba35d58e7dfaa8f6b8d8c5941e8676efc466fa94",
+      "proof_sha256": "6ff2ba5eef96a7996d9b53c1049e395b99507ca06474385da651df291f4494de"
+    },
+    "@binding:Functionspaces/cfunspace.ml:1465:4:SELF_ADJ_IS_LINCOP:0": {
+      "original_sequent_sha256": "bbac72f0b14a5699b2dbfd54edf234017e9c93eb7fc467f03966a0bc0590747c",
+      "proof_sha256": "e5358bf9ddc084c44ec014d1d39df444a4cee6d578d20dc1d5cc672218a98882"
+    },
+    "@binding:Functionspaces/cfunspace.ml:1469:4:SELF_ADJ_IS_CLOSED_BY:0": {
+      "original_sequent_sha256": "5059f6cdea94a5c816d9d6464dac3731e05c316024af1ef66bb02eb03cc22da0",
+      "proof_sha256": "6fd867529245a6d7c86adca9ca9ca58841d43b0e2c300f7c5d9de995edafb2a8"
+    },
+    "@binding:Functionspaces/cfunspace.ml:1473:4:SELF_ADJ_INPROD:0": {
+      "original_sequent_sha256": "38f8232bea8a81e7c54de96f8ad11dc2a9e3a5d04e4c70ae2aa3a7c87b87f84c",
+      "proof_sha256": "9b7ae82434aa5974352764b646ef61881a27c12d65178d23340bd47f9e52c971"
+    },
+    "@binding:Functionspaces/cfunspace.ml:1479:4:ADD_SELF_ADJ:0": {
+      "original_sequent_sha256": "d424cceb7b7265a56ce1d5633dadfcb7e6dbefb32b2e4fa2599ba6077d7c5b0a",
+      "proof_sha256": "2444cdf3584b6017e40f83b054398d584803e85fc577ce88d67ba4b7bc4b41b6"
+    },
+    "@binding:Functionspaces/cfunspace.ml:1484:4:SUB_SELF_ADJ:0": {
+      "original_sequent_sha256": "521f12701492715f79a9f66aaaef96def5d1658d04c20f2d72880904e85da10c",
+      "proof_sha256": "efbc5368df57a97863a12acdd767935aa0cce0dd99d62fcaebaa8745ae1b2db0"
+    },
+    "@binding:Functionspaces/cfunspace.ml:1489:4:SMUL_SELF_ADJ:0": {
+      "original_sequent_sha256": "1a49b5628f7fca02a4583963b789f31d1de6a345c6d0f7817b965cd88a89082f",
+      "proof_sha256": "11ab43f676fc93ae4ac9a0e0c63b10ea33af8772e36d6e758cfe811113ecfd81"
+    },
+    "@binding:Functionspaces/cfunspace.ml:1493:4:MUL_SELF_ADJ:0": {
+      "original_sequent_sha256": "3054a004603d7afda24549b9d58deca3d34d4611647ee62fba08513633e5dd75",
+      "proof_sha256": "84f9b5b2c53f0c507f4a19570526ee935471e9bf5ffec9c975bd4fabc2fe5c66"
+    },
+    "@binding:Functionspaces/cfunspace.ml:1540:4:ANTI_COMMUTATOR_SELF_ADJ:0": {
+      "original_sequent_sha256": "ad5e4bf0c5ae3abcfc141b1538f35d955a6dd8bc73bbba7a5f76fc454f8dd80d",
+      "proof_sha256": "cc7448b86972ee428f2a3f5ecbc739c7f399d67000b51e1e89cc3d88b5d93e2a"
+    },
+    "@binding:Functionspaces/cfunspace.ml:1559:4:SCALAR_II_HERM:0": {
+      "original_sequent_sha256": "be987c186cc0bc6a87de5d5a5087ff965f43aba126f98339a453971658158aa8",
+      "proof_sha256": "fdb64637f220b20d725b7385f57c1f7af90e5742a1910d196de76ed287d0a5f2"
+    },
+    "@binding:Functionspaces/cfunspace.ml:1569:4:COMMUTATOR_ANTI_HERM:0": {
+      "original_sequent_sha256": "b28e0cf4a4f70c550e528262274249b701c281a3809a10e5c4c35e0077a4ed03",
+      "proof_sha256": "9cfc4c93ec290fafe5f7d0a1cf29be5799020c7d5c61ebc54f75a4eca81a5c90"
+    },
+    "@binding:Functionspaces/cfunspace.ml:1578:4:II_COMMUTATOR_HERM:0": {
+      "original_sequent_sha256": "eda9c59f0695e5c7f1393643574ff257f96044ba0250d937e4daf34033555ded",
+      "proof_sha256": "2da9c0dbd1f05cfcb4e522aed292b3e6781e1c45981dd24287eb00a052842582"
+    },
+    "@binding:Functionspaces/cfunspace.ml:1593:4:EXPEC_HERM_REAL:0": {
+      "original_sequent_sha256": "e50e33c56951d3353e0cd26c712e377b1a4d8050fb44be8a27defa71208d126c",
+      "proof_sha256": "63a745b68993f128776a269bdd0f74634f229344128dfc1970e3eee8b05a2298"
+    },
+    "@binding:Functionspaces/cfunspace.ml:161:4:CFUN_TO_COMPLEX:0": {
+      "original_sequent_sha256": "59629e67616a2f5547eeb1de3c3fa9f699c665662c7b5274a977c23d1d142f27",
+      "proof_sha256": "3ec430a4418d4b50448bbce6570c9d53527e0a33c95ee3afa170c956f5dbc971"
+    },
+    "@binding:Functionspaces/cfunspace.ml:1843:4:HERM_ITSELF_UNBOUNDED:0": {
+      "original_sequent_sha256": "5495f7a6c007bbdc3d1e8d87ad1388c4a2cc0354ffcdd3845846407c9648d889",
+      "proof_sha256": "03f4dd66fa7e025f033234f8b990c2472875f83b7c4469b1a570bf5f441582b2"
+    },
+    "@binding:Functionspaces/cfunspace.ml:1850:4:HERMITAIN_INPROD_UNBOUNDED:0": {
+      "original_sequent_sha256": "34ef25cd024b4216f5896afa3d77beb822d2e56cd2839e9051767ebffa3a8a80",
+      "proof_sha256": "511581f9c578a3e80ebfcfb7a59f191d5d6df709d0050ad3e9eedbd3c64ad2f9"
+    },
+    "@binding:Functionspaces/cfunspace.ml:2097:4:INPROD_SUB_SELF:0": {
+      "original_sequent_sha256": "bb0dde9a5752c265191ecb38ef57fa08a48c9291128968d2ebe132277b745b04",
+      "proof_sha256": "c024650ce25907170b06267506a9b19b512af6bf772405e07655359aeebf80ad"
+    },
+    "@binding:Functionspaces/cfunspace.ml:2106:4:INPROD_ADD_SELF:0": {
+      "original_sequent_sha256": "0de8ef30918cf9eaed72f23426f490c3e7611b2b9061c079b0d37b07d4baab31",
+      "proof_sha256": "287e6becbefb91a6357df1690ab25094b482c2fb9469eda798a8b32b811269e7"
+    },
+    "@binding:Functionspaces/cfunspace.ml:2116:4:INPROD_TRIANGLE_INEQ:0": {
+      "original_sequent_sha256": "69144c6661a6ecc29c2ef87ebd20c804cfb94cd85fe68edc2ec3913b4c39cb1e",
+      "proof_sha256": "88f29caa50d2d071db2892fbca9d8a77cc34ea121c6c57399f9d6f73ee91a7b2"
+    },
+    "@binding:Functionspaces/cfunspace.ml:2130:4:INPROD_TRIANGLE_INEQ2:0": {
+      "original_sequent_sha256": "0e9667bee9cbbe8fe6760a7e02fc5107206b54711b1279a46983830c0d3a0188",
+      "proof_sha256": "b9aeb45c0a9d26c5991a8437e511dcb53d0c0471f72fbdf317aa74a7e2ca5df5"
+    },
+    "@binding:Functionspaces/cfunspace.ml:2140:4:CFUN_NORM_SUB:0": {
+      "original_sequent_sha256": "5be30c482ce1515d679b54c3f7ca52cc2ae9d8f02049adf434695332e856d601",
+      "proof_sha256": "013e07bb2c24fe2dcdde1e59179711359aa8b8bd7f8325970da9d048c31442c5"
+    },
+    "@binding:Functionspaces/cfunspace.ml:2149:4:CFUN_NORM_SUB_INEQ:0": {
+      "original_sequent_sha256": "40798b2ddaf5d84be030b4b8e64289ad30699e6efa3af213e08fe0af909b3885",
+      "proof_sha256": "c077633901a07628887fe6b8bb93fb5f5382f0206766255c8ac6aea8aca45ee4"
+    },
+    "@binding:Functionspaces/cfunspace.ml:215:4:CFUN_ZERO_CLAUSES:0": {
+      "original_sequent_sha256": "d3eeac40b0d22bd0b0717432fafdc6b65051a25d494533f394515ade0e9c6063",
+      "proof_sha256": "a70cd6a7b2447cc7c0956957b432cf50f060a45f3310db3457d716634a1309ae"
+    },
+    "@binding:Functionspaces/cfunspace.ml:2162:4:CFUN_DIST_TRIANGLE_ADD:0": {
+      "original_sequent_sha256": "07ab139f87bcffc26356103ae4a9ce2d947bc96a050018760f031dd299cecc9a",
+      "proof_sha256": "96d6ed9dcb5e333709d2bbb225b3b362b9dddbd33b0adc7a3d553df426106940"
+    },
+    "@binding:Functionspaces/cfunspace.ml:2170:4:CFUN_DIST_REFL:0": {
+      "original_sequent_sha256": "6ae65554397f37b2a3e2b4c67748a5598af8a11341d4d2ff62cf1dc3954afc40",
+      "proof_sha256": "fd81ce157785a0a979fc213fcf55daabf8a54da25512bd259985fcc726e8e82a"
+    },
+    "@binding:Functionspaces/cfunspace.ml:2174:4:CFUN_NORM_0:0": {
+      "original_sequent_sha256": "e4fea31caac7b397d62be902e2fc04cef80e060561fd52b146a05cd2a9c3fd37",
+      "proof_sha256": "6e368f0da511b353665d707b7ce7c5b34d2c1a4860f8034f82e802fa929bf122"
+    },
+    "@binding:Functionspaces/cfunspace.ml:2178:4:CFUN_NORM_EQ_0:0": {
+      "original_sequent_sha256": "81cf722549c414e1033e02a58db0fa7c59ab54882efbf368b0b905299081e179",
+      "proof_sha256": "b8d8c99f960b1ccaaa6128919e3f7754558ae4749d50daddd9fd4fb072f03c01"
+    },
+    "@binding:Functionspaces/cfunspace.ml:2183:4:CFUN_NORM_POS_LE:0": {
+      "original_sequent_sha256": "2ff86d2e74618838db661253e8dc40582162ec596e2b8b4b40adaedc332c4940",
+      "proof_sha256": "ba5a092c7715677a55006d58cc76053412140b14d0ce5ee368b82e952f02d8b2"
+    },
+    "@binding:Functionspaces/cfunspace.ml:2187:4:CFUN_NORM_POW2:0": {
+      "original_sequent_sha256": "981d7a3f4ad65d53c267dd263a5bcbddee17dbb5174533bd6ed3aefdab3ecc5a",
+      "proof_sha256": "583324f44b3d6a5b2cc0dc47b148efecbdd1a1ec4cb1dcbcc17d3990b9848d07"
+    },
+    "@binding:Functionspaces/cfunspace.ml:2191:4:CFUN_NORM_INPROD_0:0": {
+      "original_sequent_sha256": "90f475f7b0dc9a28b8965b365abc59f585ec1ce43f912ece3904cf51bc85cab0",
+      "proof_sha256": "2f3005840c17057588cc4186b4ac1e34f8efc8c8dc79e56c4106b489ac912b91"
+    },
+    "@binding:Functionspaces/cfunspace.ml:2196:4:CFUN_NORM_NZ:0": {
+      "original_sequent_sha256": "a89e390018b697d2a8a40052bc7d0c93a1fed5b72510024ff033c5011746de33",
+      "proof_sha256": "7ad4ba43058b31ab4e1583f4e28665193e065c7ed048ffe5074fa771d56abc57"
+    },
+    "@binding:Functionspaces/cfunspace.ml:2202:4:CFUN_NORM_SMUL:0": {
+      "original_sequent_sha256": "67988984de42ff754eda0a197b1d70fd15e230bdab7add6f1fad75f2a2eafb33",
+      "proof_sha256": "e170ccc9180b979e4ec8144bce0e496bc5fab96489b41b5d35171d06d7dd7bd7"
+    },
+    "@binding:Functionspaces/cfunspace.ml:2211:4:CFUN_DIST_NZ:0": {
+      "original_sequent_sha256": "35165a45729e9b11df97e7ae112f9ce3ffe754dc75eedb272855845325e73415",
+      "proof_sha256": "64dcc998f9bad646a2900b80954a24168d8b74e4ac83fa70de76c218969e1bbf"
+    },
+    "@binding:Functionspaces/cfunspace.ml:418:4:INNER_SPACE_IS_SUBSPACE:0": {
+      "original_sequent_sha256": "839d501c643a96f4791a3cdd3df73afdaec458573beccddbe63f912ac44c358f",
+      "proof_sha256": "4f9dbc3f4536759386eb073a22a4eb93d27490e770ba539ccef8f1ae5ef64bf9"
+    },
+    "@binding:Functionspaces/cfunspace.ml:422:6:INNER_SPACE_ZERO:0": {
+      "original_sequent_sha256": "deb1f15d9e0ae0293266532c93b31eb9ac881d68ea351eb012893cd63b581821",
+      "proof_sha256": "09307e1c9111cddd0da6e84a88e9510e2ca2b6722f3ff77b5dd0868ed86a12c1"
+    },
+    "@binding:Functionspaces/cfunspace.ml:426:4:INNER_SPACE_SMUL:0": {
+      "original_sequent_sha256": "35fa2a785d436690ba503b970812e5fd81c96224452b779b7266b25faab3fe7a",
+      "proof_sha256": "09dc8b55e2b94c7ed7d03a2024ca1d865268b242fc866cbdc124f24b0e945930"
+    },
+    "@binding:Functionspaces/cfunspace.ml:430:4:INNER_SPACE_ADD:0": {
+      "original_sequent_sha256": "4fd846a42559da40a4cbb76b037e23a405f2e74fbfed7f213b995d44c8049c1a",
+      "proof_sha256": "b1238e4228c0ee9f6a228a1d57ad728bdd60e72489935be1197faf676d817c22"
+    },
+    "@binding:Functionspaces/cfunspace.ml:434:4:INNER_SPACE_NEG:0": {
+      "original_sequent_sha256": "018e74ca02d33e83e9ed752d1642299f04dce4e1e3c0508510a6995dff3dd3ad",
+      "proof_sha256": "0023550109836dd79b0ce019b7b00d9a59acf5a40ddce62ec1e9bd6652f687df"
+    },
+    "@binding:Functionspaces/cfunspace.ml:438:4:INNER_SPACE_SUB:0": {
+      "original_sequent_sha256": "ada4e42c580da480d09ac8e4d4783ffe280fdffe3778df103c3874999d5765b2",
+      "proof_sha256": "7edbd14d577b73aa7b3e82b3a5a6a5cf3ca59df8334fe3385d7757d9a6b4b399"
+    },
+    "@binding:Functionspaces/cfunspace.ml:442:4:INPROD_CNJ:0": {
+      "original_sequent_sha256": "802505afc38165795d2a05ed8de3f46ab42d62bda8a986ad46b8d943776b7ac9",
+      "proof_sha256": "b8e219eb904c404ed0e0bd9c17d524c692f768bc125a5653580ea89365ce1d5d"
+    },
+    "@binding:Functionspaces/cfunspace.ml:446:4:INPROD_SELF_REAL:0": {
+      "original_sequent_sha256": "279b96b8f288d2d67aa06149e4b0dfb6e4d4fe98f258aa50ac94fc337a5aef73",
+      "proof_sha256": "f7d8a56e055eec02136f5fc2ca665182d12fca13590199b5fcb1d490139ee5b8"
+    },
+    "@binding:Functionspaces/cfunspace.ml:450:4:INPROD_SELF_POS:0": {
+      "original_sequent_sha256": "095892292a8d596f8dbb7a083bfdfd97711892bef9b4f288d52159728b718df5",
+      "proof_sha256": "4f18d704d7822d886a2f42150a0c915e08d7e2ea059443ba6561c6bd0831b1ea"
+    },
+    "@binding:Functionspaces/cfunspace.ml:454:4:INPROD_RSMUL:0": {
+      "original_sequent_sha256": "b7913cfc86d8b456af95c7484797b1ce3bf3a34923d5fb8c23b15a849f10ff19",
+      "proof_sha256": "9b6c1ce98fb5c6d0cf7622995c3a6e6da64a5a533b0adc81965afa6a2495a2f7"
+    },
+    "@binding:Functionspaces/cfunspace.ml:458:4:INPROD_ADD_RDIST:0": {
+      "original_sequent_sha256": "9064bd01132818a696af5546ad7463c01817db2aa1445611c2056f8850f53fe3",
+      "proof_sha256": "84b72a06bdcc0f687bb7e96676819c86dd47030bf073f7991e8c6a7b2e1edd6c"
+    },
+    "@binding:Functionspaces/cfunspace.ml:463:4:INPROD_ZERO_EQ:0": {
+      "original_sequent_sha256": "54669c950bfb1cd57054e084ba46dc1dae2479ae052189a59615e19964f9154a",
+      "proof_sha256": "9a75d5c43d2c2e185a4d9eb1a59d7b324b10a9c1c4b631c34d7618b524e594c9"
+    },
+    "@binding:Functionspaces/cfunspace.ml:467:4:INPROD_LZERO_EQ:0": {
+      "original_sequent_sha256": "d4f859087d0ae44398597e8a9dd675abc63420392ec485663c19c0255fe9bc04",
+      "proof_sha256": "1bd4c4e48145db9710f64e9b681ece2d69c2a28e633464061e3693ed0f9aee57"
+    },
+    "@binding:Functionspaces/cfunspace.ml:471:4:INPROD_NORM:0": {
+      "original_sequent_sha256": "2d4d0593dc88730809b20204ea4a9c2c9596b9247a5479ebb700218b646bd3a1",
+      "proof_sha256": "319ba77459c307afbf7aba5acfa4c85223300c98ddcc8d697d0fbf65600e023d"
+    },
+    "@binding:Functionspaces/cfunspace.ml:480:4:INPROD_LSMUL:0": {
+      "original_sequent_sha256": "220f18d786fcc4750561d39524067add7e184aa886125faea94890515f2b3f4b",
+      "proof_sha256": "14d21865cb763159d9f4e538ebc17a67e3989bf70c42bd21c4a5bd52056f73f1"
+    },
+    "@binding:Functionspaces/cfunspace.ml:484:4:INPROD_LNEG:0": {
+      "original_sequent_sha256": "2a29c567c642dd6817cc1e6f20728a88a9e3a6d597d86c0766cb9c5766ca38d8",
+      "proof_sha256": "6f91b28df5ed604f0e889a9a6678edb07b6ac355f9f9d783a8d6cc1b08c1f2b3"
+    },
+    "@binding:Functionspaces/cfunspace.ml:489:4:INPROD_SUB_RDIST:0": {
+      "original_sequent_sha256": "f355937d21626112fdb81098c61bfd8c34c04177075425433a84dd7c64c4121a",
+      "proof_sha256": "100ea97e17967390688a95c85bf7f7a6a6cf29615b4900156f8ed7c5e7fc551e"
+    },
+    "@binding:Functionspaces/cfunspace.ml:495:4:INPROD_RNEG:0": {
+      "original_sequent_sha256": "54a93d9b594170f5f70a1fa981c5de89f515a68fda0ba98e00d045b9b6c8a91e",
+      "proof_sha256": "ef5f51e86d31b9eb0395e23f66ff9d09ac28440bda551fecb3c37f6148bdeb87"
+    },
+    "@binding:Functionspaces/cfunspace.ml:499:4:INPROD_ADD_LDIST:0": {
+      "original_sequent_sha256": "5f5117f070b21f74173ba8e709d1c87043199a37fd39843b8bcff6f75fad5bdd",
+      "proof_sha256": "955dc0988c727efcd285e2d5eb619e41c93a60a624f4fabe91788ff177bfb029"
+    },
+    "@binding:Functionspaces/cfunspace.ml:505:4:INPROD_SUB_LDIST:0": {
+      "original_sequent_sha256": "acc930293a1217295327a832766034fea8713f8e6212bb538fc37f77303b5e1a",
+      "proof_sha256": "98af267fbc2821fb14d72f4f146eb8c716e8f64c97f9e927fd3eb643f1276a0e"
+    },
+    "@binding:Functionspaces/cfunspace.ml:511:4:INPROD_RZERO:0": {
+      "original_sequent_sha256": "57e63f81b520a1a92f3feaa95344501d92e070c56de090336ff38fbd040c8c41",
+      "proof_sha256": "fe798e8cb8bb1945880871d85339e1d5ee79365a8029eb5ad9055c2d07fceffa"
+    },
+    "@binding:Functionspaces/cfunspace.ml:515:4:INPROD_LZERO:0": {
+      "original_sequent_sha256": "d5f83e91a89201d9edee33245ba60e79c307312f6f8a560ed0ebd01387c0f132",
+      "proof_sha256": "3c5c96de86966fddcbdda67fb2154402741f8501d281b70d9f3351bb0e882563"
+    },
+    "@binding:Functionspaces/cfunspace.ml:519:4:INPROD_ZERO:0": {
+      "original_sequent_sha256": "92146a148fbeb62b4376095c11ac3fc39bb4832261df3e290caf6835c4cdb81a",
+      "proof_sha256": "301c125757397d92195ab85513913d8d38201cfc623f4a3cfc607f87fa9584fa"
+    },
+    "@binding:Functionspaces/cfunspace.ml:523:4:INPROD_SELF_CNJ:0": {
+      "original_sequent_sha256": "513d1119e4ae8ebd49bc6ede5a8b6b61c335f800b01d13172dbbb3316d953c2e",
+      "proof_sha256": "7d7223fae07898453ca1158ab841b6f6e854a21e285feb993c389aecbed38d00"
+    },
+    "@binding:Functionspaces/cfunspace.ml:527:4:INPROD_ADD_CNJ:0": {
+      "original_sequent_sha256": "d7af648bc3c55137a355f12fd49dca202479f76b733b450928e8295e1c5b4c23",
+      "proof_sha256": "a98e98c1bceb832283ff67e92d24066c688109fa98fcf67d5177d58560ef3d83"
+    },
+    "@binding:Functionspaces/cfunspace.ml:532:4:INPROD_SELF_NORM:0": {
+      "original_sequent_sha256": "ae04d5eb3bbefece33e124d83af2d2dc92f83fdf6050e92398ebff1ff1f7d5d8",
+      "proof_sha256": "27c437f60d28a5b857d3ce821b2f0caab14f105a0dfbb09b5eeaad5ea288dc60"
+    },
+    "@binding:Functionspaces/cfunspace.ml:536:4:INPROD_SELF_RE:0": {
+      "original_sequent_sha256": "709012689f702db69b8be0d3b1f7db7e9b11af2a9835bd4a649e0b1380cbefda",
+      "proof_sha256": "6af57e35a35190998746b2f5e8a014a905ffb0c52ac10cb46be7313a42d5d19f"
+    },
+    "@binding:Functionspaces/cfunspace.ml:542:4:INPROD_NEG:0": {
+      "original_sequent_sha256": "1176e80f1b01d2e96e7490c1513ff4f6d313611bca22456ca36f975f7aa76736",
+      "proof_sha256": "f69886090ad3bb50315c703464a7fff87056e34a3c90a4bd299bd45978498217"
+    },
+    "@binding:Functionspaces/cfunspace.ml:553:4:INPROD_NOT_ZERO:0": {
+      "original_sequent_sha256": "5c7bc653da19d5644133c531e22e40e0f01a26bdd2264e288d1c5cedc54dc488",
+      "proof_sha256": "81c498ca497a4144484fb7d4830739690ee5c52e373a665feb66a09daf120471"
+    },
+    "@binding:Functionspaces/cfunspace.ml:561:4:INPROD_ZERO_EQUV:0": {
+      "original_sequent_sha256": "9f5ce27cb60caf8f5da441eadab898bc9ef33d51a01dbc9dca40e7672614fd3b",
+      "proof_sha256": "0dc4ac79ef162af5b29db7955a2f75323427a11a7279d3f2f086745b6d07fe64"
+    },
+    "@binding:Functionspaces/cfunspace.ml:595:4:INPROD_INJ_ALT:0": {
+      "original_sequent_sha256": "0e6e2cba96f651d0ca5fe174456fb899e4b2d3948c917c510d8dd5569b98d5f5",
+      "proof_sha256": "8e24d6d3518f55cfa7ce0430a8e8fcb473eb8158d84952325691f82299d6839a"
+    },
+    "@binding:Functionspaces/cfunspace.ml:608:4:INPROD_EQUV_TRANSTIVE:0": {
+      "original_sequent_sha256": "74a78e6c1ff945f48de88404549e19db30c9fec8c55cc68ab0b1a29133ce1397",
+      "proof_sha256": "a5af223543af599bdec25f9a99825b62c37c0a6e64f1163e8c73f773797f579d"
+    },
+    "@binding:Functionspaces/cfunspace.ml:623:4:ARE_ORTHOGONAL:0": {
+      "original_sequent_sha256": "2290f97c80e3cc710e1d46d1f3d2c1caa7ec965bb31a3bea354c670dfc36aba1",
+      "proof_sha256": "6593a962d5fd112bbb2e3827b3dbe1311e39772883b9cfe4366e232f011d7a05"
+    },
+    "@binding:Functionspaces/cfunspace.ml:628:4:ARE_ORTHOGONAL_SYM:0": {
+      "original_sequent_sha256": "639e1562a30302d0aa477ab3e3b21d23ae91652bfdfb56c909b4d6bd7da32f02",
+      "proof_sha256": "02385335f9346739d15f379dfeb26cbbed772a2d62e7aef00a66e1c4638577ed"
+    },
+    "@binding:Functionspaces/cfunspace.ml:634:4:ARE_ORTHOGONAL_LSCALAR:0": {
+      "original_sequent_sha256": "1169a7ce65323b2eb7072cc0807d03554f7cae8c8878dc83a3d2fc24244c2298",
+      "proof_sha256": "8ddb8ba92de2ca74ecda8fb05aaf76e443fe57e687901a5782f76cb981d8f2dc"
+    },
+    "@binding:Functionspaces/cfunspace.ml:639:4:ORTHOGONAL_SUM_NORM:0": {
+      "original_sequent_sha256": "105d7077b9ae98fb11d3c5bf0e5fc2c494c70c1968a75252fb76de6ed174ff36",
+      "proof_sha256": "580a34884870decc73efa408beba9065a39117dc7d7965c5c933a4b97248ef01"
+    },
+    "@binding:Functionspaces/cfunspace.ml:648:4:ORTHOGONAL_DECOMPOS_WRT_CFUN:0": {
+      "original_sequent_sha256": "de575c0f5daea9280a578f022cc2cf87589efc9b5604c8d509370cd209d77fa5",
+      "proof_sha256": "c07f0905a04e4593e998934f9fc638926c543dd1e9e2b2cbc4401401ac9ccb28"
+    },
+    "@binding:Functionspaces/cfunspace.ml:663:4:ORTHOGONAL_DECOMPOS_WRT_CFUN_DECOMPOSITION:0": {
+      "original_sequent_sha256": "6110623b3dc436a4f7a9a653631f344d52194b0f83644d85c36c23eed2b430e0",
+      "proof_sha256": "d8c22ed4b5016b67c3c50c6fb19c802666eeab68289f30f798ed9dcfd02971ef"
+    },
+    "@binding:Functionspaces/cfunspace.ml:671:4:ORTHOGONAL_DECOMPOS_WRT_CFUN_ORTHOGONAL:0": {
+      "original_sequent_sha256": "534ac3691a4af237a237e4a5443bf5172603ca51db3d21adb6870a931abcdf72",
+      "proof_sha256": "fda4c4e73ceea23c9cc06958506f8cb299654b1d770090b2353efe9222858d4b"
+    },
+    "@binding:Functionspaces/cfunspace.ml:677:4:SCHWARZ_INEQUALITY:0": {
+      "original_sequent_sha256": "a627c180d1fb309e573d5878cb92d95ef062482a2823f86cc51e7fbed4451ff3",
+      "proof_sha256": "aea49d5ce3477a0dae31a11d925c528ee42bdc42856f02edc1caf8c3e7e63f13"
+    },
+    "@binding:Functionspaces/cfunspace.ml:714:4:SCHWARZ_INEQUALITY2:0": {
+      "original_sequent_sha256": "1df725082f2fb52ae3c0153fce53ffffb18ec4668af5bb94ab70e8bb2c59f6c2",
+      "proof_sha256": "75a4c5dad48041b35ecd388cc34133a6a202bb1b27792ec52c9e1821978bbadf"
+    },
+    "@binding:Functionspaces/cfunspace.ml:724:4:SCHWARZ_INEQUALITY_ENHANCED:0": {
+      "original_sequent_sha256": "2e5e314fe54c2538de59b6ac7d5e064fa2b97d2b300ba84dbbfd4984fdb87e0f",
+      "proof_sha256": "61060d51979e94ba0a275706d4d5b3f22158014c66d009e9ba31074169120785"
+    },
+    "@binding:Functionspaces/cfunspace.ml:777:4:cop_defs:0": {
+      "original_sequent_sha256": "6c7d0c65eeb6618223b72272410605f88bbdbee6b7d3a2417b2a98f7820f36fb",
+      "proof_sha256": "ab098b4fdf75fb55f82057b7a65c3a2a25b5e5a01047cbe1f048413e38b21f64"
+    },
+    "@binding:Functionspaces/cfunspace.ml:795:4:COP_TO_CFUN:0": {
+      "original_sequent_sha256": "03fb1d8b6e331e1bd5e9c3da912a16477c02991a75c94eae259551ddb67d341b",
+      "proof_sha256": "d8ec53c461f31fad55d2a78b5d4304209cfea4dd57ef2afad5d25dd0d386b8ca"
+    },
+    "@binding:Functionspaces/cfunspace.ml:883:4:COP_NEG_CLAUSES:0": {
+      "original_sequent_sha256": "10651ce0d60cb172783920b4308dcdfb749d8c50db3294e48ff251e2cccc0e08",
+      "proof_sha256": "151f4b5599c7435b859922ed1f3cef6642e60d83922dfbd83c126de1e1b6482a"
+    },
+    "@binding:Functionspaces/cfunspace.ml:951:4:COP_ZERO_CLAUSES:0": {
+      "original_sequent_sha256": "c37bd586b0b579adf64d8004b6b444d4ff09184c8fc715a86c64890694739e4f",
+      "proof_sha256": "e11c851400fde00ab4c30f2e2d48c7de6f9ec24f8cd29565146d64f3203874bc"
+    }
+  },
+  "source": "Functionspaces/cfunspace.ml",
+  "whole_original_sequents": 408
+}
