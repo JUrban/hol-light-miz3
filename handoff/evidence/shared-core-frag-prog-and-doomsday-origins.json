@@ -1,0 +1,921 @@
+{
+  "archives": [
+    "shared-core-frag-prog-and-doomsday-origins/archives/a4dff5ccd10f99bee48f.zip",
+    "shared-core-frag-prog-and-doomsday-origins/archives/d099497a475756241d8f.zip",
+    "shared-core-frag-prog-and-doomsday-origins/archives/c049f2cab6fb9c79456c.zip",
+    "ieee-float_thms-ranked-typing-original-driver/archives/selected.zip"
+  ],
+  "checkpoint": "native-233.zip",
+  "files": [
+    {
+      "file": "Library/frag.ml",
+      "original_replay": {
+        "files": {
+          "Library/frag.ml": "50775b864d4495935aa777a36a7aa42210a2119b2723d41c52355130791bd3d6"
+        },
+        "loads": [
+          "Library/frag.ml"
+        ],
+        "original_source_sha256": "84240db1850274eafd358777086c71f2c049d127543dd006acf89c54d06f17b2",
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "selected": {
+        "@binding:Library/frag.ml:104:4:FINITE_FRAG_SUPPORT:0": {
+          "annotations_after": 1,
+          "annotations_before": 4,
+          "proof_sha256": "d81a0d2df25dd7b02063bb7c0bb58ff316f1959ee4a77752cf3b54f51ecf027a",
+          "sequent_sha256": "68a3ada10491e61c69b79a2a50140257861aff97905fbf79cc13bec88573fba7"
+        },
+        "@binding:Library/frag.ml:108:4:FRAG_SUPPORT_0:0": {
+          "annotations_after": 1,
+          "annotations_before": 2,
+          "proof_sha256": "723a608dbe9dedfe64200d1087a062d81b27cec70991030ce45e403cfa25d62d",
+          "sequent_sha256": "bab322449a0a69fcfb17e83f0d8805f05c19a98774093b1df677ea2538baeeff"
+        },
+        "@binding:Library/frag.ml:112:4:FRAG_SUPPORT_OF:0": {
+          "annotations_after": 9,
+          "annotations_before": 44,
+          "proof_sha256": "90f835d8333c3b8c2e61a97c5554a3bcf6b6db1f7c1f90d754e891971de0decc",
+          "sequent_sha256": "2bb474291e9373214ca77533b63916dad831a1a6589b2e04e4cc1cb83d272e5a"
+        },
+        "@binding:Library/frag.ml:120:4:FRAG_SUPPORT_NEG:0": {
+          "annotations_after": 1,
+          "annotations_before": 6,
+          "proof_sha256": "15f023a51dbd324abaca2b5637a36ac3bb089dc9e64e548145eba5a879d304b0",
+          "sequent_sha256": "cd0acb154bbc39834398855357f0353fefa89b036f41cc5f17c625d52ef92a1b"
+        },
+        "@binding:Library/frag.ml:124:4:FRAG_SUPPORT_CMUL:0": {
+          "annotations_after": 1,
+          "annotations_before": 22,
+          "proof_sha256": "1a26ed89cb5460baeff13e261c990a1d87febeccaae3074977eca677baa597da",
+          "sequent_sha256": "efa5390b20e07abfd13172cbf2a168e37649f7d7136758e8ff0ad308130de71b"
+        },
+        "@binding:Library/frag.ml:130:4:FRAG_SUPPORT_ADD:0": {
+          "annotations_after": 2,
+          "annotations_before": 50,
+          "proof_sha256": "b5686ddfa07531f9f091a2be7550a27ad5a400e36e7d02596c813c34367a035c",
+          "sequent_sha256": "80ca78e0edf0ffa731d4d011f1be24b6a8cd9077ff63e418dd98896a69e67e1c"
+        },
+        "@binding:Library/frag.ml:137:4:FRAG_SUPPORT_SUB:0": {
+          "annotations_after": 2,
+          "annotations_before": 50,
+          "proof_sha256": "224f029d7fd0b58161e68176a14a87424f71dc581146fba1b14d53034fc5f230",
+          "sequent_sha256": "26f4f7f09874fd06a3595642141f7feb9b5d32340ecddb14eb56812bcf0e08a8"
+        },
+        "@binding:Library/frag.ml:144:4:FRAG_SUPPORT_EQ_EMPTY:0": {
+          "annotations_after": 2,
+          "annotations_before": 21,
+          "proof_sha256": "62d40202866f20bd84e3148172eca120b133201078558e606620e4964e3f1c7a",
+          "sequent_sha256": "6b8acfd218f3100aafab0f1f63eb9478f99718447d2f284e92c7ff5bdd1c70c5"
+        },
+        "@binding:Library/frag.ml:150:4:FRAG_OF_EQ:0": {
+          "annotations_after": 1,
+          "annotations_before": 8,
+          "proof_sha256": "25e2d3ac058e5eee9378f05460a3e55f664c3dc9fa68ac6073abea6b55198c3f",
+          "sequent_sha256": "5c7461afdcb50ba03c451e1661ff60db926762d9790b6ff95f3565b8b157d4e1"
+        },
+        "@binding:Library/frag.ml:154:4:FRAG_ADD_EQ_0:0": {
+          "annotations_after": 2,
+          "annotations_before": 119,
+          "proof_sha256": "71e2a754476db36b94ce9b99572ed14139000d7583c1ec9d03e197930bfd9bc6",
+          "sequent_sha256": "3bc90f2f945fd9f5c27d16e498821d10977c3b7c4634b7230d85ae189d2ed153"
+        },
+        "@binding:Library/frag.ml:166:4:NEUTRAL_FRAG_ADD:0": {
+          "annotations_after": 1,
+          "annotations_before": 3,
+          "proof_sha256": "0d12cf41325898bf38fb3b1881d09bb36f6cd79235f51a0d76b422d77f294502",
+          "sequent_sha256": "35a96c919ef7fa36b5c289ce8d9a4893929f098b9932bacaa7b11f5626bfae22"
+        },
+        "@binding:Library/frag.ml:172:4:MONOIDAL_FRAG_ADD:0": {
+          "annotations_after": 1,
+          "annotations_before": 28,
+          "proof_sha256": "689d579c17f0fdd62b6f49effeffdeccab73a608948561cb79fbf8f8d47ec32b",
+          "sequent_sha256": "369ddfd8ab069caa78e1e6a83fd90ce615b8363de1268d77ed63448d941ff908"
+        },
+        "@binding:Library/frag.ml:176:4:FRAG_CMUL_SUM:0": {
+          "annotations_after": 4,
+          "annotations_before": 601,
+          "proof_sha256": "59f2e0114a9cf3d84baea58a9baaaedeb252727411d5e04b7d9c1f1b721930f3",
+          "sequent_sha256": "16c6da8663a2e7a4ffee1ad93e1d689f0867224d46d52d130f8f7e0578e3a355"
+        },
+        "@binding:Library/frag.ml:198:4:FRAG_SUPPORT_SUM:0": {
+          "annotations_after": 5,
+          "annotations_before": 522,
+          "proof_sha256": "c6abaaf066fd33ed3080f7c0087faf8ce24cc839ad0718081b9b84c0019ba9f1",
+          "sequent_sha256": "b35f788dddcbc800cdadb1873fdf69bc2fccdcec1b18658bd7a7f36836e06f6d"
+        },
+        "@binding:Library/frag.ml:225:4:FRAG_EXTEND:0": {
+          "annotations_after": 1,
+          "annotations_before": 96,
+          "proof_sha256": "6d74656310d2751c766aaf1a38fdb6064053b9978bd04dcd0512887b0ae8c2fc",
+          "sequent_sha256": "a85b46dbfc2c47d5cf44619817eaad28939ed8a7ef59506ce1d8b034e47f9914"
+        },
+        "@binding:Library/frag.ml:235:4:FRAG_EXTEND_0:0": {
+          "annotations_after": 2,
+          "annotations_before": 19,
+          "proof_sha256": "af03f55e2113991d6ad9d7f3a2848df9493950485adb0a082157f4f32bceb397",
+          "sequent_sha256": "5baec21e983d21f23b9a95e267d89256a4a6c3bd9ecc59738ee8cf43c8f3ec2c"
+        },
+        "@binding:Library/frag.ml:241:4:FRAG_EXTEND_OF:0": {
+          "annotations_after": 3,
+          "annotations_before": 50,
+          "proof_sha256": "bb34e30fab9e117e2faaefe15cfd883f6e252dc5093340c1572462a78e1a8805",
+          "sequent_sha256": "bfce917ca32b449a2b3b85849067d723b95495a8d48f23b78b444941b7b023e4"
+        },
+        "@binding:Library/frag.ml:248:4:FRAG_EXTEND_CMUL:0": {
+          "annotations_after": 4,
+          "annotations_before": 98,
+          "proof_sha256": "2d1917dddfc1b3cfdc8e72a15a4e7f1842a26ae043ceb17fb0bced2a94213433",
+          "sequent_sha256": "fb1750565abe880b7329579eeee904f87467e7e3e98315d7f78a54c645b276b5"
+        },
+        "@binding:Library/frag.ml:257:4:FRAG_EXTEND_NEG:0": {
+          "annotations_after": 1,
+          "annotations_before": 24,
+          "proof_sha256": "37bb4fd369874dd85cd94f67a3601e7b0ad1de94a269025c8e96cd382cf2e7df",
+          "sequent_sha256": "87cd1f1945e89e88d765c27a740a5ea09e6ee4f9626b4fcb4383e5fcb6da05c0"
+        },
+        "@binding:Library/frag.ml:263:4:FRAG_EXTEND_ADD:0": {
+          "annotations_after": 1,
+          "annotations_before": 539,
+          "proof_sha256": "8c5b32ca1e28b5c45a10f2323d100b83c01e0e2c4e0b47e3c46cd088440c33c2",
+          "sequent_sha256": "24622e8285a95814e9cb1ac8c2e18d47873ab67213308a33c36c4b638d772510"
+        },
+        "@binding:Library/frag.ml:282:4:FRAG_EXTEND_SUB:0": {
+          "annotations_after": 1,
+          "annotations_before": 36,
+          "proof_sha256": "afcb87c54b6e0e658d9fae324be26bc923fd855e6e9516afd9db894723a43b37",
+          "sequent_sha256": "3744ad8f54d10073d2f1633e9762f589747e03e9d5a2c50c675d33e82519ddc5"
+        },
+        "@binding:Library/frag.ml:290:4:FRAG_EXTEND_SUM:0": {
+          "annotations_after": 2,
+          "annotations_before": 134,
+          "proof_sha256": "05a913966f24f0a296bc1b7548c7d7a879cb248488a53f0ce638235a734e9ccf",
+          "sequent_sha256": "e6861da88ce3c7db04f45a19c837feccdc2b0afa7a8e769f60af1312a27ba784"
+        },
+        "@binding:Library/frag.ml:300:4:FRAG_EXTEND_EQ:0": {
+          "annotations_after": 1,
+          "annotations_before": 67,
+          "proof_sha256": "6699f9d5a549f2044971d7b1df1afe157b3f1b0f86b63cc4f51cc4bb0e39e616",
+          "sequent_sha256": "1c855de06736bc65ead9d0b33f87db4b5e9f3917aadaee6b742f365e9e879d9a"
+        },
+        "@binding:Library/frag.ml:308:4:FRAG_EXTEND_EQ_0:0": {
+          "annotations_after": 3,
+          "annotations_before": 72,
+          "proof_sha256": "55e209eec688017a22c72b9647240b74b6e1f2bc3eb06757952eaa10e7b749bd",
+          "sequent_sha256": "6f6266bff7fd567e3a685f8c6751cd1e2e5fac761d02df12a11280c48c4e2752"
+        },
+        "@binding:Library/frag.ml:318:4:FRAG_SUPPORT_FRAG_EXTEND:0": {
+          "annotations_after": 1,
+          "annotations_before": 149,
+          "proof_sha256": "8a8bdabb7e4dd44c21eaac5f38c526f37fa357573d9310bee977eeb56df3c2c9",
+          "sequent_sha256": "17e7722ba5be3874abe98c1f69560a5f76760c0f10c6b5c3a4b53452974fca0e"
+        },
+        "@binding:Library/frag.ml:328:4:FRAG_EXPANSION:0": {
+          "annotations_after": 1,
+          "annotations_before": 536,
+          "proof_sha256": "04901117fb0923f804632dace48e2ca83a887ceb10b774aa432936e2055a6669",
+          "sequent_sha256": "44bbc82ce6de23778afd1b80793509bdf9d1a74847f1f136e2624022d77897c1"
+        },
+        "@binding:Library/frag.ml:33:4:FRAG_EQ:0": {
+          "annotations_after": 1,
+          "annotations_before": 8,
+          "proof_sha256": "6bad637ee401af258fc79d5383b447222366d9801400a034576581bb36fd352c",
+          "sequent_sha256": "cd1bf0c9d7e53d144118e8a812fe90d22eac5fe83f2f2e25741fd5fdbf1f7ab9"
+        },
+        "@binding:Library/frag.ml:348:4:FRAG_CLOSURE_SUB_CMUL:0": {
+          "annotations_after": 1,
+          "annotations_before": 201,
+          "proof_sha256": "03acbde37dc015241f364047bbef83702ed3a60601c3a353fa8ebc8eb852a278",
+          "sequent_sha256": "f951e9c6088efe4b20d1e26ea964a5b14417fa6a7abc5349520098f409f1e251"
+        },
+        "@binding:Library/frag.ml:370:4:FRAG_INDUCTION:0": {
+          "annotations_after": 2,
+          "annotations_before": 433,
+          "proof_sha256": "71b701b65c33b9c7f986c08f917ee7a5f8e38454020610235798890d7a4f7b8e",
+          "sequent_sha256": "80dffeb114fdda39d68a10b7c21a2242999795f0a42c80404ea24391b3497fb6"
+        },
+        "@binding:Library/frag.ml:37:4:DEST_FRAG_0:0": {
+          "annotations_after": 1,
+          "annotations_before": 7,
+          "proof_sha256": "ed9ebc0686dd599eb1a26bf1976eea7a284390ad219f443072e3080fbd764e64",
+          "sequent_sha256": "9ac135f7f72dbb7444ccf750e8af3c95cd33fce7bf20086b3eb992c1809a5649"
+        },
+        "@binding:Library/frag.ml:392:4:FRAG_EXTEND_COMPOSE:0": {
+          "annotations_after": 2,
+          "annotations_before": 98,
+          "proof_sha256": "725b629e14f5d9f14647ca9614baf469ec1b76a697fc7b0b5ac2cc314fd7d938",
+          "sequent_sha256": "f1f0382033cd1a73f86d8274ab129fe5f7db94520826b3f0a2d78e08dd11820e"
+        },
+        "@binding:Library/frag.ml:400:4:FRAG_SPLIT:0": {
+          "annotations_after": 20,
+          "annotations_before": 803,
+          "proof_sha256": "c3c275bda312b695caa12b483a603c9e5bf0a3668cfc330193284c36eac34bd7",
+          "sequent_sha256": "d4d344143d6e5daf21e6ff8d1501b5a9ad518afcb5afb9187e3cd0baa214ac0c"
+        },
+        "@binding:Library/frag.ml:42:4:DEST_FRAG_OF:0": {
+          "annotations_after": 9,
+          "annotations_before": 48,
+          "proof_sha256": "7427699ef33c8ac50ab732ce4883d2561f32d050c71650aa422c064c401583cb",
+          "sequent_sha256": "6d80566e659b8922980423f5e46a05c0ca7caad598468c53a682aa1dcc3da896"
+        },
+        "@binding:Library/frag.ml:50:4:DEST_FRAG_NEG:0": {
+          "annotations_after": 2,
+          "annotations_before": 24,
+          "proof_sha256": "53d1d066bb71181c7d4f9050d9d5d6242e95bbf302f3d8391cd7c94b28647624",
+          "sequent_sha256": "04d646659618d24059fb52aca7626ed27a0cd471c4d885e01fdedeb25b25052f"
+        },
+        "@binding:Library/frag.ml:55:4:DEST_FRAG_CMUL:0": {
+          "annotations_after": 1,
+          "annotations_before": 87,
+          "proof_sha256": "16e99a853e8fb629987de0385d0958a1d3f8a012f226dd55d3a6de5c8c762cc3",
+          "sequent_sha256": "c0cadd86ca1dcb5ee3ffc0edda7ca0f279d9b87934d22f889d1cf4b44b85f090"
+        },
+        "@binding:Library/frag.ml:63:4:DEST_FRAG_ADD:0": {
+          "annotations_after": 1,
+          "annotations_before": 160,
+          "proof_sha256": "e42dd3b6e67cde07f56f16ed68a8699f622b4edaf58749b2c698e620744fa2da",
+          "sequent_sha256": "b85a7dea0bf441d7b57da9764507bb1ae8f15a9981ba1066b398ca73fbaaa20e"
+        },
+        "@binding:Library/frag.ml:6:11:__miz3_local_269:0": {
+          "annotations_after": 2,
+          "annotations_before": 12,
+          "proof_sha256": "3c25af69495335a457e40dcfd6dea0f75c05b579e90556a90d4d7e565052de0f",
+          "sequent_sha256": "c7889056617b0ff732ac33cef04f685c1cfe984271adc91f8204b96e6ef3ee96"
+        },
+        "@binding:Library/frag.ml:72:4:DEST_FRAG_SUB:0": {
+          "annotations_after": 1,
+          "annotations_before": 160,
+          "proof_sha256": "9d33e2b1d67e1b95de4ae2dfc179dcda46b9f776f491cb97e9825a275989b925",
+          "sequent_sha256": "cf86688233560feea0b19e2412efd4c22f2ab5ed3e45ed6476cad71801e2223b"
+        },
+        "@binding:Library/frag.ml:81:4:FRAG_OF_NONZERO:0": {
+          "annotations_after": 1,
+          "annotations_before": 14,
+          "proof_sha256": "49ae3a64b8cba609ee0fc68399e172fe18796aafabc14a7356f09978b6c9009b",
+          "sequent_sha256": "0c32a7b3ae26797ee6db4c502da097004b685f7d0362913c44cbce503ec0dacd"
+        }
+      },
+      "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+      "whole_original_sequents": 39
+    },
+    {
+      "file": "Examples/prog.ml",
+      "original_replay": {
+        "files": {
+          "Examples/prog.ml": "d5fb0e6bd900bce4cc9371b74417bb4aa2f8d8608d83fce4e5aab8f7c5915afe"
+        },
+        "loads": [
+          "Examples/prog.ml"
+        ],
+        "original_source_sha256": "1d1181c43aa728fcdaf8ff2fe8688e0cd261dddad83a8b192add9c9147116a12",
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "selected": {
+        "@binding:Examples/prog.ml:107:4:command_DISTINCT:0": {
+          "annotations_after": 12,
+          "annotations_before": 57,
+          "proof_sha256": "fa62b6ca0c6e7b711953c5426fabcf0338a3d27100f576ec43f6a3b5d834fe12",
+          "sequent_sha256": "67639506228e8caa330e2606e472e410a688e4b46cdef36734d2b8bc8df7282b"
+        },
+        "@binding:Examples/prog.ml:110:4:command_INJECTIVE:0": {
+          "annotations_after": 10,
+          "annotations_before": 54,
+          "proof_sha256": "cedce869c2b6659670839dd783b7d5084dd967213acd07d61b8f2ab5922bb66e",
+          "sequent_sha256": "41220c01fe3d6ca952130596083df30b78738bee35709bfe86f15f09d3b93594"
+        },
+        "@binding:Examples/prog.ml:131:4:SEM_ASSIGN:0": {
+          "annotations_after": 0,
+          "annotations_before": 104,
+          "proof_sha256": "e060e2d14e1a8bcea5a9293f8b0427c9d40d05c0366e5b327a961b38b47630dc",
+          "sequent_sha256": "be34dd1e4f66679e6b1e7c3bdc1c7022985477f921aecfb7f7adceb46d0b2bb2"
+        },
+        "@binding:Examples/prog.ml:136:4:SEM_SEQ:0": {
+          "annotations_after": 0,
+          "annotations_before": 131,
+          "proof_sha256": "fa36ff930acb54a24ba6ae5b23a1689ee6fa3d8f0338ed1a1fe80014d02e7691",
+          "sequent_sha256": "1cbd874c4b858658446c83e2228efd6ec363c927c8975472a75fbad80bf51cbe"
+        },
+        "@binding:Examples/prog.ml:141:4:SEM_ITE:0": {
+          "annotations_after": 0,
+          "annotations_before": 169,
+          "proof_sha256": "2fec8e2e114176fd446292d0d1d93a225972b43447da84ac693b4dcc8e6db79f",
+          "sequent_sha256": "731dba5e42698f8750d5703a35f118b2329fe1bdda180190893b531b84bcdc71"
+        },
+        "@binding:Examples/prog.ml:147:4:SEM_SKIP:0": {
+          "annotations_after": 0,
+          "annotations_before": 6,
+          "proof_sha256": "4b6aa5b43f9d657a8c8905de3ed17be557bcd31306be143fb933a1b5fa627995",
+          "sequent_sha256": "1aaaacd3df1ad86f4148dbd173e10cab3ee69ade6b0ae9410ccb93bbea56fe3b"
+        },
+        "@binding:Examples/prog.ml:151:4:SEM_IF:0": {
+          "annotations_after": 0,
+          "annotations_before": 16,
+          "proof_sha256": "c65d7fa2b7b29971313201f995c4748f1851505a26f41c91862adb6bef38894b",
+          "sequent_sha256": "6cc30f514a604e15a8910499a9c61717510e7bb5411102652bbdd554b806cb5b"
+        },
+        "@binding:Examples/prog.ml:155:4:SEM_WHILE:0": {
+          "annotations_after": 0,
+          "annotations_before": 267,
+          "proof_sha256": "801c8bc3212c2b24b5ea7d9ce7dfb997065d3e028262d544c931fdef21e60f63",
+          "sequent_sha256": "bc4a4aeaa750840939e5a37fb3ee326cd4c77f30df36e02d682aa7677c03d2ec"
+        },
+        "@binding:Examples/prog.ml:161:4:SEM_ABORT:0": {
+          "annotations_after": 0,
+          "annotations_before": 5,
+          "proof_sha256": "087f575243a6a0cbd33d732640765e852c33d90a4d8c5dd6a5f8376c714f5f70",
+          "sequent_sha256": "cb6ccb05840b9d98352006b8bab0ac7af6084ef6cad7c3ff2a4cce7fbc065ded"
+        },
+        "@binding:Examples/prog.ml:170:4:SEM_DO:0": {
+          "annotations_after": 0,
+          "annotations_before": 15,
+          "proof_sha256": "489f2736475fad9751043e708120aa107855785a475da84def500c1579a9bb63",
+          "sequent_sha256": "f0d5d7ffe2af3570372de96b7799b431b8b5070638863766f3221e62f1b18019"
+        },
+        "@binding:Examples/prog.ml:174:4:SEM_ASSERT:0": {
+          "annotations_after": 0,
+          "annotations_before": 9,
+          "proof_sha256": "7105944926d3239a3f0ac0b834241a5ce085063e78b15d31253e92d2d414e4e5",
+          "sequent_sha256": "791fe86a3c77ecb6e67bb3c6d0d77c057026c37d7e3c02f3ecc7f1ddcd54215f"
+        },
+        "@binding:Examples/prog.ml:185:4:DETERMINISM:0": {
+          "annotations_after": 50,
+          "annotations_before": 1377,
+          "proof_sha256": "56369fbdb9e1956bc97ff3462692ed8c27d05fc9790895523882a8dae1dfc6d3",
+          "sequent_sha256": "b73ac7d552bf0f54f8ff3481061eaccd82d2c6a1013e9ee182383a5ab6e7779d"
+        },
+        "@binding:Examples/prog.ml:213:4:WP_TOTAL:0": {
+          "annotations_after": 1,
+          "annotations_before": 17,
+          "proof_sha256": "de5ce01c2cce74b14f71ce1054ae371c3a46a4e48046d39c8b4b553f3b12ecb3",
+          "sequent_sha256": "2ee448502ee8e82159c1ec52a85bdce0defc49e599725341fbd93069c20e3e26"
+        },
+        "@binding:Examples/prog.ml:217:4:WP_MONOTONIC:0": {
+          "annotations_after": 0,
+          "annotations_before": 38,
+          "proof_sha256": "095a7caa16d17bcb5404f06ca87194521165f6190ec546abd04e7c2476664f6d",
+          "sequent_sha256": "6c4f70b7a898a59c00207c1a9fcc569ebaff0acc04e75229438c256038b2ae4b"
+        },
+        "@binding:Examples/prog.ml:221:4:WP_CONJUNCTIVE:0": {
+          "annotations_after": 0,
+          "annotations_before": 49,
+          "proof_sha256": "e98c2201432f26cbcd0e5bac18bd25094f94b1a1e792340650bee50c15b2d80c",
+          "sequent_sha256": "ac874ad526b5b2297e59007340905083bb42260c521d663dc453fa6c5cacf7c6"
+        },
+        "@binding:Examples/prog.ml:225:4:WP_DISJUNCTIVE:0": {
+          "annotations_after": 0,
+          "annotations_before": 49,
+          "proof_sha256": "cf2e7eeecf755e2a942c2b41e84ec498d0f0241e188d2814c0055f5d086c79d2",
+          "sequent_sha256": "25d57c003c7243123543372a3bda29cf1bd74d73d677677878a477d8ce54b1f4"
+        },
+        "@binding:Examples/prog.ml:234:4:WP_ASSIGN:0": {
+          "annotations_after": 1,
+          "annotations_before": 24,
+          "proof_sha256": "b60531cdafe36b5a67ac6914592b67fb449778b5f4c8aa106ff29f71414d0eb4",
+          "sequent_sha256": "115842e8c944c89598fb9d38341c5277d73ae5581c98fe42cbb8c6957dffa61c"
+        },
+        "@binding:Examples/prog.ml:239:4:WP_SEQ:0": {
+          "annotations_after": 1,
+          "annotations_before": 60,
+          "proof_sha256": "73fbf4cf0afb4156f82db1a58b206c2ea8e4cc8201d39ab7c1d01178a8c4f6c1",
+          "sequent_sha256": "20e321bd6e9f4fceb0a2110572bc5f61eb0275ffaebd7c01b3a4a1d6452e4d32"
+        },
+        "@binding:Examples/prog.ml:244:4:WP_ITE:0": {
+          "annotations_after": 1,
+          "annotations_before": 80,
+          "proof_sha256": "747504b4cb4ef197fb6c8582aacd48ece1bd8619ab9d44ae21296b8fea049e0a",
+          "sequent_sha256": "196d7f1ab492dc1332e626e1c243f995e7f33dec0044c71ee708ae491b26e9f1"
+        },
+        "@binding:Examples/prog.ml:249:4:WP_WHILE:0": {
+          "annotations_after": 0,
+          "annotations_before": 15,
+          "proof_sha256": "f946225a079673a8554850045ea298c126ede634094dcdc4fac7035e5236a9be",
+          "sequent_sha256": "cfcf7ca41573c1df28f9f7f9e4a01e5a2f6dd7af6b7d1d97297e5c4143816a8c"
+        },
+        "@binding:Examples/prog.ml:253:4:WP_SKIP:0": {
+          "annotations_after": 1,
+          "annotations_before": 5,
+          "proof_sha256": "b51959ed9606b421d28350a5fa3d2f7ef9d55079518dd2a5ae13ca436ccb9352",
+          "sequent_sha256": "eda8b430a946355d70c5c3af59195689460dc3b2b8a2bd7e499ebb1957690cac"
+        },
+        "@binding:Examples/prog.ml:257:4:WP_ABORT:0": {
+          "annotations_after": 1,
+          "annotations_before": 5,
+          "proof_sha256": "535b38968bbe48c805a757c7e7cab76929ba70178e3231f8feeb8053347eaa30",
+          "sequent_sha256": "7533009a77f0711b7aafc36aeb55716b96b5f8c20b9af893d9864c52d461f119"
+        },
+        "@binding:Examples/prog.ml:261:4:WP_IF:0": {
+          "annotations_after": 1,
+          "annotations_before": 15,
+          "proof_sha256": "d64beb37032da597b74d190b40afcf67f0c081386e151a5c63a74e66621e76ae",
+          "sequent_sha256": "f96ae68b77c0a85e92ae645c7f722dba88845241290d79c1b9ecc8ce0b6780a7"
+        },
+        "@binding:Examples/prog.ml:265:4:WP_DO:0": {
+          "annotations_after": 0,
+          "annotations_before": 15,
+          "proof_sha256": "73fe60932bafaf110d97e72b7e9f269910180256b75863591827cd8026eb5bd0",
+          "sequent_sha256": "839f2d03441918570d18e1481926879023b916a50c1249130ba3edc0ef87a473"
+        },
+        "@binding:Examples/prog.ml:269:4:WP_ASSERT:0": {
+          "annotations_after": 1,
+          "annotations_before": 27,
+          "proof_sha256": "181c96360ab2d38c004a0b0e2a874e919a6b9d1d5c005725674a527246bc6554",
+          "sequent_sha256": "a77f6220b62781c40b1e91192f03bd8ea9d247ed6a3901c576e6dc0089b1b64e"
+        },
+        "@binding:Examples/prog.ml:281:4:CORRECT_PRESTRENGTH:0": {
+          "annotations_after": 1,
+          "annotations_before": 14,
+          "proof_sha256": "f6dba44f06d69a996637ae8080be43ed2e3204b841df5a7c7dd95412da2a420c",
+          "sequent_sha256": "8ae28a58b376e3add88d142556b8e332619e7b332b2a743f0d0e91f64620f167"
+        },
+        "@binding:Examples/prog.ml:285:4:CORRECT_POSTWEAK:0": {
+          "annotations_after": 1,
+          "annotations_before": 28,
+          "proof_sha256": "f39cccc012686b6a0d23f8e5b69375b9c011a2fe96311b0c6e4f0f5be5a560ed",
+          "sequent_sha256": "6e9dc2df0a2ead448ab27e030ec14c668e78553f1a46b1a3f1f61211619a402a"
+        },
+        "@binding:Examples/prog.ml:289:4:CORRECT_ASSIGN:0": {
+          "annotations_after": 1,
+          "annotations_before": 13,
+          "proof_sha256": "a0742d7eb0eefebbf47fef8b7cfcc01268e93987bc3c976b7cd77dcb5f3df667",
+          "sequent_sha256": "5d39ca6ba5e4461fcc784563e343b13eab38b8c83f8301a2e72d7900eba92b83"
+        },
+        "@binding:Examples/prog.ml:293:4:CORRECT_SEQ:0": {
+          "annotations_after": 1,
+          "annotations_before": 37,
+          "proof_sha256": "73283525050812c097ea4c4fd25517dd5ea4fa6e58742f6596cd22ffbd7f8b6b",
+          "sequent_sha256": "cf589285d15b344164d931231bf312d59a6ad76146beb098e7f89f8a79479134"
+        },
+        "@binding:Examples/prog.ml:299:4:CORRECT_ITE:0": {
+          "annotations_after": 1,
+          "annotations_before": 61,
+          "proof_sha256": "be2707f827e0cd35ccc879fac775199c78b80e831ddfd3a832bea916bf778505",
+          "sequent_sha256": "027f0f907ca12059e35583d8b6d485e3fe45029f3c3831dc6f808280393cd338"
+        },
+        "@binding:Examples/prog.ml:305:4:CORRECT_WHILE:0": {
+          "annotations_after": 3,
+          "annotations_before": 379,
+          "proof_sha256": "b6fd023e46c24b54301952cc5d7538b60b46b3b8b43315bf40c286f893d3ef00",
+          "sequent_sha256": "274aa5fc753ba245b160975d44c9aef1c874a1405a561f04d1090bb4b9069d44"
+        },
+        "@binding:Examples/prog.ml:328:4:CORRECT_SKIP:0": {
+          "annotations_after": 1,
+          "annotations_before": 8,
+          "proof_sha256": "ab578cc1304c7e7d1d951748f314342e5f76d816c326be63eea933a320c29f93",
+          "sequent_sha256": "a3fefc04294d3cd4eb3557e8f25ebc485748d717739412dc11b72d47b22a3445"
+        },
+        "@binding:Examples/prog.ml:332:4:CORRECT_ABORT:0": {
+          "annotations_after": 1,
+          "annotations_before": 7,
+          "proof_sha256": "ef34fedbeb0038a4daba8492f26d63fbd327f8f64d0a3756b89c3e9ce7158fc5",
+          "sequent_sha256": "96dd3a507fabfeb57627a78405901e411cb16c2448b4f73954677de84d3dcbfa"
+        },
+        "@binding:Examples/prog.ml:336:4:CORRECT_IF:0": {
+          "annotations_after": 1,
+          "annotations_before": 52,
+          "proof_sha256": "96fdbc3fbbb1d678ef6500215ad5d374c5c82be78331ae3a8ab3c983d2bd0d47",
+          "sequent_sha256": "c4840a84f28ea73d42871271795b2fbd94786f8304cb6688ed2c9fab69d411bb"
+        },
+        "@binding:Examples/prog.ml:342:4:CORRECT_DO:0": {
+          "annotations_after": 0,
+          "annotations_before": 339,
+          "proof_sha256": "b53cad424b3ad416ff234b4b83008ccae2a4173392e9bb55c9e743be5e0aa2da",
+          "sequent_sha256": "288e8968c6aef06ab9b08a50cf81c69e77e7cc82f2cf200b9e48d820f3a2b6b4"
+        },
+        "@binding:Examples/prog.ml:364:4:CORRECT_ASSERT:0": {
+          "annotations_after": 1,
+          "annotations_before": 11,
+          "proof_sha256": "63f95312b714e208e100fa537e5111705f2ff308c399dba9309c14e0d8ad5bf4",
+          "sequent_sha256": "d85bccb565a48d23c7bc2b8f25bf6f478142e0ad7970a7d3737776ddb0952952"
+        },
+        "@binding:Examples/prog.ml:372:4:VC_ASSIGN:0": {
+          "annotations_after": 0,
+          "annotations_before": 8,
+          "proof_sha256": "582f20545309bfc65638df132ff178e8f83220d212fa0716cbc6d8561abe3047",
+          "sequent_sha256": "48b3f9c4673349dc76c8acfa360596ca851a9b29de2a9671f42fcc1d806bc445"
+        },
+        "@binding:Examples/prog.ml:376:4:VC_SKIP:0": {
+          "annotations_after": 0,
+          "annotations_before": 6,
+          "proof_sha256": "37021099a4e205f3d02d2443ef19c2cd2bb78ea38e771432d262e0c33078fa7a",
+          "sequent_sha256": "2fa51685fcf93b3a4782f0f20d3f6f204a69d954262b5c1d56b70af7bc50f8f4"
+        },
+        "@binding:Examples/prog.ml:380:4:VC_ABORT:0": {
+          "annotations_after": 0,
+          "annotations_before": 5,
+          "proof_sha256": "20defa5c986ca5c197b9f57563a8fca57a5927f1e2398e6fcf25d5a676da4559",
+          "sequent_sha256": "2bbfc43c4db9173644e0e50095292a2eb54948be52af0040a3433253639a273a"
+        },
+        "@binding:Examples/prog.ml:384:4:VC_ASSERT:0": {
+          "annotations_after": 0,
+          "annotations_before": 8,
+          "proof_sha256": "6fc1f22f3e2c32b2a7c98c8ec41b2dab8f5a97dc4ce4331c9de81238152262d2",
+          "sequent_sha256": "a4fcb30ba6148c23805b120fb6779700bd80c3ea0a9bae622ca8393b4f887ff1"
+        },
+        "@binding:Examples/prog.ml:392:4:VC_ITE:0": {
+          "annotations_after": 0,
+          "annotations_before": 18,
+          "proof_sha256": "3d48c0ded45de887cb3061d50a1b2d4475ca5304236f0207ebd53464a1e6a147",
+          "sequent_sha256": "9eb9c33b11cd6bbff2658e6592848378ddc3f5c8580a1cb2ff04bceda03f5905"
+        },
+        "@binding:Examples/prog.ml:397:4:VC_IF:0": {
+          "annotations_after": 0,
+          "annotations_before": 15,
+          "proof_sha256": "8967629b2722cc0299b74b055a8ec08478b7d5155a5558f0f09465854d39d12d",
+          "sequent_sha256": "3783ea47fdb180885f03c14826d15e5c2164293ed18c755768a0bcc7da58d708"
+        },
+        "@binding:Examples/prog.ml:402:4:VC_AWHILE_VARIANT:0": {
+          "annotations_after": 0,
+          "annotations_before": 28,
+          "proof_sha256": "b42fe0e4a3b6373437e533a2c152b9e2b65ee7bd75bde1da5e3057471a114c48",
+          "sequent_sha256": "2c59ef037f7ea4564e044278097039f83a611f370380e56112b58397ac8044ce"
+        },
+        "@binding:Examples/prog.ml:411:4:VC_AWHILE_MEASURE:0": {
+          "annotations_after": 1,
+          "annotations_before": 179,
+          "proof_sha256": "09b6c9797863cab4aa5ae737c59ec832318d3b2a3e7231ca4fd551b09d94589e",
+          "sequent_sha256": "d257255f687248f27ba4ef36114297446f39f451a0ec355bda7b7fe696e82f74"
+        },
+        "@binding:Examples/prog.ml:424:4:VC_ADO_VARIANT:0": {
+          "annotations_after": 0,
+          "annotations_before": 28,
+          "proof_sha256": "012f5db7bc62e1b2f76b6e055376ca31a556a65d33215d4bd550bdfd2f1d46c1",
+          "sequent_sha256": "93c6d64ce6c97a7750e9ce5a6726d01f5fc8cea00cd9e607d10cc2a792b5bd27"
+        },
+        "@binding:Examples/prog.ml:433:4:VC_ADO_MEASURE:0": {
+          "annotations_after": 1,
+          "annotations_before": 172,
+          "proof_sha256": "a96375b6646ba2b34967e57d7b98ab12d59937a8ed6e338e53d4f08555af398c",
+          "sequent_sha256": "1bae45cf759fbe0797e3eee5899ab53f3938ecfa36bae94d38f7eb11267b4c03"
+        },
+        "@binding:Examples/prog.ml:448:4:VC_SEQ_ASSERT_LEFT:0": {
+          "annotations_after": 0,
+          "annotations_before": 12,
+          "proof_sha256": "f9b5ac1103074ebcafd7090e8a403e94848791dc5f55663b3cb16643956f1494",
+          "sequent_sha256": "c2d3ed07837b1bfaac030053e8b021a87b772da78bcaaf43be5206fb4563fa37"
+        },
+        "@binding:Examples/prog.ml:453:4:VC_SEQ_ASSERT_RIGHT:0": {
+          "annotations_after": 0,
+          "annotations_before": 12,
+          "proof_sha256": "cb114f27286a2076d3daf6cc4e148e59dd5e7b1278c0f8c71e75d9b3ef47c5c8",
+          "sequent_sha256": "7a062fb07d5eb7b1a634a0616e8f5c50530979fda10ec4ef33bc932938d0583a"
+        },
+        "@binding:Examples/prog.ml:458:4:VC_SEQ_ASSERT_MIDDLE:0": {
+          "annotations_after": 0,
+          "annotations_before": 15,
+          "proof_sha256": "cfd99cc59561acc9714b800502e77478443aa04ed747d6585cb051177a435deb",
+          "sequent_sha256": "cadd7302a37459c2ca66b345f66f5e1e3bb11970580b43907888ebba7de1bc22"
+        },
+        "@binding:Examples/prog.ml:463:4:VC_SEQ_ASSIGN_LEFT:0": {
+          "annotations_after": 0,
+          "annotations_before": 135,
+          "proof_sha256": "96fe495b7b8f2f9be25f3be046ac4c76a621d733a7b69a4a8722acfaf5868d68",
+          "sequent_sha256": "37d2dda4a3770aa2df35cd2a56a0f127e8138b82265cdd4081f9308e7c847431"
+        },
+        "@binding:Examples/prog.ml:472:4:VC_SEQ_ASSIGN_RIGHT:0": {
+          "annotations_after": 1,
+          "annotations_before": 11,
+          "proof_sha256": "613995f2379a93c77bcd31f88c35610e536b8db9e7c51b20bffdf65ec734c0c0",
+          "sequent_sha256": "f7d17fc2834c53ba481b0061b9a68b3d2ab8eea05b4c5e87818fabb2c6657e92"
+        },
+        "@binding:Examples/prog.ml:63:4:IMPLIES_TRANS:0": {
+          "annotations_after": 1,
+          "annotations_before": 9,
+          "proof_sha256": "bc9b76b3fda0983551a886b42cf20cba94554ed05f96c0e9b52dcf7ae05064b2",
+          "sequent_sha256": "3e3e920a2f6f9b813ea1167509077e60b0e7afbf0759e9d243415194f27f270c"
+        },
+        "@binding:Examples/prog.ml:754:4:EXAMPLE_FACTORIAL:0": {
+          "annotations_after": 0,
+          "annotations_before": 197,
+          "proof_sha256": "865ebbdc5ac14098f9b9ad25680f8f6944a4bedcc16eae96c3f1ea9d30856e2b",
+          "sequent_sha256": "a5ecb8f879789ed77655916c7adaed5b5bbc1467fc0ed551516621bc445caae5"
+        }
+      },
+      "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+      "whole_original_sequents": 53
+    },
+    {
+      "file": "Examples/doomsday.ml",
+      "original_replay": {
+        "files": {
+          "Examples/doomsday.ml": "5649713c0388cdbc3cb936d9eb1c989e1ffaf84fa1e9dccf69ffa89864faafec"
+        },
+        "loads": [
+          "Examples/doomsday.ml"
+        ],
+        "original_source_sha256": "fcda8ac9bf4406e48731dccb18a0519b80960cf8a497468ae3e90d307e68dfc8",
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "selected": {
+        "@binding:Examples/doomsday.ml:134:4:CUMDAYS_BEFORE_STEP:0": {
+          "annotations_after": 0,
+          "annotations_before": 556,
+          "proof_sha256": "5f5b7a8104dc4c45e60c7b4c87379476713c747ac0b43543f691c0d0969aeb79",
+          "sequent_sha256": "73cb35ecda16c8e35008451411a1a87352f4304a4f3510b33e85c910b41b0b6b"
+        },
+        "@binding:Examples/doomsday.ml:141:4:DAYS_IN_YEAR_SUM:0": {
+          "annotations_after": 0,
+          "annotations_before": 29,
+          "proof_sha256": "0f181ad18add1a6828b74e49b525717ad1b6c1ba601959ef40544e3b5f2700cb",
+          "sequent_sha256": "40afb046978431b650ab08c283f10ee20799abaf26c5fbbeb17f0c45f66194cf"
+        },
+        "@binding:Examples/doomsday.ml:18:4:LEAP_YEAR_MOD:0": {
+          "annotations_after": 0,
+          "annotations_before": 6,
+          "proof_sha256": "33ff62049ab4f81229299c130e7fc010f07e4f614fe5ca9c98eef81a3206ac15",
+          "sequent_sha256": "7dec762ec6620004da605f24625729b8a07d452d74ef683220f9225d402a2259"
+        },
+        "@binding:Examples/doomsday.ml:218:4:VALID_DOOMSDAY:0": {
+          "annotations_after": 0,
+          "annotations_before": 187,
+          "proof_sha256": "889261d6d4dd267ae79f5fb3a5d1d42f449529b918a6b547e90ad41194a6bfd0",
+          "sequent_sha256": "74eec2c44c984e4b29b99cb344e8d4cee2b779d0c0a2519b76d3f020bfb409c7"
+        },
+        "@binding:Examples/doomsday.ml:228:4:MOD_ADD_EQ_COMPAT:0": {
+          "annotations_after": 0,
+          "annotations_before": 42,
+          "proof_sha256": "02fae966b8fbf349ba4775029551edb3f2ccfd12887cc5ffb362e2f0bf156847",
+          "sequent_sha256": "21bf85b8e5d9c03f567e467d28b1c658fe723d26ac0123b0c2d3cab3d9fbc1ee"
+        },
+        "@binding:Examples/doomsday.ml:242:4:YEAR_DOOMSDAY_EQ_DOW:0": {
+          "annotations_after": 0,
+          "annotations_before": 1229,
+          "proof_sha256": "49749c300d4348e890ad208b04463b1af670f0cd230d72b940a6e680f30da8d8",
+          "sequent_sha256": "d84b9bddee19613af00dc6999817634a465a33691ff14627fec4d3c284c147ba"
+        },
+        "@binding:Examples/doomsday.ml:257:4:DOOMSDAY_SAME_WEEKDAY:0": {
+          "annotations_after": 0,
+          "annotations_before": 19,
+          "proof_sha256": "665d1b28a5152de279389d0ce33fe11f73a08087cb247b8359587713d0339a8c",
+          "sequent_sha256": "8207994bf3d2ba966c0c7c36899f9617d19ad3be45989dc6d438a5bdc4e55bf3"
+        },
+        "@binding:Examples/doomsday.ml:276:4:CUMULATIVE_DAYS_SUC:0": {
+          "annotations_after": 0,
+          "annotations_before": 8,
+          "proof_sha256": "87b17968d78b60ca600b36d2e689053fa719927e430201388f215d69812c5136",
+          "sequent_sha256": "ade80a12d2e258ee289df04e9ba086156554602ffd9837e002147a213c7ab04b"
+        },
+        "@binding:Examples/doomsday.ml:293:4:LEAP_YEAR_IN_CENTURY:0": {
+          "annotations_after": 0,
+          "annotations_before": 44,
+          "proof_sha256": "0fc880202d471647651856a2bc28abf6b6b8c95e8f900b155cf157a6b9204dd5",
+          "sequent_sha256": "ce5fe7c2b07561b252939f6fb9119ef31c3d56a7999ae54c2d72c1fbc7ab078e"
+        },
+        "@binding:Examples/doomsday.ml:307:4:YEAR_DOOMSDAY_STEP:0": {
+          "annotations_after": 0,
+          "annotations_before": 107,
+          "proof_sha256": "988eae3be60054a0e34ce563571972fd7f15f51c51a9d46b4024e117cefefef8",
+          "sequent_sha256": "866fb3ed85a914b89a44e64c8564c7a3fd18176d0d493db653b923f702386eca"
+        },
+        "@binding:Examples/doomsday.ml:323:4:DOOMSDAY_STEP:0": {
+          "annotations_after": 0,
+          "annotations_before": 115,
+          "proof_sha256": "82e0a48d3fc296ea6f248a69e1de1e45da25d9168e553b5691c69a2605412427",
+          "sequent_sha256": "0453f1356dff71b1dd87023e6bb1a8d89c559113487b5da7abc37eaf4874d21b"
+        },
+        "@binding:Examples/doomsday.ml:340:4:WITHIN_CENTURY:0": {
+          "annotations_after": 0,
+          "annotations_before": 258,
+          "proof_sha256": "62b448577482ed5a1e0616b8ec9a922bc9c89fdd669411a4fbf3acc77f246bf0",
+          "sequent_sha256": "9da27f13751e6b4bb41f845c9d136a94863365f94f2ffd695a44553bb9ae661b"
+        },
+        "@binding:Examples/doomsday.ml:364:4:YEAR_DOOMSDAY_0:0": {
+          "annotations_after": 0,
+          "annotations_before": 1,
+          "proof_sha256": "6bf738dd9be2862fbd1940310af8fe0b7ff69e439f058609bd088b80673e3dc2",
+          "sequent_sha256": "54d7c9f20614be3b1aa01ffe5be2c31c4b1f98863fef754cfec69e510255c47f"
+        },
+        "@binding:Examples/doomsday.ml:369:4:DOOMSDAY_0:0": {
+          "annotations_after": 0,
+          "annotations_before": 1,
+          "proof_sha256": "b33dbcaaa900bd54a8796d21aa82469931fe5456aafa6497d5e8b1aa83306b33",
+          "sequent_sha256": "40c1023ca9005cdc8ee02023ee263187c0a2f06d8578c3eca1dd0473bef2170e"
+        },
+        "@binding:Examples/doomsday.ml:389:4:YEAR_DOOMSDAY_100:0": {
+          "annotations_after": 0,
+          "annotations_before": 1,
+          "proof_sha256": "a418cf71731ef4db73088a79bc7107a6634e5c146dd7f6ee89b4f7191bc60d63",
+          "sequent_sha256": "ca46f8e52c8d81b6448dffe99d6ace723fb01a612550bab53016832fd0d60f4d"
+        },
+        "@binding:Examples/doomsday.ml:390:4:YEAR_DOOMSDAY_200:0": {
+          "annotations_after": 0,
+          "annotations_before": 1,
+          "proof_sha256": "d237369519d231fd55c12cb24846015ef735563e4f9bffa47a26440a2141193c",
+          "sequent_sha256": "4512c0ec986d17f98acbfa33889179dfeda53bba550ad5e3d2853c22b992de11"
+        },
+        "@binding:Examples/doomsday.ml:391:4:YEAR_DOOMSDAY_300:0": {
+          "annotations_after": 0,
+          "annotations_before": 1,
+          "proof_sha256": "9aeea4fd846596a32f61ecd31d3a5a45207eaf779fa9bc3fff6fb0786807674d",
+          "sequent_sha256": "9e6ee74bdf89577a0097623c3a24848120a7ffffd39bed3b24f1418f36496936"
+        },
+        "@binding:Examples/doomsday.ml:392:4:YEAR_DOOMSDAY_400:0": {
+          "annotations_after": 0,
+          "annotations_before": 1,
+          "proof_sha256": "d95cf4109f00964f05bb77ba8d4ecca1f791bfcb1a6a94abb7e45bca1410ebfa",
+          "sequent_sha256": "d5f027f43fe93e0b9352486aef0e2e62f1ce9d2dd8a595872b4e8f61ddad6f6b"
+        },
+        "@binding:Examples/doomsday.ml:395:4:DOOMSDAY_100:0": {
+          "annotations_after": 0,
+          "annotations_before": 1,
+          "proof_sha256": "918cdb2ebc10c24e598c42869fc7f61659c8913d35029f34ff82c346b430312b",
+          "sequent_sha256": "2162e8d59797a33c93456dffbd0162569820d95c3dcf9f84188463f9bc3e9739"
+        },
+        "@binding:Examples/doomsday.ml:397:4:DOOMSDAY_200:0": {
+          "annotations_after": 0,
+          "annotations_before": 1,
+          "proof_sha256": "ff10da6a790ad2919d333e829818c1139efa734791cb988475ed9e40513965af",
+          "sequent_sha256": "151490addcd0ee8c7f68a60836ea2e173d6b4c72ff45d278efb8ba0176fbab88"
+        },
+        "@binding:Examples/doomsday.ml:399:4:DOOMSDAY_300:0": {
+          "annotations_after": 0,
+          "annotations_before": 1,
+          "proof_sha256": "e3c832f743504678f9f156a52bc44ff3101938bba29f76b372799e0e7495363c",
+          "sequent_sha256": "4543436a6d614b8f145885378ab65af90a47b7d1dd191b2adc6221990befe30d"
+        },
+        "@binding:Examples/doomsday.ml:406:4:LEAP_YEAR_400_PERIOD:0": {
+          "annotations_after": 0,
+          "annotations_before": 17,
+          "proof_sha256": "667d81fb0ab271bee42bf621c706b40be6c7996df876c26ae523cdd209c6bc7f",
+          "sequent_sha256": "99fa86b4093f9b0dc64510f03c67255910f8fa3666fc6c765ace553888d6a330"
+        },
+        "@binding:Examples/doomsday.ml:412:4:DOOMSDAY_400_PERIOD:0": {
+          "annotations_after": 0,
+          "annotations_before": 23,
+          "proof_sha256": "34e1c43b4ed37af6e80023c6ee1331191b39435c310eca61c943c5a0043aca5d",
+          "sequent_sha256": "ec883c5773639670c404c644d7a72c05d61cff177502cf298ae1458e1500788d"
+        },
+        "@binding:Examples/doomsday.ml:419:4:YEAR_DOOMSDAY_400_PERIOD:0": {
+          "annotations_after": 0,
+          "annotations_before": 60,
+          "proof_sha256": "cf349d3928a3df8031fc32669756da7a89f22ccae9586757d8864c191f634cb7",
+          "sequent_sha256": "a609fb27dec07d97c57a11823ebd0ea77abbf07c1a4c46bdd4506a80bd18e4c7"
+        },
+        "@binding:Examples/doomsday.ml:434:4:CENTURY_BASE_ALL:0": {
+          "annotations_after": 0,
+          "annotations_before": 174,
+          "proof_sha256": "874f37c808d98a11d444cadfaf3e2f6625481939e36dd3e9c3bbd57759eabb37",
+          "sequent_sha256": "1f1e803fc1a764c468eecdde3ac98bbb81ba44be0ca310d392bb1fb9cf6b427b"
+        },
+        "@binding:Examples/doomsday.ml:460:4:YEAR_DOOMSDAY_EQ_DOOMSDAY:0": {
+          "annotations_after": 0,
+          "annotations_before": 113,
+          "proof_sha256": "49058e81b43b5f25112ac2e0285031206f41fcb9132a52457a044a947cd24638",
+          "sequent_sha256": "87407af974c985f13f1fd7ed8051bdddd5360ce7c59405f4b1a30ec14781e344"
+        },
+        "@binding:Examples/doomsday.ml:478:4:DOOMSDAY_CORRECT:0": {
+          "annotations_after": 0,
+          "annotations_before": 44,
+          "proof_sha256": "4678bff4e4dd4b69d4251b2b3b4842cf15a711334e60f3213f17110719a93151",
+          "sequent_sha256": "5652a35a58d359b312879a2c576a351fae27e3f9620c0c1308b4ca12e8f5c239"
+        },
+        "@binding:Examples/doomsday.ml:493:4:DOW_SHIFT:0": {
+          "annotations_after": 0,
+          "annotations_before": 72,
+          "proof_sha256": "cfb8c8968c64eb72eb4c2a01a23045fba69d6f48cbe8a69ca78f92a2288df005",
+          "sequent_sha256": "c6499ae5c6eb1d379491a9d054eb5b22bf17febe0e67a1be61d3d2fb580bc53b"
+        },
+        "@binding:Examples/doomsday.ml:504:4:DOW_FROM_DOOMSDAY:0": {
+          "annotations_after": 0,
+          "annotations_before": 152,
+          "proof_sha256": "bcc2906187a481ee2f623ed443d393006725c5bc2b1f958a5e23eeed316b20cb",
+          "sequent_sha256": "e9de7adb528ba1c4e3fba86fc3514f4e7dfd4cc104c20306d4c546885139d10c"
+        },
+        "@binding:Examples/doomsday.ml:534:4:CUMDAYS_400:0": {
+          "annotations_after": 0,
+          "annotations_before": 1,
+          "proof_sha256": "2f25158e2e56d2c97a91b64cdb05c95a2ea6d97ba638ea76b03a0f099b8e6898",
+          "sequent_sha256": "7d7811538c6767bad4d108446ff359e177da49a707cd38d49597e6960430752f"
+        },
+        "@binding:Examples/doomsday.ml:536:4:CUMULATIVE_DAYS_400_MOD7:0": {
+          "annotations_after": 0,
+          "annotations_before": 80,
+          "proof_sha256": "709decba9ae40df29850f630023ee3142fa93a1546e7e28ce9bbef8f57e971e1",
+          "sequent_sha256": "36eb76c324719ab99ae200665ae9fe178627002286b5f072e34205b7741019bb"
+        },
+        "@binding:Examples/doomsday.ml:556:4:DAY_OF_WEEK_400_PERIOD:0": {
+          "annotations_after": 0,
+          "annotations_before": 81,
+          "proof_sha256": "8dd2dc17b017dd16f0011596b07d2e52bf24ca728349f505febd23d9f0336cc4",
+          "sequent_sha256": "c7e16f19c4fc760b2116025b40218b5517a0dc5fda8781cfa75cbdaea3bc6dda"
+        },
+        "@binding:Examples/doomsday.ml:578:4:DOW_PERIOD:0": {
+          "annotations_after": 0,
+          "annotations_before": 78,
+          "proof_sha256": "add6c9ef3dd11c4926676bca52c2081f521f853b2178c14a81f878f2b2f174cd",
+          "sequent_sha256": "71521c39dd4922b012d2690e6d393975d3d7581036a5298b4519edefb90eca7d"
+        },
+        "@binding:Examples/doomsday.ml:593:4:DOOMSDAY_DATE_BOUND:0": {
+          "annotations_after": 0,
+          "annotations_before": 163,
+          "proof_sha256": "5eb2b7cdf039969fe5aace4f6fbf03d67fa6a7747e8fc1790cb16c58cb1a7dbc",
+          "sequent_sha256": "47eeedd76e76f70367c34bca2f84c2561241ccedca508de56cfc05f866acd981"
+        },
+        "@binding:Examples/doomsday.ml:620:4:DOOMSDAY_ALGORITHM_CORRECT:0": {
+          "annotations_after": 0,
+          "annotations_before": 233,
+          "proof_sha256": "077d032424cee12cd04b3a6ac375748b5fa9b7468c74f0fe3c2456c386b3d20e",
+          "sequent_sha256": "59cc432765d1064ecda21de0a52071ab43988302a3af72fecf97dbe728473671"
+        },
+        "@binding:Examples/doomsday.ml:62:4:LEAP_YEAR_2000:0": {
+          "annotations_after": 0,
+          "annotations_before": 1,
+          "proof_sha256": "637cd26aadd86ab6a99aa5466bfa01ac2dbbd97e88359bfa10efc732c6a6ae74",
+          "sequent_sha256": "929df71cae81badbe8900fc10643ec4e26426531358fc34d9c9b56074e20547e"
+        },
+        "@binding:Examples/doomsday.ml:662:4:DOOMSDAY_DAY_CORRECT:0": {
+          "annotations_after": 0,
+          "annotations_before": 33,
+          "proof_sha256": "f051a5f8b7015540331e7391ba8090c71e1d29bb961e0663e9b59ef3aa3725d7",
+          "sequent_sha256": "bad6d202952aae4eead1a93e3b9bfe4844fe6bccc8410f5421f9e9d17aa561ed"
+        },
+        "@binding:Examples/doomsday.ml:66:4:NOT_LEAP_YEAR_1900:0": {
+          "annotations_after": 0,
+          "annotations_before": 1,
+          "proof_sha256": "d990a9a2ede482a1f3cba75670428c1a503cf48bba57e6476c1f9e3487a07f28",
+          "sequent_sha256": "35ac1ef12809b813f239b8cb5d3a85c0ca9c04d3b70b52b87c00168c88bf9343"
+        },
+        "@binding:Examples/doomsday.ml:687:4:DAY_1776_7_4:0": {
+          "annotations_after": 0,
+          "annotations_before": 2,
+          "proof_sha256": "9e3bba466f0aa79d3ba09ef780bab4387b540546bc83ff2c7cd31b9d35af6b5a",
+          "sequent_sha256": "453802b6c827e0934bd15e0656040d994b567c5074647d28b44ec0b6e292d468"
+        },
+        "@binding:Examples/doomsday.ml:691:4:DAY_1969_7_20:0": {
+          "annotations_after": 0,
+          "annotations_before": 2,
+          "proof_sha256": "f84cfa9a170ec3038f51f633bb15336fae310039a0d232849a08070f54b50f85",
+          "sequent_sha256": "13dade4a7eff27e62e7507d775c6dcd040ca4cdad39b4222a0a3911967800ef8"
+        },
+        "@binding:Examples/doomsday.ml:695:4:DAY_1989_11_9:0": {
+          "annotations_after": 0,
+          "annotations_before": 2,
+          "proof_sha256": "9d5e30c4fb3122b00f6bf28e70609911b107c082e481f6a91fdf7511a42d68d6",
+          "sequent_sha256": "1bf5103bd5fe8994368fed7607b549236c0b0c814e3b27815b58c357421a8012"
+        },
+        "@binding:Examples/doomsday.ml:699:4:DAY_2000_1_1:0": {
+          "annotations_after": 0,
+          "annotations_before": 2,
+          "proof_sha256": "c97effe6f45785b7b6d3f3a1eb5e91ef785779cf8e107d50ccad99c71925b36f",
+          "sequent_sha256": "0b1ca69116443baea010f5ca2a10d08cccb75effd99fcaacf2b8677e5e157808"
+        },
+        "@binding:Examples/doomsday.ml:703:4:DAY_2026_3_26:0": {
+          "annotations_after": 0,
+          "annotations_before": 2,
+          "proof_sha256": "df3a78d8e93f6910876ace75a6d2f70962279774f73275c7a62bd9213a5d0003",
+          "sequent_sha256": "5a55ffaf6cc99e76e8ca413329c8c566391b8fbec910700f85e92fa9808926f6"
+        },
+        "@binding:Examples/doomsday.ml:707:4:DAY_1966_12_14:0": {
+          "annotations_after": 0,
+          "annotations_before": 2,
+          "proof_sha256": "10ec4a4e7d65df555338cec32dbe411528da0f2a1dbd294b9bfd525888f8cb9c",
+          "sequent_sha256": "f08528fc36b0032a3639b6148bbad810fc27d49ebb388bbd64eb9433122c6766"
+        },
+        "@binding:Examples/doomsday.ml:70:4:LEAP_YEAR_2024:0": {
+          "annotations_after": 0,
+          "annotations_before": 1,
+          "proof_sha256": "ee5e366dad4a49073d992d75e4b3ade269ccd1e015ef47400a8daba174d51c95",
+          "sequent_sha256": "e42b4d65b3271741f40324c5ec03d7ad44adaddd086775fc71ea0a554608ed93"
+        },
+        "@binding:Examples/doomsday.ml:711:4:DAY_2005_03_25:0": {
+          "annotations_after": 0,
+          "annotations_before": 2,
+          "proof_sha256": "0d11ec65c17dd1a06c22a05854f3c92c28ac43e89f22a6e1c28293e3b9a58bb6",
+          "sequent_sha256": "aac90279884e55e7eeec6a757e1bfc6d735db26d247c9dfb78eb5453ddac7e19"
+        },
+        "@binding:Examples/doomsday.ml:74:4:NOT_LEAP_YEAR_2023:0": {
+          "annotations_after": 0,
+          "annotations_before": 1,
+          "proof_sha256": "1a68f8386382c9d283e34471e67fc0d8182d20721ee201bfe41e5a1e02703e0c",
+          "sequent_sha256": "1513b5a42eb4e4dff4d0c95b6e1c7f54c2b9e86325b1a0b3253de917f03f6588"
+        },
+        "@binding:Examples/doomsday.ml:78:4:NOT_LEAP_YEAR_2100:0": {
+          "annotations_after": 0,
+          "annotations_before": 1,
+          "proof_sha256": "0a4aa06ba1ebc82acd12c77d247d7079368a66ad371dec585dac318fc3a35d73",
+          "sequent_sha256": "a8af95e225456dbd4e31048646191cf00d6daa4ac6b58a14388b52722fe5bec2"
+        },
+        "@binding:Examples/doomsday.ml:82:4:LEAP_YEAR_2400:0": {
+          "annotations_after": 0,
+          "annotations_before": 1,
+          "proof_sha256": "294cdb83cda14ab50aae0c33e87217e57a2a44224d5f103d76fbdb3d7eca2272",
+          "sequent_sha256": "97465631e8fcfdcd79938cd1647b5b9411cca4239c0d40d6f4bfd5689ecc2af4"
+        },
+        "@binding:Examples/doomsday.ml:92:4:DAYS_IN_MONTH_POS:0": {
+          "annotations_after": 0,
+          "annotations_before": 58,
+          "proof_sha256": "c54e5469c2c84796acf584808a30c18a064a195b0f990167a2c36ecec906ec35",
+          "sequent_sha256": "968a71ecb86706e012b543dbae930df38a4d6fcb8907e6957cea7d82b33651bf"
+        },
+        "@binding:Examples/doomsday.ml:97:4:DAYS_IN_MONTH_UPPER:0": {
+          "annotations_after": 0,
+          "annotations_before": 211,
+          "proof_sha256": "865a320ec739c35e212407f486749182da609f04edf92dac12a3331bee7fa8d2",
+          "sequent_sha256": "29b63d101097718ce8e52b3b19c147e5c4aea349e892a600010d73063b0ec36a"
+        }
+      },
+      "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+      "whole_original_sequents": 51
+    }
+  ],
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47932-ieee-typing-and-shared-core-origins"
+}

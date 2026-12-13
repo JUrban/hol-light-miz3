@@ -1,0 +1,58 @@
+{
+  "archives": [
+    "shared-core-frag-prog-and-doomsday-origins/archives/a4dff5ccd10f99bee48f.zip",
+    "shared-core-frag-prog-and-doomsday-origins/archives/d099497a475756241d8f.zip",
+    "shared-core-frag-prog-and-doomsday-origins/archives/c049f2cab6fb9c79456c.zip",
+    "ieee-float_thms-ranked-typing-original-driver/archives/selected.zip"
+  ],
+  "checkpoint": "native-233.zip",
+  "file": "IEEE/float_thms.hl",
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47932-ieee-typing-and-shared-core-origins",
+  "original_replay": {
+    "files": {
+      "IEEE/float_thms.hl": "5a6c297550c6b088b4e30e936be8912d3ace4175cbf8966d5b3a0e619a381d8d"
+    },
+    "loads": [
+      "IEEE/make.ml"
+    ],
+    "original_driver": "IEEE/make.ml",
+    "original_driver_prefix_sha256": "00eb6d848c5c8c611747aab5454feb2229b08742e6829f9eb57854fb8234e9eb",
+    "original_driver_sha256": "a0d7d76eb7bb2c88631ea4508145c44458a4c60f7ca3f9958f8d29166277421b",
+    "original_source_sha256": "7cf79db3d549c22a7ef3fcf74cddc669fbc941826e4fb021c7b3911e71111323",
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+  },
+  "selected": {
+    "@binding:IEEE/float_thms.hl:1171:4:FLOAT_RD_IS_FLOAT:0": {
+      "annotations_after": 0,
+      "annotations_before": 10839,
+      "proof_sha256": "c4eda7cdb64d2be70e98033540f882448ca5c5a601b7652da7c1d2d56a3264b8",
+      "sequent_sha256": "543de89a9248c28f06847ec48194809532afe300565ac961d8d1643bb12adf3a"
+    },
+    "@binding:IEEE/float_thms.hl:1725:4:FLOAT_RD_NEAREST_CLOSEST:0": {
+      "annotations_after": 0,
+      "annotations_before": 13307,
+      "proof_sha256": "a19e93e969fee32e2ea76edefc5d7fc8b6c793092d2285018dff562b901cd654",
+      "sequent_sha256": "af3cbb1f52b0aa78d2e258aa16fdab50d9da6658133810a94e2562ac5ec7f408"
+    },
+    "@binding:IEEE/float_thms.hl:2496:4:FLOAT_REVERSE_NORMALIZE_FLOAT:0": {
+      "annotations_after": 0,
+      "annotations_before": 6690,
+      "proof_sha256": "afa26ce4fd52fb1cb49b664e5dc146c0b92492ade1f220c9a2bdccde7884e94f",
+      "sequent_sha256": "c6f427a208eebc0d47fc4bf77ecd7023ccc1319ca545c8d67ed7701cdeaa8bde"
+    },
+    "@binding:IEEE/float_thms.hl:2959:4:FLOAT_IS_CLOSEST_FIXED:0": {
+      "annotations_after": 0,
+      "annotations_before": 10844,
+      "proof_sha256": "38f61679f1cc57a981664f8e96b205cadca0e61b0105557c53e5a25dab028ae2",
+      "sequent_sha256": "6b461f2b59710a0fe78adaf71667ae42ebc59ca1d475440a166f2829decb0569"
+    },
+    "@binding:IEEE/float_thms.hl:3719:4:FLOAT_RD_ZERO_EXISTS:0": {
+      "annotations_after": 0,
+      "annotations_before": 6095,
+      "proof_sha256": "5c6eaf6b154d4e731047643c154f31dea75d911a62c65340fffd8d6108522d8b",
+      "sequent_sha256": "89feca378b7ad57c3e2dc6fdfebf6da242d59e17fd84ed2cb86feeacb28bda1e"
+    }
+  },
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "whole_original_sequents": 78
+}
