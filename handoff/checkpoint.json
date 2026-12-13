@@ -4,8 +4,8 @@
   "base_commit": "60ea90417c2f1c8600e1d5c5ea5eb976a7a6fb10",
   "checked_positions": 19254,
   "files_with_positions": 334,
-  "raw_archives": 1533,
-  "member_count": 12581,
+  "raw_archives": 1535,
+  "member_count": 12583,
   "queues": [
     "continue-readable-sweep.py",
     "repair-wave-275-elliptic-curve-driver/run-articles.py",
@@ -1061,6 +1061,11 @@
       "file": "native-204.zip",
       "bytes": 433132,
       "sha256": "2b594943bd215552fb68e3ed1379d5b1653e00acb4424baeaa64837561c40823"
+    },
+    {
+      "file": "native-205.zip",
+      "bytes": 135079,
+      "sha256": "4ca963e7e52a3855a125300418b32d4929aab4564a98e2b6db3934d5ee3721b9"
     }
   ],
   "migration_checkpoint": {
@@ -4226,6 +4231,19 @@
         "source/Multivariate/metric.ml": {
           "archives": 1,
           "independently_checked_positions": 6
+        }
+      }
+    },
+    {
+      "part": "native-205.zip",
+      "native_runs": {
+        "Autoformalization/three_squares": {
+          "archives": 1,
+          "independently_checked_positions": 1
+        },
+        "source/Formal_ineqs/verifier/m_verifier.hl": {
+          "archives": 1,
+          "independently_checked_positions": 12
         }
       }
     }

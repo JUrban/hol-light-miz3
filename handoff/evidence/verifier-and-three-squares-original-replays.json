@@ -1,0 +1,123 @@
+{
+  "checkpoint": "native-205.zip",
+  "original_contexts": {
+    "Autoformalization/three_squares.ml": {
+      "archive": "three-squares-disc1-exact-original-tactic-from-verified-stage/archives/exact-original-tactic.zip",
+      "release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47674",
+      "selected": {
+        "@binding:Autoformalization/three_squares.ml:897:4:TSQ_DISC1:0": {
+          "proof_sha256": "61f596299066ac43ef3f1e393d3fabc5ea095f721f29cd68f2e144e5e66663ad",
+          "original_sequent_sha256": "457b9e75729a1ea43ebfb0d6d290fa90aae610bee56042102ce93bd18a5f8ebe"
+        }
+      },
+      "original_replay": {
+        "files": {
+          "Autoformalization/three_squares.ml": "bea17746172c3f02021a04dd9052a60e8c9fa906f9482bda6695197956a13337"
+        },
+        "loads": [
+          "Autoformalization/three_squares.ml"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+        "original_source_sha256": "174cf38a8d25aa8e1e5e4ddeb6e03359ec47c5b07d17c9051c815431b4c58e90",
+        "shared_needs_in_order": [
+          "Library/jacobi.ml",
+          "100/dirichlet.ml"
+        ]
+      },
+      "whole_original_sequents": 89,
+      "attempts": {
+        "@binding:Autoformalization/three_squares.ml:897:4:TSQ_DISC1:0": "checked"
+      }
+    },
+    "Formal_ineqs/verifier/m_verifier.hl": {
+      "archive": "formal-verifier-original-private-module/archives/fe02094bdb0ee9fa0012.zip",
+      "release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47688",
+      "selected": {
+        "@binding:Formal_ineqs/verifier/m_verifier.hl:151:4:M_verifier.M_RESTRICT_RIGHT_LEMMA:0": {
+          "proof_sha256": "d93ab61530f3e0ef3ac0100b05678e01c4375ded4de56bdd504cfda27f4f624d",
+          "original_sequent_sha256": "f52e1e5548870e25151ae1552c02283a01db5f45d6d53adaa487a5e7e7cf57bc"
+        },
+        "@binding:Formal_ineqs/verifier/m_verifier.hl:181:4:M_verifier.M_RESTRICT_LEFT_LEMMA:0": {
+          "proof_sha256": "afed49caf2d98ea5d9bbcf1e27e32b9959a7959ce192bd13c2d5d085f2e4697d",
+          "original_sequent_sha256": "8313cf3aba441372356441faa58d235c2b1714e94f3b07bb00729d3b176f915a"
+        },
+        "@binding:Formal_ineqs/verifier/m_verifier.hl:282:4:M_verifier.M_CELL_PASS_LEMMA':0": {
+          "proof_sha256": "7cc0584b975c150100016caa3e0e04a352e58d6b827b3f1b8cacbd503a1ef610",
+          "original_sequent_sha256": "15d052aa32065708643a7d751a3682acb84ea1a14725e8f652f9c045d7a095b9"
+        },
+        "@binding:Formal_ineqs/verifier/m_verifier.hl:283:4:M_verifier.M_CELL_LIST_PASS1_LEMMA':0": {
+          "proof_sha256": "9eb47ee1d3b5d27bc8fda6b0bc542e3f5ae89f37ede22bcdbdc3830e3f8fccf7",
+          "original_sequent_sha256": "985a7f1abbdae99cdec35946b9f8e232c06f6b3354fa9c8248142018d390ab18"
+        },
+        "@binding:Formal_ineqs/verifier/m_verifier.hl:407:4:M_verifier.GLUE_LEMMA:0": {
+          "proof_sha256": "7802a3937833aceec196d5c1b103b0a33ae993f94e407f9f34f4977fc8635063",
+          "original_sequent_sha256": "55e0c6198c11f0ae0fe4ab6f2ab643e77eb3256ade73eec730a6aca2ef47a0c2"
+        },
+        "@binding:Formal_ineqs/verifier/m_verifier.hl:459:4:M_verifier.M_CELL_LIST_PASS_GLUE_LEMMA:0": {
+          "proof_sha256": "c17ee9980e703c99064fbf9591da1f2101ba07b597e5642ee522d1da1697d786",
+          "original_sequent_sha256": "efd45dc6310e52aaddaaf0dd40d7532e718417cd5c4c2374b53c525caf981609"
+        },
+        "@binding:Formal_ineqs/verifier/m_verifier.hl:601:4:M_verifier.DIFF2_DOMAIN_IMP_CONTINUOUS_ON:0": {
+          "proof_sha256": "06ff0fcfc86e288c607968ccd980ad94f6d7188822928af07f23d42d54744bbb",
+          "original_sequent_sha256": "c66957be2d9361c5bdd50e30376b60c43c3f2a3d90f3c6edc81773f93d9fb2b8"
+        },
+        "@binding:Formal_ineqs/verifier/m_verifier.hl:611:4:M_verifier.M_CELL_INCREASING_PASS_LEMMA:0": {
+          "proof_sha256": "54550fc9f7d0df77da3df13a332f5bb71f1eeabe89c60eb566ebd57c495c1d22",
+          "original_sequent_sha256": "daa100e9f6ca5219062506ec0a44fd23dbdb62413b81fb76dfdf1268ad31b88b"
+        },
+        "@binding:Formal_ineqs/verifier/m_verifier.hl:678:4:M_verifier.M_CELL_DECREASING_PASS_LEMMA:0": {
+          "proof_sha256": "16cfbedb1e35e1e9c37eba27add20c62282297851decec9d334631fba4e88717",
+          "original_sequent_sha256": "3f0f47661f07b5cb6e693fb375114386be20b346c47841c30877d47806f49639"
+        },
+        "@binding:Formal_ineqs/verifier/m_verifier.hl:744:4:M_verifier.M_CELL_CONVEX_PASS_LEMMA:0": {
+          "proof_sha256": "bf6e108eed3552e20aca7b641efbaaee74d00fe313a9d8c5e637cb1092f03648",
+          "original_sequent_sha256": "77c1c95d15213d0e4b22511d6d215c4f11d9bf489cec6f00b9aa4d438b8a4222"
+        },
+        "@binding:Formal_ineqs/verifier/m_verifier.hl:836:4:M_verifier.ITLIST_DISJ_EXISTS:0": {
+          "proof_sha256": "be68056eec2c0da5b3eeed05b7a3e953a7d6a9f15003b8762a10679ccde4d85a",
+          "original_sequent_sha256": "2c29f6a65d43454c12494b8d4e10e63eda28c1ffe466187cd662941a81f56339"
+        },
+        "@binding:Formal_ineqs/verifier/m_verifier.hl:854:4:M_verifier.ONE_POINT_INTERVAL:0": {
+          "proof_sha256": "f9bce97701bfa9d558881a5d337837d52c0bb5461f3b7fa989f33d1711ea6345",
+          "original_sequent_sha256": "d60b47789b0718c930c99b8d79bf2ca23a130d495a0595401383b3ebf925967e"
+        }
+      },
+      "original_replay": {
+        "files": {
+          "Formal_ineqs/verifier/m_verifier.hl": "19ff224d10fd9fb9401dd7656f2da521c33ac118f4aeba6269e691d9fc76d271"
+        },
+        "loads": [
+          "Formal_ineqs/make.ml"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+        "original_driver": "Formal_ineqs/make.ml",
+        "original_driver_sha256": "33436ce0ed242c0e0ec1995db0f5b327edcf16b8df0f1dea3704789fa3390efc",
+        "original_source_sha256": "315e836fc1cc0fbe0cdd74b68a97c16e4cf68fdea895c31bcda46488d283c6ab",
+        "shared_needs_in_order": [
+          "Multivariate/realanalysis.ml"
+        ]
+      },
+      "whole_original_sequents": 33,
+      "attempts": {
+        "@binding:Formal_ineqs/verifier/m_verifier.hl:41:4:M_verifier.BOUNDED_INTERVAL_ARITH_IMP_HI':0": "check_failed",
+        "@binding:Formal_ineqs/verifier/m_verifier.hl:45:4:M_verifier.BOUNDED_INTERVAL_ARITH_IMP_LO':0": "check_failed",
+        "@binding:Formal_ineqs/verifier/m_verifier.hl:151:4:M_verifier.M_RESTRICT_RIGHT_LEMMA:0": "checked",
+        "@binding:Formal_ineqs/verifier/m_verifier.hl:181:4:M_verifier.M_RESTRICT_LEFT_LEMMA:0": "checked",
+        "@binding:Formal_ineqs/verifier/m_verifier.hl:282:4:M_verifier.M_CELL_PASS_LEMMA':0": "checked",
+        "@binding:Formal_ineqs/verifier/m_verifier.hl:283:4:M_verifier.M_CELL_LIST_PASS1_LEMMA':0": "checked",
+        "@binding:Formal_ineqs/verifier/m_verifier.hl:285:4:M_verifier.M_CELL_PASS_INTERVAL_LEMMA':0": "check_failed",
+        "@binding:Formal_ineqs/verifier/m_verifier.hl:290:4:M_verifier.M_CELL_LIST_PASS1_INTERVAL_LEMMA':0": "check_failed",
+        "@binding:Formal_ineqs/verifier/m_verifier.hl:365:4:M_verifier.M_CELL_PASS_SUBDOMAIN':0": "check_failed",
+        "@binding:Formal_ineqs/verifier/m_verifier.hl:369:4:M_verifier.M_CELL_LIST_PASS_SUBDOMAIN':0": "check_failed",
+        "@binding:Formal_ineqs/verifier/m_verifier.hl:407:4:M_verifier.GLUE_LEMMA:0": "checked",
+        "@binding:Formal_ineqs/verifier/m_verifier.hl:459:4:M_verifier.M_CELL_LIST_PASS_GLUE_LEMMA:0": "checked",
+        "@binding:Formal_ineqs/verifier/m_verifier.hl:601:4:M_verifier.DIFF2_DOMAIN_IMP_CONTINUOUS_ON:0": "checked",
+        "@binding:Formal_ineqs/verifier/m_verifier.hl:611:4:M_verifier.M_CELL_INCREASING_PASS_LEMMA:0": "checked",
+        "@binding:Formal_ineqs/verifier/m_verifier.hl:678:4:M_verifier.M_CELL_DECREASING_PASS_LEMMA:0": "checked",
+        "@binding:Formal_ineqs/verifier/m_verifier.hl:744:4:M_verifier.M_CELL_CONVEX_PASS_LEMMA:0": "checked",
+        "@binding:Formal_ineqs/verifier/m_verifier.hl:836:4:M_verifier.ITLIST_DISJ_EXISTS:0": "checked",
+        "@binding:Formal_ineqs/verifier/m_verifier.hl:854:4:M_verifier.ONE_POINT_INTERVAL:0": "checked"
+      }
+    }
+  }
+}

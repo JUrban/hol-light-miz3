@@ -144,6 +144,8 @@ The original-tactic retry supplied 5 more automatic proofs in `Examples/misiurew
 
 The original-tactic retry supplied 2 more automatic proofs in `Multivariate/topology.ml`. The full original article replays matched 2,450 sequents. [Replay evidence](evidence/retained-original-tactics-current-lexer-topology.json)
 
+The original Three Squares loader matched all 89 rewritten sequents, including the recovered proof of `TSQ_DISC1`. The original Formal Inequalities driver matched 33 verifier sequents, including 12 automatic recoveries. [Replay evidence](evidence/verifier-and-three-squares-original-replays.json)
+
 ## Readability and the reported examples
 
 Six automatic Metric proof reprints reduced explicit type annotations from 56,829 to 399. All six passed independent checking. The complete original loader matched 2,464 rewritten sequents. [Replay evidence](evidence/metric-ranked-archived-compaction.json)
