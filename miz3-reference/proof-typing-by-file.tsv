@@ -323,6 +323,7 @@ calc_int.ml	24	152	15
 Examples/solovay.ml	19	147	20
 IEEE/ieee_thms.hl	32	132	22
 EC/montgomery.ml	16	124	4
+Formal_ineqs/arith/more_float.hl	30	124	19
 Tutorial/Changing_proof_style.ml	1	121	4
 Library/rstc.ml	119	119	4
 UnitTests/basic_tests.ml	9	114	12
@@ -363,7 +364,6 @@ RichterHilbertAxiomGeometry/error-checking.ml	4	34	7
 Tutorial/Semantics_of_programming_languages_shallow.ml	23	33	5
 canon.ml	7	33	11
 EC/formulary_jacobian.ml	8	32	1
-Formal_ineqs/arith/more_float.hl	22	32	16
 Tutorial/HOL_basics.ml	1	32	4
 Rqe/defs.ml	6	31	10
 Rqe/testform_thms.ml	32	31	3

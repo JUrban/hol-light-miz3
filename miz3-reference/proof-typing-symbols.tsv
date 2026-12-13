@@ -1,6 +1,6 @@
 symbol	count
 x	326013
-real_of_num	144373
+real_of_num	144380
 f	126036
 s	124392
 n	122259
@@ -28,9 +28,9 @@ j	29190
 q	28546
 real_sub	24910
 x'	24267
-_0	24170
+_0	24195
 h	24066
-NUMERAL	23869
+NUMERAL	23876
 real_add	23739
 top	23272
 fmt	22080
@@ -41,7 +41,7 @@ real_div	20445
 real_pow	20330
 G	19512
 closed_interval	18934
-BIT1	18715
+BIT1	18722
 l	18518
 vector_norm	15235
 /\	15071
@@ -53,7 +53,7 @@ P	12999
 SUC	12891
 real_inv	12789
 !	12623
-=	12313
+=	12318
 w	11625
 B	11622
 topspace	10591
@@ -87,10 +87,10 @@ poly	5855
 C	5798
 y'	5759
 ring_0	5700
-BIT0	5636
+BIT0	5640
 int_add	5602
 flr	5427
-F	5111
+F	5120
 num_divides	5090
 CONS	5075
 int_neg	5063
@@ -253,8 +253,8 @@ real_integral	1339
 convex	1334
 fround	1331
 \/*	1327
+interval_arith	1314
 t0	1314
-interval_arith	1312
 matrix_mul	1303
 st	1288
 greatest_r	1287
@@ -472,13 +472,13 @@ group_inv	503
 subgroup_generated	498
 neut	493
 EXIST_TRANSITION	488
+float_num	487
 monomial_1	485
 number	484
 euclid'd_euclid	480
 real_sums	480
 diameter	479
 expectation	478
-float_num	478
 lnorm	478
 tile_ler	478
 dom	475
@@ -1440,6 +1440,7 @@ jordan'cell	46
 monomial_le	46
 word_shl	46
 Assign	45
+D50	45
 M1	45
 algebraic_span	45
 day_of_week	45
@@ -1533,7 +1534,6 @@ tholds	38
 wn	37
 word_INT_MIN	37
 !*	36
-D50	36
 GL_STDREL	36
 M2	36
 QSORT	36
@@ -1651,6 +1651,7 @@ random_variable	30
 u3	30
 zset	30
 ARBITRARY	29
+D1	29
 _3720132	29
 carleson_Pseq	29
 d3	29
@@ -1703,7 +1704,6 @@ segment	27
 term_valuation	27
 u''''	27
 word_pmul	27
-D1	26
 FC	26
 MIN	26
 carleson_amd	26
@@ -2395,6 +2395,7 @@ ys	6
 A2	5
 AR	5
 CRIGHT	5
+D2	5
 ENR	5
 FORM	5
 Fn	5
@@ -2679,7 +2680,6 @@ z'''	3
 ASSOC	2
 Andj	2
 CALLORDER	2
-D2	2
 DD	2
 GCD	2
 GL_STANDARD_MODEL	2
@@ -2889,6 +2889,8 @@ zw	2
 ACONV	1
 Between	1
 D100	1
+D3	1
+D4	1
 D49	1
 E'	1
 EQV	1

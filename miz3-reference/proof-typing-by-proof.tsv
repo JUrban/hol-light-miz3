@@ -6866,6 +6866,7 @@ Formal_ineqs/arith/arith_float.hl	@binding:Formal_ineqs/arith/arith_float.hl:120
 Formal_ineqs/arith/arith_float.hl	@binding:Formal_ineqs/arith/arith_float.hl:1204:4:Arith_float.Float_ops.FLOAT_MUL_x0_lo':0	18	13
 Formal_ineqs/arith/arith_float.hl	@binding:Formal_ineqs/arith/arith_float.hl:1623:4:Arith_float.Float_ops.FLOAT_DIV_0x_hi':0	18	13
 Formal_ineqs/arith/arith_float.hl	@binding:Formal_ineqs/arith/arith_float.hl:1624:4:Arith_float.Float_ops.FLOAT_DIV_0x_lo':0	18	13
+Formal_ineqs/arith/more_float.hl	@binding:Formal_ineqs/arith/more_float.hl:123:4:More_float.two_interval:0	18	10
 Formal_ineqs/taylor/m_taylor.hl	@binding:Formal_ineqs/taylor/m_taylor.hl:1078:4:M_taylor.M_TAYLOR_BOUND':0	18	1
 GL/misc.ml	@binding:GL/misc.ml:83:4:LISTDIFF_SUBLIST:0	18	5
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:18358:4:planar_iso:0	18	2
@@ -7022,6 +7023,7 @@ Examples/doomsday.ml	@binding:Examples/doomsday.ml:406:4:LEAP_YEAR_400_PERIOD:0	
 Examples/machin.ml	@binding:Examples/machin.ml:654:4:STRASSNITZKY_MACHIN:0	17	5
 Examples/misiurewicz.ml	@binding:Examples/misiurewicz.ml:195:4:LEMMA_3:0	17	4
 Examples/prog.ml	@binding:Examples/prog.ml:213:4:WP_TOTAL:0	17	6
+Formal_ineqs/arith/more_float.hl	@binding:Formal_ineqs/arith/more_float.hl:122:4:More_float.one_interval:0	17	9
 Formal_ineqs/taylor/m_taylor_arith.hl	@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1472:4:M_taylor_arith.iabs_lemma:0	17	12
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:3420:4:Multivariate_taylor.partial2_x:0	17	7
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:1797:4:ADD_HERM_UNBOUNDED:0	17	2
@@ -7815,6 +7817,7 @@ Examples/multiwf.ml	@binding:Examples/multiwf.ml:65:4:MEMPTY:0	13	6
 Examples/prog.ml	@binding:Examples/prog.ml:289:4:CORRECT_ASSIGN:0	13	6
 Examples/reduct.ml	@binding:Examples/reduct.ml:159:4:RTC_CR:0	13	5
 Examples/reduct.ml	@binding:Examples/reduct.ml:386:4:JOINABLE_REFL:0	13	5
+Formal_ineqs/arith/more_float.hl	@binding:Formal_ineqs/arith/more_float.hl:102:4:More_float.float4_eq:0	13	10
 Formal_ineqs/arith/more_float.hl	@binding:Formal_ineqs/arith/more_float.hl:358:4:More_float.float_inv2_th:0	13	11
 Formal_ineqs/verifier/m_verifier.hl	@binding:Formal_ineqs/verifier/m_verifier.hl:744:4:M_verifier.M_CELL_CONVEX_PASS_LEMMA:0	13	2
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:1055:4:ADD_LINCOP:0	13	1
@@ -8099,6 +8102,8 @@ Examples/pell.ml	@binding:Examples/pell.ml:339:4:X_DEGENERATE:0	12	2
 Examples/prog.ml	@binding:Examples/prog.ml:448:4:VC_SEQ_ASSERT_LEFT:0	12	6
 Examples/prog.ml	@binding:Examples/prog.ml:453:4:VC_SEQ_ASSERT_RIGHT:0	12	6
 Examples/ste.ml	@binding:Examples/ste.ml:37:4:quat_DISTINCT:0	12	4
+Formal_ineqs/arith/more_float.hl	@binding:Formal_ineqs/arith/more_float.hl:100:4:More_float.float2_eq:0	12	10
+Formal_ineqs/arith/more_float.hl	@binding:Formal_ineqs/arith/more_float.hl:101:4:More_float.float3_eq:0	12	9
 Formal_ineqs/list/more_list.hl	@binding:Formal_ineqs/list/more_list.hl:117:4:More_list.LENGTH_BUTLAST:0	12	2
 Formal_ineqs/taylor/m_taylor.hl	@binding:Formal_ineqs/taylor/m_taylor.hl:178:4:M_taylor.MK_CELL_DOMAIN:0	12	2
 Formal_ineqs/taylor/m_taylor_arith.hl	@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1643:4:M_taylor_arith.float_neg1_eq:0	12	10
@@ -8398,6 +8403,7 @@ Examples/multiwf.ml	@binding:Examples/multiwf.ml:13:4:UNION_NONZERO:0	11	3
 Examples/pell.ml	@binding:Examples/pell.ml:722:4:X_INCREASES_SUC:0	11	4
 Examples/prog.ml	@binding:Examples/prog.ml:364:4:CORRECT_ASSERT:0	11	5
 Examples/prog.ml	@binding:Examples/prog.ml:472:4:VC_SEQ_ASSIGN_RIGHT:0	11	6
+Formal_ineqs/arith/more_float.hl	@binding:Formal_ineqs/arith/more_float.hl:99:4:More_float.float1_eq:0	11	9
 Formal_ineqs/list/list_float.hl	@binding:Formal_ineqs/list/list_float.hl:101:4:List_float.LIST_SUM2_0_LE':0	11	8
 Formal_ineqs/list/more_list.hl	@binding:Formal_ineqs/list/more_list.hl:27:4:More_list.LENGTH_REVERSE:0	11	2
 Formal_ineqs/taylor/m_taylor.hl	@binding:Formal_ineqs/taylor/m_taylor.hl:1278:4:M_taylor.M_TAYLOR_PARTIAL_BOUND':0	11	1
@@ -9141,6 +9147,7 @@ Examples/mccarthy.ml	@binding:Examples/mccarthy.ml:147:4:UPDATE_SAME:0	9	4
 Examples/multiwf.ml	@binding:Examples/multiwf.ml:25:4:multiset_tybij_th:0	9	3
 Examples/prog.ml	@binding:Examples/prog.ml:174:4:SEM_ASSERT:0	9	5
 Examples/prog.ml	@binding:Examples/prog.ml:63:4:IMPLIES_TRANS:0	9	3
+Formal_ineqs/arith/more_float.hl	@binding:Formal_ineqs/arith/more_float.hl:98:4:More_float.float0_eq:0	9	7
 Formal_ineqs/taylor/m_taylor.hl	@binding:Formal_ineqs/taylor/m_taylor.hl:385:4:M_taylor.diff2c_domain_pow:0	9	2
 Formal_ineqs/taylor/m_taylor_arith.hl	@binding:Formal_ineqs/taylor/m_taylor_arith.hl:719:4:M_taylor_arith.second_partial_uni_compose':0	9	1
 Formal_ineqs/trig/cos_eval.hl	@binding:Formal_ineqs/trig/cos_eval.hl:322:4:Cos_eval.cos_high_trivial:0	9	8
@@ -36571,6 +36578,7 @@ Formal_ineqs/arith/more_float.hl	@binding:Formal_ineqs/arith/more_float.hl:509:4
 Formal_ineqs/arith/more_float.hl	@binding:Formal_ineqs/arith/more_float.hl:510:4:More_float.ADD_INEQ_LO:0	0	0
 Formal_ineqs/arith/more_float.hl	@binding:Formal_ineqs/arith/more_float.hl:511:4:More_float.SUB_INEQ_HI:0	0	0
 Formal_ineqs/arith/more_float.hl	@binding:Formal_ineqs/arith/more_float.hl:512:4:More_float.SUB_INEQ_LO:0	0	0
+Formal_ineqs/arith/more_float.hl	@binding:Formal_ineqs/arith/more_float.hl:513:4:More_float.MUL_INEQ_HI:0	0	0
 Formal_ineqs/arith/more_float.hl	@binding:Formal_ineqs/arith/more_float.hl:519:4:More_float.MUL_INEQ_POS_CONST_HI:0	0	0
 Formal_ineqs/arith/num_exp_theory.hl	@binding:Formal_ineqs/arith/num_exp_theory.hl:114:4:Num_exp_theory.NUM_EXP_LE1_EQ:0	0	0
 Formal_ineqs/arith/num_exp_theory.hl	@binding:Formal_ineqs/arith/num_exp_theory.hl:125:4:Num_exp_theory.NUM_EXP_LE2_EQ:0	0	0

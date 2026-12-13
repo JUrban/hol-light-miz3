@@ -128,82 +128,51 @@ selector	producer	independent_checker	run	detail
 @binding:Formal_ineqs/arith/float_pow.hl:126:4:Float_pow.float_pow0_lo:0	source_failed		runs/repair-wave-262-private-compiler-paths/06e43ae6b6edefcd3671/	Unbound value th_rule
 @binding:Formal_ineqs/arith/float_pow.hl:126:4:Float_pow.float_pow0_lo:0	source_failed		runs/repair-wave-265-composed-source-rules/aba4a4d81580b2c6225f/	Unbound value th_rule
 @binding:Formal_ineqs/arith/float_pow.hl:126:4:Float_pow.float_pow0_lo:0	source_failed		runs/repair-wave-269-private-theorem-citations/aba4a4d81580b2c6225f/	Unbound value th_rule
+@binding:Formal_ineqs/arith/float_pow.hl:126:4:Float_pow.float_pow0_lo:0	source_failed		runs/formal-float-arithmetic-original-driver/12e549c130e7c5b4cbdf/	Unbound value th_rule
 @binding:Formal_ineqs/arith/float_pow.hl:347:4:Float_pow.float_interval_pow0:0	source_failed		runs/repair-wave-257-private-floating-arithmetic/06e43ae6b6edefcd3671/	Unbound value th_rule
 @binding:Formal_ineqs/arith/float_pow.hl:347:4:Float_pow.float_interval_pow0:0	source_failed		runs/repair-wave-262-private-compiler-paths/06e43ae6b6edefcd3671/	Unbound value th_rule
 @binding:Formal_ineqs/arith/float_pow.hl:347:4:Float_pow.float_interval_pow0:0	source_failed		runs/repair-wave-265-composed-source-rules/aba4a4d81580b2c6225f/	Unbound value th_rule
 @binding:Formal_ineqs/arith/float_pow.hl:347:4:Float_pow.float_interval_pow0:0	source_failed		runs/repair-wave-269-private-theorem-citations/aba4a4d81580b2c6225f/	Unbound value th_rule
+@binding:Formal_ineqs/arith/float_pow.hl:347:4:Float_pow.float_interval_pow0:0	source_failed		runs/formal-float-arithmetic-original-driver/12e549c130e7c5b4cbdf/	Unbound value th_rule
 @binding:Formal_ineqs/arith/float_pow.hl:356:4:Float_pow.float_interval_pow_ft:0	source_failed		runs/repair-wave-257-private-floating-arithmetic/06e43ae6b6edefcd3671/	Unbound value th_rule
 @binding:Formal_ineqs/arith/float_pow.hl:356:4:Float_pow.float_interval_pow_ft:0	source_failed		runs/repair-wave-262-private-compiler-paths/06e43ae6b6edefcd3671/	Unbound value th_rule
 @binding:Formal_ineqs/arith/float_pow.hl:356:4:Float_pow.float_interval_pow_ft:0	source_failed		runs/repair-wave-265-composed-source-rules/aba4a4d81580b2c6225f/	Unbound value th_rule
 @binding:Formal_ineqs/arith/float_pow.hl:356:4:Float_pow.float_interval_pow_ft:0	source_failed		runs/repair-wave-269-private-theorem-citations/aba4a4d81580b2c6225f/	Unbound value th_rule
+@binding:Formal_ineqs/arith/float_pow.hl:356:4:Float_pow.float_interval_pow_ft:0	source_failed		runs/formal-float-arithmetic-original-driver/12e549c130e7c5b4cbdf/	Unbound value th_rule
 @binding:Formal_ineqs/arith/float_pow.hl:425:4:Float_pow.float_interval_pow_even_tf:0	source_failed		runs/repair-wave-257-private-floating-arithmetic/06e43ae6b6edefcd3671/	Unbound value th_rule
 @binding:Formal_ineqs/arith/float_pow.hl:425:4:Float_pow.float_interval_pow_even_tf:0	source_failed		runs/repair-wave-262-private-compiler-paths/06e43ae6b6edefcd3671/	Unbound value th_rule
 @binding:Formal_ineqs/arith/float_pow.hl:425:4:Float_pow.float_interval_pow_even_tf:0	source_failed		runs/repair-wave-265-composed-source-rules/aba4a4d81580b2c6225f/	Unbound value th_rule
 @binding:Formal_ineqs/arith/float_pow.hl:425:4:Float_pow.float_interval_pow_even_tf:0	source_failed		runs/repair-wave-269-private-theorem-citations/aba4a4d81580b2c6225f/	Unbound value th_rule
+@binding:Formal_ineqs/arith/float_pow.hl:425:4:Float_pow.float_interval_pow_even_tf:0	source_failed		runs/formal-float-arithmetic-original-driver/12e549c130e7c5b4cbdf/	Unbound value th_rule
 @binding:Formal_ineqs/arith/float_pow.hl:96:4:Float_pow.float_pow0_hi:0	source_failed		runs/repair-wave-257-private-floating-arithmetic/06e43ae6b6edefcd3671/	Unbound value float_eq Hint: Did you mean float_ge0, float_hi, float_le, float_le0, float_lo, float_lt or float_tm?
 @binding:Formal_ineqs/arith/float_pow.hl:96:4:Float_pow.float_pow0_hi:0	source_failed		runs/repair-wave-262-private-compiler-paths/06e43ae6b6edefcd3671/	Unbound value float_eq Hint: Did you mean float_ge0, float_hi, float_le, float_le0, float_lo, float_lt or float_tm?
 @binding:Formal_ineqs/arith/float_pow.hl:96:4:Float_pow.float_pow0_hi:0	source_failed		runs/repair-wave-265-composed-source-rules/aba4a4d81580b2c6225f/	Unbound value float_eq Hint: Did you mean float_ge0, float_hi, float_le, float_le0, float_lo, float_lt or float_tm?
 @binding:Formal_ineqs/arith/float_pow.hl:96:4:Float_pow.float_pow0_hi:0	source_failed		runs/repair-wave-269-private-theorem-citations/aba4a4d81580b2c6225f/	Unbound value float_eq Hint: Did you mean float_ge0, float_hi, float_le, float_le0, float_lo, float_lt or float_tm?
-@binding:Formal_ineqs/arith/more_float.hl:100:4:More_float.float2_eq:0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
-@binding:Formal_ineqs/arith/more_float.hl:100:4:More_float.float2_eq:0	source_failed		runs/repair-wave-257-private-floating-arithmetic/136df170aa02e175c60e/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/arith/more_float.hl:100:4:More_float.float2_eq:0	source_failed		runs/repair-wave-262-private-compiler-paths/136df170aa02e175c60e/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/arith/more_float.hl:100:4:More_float.float2_eq:0	source_failed		runs/repair-wave-265-composed-source-rules/9499a7174bc17a87f338/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/arith/more_float.hl:100:4:More_float.float2_eq:0	source_failed		runs/repair-wave-269-private-theorem-citations/9499a7174bc17a87f338/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/arith/more_float.hl:101:4:More_float.float3_eq:0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
-@binding:Formal_ineqs/arith/more_float.hl:101:4:More_float.float3_eq:0	source_failed		runs/repair-wave-257-private-floating-arithmetic/136df170aa02e175c60e/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/arith/more_float.hl:101:4:More_float.float3_eq:0	source_failed		runs/repair-wave-262-private-compiler-paths/136df170aa02e175c60e/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/arith/more_float.hl:101:4:More_float.float3_eq:0	source_failed		runs/repair-wave-265-composed-source-rules/9499a7174bc17a87f338/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/arith/more_float.hl:101:4:More_float.float3_eq:0	source_failed		runs/repair-wave-269-private-theorem-citations/9499a7174bc17a87f338/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/arith/more_float.hl:102:4:More_float.float4_eq:0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
-@binding:Formal_ineqs/arith/more_float.hl:102:4:More_float.float4_eq:0	source_failed		runs/repair-wave-257-private-floating-arithmetic/136df170aa02e175c60e/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/arith/more_float.hl:102:4:More_float.float4_eq:0	source_failed		runs/repair-wave-262-private-compiler-paths/136df170aa02e175c60e/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/arith/more_float.hl:102:4:More_float.float4_eq:0	source_failed		runs/repair-wave-265-composed-source-rules/9499a7174bc17a87f338/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/arith/more_float.hl:102:4:More_float.float4_eq:0	source_failed		runs/repair-wave-269-private-theorem-citations/9499a7174bc17a87f338/	Failure("unsupported HOL theorem expression: ")
+@binding:Formal_ineqs/arith/float_pow.hl:96:4:Float_pow.float_pow0_hi:0	source_failed		runs/formal-float-arithmetic-original-driver/12e549c130e7c5b4cbdf/	Unbound value float_eq Hint: Did you mean float_ge0, float_hi, float_le, float_le0, float_lo, float_lt or float_tm?
 @binding:Formal_ineqs/arith/more_float.hl:105:13:More_float.num2_eq:0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Failure("unsupported HOL theorem expression: conv")
 @binding:Formal_ineqs/arith/more_float.hl:105:13:More_float.num2_eq:0	source_failed		runs/repair-wave-257-private-floating-arithmetic/136df170aa02e175c60e/	Failure("unsupported HOL theorem expression: conv")
 @binding:Formal_ineqs/arith/more_float.hl:105:13:More_float.num2_eq:0	source_failed		runs/repair-wave-262-private-compiler-paths/136df170aa02e175c60e/	Failure("unsupported HOL theorem expression: conv")
 @binding:Formal_ineqs/arith/more_float.hl:105:13:More_float.num2_eq:0	source_failed		runs/repair-wave-265-composed-source-rules/9499a7174bc17a87f338/	Failure("unsupported HOL theorem expression: conv")
 @binding:Formal_ineqs/arith/more_float.hl:105:13:More_float.num2_eq:0	source_failed		runs/repair-wave-269-private-theorem-citations/9499a7174bc17a87f338/	Failure("unsupported HOL theorem expression: conv")
+@binding:Formal_ineqs/arith/more_float.hl:105:13:More_float.num2_eq:0	source_failed		runs/formal-float-arithmetic-original-driver/12e549c130e7c5b4cbdf/	Failure("unsupported HOL theorem expression: conv")
 @binding:Formal_ineqs/arith/more_float.hl:105:22:More_float.num3_eq:0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Failure("unsupported HOL theorem expression: conv")
 @binding:Formal_ineqs/arith/more_float.hl:105:22:More_float.num3_eq:0	source_failed		runs/repair-wave-257-private-floating-arithmetic/136df170aa02e175c60e/	Failure("unsupported HOL theorem expression: conv")
 @binding:Formal_ineqs/arith/more_float.hl:105:22:More_float.num3_eq:0	source_failed		runs/repair-wave-262-private-compiler-paths/136df170aa02e175c60e/	Failure("unsupported HOL theorem expression: conv")
 @binding:Formal_ineqs/arith/more_float.hl:105:22:More_float.num3_eq:0	source_failed		runs/repair-wave-265-composed-source-rules/9499a7174bc17a87f338/	Failure("unsupported HOL theorem expression: conv")
 @binding:Formal_ineqs/arith/more_float.hl:105:22:More_float.num3_eq:0	source_failed		runs/repair-wave-269-private-theorem-citations/9499a7174bc17a87f338/	Failure("unsupported HOL theorem expression: conv")
+@binding:Formal_ineqs/arith/more_float.hl:105:22:More_float.num3_eq:0	source_failed		runs/formal-float-arithmetic-original-driver/12e549c130e7c5b4cbdf/	Failure("unsupported HOL theorem expression: conv")
 @binding:Formal_ineqs/arith/more_float.hl:105:4:More_float.num1_eq:0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Failure("unsupported HOL theorem expression: conv")
 @binding:Formal_ineqs/arith/more_float.hl:105:4:More_float.num1_eq:0	source_failed		runs/repair-wave-257-private-floating-arithmetic/136df170aa02e175c60e/	Failure("unsupported HOL theorem expression: conv")
 @binding:Formal_ineqs/arith/more_float.hl:105:4:More_float.num1_eq:0	source_failed		runs/repair-wave-262-private-compiler-paths/136df170aa02e175c60e/	Failure("unsupported HOL theorem expression: conv")
 @binding:Formal_ineqs/arith/more_float.hl:105:4:More_float.num1_eq:0	source_failed		runs/repair-wave-265-composed-source-rules/9499a7174bc17a87f338/	Failure("unsupported HOL theorem expression: conv")
 @binding:Formal_ineqs/arith/more_float.hl:105:4:More_float.num1_eq:0	source_failed		runs/repair-wave-269-private-theorem-citations/9499a7174bc17a87f338/	Failure("unsupported HOL theorem expression: conv")
-@binding:Formal_ineqs/arith/more_float.hl:122:4:More_float.one_interval:0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
-@binding:Formal_ineqs/arith/more_float.hl:122:4:More_float.one_interval:0	source_failed		runs/repair-wave-257-private-floating-arithmetic/136df170aa02e175c60e/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/arith/more_float.hl:122:4:More_float.one_interval:0	source_failed		runs/repair-wave-262-private-compiler-paths/136df170aa02e175c60e/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/arith/more_float.hl:122:4:More_float.one_interval:0	source_failed		runs/repair-wave-265-composed-source-rules/9499a7174bc17a87f338/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/arith/more_float.hl:122:4:More_float.one_interval:0	source_failed		runs/repair-wave-269-private-theorem-citations/9499a7174bc17a87f338/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/arith/more_float.hl:123:4:More_float.two_interval:0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
-@binding:Formal_ineqs/arith/more_float.hl:123:4:More_float.two_interval:0	source_failed		runs/repair-wave-257-private-floating-arithmetic/136df170aa02e175c60e/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/arith/more_float.hl:123:4:More_float.two_interval:0	source_failed		runs/repair-wave-262-private-compiler-paths/136df170aa02e175c60e/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/arith/more_float.hl:123:4:More_float.two_interval:0	source_failed		runs/repair-wave-265-composed-source-rules/9499a7174bc17a87f338/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/arith/more_float.hl:123:4:More_float.two_interval:0	source_failed		runs/repair-wave-269-private-theorem-citations/9499a7174bc17a87f338/	Failure("unsupported HOL theorem expression: ")
+@binding:Formal_ineqs/arith/more_float.hl:105:4:More_float.num1_eq:0	source_failed		runs/formal-float-arithmetic-original-driver/12e549c130e7c5b4cbdf/	Failure("unsupported HOL theorem expression: conv")
 @binding:Formal_ineqs/arith/more_float.hl:368:4:More_float.inv2_interval:0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
 @binding:Formal_ineqs/arith/more_float.hl:368:4:More_float.inv2_interval:0	source_failed		runs/repair-wave-257-private-floating-arithmetic/136df170aa02e175c60e/	Failure("unsupported HOL theorem expression: ")
 @binding:Formal_ineqs/arith/more_float.hl:368:4:More_float.inv2_interval:0	source_failed		runs/repair-wave-262-private-compiler-paths/136df170aa02e175c60e/	Failure("unsupported HOL theorem expression: ")
 @binding:Formal_ineqs/arith/more_float.hl:368:4:More_float.inv2_interval:0	source_failed		runs/repair-wave-265-composed-source-rules/9499a7174bc17a87f338/	Failure("unsupported HOL theorem expression: ")
 @binding:Formal_ineqs/arith/more_float.hl:368:4:More_float.inv2_interval:0	source_failed		runs/repair-wave-269-private-theorem-citations/9499a7174bc17a87f338/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/arith/more_float.hl:513:4:More_float.MUL_INEQ_HI:0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Failure("unsupported HOL theorem expression: o")
-@binding:Formal_ineqs/arith/more_float.hl:513:4:More_float.MUL_INEQ_HI:0	source_failed		runs/repair-wave-257-private-floating-arithmetic/136df170aa02e175c60e/	Failure("unsupported HOL theorem expression: o")
-@binding:Formal_ineqs/arith/more_float.hl:513:4:More_float.MUL_INEQ_HI:0	source_failed		runs/repair-wave-262-private-compiler-paths/136df170aa02e175c60e/	Failure("unsupported HOL theorem expression: o")
-@binding:Formal_ineqs/arith/more_float.hl:513:4:More_float.MUL_INEQ_HI:0	source_failed		runs/repair-wave-265-composed-source-rules/9499a7174bc17a87f338/	Failure("unsupported HOL theorem expression: o")
-@binding:Formal_ineqs/arith/more_float.hl:513:4:More_float.MUL_INEQ_HI:0	source_failed		runs/repair-wave-269-private-theorem-citations/9499a7174bc17a87f338/	Failure("unsupported HOL theorem expression: o")
-@binding:Formal_ineqs/arith/more_float.hl:98:4:More_float.float0_eq:0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
-@binding:Formal_ineqs/arith/more_float.hl:98:4:More_float.float0_eq:0	source_failed		runs/repair-wave-257-private-floating-arithmetic/136df170aa02e175c60e/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/arith/more_float.hl:98:4:More_float.float0_eq:0	source_failed		runs/repair-wave-262-private-compiler-paths/136df170aa02e175c60e/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/arith/more_float.hl:98:4:More_float.float0_eq:0	source_failed		runs/repair-wave-265-composed-source-rules/9499a7174bc17a87f338/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/arith/more_float.hl:98:4:More_float.float0_eq:0	source_failed		runs/repair-wave-269-private-theorem-citations/9499a7174bc17a87f338/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/arith/more_float.hl:99:4:More_float.float1_eq:0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
-@binding:Formal_ineqs/arith/more_float.hl:99:4:More_float.float1_eq:0	source_failed		runs/repair-wave-257-private-floating-arithmetic/136df170aa02e175c60e/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/arith/more_float.hl:99:4:More_float.float1_eq:0	source_failed		runs/repair-wave-262-private-compiler-paths/136df170aa02e175c60e/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/arith/more_float.hl:99:4:More_float.float1_eq:0	source_failed		runs/repair-wave-265-composed-source-rules/9499a7174bc17a87f338/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/arith/more_float.hl:99:4:More_float.float1_eq:0	source_failed		runs/repair-wave-269-private-theorem-citations/9499a7174bc17a87f338/	Failure("unsupported HOL theorem expression: ")
+@binding:Formal_ineqs/arith/more_float.hl:368:4:More_float.inv2_interval:0	source_failed		runs/formal-float-arithmetic-original-driver/12e549c130e7c5b4cbdf/	Failure("unsupported HOL theorem expression: ")
 @binding:Formal_ineqs/list/list_float.hl:105:4:List_float.LIST_SUM2_LE':0	source_failed		runs/repair-wave-277-floating-list-conversions/8a4d5a0a2a3da67967d1/	Unbound value MY_RULE_FLOAT
 @binding:Formal_ineqs/list/list_float.hl:105:4:List_float.LIST_SUM2_LE':0	source_failed		runs/repair-wave-280-private-rule-compositions/8a4d5a0a2a3da67967d1/	Unbound value MY_RULE_FLOAT
 @binding:Formal_ineqs/list/list_float.hl:105:4:List_float.LIST_SUM2_LE':0	source_failed		runs/repair-wave-284-visible-module-theorems/8a4d5a0a2a3da67967d1/	Failure("unsupported HOL theorem expression: o")

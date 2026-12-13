@@ -95,11 +95,36 @@ let float_eq_th_of_num =
 	INST[n_tm, n_var_num] conv_th, n_tm;;
 
 (* |- ##0 = &0, |- ##1 = &1, |- ##2 = &2, |- ##3 = &3, |- ##4 = &4 *)
-let float0_eq = FLOAT_TO_NUM_CONV (mk_float 0 0) and
-    float1_eq = FLOAT_TO_NUM_CONV (mk_float 1 0) and
-    float2_eq = FLOAT_TO_NUM_CONV (mk_float 2 0) and
-    float3_eq = FLOAT_TO_NUM_CONV (mk_float 3 0) and
-    float4_eq = FLOAT_TO_NUM_CONV (mk_float 4 0);;
+let float0_eq = (Miz3_inline.theorem "@binding:Formal_ineqs/arith/more_float.hl:98:4:More_float.float0_eq:0" {miz|((((=) :real->real->bool)
+  ((((float_num :bool->num->num->real) (F :bool)) (_0 :num))
+   ((D50 :num->num) (_0 :num))))
+ ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))) [1] by ACCEPT_TAC (Arith_float.FLOAT_TO_NUM_CONV (Arith_float.mk_float 0 0));
+|miz}) and
+    float1_eq = (Miz3_inline.theorem "@binding:Formal_ineqs/arith/more_float.hl:99:4:More_float.float1_eq:0" {miz|((((=) :real->real->bool)
+  ((((float_num :bool->num->num->real) (F :bool))
+    ((D1 :num->num) (_0 :num))) ((D50 :num->num) (_0 :num))))
+ ((real_of_num :num->real)
+  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))) [1] by ACCEPT_TAC (Arith_float.FLOAT_TO_NUM_CONV (Arith_float.mk_float 1 0));
+|miz}) and
+    float2_eq = (Miz3_inline.theorem "@binding:Formal_ineqs/arith/more_float.hl:100:4:More_float.float2_eq:0" {miz|((((=) :real->real->bool)
+  ((((float_num :bool->num->num->real) (F :bool))
+    ((D2 :num->num) (_0 :num))) ((D50 :num->num) (_0 :num))))
+ ((real_of_num :num->real)
+  ((NUMERAL :num->num) ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))) [1] by ACCEPT_TAC (Arith_float.FLOAT_TO_NUM_CONV (Arith_float.mk_float 2 0));
+|miz}) and
+    float3_eq = (Miz3_inline.theorem "@binding:Formal_ineqs/arith/more_float.hl:101:4:More_float.float3_eq:0" {miz|((((=) :real->real->bool)
+  ((((float_num :bool->num->num->real) (F :bool))
+    ((D3 :num->num) (_0 :num))) ((D50 :num->num) (_0 :num))))
+ ((real_of_num :num->real)
+  ((NUMERAL :num->num) ((BIT1 :num->num) ((BIT1 :num->num) (_0 :num)))))) [1] by ACCEPT_TAC (Arith_float.FLOAT_TO_NUM_CONV (Arith_float.mk_float 3 0));
+|miz}) and
+    float4_eq = (Miz3_inline.theorem "@binding:Formal_ineqs/arith/more_float.hl:102:4:More_float.float4_eq:0" {miz|((((=) :real->real->bool)
+  ((((float_num :bool->num->num->real) (F :bool))
+    ((D4 :num->num) (_0 :num))) ((D50 :num->num) (_0 :num))))
+ ((real_of_num :num->real)
+  ((NUMERAL :num->num)
+   ((BIT0 :num->num) ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))) [1] by ACCEPT_TAC (Arith_float.FLOAT_TO_NUM_CONV (Arith_float.mk_float 4 0));
+|miz});;
 
 (* |- D_k _0 = k for k = 1, 2, 3 *)
 let num1_eq, num2_eq, num3_eq = 
@@ -119,8 +144,25 @@ let mk_float_small n =
 (* Small float constants and intervals *)
 let one_float = mk_float_small 1 and
     two_float = mk_float_small 2 and
-    one_interval = mk_float_interval_small_num 1 and
-    two_interval = mk_float_interval_small_num 2;;
+    one_interval = (Miz3_inline.theorem "@binding:Formal_ineqs/arith/more_float.hl:122:4:More_float.one_interval:0" {miz|(((interval_arith :real->real#real->bool)
+  ((real_of_num :num->real)
+   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+ ((((,) :real->real->real#real)
+   ((((float_num :bool->num->num->real) (F :bool))
+     ((D1 :num->num) (_0 :num))) ((D50 :num->num) (_0 :num))))
+  ((((float_num :bool->num->num->real) (F :bool))
+    ((D1 :num->num) (_0 :num))) ((D50 :num->num) (_0 :num))))) [1] by ACCEPT_TAC (Arith_float.mk_float_interval_small_num 1);
+|miz}) and
+    two_interval = (Miz3_inline.theorem "@binding:Formal_ineqs/arith/more_float.hl:123:4:More_float.two_interval:0" {miz|(((interval_arith :real->real#real->bool)
+  ((real_of_num :num->real)
+   ((NUMERAL :num->num)
+    ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
+ ((((,) :real->real->real#real)
+   ((((float_num :bool->num->num->real) (F :bool))
+     ((D2 :num->num) (_0 :num))) ((D50 :num->num) (_0 :num))))
+  ((((float_num :bool->num->num->real) (F :bool))
+    ((D2 :num->num) (_0 :num))) ((D50 :num->num) (_0 :num))))) [1] by ACCEPT_TAC (Arith_float.mk_float_interval_small_num 2);
+|miz});;
 let neg_two_interval = (Miz3_inline.theorem ~facts:["More_float.two_interval",two_interval] "@binding:Formal_ineqs/arith/more_float.hl:124:4:More_float.neg_two_interval:0" {miz|(((interval_arith :real->real#real->bool)
   ((real_neg :real->real)
    ((real_of_num :num->real)
@@ -567,11 +609,27 @@ y1 - y2 <= y ==> y2 <= x2 ==> x1 <= y1 ==> x1 - x2 <= y by REAL_ARITH;
 let SUB_INEQ_LO = (Miz3_inline.open_theorem 3 "@binding:Formal_ineqs/arith/more_float.hl:512:4:More_float.SUB_INEQ_LO:0" {miz|parameter x1 x2 x y1 y2 be real;
 y2 <= x2 ==> x1 <= y1 ==> x <= x1 - x2 ==> x <= y1 - y2 by REAL_ARITH;
 |miz});;
-let MUL_INEQ_HI = (UNDISCH_ALL o REWRITE_RULE[GSYM IMP_IMP] o prove) 
-  (`&0 <= x1 /\ &0 <= x2 /\ x1 <= y1 /\ x2 <= y2 /\ y1 * y2 <= y ==> x1 * x2 <= y`,
-  DISCH_TAC THEN MATCH_MP_TAC REAL_LE_TRANS THEN
-    EXISTS_TAC `y1 * y2` THEN ASM_REWRITE_TAC[] THEN
-    MATCH_MP_TAC REAL_LE_MUL2 THEN ASM_REWRITE_TAC[]);;
+let MUL_INEQ_HI = (Miz3_inline.open_theorem 5 "@binding:Formal_ineqs/arith/more_float.hl:513:4:More_float.MUL_INEQ_HI:0" {miz|parameter y2 y1 x1 x2 y be real;
+y1 * y2 <= y
+==> &0 <= x2
+==> &0 <= x1
+==> x2 <= y2
+==> x1 <= y1
+==> x1 * x2 <= y
+proof
+  &0 <= x1 /\ &0 <= x2 /\ x1 <= y1 /\ x2 <= y2 /\ y1 * y2 <= y
+  ==> x1 * x2 <= y [sufficient]
+  proof
+    assume &0 <= x1 /\ &0 <= x2 /\ x1 <= y1 /\ x2 <= y2 /\ y1 * y2 <= y [hyp];
+    exists y'. x1 * x2 <= y' /\ y' <= y [sufficient2]
+    proof
+      take y1 * y2;
+      &0 <= x1 /\ x1 <= y1 /\ &0 <= x2 /\ x2 <= y2 [sufficient4] by ASM_REWRITE_TAC [], hyp;
+      x1 * x2 <= y1 * y2 [sufficient3] by MATCH_MP_TAC REAL_LE_MUL2, sufficient4;
+    qed by ASM_REWRITE_TAC [], hyp, sufficient3;
+  qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient2;
+qed by MIZ3_HOL_POST_RULE 5 (UNDISCH_ALL o REWRITE_RULE [GSYM IMP_IMP]), sufficient;
+|miz});;
 
 let MUL_INEQ_POS_CONST_HI = (Miz3_inline.open_theorem 3 "@binding:Formal_ineqs/arith/more_float.hl:519:4:More_float.MUL_INEQ_POS_CONST_HI:0" {miz|parameter y2 x y1 z be real;
 x * y2 <= z ==> y1 <= y2 ==> (&0 <= x <=> true) ==> x * y1 <= z
