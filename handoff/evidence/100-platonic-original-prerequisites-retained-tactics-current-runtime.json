@@ -1,0 +1,32 @@
+{
+  "archive": "100-platonic-original-prerequisites-retained-tactics-current-runtime/archives/c0d93e6a7e5a76d2a28a.zip",
+  "checkpoint": "native-221.zip",
+  "original_replay": {
+    "files": {
+      "100/platonic.ml": "cb5d5b4cbcdf4c8d5da399f0b83d47102011ea3f17369cdc9d612f1b98114f8f"
+    },
+    "loads": [
+      "100/platonic.ml"
+    ],
+    "original_source_sha256": "ec208c94ef8069c4085479ce575f4954bede5a00de9e75febae14e6e89c41c36",
+    "shared_needs_in_order": [
+      "100/polyhedron.ml",
+      "Multivariate/cross.ml"
+    ],
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+  },
+  "release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47899",
+  "selected": {
+    "@binding:100/platonic.ml:2175:4:ICOSAHEDRON_CONGRUENT_FACETS:0": {
+      "original_expression_sha256": "e42f364804298f26b43cb07af0e80207b15d06502f8750de9161507a22220e33",
+      "original_range": [
+        115090,
+        115287
+      ],
+      "original_sequent_sha256": "3691288e8865923b3fbfeb1468ad1c93399c02809e9bcdeb99a0d0b16f627d44",
+      "proof_sha256": "91bb0e3f6de52c18bff254ced99e5e0bc697313cc82ec2cb497bf85bc9c1fe64"
+    }
+  },
+  "source": "100/platonic.ml",
+  "whole_original_sequents": 71
+}
