@@ -1,0 +1,142 @@
+{
+  "archive": "fifteen-cross124-finite-bases-exact-replay/archives/exact-original-cross124-finite-bases.zip",
+  "checkpoint": "native-211.zip",
+  "original_prefix_bytes": 1019953,
+  "original_prefix_sha256": "71983854b5b6a450c8facaf83bb45c83bc798a2b5c35b1ef29bdba801d922856",
+  "proofs": {
+    "@binding:Autoformalization/fifteen_theorem.ml:27087:4:CROSS124_10_2_BASE:0": {
+      "original_call_sha256": "25cdc99af8c3f23bb88d17f6e684a1763ba988abccf870618bc2993d450bb8a5",
+      "original_range": [
+        1020623,
+        1020824
+      ],
+      "original_sequent_md5": "704acded55f4bdd06dfbbdf808701599",
+      "original_sequent_sha256": "5fbbf0e5c3521cd76bdb6a52757193904727fb3c66180008b632bd5eb6858839",
+      "outcome": "checked",
+      "proof_sha256": "56ba6ec081a2eeaa99e0dd1fc9b6d9d932fe1b19446563e5a612871e019484c4"
+    },
+    "@binding:Autoformalization/fifteen_theorem.ml:27105:4:CROSS124_1_NEG1_3_BASE:0": {
+      "original_call_sha256": "9788c2e5a08ccd62e0d6afff7d1917bbff5cd3c6d5002358cbbfef3c9a37ea51",
+      "original_range": [
+        1021248,
+        1021455
+      ],
+      "original_sequent_md5": "fb30a90f69aa1306a0c6b1bb041cc28d",
+      "original_sequent_sha256": "dbc62cf012523df5db2b1474f1d1070b7219b6d7b34dffee9a806ebcd21acfd7",
+      "outcome": "checked",
+      "proof_sha256": "ca89894babdf3551983445594a185c41f3ee5c1fb2686a37ae371a5fc0a3c87a"
+    },
+    "@binding:Autoformalization/fifteen_theorem.ml:27123:4:CROSS124_10_3_BASE:0": {
+      "original_call_sha256": "019d44c55e2041bd1cc082eeaefea4a1bc8f38c3036dcecd7e67d12f31c7886a",
+      "original_range": [
+        1021889,
+        1022090
+      ],
+      "original_sequent_md5": "c062731a43c80ecdceaef648f7d69d9a",
+      "original_sequent_sha256": "782258e35b06e12c3f89eeda594b9d702d6a5da989beabf481f93ab33de5291e",
+      "outcome": "checked",
+      "proof_sha256": "fd67f29b92f3bf1aae70b809367670c539936312468833df30d6755d3946f0b2"
+    },
+    "@binding:Autoformalization/fifteen_theorem.ml:27159:4:CROSS124_0_NEG1_3_BASE:0": {
+      "original_call_sha256": "c157d9cae4bb62487ede40842955e97d9b70c1b57504bcf4c39ad385677ca51f",
+      "original_range": [
+        1023287,
+        1023496
+      ],
+      "original_sequent_md5": "1471d54294e98fcc2dbcfbb92e38508b",
+      "original_sequent_sha256": "d9390e973674b1b3ea34770d60c8d846d602c8790aff403e39ccbd236e2b4e91",
+      "outcome": "checked",
+      "proof_sha256": "e4ab4f69265f56a15721e7c863dfca060f8718fd1ae3a0cdc2df19c903f8009a"
+    },
+    "@binding:Autoformalization/fifteen_theorem.ml:27190:4:CROSS124_1_NEG1_4_BASE:0": {
+      "original_call_sha256": "9fccdc6a1184c5cecc83a97c1c8ff102a031c99a498dcd90ac17fc9576e36756",
+      "original_range": [
+        1024511,
+        1024720
+      ],
+      "original_sequent_md5": "7143e19329347ed9a90a5e65b0ef2012",
+      "original_sequent_sha256": "6322ee09ae50ab8fd0608d3a75602997672edd9c57b9c706942782f22cf19064",
+      "outcome": "checked",
+      "proof_sha256": "ffde19bd8c6475c7fc3224cc2f95b278db8d74f2da63e56b361716ad7dd6a2c4"
+    },
+    "@binding:Autoformalization/fifteen_theorem.ml:27221:4:CROSS124_0_NEG1_4_BASE:0": {
+      "original_call_sha256": "5a5616e48a5100d4664da6ff0bbcf526f27172c138f846c90b75dde43c539c36",
+      "original_range": [
+        1025734,
+        1025941
+      ],
+      "original_sequent_md5": "44f435a5e51375cfb2cb5dd4c2d295ff",
+      "original_sequent_sha256": "780b333a8a7bf205e864a257c46ae02a8d3c12bf5afe2f813c1f334fe130f8e0",
+      "outcome": "checked",
+      "proof_sha256": "a980a270b6a825bfda1e9d1c42695d29b9924b43f5f0122ae8bee54ae58ef158"
+    },
+    "@binding:Autoformalization/fifteen_theorem.ml:27252:4:CROSS124_10_5_BASE:0": {
+      "original_call_sha256": "b5886524e09369012416f2f7edc6d27d59ea9c38f29b05b2b78984a778e6b48b",
+      "original_range": [
+        1026947,
+        1027150
+      ],
+      "original_sequent_md5": "df3f8bb983f4bee56d3d112a57edee8e",
+      "original_sequent_sha256": "8d1f38622de4767cb32e2b8793a4c8dbe9ea723326b67cd631390f65df65b707",
+      "outcome": "checked",
+      "proof_sha256": "05b5797bc9a2138ae3bc7ceb005dc605cdb561c1c77ee0bbf8a2c9be0678587e"
+    },
+    "@binding:Autoformalization/fifteen_theorem.ml:27283:4:CROSS124_1_NEG1_6_BASE:0": {
+      "original_call_sha256": "634123840d9d201072b3fbc828097ca6545be66728fe47585663c03b3ed329a4",
+      "original_range": [
+        1028146,
+        1028353
+      ],
+      "original_sequent_md5": "15497bed0f69634af3826d95cc2a17f1",
+      "original_sequent_sha256": "d4704e29703d4d544ad0eb09c5ae11bce15271fc8c58607aececea540283a59a",
+      "outcome": "checked",
+      "proof_sha256": "cf971ca011d439f49c105a625b87324f91c6e4e4d2a278200139a7e4c9d4d4c0"
+    },
+    "@binding:Autoformalization/fifteen_theorem.ml:27314:4:CROSS124_10_6_BASE:0": {
+      "original_call_sha256": "40057e5f6297427424dc3cfd500799f286117961ee4a2f5f81b3e8eb289ab3b0",
+      "original_range": [
+        1029358,
+        1029559
+      ],
+      "original_sequent_md5": "1054b025f4b223920d6597fce6b6f517",
+      "original_sequent_sha256": "d86b444faa442bb0811ea307a6bdf53358ef8c4dd282bf716dbd05550b0a6397",
+      "outcome": "checked",
+      "proof_sha256": "142edcdad9fd7b9168c11d9a7d8c4c3c53cc56ee4e88acf2e25cf157f2408f8c"
+    },
+    "@binding:Autoformalization/fifteen_theorem.ml:27345:4:CROSS124_0_NEG1_6_BASE:0": {
+      "original_call_sha256": "603ce2fe78c7e032c3f4d4caf4ffba3e46703e3ca8d1fd3a437c402fc509a559",
+      "original_range": [
+        1030555,
+        1030764
+      ],
+      "original_sequent_md5": "29c2e82cd989e808835af5ddca00a36b",
+      "original_sequent_sha256": "ae7d0125bb8b9101e4d7bfcc52fdd0b25e28ad97fcbbbe88e9dbc5de1b6e9547",
+      "outcome": "checked",
+      "proof_sha256": "a5e4c2199fb795ce207d8ad5425926565d68fdc2819278d3847bec254acd0cbd"
+    },
+    "@binding:Autoformalization/fifteen_theorem.ml:27376:4:CROSS124_1_NEG1_7_BASE:0": {
+      "original_call_sha256": "e3cb483b176bd371c12a3e9dd45944086b53ed50e2aa89dae6642921ca5c9040",
+      "original_range": [
+        1031779,
+        1031988
+      ],
+      "original_sequent_md5": "5edd1b47bd8c97655d424aa00360dd5f",
+      "original_sequent_sha256": "ff6c07d9c28848e65640fdba46aedbb781444e0b52485b05046f66542c471d8b",
+      "outcome": "checked",
+      "proof_sha256": "19d71925eb0355dd5745ba5657cfb5db3275367a982a186e4d14efbab026df01"
+    },
+    "@binding:Autoformalization/fifteen_theorem.ml:27407:4:CROSS124_0_NEG1_7_BASE:0": {
+      "original_call_sha256": "29ad248efcc4b6b179d20398017d76260af9a97b9b6f17bca32a3e8278fe8d94",
+      "original_range": [
+        1033003,
+        1033212
+      ],
+      "original_sequent_md5": "9125d6cf13e845e12ffa14d8af40103f",
+      "original_sequent_sha256": "2cb847a2d30b3b723fa7f09784bb7a6714fbc716529ae0de6517765e3b202ef4",
+      "outcome": "checked",
+      "proof_sha256": "15af7318730fec377ecdab76b5f136f92db74fa6d84fa3a0367d923d795570b6"
+    }
+  },
+  "source": "Autoformalization/fifteen_theorem.ml",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

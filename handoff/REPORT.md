@@ -156,6 +156,8 @@ The original Functionspaces driver matched all 408 rewritten sequents after plac
 
 The original Model driver matched all 127 rewritten sequents after placing 112 independent automatic exports. The selected proofs went from 55,299 explicit type annotations to 1,791. [Replay evidence](evidence/model-exact-original-driver-automatic-origins.json)
 
+The shared original Fifteen Theorem prefix supported 12 of 12 independent finite-base proof checks. [Complete independent receipt](evidence/fifteen-cross124-complete-finite-base-checks.json)
+
 ## Readability and the reported examples
 
 Six automatic Metric proof reprints reduced explicit type annotations from 56,829 to 399. All six passed independent checking. The complete original loader matched 2,464 rewritten sequents. [Replay evidence](evidence/metric-ranked-archived-compaction.json)
