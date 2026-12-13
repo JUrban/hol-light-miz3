@@ -38,13 +38,35 @@ let mk_real_vars n name = map (fun i -> mk_var (sprintf "%s%d" name i, real_ty))
 
 (*************************************)
 
-let BOUNDED_INTERVAL_ARITH_IMP_HI' = (MY_RULE o prove)
-  (`(!x. x IN interval [domain] ==> interval_arith (f x) (lo, hi)) ==>
-     (!x. x IN interval [domain] ==> f x <= hi)`, SIMP_TAC[interval_arith]);;
+let BOUNDED_INTERVAL_ARITH_IMP_HI' = (Miz3_inline.undisch_theorem "@binding:Formal_ineqs/verifier/m_verifier.hl:41:4:M_verifier.BOUNDED_INTERVAL_ARITH_IMP_HI':0" {miz|parameter lo hi be real;
+parameter domain be real^?1999443#real^?1999443;
+parameter f be real^?1999443->real;
+(forall x. x IN interval [domain] ==> interval_arith (f x) (lo,hi))
+==> (forall x. x IN interval [domain] ==> f x <= hi)
+proof
+  now [sufficient]
+    let domain be real^?2006503#real^?2006503;
+    let f be real^?2006503->real;
+    thus (forall x. x IN interval [domain] ==> interval_arith (f x) (lo,hi))
+    ==> (forall x. x IN interval [domain] ==> f x <= hi) by SIMP_TAC [Interval_arith.interval_arith];
+  end;
+qed by MIZ3_HOL_POST_RULE 1 (M_taylor.MY_RULE), sufficient;
+|miz});;
 
-let BOUNDED_INTERVAL_ARITH_IMP_LO' = (MY_RULE o prove)
-  (`(!x. x IN interval [domain] ==> interval_arith (f x) (lo, hi)) ==>
-     (!x. x IN interval [domain] ==> lo <= f x)`, SIMP_TAC[interval_arith]);;
+let BOUNDED_INTERVAL_ARITH_IMP_LO' = (Miz3_inline.undisch_theorem "@binding:Formal_ineqs/verifier/m_verifier.hl:45:4:M_verifier.BOUNDED_INTERVAL_ARITH_IMP_LO':0" {miz|parameter hi lo be real;
+parameter domain be real^?1999491#real^?1999491;
+parameter f be real^?1999491->real;
+(forall x. x IN interval [domain] ==> interval_arith (f x) (lo,hi))
+==> (forall x. x IN interval [domain] ==> lo <= f x)
+proof
+  now [sufficient]
+    let domain be real^?2006503#real^?2006503;
+    let f be real^?2006503->real;
+    thus (forall x. x IN interval [domain] ==> interval_arith (f x) (lo,hi))
+    ==> (forall x. x IN interval [domain] ==> lo <= f x) by SIMP_TAC [Interval_arith.interval_arith];
+  end;
+qed by MIZ3_HOL_POST_RULE 1 (M_taylor.MY_RULE), sufficient;
+|miz});;
 
 
 let eval_interval_arith_hi n bound_th =
@@ -778,15 +800,63 @@ real_lt hi (real_of_num 0) = T
 ==> m_cell_list_pass [f] domain [1] by exec_tactic "MIZ3_HOL_RULE (DISCH_ALL (M_taylor.MY_RULE M_verifier.M_CELL_LIST_PASS1_LEMMA))";
 |miz});;
 
-let M_CELL_PASS_INTERVAL_LEMMA' = (MY_RULE o prove)
-  (`(!x. x IN interval [domain] ==> interval_arith (f x) (lo, hi)) /\ hi < &0 ==> m_cell_pass f domain`,
-   REWRITE_TAC[interval_arith] THEN STRIP_TAC THEN MATCH_MP_TAC M_CELL_PASS_LEMMA THEN
-     ASM_SIMP_TAC[]);;
+let M_CELL_PASS_INTERVAL_LEMMA' = (Miz3_inline.open_theorem 2 ~facts:["M_verifier.M_CELL_PASS_LEMMA",M_CELL_PASS_LEMMA] "@binding:Formal_ineqs/verifier/m_verifier.hl:285:4:M_verifier.M_CELL_PASS_INTERVAL_LEMMA':0" {miz|parameter lo hi be real;
+parameter f be real^?2001061->real;
+parameter domain be real^?2001061#real^?2001061;
+hi < &0
+==> (forall x. x IN interval [domain] ==> interval_arith (f x) (lo,hi))
+==> m_cell_pass f domain
+proof
+  now [sufficient]
+    let f be real^?2006493->real;
+    let domain be real^?2006493#real^?2006493;
+    thus (forall x. x IN interval [domain] ==> interval_arith (f x) (lo,hi)) /\
+    hi < &0
+    ==> m_cell_pass f domain
+    proof
+      (forall x. x IN interval [domain] ==> lo <= f x /\ f x <= hi) /\
+      hi < &0
+      ==> m_cell_pass f domain [sufficient2]
+      proof
+        assume (forall x. x IN interval [domain] ==> lo <= f x /\ f x <= hi) /\
+        hi < &0 [hyp];
+        forall x. x IN interval [domain] ==> lo <= f x /\ f x <= hi [part] by MESON_TAC, hyp;
+        hi < &0 [part2] by MESON_TAC, hyp;
+        (forall x. x IN interval [domain] ==> f x <= hi) /\ (hi < &0 <=> true) [sufficient3] by ASM_SIMP_TAC [], part, part2;
+      qed by MATCH_MP_TAC M_verifier.M_CELL_PASS_LEMMA, sufficient3;
+    qed by REWRITE_TAC [Interval_arith.interval_arith], sufficient2;
+  end;
+qed by MIZ3_HOL_POST_RULE 2 (M_taylor.MY_RULE), sufficient;
+|miz});;
 
-let M_CELL_LIST_PASS1_INTERVAL_LEMMA' = (MY_RULE o prove)
-  (`(!x. x IN interval [domain] ==> interval_arith (f x) (lo, hi)) /\ hi < &0 ==> m_cell_list_pass [f] domain`,
-   REWRITE_TAC[interval_arith] THEN STRIP_TAC THEN MATCH_MP_TAC M_CELL_LIST_PASS1_LEMMA THEN
-     ASM_SIMP_TAC[]);;
+let M_CELL_LIST_PASS1_INTERVAL_LEMMA' = (Miz3_inline.open_theorem 2 ~facts:["M_verifier.M_CELL_LIST_PASS1_LEMMA",M_CELL_LIST_PASS1_LEMMA] "@binding:Formal_ineqs/verifier/m_verifier.hl:290:4:M_verifier.M_CELL_LIST_PASS1_INTERVAL_LEMMA':0" {miz|parameter lo hi be real;
+parameter f be real^?2001102->real;
+parameter domain be real^?2001102#real^?2001102;
+hi < &0
+==> (forall x. x IN interval [domain] ==> interval_arith (f x) (lo,hi))
+==> m_cell_list_pass [f] domain
+proof
+  now [sufficient]
+    let f be real^?2006497->real;
+    let domain be real^?2006497#real^?2006497;
+    thus (forall x. x IN interval [domain] ==> interval_arith (f x) (lo,hi)) /\
+    hi < &0
+    ==> m_cell_list_pass [f] domain
+    proof
+      (forall x. x IN interval [domain] ==> lo <= f x /\ f x <= hi) /\
+      hi < &0
+      ==> m_cell_list_pass [f] domain [sufficient2]
+      proof
+        assume (forall x. x IN interval [domain] ==> lo <= f x /\ f x <= hi) /\
+        hi < &0 [hyp];
+        forall x. x IN interval [domain] ==> lo <= f x /\ f x <= hi [part] by MESON_TAC, hyp;
+        hi < &0 [part2] by MESON_TAC, hyp;
+        (forall x. x IN interval [domain] ==> f x <= hi) /\ (hi < &0 <=> true) [sufficient3] by ASM_SIMP_TAC [], part, part2;
+      qed by MATCH_MP_TAC M_verifier.M_CELL_LIST_PASS1_LEMMA, sufficient3;
+    qed by REWRITE_TAC [Interval_arith.interval_arith], sufficient2;
+  end;
+qed by MIZ3_HOL_POST_RULE 2 (M_taylor.MY_RULE), sufficient;
+|miz});;
 
 
 (* m_cell_pass with taylor_interval *)
@@ -858,13 +928,67 @@ let m_taylor_cell_list_pass0 n bound_th =
 
 (**********************)
 
-let M_CELL_PASS_SUBDOMAIN' = (MY_RULE o prove)(`interval [domain2] SUBSET interval [domain] /\
-						 m_cell_pass f domain ==> m_cell_pass f domain2`,
-   REWRITE_TAC[m_cell_pass; SUBSET] THEN REPEAT STRIP_TAC THEN ASM_SIMP_TAC[]);;
+let M_CELL_PASS_SUBDOMAIN' = (Miz3_inline.open_theorem 2 ~facts:["M_verifier.m_cell_pass",m_cell_pass] "@binding:Formal_ineqs/verifier/m_verifier.hl:365:4:M_verifier.M_CELL_PASS_SUBDOMAIN':0" {miz|parameter domain domain2 be real^?2001131#real^?2001131;
+parameter f be real^?2001131->real;
+m_cell_pass f domain
+==> interval [domain2] SUBSET interval [domain]
+==> m_cell_pass f domain2
+proof
+  now [sufficient]
+    let domain domain2 be real^?2006485#real^?2006485;
+    let f be real^?2006485->real;
+    thus interval [domain2] SUBSET interval [domain] /\ m_cell_pass f domain
+    ==> m_cell_pass f domain2
+    proof
+      (forall x. x IN interval [domain2] ==> x IN interval [domain]) /\
+      (forall x. x IN interval [domain] ==> f x < &0)
+      ==> (forall x. x IN interval [domain2] ==> f x < &0) [sufficient2]
+      proof
+        assume (forall x. x IN interval [domain2] ==> x IN interval [domain]) /\
+        (forall x. x IN interval [domain] ==> f x < &0) [hyp];
+        (forall x. x IN interval [domain2] ==> x IN interval [domain]) [part] by MESON_TAC, hyp;
+        forall x. x IN interval [domain] ==> f x < &0 [part2] by MESON_TAC, hyp;
+        let x be real^?2006485;
+        assume (x IN interval [domain2]) [hyp2];
+      qed by ASM_SIMP_TAC [], part, part2, hyp2;
+    qed by REWRITE_TAC [M_verifier.m_cell_pass; SUBSET], sufficient2;
+  end;
+qed by MIZ3_HOL_POST_RULE 2 (M_taylor.MY_RULE), sufficient;
+|miz});;
 
-let M_CELL_LIST_PASS_SUBDOMAIN' = (MY_RULE o prove)(`interval [domain2] SUBSET interval [domain] /\
-						 m_cell_list_pass fs domain ==> m_cell_list_pass fs domain2`,
-   REWRITE_TAC[m_cell_list_pass; SUBSET] THEN REPEAT STRIP_TAC THEN ASM_SIMP_TAC[]);;
+let M_CELL_LIST_PASS_SUBDOMAIN' = (Miz3_inline.open_theorem 2 ~facts:["M_verifier.m_cell_list_pass",m_cell_list_pass] "@binding:Formal_ineqs/verifier/m_verifier.hl:369:4:M_verifier.M_CELL_LIST_PASS_SUBDOMAIN':0" {miz|parameter domain domain2 be real^?2001161#real^?2001161;
+parameter fs be (real^?2001161->real)list;
+m_cell_list_pass fs domain
+==> interval [domain2] SUBSET interval [domain]
+==> m_cell_list_pass fs domain2
+proof
+  now [sufficient]
+    let domain domain2 be real^?2006485#real^?2006485;
+    let fs be (real^?2006485->real)list;
+    thus interval [domain2] SUBSET interval [domain] /\
+    m_cell_list_pass fs domain
+    ==> m_cell_list_pass fs domain2
+    proof
+      (forall x. x IN interval [domain2] ==> x IN interval [domain]) /\
+      (forall x.
+           x IN interval [domain] ==> ITLIST (\f r. f x < &0 \/ r) fs false)
+      ==> (forall x.
+               x IN interval [domain2]
+               ==> ITLIST (\f r. f x < &0 \/ r) fs false) [sufficient2]
+      proof
+        assume (forall x. x IN interval [domain2] ==> x IN interval [domain]) /\
+        (forall x.
+             x IN interval [domain] ==> ITLIST (\f r. f x < &0 \/ r) fs false) [hyp];
+        (forall x. x IN interval [domain2] ==> x IN interval [domain]) [part] by MESON_TAC, hyp;
+        forall x.
+            x IN interval [domain] ==> ITLIST (\f r. f x < &0 \/ r) fs false [part2] by MESON_TAC, hyp;
+        let x be real^?2006485;
+        assume (x IN interval [domain2]) [hyp2];
+      qed by ASM_SIMP_TAC [], part, part2, hyp2;
+    qed by REWRITE_TAC [M_verifier.m_cell_list_pass; SUBSET], sufficient2;
+  end;
+qed by MIZ3_HOL_POST_RULE 2 (M_taylor.MY_RULE), sufficient;
+|miz});;
 
 
 let m_cell_pass_subdomain domain2_tm pass_th =

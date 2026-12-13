@@ -1354,12 +1354,6 @@ Formal_ineqs/make-ineqs	@binding:Formal_ineqs/taylor/theory/taylor_interval-comp
 Formal_ineqs/make-ineqs	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:3571:4:Taylor_interval.second_derivative_compose_matan_bounds:0	4969f2bcd8d86ca0b62e94ebac4809c7
 Formal_ineqs/make-ineqs	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:3576:4:Taylor_interval.second_derivative_div_bounds:0	523703e9f40944439a3223f076d656ee
 Formal_ineqs/make-ineqs	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:814:4:Taylor_interval.derivative_sum_numseg:0	689aaf9084e073e97bc3d646156f3a78
-Formal_ineqs/make-ineqs	@binding:Formal_ineqs/verifier/m_verifier.hl:285:4:M_verifier.M_CELL_PASS_INTERVAL_LEMMA':0	e85ea57ca54fbbf3fe8a25ff5e2d66dc
-Formal_ineqs/make-ineqs	@binding:Formal_ineqs/verifier/m_verifier.hl:290:4:M_verifier.M_CELL_LIST_PASS1_INTERVAL_LEMMA':0	f78dc7283e9a9d27d004e5cb5c562d67
-Formal_ineqs/make-ineqs	@binding:Formal_ineqs/verifier/m_verifier.hl:365:4:M_verifier.M_CELL_PASS_SUBDOMAIN':0	009752d8be7e1fd5103f7115e1666930
-Formal_ineqs/make-ineqs	@binding:Formal_ineqs/verifier/m_verifier.hl:369:4:M_verifier.M_CELL_LIST_PASS_SUBDOMAIN':0	0ea399fc6180a89c8e57319fd3a0f676
-Formal_ineqs/make-ineqs	@binding:Formal_ineqs/verifier/m_verifier.hl:41:4:M_verifier.BOUNDED_INTERVAL_ARITH_IMP_HI':0	82e95d86924d0cbae294701ececbdfb6
-Formal_ineqs/make-ineqs	@binding:Formal_ineqs/verifier/m_verifier.hl:45:4:M_verifier.BOUNDED_INTERVAL_ARITH_IMP_LO':0	24e7959634d7b055a71d8882858a6011
 100/transcendence	@binding:100/transcendence.ml:24136:4:e_is_irrational:0	d9429206cf8d257b998fc0385e857a9d
 100/transcendence	@binding:100/transcendence.ml:24137:4:e_is_transcendental:0	334b9446a10de40e980229dd57459568
 100/transcendence	@binding:100/transcendence.ml:24138:4:pi_is_transcendental:0	99cacadfa0e0cf2864b300d1e6334e3e
@@ -2028,12 +2022,6 @@ source/Formal_ineqs/trig/sin_eval.hl	@binding:Formal_ineqs/trig/cos_bounds_eval.
 source/Formal_ineqs/trig/sin_eval.hl	@binding:Formal_ineqs/trig/cos_bounds_eval.hl:44:4:Cos_bounds_eval.cos_low_trivial:0	622bd6cf1084db94e92102b68d4b644d
 source/Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:23238:45:JORDAN_SCHOENFLIES_CIRCLE:0	d2578e0d0a942c60df4efb08c333a7eb
 source/Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:23238:4:CARATHEODORY_CONFORMAL_EXTENSION_THEOREM:0	9a98ada0796b8eb2479734545d08f8c8
-source/Formal_ineqs/verifier/m_verifier.hl	@binding:Formal_ineqs/verifier/m_verifier.hl:285:4:M_verifier.M_CELL_PASS_INTERVAL_LEMMA':0	e85ea57ca54fbbf3fe8a25ff5e2d66dc
-source/Formal_ineqs/verifier/m_verifier.hl	@binding:Formal_ineqs/verifier/m_verifier.hl:290:4:M_verifier.M_CELL_LIST_PASS1_INTERVAL_LEMMA':0	f78dc7283e9a9d27d004e5cb5c562d67
-source/Formal_ineqs/verifier/m_verifier.hl	@binding:Formal_ineqs/verifier/m_verifier.hl:365:4:M_verifier.M_CELL_PASS_SUBDOMAIN':0	009752d8be7e1fd5103f7115e1666930
-source/Formal_ineqs/verifier/m_verifier.hl	@binding:Formal_ineqs/verifier/m_verifier.hl:369:4:M_verifier.M_CELL_LIST_PASS_SUBDOMAIN':0	0ea399fc6180a89c8e57319fd3a0f676
-source/Formal_ineqs/verifier/m_verifier.hl	@binding:Formal_ineqs/verifier/m_verifier.hl:41:4:M_verifier.BOUNDED_INTERVAL_ARITH_IMP_HI':0	82e95d86924d0cbae294701ececbdfb6
-source/Formal_ineqs/verifier/m_verifier.hl	@binding:Formal_ineqs/verifier/m_verifier.hl:45:4:M_verifier.BOUNDED_INTERVAL_ARITH_IMP_LO':0	24e7959634d7b055a71d8882858a6011
 core/canon.ml	@binding:canon.ml:393:13:__miz3_local_19096:0	bdee6a2ce5047fe2f77193b28aa4bb50
 core/canon.ml	@binding:canon.ml:394:13:__miz3_local_19151:0	11b9709ccf4526056aedac23d5b0e50e
 core/canon.ml	@binding:canon.ml:435:13:__miz3_local_20954:0	160cf5146e439ed7dc7b0e8b700ed39e
