@@ -1,12 +1,14 @@
 """Regression checks for comparing archived HOL type-variable contexts."""
 import unittest
 from pathlib import Path
+from hashlib import sha256
 import subprocess
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 from build_miz3_sources import (accept_scope, derived_statement, generate, invented_type_key, key,
                                 module_fact_arguments, statement_prefix)
+from miz3_proof_sites import compare_sites
 from run_hol_miz3 import phrase_prefixes, stage_prefixes
 from package_hol_miz3_corpus import scopes
 from verify_miz3_corpus import verification_context
@@ -100,6 +102,18 @@ class SourceSequentTests(unittest.TestCase):
             source = (tree/file).read_bytes()
             self.assertIn(b'let OUTER = prove (`T`,\n  let lemma = Miz3_inline.prove',source)
             self.assertIn(b'in\n  (Miz3_inline.tactic',source)
+
+            spans.write_text('\n'.join(spans.read_text().splitlines()[:2])+'\n')
+            tree = base/'retained-tactic'
+            dependent = (*proof[:3], (inner,), *proof[4:])
+            rows = generate(stock,tree,spans,{outer:dependent,inner:proof},retained_tactic_selectors={outer})
+            source = (tree/file).read_bytes()
+            self.assertEqual({row['selector'] for row in rows},{outer,inner})
+            self.assertIn(b'let OUTER = (fun (goal, (_:tactic)) -> Miz3_inline.prove',source)
+            self.assertIn(b'in\n  ACCEPT_TAC lemma);;',source)
+            parsed = [(outer_start,outer_stop,'OUTER'),(inner_start,inner_stop,local)]
+            _, calls = compare_sites(file,original,source,(sha256(original).hexdigest(),''),parsed,rows)
+            self.assertEqual([(entry[4],entry[5]) for entry in calls],[('checked call',outer),('checked call',inner)])
 
     def test_repackaging_a_release_preserves_runs_without_proofs(self):
         with TemporaryDirectory() as directory:
