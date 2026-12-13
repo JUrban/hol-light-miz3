@@ -15,6 +15,8 @@ import sys
 import tarfile
 from zipfile import ZipFile
 
+from index_remaining_files import evidence_rows
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'miz3'))
 from build_miz3_sources import same_sequent_up_to_invented_types
 from miz3_proof_sites import compare_sites
@@ -42,6 +44,63 @@ def by_key(rows, key):
     indexed = {row[key]: row for row in rows}
     require(len(indexed) == len(rows), f'Duplicate {key} in archived ledger')
     return indexed
+
+
+def comparable_file_evidence(row, state):
+    # Exact associations carry archived proof or attempt records. Enclosing
+    # locations and positions lacking a record are supplemental parser data.
+    calls = []
+    for call in row['retained_literal_calls']:
+        item = {key: value for key, value in call.items()
+                if key not in ('enclosing_binding_positions', 'original_binding_positions')}
+        positions = [pos for pos in call.get('original_binding_positions', ())
+                     if pos['independently_checked'] or pos['outstanding_attempt_selectors']]
+        if positions:
+            item['original_binding_positions'] = sorted(
+                positions, key=lambda pos: (pos['line'], pos['byte_column'], pos['name']))
+        calls.append(item)
+    result = dict(row, retained_literal_calls=calls)
+    if state is None:
+        # A checkpoint is optional. Only compare the claims reconstructed
+        # from the pinned tree and the two public archives in this mode.
+        result['proof_generators'] = [{key: value for key, value in record.items() if key != 'checkpoint_evidence'}
+                                      for record in row['proof_generators']]
+        checkpoint_keys = {'runtime_snapshots', 'binding_replay', 'jordan_replay', 'corpus_replay'}
+        result['outstanding_attempts'] = [{key: value for key, value in record.items() if key not in checkpoint_keys}
+                                           for record in row['outstanding_attempts']]
+    return result
+
+
+def audit_file_evidence(stock, source, corpus, ledger, state=None):
+    with gzip.open(ledger, 'rt') as stream:
+        supplied = by_key([json.loads(line) for line in stream], 'file')
+    expected = by_key(list(evidence_rows(source, corpus, state=state, stock=stock, prior_evidence=ledger)), 'file')
+    require(supplied.keys() == expected.keys(), 'File evidence and release enumerate different original sources')
+    counts = dict(original_files=len(expected), retained_calls=0, generator_calls=0, exact_binding_calls=0,
+                  original_load_failure_calls=0, observer_failure_calls=0)
+    for file, row in expected.items():
+        actual = comparable_file_evidence(supplied[file], state)
+        reconstructed = comparable_file_evidence(row, state)
+        if actual != reconstructed:
+            changed = sorted(key for key in actual.keys() | reconstructed.keys()
+                             if actual.get(key) != reconstructed.get(key))
+            raise ValueError(f'File evidence differs for {file} in {", ".join(changed)}')
+        generators = {tuple(record['original_range']) for record in row['proof_generators']
+                      if 'corpus_transcript' in record or 'ordinary_transcript' in record}
+        for call in reconstructed['retained_literal_calls']:
+            position = tuple(call['original_range'])
+            counts['retained_calls'] += 1
+            if position in generators:
+                counts['generator_calls'] += 1
+            elif call.get('original_binding_positions'):
+                counts['exact_binding_calls'] += 1
+            elif call.get('unobserved_local_attempts'):
+                counts['observer_failure_calls'] += 1
+            elif call.get('earlier_original_load_failures'):
+                counts['original_load_failure_calls'] += 1
+            else:
+                raise ValueError(f'Missing exact retained call evidence at {file}:{position[0]}')
+    return counts
 
 
 def audit_prior_originals(corpus, mappings, sequents, pairs):
@@ -273,6 +332,13 @@ if __name__ == '__main__':
     parser.add_argument('--stock', required=True, type=Path)
     parser.add_argument('--source', required=True, type=Path)
     parser.add_argument('--corpus', required=True, type=Path)
+    parser.add_argument('--ledger', type=Path, help='verify the companion gzip file evidence ledger')
+    parser.add_argument('--state', type=Path, help='also validate ledger runtime references against the restored checkpoint')
     args = parser.parse_args()
+    if args.state is not None and args.ledger is None:
+        parser.error('--state requires --ledger')
     with ZipFile(args.source) as source, ZipFile(args.corpus) as corpus:
-        print(json.dumps(audit(args.stock, source, corpus), indent=2))
+        result = audit(args.stock, source, corpus)
+        if args.ledger is not None:
+            result['file_evidence'] = audit_file_evidence(args.stock, source, corpus, args.ledger, args.state)
+        print(json.dumps(result, indent=2))
