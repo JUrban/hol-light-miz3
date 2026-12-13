@@ -1,0 +1,78 @@
+{
+  "archive": [
+    "functionspaces-final-aligned-type-prefixes/archives/7715e62643e499d66182346863ab5b1a.zip",
+    "functionspaces-final-aligned-type-prefixes/archives/0b1a5e1072589fab3308d475d1109317.zip",
+    "functionspaces-final-aligned-type-prefixes/archives/991e13967e49ed9c7a9827ad6d447e3f.zip",
+    "functionspaces-final-aligned-type-prefixes/archives/8c9f2042725efa9853abffd65f785fd4.zip"
+  ],
+  "checkpoint": "native-213.zip",
+  "original_replay": {
+    "files": {
+      "Functionspaces/cfunspace.ml": "dbdfa574998b2a805ccaf861accad11e8ad20a52c9ed988313a151ccbfcb0047"
+    },
+    "loads": [
+      "Functionspaces/make.ml"
+    ],
+    "original_driver": "Functionspaces/make.ml",
+    "original_source_sha256": "c70702e6e7bb5f6e7363207418ef6c6622243a59dcfdf662824349fe72bb7bc3",
+    "shared_needs_in_order": [
+      "Multivariate/realanalysis.ml",
+      "Library/q.ml",
+      "Functionspaces/utils.ml"
+    ],
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+  },
+  "release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47881",
+  "selected": {
+    "@binding:Functionspaces/cfunspace.ml:1552:4:NEG_SELF_ADJ:0": {
+      "original_expression_sha256": "1e67fb5b831fa6c10983e710b8f905c963118e48430b31cee3064b37f51f5d2a",
+      "original_sequent_sha256": "ad4b8256868daaed70aa4b6078dafdff014100aaade03d0deaccb43de26e3861",
+      "proof_sha256": "f9150e3b740114eff0b5f23879168e3a35d244fb94cb2946754775557a66031a",
+      "source_range": [
+        57679,
+        57853
+      ],
+      "verified_type_name_alignment": {
+        "?1840699": "?1838467"
+      }
+    },
+    "@binding:Functionspaces/cfunspace.ml:1601:4:DEVIATION_HERM:0": {
+      "original_expression_sha256": "3a5572a8542160fe29b256b98e0a8bfa25567557bbe862b412057402b2374ea0",
+      "original_sequent_sha256": "14789b46baba9f3d896153abc1673409cb5116cd02433959c4d66c0cc6080315",
+      "proof_sha256": "9e337b17d4b9b3922bdcd0d502c81a8edd0d2a9a4f7e6011a28fa0790f567ea6",
+      "source_range": [
+        59829,
+        60046
+      ],
+      "verified_type_name_alignment": {
+        "?1841018": "?1838786"
+      }
+    },
+    "@binding:Functionspaces/cfunspace.ml:1608:4:VARIANCE_REAL:0": {
+      "original_expression_sha256": "2541d7a8aeb75b679065b01278c8d68ec2f065dbd7cbbd61c7822dce19acafb0",
+      "original_sequent_sha256": "293a2b44185a58091c6ab2fed1fd50ef294980bd11965837c24550308df91e47",
+      "proof_sha256": "9aa70509cc22c73943a9c306d4fdde79e7391ea10754a072035d07d3ba802f4b",
+      "source_range": [
+        60151,
+        60356
+      ],
+      "verified_type_name_alignment": {
+        "?1841033": "?1838801"
+      }
+    },
+    "@binding:Functionspaces/cfunspace.ml:565:4:INPROD_EQUV_SYM:0": {
+      "original_expression_sha256": "9bfcfc0a498f8cc6e480a970269152fae735a95a67d9a7bb6fb640fee5ff963b",
+      "original_sequent_sha256": "d98902793da45bc5af7cc209f134155ddb35cfe239c617dba74f275cf61a1016",
+      "proof_sha256": "9520b71bacfd0c9e1a31d51026bcf0db654a3b871301681d9ba8175169b2720a",
+      "source_range": [
+        20117,
+        20418
+      ],
+      "verified_type_name_alignment": {
+        "?1833291": "?1831305"
+      }
+    }
+  },
+  "source": "Functionspaces/cfunspace.ml",
+  "whole_original_sequents": 412
+}
