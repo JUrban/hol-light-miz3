@@ -1209,11 +1209,6 @@ Autoformalization/fifteen_theorem	@binding:Autoformalization/fifteen_theorem.ml:
 Autoformalization/fifteen_theorem	@binding:Autoformalization/fifteen_theorem.ml:9163:4:INT_YC123_NOT_10_4:0	cc0eaa955cc35346213d44c68762e0a4
 Autoformalization/fifteen_theorem	@binding:Autoformalization/fifteen_theorem.ml:9237:4:INT_DC123_NOT_10_7:0	dcf56e9eb844b72780d440d7a39b9804
 100/independence	@binding:100/independence.ml:392:4:COLLINEAR_KLEINIFY_MOEBIUS:0	5ccabca8235a48c811e1bdb211c87e1e
-Examples/misiurewicz	@binding:Examples/misiurewicz.ml:195:4:LEMMA_3:0	921752b8a744daf5893e99d933337a99
-Examples/misiurewicz	@binding:Examples/misiurewicz.ml:327:4:LEMMA_4:0	9e5d2428f6c5f9f06210e818867ea464
-Examples/misiurewicz	@binding:Examples/misiurewicz.ml:510:4:LEMMA_5:0	63c80586f11d0202202a614e91e62848
-Examples/misiurewicz	@binding:Examples/misiurewicz.ml:723:4:LEMMA_6:0	f76a3cacefa6be531343659bbd08980e
-Examples/misiurewicz	@binding:Examples/misiurewicz.ml:926:4:THEOREM:0	23b2ac718de5fb16e7f86147d275053d
 Multivariate/gamma	@binding:Multivariate/gamma.ml:2800:36:LGAMMA_STIRLING:0	d48d887c331018a24eded1dec4c4566c
 Multivariate/gamma	@binding:Multivariate/gamma.ml:2800:4:LGAMMA_STIRLING_INTEGRALS_EXIST:0	d6b2435617a2d8a086159bf4f09d4aac
 Library/apery	@binding:Examples/apery.ml:109:4:BINOM_MULTIPLE_DIVIDES_LCM:0	d9747eefe07c1860169d2f10a6d5ff00

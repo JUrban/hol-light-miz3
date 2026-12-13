@@ -5799,8 +5799,14 @@ Examples/miller_rabin.ml	P	4
 Examples/miller_rabin.ml	SUBSET	4
 Examples/miller_rabin.ml	Q	3
 Examples/miller_rabin.ml	multiplicative	3
-Examples/misiurewicz.ml	m	12
-Examples/misiurewicz.ml	b	2
+Examples/misiurewicz.ml	m	19
+Examples/misiurewicz.ml	f	9
+Examples/misiurewicz.ml	b	7
+Examples/misiurewicz.ml	z	7
+Examples/misiurewicz.ml	r	6
+Examples/misiurewicz.ml	n	3
+Examples/misiurewicz.ml	q	2
+Examples/misiurewicz.ml	w	1
 Examples/multiwf.ml	a	468
 Examples/multiwf.ml	M	338
 Examples/multiwf.ml	x	211

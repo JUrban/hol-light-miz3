@@ -342,6 +342,7 @@ Multivariate/wlog.ml	19	61	10
 Library/transc.ml	312	58	18
 100/combinations.ml	2	56	21
 Complex/complex_grobner.ml	3	54	11
+Examples/misiurewicz.ml	18	54	8
 Library/pocklington.ml	201	54	15
 miz3/Samples/talk.ml	7	54	5
 ind_defs.ml	1	51	5
@@ -376,7 +377,6 @@ Logic/birkhoff.ml	40	24	5
 Examples/sylvester_gallai.ml	3	20	3
 Quaternions/misc.hl	7	20	3
 Logic/trs.ml	8	18	2
-Examples/misiurewicz.ml	13	14	2
 Formal_ineqs/lib/ssreflect/ssreflect.hl	10	14	4
 Tutorial/Vectors.ml	16	13	4
 Unity/aux_definitions.ml	1	13	5
