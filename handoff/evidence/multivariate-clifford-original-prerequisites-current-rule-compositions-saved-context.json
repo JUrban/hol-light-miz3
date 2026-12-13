@@ -1,0 +1,311 @@
+{
+  "archive": "multivariate-clifford-original-prerequisites-current-rule-compositions-saved-context/archives/859ad90b8ffb5705d050.zip",
+  "checkpoint": "native-209.zip",
+  "original_replay": {
+    "files": {
+      "Multivariate/clifford.ml": "2030f805f4acbdb5c45af307c039981fd39c6d4ab4b56b83f79e604f390d8d9d"
+    },
+    "loads": [
+      "Multivariate/clifford.ml"
+    ],
+    "original_source_sha256": "f9d78aa4c09bc957265d6829c0236e76cf2134f7435a9d92163af3d220e7ef37",
+    "shared_needs_in_order": [
+      "Multivariate/vectors.ml",
+      "Library/binary.ml"
+    ],
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+  },
+  "release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47834",
+  "selected": {
+    "@binding:Multivariate/clifford.ml:392:4:PRODUCT_LADD:0": {
+      "original_expression_sha256": "704a958d6207618d6b3e3c1b4fc058e30b7333c574f65e1b50c1f4298b2f4720",
+      "original_range": [
+        16928,
+        16980
+      ],
+      "original_sequent_sha256": "ffde1299e8f66326c69dec2e2431266cfd18a46c174ca5b4e22efb9ee95e98d8",
+      "proof_sha256": "6c241ffa08d91901febb4cc1b5a9c3cda7cd96224511aca6b28fa6f469509123"
+    },
+    "@binding:Multivariate/clifford.ml:393:4:PRODUCT_RADD:0": {
+      "original_expression_sha256": "6e158cf0960a6f68b568c6501790b3b2ec1bbd4984f23f273dfe4a91ad32952e",
+      "original_range": [
+        17002,
+        17054
+      ],
+      "original_sequent_sha256": "28ae3e8a3e278303430b666e6327fe96b3413dfdf181953cae8448f94a33534a",
+      "proof_sha256": "38bcfa048cabe7985442ff586c76f7caab21e174e2ab4529feff5e3927ddc365"
+    },
+    "@binding:Multivariate/clifford.ml:394:4:PRODUCT_LMUL:0": {
+      "original_expression_sha256": "cc0d65cd445386cbd8b9e9489d76adfbba6c4c932603d9256086720c4e295d9b",
+      "original_range": [
+        17076,
+        17128
+      ],
+      "original_sequent_sha256": "c697489ba3098931fc2c57c45d63446ce08633e93ea9a92a87348fd9965f6a26",
+      "proof_sha256": "f0d769524233f5602cae9255c1c8fdfa19c7605a72144da6d04c508ea3dc7397"
+    },
+    "@binding:Multivariate/clifford.ml:395:4:PRODUCT_RMUL:0": {
+      "original_expression_sha256": "24eda7458d17615fb4d85f5d32439a4c1bfe8647806ae84c40562ef0d86bd96d",
+      "original_range": [
+        17150,
+        17202
+      ],
+      "original_sequent_sha256": "7e4cb082235b1923397c43a956a48c0c1f47a1de6eee8ccd2476c5ce5ef55067",
+      "proof_sha256": "4f8b066ebd90148122080621ebd733b7db76de50cc57209b436af199e0d6df18"
+    },
+    "@binding:Multivariate/clifford.ml:396:4:PRODUCT_LNEG:0": {
+      "original_expression_sha256": "8a00f91be34d72c0f23d18ef6e786dd2402a0ec2becd048f8cfa8dbd8995b36c",
+      "original_range": [
+        17224,
+        17276
+      ],
+      "original_sequent_sha256": "c949643c6b66c15cf99c0a516fcb35fc77c73db9e97ed066d78f286ff278792f",
+      "proof_sha256": "60eb2f94a8b4deec6c8f0829f6b68feb879672477f0df25ded371722b0205c3b"
+    },
+    "@binding:Multivariate/clifford.ml:397:4:PRODUCT_RNEG:0": {
+      "original_expression_sha256": "330e661dac7d3ce694c81a8122be0fcca9701201ab9a572aae7b0891774ac0a5",
+      "original_range": [
+        17298,
+        17350
+      ],
+      "original_sequent_sha256": "9c68216518d9ad32e1e3191154cafcf473d5a2681f7fbf4d844f8fd0b5ec1ace",
+      "proof_sha256": "11e55d0fc22df88ae11a13fb7edb3e0ffa57fa52d8f50ee2fe1e1f18eec9dcae"
+    },
+    "@binding:Multivariate/clifford.ml:398:4:PRODUCT_LZERO:0": {
+      "original_expression_sha256": "afbc7ec34ac78cf71a69357069222f3e8d13c6c8aabc11b74b7f1014e34d0aac",
+      "original_range": [
+        17373,
+        17426
+      ],
+      "original_sequent_sha256": "c26c27693dd5c948b18ab2442fb1d5be479d49fdc0cad821aef15e41d04c5011",
+      "proof_sha256": "c1565056eeec52e4cbb0633d2adbfdf358fd7891e64fd470288f40e047d34089"
+    },
+    "@binding:Multivariate/clifford.ml:399:4:PRODUCT_RZERO:0": {
+      "original_expression_sha256": "572fee9d4009c63131c04b1254776916875fb81b7932c7342f5e975d508d1b40",
+      "original_range": [
+        17449,
+        17502
+      ],
+      "original_sequent_sha256": "fe967cd7eb7bc81f42e29c67f09f24aa6dc6887493659966daa02df9071ee1ed",
+      "proof_sha256": "f30a0ead15ae42f5f318671ae0b42a4c195ee7a48d7dd569df33b0cbdb7d7e81"
+    },
+    "@binding:Multivariate/clifford.ml:459:4:GEOM_LADD:0": {
+      "original_expression_sha256": "45088831e321630d3939228a71d594c69c1f13662cfc2e29505e24608bcc7cb5",
+      "original_range": [
+        20370,
+        20419
+      ],
+      "original_sequent_sha256": "7a8cb079c48508e17b6e177771c51757b9c08f4b5ebe376ae3496208b5e681f2",
+      "proof_sha256": "9610179043bd65e9753548a562b9e611682829468c17370bd2b6a0f55bed3f0b"
+    },
+    "@binding:Multivariate/clifford.ml:460:4:GEOM_RADD:0": {
+      "original_expression_sha256": "d805bfd22a074a2b816c9ed710943f7f99d34996b10d9229c2335f671182c244",
+      "original_range": [
+        20438,
+        20487
+      ],
+      "original_sequent_sha256": "ea92e84f2091fd71e31591493a9f1a3e7b6154d6395af2b93d0e536f9ce2ce63",
+      "proof_sha256": "3ac34441a6f5b99c93a85781604df976aa6b5c1d2ffd389fc84029af8fa883a7"
+    },
+    "@binding:Multivariate/clifford.ml:461:4:GEOM_LMUL:0": {
+      "original_expression_sha256": "eb8d008a83186049e90f35d59f886f24d547b0b35083c819c12aa53287afe663",
+      "original_range": [
+        20506,
+        20555
+      ],
+      "original_sequent_sha256": "910bf91ee33b295c59bc12303cf95ca2d2b046736824bb562c1a899afe5f9c46",
+      "proof_sha256": "d4529a305671af8a742bb5c3f5e727811744326609e97dc3c6bf38f10afbeb64"
+    },
+    "@binding:Multivariate/clifford.ml:462:4:GEOM_RMUL:0": {
+      "original_expression_sha256": "0ad5bd14baf9becf43f76d87d46e676c38f356f2b19d94727187083e4aeadcd1",
+      "original_range": [
+        20574,
+        20623
+      ],
+      "original_sequent_sha256": "8affdff29d79b271320b0f63865bb4af3662ab6e4e0853697dc43c734dec865d",
+      "proof_sha256": "ff7793e081170b69a24cd739b09bbab91ce930ac607fbd0fa5553f40f8aa02b7"
+    },
+    "@binding:Multivariate/clifford.ml:463:4:GEOM_LNEG:0": {
+      "original_expression_sha256": "c2d0967cd8a5ec02202feee885b253ade8202bb0ebdc921fc7bfd6046a896d43",
+      "original_range": [
+        20642,
+        20691
+      ],
+      "original_sequent_sha256": "60cba02af1082e167f6845099bd9ac04a6c11ed7773bc19e0ba2102cd468b063",
+      "proof_sha256": "6b5cb78c95cdd5212056d81f8994f7d5c0552a21b8482951c9f7c80ea5609002"
+    },
+    "@binding:Multivariate/clifford.ml:464:4:GEOM_RNEG:0": {
+      "original_expression_sha256": "f43630d9f6fc4c29d06638d57999d271a86de51a26da853ad8dc3aef18ca02d0",
+      "original_range": [
+        20710,
+        20759
+      ],
+      "original_sequent_sha256": "bdb66948b911af1d0760a3e68712f437853fbdf119473f6e6d2000e10024e832",
+      "proof_sha256": "ede905bad005b76fd75fc96187db4b4e20f8d778c6ac20a515a8f912ced91515"
+    },
+    "@binding:Multivariate/clifford.ml:465:4:GEOM_LZERO:0": {
+      "original_expression_sha256": "0e04009adcb5d9c4cd21642fcf88189124de93cc2e2535bde63dc011dbc14c23",
+      "original_range": [
+        20779,
+        20829
+      ],
+      "original_sequent_sha256": "4eb4b71fd8b09d5bef29dd6c9936cfeb4c397d69aa46b6f5db648a5e9ec11439",
+      "proof_sha256": "7d1f56d6c66a59de790af917f72b70dcc3943573b55b63599822bfba079c6f54"
+    },
+    "@binding:Multivariate/clifford.ml:466:4:GEOM_RZERO:0": {
+      "original_expression_sha256": "19d199c7ec18c70b175f56e46dd98ab24470eb5ef06a1b8b4b6cf7ee4a4d9fc7",
+      "original_range": [
+        20849,
+        20899
+      ],
+      "original_sequent_sha256": "0c35046db6eb03670e6dfc7b19bf3772d40a8c03818b7c1444ee73bad6ebbb0c",
+      "proof_sha256": "f55e97f0bb9c0d0b57a8aaeef913abadbe370a330c20c8253f81141d63038932"
+    },
+    "@binding:Multivariate/clifford.ml:527:4:OUTER_LADD:0": {
+      "original_expression_sha256": "87a01cc2f74938b05b766480452a38b3095911157bafa9b93311c4c66ed80015",
+      "original_range": [
+        23499,
+        23549
+      ],
+      "original_sequent_sha256": "e623b90428419c54ca2a55adcc722d1a433ee04992168306ba976ed681054a60",
+      "proof_sha256": "eb3d742c035728b1a19bf23580044c0629d2e43359f62c899241651ff1701fa2"
+    },
+    "@binding:Multivariate/clifford.ml:528:4:OUTER_RADD:0": {
+      "original_expression_sha256": "077281750aeb222563b7db1abec6e4f0ce7926d91c2a94090fa97a7c440fc874",
+      "original_range": [
+        23569,
+        23619
+      ],
+      "original_sequent_sha256": "ee30d7c535517366ede93f4dbd1d784c94063b8c4932e37314fce26d7a843a7a",
+      "proof_sha256": "79ea004de7fd9ac566e50b95a639043d3dcd92560664930d3f6f7ca2126a061f"
+    },
+    "@binding:Multivariate/clifford.ml:529:4:OUTER_LMUL:0": {
+      "original_expression_sha256": "77315c237adf234f70638b6ccbeefdc60ffde0bcda9eb9ae8db981d4b8a30915",
+      "original_range": [
+        23639,
+        23689
+      ],
+      "original_sequent_sha256": "188ef97552cb49993f8a8fc538b78d4fb374630178585cc571b50352d06c6415",
+      "proof_sha256": "1b908e8da60ce2b5e7fc72fba6353eb251c0e212b6b0912f6cab702ca670095e"
+    },
+    "@binding:Multivariate/clifford.ml:530:4:OUTER_RMUL:0": {
+      "original_expression_sha256": "6d3b9a800876f3e1f55f78e22b10303c707e3cda146cbffb6ebc8191e7b253c6",
+      "original_range": [
+        23709,
+        23759
+      ],
+      "original_sequent_sha256": "f61e526f3a164657a02abf3d9b31499239939068466c32ae17ad43464a097562",
+      "proof_sha256": "d9c7d60fb438bf61b406373248e47cb754ad792710048fc3ff6371b302d1b27a"
+    },
+    "@binding:Multivariate/clifford.ml:531:4:OUTER_LNEG:0": {
+      "original_expression_sha256": "209fae47d0e4487b851cbc112b3a2794f3361e92e583e72dcdd26d1895698d90",
+      "original_range": [
+        23779,
+        23829
+      ],
+      "original_sequent_sha256": "ea78df5a18ef1cec0a30b71da8d33879e1643a546e168a3049a30630ccc144e2",
+      "proof_sha256": "fae54dd9c5c9e21bf47cf6105c10fb38750458c012ceb8a40d1e9f830ad616d7"
+    },
+    "@binding:Multivariate/clifford.ml:532:4:OUTER_RNEG:0": {
+      "original_expression_sha256": "d0681860b49baf450b623ce2785b7ae7ac1e778baa5f91c3e6b86f2b40261f5c",
+      "original_range": [
+        23849,
+        23899
+      ],
+      "original_sequent_sha256": "560a13bf765888f279a5c6f80edd39e32625ac6088c44ac17889251b2d3dca82",
+      "proof_sha256": "1a897ab45de7109d610f7f9ade5f48c13eb55fd3c4f9a66b129ec74559fa36a0"
+    },
+    "@binding:Multivariate/clifford.ml:533:4:OUTER_LZERO:0": {
+      "original_expression_sha256": "8c27fb6a6c354c64bff4fdfff2cf69d8568f7c97efa72da6b6374eae04110ffb",
+      "original_range": [
+        23920,
+        23971
+      ],
+      "original_sequent_sha256": "fed914b4eaaccfbe4eed90f750ec7d5a15026df2b89265268dc131dc6162b0d5",
+      "proof_sha256": "269a39be02d12de6bd5ed08ff39bd2e255f9c9bc6dfb313733e6c2c99f74619d"
+    },
+    "@binding:Multivariate/clifford.ml:534:4:OUTER_RZERO:0": {
+      "original_expression_sha256": "51edaeea1b057b9a07fee7ffc017090ae3d3ba8372b9296fb0f247724aa0f8ee",
+      "original_range": [
+        23992,
+        24043
+      ],
+      "original_sequent_sha256": "feefebe5ce765dcccd15a34660a417fae3fca8dba5cb1e3d13a4ceef2c7b3dea",
+      "proof_sha256": "7c136a4ebf134466da51df539e6356abffd936889b3ee8b1eb2b243a2a183b7c"
+    },
+    "@binding:Multivariate/clifford.ml:576:4:INNER_LADD:0": {
+      "original_expression_sha256": "5080af7b6cba96d8572f6ce8b54da9a227105b1b6293eb23ddee4ed73b6022e2",
+      "original_range": [
+        25865,
+        25915
+      ],
+      "original_sequent_sha256": "f12eec438f8f3e92ba6b2f588fe43c5aa3f218f45c93c7476b9c61211a10483e",
+      "proof_sha256": "93ed8a258dc7a5e07cc9e0a12ec86ce49e25ebc41f9fb04ffa5830d2067f1166"
+    },
+    "@binding:Multivariate/clifford.ml:577:4:INNER_RADD:0": {
+      "original_expression_sha256": "b46b7eb337a62322d60dd2930abab03b802ae3947a610b9b4ebd9a0b9416a91f",
+      "original_range": [
+        25935,
+        25985
+      ],
+      "original_sequent_sha256": "af2235044bb7ed4e20241044b305f19b32fa9c62e7c40a5a714c437509bbda3c",
+      "proof_sha256": "8ef43cd850a07751d88c74b326634f68d153bd6c0b42924564f13b170d383dab"
+    },
+    "@binding:Multivariate/clifford.ml:578:4:INNER_LMUL:0": {
+      "original_expression_sha256": "5c4023a7174bf3631d58134b217a1e76395a1ef9a62879543e7595eb0255cbaa",
+      "original_range": [
+        26005,
+        26055
+      ],
+      "original_sequent_sha256": "90c17aebd1f4a41786bb1dd58f29e1ffdd8dbc7a7c209e96b008943966c08af1",
+      "proof_sha256": "46e8d96ea17217787deb619774c0403c46ab36c8213be5474754847fe6b634b3"
+    },
+    "@binding:Multivariate/clifford.ml:579:4:INNER_RMUL:0": {
+      "original_expression_sha256": "c373b02ba2d6c1ba4417ebb68f931286a1886401a8d1d6ceca4acbd3c3b5fd82",
+      "original_range": [
+        26075,
+        26125
+      ],
+      "original_sequent_sha256": "c8e7a33eb60b7e569607775f37b24e7208beadc749222cedc42bd966bcbdec20",
+      "proof_sha256": "11e8a2b784dd55088f9424874a1e8e0ed62680c5fcfb47a54f12a8246ce811f6"
+    },
+    "@binding:Multivariate/clifford.ml:580:4:INNER_LNEG:0": {
+      "original_expression_sha256": "c8df39cc1417fa5daa9da940951deba0dfc8141188eff21b03d86042d7e1c938",
+      "original_range": [
+        26145,
+        26195
+      ],
+      "original_sequent_sha256": "7a7a4aae5df58c2b8531749af51262e74b1e6ef28516e1dac52f3659f6123149",
+      "proof_sha256": "3e88407ff3dec2d01207bfe8d5b8e333559b9959f0b472fae011b2ca910b46a5"
+    },
+    "@binding:Multivariate/clifford.ml:581:4:INNER_RNEG:0": {
+      "original_expression_sha256": "6ebbd669124ce0e089e357170188ba78351f8c8eafc9ebbc2f89d9ea324cefc2",
+      "original_range": [
+        26215,
+        26265
+      ],
+      "original_sequent_sha256": "5e333ca59801f090b1dbb29ba35e8c0cf4987895f4428ff947c1e209cd8d0484",
+      "proof_sha256": "7d28a5d67148e9dba240581e5f47bf7d0669dde8dd394b0ceeb795eb6c5b7020"
+    },
+    "@binding:Multivariate/clifford.ml:582:4:INNER_LZERO:0": {
+      "original_expression_sha256": "22086fa0b81742e7caabf0706852f32d72bf589fbdfcd3b81e92a6027f9802d1",
+      "original_range": [
+        26286,
+        26337
+      ],
+      "original_sequent_sha256": "3b99c7a25fdd205a0c5cc813babbfbf24cb6d3376067270ddbd3ed480569094d",
+      "proof_sha256": "a78a31cc2a175eb60eeafed7a927f610ce5d01f640c9c50c947225db609b0bad"
+    },
+    "@binding:Multivariate/clifford.ml:583:4:INNER_RZERO:0": {
+      "original_expression_sha256": "aa087969f824c76e09dd981776dbd000e950df8f3891e7caa23b99643b4c38a8",
+      "original_range": [
+        26358,
+        26409
+      ],
+      "original_sequent_sha256": "425442c93d6e162488e8b73a0038c34f0fb943c946562050a9d3d28567ef80c7",
+      "proof_sha256": "9bb4f8ea630c94d855aad5a05d54bf75f06f38e1f3bf072cc54cf15daf6cd283"
+    }
+  },
+  "source": "Multivariate/clifford.ml",
+  "whole_original_sequents": 96
+}
