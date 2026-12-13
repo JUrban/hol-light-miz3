@@ -9293,644 +9293,252 @@ let IQ_EMBEDS_BINARY = Miz3_inline.prove
      iq_represents n A (&1) /\ iq_represents n A (&2)
      ==> iq_embeds n 2 (iqmat2 (&1) (&0) (&1)) A \/
          iq_embeds n 2 (iqmat2 (&1) (&0) (&2)) A`,
-  ("@binding:Autoformalization/fifteen_theorem.ml:945:4:IQ_EMBEDS_BINARY:0", {miz|!(n:num) (A:num->num->int).
-    (iq_symmetric:num->(num->num->int)->bool) (n:num) (A:num->num->int) /\
-    (iq_positive:num->(num->num->int)->bool) (n:num) (A:num->num->int) /\
-    (iq_represents:num->(num->num->int)->int->bool) (n:num)
-    (A:num->num->int)
-    ((int_of_num:num->int)1) /\
-    (iq_represents:num->(num->num->int)->int->bool) (n:num)
-    (A:num->num->int)
-    ((int_of_num:num->int)2)
-    ==> (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-        (n:num)
-        2
-        ((iqmat2:int->int->int->num->num->int) ((int_of_num:num->int)1)
-         ((int_of_num:num->int)0)
-        ((int_of_num:num->int)1))
-        (A:num->num->int) \/
-        (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-        (n:num)
-        2
-        ((iqmat2:int->int->int->num->num->int) ((int_of_num:num->int)1)
-         ((int_of_num:num->int)0)
-        ((int_of_num:num->int)2))
-        (A:num->num->int) [1]
+  ("@binding:Autoformalization/fifteen_theorem.ml:945:4:IQ_EMBEDS_BINARY:0", {miz|!n A.
+    iq_symmetric n A /\
+    iq_positive n A /\
+    iq_represents n A (int_of_num 1) /\
+    iq_represents n A (int_of_num 2)
+    ==> iq_embeds n 2
+        (iqmat2 (int_of_num 1) (int_of_num 0) (int_of_num 1))
+        A \/
+        iq_embeds n 2
+        (iqmat2 (int_of_num 1) (int_of_num 0) (int_of_num 2))
+        A [1]
 proof
   let n be num;
   let A be num->num->int;
-  (iq_represents:num->(num->num->int)->int->bool) (n:num)
-  (A:num->num->int)
-  ((int_of_num:num->int)2)
-  ==> (iq_represents:num->(num->num->int)->int->bool) (n:num)
-      (A:num->num->int)
-      ((int_of_num:num->int)1)
-  ==> (iq_positive:num->(num->num->int)->bool) (n:num)
-      (A:num->num->int)
-  ==> (iq_symmetric:num->(num->num->int)->bool) (n:num)
-      (A:num->num->int)
-  ==> (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-      (n:num)
-      2
-      ((iqmat2:int->int->int->num->num->int) ((int_of_num:num->int)1)
-       ((int_of_num:num->int)0)
-      ((int_of_num:num->int)1))
-      (A:num->num->int) \/
-      (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-      (n:num)
-      2
-      ((iqmat2:int->int->int->num->num->int) ((int_of_num:num->int)1)
-       ((int_of_num:num->int)0)
-      ((int_of_num:num->int)2))
-      (A:num->num->int) [2]
+  iq_represents n A (int_of_num 2)
+  ==> iq_represents n A (int_of_num 1)
+  ==> iq_positive n A
+  ==> iq_symmetric n A
+  ==> iq_embeds n 2
+      (iqmat2 (int_of_num 1) (int_of_num 0) (int_of_num 1))
+      A \/
+      iq_embeds n 2
+      (iqmat2 (int_of_num 1) (int_of_num 0) (int_of_num 2))
+      A [2]
   proof
-    assume (iq_represents:num->(num->num->int)->int->bool) (n:num)
-           (A:num->num->int)
-           ((int_of_num:num->int)2) [3];
-    assume (iq_represents:num->(num->num->int)->int->bool) (n:num)
-           (A:num->num->int)
-           ((int_of_num:num->int)1) [4];
-    assume (iq_positive:num->(num->num->int)->bool) (n:num)
-           (A:num->num->int) [5];
-    assume (iq_symmetric:num->(num->num->int)->bool) (n:num)
-           (A:num->num->int) [6];
-    (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool) (n:num) 1
-    ((iqmat2:int->int->int->num->num->int) ((int_of_num:num->int)1)
-    ((int_of_num:num->int)0)
-    ((int_of_num:num->int)0))
-    (A:num->num->int) [7]
+    assume iq_represents n A (int_of_num 2) [3];
+    assume iq_represents n A (int_of_num 1) [4];
+    assume iq_positive n A [5];
+    assume iq_symmetric n A [6];
+    iq_embeds n 1 (iqmat2 (int_of_num 1) (int_of_num 0) (int_of_num 0)) A [7]
       by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC IQ_EMBEDS_ONE),6,5,4,3,4;
-    (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool) (n:num) 1
-    ((iqmat2:int->int->int->num->num->int) ((int_of_num:num->int)1)
-    ((int_of_num:num->int)0)
-    ((int_of_num:num->int)0))
-    (A:num->num->int)
-    ==> (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool) (n:num) 2
-    ((iqmat2:int->int->int->num->num->int) ((int_of_num:num->int)1)
-    ((int_of_num:num->int)0)
-    ((int_of_num:num->int)1))
-    (A:num->num->int) \/
-    (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool) (n:num) 2
-    ((iqmat2:int->int->int->num->num->int) ((int_of_num:num->int)1)
-    ((int_of_num:num->int)0)
-    ((int_of_num:num->int)2))
-    (A:num->num->int) [8]
+    iq_embeds n 1 (iqmat2 (int_of_num 1) (int_of_num 0) (int_of_num 0)) A
+    ==> iq_embeds n 2 (iqmat2 (int_of_num 1) (int_of_num 0) (int_of_num 1)) A \/
+    iq_embeds n 2 (iqmat2 (int_of_num 1) (int_of_num 0) (int_of_num 2)) A [8]
     proof
-      assume (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-             (n:num)
-             1
-             ((iqmat2:int->int->int->num->num->int)
-              ((int_of_num:num->int)1)
-              ((int_of_num:num->int)0)
-             ((int_of_num:num->int)0))
-             (A:num->num->int) [9];
-      !(V:num->num->int).
-          (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-          (n:num)
-          (1 + 1)
-          ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-           (n:num)
-           (A:num->num->int)
-          (V:num->num->int))
-          (A:num->num->int)
-          ==> (!(i:num).
-                   (i:num) < 1
-                   ==> (int_le:int->int->bool)
-                       ((int_pow:int->num->int)
-                        ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                         (n:num)
-                         (A:num->num->int)
-                         (V:num->num->int)
-                         (i:num)
-                        1)
-                       2)
-                       ((int_mul:int->int->int)
-                        ((iqmat2:int->int->int->num->num->int)
-                         ((int_of_num:num->int)1)
-                         ((int_of_num:num->int)0)
-                         ((int_of_num:num->int)0)
-                         (i:num)
-                        (i:num))
-                       ((int_of_num:num->int)2)))
-          ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-              (n:num)
-              (A:num->num->int)
-              (V:num->num->int)
-              1
-              1 =
-              (int_of_num:num->int)2
-          ==> (!(i:num) (j:num).
-                   (i:num) < 1 /\ (j:num) < 1
-                   ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                       (n:num)
-                       (A:num->num->int)
-                       (V:num->num->int)
-                       (i:num)
-                       (j:num) =
-                       (iqmat2:int->int->int->num->num->int)
-                       ((int_of_num:num->int)1)
-                       ((int_of_num:num->int)0)
-                       ((int_of_num:num->int)0)
-                       (i:num)
-                       (j:num))
-          ==> (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-              (n:num)
-              2
-              ((iqmat2:int->int->int->num->num->int)
-               ((int_of_num:num->int)1)
-               ((int_of_num:num->int)0)
-              ((int_of_num:num->int)1))
-              (A:num->num->int) \/
-              (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-              (n:num)
-              2
-              ((iqmat2:int->int->int->num->num->int)
-               ((int_of_num:num->int)1)
-               ((int_of_num:num->int)0)
-              ((int_of_num:num->int)2))
-              (A:num->num->int) [10]
+      assume iq_embeds n 1
+             (iqmat2 (int_of_num 1) (int_of_num 0) (int_of_num 0))
+             A [9];
+      !V.
+          iq_embeds n (1 + 1) (iqgram n A V) A
+          ==> (!i.
+                   i < 1
+                   ==> int_le (int_pow (iqgram n A V i 1) 2)
+                       (int_mul
+                        (iqmat2 (int_of_num 1) (int_of_num 0)
+                         (int_of_num 0)
+                         i
+                        i)
+                       (int_of_num 2)))
+          ==> iqgram n A V 1 1 = (int_of_num 2)
+          ==> (!i j.
+                   i < 1 /\ j < 1
+                   ==> iqgram n A V i j =
+                       iqmat2 (int_of_num 1) (int_of_num 0)
+                       (int_of_num 0)
+                       i
+                       j)
+          ==> iq_embeds n 2
+              (iqmat2 (int_of_num 1) (int_of_num 0) (int_of_num 1))
+              A \/
+              iq_embeds n 2
+              (iqmat2 (int_of_num 1) (int_of_num 0) (int_of_num 2))
+              A [10]
       proof
         let V be num->num->int;
-        assume (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-               (n:num)
-               (1 + 1)
-               ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                (n:num)
-                (A:num->num->int)
-               (V:num->num->int))
-               (A:num->num->int) [11];
-        assume !(i:num).
-                   (i:num) < 1
-                   ==> (int_le:int->int->bool)
-                       ((int_pow:int->num->int)
-                        ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                         (n:num)
-                         (A:num->num->int)
-                         (V:num->num->int)
-                         (i:num)
-                        1)
-                       2)
-                       ((int_mul:int->int->int)
-                        ((iqmat2:int->int->int->num->num->int)
-                         ((int_of_num:num->int)1)
-                         ((int_of_num:num->int)0)
-                         ((int_of_num:num->int)0)
-                         (i:num)
-                        (i:num))
-                       ((int_of_num:num->int)2)) [12];
-        assume (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-               (n:num)
-               (A:num->num->int)
-               (V:num->num->int)
-               1
-               1 =
-               (int_of_num:num->int)2 [13];
-        assume !(i:num) (j:num).
-                   (i:num) < 1 /\ (j:num) < 1
-                   ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                       (n:num)
-                       (A:num->num->int)
-                       (V:num->num->int)
-                       (i:num)
-                       (j:num) =
-                       (iqmat2:int->int->int->num->num->int)
-                       ((int_of_num:num->int)1)
-                       ((int_of_num:num->int)0)
-                       ((int_of_num:num->int)0)
-                       (i:num)
-                       (j:num) [14];
-        !(a:int).
-            (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-            (n:num)
-            (A:num->num->int)
-            (V:num->num->int)
-            0
-            1 =
-            (a:int)
-            ==> (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                (n:num)
-                2
-                ((iqmat2:int->int->int->num->num->int)
-                 ((int_of_num:num->int)1)
-                 ((int_of_num:num->int)0)
-                ((int_of_num:num->int)1))
-                (A:num->num->int) \/
-                (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                (n:num)
-                2
-                ((iqmat2:int->int->int->num->num->int)
-                 ((int_of_num:num->int)1)
-                 ((int_of_num:num->int)0)
-                ((int_of_num:num->int)2))
-                (A:num->num->int) [15]
+        assume iq_embeds n (1 + 1) (iqgram n A V) A [11];
+        assume !i.
+                   i < 1
+                   ==> int_le (int_pow (iqgram n A V i 1) 2)
+                       (int_mul
+                        (iqmat2 (int_of_num 1) (int_of_num 0)
+                         (int_of_num 0)
+                         i
+                        i)
+                       (int_of_num 2)) [12];
+        assume iqgram n A V 1 1 = (int_of_num 2) [13];
+        assume !i j.
+                   i < 1 /\ j < 1
+                   ==> iqgram n A V i j =
+                       iqmat2 (int_of_num 1) (int_of_num 0)
+                       (int_of_num 0)
+                       i
+                       j [14];
+        !a.
+            iqgram n A V 0 1 = a
+            ==> iq_embeds n 2
+                (iqmat2 (int_of_num 1) (int_of_num 0) (int_of_num 1))
+                A \/
+                iq_embeds n 2
+                (iqmat2 (int_of_num 1) (int_of_num 0) (int_of_num 2))
+                A [15]
         proof
           let a be int;
-          assume (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                 (n:num)
-                 (A:num->num->int)
-                 (V:num->num->int)
-                 0
-                 1 =
-                 (a:int) [16];
+          assume iqgram n A V 0 1 = a [16];
           (0 < 1
-           ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-               (n:num)
-               (A:num->num->int)
-               (V:num->num->int)
-               0
-               0 =
-               (if 0 <= 0
-                then (int_of_num:num->int)1
-                else (int_of_num:num->int)1))
-          ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-              (n:num)
-              (A:num->num->int)
-              (V:num->num->int)
-              0
-              0 =
-              (int_of_num:num->int)1 [17]
+           ==> iqgram n A V 0 0 =
+               (if 0 <= 0 then (int_of_num 1) else (int_of_num 1)))
+          ==> iqgram n A V 0 0 = (int_of_num 1) [17]
             by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC NUM_REDUCE_CONV),6,5,4,3,9,14,13,12,11,16;
           (0 < 1 /\ 0 < 1
-           ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-               (n:num)
-               (A:num->num->int)
-               (V:num->num->int)
-               0
-               0 =
-               (iqmat2:int->int->int->num->num->int)
-               ((int_of_num:num->int)1)
-               ((int_of_num:num->int)0)
-               ((int_of_num:num->int)0)
-               0
-               0)
-          ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-              (n:num)
-              (A:num->num->int)
-              (V:num->num->int)
-              0
-              0 =
-              (int_of_num:num->int)1 [18]
+           ==> iqgram n A V 0 0 =
+               iqmat2 (int_of_num 1) (int_of_num 0) (int_of_num 0) 0 0)
+          ==> iqgram n A V 0 0 = (int_of_num 1) [18]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [iqmat2; iqsym]),6,5,4,3,9,14,13,12,11,16,17;
-          (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-          (n:num)
-          (A:num->num->int)
-          (V:num->num->int)
-          0
-          0 =
-          (int_of_num:num->int)1 [19]
+          iqgram n A V 0 0 = (int_of_num 1) [19]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
   (SPECL [parse_term "0"; parse_term "0"]
      (ASSUME
         (parse_term
            "!i j. i < 1 /\\ j < 1\n            ==> iqgram n A V i j = iqmat2 (&1) (&0) (&0) i j")))),6,5,4,3,9,14,13,12,11,16,18;
-          (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-          (n:num)
-          (A:num->num->int)
-          (V:num->num->int)
-          0
-          0 =
-          (int_of_num:num->int)1
-          ==> (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-              (n:num)
-              2
-              ((iqmat2:int->int->int->num->num->int)
-               ((int_of_num:num->int)1)
-               ((int_of_num:num->int)0)
-              ((int_of_num:num->int)1))
-              (A:num->num->int) \/
-              (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-              (n:num)
-              2
-              ((iqmat2:int->int->int->num->num->int)
-               ((int_of_num:num->int)1)
-               ((int_of_num:num->int)0)
-              ((int_of_num:num->int)2))
-              (A:num->num->int) [20]
+          iqgram n A V 0 0 = (int_of_num 1)
+          ==> iq_embeds n 2
+              (iqmat2 (int_of_num 1) (int_of_num 0) (int_of_num 1))
+              A \/
+              iq_embeds n 2
+              (iqmat2 (int_of_num 1) (int_of_num 0) (int_of_num 2))
+              A [20]
           proof
-            assume (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                   (n:num)
-                   (A:num->num->int)
-                   (V:num->num->int)
-                   0
-                   0 =
-                   (int_of_num:num->int)1 [21];
-            (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-            (n:num)
-            (A:num->num->int)
-            (V:num->num->int)
-            1
-            0 =
-            (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-            (n:num)
-            (A:num->num->int)
-            (V:num->num->int)
-            0
-            1 [22] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+            assume iqgram n A V 0 0 = (int_of_num 1) [21];
+            iqgram n A V 1 0 = iqgram n A V 0 1 [22] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
   (SPECL
      [parse_term "n:num";
      parse_term "A:num->num->int";
      parse_term "V:num->num->int";
      parse_term "1";
      parse_term "0"] IQGRAM_SWAP)),6,5,4,3,9,14,13,12,11,16,21,6;
-            (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-            (n:num)
-            (A:num->num->int)
-            (V:num->num->int)
-            1
-            0 =
-            (a:int) [23]
+            iqgram n A V 1 0 = a [23]
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "a"),6,5,4,3,9,14,13,12,11,16,21,22;
-            (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-            (n:num)
-            (A:num->num->int)
-            (V:num->num->int)
-            1
-            0 =
-            (a:int)
-            ==> (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                (n:num)
-                2
-                ((iqmat2:int->int->int->num->num->int)
-                 ((int_of_num:num->int)1)
-                 ((int_of_num:num->int)0)
-                ((int_of_num:num->int)1))
-                (A:num->num->int) \/
-                (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                (n:num)
-                2
-                ((iqmat2:int->int->int->num->num->int)
-                 ((int_of_num:num->int)1)
-                 ((int_of_num:num->int)0)
-                ((int_of_num:num->int)2))
-                (A:num->num->int) [24]
+            iqgram n A V 1 0 = a
+            ==> iq_embeds n 2
+                (iqmat2 (int_of_num 1) (int_of_num 0) (int_of_num 1))
+                A \/
+                iq_embeds n 2
+                (iqmat2 (int_of_num 1) (int_of_num 0) (int_of_num 2))
+                A [24]
             proof
-              assume (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                     (n:num)
-                     (A:num->num->int)
-                     (V:num->num->int)
-                     1
-                     0 =
-                     (a:int) [25];
-              (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-              (n:num)
-              2
-              ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-               (n:num)
-               (A:num->num->int)
-              (V:num->num->int))
-              (A:num->num->int) [26]
+              assume iqgram n A V 1 0 = a [25];
+              iq_embeds n 2 (iqgram n A V) A [26]
                 by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [ARITH_RULE (parse_term "1 + 1 = 2")]),6,5,4,3,9,14,13,12,11,16,21,25;
-              !(i:num) (j:num).
-                  (j:num) < 2
-                  ==> (i:num) < 2
-                  ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                      (n:num)
-                      (A:num->num->int)
-                      (V:num->num->int)
-                      (i:num)
-                      (j:num) =
-                      (iqmat2:int->int->int->num->num->int)
-                      ((int_of_num:num->int)1)
-                      (a:int)
-                      ((int_of_num:num->int)2)
-                      (i:num)
-                      (j:num) [27]
+              !i j.
+                  j < 2
+                  ==> i < 2
+                  ==> iqgram n A V i j =
+                      iqmat2 (int_of_num 1) a (int_of_num 2) i j [27]
               proof
                 let i j be num;
-                assume (j:num) < 2 [28];
-                assume (i:num) < 2 [29];
-                (j:num) < 2
+                assume j < 2 [28];
+                assume i < 2 [29];
+                j < 2
                 ==> 0 < 2
-                ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                    (n:num)
-                    (A:num->num->int)
-                    (V:num->num->int)
-                    0
-                    (j:num) =
-                    (iqmat2:int->int->int->num->num->int)
-                    ((int_of_num:num->int)1)
-                    (a:int)
-                    ((int_of_num:num->int)2)
-                    0
-                    (j:num) [30]
+                ==> iqgram n A V 0 j =
+                    iqmat2 (int_of_num 1) a (int_of_num 2) 0 j [30]
                 proof
-                  assume (j:num) < 2 [31];
+                  assume j < 2 [31];
                   assume 0 < 2 [32];
-                  (int_of_num:num->int)1 =
-                  (if 0 <= 0
-                   then (int_of_num:num->int)1
-                   else (int_of_num:num->int)1) [33]
+                  (int_of_num 1) =
+                  (if 0 <= 0 then (int_of_num 1) else (int_of_num 1)) [33]
                     by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC NUM_REDUCE_CONV),6,5,4,3,9,14,13,12,11,16,21,25,32,32;
-                  (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                  (n:num)
-                  (A:num->num->int)
-                  (V:num->num->int)
-                  0
-                  0 =
-                  (iqmat2:int->int->int->num->num->int)
-                  ((int_of_num:num->int)1)
-                  (a:int)
-                  ((int_of_num:num->int)2)
-                  0
-                  0 [34]
+                  iqgram n A V 0 0 =
+                  iqmat2 (int_of_num 1) a (int_of_num 2) 0 0 [34]
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [iqmat2; iqsym]),6,5,4,3,9,14,13,12,11,16,21,25,32,32,33;
                   1 < 2
-                  ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                      (n:num)
-                      (A:num->num->int)
-                      (V:num->num->int)
-                      0
-                      1 =
-                      (iqmat2:int->int->int->num->num->int)
-                      ((int_of_num:num->int)1)
-                      (a:int)
-                      ((int_of_num:num->int)2)
-                      0
-                      1 [35]
+                  ==> iqgram n A V 0 1 =
+                      iqmat2 (int_of_num 1) a (int_of_num 2) 0 1 [35]
                   proof
                     assume 1 < 2 [36];
-                    (a:int) =
+                    a =
                     (if 0 <= 1
-                     then if 1 = 0
-                          then (int_of_num:num->int)1
-                          else (a:int)
+                     then if 1 = 0 then (int_of_num 1) else a
                      else if 1 = 0
-                          then (int_of_num:num->int)1
+                          then (int_of_num 1)
                           else if 1 = 0 /\ 0 = 1
-                               then (a:int)
+                               then a
                                else if 0 = 1
-                                    then (int_of_num:num->int)2
-                                    else (int_of_num:num->int)0) [37]
+                                    then (int_of_num 2)
+                                    else (int_of_num 0)) [37]
                       by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC NUM_REDUCE_CONV),6,5,4,3,9,14,13,12,11,16,21,25,32,36;
                   qed
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [iqmat2; iqsym]),6,5,4,3,9,14,13,12,11,16,21,25,32,36,37;
-                  (j:num) = 0 \/ (j:num) = 1
-                  ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                      (n:num)
-                      (A:num->num->int)
-                      (V:num->num->int)
-                      0
-                      (j:num) =
-                      (iqmat2:int->int->int->num->num->int)
-                      ((int_of_num:num->int)1)
-                      (a:int)
-                      ((int_of_num:num->int)2)
-                      0
-                      (j:num) [38]
+                  j = 0 \/ j = 1
+                  ==> iqgram n A V 0 j =
+                      iqmat2 (int_of_num 1) a (int_of_num 2) 0 j [38]
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (DISCH_THEN (DISJ_CASES_THEN SUBST_ALL_TAC)),6,5,4,3,9,14,13,12,11,16,21,25,32,31,34,35;
                 qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (thenl_ (SUBGOAL_THEN (parse_term "j = 0 \\/ j = 1") MP_TAC)
   [ASM_ARITH_TAC; ALL_TAC]),6,5,4,3,9,14,13,12,11,16,21,25,32,31,38;
-                (j:num) < 2
+                j < 2
                 ==> 1 < 2
-                ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                    (n:num)
-                    (A:num->num->int)
-                    (V:num->num->int)
-                    1
-                    (j:num) =
-                    (iqmat2:int->int->int->num->num->int)
-                    ((int_of_num:num->int)1)
-                    (a:int)
-                    ((int_of_num:num->int)2)
-                    1
-                    (j:num) [39]
+                ==> iqgram n A V 1 j =
+                    iqmat2 (int_of_num 1) a (int_of_num 2) 1 j [39]
                 proof
-                  assume (j:num) < 2 [40];
+                  assume j < 2 [40];
                   assume 1 < 2 [41];
                   0 < 2
-                  ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                      (n:num)
-                      (A:num->num->int)
-                      (V:num->num->int)
-                      1
-                      0 =
-                      (iqmat2:int->int->int->num->num->int)
-                      ((int_of_num:num->int)1)
-                      (a:int)
-                      ((int_of_num:num->int)2)
-                      1
-                      0 [42]
+                  ==> iqgram n A V 1 0 =
+                      iqmat2 (int_of_num 1) a (int_of_num 2) 1 0 [42]
                   proof
                     assume 0 < 2 [43];
-                    (a:int) =
+                    a =
                     (if 1 <= 0
                      then if 1 = 0
-                          then (int_of_num:num->int)1
+                          then (int_of_num 1)
                           else if 1 = 0 /\ 0 = 1
-                               then (a:int)
+                               then a
                                else if 0 = 1
-                                    then (int_of_num:num->int)2
-                                    else (int_of_num:num->int)0
-                     else if 1 = 0
-                          then (int_of_num:num->int)1
-                          else (a:int)) [44]
+                                    then (int_of_num 2)
+                                    else (int_of_num 0)
+                     else if 1 = 0 then (int_of_num 1) else a) [44]
                       by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC NUM_REDUCE_CONV),6,5,4,3,9,14,13,12,11,16,21,25,41,43;
                   qed
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [iqmat2; iqsym]),6,5,4,3,9,14,13,12,11,16,21,25,41,43,44;
-                  (int_of_num:num->int)2 =
+                  (int_of_num 2) =
                   (if 1 <= 1
                    then if 1 = 0
-                        then (int_of_num:num->int)1
-                        else if 1 = 0
-                             then (a:int)
-                             else (int_of_num:num->int)2
+                        then (int_of_num 1)
+                        else if 1 = 0 then a else (int_of_num 2)
                    else if 1 = 0
-                        then (int_of_num:num->int)1
-                        else if 1 = 0
-                             then (a:int)
-                             else (int_of_num:num->int)2) [45]
+                        then (int_of_num 1)
+                        else if 1 = 0 then a else (int_of_num 2)) [45]
                     by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC NUM_REDUCE_CONV),6,5,4,3,9,14,13,12,11,16,21,25,41,41;
-                  (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                  (n:num)
-                  (A:num->num->int)
-                  (V:num->num->int)
-                  1
-                  1 =
-                  (iqmat2:int->int->int->num->num->int)
-                  ((int_of_num:num->int)1)
-                  (a:int)
-                  ((int_of_num:num->int)2)
-                  1
-                  1 [46]
+                  iqgram n A V 1 1 =
+                  iqmat2 (int_of_num 1) a (int_of_num 2) 1 1 [46]
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [iqmat2; iqsym]),6,5,4,3,9,14,13,12,11,16,21,25,41,41,45;
-                  (j:num) = 0 \/ (j:num) = 1
-                  ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                      (n:num)
-                      (A:num->num->int)
-                      (V:num->num->int)
-                      1
-                      (j:num) =
-                      (iqmat2:int->int->int->num->num->int)
-                      ((int_of_num:num->int)1)
-                      (a:int)
-                      ((int_of_num:num->int)2)
-                      1
-                      (j:num) [47]
+                  j = 0 \/ j = 1
+                  ==> iqgram n A V 1 j =
+                      iqmat2 (int_of_num 1) a (int_of_num 2) 1 j [47]
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (DISCH_THEN (DISJ_CASES_THEN SUBST_ALL_TAC)),6,5,4,3,9,14,13,12,11,16,21,25,41,40,42,46;
                 qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (thenl_ (SUBGOAL_THEN (parse_term "j = 0 \\/ j = 1") MP_TAC)
   [ASM_ARITH_TAC; ALL_TAC]),6,5,4,3,9,14,13,12,11,16,21,25,41,40,47;
-                (i:num) = 0 \/ (i:num) = 1
-                ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                    (n:num)
-                    (A:num->num->int)
-                    (V:num->num->int)
-                    (i:num)
-                    (j:num) =
-                    (iqmat2:int->int->int->num->num->int)
-                    ((int_of_num:num->int)1)
-                    (a:int)
-                    ((int_of_num:num->int)2)
-                    (i:num)
-                    (j:num) [48]
+                i = 0 \/ i = 1
+                ==> iqgram n A V i j =
+                    iqmat2 (int_of_num 1) a (int_of_num 2) i j [48]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (DISCH_THEN (DISJ_CASES_THEN SUBST_ALL_TAC)),6,5,4,3,9,14,13,12,11,16,21,25,29,28,30,39;
               qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (thenl_ (SUBGOAL_THEN (parse_term "i = 0 \\/ i = 1") MP_TAC)
   [ASM_ARITH_TAC; ALL_TAC]),6,5,4,3,9,14,13,12,11,16,21,25,29,28,48;
-              !(i:num) (j:num).
-                  (i:num) < 2 /\ (j:num) < 2
-                  ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                      (n:num)
-                      (A:num->num->int)
-                      (V:num->num->int)
-                      (i:num)
-                      (j:num) =
-                      (iqmat2:int->int->int->num->num->int)
-                      ((int_of_num:num->int)1)
-                      (a:int)
-                      ((int_of_num:num->int)2)
-                      (i:num)
-                      (j:num) [49]
+              !i j.
+                  i < 2 /\ j < 2
+                  ==> iqgram n A V i j =
+                      iqmat2 (int_of_num 1) a (int_of_num 2) i j [49]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPEAT STRIP_TAC),6,5,4,3,9,14,13,12,11,16,21,25,27;
-              (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-              (n:num)
-              2
-              ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-               (n:num)
-               (A:num->num->int)
-              (V:num->num->int))
-              (A:num->num->int) /\
-              (!(i:num) (j:num).
-                   (i:num) < 2 /\ (j:num) < 2
-                   ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                       (n:num)
-                       (A:num->num->int)
-                       (V:num->num->int)
-                       (i:num)
-                       (j:num) =
-                       (iqmat2:int->int->int->num->num->int)
-                       ((int_of_num:num->int)1)
-                       (a:int)
-                       ((int_of_num:num->int)2)
-                       (i:num)
-                       (j:num)) [50]
+              iq_embeds n 2 (iqgram n A V) A /\
+              (!i j.
+                   i < 2 /\ j < 2
+                   ==> iqgram n A V i j =
+                       iqmat2 (int_of_num 1) a (int_of_num 2) i j) [50]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),6,5,4,3,9,14,13,12,11,16,21,25,26,49;
-              (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-              (n:num)
-              2
-              ((iqmat2:int->int->int->num->num->int)
-               ((int_of_num:num->int)1)
-               (a:int)
-              ((int_of_num:num->int)2))
-              (A:num->num->int) [51]
+              iq_embeds n 2 (iqmat2 (int_of_num 1) a (int_of_num 2)) A [51]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
   (ISPECL
      [parse_term "n:num";
@@ -9938,564 +9546,220 @@ proof
      parse_term "iqgram n A V";
      parse_term "iqmat2 (&1) a (&2)";
      parse_term "A:num->num->int"] IQ_EMBEDS_EQ)),6,5,4,3,9,14,13,12,11,16,21,25,50;
-              (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-              (n:num)
-              2
-              ((iqmat2:int->int->int->num->num->int)
-               ((int_of_num:num->int)1)
-               (a:int)
-              ((int_of_num:num->int)2))
-              (A:num->num->int)
-              ==> (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                  (n:num)
-                  2
-                  ((iqmat2:int->int->int->num->num->int)
-                   ((int_of_num:num->int)1)
-                   ((int_of_num:num->int)0)
-                  ((int_of_num:num->int)1))
-                  (A:num->num->int) \/
-                  (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                  (n:num)
-                  2
-                  ((iqmat2:int->int->int->num->num->int)
-                   ((int_of_num:num->int)1)
-                   ((int_of_num:num->int)0)
-                  ((int_of_num:num->int)2))
-                  (A:num->num->int) [52]
+              iq_embeds n 2 (iqmat2 (int_of_num 1) a (int_of_num 2)) A
+              ==> iq_embeds n 2
+                  (iqmat2 (int_of_num 1) (int_of_num 0) (int_of_num 1))
+                  A \/
+                  iq_embeds n 2
+                  (iqmat2 (int_of_num 1) (int_of_num 0) (int_of_num 2))
+                  A [52]
               proof
-                assume (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                       (n:num)
-                       2
-                       ((iqmat2:int->int->int->num->num->int)
-                        ((int_of_num:num->int)1)
-                        (a:int)
-                       ((int_of_num:num->int)2))
-                       (A:num->num->int) [53];
-                (int_le:int->int->bool)
-                ((int_pow:int->num->int)
-                 ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                  (n:num)
-                  (A:num->num->int)
-                  (V:num->num->int)
-                  0
-                 1)
-                2)
-                ((int_mul:int->int->int) ((int_of_num:num->int)1)
-                ((int_of_num:num->int)2))
-                ==> (int_le:int->int->bool)
-                    ((int_pow:int->num->int) (a:int) 2)
-                    ((int_of_num:num->int)2) [54]
+                assume iq_embeds n 2
+                       (iqmat2 (int_of_num 1) a (int_of_num 2))
+                       A [53];
+                int_le (int_pow (iqgram n A V 0 1) 2)
+                (int_mul (int_of_num 1) (int_of_num 2))
+                ==> int_le (int_pow a 2) (int_of_num 2) [54]
                 proof
-                  assume (int_le:int->int->bool)
-                         ((int_pow:int->num->int)
-                          ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                           (n:num)
-                           (A:num->num->int)
-                           (V:num->num->int)
-                           0
-                          1)
-                         2)
-                         ((int_mul:int->int->int)
-                          ((int_of_num:num->int)1)
-                         ((int_of_num:num->int)2)) [55];
-                  (int_le:int->int->bool)
-                  ((int_pow:int->num->int)
-                   ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                    (n:num)
-                    (A:num->num->int)
-                    (V:num->num->int)
-                    0
-                   1)
-                  2)
-                  ((int_of_num:num->int)2) [56]
+                  assume int_le (int_pow (iqgram n A V 0 1) 2)
+                         (int_mul (int_of_num 1) (int_of_num 2)) [55];
+                  int_le (int_pow (iqgram n A V 0 1) 2) (int_of_num 2) [56]
                     by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_INT_ARITH_TAC),6,5,4,3,9,14,13,12,11,16,21,25,53,55;
                 qed
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [GSYM (ASSUME (parse_term "iqgram n A V 0 1 = a"))]),6,5,4,3,9,14,13,12,11,16,21,25,53,55,56;
                 (0 < 1
-                 ==> (int_le:int->int->bool)
-                     ((int_pow:int->num->int)
-                      ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                       (n:num)
-                       (A:num->num->int)
-                       (V:num->num->int)
-                       0
-                      1)
-                     2)
-                     ((int_mul:int->int->int)
+                 ==> int_le (int_pow (iqgram n A V 0 1) 2)
+                     (int_mul
                       (if 0 <= 0
-                       then (int_of_num:num->int)1
-                       else (int_of_num:num->int)1)
-                     ((int_of_num:num->int)2)))
-                ==> (int_le:int->int->bool)
-                    ((int_pow:int->num->int) (a:int) 2)
-                    ((int_of_num:num->int)2) [57]
+                       then (int_of_num 1)
+                       else (int_of_num 1))
+                     (int_of_num 2)))
+                ==> int_le (int_pow a 2) (int_of_num 2) [57]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (CONV_TAC NUM_REDUCE_CONV),6,5,4,3,9,14,13,12,11,16,21,25,53,54;
                 (0 < 1
-                 ==> (int_le:int->int->bool)
-                     ((int_pow:int->num->int)
-                      ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                       (n:num)
-                       (A:num->num->int)
-                       (V:num->num->int)
-                       0
-                      1)
-                     2)
-                     ((int_mul:int->int->int)
-                      ((iqmat2:int->int->int->num->num->int)
-                       ((int_of_num:num->int)1)
-                       ((int_of_num:num->int)0)
-                       ((int_of_num:num->int)0)
+                 ==> int_le (int_pow (iqgram n A V 0 1) 2)
+                     (int_mul
+                      (iqmat2 (int_of_num 1) (int_of_num 0)
+                       (int_of_num 0)
                        0
                       0)
-                     ((int_of_num:num->int)2)))
-                ==> (int_le:int->int->bool)
-                    ((int_pow:int->num->int) (a:int) 2)
-                    ((int_of_num:num->int)2) [58]
+                     (int_of_num 2)))
+                ==> int_le (int_pow a 2) (int_of_num 2) [58]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [iqmat2; iqsym]),6,5,4,3,9,14,13,12,11,16,21,25,53,57;
-                (int_le:int->int->bool)
-                ((int_pow:int->num->int) (a:int) 2)
-                ((int_of_num:num->int)2) [59]
+                int_le (int_pow a 2) (int_of_num 2) [59]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
   (SPEC (parse_term "0")
      (ASSUME
         (parse_term
            "!i. i < 1\n          ==> iqgram n A V i 1 pow 2 <=\n              iqmat2 (&1) (&0) (&0) i i * &2")))),6,5,4,3,9,14,13,12,11,16,21,25,53,58;
-                (int_le:int->int->bool)
-                ((int_pow:int->num->int) (a:int) 2)
-                ((int_of_num:num->int)2)
-                ==> (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                    (n:num)
-                    2
-                    ((iqmat2:int->int->int->num->num->int)
-                     ((int_of_num:num->int)1)
-                     ((int_of_num:num->int)0)
-                    ((int_of_num:num->int)1))
-                    (A:num->num->int) \/
-                    (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                    (n:num)
-                    2
-                    ((iqmat2:int->int->int->num->num->int)
-                     ((int_of_num:num->int)1)
-                     ((int_of_num:num->int)0)
-                    ((int_of_num:num->int)2))
-                    (A:num->num->int) [60]
+                int_le (int_pow a 2) (int_of_num 2)
+                ==> iq_embeds n 2
+                    (iqmat2 (int_of_num 1) (int_of_num 0)
+                    (int_of_num 1))
+                    A \/
+                    iq_embeds n 2
+                    (iqmat2 (int_of_num 1) (int_of_num 0)
+                    (int_of_num 2))
+                    A [60]
                 proof
-                  assume (int_le:int->int->bool)
-                         ((int_pow:int->num->int) (a:int) 2)
-                         ((int_of_num:num->int)2) [61];
-                  (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                  (n:num)
-                  2
-                  ((iqmat2:int->int->int->num->num->int)
-                   ((int_of_num:num->int)1)
-                   ((int_of_num:num->int)0)
-                  ((int_sub:int->int->int) ((int_of_num:num->int)2)
-                  ((int_pow:int->num->int) (a:int) 2)))
-                  (A:num->num->int) [62]
+                  assume int_le (int_pow a 2) (int_of_num 2) [61];
+                  iq_embeds n 2
+                  (iqmat2 (int_of_num 1) (int_of_num 0)
+                  (int_sub (int_of_num 2) (int_pow a 2)))
+                  A [62]
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC IQ_EMBEDS_CLEAR_UNIT2),6,5,4,3,9,14,13,12,11,16,21,25,53,61,53;
-                  (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                  (n:num)
-                  2
-                  ((iqmat2:int->int->int->num->num->int)
-                   ((int_of_num:num->int)1)
-                   ((int_of_num:num->int)0)
-                  ((int_sub:int->int->int) ((int_of_num:num->int)2)
-                  ((int_pow:int->num->int) (a:int) 2)))
-                  (A:num->num->int)
-                  ==> (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                      (n:num)
-                      2
-                      ((iqmat2:int->int->int->num->num->int)
-                       ((int_of_num:num->int)1)
-                       ((int_of_num:num->int)0)
-                      ((int_of_num:num->int)1))
-                      (A:num->num->int) \/
-                      (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                      (n:num)
-                      2
-                      ((iqmat2:int->int->int->num->num->int)
-                       ((int_of_num:num->int)1)
-                       ((int_of_num:num->int)0)
-                      ((int_of_num:num->int)2))
-                      (A:num->num->int) [63]
+                  iq_embeds n 2
+                  (iqmat2 (int_of_num 1) (int_of_num 0)
+                  (int_sub (int_of_num 2) (int_pow a 2)))
+                  A
+                  ==> iq_embeds n 2
+                      (iqmat2 (int_of_num 1) (int_of_num 0)
+                      (int_of_num 1))
+                      A \/
+                      iq_embeds n 2
+                      (iqmat2 (int_of_num 1) (int_of_num 0)
+                      (int_of_num 2))
+                      A [63]
                   proof
-                    assume (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                           (n:num)
-                           2
-                           ((iqmat2:int->int->int->num->num->int)
-                            ((int_of_num:num->int)1)
-                            ((int_of_num:num->int)0)
-                           ((int_sub:int->int->int)
-                            ((int_of_num:num->int)2)
-                           ((int_pow:int->num->int) (a:int) 2)))
-                           (A:num->num->int) [64];
-                    (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                    (n:num)
-                    2
-                    ((iqmat2:int->int->int->num->num->int)
-                     ((int_of_num:num->int)1)
-                     ((int_of_num:num->int)0)
-                    ((int_sub:int->int->int) ((int_of_num:num->int)2)
-                    ((int_pow:int->num->int)
-                     ((int_neg:int->int) ((int_of_num:num->int)1))
-                    2)))
-                    (A:num->num->int)
-                    ==> (int_le:int->int->bool)
-                        ((int_pow:int->num->int)
-                         ((int_neg:int->int) ((int_of_num:num->int)1))
-                        2)
-                        ((int_of_num:num->int)2)
-                    ==> (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                        (n:num)
-                        2
-                        ((iqmat2:int->int->int->num->num->int)
-                         ((int_of_num:num->int)1)
-                         ((int_neg:int->int) ((int_of_num:num->int)1))
-                        ((int_of_num:num->int)2))
-                        (A:num->num->int)
-                    ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                        (n:num)
-                        (A:num->num->int)
-                        (V:num->num->int)
-                        1
-                        0 =
-                        (int_neg:int->int) ((int_of_num:num->int)1)
-                    ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                        (n:num)
-                        (A:num->num->int)
-                        (V:num->num->int)
-                        0
-                        0 =
-                        (int_of_num:num->int)1
-                    ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                        (n:num)
-                        (A:num->num->int)
-                        (V:num->num->int)
-                        0
-                        1 =
-                        (int_neg:int->int) ((int_of_num:num->int)1)
-                    ==> (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                        (n:num)
-                        2
-                        ((iqmat2:int->int->int->num->num->int)
-                         ((int_of_num:num->int)1)
-                         ((int_of_num:num->int)0)
-                        ((int_of_num:num->int)1))
-                        (A:num->num->int) [65]
+                    assume iq_embeds n 2
+                           (iqmat2 (int_of_num 1) (int_of_num 0)
+                           (int_sub (int_of_num 2) (int_pow a 2)))
+                           A [64];
+                    iq_embeds n 2
+                    (iqmat2 (int_of_num 1) (int_of_num 0)
+                    (int_sub (int_of_num 2)
+                    (int_pow (int_neg (int_of_num 1)) 2)))
+                    A
+                    ==> int_le (int_pow (int_neg (int_of_num 1)) 2)
+                        (int_of_num 2)
+                    ==> iq_embeds n 2
+                        (iqmat2 (int_of_num 1) (int_neg (int_of_num 1))
+                        (int_of_num 2))
+                        A
+                    ==> iqgram n A V 1 0 = int_neg (int_of_num 1)
+                    ==> iqgram n A V 0 0 = (int_of_num 1)
+                    ==> iqgram n A V 0 1 = int_neg (int_of_num 1)
+                    ==> iq_embeds n 2
+                        (iqmat2 (int_of_num 1) (int_of_num 0)
+                        (int_of_num 1))
+                        A [65]
                     proof
-                      assume (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                             (n:num)
-                             2
-                             ((iqmat2:int->int->int->num->num->int)
-                              ((int_of_num:num->int)1)
-                              ((int_of_num:num->int)0)
-                             ((int_sub:int->int->int)
-                              ((int_of_num:num->int)2)
-                             ((int_pow:int->num->int)
-                              ((int_neg:int->int)
-                              ((int_of_num:num->int)1))
-                             2)))
-                             (A:num->num->int) [66];
-                      assume (int_le:int->int->bool)
-                             ((int_pow:int->num->int)
-                              ((int_neg:int->int)
-                              ((int_of_num:num->int)1))
-                             2)
-                             ((int_of_num:num->int)2) [67];
-                      assume (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                             (n:num)
-                             2
-                             ((iqmat2:int->int->int->num->num->int)
-                              ((int_of_num:num->int)1)
-                              ((int_neg:int->int)
-                              ((int_of_num:num->int)1))
-                             ((int_of_num:num->int)2))
-                             (A:num->num->int) [68];
-                      assume (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                             (n:num)
-                             (A:num->num->int)
-                             (V:num->num->int)
-                             1
-                             0 =
-                             (int_neg:int->int)
-                             ((int_of_num:num->int)1) [69];
-                      assume (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                             (n:num)
-                             (A:num->num->int)
-                             (V:num->num->int)
-                             0
-                             0 =
-                             (int_of_num:num->int)1 [70];
-                      assume (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                             (n:num)
-                             (A:num->num->int)
-                             (V:num->num->int)
-                             0
-                             1 =
-                             (int_neg:int->int)
-                             ((int_of_num:num->int)1) [71];
-                      (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                      (n:num)
-                      2
-                      ((iqmat2:int->int->int->num->num->int)
-                       ((int_of_num:num->int)1)
-                       ((int_of_num:num->int)0)
-                      ((int_sub:int->int->int) ((int_of_num:num->int)2)
-                      ((int_pow:int->num->int)
-                       ((int_neg:int->int) ((int_of_num:num->int)1))
-                      2)))
-                      (A:num->num->int)
-                      ==> (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                          (n:num)
-                          2
-                          ((iqmat2:int->int->int->num->num->int)
-                           ((int_of_num:num->int)1)
-                           ((int_of_num:num->int)0)
-                          ((int_of_num:num->int)1))
-                          (A:num->num->int) [72]
+                      assume iq_embeds n 2
+                             (iqmat2 (int_of_num 1) (int_of_num 0)
+                             (int_sub (int_of_num 2)
+                             (int_pow (int_neg (int_of_num 1)) 2)))
+                             A [66];
+                      assume int_le
+                             (int_pow (int_neg (int_of_num 1)) 2)
+                             (int_of_num 2) [67];
+                      assume iq_embeds n 2
+                             (iqmat2 (int_of_num 1)
+                              (int_neg (int_of_num 1))
+                             (int_of_num 2))
+                             A [68];
+                      assume iqgram n A V 1 0 = int_neg (int_of_num 1) [69];
+                      assume iqgram n A V 0 0 = (int_of_num 1) [70];
+                      assume iqgram n A V 0 1 = int_neg (int_of_num 1) [71];
+                      iq_embeds n 2
+                      (iqmat2 (int_of_num 1) (int_of_num 0)
+                      (int_sub (int_of_num 2)
+                      (int_pow (int_neg (int_of_num 1)) 2)))
+                      A
+                      ==> iq_embeds n 2
+                          (iqmat2 (int_of_num 1) (int_of_num 0)
+                          (int_of_num 1))
+                          A [72]
                         by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC INT_REDUCE_CONV),6,5,4,3,9,14,13,12,11,71,70,69,68,67;
                     qed
                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM MP_TAC),6,5,4,3,9,14,13,12,11,71,70,69,68,67,66,72;
-                    (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                    (n:num)
-                    2
-                    ((iqmat2:int->int->int->num->num->int)
-                     ((int_of_num:num->int)1)
-                     ((int_of_num:num->int)0)
-                    ((int_sub:int->int->int) ((int_of_num:num->int)2)
-                    ((int_pow:int->num->int) ((int_of_num:num->int)0)
-                    2)))
-                    (A:num->num->int)
-                    ==> (int_le:int->int->bool)
-                        ((int_pow:int->num->int)
-                         ((int_of_num:num->int)0)
-                        2)
-                        ((int_of_num:num->int)2)
-                    ==> (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                        (n:num)
-                        2
-                        ((iqmat2:int->int->int->num->num->int)
-                         ((int_of_num:num->int)1)
-                         ((int_of_num:num->int)0)
-                        ((int_of_num:num->int)2))
-                        (A:num->num->int)
-                    ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                        (n:num)
-                        (A:num->num->int)
-                        (V:num->num->int)
-                        1
-                        0 =
-                        (int_of_num:num->int)0
-                    ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                        (n:num)
-                        (A:num->num->int)
-                        (V:num->num->int)
-                        0
-                        0 =
-                        (int_of_num:num->int)1
-                    ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                        (n:num)
-                        (A:num->num->int)
-                        (V:num->num->int)
-                        0
-                        1 =
-                        (int_of_num:num->int)0
-                    ==> (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                        (n:num)
-                        2
-                        ((iqmat2:int->int->int->num->num->int)
-                         ((int_of_num:num->int)1)
-                         ((int_of_num:num->int)0)
-                        ((int_of_num:num->int)2))
-                        (A:num->num->int) [73]
+                    iq_embeds n 2
+                    (iqmat2 (int_of_num 1) (int_of_num 0)
+                    (int_sub (int_of_num 2) (int_pow (int_of_num 0) 2)))
+                    A
+                    ==> int_le (int_pow (int_of_num 0) 2)
+                        (int_of_num 2)
+                    ==> iq_embeds n 2
+                        (iqmat2 (int_of_num 1) (int_of_num 0)
+                        (int_of_num 2))
+                        A
+                    ==> iqgram n A V 1 0 = (int_of_num 0)
+                    ==> iqgram n A V 0 0 = (int_of_num 1)
+                    ==> iqgram n A V 0 1 = (int_of_num 0)
+                    ==> iq_embeds n 2
+                        (iqmat2 (int_of_num 1) (int_of_num 0)
+                        (int_of_num 2))
+                        A [73]
                     proof
-                      assume (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                             (n:num)
-                             2
-                             ((iqmat2:int->int->int->num->num->int)
-                              ((int_of_num:num->int)1)
-                              ((int_of_num:num->int)0)
-                             ((int_sub:int->int->int)
-                              ((int_of_num:num->int)2)
-                             ((int_pow:int->num->int)
-                              ((int_of_num:num->int)0)
-                             2)))
-                             (A:num->num->int) [74];
-                      assume (int_le:int->int->bool)
-                             ((int_pow:int->num->int)
-                              ((int_of_num:num->int)0)
-                             2)
-                             ((int_of_num:num->int)2) [75];
-                      assume (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                             (n:num)
-                             2
-                             ((iqmat2:int->int->int->num->num->int)
-                              ((int_of_num:num->int)1)
-                              ((int_of_num:num->int)0)
-                             ((int_of_num:num->int)2))
-                             (A:num->num->int) [76];
-                      assume (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                             (n:num)
-                             (A:num->num->int)
-                             (V:num->num->int)
-                             1
-                             0 =
-                             (int_of_num:num->int)0 [77];
-                      assume (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                             (n:num)
-                             (A:num->num->int)
-                             (V:num->num->int)
-                             0
-                             0 =
-                             (int_of_num:num->int)1 [78];
-                      assume (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                             (n:num)
-                             (A:num->num->int)
-                             (V:num->num->int)
-                             0
-                             1 =
-                             (int_of_num:num->int)0 [79];
+                      assume iq_embeds n 2
+                             (iqmat2 (int_of_num 1) (int_of_num 0)
+                             (int_sub (int_of_num 2)
+                             (int_pow (int_of_num 0) 2)))
+                             A [74];
+                      assume int_le (int_pow (int_of_num 0) 2)
+                             (int_of_num 2) [75];
+                      assume iq_embeds n 2
+                             (iqmat2 (int_of_num 1) (int_of_num 0)
+                             (int_of_num 2))
+                             A [76];
+                      assume iqgram n A V 1 0 = (int_of_num 0) [77];
+                      assume iqgram n A V 0 0 = (int_of_num 1) [78];
+                      assume iqgram n A V 0 1 = (int_of_num 0) [79];
                     qed by ACCEPT_TAC,76;
-                    (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                    (n:num)
-                    2
-                    ((iqmat2:int->int->int->num->num->int)
-                     ((int_of_num:num->int)1)
-                     ((int_of_num:num->int)0)
-                    ((int_sub:int->int->int) ((int_of_num:num->int)2)
-                    ((int_pow:int->num->int) ((int_of_num:num->int)1)
-                    2)))
-                    (A:num->num->int)
-                    ==> (int_le:int->int->bool)
-                        ((int_pow:int->num->int)
-                         ((int_of_num:num->int)1)
-                        2)
-                        ((int_of_num:num->int)2)
-                    ==> (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                        (n:num)
-                        2
-                        ((iqmat2:int->int->int->num->num->int)
-                         ((int_of_num:num->int)1)
-                         ((int_of_num:num->int)1)
-                        ((int_of_num:num->int)2))
-                        (A:num->num->int)
-                    ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                        (n:num)
-                        (A:num->num->int)
-                        (V:num->num->int)
-                        1
-                        0 =
-                        (int_of_num:num->int)1
-                    ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                        (n:num)
-                        (A:num->num->int)
-                        (V:num->num->int)
-                        0
-                        0 =
-                        (int_of_num:num->int)1
-                    ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                        (n:num)
-                        (A:num->num->int)
-                        (V:num->num->int)
-                        0
-                        1 =
-                        (int_of_num:num->int)1
-                    ==> (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                        (n:num)
-                        2
-                        ((iqmat2:int->int->int->num->num->int)
-                         ((int_of_num:num->int)1)
-                         ((int_of_num:num->int)0)
-                        ((int_of_num:num->int)1))
-                        (A:num->num->int) [80]
+                    iq_embeds n 2
+                    (iqmat2 (int_of_num 1) (int_of_num 0)
+                    (int_sub (int_of_num 2) (int_pow (int_of_num 1) 2)))
+                    A
+                    ==> int_le (int_pow (int_of_num 1) 2)
+                        (int_of_num 2)
+                    ==> iq_embeds n 2
+                        (iqmat2 (int_of_num 1) (int_of_num 1)
+                        (int_of_num 2))
+                        A
+                    ==> iqgram n A V 1 0 = (int_of_num 1)
+                    ==> iqgram n A V 0 0 = (int_of_num 1)
+                    ==> iqgram n A V 0 1 = (int_of_num 1)
+                    ==> iq_embeds n 2
+                        (iqmat2 (int_of_num 1) (int_of_num 0)
+                        (int_of_num 1))
+                        A [80]
                     proof
-                      assume (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                             (n:num)
-                             2
-                             ((iqmat2:int->int->int->num->num->int)
-                              ((int_of_num:num->int)1)
-                              ((int_of_num:num->int)0)
-                             ((int_sub:int->int->int)
-                              ((int_of_num:num->int)2)
-                             ((int_pow:int->num->int)
-                              ((int_of_num:num->int)1)
-                             2)))
-                             (A:num->num->int) [81];
-                      assume (int_le:int->int->bool)
-                             ((int_pow:int->num->int)
-                              ((int_of_num:num->int)1)
-                             2)
-                             ((int_of_num:num->int)2) [82];
-                      assume (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                             (n:num)
-                             2
-                             ((iqmat2:int->int->int->num->num->int)
-                              ((int_of_num:num->int)1)
-                              ((int_of_num:num->int)1)
-                             ((int_of_num:num->int)2))
-                             (A:num->num->int) [83];
-                      assume (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                             (n:num)
-                             (A:num->num->int)
-                             (V:num->num->int)
-                             1
-                             0 =
-                             (int_of_num:num->int)1 [84];
-                      assume (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                             (n:num)
-                             (A:num->num->int)
-                             (V:num->num->int)
-                             0
-                             0 =
-                             (int_of_num:num->int)1 [85];
-                      assume (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                             (n:num)
-                             (A:num->num->int)
-                             (V:num->num->int)
-                             0
-                             1 =
-                             (int_of_num:num->int)1 [86];
-                      (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                      (n:num)
-                      2
-                      ((iqmat2:int->int->int->num->num->int)
-                       ((int_of_num:num->int)1)
-                       ((int_of_num:num->int)0)
-                      ((int_sub:int->int->int) ((int_of_num:num->int)2)
-                      ((int_pow:int->num->int) ((int_of_num:num->int)1)
-                      2)))
-                      (A:num->num->int)
-                      ==> (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                          (n:num)
-                          2
-                          ((iqmat2:int->int->int->num->num->int)
-                           ((int_of_num:num->int)1)
-                           ((int_of_num:num->int)0)
-                          ((int_of_num:num->int)1))
-                          (A:num->num->int) [87]
+                      assume iq_embeds n 2
+                             (iqmat2 (int_of_num 1) (int_of_num 0)
+                             (int_sub (int_of_num 2)
+                             (int_pow (int_of_num 1) 2)))
+                             A [81];
+                      assume int_le (int_pow (int_of_num 1) 2)
+                             (int_of_num 2) [82];
+                      assume iq_embeds n 2
+                             (iqmat2 (int_of_num 1) (int_of_num 1)
+                             (int_of_num 2))
+                             A [83];
+                      assume iqgram n A V 1 0 = (int_of_num 1) [84];
+                      assume iqgram n A V 0 0 = (int_of_num 1) [85];
+                      assume iqgram n A V 0 1 = (int_of_num 1) [86];
+                      iq_embeds n 2
+                      (iqmat2 (int_of_num 1) (int_of_num 0)
+                      (int_sub (int_of_num 2)
+                      (int_pow (int_of_num 1) 2)))
+                      A
+                      ==> iq_embeds n 2
+                          (iqmat2 (int_of_num 1) (int_of_num 0)
+                          (int_of_num 1))
+                          A [87]
                         by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC INT_REDUCE_CONV),6,5,4,3,9,14,13,12,11,86,85,84,83,82;
                     qed
                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM MP_TAC),6,5,4,3,9,14,13,12,11,86,85,84,83,82,81,87;
-                    (a:int) =
-                    (int_neg:int->int) ((int_of_num:num->int)1) \/
-                    (a:int) = (int_of_num:num->int)0 \/
-                    (a:int) = (int_of_num:num->int)1
-                    ==> (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                        (n:num)
-                        2
-                        ((iqmat2:int->int->int->num->num->int)
-                         ((int_of_num:num->int)1)
-                         ((int_of_num:num->int)0)
-                        ((int_of_num:num->int)1))
-                        (A:num->num->int) \/
-                        (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                        (n:num)
-                        2
-                        ((iqmat2:int->int->int->num->num->int)
-                         ((int_of_num:num->int)1)
-                         ((int_of_num:num->int)0)
-                        ((int_of_num:num->int)2))
-                        (A:num->num->int) [88]
+                    a = int_neg (int_of_num 1) \/
+                    a = (int_of_num 0) \/
+                    a = (int_of_num 1)
+                    ==> iq_embeds n 2
+                        (iqmat2 (int_of_num 1) (int_of_num 0)
+                        (int_of_num 1))
+                        A \/
+                        iq_embeds n 2
+                        (iqmat2 (int_of_num 1) (int_of_num 0)
+                        (int_of_num 2))
+                        A [88]
                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 3 (DISCH_THEN
   (DISJ_CASES_THEN2 (fun th -> then_ (SUBST_ALL_TAC th) DISJ1_TAC)
      (DISJ_CASES_THEN2 (fun th -> then_ (SUBST_ALL_TAC th) DISJ2_TAC)
@@ -10514,151 +9778,62 @@ proof
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "iqgram n A V 0 0 = &1") ASSUME_TAC),6,5,4,3,9,14,13,12,11,16,19,20;
       qed
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ABBREV_TAC (parse_term "a = iqgram n A V 0 1")),6,5,4,3,9,14,13,12,11,15;
-      (?(V:num->num->int).
-           (!(i:num) (j:num).
-                (i:num) < 1 /\ (j:num) < 1
-                ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                    (n:num)
-                    (A:num->num->int)
-                    (V:num->num->int)
-                    (i:num)
-                    (j:num) =
-                    (iqmat2:int->int->int->num->num->int)
-                    ((int_of_num:num->int)1)
-                    ((int_of_num:num->int)0)
-                    ((int_of_num:num->int)0)
-                    (i:num)
-                    (j:num)) /\
-           (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-           (n:num)
-           (A:num->num->int)
-           (V:num->num->int)
-           1
-           1 =
-           (int_of_num:num->int)2 /\
-           (!(i:num).
-                (i:num) < 1
-                ==> (int_le:int->int->bool)
-                    ((int_pow:int->num->int)
-                     ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                      (n:num)
-                      (A:num->num->int)
-                      (V:num->num->int)
-                      (i:num)
-                     1)
-                    2)
-                    ((int_mul:int->int->int)
-                     ((iqmat2:int->int->int->num->num->int)
-                      ((int_of_num:num->int)1)
-                      ((int_of_num:num->int)0)
-                      ((int_of_num:num->int)0)
-                      (i:num)
-                     (i:num))
-                    ((int_of_num:num->int)2))) /\
-           (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-           (n:num)
-           (1 + 1)
-           ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-            (n:num)
-            (A:num->num->int)
-           (V:num->num->int))
-           (A:num->num->int))
-      ==> (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-          (n:num)
-          2
-          ((iqmat2:int->int->int->num->num->int)
-           ((int_of_num:num->int)1)
-           ((int_of_num:num->int)0)
-          ((int_of_num:num->int)1))
-          (A:num->num->int) \/
-          (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-          (n:num)
-          2
-          ((iqmat2:int->int->int->num->num->int)
-           ((int_of_num:num->int)1)
-           ((int_of_num:num->int)0)
-          ((int_of_num:num->int)2))
-          (A:num->num->int) [89]
+      (?V.
+           (!i j.
+                i < 1 /\ j < 1
+                ==> iqgram n A V i j =
+                    iqmat2 (int_of_num 1) (int_of_num 0) (int_of_num 0)
+                    i
+                    j) /\
+           iqgram n A V 1 1 = (int_of_num 2) /\
+           (!i.
+                i < 1
+                ==> int_le (int_pow (iqgram n A V i 1) 2)
+                    (int_mul
+                     (iqmat2 (int_of_num 1) (int_of_num 0)
+                      (int_of_num 0)
+                      i
+                     i)
+                    (int_of_num 2))) /\
+           iq_embeds n (1 + 1) (iqgram n A V) A)
+      ==> iq_embeds n 2
+          (iqmat2 (int_of_num 1) (int_of_num 0) (int_of_num 1))
+          A \/
+          iq_embeds n 2
+          (iqmat2 (int_of_num 1) (int_of_num 0) (int_of_num 2))
+          A [89]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "V:num->num->int") STRIP_ASSUME_TAC)),6,5,4,3,9,10;
-      ((iq_symmetric:num->(num->num->int)->bool) (n:num)
-       (A:num->num->int) /\
-       (iq_positive:num->(num->num->int)->bool) (n:num)
-       (A:num->num->int) /\
-       (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-       (n:num)
-       1
-       ((iqmat2:int->int->int->num->num->int) ((int_of_num:num->int)1)
-        ((int_of_num:num->int)0)
-       ((int_of_num:num->int)0))
-       (A:num->num->int) /\
-       (iq_represents:num->(num->num->int)->int->bool) (n:num)
-       (A:num->num->int)
-       ((int_of_num:num->int)2)
-       ==> (?(V:num->num->int).
-                (!(i:num) (j:num).
-                     (i:num) < 1 /\ (j:num) < 1
-                     ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                         (n:num)
-                         (A:num->num->int)
-                         (V:num->num->int)
-                         (i:num)
-                         (j:num) =
-                         (iqmat2:int->int->int->num->num->int)
-                         ((int_of_num:num->int)1)
-                         ((int_of_num:num->int)0)
-                         ((int_of_num:num->int)0)
-                         (i:num)
-                         (j:num)) /\
-                (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                (n:num)
-                (A:num->num->int)
-                (V:num->num->int)
-                1
-                1 =
-                (int_of_num:num->int)2 /\
-                (!(i:num).
-                     (i:num) < 1
-                     ==> (int_le:int->int->bool)
-                         ((int_pow:int->num->int)
-                          ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                           (n:num)
-                           (A:num->num->int)
-                           (V:num->num->int)
-                           (i:num)
-                          1)
-                         2)
-                         ((int_mul:int->int->int)
-                          ((iqmat2:int->int->int->num->num->int)
-                           ((int_of_num:num->int)1)
-                           ((int_of_num:num->int)0)
-                           ((int_of_num:num->int)0)
-                           (i:num)
-                          (i:num))
-                         ((int_of_num:num->int)2))) /\
-                (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                (n:num)
-                (1 + 1)
-                ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                 (n:num)
-                 (A:num->num->int)
-                (V:num->num->int))
-                (A:num->num->int)))
-      ==> (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-          (n:num)
-          2
-          ((iqmat2:int->int->int->num->num->int)
-           ((int_of_num:num->int)1)
-           ((int_of_num:num->int)0)
-          ((int_of_num:num->int)1))
-          (A:num->num->int) \/
-          (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-          (n:num)
-          2
-          ((iqmat2:int->int->int->num->num->int)
-           ((int_of_num:num->int)1)
-           ((int_of_num:num->int)0)
-          ((int_of_num:num->int)2))
-          (A:num->num->int) [90]
+      (iq_symmetric n A /\
+       iq_positive n A /\
+       iq_embeds n 1
+       (iqmat2 (int_of_num 1) (int_of_num 0) (int_of_num 0))
+       A /\
+       iq_represents n A (int_of_num 2)
+       ==> (?V.
+                (!i j.
+                     i < 1 /\ j < 1
+                     ==> iqgram n A V i j =
+                         iqmat2 (int_of_num 1) (int_of_num 0)
+                         (int_of_num 0)
+                         i
+                         j) /\
+                iqgram n A V 1 1 = (int_of_num 2) /\
+                (!i.
+                     i < 1
+                     ==> int_le (int_pow (iqgram n A V i 1) 2)
+                         (int_mul
+                          (iqmat2 (int_of_num 1) (int_of_num 0)
+                           (int_of_num 0)
+                           i
+                          i)
+                         (int_of_num 2))) /\
+                iq_embeds n (1 + 1) (iqgram n A V) A))
+      ==> iq_embeds n 2
+          (iqmat2 (int_of_num 1) (int_of_num 0) (int_of_num 1))
+          A \/
+          iq_embeds n 2
+          (iqmat2 (int_of_num 1) (int_of_num 0) (int_of_num 2))
+          A [90]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),6,5,4,3,9,89;
     qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MP_TAC
   (SPECL
@@ -10683,646 +9858,190 @@ let IQ_ESCALATE_MAT2 = Miz3_inline.prove
      ==> ?a b.
           iq_embeds n 3 (iqmat3 u v a w b t) A /\
           a pow 2 <= u * t /\ b pow 2 <= w * t`,
-  ("@binding:Autoformalization/fifteen_theorem.ml:1021:4:IQ_ESCALATE_MAT2:0", {miz|!(n:num) (A:num->num->int) (u:int) (v:int) (w:int) (t:int).
-    (iq_symmetric:num->(num->num->int)->bool) (n:num) (A:num->num->int) /\
-    (iq_positive:num->(num->num->int)->bool) (n:num) (A:num->num->int) /\
-    (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-    (n:num)
-    2
-    ((iqmat2:int->int->int->num->num->int) (u:int) (v:int) (w:int))
-    (A:num->num->int) /\
-    (iq_represents:num->(num->num->int)->int->bool) (n:num)
-    (A:num->num->int)
-    (t:int)
-    ==> (?(a:int) (b:int).
-             (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-             (n:num)
-             3
-             ((iqmat3:int->int->int->int->int->int->num->num->int)
-              (u:int)
-              (v:int)
-              (a:int)
-              (w:int)
-              (b:int)
-             (t:int))
-             (A:num->num->int) /\
-             (int_le:int->int->bool)
-             ((int_pow:int->num->int) (a:int) 2)
-             ((int_mul:int->int->int) (u:int) (t:int)) /\
-             (int_le:int->int->bool)
-             ((int_pow:int->num->int) (b:int) 2)
-             ((int_mul:int->int->int) (w:int) (t:int))) [1]
+  ("@binding:Autoformalization/fifteen_theorem.ml:1021:4:IQ_ESCALATE_MAT2:0", {miz|!n A u v w t.
+    iq_symmetric n A /\
+    iq_positive n A /\
+    iq_embeds n 2 (iqmat2 u v w) A /\
+    iq_represents n A t
+    ==> (?a b.
+             iq_embeds n 3 (iqmat3 u v a w b t) A /\
+             int_le (int_pow a 2) (int_mul u t) /\
+             int_le (int_pow b 2) (int_mul w t)) [1]
 proof
-  !(n:num) (v:int) (u:int) (w:int) (t:int) (A:num->num->int).
-      (iq_symmetric:num->(num->num->int)->bool) (n:num)
-      (A:num->num->int) /\
-      (iq_positive:num->(num->num->int)->bool) (n:num)
-      (A:num->num->int) /\
-      (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-      (n:num)
-      2
-      ((iqmat2:int->int->int->num->num->int) (u:int) (v:int) (w:int))
-      (A:num->num->int) /\
-      (iq_represents:num->(num->num->int)->int->bool) (n:num)
-      (A:num->num->int)
-      (t:int)
-      ==> (?(a:int) (b:int).
-               (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-               (n:num)
-               3
-               ((iqmat3:int->int->int->int->int->int->num->num->int)
-                (u:int)
-                (v:int)
-                (a:int)
-                (w:int)
-                (b:int)
-               (t:int))
-               (A:num->num->int) /\
-               (int_le:int->int->bool)
-               ((int_pow:int->num->int) (a:int) 2)
-               ((int_mul:int->int->int) (u:int) (t:int)) /\
-               (int_le:int->int->bool)
-               ((int_pow:int->num->int) (b:int) 2)
-               ((int_mul:int->int->int) (w:int) (t:int))) [2]
+  !n v u w t A.
+      iq_symmetric n A /\
+      iq_positive n A /\
+      iq_embeds n 2 (iqmat2 u v w) A /\
+      iq_represents n A t
+      ==> (?a b.
+               iq_embeds n 3 (iqmat3 u v a w b t) A /\
+               int_le (int_pow a 2) (int_mul u t) /\
+               int_le (int_pow b 2) (int_mul w t)) [2]
   proof
     let n be num;
     let v u w t be int;
     let A be num->num->int;
-    (iq_represents:num->(num->num->int)->int->bool) (n:num) (A:num->num->int)
-    (t:int)
-    ==> (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool) (n:num) 2
-    ((iqmat2:int->int->int->num->num->int) (u:int) (v:int) (w:int))
-    (A:num->num->int)
-    ==> (iq_positive:num->(num->num->int)->bool) (n:num) (A:num->num->int)
-    ==> (iq_symmetric:num->(num->num->int)->bool) (n:num) (A:num->num->int)
-    ==> (?(a:int) (b:int).
-    (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool) (n:num)
-    3
-    ((iqmat3:int->int->int->int->int->int->num->num->int) (u:int)
-    (v:int)
-    (a:int)
-    (w:int)
-    (b:int)
-    (t:int))
-    (A:num->num->int) /\
-    (int_le:int->int->bool) ((int_pow:int->num->int) (a:int) 2)
-    ((int_mul:int->int->int) (u:int) (t:int)) /\
-    (int_le:int->int->bool) ((int_pow:int->num->int) (b:int) 2)
-    ((int_mul:int->int->int) (w:int) (t:int))) [3]
+    iq_represents n A t
+    ==> iq_embeds n 2 (iqmat2 u v w) A
+    ==> iq_positive n A
+    ==> iq_symmetric n A
+    ==> (?a b.
+    iq_embeds n 3 (iqmat3 u v a w b t) A /\
+    int_le (int_pow a 2) (int_mul u t) /\
+    int_le (int_pow b 2) (int_mul w t)) [3]
     proof
-      assume (iq_represents:num->(num->num->int)->int->bool) (n:num)
-             (A:num->num->int)
-             (t:int) [4];
-      assume (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-             (n:num)
-             2
-             ((iqmat2:int->int->int->num->num->int) (u:int) (v:int)
-             (w:int))
-             (A:num->num->int) [5];
-      assume (iq_positive:num->(num->num->int)->bool) (n:num)
-             (A:num->num->int) [6];
-      assume (iq_symmetric:num->(num->num->int)->bool) (n:num)
-             (A:num->num->int) [7];
-      !(V:num->num->int).
-          (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-          (n:num)
-          (2 + 1)
-          ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-           (n:num)
-           (A:num->num->int)
-          (V:num->num->int))
-          (A:num->num->int)
-          ==> (!(i:num).
-                   (i:num) < 2
-                   ==> (int_le:int->int->bool)
-                       ((int_pow:int->num->int)
-                        ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                         (n:num)
-                         (A:num->num->int)
-                         (V:num->num->int)
-                         (i:num)
-                        2)
-                       2)
-                       ((int_mul:int->int->int)
-                        ((iqmat2:int->int->int->num->num->int) (u:int)
-                         (v:int)
-                         (w:int)
-                         (i:num)
-                        (i:num))
-                       (t:int)))
-          ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-              (n:num)
-              (A:num->num->int)
-              (V:num->num->int)
-              2
-              2 =
-              (t:int)
-          ==> (!(i:num) (j:num).
-                   (i:num) < 2 /\ (j:num) < 2
-                   ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                       (n:num)
-                       (A:num->num->int)
-                       (V:num->num->int)
-                       (i:num)
-                       (j:num) =
-                       (iqmat2:int->int->int->num->num->int) (u:int)
-                       (v:int)
-                       (w:int)
-                       (i:num)
-                       (j:num))
-          ==> (?(a:int) (b:int).
-                   (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                   (n:num)
-                   3
-                   ((iqmat3:int->int->int->int->int->int->num->num->int)
-                    (u:int)
-                    (v:int)
-                    (a:int)
-                    (w:int)
-                    (b:int)
-                   (t:int))
-                   (A:num->num->int) /\
-                   (int_le:int->int->bool)
-                   ((int_pow:int->num->int) (a:int) 2)
-                   ((int_mul:int->int->int) (u:int) (t:int)) /\
-                   (int_le:int->int->bool)
-                   ((int_pow:int->num->int) (b:int) 2)
-                   ((int_mul:int->int->int) (w:int) (t:int))) [8]
+      assume iq_represents n A t [4];
+      assume iq_embeds n 2 (iqmat2 u v w) A [5];
+      assume iq_positive n A [6];
+      assume iq_symmetric n A [7];
+      !V.
+          iq_embeds n (2 + 1) (iqgram n A V) A
+          ==> (!i.
+                   i < 2
+                   ==> int_le (int_pow (iqgram n A V i 2) 2)
+                       (int_mul (iqmat2 u v w i i) t))
+          ==> iqgram n A V 2 2 = t
+          ==> (!i j.
+                   i < 2 /\ j < 2
+                   ==> iqgram n A V i j = iqmat2 u v w i j)
+          ==> (?a b.
+                   iq_embeds n 3 (iqmat3 u v a w b t) A /\
+                   int_le (int_pow a 2) (int_mul u t) /\
+                   int_le (int_pow b 2) (int_mul w t)) [8]
       proof
         let V be num->num->int;
-        assume (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-               (n:num)
-               (2 + 1)
-               ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                (n:num)
-                (A:num->num->int)
-               (V:num->num->int))
-               (A:num->num->int) [9];
-        assume !(i:num).
-                   (i:num) < 2
-                   ==> (int_le:int->int->bool)
-                       ((int_pow:int->num->int)
-                        ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                         (n:num)
-                         (A:num->num->int)
-                         (V:num->num->int)
-                         (i:num)
-                        2)
-                       2)
-                       ((int_mul:int->int->int)
-                        ((iqmat2:int->int->int->num->num->int) (u:int)
-                         (v:int)
-                         (w:int)
-                         (i:num)
-                        (i:num))
-                       (t:int)) [10];
-        assume (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-               (n:num)
-               (A:num->num->int)
-               (V:num->num->int)
-               2
-               2 =
-               (t:int) [11];
-        assume !(i:num) (j:num).
-                   (i:num) < 2 /\ (j:num) < 2
-                   ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                       (n:num)
-                       (A:num->num->int)
-                       (V:num->num->int)
-                       (i:num)
-                       (j:num) =
-                       (iqmat2:int->int->int->num->num->int) (u:int)
-                       (v:int)
-                       (w:int)
-                       (i:num)
-                       (j:num) [12];
-        !(a:int).
-            (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-            (n:num)
-            (A:num->num->int)
-            (V:num->num->int)
-            0
-            2 =
-            (a:int)
-            ==> (?(a:int) (b:int).
-                     (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                     (n:num)
-                     3
-                     ((iqmat3:int->int->int->int->int->int->num->num->int)
-                      (u:int)
-                      (v:int)
-                      (a:int)
-                      (w:int)
-                      (b:int)
-                     (t:int))
-                     (A:num->num->int) /\
-                     (int_le:int->int->bool)
-                     ((int_pow:int->num->int) (a:int) 2)
-                     ((int_mul:int->int->int) (u:int) (t:int)) /\
-                     (int_le:int->int->bool)
-                     ((int_pow:int->num->int) (b:int) 2)
-                     ((int_mul:int->int->int) (w:int) (t:int))) [13]
+        assume iq_embeds n (2 + 1) (iqgram n A V) A [9];
+        assume !i.
+                   i < 2
+                   ==> int_le (int_pow (iqgram n A V i 2) 2)
+                       (int_mul (iqmat2 u v w i i) t) [10];
+        assume iqgram n A V 2 2 = t [11];
+        assume !i j.
+                   i < 2 /\ j < 2
+                   ==> iqgram n A V i j = iqmat2 u v w i j [12];
+        !a.
+            iqgram n A V 0 2 = a
+            ==> (?a b.
+                     iq_embeds n 3 (iqmat3 u v a w b t) A /\
+                     int_le (int_pow a 2) (int_mul u t) /\
+                     int_le (int_pow b 2) (int_mul w t)) [13]
         proof
           let a be int;
-          assume (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                 (n:num)
-                 (A:num->num->int)
-                 (V:num->num->int)
-                 0
-                 2 =
-                 (a:int) [14];
-          !(b:int).
-              (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-              (n:num)
-              (A:num->num->int)
-              (V:num->num->int)
-              1
-              2 =
-              (b:int)
-              ==> (?(a:int) (b:int).
-                       (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                       (n:num)
-                       3
-                       ((iqmat3:int->int->int->int->int->int->num->num->int)
-                        (u:int)
-                        (v:int)
-                        (a:int)
-                        (w:int)
-                        (b:int)
-                       (t:int))
-                       (A:num->num->int) /\
-                       (int_le:int->int->bool)
-                       ((int_pow:int->num->int) (a:int) 2)
-                       ((int_mul:int->int->int) (u:int) (t:int)) /\
-                       (int_le:int->int->bool)
-                       ((int_pow:int->num->int) (b:int) 2)
-                       ((int_mul:int->int->int) (w:int) (t:int))) [15]
+          assume iqgram n A V 0 2 = a [14];
+          !b.
+              iqgram n A V 1 2 = b
+              ==> (?a b.
+                       iq_embeds n 3 (iqmat3 u v a w b t) A /\
+                       int_le (int_pow a 2) (int_mul u t) /\
+                       int_le (int_pow b 2) (int_mul w t)) [15]
           proof
             let b be int;
-            assume (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                   (n:num)
-                   (A:num->num->int)
-                   (V:num->num->int)
-                   1
-                   2 =
-                   (b:int) [16];
-            (0 < 2
-             ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                 (n:num)
-                 (A:num->num->int)
-                 (V:num->num->int)
-                 0
-                 0 =
-                 (if 0 <= 0 then (u:int) else (u:int)))
-            ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                (n:num)
-                (A:num->num->int)
-                (V:num->num->int)
-                0
-                0 =
-                (u:int) [17]
+            assume iqgram n A V 1 2 = b [16];
+            (0 < 2 ==> iqgram n A V 0 0 = (if 0 <= 0 then u else u))
+            ==> iqgram n A V 0 0 = u [17]
               by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC NUM_REDUCE_CONV),7,6,5,4,12,11,10,9,14,16;
-            (0 < 2 /\ 0 < 2
-             ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                 (n:num)
-                 (A:num->num->int)
-                 (V:num->num->int)
-                 0
-                 0 =
-                 (iqmat2:int->int->int->num->num->int) (u:int) (v:int)
-                 (w:int)
-                 0
-                 0)
-            ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                (n:num)
-                (A:num->num->int)
-                (V:num->num->int)
-                0
-                0 =
-                (u:int) [18]
+            (0 < 2 /\ 0 < 2 ==> iqgram n A V 0 0 = iqmat2 u v w 0 0)
+            ==> iqgram n A V 0 0 = u [18]
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [iqmat2; iqsym]),7,6,5,4,12,11,10,9,14,16,17;
-            (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-            (n:num)
-            (A:num->num->int)
-            (V:num->num->int)
-            0
-            0 =
-            (u:int) [19]
+            iqgram n A V 0 0 = u [19]
               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
   (SPECL [parse_term "0"; parse_term "0"]
      (ASSUME
         (parse_term
            "!i j. i < 2 /\\ j < 2\n            ==> iqgram n A V i j = iqmat2 u v w i j")))),7,6,5,4,12,11,10,9,14,16,18;
-            (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-            (n:num)
-            (A:num->num->int)
-            (V:num->num->int)
-            0
-            0 =
-            (u:int)
-            ==> (?(a:int) (b:int).
-                     (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                     (n:num)
-                     3
-                     ((iqmat3:int->int->int->int->int->int->num->num->int)
-                      (u:int)
-                      (v:int)
-                      (a:int)
-                      (w:int)
-                      (b:int)
-                     (t:int))
-                     (A:num->num->int) /\
-                     (int_le:int->int->bool)
-                     ((int_pow:int->num->int) (a:int) 2)
-                     ((int_mul:int->int->int) (u:int) (t:int)) /\
-                     (int_le:int->int->bool)
-                     ((int_pow:int->num->int) (b:int) 2)
-                     ((int_mul:int->int->int) (w:int) (t:int))) [20]
+            iqgram n A V 0 0 = u
+            ==> (?a b.
+                     iq_embeds n 3 (iqmat3 u v a w b t) A /\
+                     int_le (int_pow a 2) (int_mul u t) /\
+                     int_le (int_pow b 2) (int_mul w t)) [20]
             proof
-              assume (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                     (n:num)
-                     (A:num->num->int)
-                     (V:num->num->int)
-                     0
-                     0 =
-                     (u:int) [21];
+              assume iqgram n A V 0 0 = u [21];
               (0 < 2 /\ 1 < 2
-               ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                   (n:num)
-                   (A:num->num->int)
-                   (V:num->num->int)
-                   0
-                   1 =
+               ==> iqgram n A V 0 1 =
                    (if 0 <= 1
-                    then if 1 = 0 then (u:int) else (v:int)
+                    then if 1 = 0 then u else v
                     else if 1 = 0
-                         then (u:int)
+                         then u
                          else if 1 = 0 /\ 0 = 1
-                              then (v:int)
-                              else if 0 = 1
-                                   then (w:int)
-                                   else (int_of_num:num->int)0))
-              ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                  (n:num)
-                  (A:num->num->int)
-                  (V:num->num->int)
-                  0
-                  1 =
-                  (v:int) [22]
+                              then v
+                              else if 0 = 1 then w else (int_of_num 0)))
+              ==> iqgram n A V 0 1 = v [22]
                 by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC NUM_REDUCE_CONV),7,6,5,4,12,11,10,9,14,16,21;
-              (0 < 2 /\ 1 < 2
-               ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                   (n:num)
-                   (A:num->num->int)
-                   (V:num->num->int)
-                   0
-                   1 =
-                   (iqmat2:int->int->int->num->num->int) (u:int)
-                   (v:int)
-                   (w:int)
-                   0
-                   1)
-              ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                  (n:num)
-                  (A:num->num->int)
-                  (V:num->num->int)
-                  0
-                  1 =
-                  (v:int) [23]
+              (0 < 2 /\ 1 < 2 ==> iqgram n A V 0 1 = iqmat2 u v w 0 1)
+              ==> iqgram n A V 0 1 = v [23]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [iqmat2; iqsym]),7,6,5,4,12,11,10,9,14,16,21,22;
-              (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-              (n:num)
-              (A:num->num->int)
-              (V:num->num->int)
-              0
-              1 =
-              (v:int) [24]
+              iqgram n A V 0 1 = v [24]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
   (SPECL [parse_term "0"; parse_term "1"]
      (ASSUME
         (parse_term
            "!i j. i < 2 /\\ j < 2\n            ==> iqgram n A V i j = iqmat2 u v w i j")))),7,6,5,4,12,11,10,9,14,16,21,23;
-              (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-              (n:num)
-              (A:num->num->int)
-              (V:num->num->int)
-              0
-              1 =
-              (v:int)
-              ==> (?(a:int) (b:int).
-                       (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                       (n:num)
-                       3
-                       ((iqmat3:int->int->int->int->int->int->num->num->int)
-                        (u:int)
-                        (v:int)
-                        (a:int)
-                        (w:int)
-                        (b:int)
-                       (t:int))
-                       (A:num->num->int) /\
-                       (int_le:int->int->bool)
-                       ((int_pow:int->num->int) (a:int) 2)
-                       ((int_mul:int->int->int) (u:int) (t:int)) /\
-                       (int_le:int->int->bool)
-                       ((int_pow:int->num->int) (b:int) 2)
-                       ((int_mul:int->int->int) (w:int) (t:int))) [25]
+              iqgram n A V 0 1 = v
+              ==> (?a b.
+                       iq_embeds n 3 (iqmat3 u v a w b t) A /\
+                       int_le (int_pow a 2) (int_mul u t) /\
+                       int_le (int_pow b 2) (int_mul w t)) [25]
               proof
-                assume (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                       (n:num)
-                       (A:num->num->int)
-                       (V:num->num->int)
-                       0
-                       1 =
-                       (v:int) [26];
+                assume iqgram n A V 0 1 = v [26];
                 (1 < 2 /\ 0 < 2
-                 ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                     (n:num)
-                     (A:num->num->int)
-                     (V:num->num->int)
-                     1
-                     0 =
+                 ==> iqgram n A V 1 0 =
                      (if 1 <= 0
                       then if 1 = 0
-                           then (u:int)
+                           then u
                            else if 1 = 0 /\ 0 = 1
-                                then (v:int)
+                                then v
                                 else if 0 = 1
-                                     then (w:int)
-                                     else (int_of_num:num->int)0
-                      else if 1 = 0 then (u:int) else (v:int)))
-                ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                    (n:num)
-                    (A:num->num->int)
-                    (V:num->num->int)
-                    1
-                    0 =
-                    (v:int) [27]
+                                     then w
+                                     else (int_of_num 0)
+                      else if 1 = 0 then u else v))
+                ==> iqgram n A V 1 0 = v [27]
                   by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC NUM_REDUCE_CONV),7,6,5,4,12,11,10,9,14,16,21,26;
                 (1 < 2 /\ 0 < 2
-                 ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                     (n:num)
-                     (A:num->num->int)
-                     (V:num->num->int)
-                     1
-                     0 =
-                     (iqmat2:int->int->int->num->num->int) (u:int)
-                     (v:int)
-                     (w:int)
-                     1
-                     0)
-                ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                    (n:num)
-                    (A:num->num->int)
-                    (V:num->num->int)
-                    1
-                    0 =
-                    (v:int) [28]
+                 ==> iqgram n A V 1 0 = iqmat2 u v w 1 0)
+                ==> iqgram n A V 1 0 = v [28]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [iqmat2; iqsym]),7,6,5,4,12,11,10,9,14,16,21,26,27;
-                (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                (n:num)
-                (A:num->num->int)
-                (V:num->num->int)
-                1
-                0 =
-                (v:int) [29]
+                iqgram n A V 1 0 = v [29]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
   (SPECL [parse_term "1"; parse_term "0"]
      (ASSUME
         (parse_term
            "!i j. i < 2 /\\ j < 2\n            ==> iqgram n A V i j = iqmat2 u v w i j")))),7,6,5,4,12,11,10,9,14,16,21,26,28;
-                (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                (n:num)
-                (A:num->num->int)
-                (V:num->num->int)
-                1
-                0 =
-                (v:int)
-                ==> (?(a:int) (b:int).
-                         (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                         (n:num)
-                         3
-                         ((iqmat3:int->int->int->int->int->int->num->num->int)
-                          (u:int)
-                          (v:int)
-                          (a:int)
-                          (w:int)
-                          (b:int)
-                         (t:int))
-                         (A:num->num->int) /\
-                         (int_le:int->int->bool)
-                         ((int_pow:int->num->int) (a:int) 2)
-                         ((int_mul:int->int->int) (u:int) (t:int)) /\
-                         (int_le:int->int->bool)
-                         ((int_pow:int->num->int) (b:int) 2)
-                         ((int_mul:int->int->int) (w:int) (t:int))) [30]
+                iqgram n A V 1 0 = v
+                ==> (?a b.
+                         iq_embeds n 3 (iqmat3 u v a w b t) A /\
+                         int_le (int_pow a 2) (int_mul u t) /\
+                         int_le (int_pow b 2) (int_mul w t)) [30]
                 proof
-                  assume (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                         (n:num)
-                         (A:num->num->int)
-                         (V:num->num->int)
-                         1
-                         0 =
-                         (v:int) [31];
+                  assume iqgram n A V 1 0 = v [31];
                   (1 < 2
-                   ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                       (n:num)
-                       (A:num->num->int)
-                       (V:num->num->int)
-                       1
-                       1 =
+                   ==> iqgram n A V 1 1 =
                        (if 1 <= 1
                         then if 1 = 0
-                             then (u:int)
-                             else if 1 = 0 then (v:int) else (w:int)
+                             then u
+                             else if 1 = 0 then v else w
                         else if 1 = 0
-                             then (u:int)
-                             else if 1 = 0 then (v:int) else (w:int)))
-                  ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                      (n:num)
-                      (A:num->num->int)
-                      (V:num->num->int)
-                      1
-                      1 =
-                      (w:int) [32]
+                             then u
+                             else if 1 = 0 then v else w))
+                  ==> iqgram n A V 1 1 = w [32]
                     by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC NUM_REDUCE_CONV),7,6,5,4,12,11,10,9,14,16,21,26,31;
                   (1 < 2 /\ 1 < 2
-                   ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                       (n:num)
-                       (A:num->num->int)
-                       (V:num->num->int)
-                       1
-                       1 =
-                       (iqmat2:int->int->int->num->num->int) (u:int)
-                       (v:int)
-                       (w:int)
-                       1
-                       1)
-                  ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                      (n:num)
-                      (A:num->num->int)
-                      (V:num->num->int)
-                      1
-                      1 =
-                      (w:int) [33]
+                   ==> iqgram n A V 1 1 = iqmat2 u v w 1 1)
+                  ==> iqgram n A V 1 1 = w [33]
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [iqmat2; iqsym]),7,6,5,4,12,11,10,9,14,16,21,26,31,32;
-                  (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                  (n:num)
-                  (A:num->num->int)
-                  (V:num->num->int)
-                  1
-                  1 =
-                  (w:int) [34]
+                  iqgram n A V 1 1 = w [34]
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
   (SPECL [parse_term "1"; parse_term "1"]
      (ASSUME
         (parse_term
            "!i j. i < 2 /\\ j < 2\n            ==> iqgram n A V i j = iqmat2 u v w i j")))),7,6,5,4,12,11,10,9,14,16,21,26,31,33;
-                  (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                  (n:num)
-                  (A:num->num->int)
-                  (V:num->num->int)
-                  1
-                  1 =
-                  (w:int)
-                  ==> (?(a:int) (b:int).
-                           (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                           (n:num)
-                           3
-                           ((iqmat3:int->int->int->int->int->int->num->num->int)
-                            (u:int)
-                            (v:int)
-                            (a:int)
-                            (w:int)
-                            (b:int)
-                           (t:int))
-                           (A:num->num->int) /\
-                           (int_le:int->int->bool)
-                           ((int_pow:int->num->int) (a:int) 2)
-                           ((int_mul:int->int->int) (u:int) (t:int)) /\
-                           (int_le:int->int->bool)
-                           ((int_pow:int->num->int) (b:int) 2)
-                           ((int_mul:int->int->int) (w:int) (t:int))) [35]
+                  iqgram n A V 1 1 = w
+                  ==> (?a b.
+                           iq_embeds n 3 (iqmat3 u v a w b t) A /\
+                           int_le (int_pow a 2) (int_mul u t) /\
+                           int_le (int_pow b 2) (int_mul w t)) [35]
                   proof
-                    assume (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                           (n:num)
-                           (A:num->num->int)
-                           (V:num->num->int)
-                           1
-                           1 =
-                           (w:int) [36];
-                    (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                    (n:num)
-                    (A:num->num->int)
-                    (V:num->num->int)
-                    2
-                    0 =
-                    (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                    (n:num)
-                    (A:num->num->int)
-                    (V:num->num->int)
-                    0
-                    2 [37]
+                    assume iqgram n A V 1 1 = w [36];
+                    iqgram n A V 2 0 = iqgram n A V 0 2 [37]
                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
   (SPECL
      [parse_term "n:num";
@@ -11330,59 +10049,16 @@ proof
      parse_term "V:num->num->int";
      parse_term "2";
      parse_term "0"] IQGRAM_SWAP)),7,6,5,4,12,11,10,9,14,16,21,26,31,36,7;
-                    (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                    (n:num)
-                    (A:num->num->int)
-                    (V:num->num->int)
-                    2
-                    0 =
-                    (a:int) [38]
+                    iqgram n A V 2 0 = a [38]
                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "a"),7,6,5,4,12,11,10,9,14,16,21,26,31,36,37;
-                    (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                    (n:num)
-                    (A:num->num->int)
-                    (V:num->num->int)
-                    2
-                    0 =
-                    (a:int)
-                    ==> (?(a:int) (b:int).
-                             (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                             (n:num)
-                             3
-                             ((iqmat3:int->int->int->int->int->int->num->num->int)
-                              (u:int)
-                              (v:int)
-                              (a:int)
-                              (w:int)
-                              (b:int)
-                             (t:int))
-                             (A:num->num->int) /\
-                             (int_le:int->int->bool)
-                             ((int_pow:int->num->int) (a:int) 2)
-                             ((int_mul:int->int->int) (u:int) (t:int)) /\
-                             (int_le:int->int->bool)
-                             ((int_pow:int->num->int) (b:int) 2)
-                             ((int_mul:int->int->int) (w:int) (t:int))) [39]
+                    iqgram n A V 2 0 = a
+                    ==> (?a b.
+                             iq_embeds n 3 (iqmat3 u v a w b t) A /\
+                             int_le (int_pow a 2) (int_mul u t) /\
+                             int_le (int_pow b 2) (int_mul w t)) [39]
                     proof
-                      assume (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                             (n:num)
-                             (A:num->num->int)
-                             (V:num->num->int)
-                             2
-                             0 =
-                             (a:int) [40];
-                      (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                      (n:num)
-                      (A:num->num->int)
-                      (V:num->num->int)
-                      2
-                      1 =
-                      (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                      (n:num)
-                      (A:num->num->int)
-                      (V:num->num->int)
-                      1
-                      2 [41]
+                      assume iqgram n A V 2 0 = a [40];
+                      iqgram n A V 2 1 = iqgram n A V 1 2 [41]
                         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
   (SPECL
      [parse_term "n:num";
@@ -11390,581 +10066,245 @@ proof
      parse_term "V:num->num->int";
      parse_term "2";
      parse_term "1"] IQGRAM_SWAP)),7,6,5,4,12,11,10,9,14,16,21,26,31,36,40,7;
-                      (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                      (n:num)
-                      (A:num->num->int)
-                      (V:num->num->int)
-                      2
-                      1 =
-                      (b:int) [42]
+                      iqgram n A V 2 1 = b [42]
                         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "b"),7,6,5,4,12,11,10,9,14,16,21,26,31,36,40,41;
-                      (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                      (n:num)
-                      (A:num->num->int)
-                      (V:num->num->int)
-                      2
-                      1 =
-                      (b:int)
-                      ==> (?(a:int) (b:int).
-                               (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                               (n:num)
-                               3
-                               ((iqmat3:int->int->int->int->int->int->num->num->int)
-                                (u:int)
-                                (v:int)
-                                (a:int)
-                                (w:int)
-                                (b:int)
-                               (t:int))
-                               (A:num->num->int) /\
-                               (int_le:int->int->bool)
-                               ((int_pow:int->num->int) (a:int) 2)
-                               ((int_mul:int->int->int) (u:int)
-                               (t:int)) /\
-                               (int_le:int->int->bool)
-                               ((int_pow:int->num->int) (b:int) 2)
-                               ((int_mul:int->int->int) (w:int)
-                               (t:int))) [43]
+                      iqgram n A V 2 1 = b
+                      ==> (?a b.
+                               iq_embeds n 3 (iqmat3 u v a w b t) A /\
+                               int_le (int_pow a 2) (int_mul u t) /\
+                               int_le (int_pow b 2) (int_mul w t)) [43]
                       proof
-                        assume (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                               (n:num)
-                               (A:num->num->int)
-                               (V:num->num->int)
-                               2
-                               1 =
-                               (b:int) [44];
-                        (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                        (n:num)
-                        3
-                        ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                         (n:num)
-                         (A:num->num->int)
-                        (V:num->num->int))
-                        (A:num->num->int) [45]
+                        assume iqgram n A V 2 1 = b [44];
+                        iq_embeds n 3 (iqgram n A V) A [45]
                           by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [ARITH_RULE (parse_term "2 + 1 = 3")]),7,6,5,4,12,11,10,9,14,16,21,26,31,36,40,44;
-                        !(i:num) (j:num).
-                            (j:num) < 3
-                            ==> (i:num) < 3
-                            ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                (n:num)
-                                (A:num->num->int)
-                                (V:num->num->int)
-                                (i:num)
-                                (j:num) =
-                                (iqmat3:int->int->int->int->int->int->num->num->int)
-                                (u:int)
-                                (v:int)
-                                (a:int)
-                                (w:int)
-                                (b:int)
-                                (t:int)
-                                (i:num)
-                                (j:num) [46]
+                        !i j.
+                            j < 3
+                            ==> i < 3
+                            ==> iqgram n A V i j =
+                                iqmat3 u v a w b t i j [46]
                         proof
                           let i j be num;
-                          assume (j:num) < 3 [47];
-                          assume (i:num) < 3 [48];
-                          (j:num) < 3
+                          assume j < 3 [47];
+                          assume i < 3 [48];
+                          j < 3
                           ==> 0 < 3
-                          ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                              (n:num)
-                              (A:num->num->int)
-                              (V:num->num->int)
-                              0
-                              (j:num) =
-                              (iqmat3:int->int->int->int->int->int->num->num->int)
-                              (u:int)
-                              (v:int)
-                              (a:int)
-                              (w:int)
-                              (b:int)
-                              (t:int)
-                              0
-                              (j:num) [49]
+                          ==> iqgram n A V 0 j = iqmat3 u v a w b t 0 j [49]
                           proof
-                            assume (j:num) < 3 [50];
+                            assume j < 3 [50];
                             assume 0 < 3 [51];
-                            (u:int) =
-                            (if 0 <= 0 then (u:int) else (u:int)) [52]
+                            u = (if 0 <= 0 then u else u) [52]
                               by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC NUM_REDUCE_CONV),7,6,5,4,12,11,10,9,14,16,21,26,31,36,40,44,51,51;
-                            (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                            (n:num)
-                            (A:num->num->int)
-                            (V:num->num->int)
-                            0
-                            0 =
-                            (iqmat3:int->int->int->int->int->int->num->num->int)
-                            (u:int)
-                            (v:int)
-                            (a:int)
-                            (w:int)
-                            (b:int)
-                            (t:int)
-                            0
-                            0 [53]
+                            iqgram n A V 0 0 = iqmat3 u v a w b t 0 0 [53]
                               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [iqmat3; iqsym]),7,6,5,4,12,11,10,9,14,16,21,26,31,36,40,44,51,51,52;
                             1 < 3
-                            ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                (n:num)
-                                (A:num->num->int)
-                                (V:num->num->int)
-                                0
-                                1 =
-                                (iqmat3:int->int->int->int->int->int->num->num->int)
-                                (u:int)
-                                (v:int)
-                                (a:int)
-                                (w:int)
-                                (b:int)
-                                (t:int)
-                                0
-                                1 [54]
+                            ==> iqgram n A V 0 1 =
+                                iqmat3 u v a w b t 0 1 [54]
                             proof
                               assume 1 < 3 [55];
-                              (v:int) =
-                              (if 0 <= 1 then if 1 = 0
-                                              then (u:int)
-                                              else (v:int)
-                               else if 1 = 0 then (u:int)
-                               else if 1 = 0 /\ 0 = 1 then (v:int)
-                               else if 1 = 0 /\ 0 = 2 then (a:int)
-                               else if 0 = 1 then (w:int)
-                               else if 0 = 2 then (b:int)
-                               else if 1 = 2 /\ 0 = 2 then (t:int)
-                               else (int_of_num:num->int)0) [56]
+                              v =
+                              (if 0 <= 1 then if 1 = 0 then u else v
+                               else if 1 = 0 then u
+                               else if 1 = 0 /\ 0 = 1 then v
+                               else if 1 = 0 /\ 0 = 2 then a
+                               else if 0 = 1 then w
+                               else if 0 = 2 then b
+                               else if 1 = 2 /\ 0 = 2 then t
+                               else (int_of_num 0)) [56]
                                 by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC NUM_REDUCE_CONV),7,6,5,4,12,11,10,9,14,16,21,26,31,36,40,44,51,55;
                             qed
                               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [iqmat3; iqsym]),7,6,5,4,12,11,10,9,14,16,21,26,31,36,40,44,51,55,56;
                             2 < 3
-                            ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                (n:num)
-                                (A:num->num->int)
-                                (V:num->num->int)
-                                0
-                                2 =
-                                (iqmat3:int->int->int->int->int->int->num->num->int)
-                                (u:int)
-                                (v:int)
-                                (a:int)
-                                (w:int)
-                                (b:int)
-                                (t:int)
-                                0
-                                2 [57]
+                            ==> iqgram n A V 0 2 =
+                                iqmat3 u v a w b t 0 2 [57]
                             proof
                               assume 2 < 3 [58];
-                              (a:int) =
+                              a =
                               (if 0 <= 2 then if 2 = 0
-                                              then (u:int)
+                                              then u
                                               else if 2 = 1
-                                                   then (v:int)
-                                                   else (a:int)
-                               else if 2 = 0 then (u:int)
-                               else if 2 = 0 /\ 0 = 1 then (v:int)
-                               else if 2 = 0 /\ 0 = 2 then (a:int)
-                               else if 2 = 1 /\ 0 = 1 then (w:int)
-                               else if 2 = 1 /\ 0 = 2 then (b:int)
-                               else if 0 = 2 then (t:int)
-                               else (int_of_num:num->int)0) [59]
+                                                   then v
+                                                   else a
+                               else if 2 = 0 then u
+                               else if 2 = 0 /\ 0 = 1 then v
+                               else if 2 = 0 /\ 0 = 2 then a
+                               else if 2 = 1 /\ 0 = 1 then w
+                               else if 2 = 1 /\ 0 = 2 then b
+                               else if 0 = 2 then t
+                               else (int_of_num 0)) [59]
                                 by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC NUM_REDUCE_CONV),7,6,5,4,12,11,10,9,14,16,21,26,31,36,40,44,51,58;
                             qed
                               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [iqmat3; iqsym]),7,6,5,4,12,11,10,9,14,16,21,26,31,36,40,44,51,58,59;
-                            (j:num) = 0 \/ (j:num) = 1 \/ (j:num) = 2
-                            ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                (n:num)
-                                (A:num->num->int)
-                                (V:num->num->int)
-                                0
-                                (j:num) =
-                                (iqmat3:int->int->int->int->int->int->num->num->int)
-                                (u:int)
-                                (v:int)
-                                (a:int)
-                                (w:int)
-                                (b:int)
-                                (t:int)
-                                0
-                                (j:num) [60]
+                            j = 0 \/ j = 1 \/ j = 2
+                            ==> iqgram n A V 0 j =
+                                iqmat3 u v a w b t 0 j [60]
                               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 3 (DISCH_THEN (DISJ_CASES_THEN2 SUBST_ALL_TAC (DISJ_CASES_THEN SUBST_ALL_TAC))),7,6,5,4,12,11,10,9,14,16,21,26,31,36,40,44,51,50,53,54,57;
                           qed
                             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (thenl_ (SUBGOAL_THEN (parse_term "j = 0 \\/ j = 1 \\/ j = 2") MP_TAC)
   [ASM_ARITH_TAC; ALL_TAC]),7,6,5,4,12,11,10,9,14,16,21,26,31,36,40,44,51,50,60;
-                          (j:num) < 3
+                          j < 3
                           ==> 1 < 3
-                          ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                              (n:num)
-                              (A:num->num->int)
-                              (V:num->num->int)
-                              1
-                              (j:num) =
-                              (iqmat3:int->int->int->int->int->int->num->num->int)
-                              (u:int)
-                              (v:int)
-                              (a:int)
-                              (w:int)
-                              (b:int)
-                              (t:int)
-                              1
-                              (j:num) [61]
+                          ==> iqgram n A V 1 j = iqmat3 u v a w b t 1 j [61]
                           proof
-                            assume (j:num) < 3 [62];
+                            assume j < 3 [62];
                             assume 1 < 3 [63];
                             0 < 3
-                            ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                (n:num)
-                                (A:num->num->int)
-                                (V:num->num->int)
-                                1
-                                0 =
-                                (iqmat3:int->int->int->int->int->int->num->num->int)
-                                (u:int)
-                                (v:int)
-                                (a:int)
-                                (w:int)
-                                (b:int)
-                                (t:int)
-                                1
-                                0 [64]
+                            ==> iqgram n A V 1 0 =
+                                iqmat3 u v a w b t 1 0 [64]
                             proof
                               assume 0 < 3 [65];
-                              (v:int) =
+                              v =
                               (if 1 <= 0
-                               then if 1 = 0 then (u:int)
-                                    else if 1 = 0 /\ 0 = 1 then 
-                                   (v:int)
-                                    else if 1 = 0 /\ 0 = 2 then 
-                                   (a:int)
-                                    else if 0 = 1 then (w:int)
-                                    else if 0 = 2 then (b:int)
-                                    else if 1 = 2 /\ 0 = 2 then 
-                                   (t:int)
-                                    else (int_of_num:num->int)0
-                               else if 1 = 0 then (u:int) else (v:int)) [66]
+                               then if 1 = 0 then u
+                                    else if 1 = 0 /\ 0 = 1 then v
+                                    else if 1 = 0 /\ 0 = 2 then a
+                                    else if 0 = 1 then w
+                                    else if 0 = 2 then b
+                                    else if 1 = 2 /\ 0 = 2 then t
+                                    else (int_of_num 0)
+                               else if 1 = 0 then u else v) [66]
                                 by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC NUM_REDUCE_CONV),7,6,5,4,12,11,10,9,14,16,21,26,31,36,40,44,63,65;
                             qed
                               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [iqmat3; iqsym]),7,6,5,4,12,11,10,9,14,16,21,26,31,36,40,44,63,65,66;
-                            (w:int) =
+                            w =
                             (if 1 <= 1
                              then if 1 = 0
-                                  then (u:int)
+                                  then u
                                   else if 1 = 0
-                                       then (v:int)
+                                       then v
                                        else if 1 = 0 /\ 1 = 2
-                                            then (a:int)
-                                            else (w:int)
+                                            then a
+                                            else w
                              else if 1 = 0
-                                  then (u:int)
+                                  then u
                                   else if 1 = 0
-                                       then (v:int)
+                                       then v
                                        else if 1 = 0 /\ 1 = 2
-                                            then (a:int)
-                                            else (w:int)) [67]
+                                            then a
+                                            else w) [67]
                               by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC NUM_REDUCE_CONV),7,6,5,4,12,11,10,9,14,16,21,26,31,36,40,44,63,63;
-                            (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                            (n:num)
-                            (A:num->num->int)
-                            (V:num->num->int)
-                            1
-                            1 =
-                            (iqmat3:int->int->int->int->int->int->num->num->int)
-                            (u:int)
-                            (v:int)
-                            (a:int)
-                            (w:int)
-                            (b:int)
-                            (t:int)
-                            1
-                            1 [68]
+                            iqgram n A V 1 1 = iqmat3 u v a w b t 1 1 [68]
                               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [iqmat3; iqsym]),7,6,5,4,12,11,10,9,14,16,21,26,31,36,40,44,63,63,67;
                             2 < 3
-                            ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                (n:num)
-                                (A:num->num->int)
-                                (V:num->num->int)
-                                1
-                                2 =
-                                (iqmat3:int->int->int->int->int->int->num->num->int)
-                                (u:int)
-                                (v:int)
-                                (a:int)
-                                (w:int)
-                                (b:int)
-                                (t:int)
-                                1
-                                2 [69]
+                            ==> iqgram n A V 1 2 =
+                                iqmat3 u v a w b t 1 2 [69]
                             proof
                               assume 2 < 3 [70];
-                              (b:int) =
+                              b =
                               (if 1 <= 2 then if 1 = 0 /\ 2 = 0
-                                              then (u:int)
+                                              then u
                                               else if 1 = 0 /\ 2 = 1
-                                                   then (v:int)
+                                                   then v
                                                    else if 1 = 0
-                                                        then (a:int)
+                                                        then a
                                                         else if 
                                                             2 = 1
-                                                             then 
-                                                            (w:int)
-                                                             else 
-                                                            (b:int)
-                               else if 2 = 0 /\ 1 = 0 then (u:int)
-                               else if 2 = 0 then (v:int)
-                               else if 2 = 0 /\ 1 = 2 then (a:int)
-                               else if 2 = 1 then (w:int)
-                               else if 2 = 1 /\ 1 = 2 then (b:int)
-                               else if 1 = 2 then (t:int)
-                               else (int_of_num:num->int)0) [71]
+                                                             then w
+                                                             else b
+                               else if 2 = 0 /\ 1 = 0 then u
+                               else if 2 = 0 then v
+                               else if 2 = 0 /\ 1 = 2 then a
+                               else if 2 = 1 then w
+                               else if 2 = 1 /\ 1 = 2 then b
+                               else if 1 = 2 then t
+                               else (int_of_num 0)) [71]
                                 by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC NUM_REDUCE_CONV),7,6,5,4,12,11,10,9,14,16,21,26,31,36,40,44,63,70;
                             qed
                               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [iqmat3; iqsym]),7,6,5,4,12,11,10,9,14,16,21,26,31,36,40,44,63,70,71;
-                            (j:num) = 0 \/ (j:num) = 1 \/ (j:num) = 2
-                            ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                (n:num)
-                                (A:num->num->int)
-                                (V:num->num->int)
-                                1
-                                (j:num) =
-                                (iqmat3:int->int->int->int->int->int->num->num->int)
-                                (u:int)
-                                (v:int)
-                                (a:int)
-                                (w:int)
-                                (b:int)
-                                (t:int)
-                                1
-                                (j:num) [72]
+                            j = 0 \/ j = 1 \/ j = 2
+                            ==> iqgram n A V 1 j =
+                                iqmat3 u v a w b t 1 j [72]
                               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 3 (DISCH_THEN (DISJ_CASES_THEN2 SUBST_ALL_TAC (DISJ_CASES_THEN SUBST_ALL_TAC))),7,6,5,4,12,11,10,9,14,16,21,26,31,36,40,44,63,62,64,68,69;
                           qed
                             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (thenl_ (SUBGOAL_THEN (parse_term "j = 0 \\/ j = 1 \\/ j = 2") MP_TAC)
   [ASM_ARITH_TAC; ALL_TAC]),7,6,5,4,12,11,10,9,14,16,21,26,31,36,40,44,63,62,72;
-                          (j:num) < 3
+                          j < 3
                           ==> 2 < 3
-                          ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                              (n:num)
-                              (A:num->num->int)
-                              (V:num->num->int)
-                              2
-                              (j:num) =
-                              (iqmat3:int->int->int->int->int->int->num->num->int)
-                              (u:int)
-                              (v:int)
-                              (a:int)
-                              (w:int)
-                              (b:int)
-                              (t:int)
-                              2
-                              (j:num) [73]
+                          ==> iqgram n A V 2 j = iqmat3 u v a w b t 2 j [73]
                           proof
-                            assume (j:num) < 3 [74];
+                            assume j < 3 [74];
                             assume 2 < 3 [75];
                             0 < 3
-                            ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                (n:num)
-                                (A:num->num->int)
-                                (V:num->num->int)
-                                2
-                                0 =
-                                (iqmat3:int->int->int->int->int->int->num->num->int)
-                                (u:int)
-                                (v:int)
-                                (a:int)
-                                (w:int)
-                                (b:int)
-                                (t:int)
-                                2
-                                0 [76]
+                            ==> iqgram n A V 2 0 =
+                                iqmat3 u v a w b t 2 0 [76]
                             proof
                               assume 0 < 3 [77];
-                              (a:int) =
+                              a =
                               (if 2 <= 0
-                               then if 2 = 0 then (u:int)
-                                    else if 2 = 0 /\ 0 = 1 then 
-                                   (v:int)
-                                    else if 2 = 0 /\ 0 = 2 then 
-                                   (a:int)
-                                    else if 2 = 1 /\ 0 = 1 then 
-                                   (w:int)
-                                    else if 2 = 1 /\ 0 = 2 then 
-                                   (b:int)
-                                    else if 0 = 2 then (t:int)
-                                    else (int_of_num:num->int)0
+                               then if 2 = 0 then u
+                                    else if 2 = 0 /\ 0 = 1 then v
+                                    else if 2 = 0 /\ 0 = 2 then a
+                                    else if 2 = 1 /\ 0 = 1 then w
+                                    else if 2 = 1 /\ 0 = 2 then b
+                                    else if 0 = 2 then t
+                                    else (int_of_num 0)
                                else if 2 = 0
-                                    then (u:int)
-                                    else if 2 = 1
-                                         then (v:int)
-                                         else (a:int)) [78]
+                                    then u
+                                    else if 2 = 1 then v else a) [78]
                                 by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC NUM_REDUCE_CONV),7,6,5,4,12,11,10,9,14,16,21,26,31,36,40,44,75,77;
                             qed
                               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [iqmat3; iqsym]),7,6,5,4,12,11,10,9,14,16,21,26,31,36,40,44,75,77,78;
                             1 < 3
-                            ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                (n:num)
-                                (A:num->num->int)
-                                (V:num->num->int)
-                                2
-                                1 =
-                                (iqmat3:int->int->int->int->int->int->num->num->int)
-                                (u:int)
-                                (v:int)
-                                (a:int)
-                                (w:int)
-                                (b:int)
-                                (t:int)
-                                2
-                                1 [79]
+                            ==> iqgram n A V 2 1 =
+                                iqmat3 u v a w b t 2 1 [79]
                             proof
                               assume 1 < 3 [80];
-                              (b:int) =
-                              (if 2 <= 1 then if 2 = 0 /\ 1 = 0 then 
-                                             (u:int)
-                                              else if 2 = 0 then 
-                                             (v:int)
-                                              else if 2 = 0 /\ 1 = 2 then 
-                                             (a:int)
-                                              else if 2 = 1 then 
-                                             (w:int)
-                                              else if 2 = 1 /\ 1 = 2 then 
-                                             (b:int)
-                                              else if 1 = 2 then 
-                                             (t:int)
-                                              else (int_of_num:num->int)0
-                               else if 1 = 0 /\ 2 = 0 then (u:int)
-                               else if 1 = 0 /\ 2 = 1 then (v:int)
-                               else if 1 = 0 then (a:int)
-                               else if 2 = 1 then (w:int)
-                               else (b:int)) [81]
+                              b =
+                              (if 2 <= 1 then if 2 = 0 /\ 1 = 0 then u
+                                              else if 2 = 0 then v
+                                              else if 2 = 0 /\ 1 = 2 then a
+                                              else if 2 = 1 then w
+                                              else if 2 = 1 /\ 1 = 2 then b
+                                              else if 1 = 2 then t
+                                              else (int_of_num 0)
+                               else if 1 = 0 /\ 2 = 0 then u
+                               else if 1 = 0 /\ 2 = 1 then v
+                               else if 1 = 0 then a
+                               else if 2 = 1 then w
+                               else b) [81]
                                 by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC NUM_REDUCE_CONV),7,6,5,4,12,11,10,9,14,16,21,26,31,36,40,44,75,80;
                             qed
                               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [iqmat3; iqsym]),7,6,5,4,12,11,10,9,14,16,21,26,31,36,40,44,75,80,81;
-                            (t:int) =
-                            (if 2 <= 2 then if 2 = 0 then (u:int)
-                                            else if 2 = 0 /\ 2 = 1 then 
-                                           (v:int)
-                                            else if 2 = 0 then 
-                                           (a:int)
-                                            else if 2 = 1 then 
-                                           (w:int)
-                                            else if 2 = 1 then 
-                                           (b:int)
-                                            else (t:int)
-                             else if 2 = 0 then (u:int)
-                             else if 2 = 0 /\ 2 = 1 then (v:int)
-                             else if 2 = 0 then (a:int)
-                             else if 2 = 1 then (w:int)
-                             else if 2 = 1 then (b:int)
-                             else (t:int)) [82]
+                            t =
+                            (if 2 <= 2 then if 2 = 0 then u
+                                            else if 2 = 0 /\ 2 = 1 then v
+                                            else if 2 = 0 then a
+                                            else if 2 = 1 then w
+                                            else if 2 = 1 then b
+                                            else t
+                             else if 2 = 0 then u
+                             else if 2 = 0 /\ 2 = 1 then v
+                             else if 2 = 0 then a
+                             else if 2 = 1 then w
+                             else if 2 = 1 then b
+                             else t) [82]
                               by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC NUM_REDUCE_CONV),7,6,5,4,12,11,10,9,14,16,21,26,31,36,40,44,75,75;
-                            (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                            (n:num)
-                            (A:num->num->int)
-                            (V:num->num->int)
-                            2
-                            2 =
-                            (iqmat3:int->int->int->int->int->int->num->num->int)
-                            (u:int)
-                            (v:int)
-                            (a:int)
-                            (w:int)
-                            (b:int)
-                            (t:int)
-                            2
-                            2 [83]
+                            iqgram n A V 2 2 = iqmat3 u v a w b t 2 2 [83]
                               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [iqmat3; iqsym]),7,6,5,4,12,11,10,9,14,16,21,26,31,36,40,44,75,75,82;
-                            (j:num) = 0 \/ (j:num) = 1 \/ (j:num) = 2
-                            ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                (n:num)
-                                (A:num->num->int)
-                                (V:num->num->int)
-                                2
-                                (j:num) =
-                                (iqmat3:int->int->int->int->int->int->num->num->int)
-                                (u:int)
-                                (v:int)
-                                (a:int)
-                                (w:int)
-                                (b:int)
-                                (t:int)
-                                2
-                                (j:num) [84]
+                            j = 0 \/ j = 1 \/ j = 2
+                            ==> iqgram n A V 2 j =
+                                iqmat3 u v a w b t 2 j [84]
                               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 3 (DISCH_THEN (DISJ_CASES_THEN2 SUBST_ALL_TAC (DISJ_CASES_THEN SUBST_ALL_TAC))),7,6,5,4,12,11,10,9,14,16,21,26,31,36,40,44,75,74,76,79,83;
                           qed
                             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (thenl_ (SUBGOAL_THEN (parse_term "j = 0 \\/ j = 1 \\/ j = 2") MP_TAC)
   [ASM_ARITH_TAC; ALL_TAC]),7,6,5,4,12,11,10,9,14,16,21,26,31,36,40,44,75,74,84;
-                          (i:num) = 0 \/ (i:num) = 1 \/ (i:num) = 2
-                          ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                              (n:num)
-                              (A:num->num->int)
-                              (V:num->num->int)
-                              (i:num)
-                              (j:num) =
-                              (iqmat3:int->int->int->int->int->int->num->num->int)
-                              (u:int)
-                              (v:int)
-                              (a:int)
-                              (w:int)
-                              (b:int)
-                              (t:int)
-                              (i:num)
-                              (j:num) [85]
+                          i = 0 \/ i = 1 \/ i = 2
+                          ==> iqgram n A V i j = iqmat3 u v a w b t i j [85]
                             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 3 (DISCH_THEN (DISJ_CASES_THEN2 SUBST_ALL_TAC (DISJ_CASES_THEN SUBST_ALL_TAC))),7,6,5,4,12,11,10,9,14,16,21,26,31,36,40,44,48,47,49,61,73;
                         qed
                           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (thenl_ (SUBGOAL_THEN (parse_term "i = 0 \\/ i = 1 \\/ i = 2") MP_TAC)
   [ASM_ARITH_TAC; ALL_TAC]),7,6,5,4,12,11,10,9,14,16,21,26,31,36,40,44,48,47,85;
-                        !(i:num) (j:num).
-                            (i:num) < 3 /\ (j:num) < 3
-                            ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                (n:num)
-                                (A:num->num->int)
-                                (V:num->num->int)
-                                (i:num)
-                                (j:num) =
-                                (iqmat3:int->int->int->int->int->int->num->num->int)
-                                (u:int)
-                                (v:int)
-                                (a:int)
-                                (w:int)
-                                (b:int)
-                                (t:int)
-                                (i:num)
-                                (j:num) [86]
+                        !i j.
+                            i < 3 /\ j < 3
+                            ==> iqgram n A V i j =
+                                iqmat3 u v a w b t i j [86]
                           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPEAT STRIP_TAC),7,6,5,4,12,11,10,9,14,16,21,26,31,36,40,44,46;
-                        (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                        (n:num)
-                        3
-                        ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                         (n:num)
-                         (A:num->num->int)
-                        (V:num->num->int))
-                        (A:num->num->int) /\
-                        (!(i:num) (j:num).
-                             (i:num) < 3 /\ (j:num) < 3
-                             ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                 (n:num)
-                                 (A:num->num->int)
-                                 (V:num->num->int)
-                                 (i:num)
-                                 (j:num) =
-                                 (iqmat3:int->int->int->int->int->int->num->num->int)
-                                 (u:int)
-                                 (v:int)
-                                 (a:int)
-                                 (w:int)
-                                 (b:int)
-                                 (t:int)
-                                 (i:num)
-                                 (j:num)) [87]
+                        iq_embeds n 3 (iqgram n A V) A /\
+                        (!i j.
+                             i < 3 /\ j < 3
+                             ==> iqgram n A V i j =
+                                 iqmat3 u v a w b t i j) [87]
                           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),7,6,5,4,12,11,10,9,14,16,21,26,31,36,40,44,45,86;
-                        (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                        (n:num)
-                        3
-                        ((iqmat3:int->int->int->int->int->int->num->num->int)
-                         (u:int)
-                         (v:int)
-                         (a:int)
-                         (w:int)
-                         (b:int)
-                        (t:int))
-                        (A:num->num->int) [88]
+                        iq_embeds n 3 (iqmat3 u v a w b t) A [88]
                           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
   (ISPECL
      [parse_term "n:num";
@@ -11972,204 +10312,70 @@ proof
      parse_term "iqgram n A V";
      parse_term "iqmat3 u v a w b t";
      parse_term "A:num->num->int"] IQ_EMBEDS_EQ)),7,6,5,4,12,11,10,9,14,16,21,26,31,36,40,44,87;
-                        (int_le:int->int->bool)
-                        ((int_pow:int->num->int)
-                         ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                          (n:num)
-                          (A:num->num->int)
-                          (V:num->num->int)
-                          0
-                         2)
-                        2)
-                        ((int_mul:int->int->int) (u:int) (t:int))
-                        ==> (int_le:int->int->bool)
-                            ((int_pow:int->num->int)
-                             ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                              (n:num)
-                              (A:num->num->int)
-                              (V:num->num->int)
-                              0
-                             2)
-                            2)
-                            ((int_mul:int->int->int) (u:int) (t:int)) [89]
+                        int_le (int_pow (iqgram n A V 0 2) 2)
+                        (int_mul u t)
+                        ==> int_le (int_pow (iqgram n A V 0 2) 2)
+                            (int_mul u t) [89]
                           by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (MESON_TAC []),7,6,5,4,12,11,10,9,14,16,21,26,31,36,40,44;
-                        (int_le:int->int->bool)
-                        ((int_pow:int->num->int)
-                         ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                          (n:num)
-                          (A:num->num->int)
-                          (V:num->num->int)
-                          0
-                         2)
-                        2)
-                        ((int_mul:int->int->int) (u:int) (t:int))
-                        ==> (int_le:int->int->bool)
-                            ((int_pow:int->num->int) (a:int) 2)
-                            ((int_mul:int->int->int) (u:int) (t:int)) [90]
+                        int_le (int_pow (iqgram n A V 0 2) 2)
+                        (int_mul u t)
+                        ==> int_le (int_pow a 2) (int_mul u t) [90]
                           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [GSYM (ASSUME (parse_term "iqgram n A V 0 2 = a"))]),7,6,5,4,12,11,10,9,14,16,21,26,31,36,40,44,89;
                         (0 < 2
-                         ==> (int_le:int->int->bool)
-                             ((int_pow:int->num->int)
-                              ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                               (n:num)
-                               (A:num->num->int)
-                               (V:num->num->int)
-                               0
-                              2)
-                             2)
-                             ((int_mul:int->int->int)
-                              (if 0 <= 0 then (u:int) else (u:int))
-                             (t:int)))
-                        ==> (int_le:int->int->bool)
-                            ((int_pow:int->num->int) (a:int) 2)
-                            ((int_mul:int->int->int) (u:int) (t:int)) [91]
+                         ==> int_le (int_pow (iqgram n A V 0 2) 2)
+                             (int_mul (if 0 <= 0 then u else u) t))
+                        ==> int_le (int_pow a 2) (int_mul u t) [91]
                           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (CONV_TAC NUM_REDUCE_CONV),7,6,5,4,12,11,10,9,14,16,21,26,31,36,40,44,90;
                         (0 < 2
-                         ==> (int_le:int->int->bool)
-                             ((int_pow:int->num->int)
-                              ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                               (n:num)
-                               (A:num->num->int)
-                               (V:num->num->int)
-                               0
-                              2)
-                             2)
-                             ((int_mul:int->int->int)
-                              ((iqmat2:int->int->int->num->num->int)
-                               (u:int)
-                               (v:int)
-                               (w:int)
-                               0
-                              0)
-                             (t:int)))
-                        ==> (int_le:int->int->bool)
-                            ((int_pow:int->num->int) (a:int) 2)
-                            ((int_mul:int->int->int) (u:int) (t:int)) [92]
+                         ==> int_le (int_pow (iqgram n A V 0 2) 2)
+                             (int_mul (iqmat2 u v w 0 0) t))
+                        ==> int_le (int_pow a 2) (int_mul u t) [92]
                           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [iqmat2; iqsym]),7,6,5,4,12,11,10,9,14,16,21,26,31,36,40,44,91;
-                        (int_le:int->int->bool)
-                        ((int_pow:int->num->int) (a:int) 2)
-                        ((int_mul:int->int->int) (u:int) (t:int)) [93]
+                        int_le (int_pow a 2) (int_mul u t) [93]
                           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
   (SPEC (parse_term "0")
      (ASSUME
         (parse_term
            "!i. i < 2\n          ==> iqgram n A V i 2 pow 2 <= iqmat2 u v w i i * t")))),7,6,5,4,12,11,10,9,14,16,21,26,31,36,40,44,92;
-                        (int_le:int->int->bool)
-                        ((int_pow:int->num->int)
-                         ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                          (n:num)
-                          (A:num->num->int)
-                          (V:num->num->int)
-                          1
-                         2)
-                        2)
-                        ((int_mul:int->int->int) (w:int) (t:int))
-                        ==> (int_le:int->int->bool)
-                            ((int_pow:int->num->int)
-                             ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                              (n:num)
-                              (A:num->num->int)
-                              (V:num->num->int)
-                              1
-                             2)
-                            2)
-                            ((int_mul:int->int->int) (w:int) (t:int)) [94]
+                        int_le (int_pow (iqgram n A V 1 2) 2)
+                        (int_mul w t)
+                        ==> int_le (int_pow (iqgram n A V 1 2) 2)
+                            (int_mul w t) [94]
                           by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (MESON_TAC []),7,6,5,4,12,11,10,9,14,16,21,26,31,36,40,44;
-                        (int_le:int->int->bool)
-                        ((int_pow:int->num->int)
-                         ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                          (n:num)
-                          (A:num->num->int)
-                          (V:num->num->int)
-                          1
-                         2)
-                        2)
-                        ((int_mul:int->int->int) (w:int) (t:int))
-                        ==> (int_le:int->int->bool)
-                            ((int_pow:int->num->int) (b:int) 2)
-                            ((int_mul:int->int->int) (w:int) (t:int)) [95]
+                        int_le (int_pow (iqgram n A V 1 2) 2)
+                        (int_mul w t)
+                        ==> int_le (int_pow b 2) (int_mul w t) [95]
                           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [GSYM (ASSUME (parse_term "iqgram n A V 1 2 = b"))]),7,6,5,4,12,11,10,9,14,16,21,26,31,36,40,44,94;
                         (1 < 2
-                         ==> (int_le:int->int->bool)
-                             ((int_pow:int->num->int)
-                              ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                               (n:num)
-                               (A:num->num->int)
-                               (V:num->num->int)
-                               1
-                              2)
-                             2)
-                             ((int_mul:int->int->int)
+                         ==> int_le (int_pow (iqgram n A V 1 2) 2)
+                             (int_mul
                               (if 1 <= 1
                                then if 1 = 0
-                                    then (u:int)
-                                    else if 1 = 0
-                                         then (v:int)
-                                         else (w:int)
+                                    then u
+                                    else if 1 = 0 then v else w
                                else if 1 = 0
-                                    then (u:int)
-                                    else if 1 = 0
-                                         then (v:int)
-                                         else (w:int))
-                             (t:int)))
-                        ==> (int_le:int->int->bool)
-                            ((int_pow:int->num->int) (b:int) 2)
-                            ((int_mul:int->int->int) (w:int) (t:int)) [96]
+                                    then u
+                                    else if 1 = 0 then v else w)
+                             t))
+                        ==> int_le (int_pow b 2) (int_mul w t) [96]
                           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (CONV_TAC NUM_REDUCE_CONV),7,6,5,4,12,11,10,9,14,16,21,26,31,36,40,44,95;
                         (1 < 2
-                         ==> (int_le:int->int->bool)
-                             ((int_pow:int->num->int)
-                              ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                               (n:num)
-                               (A:num->num->int)
-                               (V:num->num->int)
-                               1
-                              2)
-                             2)
-                             ((int_mul:int->int->int)
-                              ((iqmat2:int->int->int->num->num->int)
-                               (u:int)
-                               (v:int)
-                               (w:int)
-                               1
-                              1)
-                             (t:int)))
-                        ==> (int_le:int->int->bool)
-                            ((int_pow:int->num->int) (b:int) 2)
-                            ((int_mul:int->int->int) (w:int) (t:int)) [97]
+                         ==> int_le (int_pow (iqgram n A V 1 2) 2)
+                             (int_mul (iqmat2 u v w 1 1) t))
+                        ==> int_le (int_pow b 2) (int_mul w t) [97]
                           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [iqmat2; iqsym]),7,6,5,4,12,11,10,9,14,16,21,26,31,36,40,44,96;
-                        (int_le:int->int->bool)
-                        ((int_pow:int->num->int) (b:int) 2)
-                        ((int_mul:int->int->int) (w:int) (t:int)) [98]
+                        int_le (int_pow b 2) (int_mul w t) [98]
                           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
   (SPEC (parse_term "1")
      (ASSUME
         (parse_term
            "!i. i < 2\n          ==> iqgram n A V i 2 pow 2 <= iqmat2 u v w i i * t")))),7,6,5,4,12,11,10,9,14,16,21,26,31,36,40,44,97;
-                        (int_le:int->int->bool)
-                        ((int_pow:int->num->int) (a:int) 2)
-                        ((int_mul:int->int->int) (u:int) (t:int)) /\
-                        (int_le:int->int->bool)
-                        ((int_pow:int->num->int) (b:int) 2)
-                        ((int_mul:int->int->int) (w:int) (t:int)) [99]
+                        int_le (int_pow a 2) (int_mul u t) /\
+                        int_le (int_pow b 2) (int_mul w t) [99]
                           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),7,6,5,4,12,11,10,9,14,16,21,26,31,36,40,44,93,98;
-                        (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                        (n:num)
-                        3
-                        ((iqmat3:int->int->int->int->int->int->num->num->int)
-                         (u:int)
-                         (v:int)
-                         (a:int)
-                         (w:int)
-                         (b:int)
-                        (t:int))
-                        (A:num->num->int) /\
-                        (int_le:int->int->bool)
-                        ((int_pow:int->num->int) (a:int) 2)
-                        ((int_mul:int->int->int) (u:int) (t:int)) /\
-                        (int_le:int->int->bool)
-                        ((int_pow:int->num->int) (b:int) 2)
-                        ((int_mul:int->int->int) (w:int) (t:int)) [100]
+                        iq_embeds n 3 (iqmat3 u v a w b t) A /\
+                        int_le (int_pow a 2) (int_mul u t) /\
+                        int_le (int_pow b 2) (int_mul w t) [100]
                           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),7,6,5,4,12,11,10,9,14,16,21,26,31,36,40,44,88,99;
                       qed
                         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY EXISTS_TAC [parse_term "a:int"; parse_term "b:int"]),7,6,5,4,12,11,10,9,14,16,21,26,31,36,40,44,100;
@@ -12189,150 +10395,38 @@ proof
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ABBREV_TAC (parse_term "b = iqgram n A V 1 2")),7,6,5,4,12,11,10,9,14,15;
       qed
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ABBREV_TAC (parse_term "a = iqgram n A V 0 2")),7,6,5,4,12,11,10,9,13;
-      (?(V:num->num->int).
-           (!(i:num) (j:num).
-                (i:num) < 2 /\ (j:num) < 2
-                ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                    (n:num)
-                    (A:num->num->int)
-                    (V:num->num->int)
-                    (i:num)
-                    (j:num) =
-                    (iqmat2:int->int->int->num->num->int) (u:int)
-                    (v:int)
-                    (w:int)
-                    (i:num)
-                    (j:num)) /\
-           (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-           (n:num)
-           (A:num->num->int)
-           (V:num->num->int)
-           2
-           2 =
-           (t:int) /\
-           (!(i:num).
-                (i:num) < 2
-                ==> (int_le:int->int->bool)
-                    ((int_pow:int->num->int)
-                     ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                      (n:num)
-                      (A:num->num->int)
-                      (V:num->num->int)
-                      (i:num)
-                     2)
-                    2)
-                    ((int_mul:int->int->int)
-                     ((iqmat2:int->int->int->num->num->int) (u:int)
-                      (v:int)
-                      (w:int)
-                      (i:num)
-                     (i:num))
-                    (t:int))) /\
-           (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-           (n:num)
-           (2 + 1)
-           ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-            (n:num)
-            (A:num->num->int)
-           (V:num->num->int))
-           (A:num->num->int))
-      ==> (?(a:int) (b:int).
-               (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-               (n:num)
-               3
-               ((iqmat3:int->int->int->int->int->int->num->num->int)
-                (u:int)
-                (v:int)
-                (a:int)
-                (w:int)
-                (b:int)
-               (t:int))
-               (A:num->num->int) /\
-               (int_le:int->int->bool)
-               ((int_pow:int->num->int) (a:int) 2)
-               ((int_mul:int->int->int) (u:int) (t:int)) /\
-               (int_le:int->int->bool)
-               ((int_pow:int->num->int) (b:int) 2)
-               ((int_mul:int->int->int) (w:int) (t:int))) [101]
+      (?V.
+           (!i j.
+                i < 2 /\ j < 2 ==> iqgram n A V i j = iqmat2 u v w i j) /\
+           iqgram n A V 2 2 = t /\
+           (!i.
+                i < 2
+                ==> int_le (int_pow (iqgram n A V i 2) 2)
+                    (int_mul (iqmat2 u v w i i) t)) /\
+           iq_embeds n (2 + 1) (iqgram n A V) A)
+      ==> (?a b.
+               iq_embeds n 3 (iqmat3 u v a w b t) A /\
+               int_le (int_pow a 2) (int_mul u t) /\
+               int_le (int_pow b 2) (int_mul w t)) [101]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "V:num->num->int") STRIP_ASSUME_TAC)),7,6,5,4,8;
-      ((iq_symmetric:num->(num->num->int)->bool) (n:num)
-       (A:num->num->int) /\
-       (iq_positive:num->(num->num->int)->bool) (n:num)
-       (A:num->num->int) /\
-       (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-       (n:num)
-       2
-       ((iqmat2:int->int->int->num->num->int) (u:int) (v:int) (w:int))
-       (A:num->num->int) /\
-       (iq_represents:num->(num->num->int)->int->bool) (n:num)
-       (A:num->num->int)
-       (t:int)
-       ==> (?(V:num->num->int).
-                (!(i:num) (j:num).
-                     (i:num) < 2 /\ (j:num) < 2
-                     ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                         (n:num)
-                         (A:num->num->int)
-                         (V:num->num->int)
-                         (i:num)
-                         (j:num) =
-                         (iqmat2:int->int->int->num->num->int) (u:int)
-                         (v:int)
-                         (w:int)
-                         (i:num)
-                         (j:num)) /\
-                (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                (n:num)
-                (A:num->num->int)
-                (V:num->num->int)
-                2
-                2 =
-                (t:int) /\
-                (!(i:num).
-                     (i:num) < 2
-                     ==> (int_le:int->int->bool)
-                         ((int_pow:int->num->int)
-                          ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                           (n:num)
-                           (A:num->num->int)
-                           (V:num->num->int)
-                           (i:num)
-                          2)
-                         2)
-                         ((int_mul:int->int->int)
-                          ((iqmat2:int->int->int->num->num->int)
-                           (u:int)
-                           (v:int)
-                           (w:int)
-                           (i:num)
-                          (i:num))
-                         (t:int))) /\
-                (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                (n:num)
-                (2 + 1)
-                ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                 (n:num)
-                 (A:num->num->int)
-                (V:num->num->int))
-                (A:num->num->int)))
-      ==> (?(a:int) (b:int).
-               (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-               (n:num)
-               3
-               ((iqmat3:int->int->int->int->int->int->num->num->int)
-                (u:int)
-                (v:int)
-                (a:int)
-                (w:int)
-                (b:int)
-               (t:int))
-               (A:num->num->int) /\
-               (int_le:int->int->bool)
-               ((int_pow:int->num->int) (a:int) 2)
-               ((int_mul:int->int->int) (u:int) (t:int)) /\
-               (int_le:int->int->bool)
-               ((int_pow:int->num->int) (b:int) 2)
-               ((int_mul:int->int->int) (w:int) (t:int))) [102]
+      (iq_symmetric n A /\
+       iq_positive n A /\
+       iq_embeds n 2 (iqmat2 u v w) A /\
+       iq_represents n A t
+       ==> (?V.
+                (!i j.
+                     i < 2 /\ j < 2
+                     ==> iqgram n A V i j = iqmat2 u v w i j) /\
+                iqgram n A V 2 2 = t /\
+                (!i.
+                     i < 2
+                     ==> int_le (int_pow (iqgram n A V i 2) 2)
+                         (int_mul (iqmat2 u v w i i) t)) /\
+                iq_embeds n (2 + 1) (iqgram n A V) A))
+      ==> (?a b.
+               iq_embeds n 3 (iqmat3 u v a w b t) A /\
+               int_le (int_pow a 2) (int_mul u t) /\
+               int_le (int_pow b 2) (int_mul w t)) [102]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),7,6,5,4,101;
     qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MP_TAC
   (SPECL
@@ -21256,3416 +19350,1480 @@ let IQ_ESCALATE_MAT3 = Miz3_inline.prove
           a pow 2 <= u * t /\
           b pow 2 <= x * t /\
           c pow 2 <= z * t`,
-  ("@binding:Autoformalization/fifteen_theorem.ml:3103:4:IQ_ESCALATE_MAT3:0", {miz|!(n:num) (A:num->num->int) (u:int) (v:int) (w:int) (x:int) (y:int) (z:int) 
-    (t:int).
-    (iq_symmetric:num->(num->num->int)->bool) (n:num) (A:num->num->int) /\
-    (iq_positive:num->(num->num->int)->bool) (n:num) (A:num->num->int) /\
-    (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-    (n:num)
-    3
-    ((iqmat3:int->int->int->int->int->int->num->num->int) (u:int)
-     (v:int)
-     (w:int)
-     (x:int)
-     (y:int)
-    (z:int))
-    (A:num->num->int) /\
-    (iq_represents:num->(num->num->int)->int->bool) (n:num)
-    (A:num->num->int)
-    (t:int)
-    ==> (?(a:int) (b:int) (c:int).
-             (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-             (n:num)
-             4
-             ((iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-              (u:int)
-              (v:int)
-              (w:int)
-              (a:int)
-              (x:int)
-              (y:int)
-              (b:int)
-              (z:int)
-              (c:int)
-             (t:int))
-             (A:num->num->int) /\
-             (int_le:int->int->bool)
-             ((int_pow:int->num->int) (a:int) 2)
-             ((int_mul:int->int->int) (u:int) (t:int)) /\
-             (int_le:int->int->bool)
-             ((int_pow:int->num->int) (b:int) 2)
-             ((int_mul:int->int->int) (x:int) (t:int)) /\
-             (int_le:int->int->bool)
-             ((int_pow:int->num->int) (c:int) 2)
-             ((int_mul:int->int->int) (z:int) (t:int))) [1]
+  ("@binding:Autoformalization/fifteen_theorem.ml:3103:4:IQ_ESCALATE_MAT3:0", {miz|!n A u v w x y z t.
+    iq_symmetric n A /\
+    iq_positive n A /\
+    iq_embeds n 3 (iqmat3 u v w x y z) A /\
+    iq_represents n A t
+    ==> (?a b c.
+             iq_embeds n 4 (iqmat4 u v w a x y b z c t) A /\
+             int_le (int_pow a 2) (int_mul u t) /\
+             int_le (int_pow b 2) (int_mul x t) /\
+             int_le (int_pow c 2) (int_mul z t)) [1]
 proof
-  !(n:num) (v:int) (w:int) (y:int) (u:int) (x:int) (z:int) (t:int) (A:num->num->int).
-      (iq_symmetric:num->(num->num->int)->bool) (n:num)
-      (A:num->num->int) /\
-      (iq_positive:num->(num->num->int)->bool) (n:num)
-      (A:num->num->int) /\
-      (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-      (n:num)
-      3
-      ((iqmat3:int->int->int->int->int->int->num->num->int) (u:int)
-       (v:int)
-       (w:int)
-       (x:int)
-       (y:int)
-      (z:int))
-      (A:num->num->int) /\
-      (iq_represents:num->(num->num->int)->int->bool) (n:num)
-      (A:num->num->int)
-      (t:int)
-      ==> (?(a:int) (b:int) (c:int).
-               (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-               (n:num)
-               4
-               ((iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                (u:int)
-                (v:int)
-                (w:int)
-                (a:int)
-                (x:int)
-                (y:int)
-                (b:int)
-                (z:int)
-                (c:int)
-               (t:int))
-               (A:num->num->int) /\
-               (int_le:int->int->bool)
-               ((int_pow:int->num->int) (a:int) 2)
-               ((int_mul:int->int->int) (u:int) (t:int)) /\
-               (int_le:int->int->bool)
-               ((int_pow:int->num->int) (b:int) 2)
-               ((int_mul:int->int->int) (x:int) (t:int)) /\
-               (int_le:int->int->bool)
-               ((int_pow:int->num->int) (c:int) 2)
-               ((int_mul:int->int->int) (z:int) (t:int))) [2]
+  !n v w y u x z t A.
+      iq_symmetric n A /\
+      iq_positive n A /\
+      iq_embeds n 3 (iqmat3 u v w x y z) A /\
+      iq_represents n A t
+      ==> (?a b c.
+               iq_embeds n 4 (iqmat4 u v w a x y b z c t) A /\
+               int_le (int_pow a 2) (int_mul u t) /\
+               int_le (int_pow b 2) (int_mul x t) /\
+               int_le (int_pow c 2) (int_mul z t)) [2]
   proof
     let n be num;
     let v w y u x z t be int;
     let A be num->num->int;
-    (iq_positive:num->(num->num->int)->bool) (n:num) (A:num->num->int) /\
-    (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool) (n:num) 3
-    ((iqmat3:int->int->int->int->int->int->num->num->int) (u:int) (v:int) (w:int)
-    (x:int)
-    (y:int)
-    (z:int))
-    (A:num->num->int) /\
-    (iq_represents:num->(num->num->int)->int->bool) (n:num) (A:num->num->int)
-    (t:int)
-    ==> (iq_symmetric:num->(num->num->int)->bool) (n:num) (A:num->num->int)
-    ==> (?(a:int) (b:int) (c:int).
-    (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool) (n:num)
-    4
-    ((iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-    (u:int)
-    (v:int)
-    (w:int)
-    (a:int)
-    (x:int)
-    (y:int)
-    (b:int)
-    (z:int)
-    (c:int)
-    (t:int))
-    (A:num->num->int) /\
-    (int_le:int->int->bool) ((int_pow:int->num->int) (a:int) 2)
-    ((int_mul:int->int->int) (u:int) (t:int)) /\
-    (int_le:int->int->bool) ((int_pow:int->num->int) (b:int) 2)
-    ((int_mul:int->int->int) (x:int) (t:int)) /\
-    (int_le:int->int->bool) ((int_pow:int->num->int) (c:int) 2)
-    ((int_mul:int->int->int) (z:int) (t:int))) [3]
+    iq_positive n A /\
+    iq_embeds n 3 (iqmat3 u v w x y z) A /\
+    iq_represents n A t
+    ==> iq_symmetric n A
+    ==> (?a b c.
+    iq_embeds n 4 (iqmat4 u v w a x y b z c t) A /\
+    int_le (int_pow a 2) (int_mul u t) /\
+    int_le (int_pow b 2) (int_mul x t) /\
+    int_le (int_pow c 2) (int_mul z t)) [3]
     proof
-      assume (iq_positive:num->(num->num->int)->bool) (n:num)
-             (A:num->num->int) /\
-             (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-             (n:num)
-             3
-             ((iqmat3:int->int->int->int->int->int->num->num->int)
-              (u:int)
-              (v:int)
-              (w:int)
-              (x:int)
-              (y:int)
-             (z:int))
-             (A:num->num->int) /\
-             (iq_represents:num->(num->num->int)->int->bool) (n:num)
-             (A:num->num->int)
-             (t:int) [4];
-      assume (iq_symmetric:num->(num->num->int)->bool) (n:num)
-             (A:num->num->int) [5];
-      !(V:num->num->int).
-          (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-          (n:num)
-          (3 + 1)
-          ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-           (n:num)
-           (A:num->num->int)
-          (V:num->num->int))
-          (A:num->num->int)
-          ==> (!(i:num).
-                   (i:num) < 3
-                   ==> (int_le:int->int->bool)
-                       ((int_pow:int->num->int)
-                        ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                         (n:num)
-                         (A:num->num->int)
-                         (V:num->num->int)
-                         (i:num)
-                        3)
-                       2)
-                       ((int_mul:int->int->int)
-                        ((iqmat3:int->int->int->int->int->int->num->num->int)
-                         (u:int)
-                         (v:int)
-                         (w:int)
-                         (x:int)
-                         (y:int)
-                         (z:int)
-                         (i:num)
-                        (i:num))
-                       (t:int)))
-          ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-              (n:num)
-              (A:num->num->int)
-              (V:num->num->int)
-              3
-              3 =
-              (t:int)
-          ==> (!(i:num) (j:num).
-                   (i:num) < 3 /\ (j:num) < 3
-                   ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                       (n:num)
-                       (A:num->num->int)
-                       (V:num->num->int)
-                       (i:num)
-                       (j:num) =
-                       (iqmat3:int->int->int->int->int->int->num->num->int)
-                       (u:int)
-                       (v:int)
-                       (w:int)
-                       (x:int)
-                       (y:int)
-                       (z:int)
-                       (i:num)
-                       (j:num))
-          ==> (?(a:int) (b:int) (c:int).
-                   (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                   (n:num)
-                   4
-                   ((iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                    (u:int)
-                    (v:int)
-                    (w:int)
-                    (a:int)
-                    (x:int)
-                    (y:int)
-                    (b:int)
-                    (z:int)
-                    (c:int)
-                   (t:int))
-                   (A:num->num->int) /\
-                   (int_le:int->int->bool)
-                   ((int_pow:int->num->int) (a:int) 2)
-                   ((int_mul:int->int->int) (u:int) (t:int)) /\
-                   (int_le:int->int->bool)
-                   ((int_pow:int->num->int) (b:int) 2)
-                   ((int_mul:int->int->int) (x:int) (t:int)) /\
-                   (int_le:int->int->bool)
-                   ((int_pow:int->num->int) (c:int) 2)
-                   ((int_mul:int->int->int) (z:int) (t:int))) [6]
+      assume iq_positive n A /\
+             iq_embeds n 3 (iqmat3 u v w x y z) A /\
+             iq_represents n A t [4];
+      assume iq_symmetric n A [5];
+      !V.
+          iq_embeds n (3 + 1) (iqgram n A V) A
+          ==> (!i.
+                   i < 3
+                   ==> int_le (int_pow (iqgram n A V i 3) 2)
+                       (int_mul (iqmat3 u v w x y z i i) t))
+          ==> iqgram n A V 3 3 = t
+          ==> (!i j.
+                   i < 3 /\ j < 3
+                   ==> iqgram n A V i j = iqmat3 u v w x y z i j)
+          ==> (?a b c.
+                   iq_embeds n 4 (iqmat4 u v w a x y b z c t) A /\
+                   int_le (int_pow a 2) (int_mul u t) /\
+                   int_le (int_pow b 2) (int_mul x t) /\
+                   int_le (int_pow c 2) (int_mul z t)) [6]
       proof
         let V be num->num->int;
-        assume (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-               (n:num)
-               (3 + 1)
-               ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                (n:num)
-                (A:num->num->int)
-               (V:num->num->int))
-               (A:num->num->int) [7];
-        assume !(i:num).
-                   (i:num) < 3
-                   ==> (int_le:int->int->bool)
-                       ((int_pow:int->num->int)
-                        ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                         (n:num)
-                         (A:num->num->int)
-                         (V:num->num->int)
-                         (i:num)
-                        3)
-                       2)
-                       ((int_mul:int->int->int)
-                        ((iqmat3:int->int->int->int->int->int->num->num->int)
-                         (u:int)
-                         (v:int)
-                         (w:int)
-                         (x:int)
-                         (y:int)
-                         (z:int)
-                         (i:num)
-                        (i:num))
-                       (t:int)) [8];
-        assume (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-               (n:num)
-               (A:num->num->int)
-               (V:num->num->int)
-               3
-               3 =
-               (t:int) [9];
-        assume !(i:num) (j:num).
-                   (i:num) < 3 /\ (j:num) < 3
-                   ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                       (n:num)
-                       (A:num->num->int)
-                       (V:num->num->int)
-                       (i:num)
-                       (j:num) =
-                       (iqmat3:int->int->int->int->int->int->num->num->int)
-                       (u:int)
-                       (v:int)
-                       (w:int)
-                       (x:int)
-                       (y:int)
-                       (z:int)
-                       (i:num)
-                       (j:num) [10];
-        !(a:int).
-            (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-            (n:num)
-            (A:num->num->int)
-            (V:num->num->int)
-            0
-            3 =
-            (a:int)
-            ==> (?(a:int) (b:int) (c:int).
-                     (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                     (n:num)
-                     4
-                     ((iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                      (u:int)
-                      (v:int)
-                      (w:int)
-                      (a:int)
-                      (x:int)
-                      (y:int)
-                      (b:int)
-                      (z:int)
-                      (c:int)
-                     (t:int))
-                     (A:num->num->int) /\
-                     (int_le:int->int->bool)
-                     ((int_pow:int->num->int) (a:int) 2)
-                     ((int_mul:int->int->int) (u:int) (t:int)) /\
-                     (int_le:int->int->bool)
-                     ((int_pow:int->num->int) (b:int) 2)
-                     ((int_mul:int->int->int) (x:int) (t:int)) /\
-                     (int_le:int->int->bool)
-                     ((int_pow:int->num->int) (c:int) 2)
-                     ((int_mul:int->int->int) (z:int) (t:int))) [11]
+        assume iq_embeds n (3 + 1) (iqgram n A V) A [7];
+        assume !i.
+                   i < 3
+                   ==> int_le (int_pow (iqgram n A V i 3) 2)
+                       (int_mul (iqmat3 u v w x y z i i) t) [8];
+        assume iqgram n A V 3 3 = t [9];
+        assume !i j.
+                   i < 3 /\ j < 3
+                   ==> iqgram n A V i j = iqmat3 u v w x y z i j [10];
+        !a.
+            iqgram n A V 0 3 = a
+            ==> (?a b c.
+                     iq_embeds n 4 (iqmat4 u v w a x y b z c t) A /\
+                     int_le (int_pow a 2) (int_mul u t) /\
+                     int_le (int_pow b 2) (int_mul x t) /\
+                     int_le (int_pow c 2) (int_mul z t)) [11]
         proof
           let a be int;
-          assume (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                 (n:num)
-                 (A:num->num->int)
-                 (V:num->num->int)
-                 0
-                 3 =
-                 (a:int) [12];
-          !(b:int).
-              (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-              (n:num)
-              (A:num->num->int)
-              (V:num->num->int)
-              1
-              3 =
-              (b:int)
-              ==> (?(a:int) (b:int) (c:int).
-                       (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                       (n:num)
-                       4
-                       ((iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                        (u:int)
-                        (v:int)
-                        (w:int)
-                        (a:int)
-                        (x:int)
-                        (y:int)
-                        (b:int)
-                        (z:int)
-                        (c:int)
-                       (t:int))
-                       (A:num->num->int) /\
-                       (int_le:int->int->bool)
-                       ((int_pow:int->num->int) (a:int) 2)
-                       ((int_mul:int->int->int) (u:int) (t:int)) /\
-                       (int_le:int->int->bool)
-                       ((int_pow:int->num->int) (b:int) 2)
-                       ((int_mul:int->int->int) (x:int) (t:int)) /\
-                       (int_le:int->int->bool)
-                       ((int_pow:int->num->int) (c:int) 2)
-                       ((int_mul:int->int->int) (z:int) (t:int))) [13]
+          assume iqgram n A V 0 3 = a [12];
+          !b.
+              iqgram n A V 1 3 = b
+              ==> (?a b c.
+                       iq_embeds n 4 (iqmat4 u v w a x y b z c t) A /\
+                       int_le (int_pow a 2) (int_mul u t) /\
+                       int_le (int_pow b 2) (int_mul x t) /\
+                       int_le (int_pow c 2) (int_mul z t)) [13]
           proof
             let b be int;
-            assume (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                   (n:num)
-                   (A:num->num->int)
-                   (V:num->num->int)
-                   1
-                   3 =
-                   (b:int) [14];
-            !(c:int).
-                (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                (n:num)
-                (A:num->num->int)
-                (V:num->num->int)
-                2
-                3 =
-                (c:int)
-                ==> (?(a:int) (b:int) (c:int).
-                         (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                         (n:num)
-                         4
-                         ((iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                          (u:int)
-                          (v:int)
-                          (w:int)
-                          (a:int)
-                          (x:int)
-                          (y:int)
-                          (b:int)
-                          (z:int)
-                          (c:int)
-                         (t:int))
-                         (A:num->num->int) /\
-                         (int_le:int->int->bool)
-                         ((int_pow:int->num->int) (a:int) 2)
-                         ((int_mul:int->int->int) (u:int) (t:int)) /\
-                         (int_le:int->int->bool)
-                         ((int_pow:int->num->int) (b:int) 2)
-                         ((int_mul:int->int->int) (x:int) (t:int)) /\
-                         (int_le:int->int->bool)
-                         ((int_pow:int->num->int) (c:int) 2)
-                         ((int_mul:int->int->int) (z:int) (t:int))) [15]
+            assume iqgram n A V 1 3 = b [14];
+            !c.
+                iqgram n A V 2 3 = c
+                ==> (?a b c.
+                         iq_embeds n 4 (iqmat4 u v w a x y b z c t) A /\
+                         int_le (int_pow a 2) (int_mul u t) /\
+                         int_le (int_pow b 2) (int_mul x t) /\
+                         int_le (int_pow c 2) (int_mul z t)) [15]
             proof
               let c be int;
-              assume (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                     (n:num)
-                     (A:num->num->int)
-                     (V:num->num->int)
-                     2
-                     3 =
-                     (c:int) [16];
-              (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-              (n:num)
-              (A:num->num->int)
-              (V:num->num->int)
-              3
-              0 =
-              (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-              (n:num)
-              (A:num->num->int)
-              (V:num->num->int)
-              0
-              3 [17]
+              assume iqgram n A V 2 3 = c [16];
+              iqgram n A V 3 0 = iqgram n A V 0 3 [17]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC IQGRAM_SWAP),5,4,10,9,8,7,12,14,16,5;
-              (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-              (n:num)
-              (A:num->num->int)
-              (V:num->num->int)
-              3
-              0 =
-              (a:int) [18]
+              iqgram n A V 3 0 = a [18]
                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "a"),5,4,10,9,8,7,12,14,16,17;
-              (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-              (n:num)
-              (A:num->num->int)
-              (V:num->num->int)
-              3
-              0 =
-              (a:int)
-              ==> (?(a:int) (b:int) (c:int).
-                       (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                       (n:num)
-                       4
-                       ((iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                        (u:int)
-                        (v:int)
-                        (w:int)
-                        (a:int)
-                        (x:int)
-                        (y:int)
-                        (b:int)
-                        (z:int)
-                        (c:int)
-                       (t:int))
-                       (A:num->num->int) /\
-                       (int_le:int->int->bool)
-                       ((int_pow:int->num->int) (a:int) 2)
-                       ((int_mul:int->int->int) (u:int) (t:int)) /\
-                       (int_le:int->int->bool)
-                       ((int_pow:int->num->int) (b:int) 2)
-                       ((int_mul:int->int->int) (x:int) (t:int)) /\
-                       (int_le:int->int->bool)
-                       ((int_pow:int->num->int) (c:int) 2)
-                       ((int_mul:int->int->int) (z:int) (t:int))) [19]
+              iqgram n A V 3 0 = a
+              ==> (?a b c.
+                       iq_embeds n 4 (iqmat4 u v w a x y b z c t) A /\
+                       int_le (int_pow a 2) (int_mul u t) /\
+                       int_le (int_pow b 2) (int_mul x t) /\
+                       int_le (int_pow c 2) (int_mul z t)) [19]
               proof
-                assume (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                       (n:num)
-                       (A:num->num->int)
-                       (V:num->num->int)
-                       3
-                       0 =
-                       (a:int) [20];
-                (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                (n:num)
-                (A:num->num->int)
-                (V:num->num->int)
-                3
-                1 =
-                (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                (n:num)
-                (A:num->num->int)
-                (V:num->num->int)
-                1
-                3 [21]
+                assume iqgram n A V 3 0 = a [20];
+                iqgram n A V 3 1 = iqgram n A V 1 3 [21]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC IQGRAM_SWAP),5,4,10,9,8,7,12,14,16,20,5;
-                (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                (n:num)
-                (A:num->num->int)
-                (V:num->num->int)
-                3
-                1 =
-                (b:int) [22]
+                iqgram n A V 3 1 = b [22]
                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "b"),5,4,10,9,8,7,12,14,16,20,21;
-                (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                (n:num)
-                (A:num->num->int)
-                (V:num->num->int)
-                3
-                1 =
-                (b:int)
-                ==> (?(a:int) (b:int) (c:int).
-                         (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                         (n:num)
-                         4
-                         ((iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                          (u:int)
-                          (v:int)
-                          (w:int)
-                          (a:int)
-                          (x:int)
-                          (y:int)
-                          (b:int)
-                          (z:int)
-                          (c:int)
-                         (t:int))
-                         (A:num->num->int) /\
-                         (int_le:int->int->bool)
-                         ((int_pow:int->num->int) (a:int) 2)
-                         ((int_mul:int->int->int) (u:int) (t:int)) /\
-                         (int_le:int->int->bool)
-                         ((int_pow:int->num->int) (b:int) 2)
-                         ((int_mul:int->int->int) (x:int) (t:int)) /\
-                         (int_le:int->int->bool)
-                         ((int_pow:int->num->int) (c:int) 2)
-                         ((int_mul:int->int->int) (z:int) (t:int))) [23]
+                iqgram n A V 3 1 = b
+                ==> (?a b c.
+                         iq_embeds n 4 (iqmat4 u v w a x y b z c t) A /\
+                         int_le (int_pow a 2) (int_mul u t) /\
+                         int_le (int_pow b 2) (int_mul x t) /\
+                         int_le (int_pow c 2) (int_mul z t)) [23]
                 proof
-                  assume (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                         (n:num)
-                         (A:num->num->int)
-                         (V:num->num->int)
-                         3
-                         1 =
-                         (b:int) [24];
-                  (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                  (n:num)
-                  (A:num->num->int)
-                  (V:num->num->int)
-                  3
-                  2 =
-                  (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                  (n:num)
-                  (A:num->num->int)
-                  (V:num->num->int)
-                  2
-                  3 [25]
+                  assume iqgram n A V 3 1 = b [24];
+                  iqgram n A V 3 2 = iqgram n A V 2 3 [25]
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC IQGRAM_SWAP),5,4,10,9,8,7,12,14,16,20,24,5;
-                  (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                  (n:num)
-                  (A:num->num->int)
-                  (V:num->num->int)
-                  3
-                  2 =
-                  (c:int) [26]
+                  iqgram n A V 3 2 = c [26]
                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "c"),5,4,10,9,8,7,12,14,16,20,24,25;
-                  (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                  (n:num)
-                  (A:num->num->int)
-                  (V:num->num->int)
-                  3
-                  2 =
-                  (c:int)
-                  ==> (?(a:int) (b:int) (c:int).
-                           (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                           (n:num)
-                           4
-                           ((iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                            (u:int)
-                            (v:int)
-                            (w:int)
-                            (a:int)
-                            (x:int)
-                            (y:int)
-                            (b:int)
-                            (z:int)
-                            (c:int)
-                           (t:int))
-                           (A:num->num->int) /\
-                           (int_le:int->int->bool)
-                           ((int_pow:int->num->int) (a:int) 2)
-                           ((int_mul:int->int->int) (u:int) (t:int)) /\
-                           (int_le:int->int->bool)
-                           ((int_pow:int->num->int) (b:int) 2)
-                           ((int_mul:int->int->int) (x:int) (t:int)) /\
-                           (int_le:int->int->bool)
-                           ((int_pow:int->num->int) (c:int) 2)
-                           ((int_mul:int->int->int) (z:int) (t:int))) [27]
+                  iqgram n A V 3 2 = c
+                  ==> (?a b c.
+                           iq_embeds n 4 (iqmat4 u v w a x y b z c t) A /\
+                           int_le (int_pow a 2) (int_mul u t) /\
+                           int_le (int_pow b 2) (int_mul x t) /\
+                           int_le (int_pow c 2) (int_mul z t)) [27]
                   proof
-                    assume (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                           (n:num)
-                           (A:num->num->int)
-                           (V:num->num->int)
-                           3
-                           2 =
-                           (c:int) [28];
+                    assume iqgram n A V 3 2 = c [28];
                     (0 < 3
-                     ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                         (n:num)
-                         (A:num->num->int)
-                         (V:num->num->int)
-                         0
-                         0 =
-                         (if 0 <= 0 then (u:int) else (u:int)))
-                    ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                        (n:num)
-                        (A:num->num->int)
-                        (V:num->num->int)
-                        0
-                        0 =
-                        (u:int) [29]
+                     ==> iqgram n A V 0 0 = (if 0 <= 0 then u else u))
+                    ==> iqgram n A V 0 0 = u [29]
                       by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC NUM_REDUCE_CONV),5,4,10,9,8,7,12,14,16,20,24,28;
                     (0 < 3 /\ 0 < 3
-                     ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                         (n:num)
-                         (A:num->num->int)
-                         (V:num->num->int)
-                         0
-                         0 =
-                         (iqmat3:int->int->int->int->int->int->num->num->int)
-                         (u:int)
-                         (v:int)
-                         (w:int)
-                         (x:int)
-                         (y:int)
-                         (z:int)
-                         0
-                         0)
-                    ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                        (n:num)
-                        (A:num->num->int)
-                        (V:num->num->int)
-                        0
-                        0 =
-                        (u:int) [30]
+                     ==> iqgram n A V 0 0 = iqmat3 u v w x y z 0 0)
+                    ==> iqgram n A V 0 0 = u [30]
                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [iqmat3; iqsym]),5,4,10,9,8,7,12,14,16,20,24,28,29;
-                    (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                    (n:num)
-                    (A:num->num->int)
-                    (V:num->num->int)
-                    0
-                    0 =
-                    (u:int) [31]
+                    iqgram n A V 0 0 = u [31]
                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
   (SPECL [parse_term "0"; parse_term "0"]
      (ASSUME
         (parse_term
            "!i j. i < 3 /\\ j < 3\n            ==> iqgram n A V i j = iqmat3 u v w x y z i j")))),5,4,10,9,8,7,12,14,16,20,24,28,30;
-                    (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                    (n:num)
-                    (A:num->num->int)
-                    (V:num->num->int)
-                    0
-                    0 =
-                    (u:int)
-                    ==> (?(a:int) (b:int) (c:int).
-                             (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                             (n:num)
-                             4
-                             ((iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                              (u:int)
-                              (v:int)
-                              (w:int)
-                              (a:int)
-                              (x:int)
-                              (y:int)
-                              (b:int)
-                              (z:int)
-                              (c:int)
-                             (t:int))
-                             (A:num->num->int) /\
-                             (int_le:int->int->bool)
-                             ((int_pow:int->num->int) (a:int) 2)
-                             ((int_mul:int->int->int) (u:int) (t:int)) /\
-                             (int_le:int->int->bool)
-                             ((int_pow:int->num->int) (b:int) 2)
-                             ((int_mul:int->int->int) (x:int) (t:int)) /\
-                             (int_le:int->int->bool)
-                             ((int_pow:int->num->int) (c:int) 2)
-                             ((int_mul:int->int->int) (z:int) (t:int))) [32]
+                    iqgram n A V 0 0 = u
+                    ==> (?a b c.
+                             iq_embeds n 4 (iqmat4 u v w a x y b z c t)
+                             A /\
+                             int_le (int_pow a 2) (int_mul u t) /\
+                             int_le (int_pow b 2) (int_mul x t) /\
+                             int_le (int_pow c 2) (int_mul z t)) [32]
                     proof
-                      assume (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                             (n:num)
-                             (A:num->num->int)
-                             (V:num->num->int)
-                             0
-                             0 =
-                             (u:int) [33];
+                      assume iqgram n A V 0 0 = u [33];
                       (0 < 3 /\ 1 < 3
-                       ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                           (n:num)
-                           (A:num->num->int)
-                           (V:num->num->int)
-                           0
-                           1 =
-                           (if 0 <= 1 then if 1 = 0
-                                           then (u:int)
-                                           else (v:int)
-                            else if 1 = 0 then (u:int)
-                            else if 1 = 0 /\ 0 = 1 then (v:int)
-                            else if 1 = 0 /\ 0 = 2 then (w:int)
-                            else if 0 = 1 then (x:int)
-                            else if 0 = 2 then (y:int)
-                            else if 1 = 2 /\ 0 = 2 then (z:int)
-                            else (int_of_num:num->int)0))
-                      ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                          (n:num)
-                          (A:num->num->int)
-                          (V:num->num->int)
-                          0
-                          1 =
-                          (v:int) [34]
+                       ==> iqgram n A V 0 1 =
+                           (if 0 <= 1 then if 1 = 0 then u else v
+                            else if 1 = 0 then u
+                            else if 1 = 0 /\ 0 = 1 then v
+                            else if 1 = 0 /\ 0 = 2 then w
+                            else if 0 = 1 then x
+                            else if 0 = 2 then y
+                            else if 1 = 2 /\ 0 = 2 then z
+                            else (int_of_num 0)))
+                      ==> iqgram n A V 0 1 = v [34]
                         by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC NUM_REDUCE_CONV),5,4,10,9,8,7,12,14,16,20,24,28,33;
                       (0 < 3 /\ 1 < 3
-                       ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                           (n:num)
-                           (A:num->num->int)
-                           (V:num->num->int)
-                           0
-                           1 =
-                           (iqmat3:int->int->int->int->int->int->num->num->int)
-                           (u:int)
-                           (v:int)
-                           (w:int)
-                           (x:int)
-                           (y:int)
-                           (z:int)
-                           0
-                           1)
-                      ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                          (n:num)
-                          (A:num->num->int)
-                          (V:num->num->int)
-                          0
-                          1 =
-                          (v:int) [35]
+                       ==> iqgram n A V 0 1 = iqmat3 u v w x y z 0 1)
+                      ==> iqgram n A V 0 1 = v [35]
                         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [iqmat3; iqsym]),5,4,10,9,8,7,12,14,16,20,24,28,33,34;
-                      (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                      (n:num)
-                      (A:num->num->int)
-                      (V:num->num->int)
-                      0
-                      1 =
-                      (v:int) [36]
+                      iqgram n A V 0 1 = v [36]
                         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
   (SPECL [parse_term "0"; parse_term "1"]
      (ASSUME
         (parse_term
            "!i j. i < 3 /\\ j < 3\n            ==> iqgram n A V i j = iqmat3 u v w x y z i j")))),5,4,10,9,8,7,12,14,16,20,24,28,33,35;
-                      (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                      (n:num)
-                      (A:num->num->int)
-                      (V:num->num->int)
-                      0
-                      1 =
-                      (v:int)
-                      ==> (?(a:int) (b:int) (c:int).
-                               (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                               (n:num)
-                               4
-                               ((iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                                (u:int)
-                                (v:int)
-                                (w:int)
-                                (a:int)
-                                (x:int)
-                                (y:int)
-                                (b:int)
-                                (z:int)
-                                (c:int)
-                               (t:int))
-                               (A:num->num->int) /\
-                               (int_le:int->int->bool)
-                               ((int_pow:int->num->int) (a:int) 2)
-                               ((int_mul:int->int->int) (u:int)
-                               (t:int)) /\
-                               (int_le:int->int->bool)
-                               ((int_pow:int->num->int) (b:int) 2)
-                               ((int_mul:int->int->int) (x:int)
-                               (t:int)) /\
-                               (int_le:int->int->bool)
-                               ((int_pow:int->num->int) (c:int) 2)
-                               ((int_mul:int->int->int) (z:int)
-                               (t:int))) [37]
+                      iqgram n A V 0 1 = v
+                      ==> (?a b c.
+                               iq_embeds n 4
+                               (iqmat4 u v w a x y b z c t)
+                               A /\
+                               int_le (int_pow a 2) (int_mul u t) /\
+                               int_le (int_pow b 2) (int_mul x t) /\
+                               int_le (int_pow c 2) (int_mul z t)) [37]
                       proof
-                        assume (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                               (n:num)
-                               (A:num->num->int)
-                               (V:num->num->int)
-                               0
-                               1 =
-                               (v:int) [38];
+                        assume iqgram n A V 0 1 = v [38];
                         (0 < 3 /\ 2 < 3
-                         ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                             (n:num)
-                             (A:num->num->int)
-                             (V:num->num->int)
-                             0
-                             2 =
+                         ==> iqgram n A V 0 2 =
                              (if 0 <= 2 then if 2 = 0
-                                             then (u:int)
+                                             then u
                                              else if 2 = 1
-                                                  then (v:int)
-                                                  else (w:int)
-                              else if 2 = 0 then (u:int)
-                              else if 2 = 0 /\ 0 = 1 then (v:int)
-                              else if 2 = 0 /\ 0 = 2 then (w:int)
-                              else if 2 = 1 /\ 0 = 1 then (x:int)
-                              else if 2 = 1 /\ 0 = 2 then (y:int)
-                              else if 0 = 2 then (z:int)
-                              else (int_of_num:num->int)0))
-                        ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                            (n:num)
-                            (A:num->num->int)
-                            (V:num->num->int)
-                            0
-                            2 =
-                            (w:int) [39]
+                                                  then v
+                                                  else w
+                              else if 2 = 0 then u
+                              else if 2 = 0 /\ 0 = 1 then v
+                              else if 2 = 0 /\ 0 = 2 then w
+                              else if 2 = 1 /\ 0 = 1 then x
+                              else if 2 = 1 /\ 0 = 2 then y
+                              else if 0 = 2 then z
+                              else (int_of_num 0)))
+                        ==> iqgram n A V 0 2 = w [39]
                           by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC NUM_REDUCE_CONV),5,4,10,9,8,7,12,14,16,20,24,28,33,38;
                         (0 < 3 /\ 2 < 3
-                         ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                             (n:num)
-                             (A:num->num->int)
-                             (V:num->num->int)
-                             0
-                             2 =
-                             (iqmat3:int->int->int->int->int->int->num->num->int)
-                             (u:int)
-                             (v:int)
-                             (w:int)
-                             (x:int)
-                             (y:int)
-                             (z:int)
-                             0
-                             2)
-                        ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                            (n:num)
-                            (A:num->num->int)
-                            (V:num->num->int)
-                            0
-                            2 =
-                            (w:int) [40]
+                         ==> iqgram n A V 0 2 = iqmat3 u v w x y z 0 2)
+                        ==> iqgram n A V 0 2 = w [40]
                           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [iqmat3; iqsym]),5,4,10,9,8,7,12,14,16,20,24,28,33,38,39;
-                        (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                        (n:num)
-                        (A:num->num->int)
-                        (V:num->num->int)
-                        0
-                        2 =
-                        (w:int) [41]
+                        iqgram n A V 0 2 = w [41]
                           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
   (SPECL [parse_term "0"; parse_term "2"]
      (ASSUME
         (parse_term
            "!i j. i < 3 /\\ j < 3\n            ==> iqgram n A V i j = iqmat3 u v w x y z i j")))),5,4,10,9,8,7,12,14,16,20,24,28,33,38,40;
-                        (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                        (n:num)
-                        (A:num->num->int)
-                        (V:num->num->int)
-                        0
-                        2 =
-                        (w:int)
-                        ==> (?(a:int) (b:int) (c:int).
-                                 (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                                 (n:num)
-                                 4
-                                 ((iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                                  (u:int)
-                                  (v:int)
-                                  (w:int)
-                                  (a:int)
-                                  (x:int)
-                                  (y:int)
-                                  (b:int)
-                                  (z:int)
-                                  (c:int)
-                                 (t:int))
-                                 (A:num->num->int) /\
-                                 (int_le:int->int->bool)
-                                 ((int_pow:int->num->int) (a:int) 2)
-                                 ((int_mul:int->int->int) (u:int)
-                                 (t:int)) /\
-                                 (int_le:int->int->bool)
-                                 ((int_pow:int->num->int) (b:int) 2)
-                                 ((int_mul:int->int->int) (x:int)
-                                 (t:int)) /\
-                                 (int_le:int->int->bool)
-                                 ((int_pow:int->num->int) (c:int) 2)
-                                 ((int_mul:int->int->int) (z:int)
-                                 (t:int))) [42]
+                        iqgram n A V 0 2 = w
+                        ==> (?a b c.
+                                 iq_embeds n 4
+                                 (iqmat4 u v w a x y b z c t)
+                                 A /\
+                                 int_le (int_pow a 2) (int_mul u t) /\
+                                 int_le (int_pow b 2) (int_mul x t) /\
+                                 int_le (int_pow c 2) (int_mul z t)) [42]
                         proof
-                          assume (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                 (n:num)
-                                 (A:num->num->int)
-                                 (V:num->num->int)
-                                 0
-                                 2 =
-                                 (w:int) [43];
+                          assume iqgram n A V 0 2 = w [43];
                           (1 < 3 /\ 0 < 3
-                           ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                               (n:num)
-                               (A:num->num->int)
-                               (V:num->num->int)
-                               1
-                               0 =
+                           ==> iqgram n A V 1 0 =
                                (if 1 <= 0
-                                then if 1 = 0 then (u:int)
-                                     else if 1 = 0 /\ 0 = 1 then 
-                                    (v:int)
-                                     else if 1 = 0 /\ 0 = 2 then 
-                                    (w:int)
-                                     else if 0 = 1 then (x:int)
-                                     else if 0 = 2 then (y:int)
-                                     else if 1 = 2 /\ 0 = 2 then 
-                                    (z:int)
-                                     else (int_of_num:num->int)0
-                                else if 1 = 0 then (u:int) else (v:int)))
-                          ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                              (n:num)
-                              (A:num->num->int)
-                              (V:num->num->int)
-                              1
-                              0 =
-                              (v:int) [44]
+                                then if 1 = 0 then u
+                                     else if 1 = 0 /\ 0 = 1 then v
+                                     else if 1 = 0 /\ 0 = 2 then w
+                                     else if 0 = 1 then x
+                                     else if 0 = 2 then y
+                                     else if 1 = 2 /\ 0 = 2 then z
+                                     else (int_of_num 0)
+                                else if 1 = 0 then u else v))
+                          ==> iqgram n A V 1 0 = v [44]
                             by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC NUM_REDUCE_CONV),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43;
                           (1 < 3 /\ 0 < 3
-                           ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                               (n:num)
-                               (A:num->num->int)
-                               (V:num->num->int)
-                               1
-                               0 =
-                               (iqmat3:int->int->int->int->int->int->num->num->int)
-                               (u:int)
-                               (v:int)
-                               (w:int)
-                               (x:int)
-                               (y:int)
-                               (z:int)
-                               1
-                               0)
-                          ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                              (n:num)
-                              (A:num->num->int)
-                              (V:num->num->int)
-                              1
-                              0 =
-                              (v:int) [45]
+                           ==> iqgram n A V 1 0 =
+                               iqmat3 u v w x y z 1 0)
+                          ==> iqgram n A V 1 0 = v [45]
                             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [iqmat3; iqsym]),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,44;
-                          (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                          (n:num)
-                          (A:num->num->int)
-                          (V:num->num->int)
-                          1
-                          0 =
-                          (v:int) [46]
+                          iqgram n A V 1 0 = v [46]
                             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
   (SPECL [parse_term "1"; parse_term "0"]
      (ASSUME
         (parse_term
            "!i j. i < 3 /\\ j < 3\n            ==> iqgram n A V i j = iqmat3 u v w x y z i j")))),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,45;
-                          (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                          (n:num)
-                          (A:num->num->int)
-                          (V:num->num->int)
-                          1
-                          0 =
-                          (v:int)
-                          ==> (?(a:int) (b:int) (c:int).
-                                   (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                                   (n:num)
-                                   4
-                                   ((iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                                    (u:int)
-                                    (v:int)
-                                    (w:int)
-                                    (a:int)
-                                    (x:int)
-                                    (y:int)
-                                    (b:int)
-                                    (z:int)
-                                    (c:int)
-                                   (t:int))
-                                   (A:num->num->int) /\
-                                   (int_le:int->int->bool)
-                                   ((int_pow:int->num->int) (a:int) 2)
-                                   ((int_mul:int->int->int) (u:int)
-                                   (t:int)) /\
-                                   (int_le:int->int->bool)
-                                   ((int_pow:int->num->int) (b:int) 2)
-                                   ((int_mul:int->int->int) (x:int)
-                                   (t:int)) /\
-                                   (int_le:int->int->bool)
-                                   ((int_pow:int->num->int) (c:int) 2)
-                                   ((int_mul:int->int->int) (z:int)
-                                   (t:int))) [47]
+                          iqgram n A V 1 0 = v
+                          ==> (?a b c.
+                                   iq_embeds n 4
+                                   (iqmat4 u v w a x y b z c t)
+                                   A /\
+                                   int_le (int_pow a 2) (int_mul u t) /\
+                                   int_le (int_pow b 2) (int_mul x t) /\
+                                   int_le (int_pow c 2) (int_mul z t)) [47]
                           proof
-                            assume (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                   (n:num)
-                                   (A:num->num->int)
-                                   (V:num->num->int)
-                                   1
-                                   0 =
-                                   (v:int) [48];
+                            assume iqgram n A V 1 0 = v [48];
                             (1 < 3
-                             ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                 (n:num)
-                                 (A:num->num->int)
-                                 (V:num->num->int)
-                                 1
-                                 1 =
+                             ==> iqgram n A V 1 1 =
                                  (if 1 <= 1
                                   then if 1 = 0
-                                       then (u:int)
+                                       then u
                                        else if 1 = 0
-                                            then (v:int)
+                                            then v
                                             else if 1 = 0 /\ 1 = 2
-                                                 then (w:int)
-                                                 else (x:int)
+                                                 then w
+                                                 else x
                                   else if 1 = 0
-                                       then (u:int)
+                                       then u
                                        else if 1 = 0
-                                            then (v:int)
+                                            then v
                                             else if 1 = 0 /\ 1 = 2
-                                                 then (w:int)
-                                                 else (x:int)))
-                            ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                (n:num)
-                                (A:num->num->int)
-                                (V:num->num->int)
-                                1
-                                1 =
-                                (x:int) [49]
+                                                 then w
+                                                 else x))
+                            ==> iqgram n A V 1 1 = x [49]
                               by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC NUM_REDUCE_CONV),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48;
                             (1 < 3 /\ 1 < 3
-                             ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                 (n:num)
-                                 (A:num->num->int)
-                                 (V:num->num->int)
-                                 1
-                                 1 =
-                                 (iqmat3:int->int->int->int->int->int->num->num->int)
-                                 (u:int)
-                                 (v:int)
-                                 (w:int)
-                                 (x:int)
-                                 (y:int)
-                                 (z:int)
-                                 1
-                                 1)
-                            ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                (n:num)
-                                (A:num->num->int)
-                                (V:num->num->int)
-                                1
-                                1 =
-                                (x:int) [50]
+                             ==> iqgram n A V 1 1 =
+                                 iqmat3 u v w x y z 1 1)
+                            ==> iqgram n A V 1 1 = x [50]
                               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [iqmat3; iqsym]),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,49;
-                            (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                            (n:num)
-                            (A:num->num->int)
-                            (V:num->num->int)
-                            1
-                            1 =
-                            (x:int) [51]
+                            iqgram n A V 1 1 = x [51]
                               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
   (SPECL [parse_term "1"; parse_term "1"]
      (ASSUME
         (parse_term
            "!i j. i < 3 /\\ j < 3\n            ==> iqgram n A V i j = iqmat3 u v w x y z i j")))),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,50;
-                            (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                            (n:num)
-                            (A:num->num->int)
-                            (V:num->num->int)
-                            1
-                            1 =
-                            (x:int)
-                            ==> (?(a:int) (b:int) (c:int).
-                                     (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                                     (n:num)
-                                     4
-                                     ((iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                                      (u:int)
-                                      (v:int)
-                                      (w:int)
-                                      (a:int)
-                                      (x:int)
-                                      (y:int)
-                                      (b:int)
-                                      (z:int)
-                                      (c:int)
-                                     (t:int))
-                                     (A:num->num->int) /\
-                                     (int_le:int->int->bool)
-                                     ((int_pow:int->num->int) (a:int)
-                                     2)
-                                     ((int_mul:int->int->int) (u:int)
-                                     (t:int)) /\
-                                     (int_le:int->int->bool)
-                                     ((int_pow:int->num->int) (b:int)
-                                     2)
-                                     ((int_mul:int->int->int) (x:int)
-                                     (t:int)) /\
-                                     (int_le:int->int->bool)
-                                     ((int_pow:int->num->int) (c:int)
-                                     2)
-                                     ((int_mul:int->int->int) (z:int)
-                                     (t:int))) [52]
+                            iqgram n A V 1 1 = x
+                            ==> (?a b c.
+                                     iq_embeds n 4
+                                     (iqmat4 u v w a x y b z c t)
+                                     A /\
+                                     int_le (int_pow a 2) (int_mul u t) /\
+                                     int_le (int_pow b 2) (int_mul x t) /\
+                                     int_le (int_pow c 2) (int_mul z t)) [52]
                             proof
-                              assume (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                     (n:num)
-                                     (A:num->num->int)
-                                     (V:num->num->int)
-                                     1
-                                     1 =
-                                     (x:int) [53];
+                              assume iqgram n A V 1 1 = x [53];
                               (1 < 3 /\ 2 < 3
-                               ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                   (n:num)
-                                   (A:num->num->int)
-                                   (V:num->num->int)
-                                   1
-                                   2 =
+                               ==> iqgram n A V 1 2 =
                                    (if 1 <= 2 then if 1 = 0 /\ 2 = 0
-                                                   then (u:int)
+                                                   then u
                                                    else if 1 = 0 /\
                                                            2 = 1
-                                                        then (v:int)
+                                                        then v
                                                         else if 
                                                             1 = 0
-                                                             then 
-                                                            (w:int)
+                                                             then w
                                                              else 
                                                             if 
                                                            2 = 1
-                                                            then 
-                                                           (x:int)
-                                                            else 
-                                                           (y:int)
-                                    else if 2 = 0 /\ 1 = 0 then 
-                                   (u:int)
-                                    else if 2 = 0 then (v:int)
-                                    else if 2 = 0 /\ 1 = 2 then 
-                                   (w:int)
-                                    else if 2 = 1 then (x:int)
-                                    else if 2 = 1 /\ 1 = 2 then 
-                                   (y:int)
-                                    else if 1 = 2 then (z:int)
-                                    else (int_of_num:num->int)0))
-                              ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                  (n:num)
-                                  (A:num->num->int)
-                                  (V:num->num->int)
-                                  1
-                                  2 =
-                                  (y:int) [54]
+                                                            then x
+                                                            else y
+                                    else if 2 = 0 /\ 1 = 0 then u
+                                    else if 2 = 0 then v
+                                    else if 2 = 0 /\ 1 = 2 then w
+                                    else if 2 = 1 then x
+                                    else if 2 = 1 /\ 1 = 2 then y
+                                    else if 1 = 2 then z
+                                    else (int_of_num 0)))
+                              ==> iqgram n A V 1 2 = y [54]
                                 by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC NUM_REDUCE_CONV),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53;
                               (1 < 3 /\ 2 < 3
-                               ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                   (n:num)
-                                   (A:num->num->int)
-                                   (V:num->num->int)
-                                   1
-                                   2 =
-                                   (iqmat3:int->int->int->int->int->int->num->num->int)
-                                   (u:int)
-                                   (v:int)
-                                   (w:int)
-                                   (x:int)
-                                   (y:int)
-                                   (z:int)
-                                   1
-                                   2)
-                              ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                  (n:num)
-                                  (A:num->num->int)
-                                  (V:num->num->int)
-                                  1
-                                  2 =
-                                  (y:int) [55]
+                               ==> iqgram n A V 1 2 =
+                                   iqmat3 u v w x y z 1 2)
+                              ==> iqgram n A V 1 2 = y [55]
                                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [iqmat3; iqsym]),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,54;
-                              (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                              (n:num)
-                              (A:num->num->int)
-                              (V:num->num->int)
-                              1
-                              2 =
-                              (y:int) [56]
+                              iqgram n A V 1 2 = y [56]
                                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
   (SPECL [parse_term "1"; parse_term "2"]
      (ASSUME
         (parse_term
            "!i j. i < 3 /\\ j < 3\n            ==> iqgram n A V i j = iqmat3 u v w x y z i j")))),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,55;
-                              (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                              (n:num)
-                              (A:num->num->int)
-                              (V:num->num->int)
-                              1
-                              2 =
-                              (y:int)
-                              ==> (?(a:int) (b:int) (c:int).
-                                       (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                                       (n:num)
-                                       4
-                                       ((iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                                        (u:int)
-                                        (v:int)
-                                        (w:int)
-                                        (a:int)
-                                        (x:int)
-                                        (y:int)
-                                        (b:int)
-                                        (z:int)
-                                        (c:int)
-                                       (t:int))
-                                       (A:num->num->int) /\
-                                       (int_le:int->int->bool)
-                                       ((int_pow:int->num->int) (a:int)
-                                       2)
-                                       ((int_mul:int->int->int) (u:int)
-                                       (t:int)) /\
-                                       (int_le:int->int->bool)
-                                       ((int_pow:int->num->int) (b:int)
-                                       2)
-                                       ((int_mul:int->int->int) (x:int)
-                                       (t:int)) /\
-                                       (int_le:int->int->bool)
-                                       ((int_pow:int->num->int) (c:int)
-                                       2)
-                                       ((int_mul:int->int->int) (z:int)
-                                       (t:int))) [57]
+                              iqgram n A V 1 2 = y
+                              ==> (?a b c.
+                                       iq_embeds n 4
+                                       (iqmat4 u v w a x y b z c t)
+                                       A /\
+                                       int_le (int_pow a 2)
+                                       (int_mul u t) /\
+                                       int_le (int_pow b 2)
+                                       (int_mul x t) /\
+                                       int_le (int_pow c 2)
+                                       (int_mul z t)) [57]
                               proof
-                                assume (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                       (n:num)
-                                       (A:num->num->int)
-                                       (V:num->num->int)
-                                       1
-                                       2 =
-                                       (y:int) [58];
+                                assume iqgram n A V 1 2 = y [58];
                                 (2 < 3 /\ 0 < 3
-                                 ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                     (n:num)
-                                     (A:num->num->int)
-                                     (V:num->num->int)
-                                     2
-                                     0 =
+                                 ==> iqgram n A V 2 0 =
                                      (if 2 <= 0
-                                      then if 2 = 0 then (u:int)
-                                           else if 2 = 0 /\ 0 = 1 then 
-                                          (v:int)
-                                           else if 2 = 0 /\ 0 = 2 then 
-                                          (w:int)
-                                           else if 2 = 1 /\ 0 = 1 then 
-                                          (x:int)
-                                           else if 2 = 1 /\ 0 = 2 then 
-                                          (y:int)
-                                           else if 0 = 2 then (z:int)
-                                           else (int_of_num:num->int)0
+                                      then if 2 = 0 then u
+                                           else if 2 = 0 /\ 0 = 1 then v
+                                           else if 2 = 0 /\ 0 = 2 then w
+                                           else if 2 = 1 /\ 0 = 1 then x
+                                           else if 2 = 1 /\ 0 = 2 then y
+                                           else if 0 = 2 then z
+                                           else (int_of_num 0)
                                       else if 2 = 0
-                                           then (u:int)
-                                           else if 2 = 1
-                                                then (v:int)
-                                                else (w:int)))
-                                ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                    (n:num)
-                                    (A:num->num->int)
-                                    (V:num->num->int)
-                                    2
-                                    0 =
-                                    (w:int) [59]
+                                           then u
+                                           else if 2 = 1 then v else w))
+                                ==> iqgram n A V 2 0 = w [59]
                                   by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC NUM_REDUCE_CONV),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58;
                                 (2 < 3 /\ 0 < 3
-                                 ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                     (n:num)
-                                     (A:num->num->int)
-                                     (V:num->num->int)
-                                     2
-                                     0 =
-                                     (iqmat3:int->int->int->int->int->int->num->num->int)
-                                     (u:int)
-                                     (v:int)
-                                     (w:int)
-                                     (x:int)
-                                     (y:int)
-                                     (z:int)
-                                     2
-                                     0)
-                                ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                    (n:num)
-                                    (A:num->num->int)
-                                    (V:num->num->int)
-                                    2
-                                    0 =
-                                    (w:int) [60]
+                                 ==> iqgram n A V 2 0 =
+                                     iqmat3 u v w x y z 2 0)
+                                ==> iqgram n A V 2 0 = w [60]
                                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [iqmat3; iqsym]),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,59;
-                                (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                (n:num)
-                                (A:num->num->int)
-                                (V:num->num->int)
-                                2
-                                0 =
-                                (w:int) [61]
+                                iqgram n A V 2 0 = w [61]
                                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
   (SPECL [parse_term "2"; parse_term "0"]
      (ASSUME
         (parse_term
            "!i j. i < 3 /\\ j < 3\n            ==> iqgram n A V i j = iqmat3 u v w x y z i j")))),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,60;
-                                (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                (n:num)
-                                (A:num->num->int)
-                                (V:num->num->int)
-                                2
-                                0 =
-                                (w:int)
-                                ==> (?(a:int) (b:int) (c:int).
-                                         (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                                         (n:num)
-                                         4
-                                         ((iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                                          (u:int)
-                                          (v:int)
-                                          (w:int)
-                                          (a:int)
-                                          (x:int)
-                                          (y:int)
-                                          (b:int)
-                                          (z:int)
-                                          (c:int)
-                                         (t:int))
-                                         (A:num->num->int) /\
-                                         (int_le:int->int->bool)
-                                         ((int_pow:int->num->int)
-                                          (a:int)
-                                         2)
-                                         ((int_mul:int->int->int)
-                                          (u:int)
-                                         (t:int)) /\
-                                         (int_le:int->int->bool)
-                                         ((int_pow:int->num->int)
-                                          (b:int)
-                                         2)
-                                         ((int_mul:int->int->int)
-                                          (x:int)
-                                         (t:int)) /\
-                                         (int_le:int->int->bool)
-                                         ((int_pow:int->num->int)
-                                          (c:int)
-                                         2)
-                                         ((int_mul:int->int->int)
-                                          (z:int)
-                                         (t:int))) [62]
+                                iqgram n A V 2 0 = w
+                                ==> (?a b c.
+                                         iq_embeds n 4
+                                         (iqmat4 u v w a x y b z c t)
+                                         A /\
+                                         int_le (int_pow a 2)
+                                         (int_mul u t) /\
+                                         int_le (int_pow b 2)
+                                         (int_mul x t) /\
+                                         int_le (int_pow c 2)
+                                         (int_mul z t)) [62]
                                 proof
-                                  assume (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                         (n:num)
-                                         (A:num->num->int)
-                                         (V:num->num->int)
-                                         2
-                                         0 =
-                                         (w:int) [63];
+                                  assume iqgram n A V 2 0 = w [63];
                                   (2 < 3 /\ 1 < 3
-                                   ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                       (n:num)
-                                       (A:num->num->int)
-                                       (V:num->num->int)
-                                       2
-                                       1 =
+                                   ==> iqgram n A V 2 1 =
                                        (if 2 <= 1 then if 2 = 0 /\
-                                                          1 = 0 then 
-                                                      (u:int)
+                                                          1 = 0 then u
                                                        else if 
-                                                      2 = 0 then 
-                                                      (v:int)
+                                                      2 = 0 then v
                                                        else if 
                                                       2 = 0 /\
-                                                      1 = 2 then 
-                                                      (w:int)
+                                                      1 = 2 then w
                                                        else if 
-                                                      2 = 1 then 
-                                                      (x:int)
+                                                      2 = 1 then x
                                                        else if 
                                                       2 = 1 /\
-                                                      1 = 2 then 
-                                                      (y:int)
+                                                      1 = 2 then y
                                                        else if 
-                                                      1 = 2 then 
-                                                      (z:int)
-                                                       else (int_of_num:num->int)0
-                                        else if 1 = 0 /\ 2 = 0 then 
-                                       (u:int)
-                                        else if 1 = 0 /\ 2 = 1 then 
-                                       (v:int)
-                                        else if 1 = 0 then (w:int)
-                                        else if 2 = 1 then (x:int)
-                                        else (y:int)))
-                                  ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                      (n:num)
-                                      (A:num->num->int)
-                                      (V:num->num->int)
-                                      2
-                                      1 =
-                                      (y:int) [64]
+                                                      1 = 2 then z
+                                                       else (int_of_num 0)
+                                        else if 1 = 0 /\ 2 = 0 then u
+                                        else if 1 = 0 /\ 2 = 1 then v
+                                        else if 1 = 0 then w
+                                        else if 2 = 1 then x
+                                        else y))
+                                  ==> iqgram n A V 2 1 = y [64]
                                     by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC NUM_REDUCE_CONV),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63;
                                   (2 < 3 /\ 1 < 3
-                                   ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                       (n:num)
-                                       (A:num->num->int)
-                                       (V:num->num->int)
-                                       2
-                                       1 =
-                                       (iqmat3:int->int->int->int->int->int->num->num->int)
-                                       (u:int)
-                                       (v:int)
-                                       (w:int)
-                                       (x:int)
-                                       (y:int)
-                                       (z:int)
-                                       2
-                                       1)
-                                  ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                      (n:num)
-                                      (A:num->num->int)
-                                      (V:num->num->int)
-                                      2
-                                      1 =
-                                      (y:int) [65]
+                                   ==> iqgram n A V 2 1 =
+                                       iqmat3 u v w x y z 2 1)
+                                  ==> iqgram n A V 2 1 = y [65]
                                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [iqmat3; iqsym]),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,64;
-                                  (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                  (n:num)
-                                  (A:num->num->int)
-                                  (V:num->num->int)
-                                  2
-                                  1 =
-                                  (y:int) [66]
+                                  iqgram n A V 2 1 = y [66]
                                     by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
   (SPECL [parse_term "2"; parse_term "1"]
      (ASSUME
         (parse_term
            "!i j. i < 3 /\\ j < 3\n            ==> iqgram n A V i j = iqmat3 u v w x y z i j")))),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,65;
-                                  (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                  (n:num)
-                                  (A:num->num->int)
-                                  (V:num->num->int)
-                                  2
-                                  1 =
-                                  (y:int)
-                                  ==> (?(a:int) (b:int) (c:int).
-                                           (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                                           (n:num)
-                                           4
-                                           ((iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                                            (u:int)
-                                            (v:int)
-                                            (w:int)
-                                            (a:int)
-                                            (x:int)
-                                            (y:int)
-                                            (b:int)
-                                            (z:int)
-                                            (c:int)
-                                           (t:int))
-                                           (A:num->num->int) /\
-                                           (int_le:int->int->bool)
-                                           ((int_pow:int->num->int)
-                                            (a:int)
-                                           2)
-                                           ((int_mul:int->int->int)
-                                            (u:int)
-                                           (t:int)) /\
-                                           (int_le:int->int->bool)
-                                           ((int_pow:int->num->int)
-                                            (b:int)
-                                           2)
-                                           ((int_mul:int->int->int)
-                                            (x:int)
-                                           (t:int)) /\
-                                           (int_le:int->int->bool)
-                                           ((int_pow:int->num->int)
-                                            (c:int)
-                                           2)
-                                           ((int_mul:int->int->int)
-                                            (z:int)
-                                           (t:int))) [67]
+                                  iqgram n A V 2 1 = y
+                                  ==> (?a b c.
+                                           iq_embeds n 4
+                                           (iqmat4 u v w a x y b z c t)
+                                           A /\
+                                           int_le (int_pow a 2)
+                                           (int_mul u t) /\
+                                           int_le (int_pow b 2)
+                                           (int_mul x t) /\
+                                           int_le (int_pow c 2)
+                                           (int_mul z t)) [67]
                                   proof
-                                    assume (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                           (n:num)
-                                           (A:num->num->int)
-                                           (V:num->num->int)
-                                           2
-                                           1 =
-                                           (y:int) [68];
+                                    assume iqgram n A V 2 1 = y [68];
                                     (2 < 3
-                                     ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                         (n:num)
-                                         (A:num->num->int)
-                                         (V:num->num->int)
-                                         2
-                                         2 =
-                                         (if 2 <= 2 then if 2 = 0 then 
-                                                        (u:int)
+                                     ==> iqgram n A V 2 2 =
+                                         (if 2 <= 2 then if 2 = 0 then u
                                                          else if 
                                                         2 = 0 /\
-                                                        2 = 1 then 
-                                                        (v:int)
+                                                        2 = 1 then v
                                                          else if 
-                                                        2 = 0 then 
-                                                        (w:int)
+                                                        2 = 0 then w
                                                          else if 
-                                                        2 = 1 then 
-                                                        (x:int)
+                                                        2 = 1 then x
                                                          else if 
-                                                        2 = 1 then 
-                                                        (y:int)
-                                                         else (z:int)
-                                          else if 2 = 0 then (u:int)
-                                          else if 2 = 0 /\ 2 = 1 then 
-                                         (v:int)
-                                          else if 2 = 0 then (w:int)
-                                          else if 2 = 1 then (x:int)
-                                          else if 2 = 1 then (y:int)
-                                          else (z:int)))
-                                    ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                        (n:num)
-                                        (A:num->num->int)
-                                        (V:num->num->int)
-                                        2
-                                        2 =
-                                        (z:int) [69]
+                                                        2 = 1 then y
+                                                         else z
+                                          else if 2 = 0 then u
+                                          else if 2 = 0 /\ 2 = 1 then v
+                                          else if 2 = 0 then w
+                                          else if 2 = 1 then x
+                                          else if 2 = 1 then y
+                                          else z))
+                                    ==> iqgram n A V 2 2 = z [69]
                                       by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC NUM_REDUCE_CONV),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68;
                                     (2 < 3 /\ 2 < 3
-                                     ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                         (n:num)
-                                         (A:num->num->int)
-                                         (V:num->num->int)
-                                         2
-                                         2 =
-                                         (iqmat3:int->int->int->int->int->int->num->num->int)
-                                         (u:int)
-                                         (v:int)
-                                         (w:int)
-                                         (x:int)
-                                         (y:int)
-                                         (z:int)
-                                         2
-                                         2)
-                                    ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                        (n:num)
-                                        (A:num->num->int)
-                                        (V:num->num->int)
-                                        2
-                                        2 =
-                                        (z:int) [70]
+                                     ==> iqgram n A V 2 2 =
+                                         iqmat3 u v w x y z 2 2)
+                                    ==> iqgram n A V 2 2 = z [70]
                                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [iqmat3; iqsym]),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,69;
-                                    (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                    (n:num)
-                                    (A:num->num->int)
-                                    (V:num->num->int)
-                                    2
-                                    2 =
-                                    (z:int) [71]
+                                    iqgram n A V 2 2 = z [71]
                                       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
   (SPECL [parse_term "2"; parse_term "2"]
      (ASSUME
         (parse_term
            "!i j. i < 3 /\\ j < 3\n            ==> iqgram n A V i j = iqmat3 u v w x y z i j")))),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,70;
-                                    (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                    (n:num)
-                                    (A:num->num->int)
-                                    (V:num->num->int)
-                                    2
-                                    2 =
-                                    (z:int)
-                                    ==> (?(a:int) (b:int) (c:int).
-                                             (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                                             (n:num)
-                                             4
-                                             ((iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                                              (u:int)
-                                              (v:int)
-                                              (w:int)
-                                              (a:int)
-                                              (x:int)
-                                              (y:int)
-                                              (b:int)
-                                              (z:int)
-                                              (c:int)
-                                             (t:int))
-                                             (A:num->num->int) /\
-                                             (int_le:int->int->bool)
-                                             ((int_pow:int->num->int)
-                                              (a:int)
-                                             2)
-                                             ((int_mul:int->int->int)
-                                              (u:int)
-                                             (t:int)) /\
-                                             (int_le:int->int->bool)
-                                             ((int_pow:int->num->int)
-                                              (b:int)
-                                             2)
-                                             ((int_mul:int->int->int)
-                                              (x:int)
-                                             (t:int)) /\
-                                             (int_le:int->int->bool)
-                                             ((int_pow:int->num->int)
-                                              (c:int)
-                                             2)
-                                             ((int_mul:int->int->int)
-                                              (z:int)
-                                             (t:int))) [72]
+                                    iqgram n A V 2 2 = z
+                                    ==> (?a b c.
+                                             iq_embeds n 4
+                                             (iqmat4 u v w a x y b z c
+                                             t)
+                                             A /\
+                                             int_le (int_pow a 2)
+                                             (int_mul u t) /\
+                                             int_le (int_pow b 2)
+                                             (int_mul x t) /\
+                                             int_le (int_pow c 2)
+                                             (int_mul z t)) [72]
                                     proof
-                                      assume (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                             (n:num)
-                                             (A:num->num->int)
-                                             (V:num->num->int)
-                                             2
-                                             2 =
-                                             (z:int) [73];
-                                      (int_le:int->int->bool)
-                                      ((int_pow:int->num->int)
-                                       ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                        (n:num)
-                                        (A:num->num->int)
-                                        (V:num->num->int)
-                                        0
-                                       3)
-                                      2)
-                                      ((int_mul:int->int->int) (u:int)
-                                      (t:int))
-                                      ==> (int_le:int->int->bool)
-                                          ((int_pow:int->num->int)
-                                           (a:int)
-                                          2)
-                                          ((int_mul:int->int->int)
-                                           (u:int)
-                                          (t:int)) [74]
+                                      assume iqgram n A V 2 2 = z [73];
+                                      int_le
+                                      (int_pow (iqgram n A V 0 3) 2)
+                                      (int_mul u t)
+                                      ==> int_le (int_pow a 2)
+                                          (int_mul u t) [74]
                                         by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73;
                                       (0 < 3
-                                       ==> (int_le:int->int->bool)
-                                           ((int_pow:int->num->int)
-                                            ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                             (n:num)
-                                             (A:num->num->int)
-                                             (V:num->num->int)
-                                             0
-                                            3)
+                                       ==> int_le
+                                           (int_pow (iqgram n A V 0 3)
                                            2)
-                                           ((int_mul:int->int->int)
-                                            (if 0 <= 0
-                                             then (u:int)
-                                             else (u:int))
-                                           (t:int)))
-                                      ==> (int_le:int->int->bool)
-                                          ((int_pow:int->num->int)
-                                           (a:int)
-                                          2)
-                                          ((int_mul:int->int->int)
-                                           (u:int)
-                                          (t:int)) [75]
+                                           (int_mul
+                                            (if 0 <= 0 then u else u)
+                                           t))
+                                      ==> int_le (int_pow a 2)
+                                          (int_mul u t) [75]
                                         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (CONV_TAC NUM_REDUCE_CONV),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,74;
                                       (0 < 3
-                                       ==> (int_le:int->int->bool)
-                                           ((int_pow:int->num->int)
-                                            ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                             (n:num)
-                                             (A:num->num->int)
-                                             (V:num->num->int)
-                                             0
-                                            3)
+                                       ==> int_le
+                                           (int_pow (iqgram n A V 0 3)
                                            2)
-                                           ((int_mul:int->int->int)
-                                            ((iqmat3:int->int->int->int->int->int->num->num->int)
-                                             (u:int)
-                                             (v:int)
-                                             (w:int)
-                                             (x:int)
-                                             (y:int)
-                                             (z:int)
-                                             0
-                                            0)
-                                           (t:int)))
-                                      ==> (int_le:int->int->bool)
-                                          ((int_pow:int->num->int)
-                                           (a:int)
-                                          2)
-                                          ((int_mul:int->int->int)
-                                           (u:int)
-                                          (t:int)) [76]
+                                           (int_mul
+                                            (iqmat3 u v w x y z 0 0)
+                                           t))
+                                      ==> int_le (int_pow a 2)
+                                          (int_mul u t) [76]
                                         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [iqmat3; iqsym]),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,75;
-                                      (int_le:int->int->bool)
-                                      ((int_pow:int->num->int) (a:int)
-                                      2)
-                                      ((int_mul:int->int->int) (u:int)
-                                      (t:int)) [77]
+                                      int_le (int_pow a 2)
+                                      (int_mul u t) [77]
                                         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
   (SPEC (parse_term "0")
      (ASSUME
         (parse_term
            "!i. i < 3\n          ==> iqgram n A V i 3 pow 2 <=\n              iqmat3 u v w x y z i i * t")))),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,76;
-                                      (int_le:int->int->bool)
-                                      ((int_pow:int->num->int) (a:int)
-                                      2)
-                                      ((int_mul:int->int->int) (u:int)
-                                      (t:int))
-                                      ==> (?(a:int) (b:int) (c:int).
-                                               (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                                               (n:num)
-                                               4
-                                               ((iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                                                (u:int)
-                                                (v:int)
-                                                (w:int)
-                                                (a:int)
-                                                (x:int)
-                                                (y:int)
-                                                (b:int)
-                                                (z:int)
-                                                (c:int)
-                                               (t:int))
-                                               (A:num->num->int) /\
-                                               (int_le:int->int->bool)
-                                               ((int_pow:int->num->int)
-                                                (a:int)
-                                               2)
-                                               ((int_mul:int->int->int)
-                                                (u:int)
-                                               (t:int)) /\
-                                               (int_le:int->int->bool)
-                                               ((int_pow:int->num->int)
-                                                (b:int)
-                                               2)
-                                               ((int_mul:int->int->int)
-                                                (x:int)
-                                               (t:int)) /\
-                                               (int_le:int->int->bool)
-                                               ((int_pow:int->num->int)
-                                                (c:int)
-                                               2)
-                                               ((int_mul:int->int->int)
-                                                (z:int)
-                                               (t:int))) [78]
+                                      int_le (int_pow a 2)
+                                      (int_mul u t)
+                                      ==> (?a b c.
+                                               iq_embeds n 4
+                                               (iqmat4 u v w a x y b z
+                                                c
+                                               t)
+                                               A /\
+                                               int_le (int_pow a 2)
+                                               (int_mul u t) /\
+                                               int_le (int_pow b 2)
+                                               (int_mul x t) /\
+                                               int_le (int_pow c 2)
+                                               (int_mul z t)) [78]
                                       proof
-                                        assume (int_le:int->int->bool)
-                                               ((int_pow:int->num->int)
-                                                (a:int)
-                                               2)
-                                               ((int_mul:int->int->int)
-                                                (u:int)
-                                               (t:int)) [79];
-                                        (int_le:int->int->bool)
-                                        ((int_pow:int->num->int)
-                                         ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                          (n:num)
-                                          (A:num->num->int)
-                                          (V:num->num->int)
-                                          1
-                                         3)
-                                        2)
-                                        ((int_mul:int->int->int)
-                                         (x:int)
-                                        (t:int))
-                                        ==> (int_le:int->int->bool)
-                                            ((int_pow:int->num->int)
-                                             (b:int)
-                                            2)
-                                            ((int_mul:int->int->int)
-                                             (x:int)
-                                            (t:int)) [80]
+                                        assume int_le (int_pow a 2)
+                                               (int_mul u t) [79];
+                                        int_le
+                                        (int_pow (iqgram n A V 1 3) 2)
+                                        (int_mul x t)
+                                        ==> int_le (int_pow b 2)
+                                            (int_mul x t) [80]
                                           by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79;
                                         (1 < 3
-                                         ==> (int_le:int->int->bool)
-                                             ((int_pow:int->num->int)
-                                              ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                               (n:num)
-                                               (A:num->num->int)
-                                               (V:num->num->int)
-                                               1
-                                              3)
+                                         ==> int_le
+                                             (int_pow
+                                              (iqgram n A V 1 3)
                                              2)
-                                             ((int_mul:int->int->int)
+                                             (int_mul
                                               (if 1 <= 1
                                                then if 1 = 0
-                                                    then (u:int)
+                                                    then u
                                                     else if 1 = 0
-                                                         then (v:int)
+                                                         then v
                                                          else if 
                                                              1 = 0 /\
                                                              1 = 2
-                                                              then 
-                                                             (w:int)
-                                                              else 
-                                                             (x:int)
+                                                              then w
+                                                              else x
                                                else if 1 = 0
-                                                    then (u:int)
+                                                    then u
                                                     else if 1 = 0
-                                                         then (v:int)
+                                                         then v
                                                          else if 
                                                              1 = 0 /\
                                                              1 = 2
-                                                              then 
-                                                             (w:int)
-                                                              else 
-                                                             (x:int))
-                                             (t:int)))
-                                        ==> (int_le:int->int->bool)
-                                            ((int_pow:int->num->int)
-                                             (b:int)
-                                            2)
-                                            ((int_mul:int->int->int)
-                                             (x:int)
-                                            (t:int)) [81]
+                                                              then w
+                                                              else x)
+                                             t))
+                                        ==> int_le (int_pow b 2)
+                                            (int_mul x t) [81]
                                           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (CONV_TAC NUM_REDUCE_CONV),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,80;
                                         (1 < 3
-                                         ==> (int_le:int->int->bool)
-                                             ((int_pow:int->num->int)
-                                              ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                               (n:num)
-                                               (A:num->num->int)
-                                               (V:num->num->int)
-                                               1
-                                              3)
+                                         ==> int_le
+                                             (int_pow
+                                              (iqgram n A V 1 3)
                                              2)
-                                             ((int_mul:int->int->int)
-                                              ((iqmat3:int->int->int->int->int->int->num->num->int)
-                                               (u:int)
-                                               (v:int)
-                                               (w:int)
-                                               (x:int)
-                                               (y:int)
-                                               (z:int)
-                                               1
-                                              1)
-                                             (t:int)))
-                                        ==> (int_le:int->int->bool)
-                                            ((int_pow:int->num->int)
-                                             (b:int)
-                                            2)
-                                            ((int_mul:int->int->int)
-                                             (x:int)
-                                            (t:int)) [82]
+                                             (int_mul
+                                              (iqmat3 u v w x y z 1 1)
+                                             t))
+                                        ==> int_le (int_pow b 2)
+                                            (int_mul x t) [82]
                                           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [iqmat3; iqsym]),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,81;
-                                        (int_le:int->int->bool)
-                                        ((int_pow:int->num->int)
-                                         (b:int)
-                                        2)
-                                        ((int_mul:int->int->int)
-                                         (x:int)
-                                        (t:int)) [83]
+                                        int_le (int_pow b 2)
+                                        (int_mul x t) [83]
                                           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
   (SPEC (parse_term "1")
      (ASSUME
         (parse_term
            "!i. i < 3\n          ==> iqgram n A V i 3 pow 2 <=\n              iqmat3 u v w x y z i i * t")))),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,82;
-                                        (int_le:int->int->bool)
-                                        ((int_pow:int->num->int)
-                                         (b:int)
-                                        2)
-                                        ((int_mul:int->int->int)
-                                         (x:int)
-                                        (t:int))
-                                        ==> (?(a:int) (b:int) (c:int).
-                                                 (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                                                 (n:num)
-                                                 4
-                                                 ((iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                                                  (u:int)
-                                                  (v:int)
-                                                  (w:int)
-                                                  (a:int)
-                                                  (x:int)
-                                                  (y:int)
-                                                  (b:int)
-                                                  (z:int)
-                                                  (c:int)
-                                                 (t:int))
-                                                 (A:num->num->int) /\
-                                                 (int_le:int->int->bool)
-                                                 ((int_pow:int->num->int)
-                                                  (a:int)
-                                                 2)
-                                                 ((int_mul:int->int->int)
-                                                  (u:int)
-                                                 (t:int)) /\
-                                                 (int_le:int->int->bool)
-                                                 ((int_pow:int->num->int)
-                                                  (b:int)
-                                                 2)
-                                                 ((int_mul:int->int->int)
-                                                  (x:int)
-                                                 (t:int)) /\
-                                                 (int_le:int->int->bool)
-                                                 ((int_pow:int->num->int)
-                                                  (c:int)
-                                                 2)
-                                                 ((int_mul:int->int->int)
-                                                  (z:int)
-                                                 (t:int))) [84]
+                                        int_le (int_pow b 2)
+                                        (int_mul x t)
+                                        ==> (?a b c.
+                                                 iq_embeds n 4
+                                                 (iqmat4 u v w a x y b
+                                                  z
+                                                  c
+                                                 t)
+                                                 A /\
+                                                 int_le (int_pow a 2)
+                                                 (int_mul u t) /\
+                                                 int_le (int_pow b 2)
+                                                 (int_mul x t) /\
+                                                 int_le (int_pow c 2)
+                                                 (int_mul z t)) [84]
                                         proof
-                                          assume (int_le:int->int->bool)
-                                                 ((int_pow:int->num->int)
-                                                  (b:int)
-                                                 2)
-                                                 ((int_mul:int->int->int)
-                                                  (x:int)
-                                                 (t:int)) [85];
-                                          (int_le:int->int->bool)
-                                          ((int_pow:int->num->int)
-                                           ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                            (n:num)
-                                            (A:num->num->int)
-                                            (V:num->num->int)
-                                            2
-                                           3)
+                                          assume int_le (int_pow b 2)
+                                                 (int_mul x t) [85];
+                                          int_le
+                                          (int_pow (iqgram n A V 2 3)
                                           2)
-                                          ((int_mul:int->int->int)
-                                           (z:int)
-                                          (t:int))
-                                          ==> (int_le:int->int->bool)
-                                              ((int_pow:int->num->int)
-                                               (c:int)
-                                              2)
-                                              ((int_mul:int->int->int)
-                                               (z:int)
-                                              (t:int)) [86]
+                                          (int_mul z t)
+                                          ==> int_le (int_pow c 2)
+                                              (int_mul z t) [86]
                                             by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85;
                                           (2 < 3
-                                           ==> (int_le:int->int->bool)
-                                               ((int_pow:int->num->int)
-                                                ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                                 (n:num)
-                                                 (A:num->num->int)
-                                                 (V:num->num->int)
-                                                 2
-                                                3)
+                                           ==> int_le
+                                               (int_pow
+                                                (iqgram n A V 2 3)
                                                2)
-                                               ((int_mul:int->int->int)
+                                               (int_mul
                                                 (if 2 <= 2 then 
-                                                if 2 = 0 then (u:int)
-                                                else if 2 = 0 /\ 2 = 1 then 
-                                               (v:int)
-                                                else if 2 = 0 then 
-                                               (w:int)
-                                                else if 2 = 1 then 
-                                               (x:int)
-                                                else if 2 = 1 then 
-                                               (y:int)
-                                                else (z:int)
-                                                 else if 2 = 0 then 
-                                                (u:int)
-                                                 else if 2 = 0 /\ 2 = 1 then 
-                                                (v:int)
-                                                 else if 2 = 0 then 
-                                                (w:int)
-                                                 else if 2 = 1 then 
-                                                (x:int)
-                                                 else if 2 = 1 then 
-                                                (y:int)
-                                                 else (z:int))
-                                               (t:int)))
-                                          ==> (int_le:int->int->bool)
-                                              ((int_pow:int->num->int)
-                                               (c:int)
-                                              2)
-                                              ((int_mul:int->int->int)
-                                               (z:int)
-                                              (t:int)) [87]
+                                                if 2 = 0 then u
+                                                else if 2 = 0 /\ 2 = 1 then v
+                                                else if 2 = 0 then w
+                                                else if 2 = 1 then x
+                                                else if 2 = 1 then y
+                                                else z
+                                                 else if 2 = 0 then u
+                                                 else if 2 = 0 /\ 2 = 1 then v
+                                                 else if 2 = 0 then w
+                                                 else if 2 = 1 then x
+                                                 else if 2 = 1 then y
+                                                 else z)
+                                               t))
+                                          ==> int_le (int_pow c 2)
+                                              (int_mul z t) [87]
                                             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (CONV_TAC NUM_REDUCE_CONV),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,86;
                                           (2 < 3
-                                           ==> (int_le:int->int->bool)
-                                               ((int_pow:int->num->int)
-                                                ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                                 (n:num)
-                                                 (A:num->num->int)
-                                                 (V:num->num->int)
-                                                 2
-                                                3)
+                                           ==> int_le
+                                               (int_pow
+                                                (iqgram n A V 2 3)
                                                2)
-                                               ((int_mul:int->int->int)
-                                                ((iqmat3:int->int->int->int->int->int->num->num->int)
-                                                 (u:int)
-                                                 (v:int)
-                                                 (w:int)
-                                                 (x:int)
-                                                 (y:int)
-                                                 (z:int)
-                                                 2
+                                               (int_mul
+                                                (iqmat3 u v w x y z 2
                                                 2)
-                                               (t:int)))
-                                          ==> (int_le:int->int->bool)
-                                              ((int_pow:int->num->int)
-                                               (c:int)
-                                              2)
-                                              ((int_mul:int->int->int)
-                                               (z:int)
-                                              (t:int)) [88]
+                                               t))
+                                          ==> int_le (int_pow c 2)
+                                              (int_mul z t) [88]
                                             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [iqmat3; iqsym]),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,87;
-                                          (int_le:int->int->bool)
-                                          ((int_pow:int->num->int)
-                                           (c:int)
-                                          2)
-                                          ((int_mul:int->int->int)
-                                           (z:int)
-                                          (t:int)) [89]
+                                          int_le (int_pow c 2)
+                                          (int_mul z t) [89]
                                             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
   (SPEC (parse_term "2")
      (ASSUME
         (parse_term
            "!i. i < 3\n          ==> iqgram n A V i 3 pow 2 <=\n              iqmat3 u v w x y z i i * t")))),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,88;
-                                          (int_le:int->int->bool)
-                                          ((int_pow:int->num->int)
-                                           (c:int)
-                                          2)
-                                          ((int_mul:int->int->int)
-                                           (z:int)
-                                          (t:int))
-                                          ==> (?(a:int) (b:int) 
-                                                   (c:int).
-                                                   (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                                                   (n:num)
-                                                   4
-                                                   ((iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                                                    (u:int)
-                                                    (v:int)
-                                                    (w:int)
-                                                    (a:int)
-                                                    (x:int)
-                                                    (y:int)
-                                                    (b:int)
-                                                    (z:int)
-                                                    (c:int)
-                                                   (t:int))
-                                                   (A:num->num->int) /\
-                                                   (int_le:int->int->bool)
-                                                   ((int_pow:int->num->int)
-                                                    (a:int)
-                                                   2)
-                                                   ((int_mul:int->int->int)
-                                                    (u:int)
-                                                   (t:int)) /\
-                                                   (int_le:int->int->bool)
-                                                   ((int_pow:int->num->int)
-                                                    (b:int)
-                                                   2)
-                                                   ((int_mul:int->int->int)
-                                                    (x:int)
-                                                   (t:int)) /\
-                                                   (int_le:int->int->bool)
-                                                   ((int_pow:int->num->int)
-                                                    (c:int)
-                                                   2)
-                                                   ((int_mul:int->int->int)
-                                                    (z:int)
-                                                   (t:int))) [90]
+                                          int_le (int_pow c 2)
+                                          (int_mul z t)
+                                          ==> (?a b c.
+                                                   iq_embeds n 4
+                                                   (iqmat4 u v w a x y
+                                                    b
+                                                    z
+                                                    c
+                                                   t)
+                                                   A /\
+                                                   int_le (int_pow a 2)
+                                                   (int_mul u t) /\
+                                                   int_le (int_pow b 2)
+                                                   (int_mul x t) /\
+                                                   int_le (int_pow c 2)
+                                                   (int_mul z t)) [90]
                                           proof
-                                            assume (int_le:int->int->bool)
-                                                   ((int_pow:int->num->int)
-                                                    (c:int)
-                                                   2)
-                                                   ((int_mul:int->int->int)
-                                                    (z:int)
-                                                   (t:int)) [91];
-                                            (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                                            (n:num)
-                                            (3 + 1)
-                                            ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                             (n:num)
-                                             (A:num->num->int)
-                                            (V:num->num->int))
-                                            (A:num->num->int)
-                                            ==> (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                                                (n:num)
-                                                4
-                                                ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                                 (n:num)
-                                                 (A:num->num->int)
-                                                (V:num->num->int))
-                                                (A:num->num->int) [92]
+                                            assume int_le (int_pow c 2)
+                                                   (int_mul z t) [91];
+                                            iq_embeds n (3 + 1)
+                                            (iqgram n A V)
+                                            A
+                                            ==> iq_embeds n 4
+                                                (iqgram n A V)
+                                                A [92]
                                               by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC NUM_REDUCE_CONV),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91;
-                                            (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                                            (n:num)
-                                            4
-                                            ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                             (n:num)
-                                             (A:num->num->int)
-                                            (V:num->num->int))
-                                            (A:num->num->int) [93]
+                                            iq_embeds n 4
+                                            (iqgram n A V)
+                                            A [93]
                                               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC (ASSUME (parse_term "iq_embeds n (3 + 1) (iqgram n A V) A"))),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91,92;
-                                            !(i:num) (j:num).
-                                                (j:num) < 4
-                                                ==> (i:num) < 4
-                                                ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                                    (n:num)
-                                                    (A:num->num->int)
-                                                    (V:num->num->int)
-                                                    (i:num)
-                                                    (j:num) =
-                                                    (iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                                                    (u:int)
-                                                    (v:int)
-                                                    (w:int)
-                                                    (a:int)
-                                                    (x:int)
-                                                    (y:int)
-                                                    (b:int)
-                                                    (z:int)
-                                                    (c:int)
-                                                    (t:int)
-                                                    (i:num)
-                                                    (j:num) [94]
+                                            !i j.
+                                                j < 4
+                                                ==> i < 4
+                                                ==> iqgram n A V i j =
+                                                    iqmat4 u v w a x y
+                                                    b
+                                                    z
+                                                    c
+                                                    t
+                                                    i
+                                                    j [94]
                                             proof
                                               let i j be num;
-                                              assume (j:num) < 4 [95];
-                                              assume (i:num) < 4 [96];
-                                              (j:num) < 4
+                                              assume j < 4 [95];
+                                              assume i < 4 [96];
+                                              j < 4
                                               ==> 0 < 4
-                                              ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                                  (n:num)
-                                                  (A:num->num->int)
-                                                  (V:num->num->int)
+                                              ==> iqgram n A V 0 j =
+                                                  iqmat4 u v w a x y b
+                                                  z
+                                                  c
+                                                  t
                                                   0
-                                                  (j:num) =
-                                                  (iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                                                  (u:int)
-                                                  (v:int)
-                                                  (w:int)
-                                                  (a:int)
-                                                  (x:int)
-                                                  (y:int)
-                                                  (b:int)
-                                                  (z:int)
-                                                  (c:int)
-                                                  (t:int)
-                                                  0
-                                                  (j:num) [97]
+                                                  j [97]
                                               proof
-                                                assume (j:num) < 4 [98];
+                                                assume j < 4 [98];
                                                 assume 0 < 4 [99];
-                                                (u:int) =
+                                                u =
                                                 (if 0 <= 0
-                                                 then (u:int)
-                                                 else (u:int)) [100]
+                                                 then u
+                                                 else u) [100]
                                                   by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC NUM_REDUCE_CONV),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91,99,99;
-                                                (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                                (n:num)
-                                                (A:num->num->int)
-                                                (V:num->num->int)
-                                                0
-                                                0 =
-                                                (iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                                                (u:int)
-                                                (v:int)
-                                                (w:int)
-                                                (a:int)
-                                                (x:int)
-                                                (y:int)
-                                                (b:int)
-                                                (z:int)
-                                                (c:int)
-                                                (t:int)
+                                                iqgram n A V 0 0 =
+                                                iqmat4 u v w a x y b z
+                                                c
+                                                t
                                                 0
                                                 0 [101]
                                                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [iqmat4; iqmat3; iqsym]),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91,99,99,100;
                                                 1 < 4
-                                                ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                                    (n:num)
-                                                    (A:num->num->int)
-                                                    (V:num->num->int)
-                                                    0
-                                                    1 =
-                                                    (iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                                                    (u:int)
-                                                    (v:int)
-                                                    (w:int)
-                                                    (a:int)
-                                                    (x:int)
-                                                    (y:int)
-                                                    (b:int)
-                                                    (z:int)
-                                                    (c:int)
-                                                    (t:int)
+                                                ==> iqgram n A V 0 1 =
+                                                    iqmat4 u v w a x y
+                                                    b
+                                                    z
+                                                    c
+                                                    t
                                                     0
                                                     1 [102]
                                                 proof
                                                   assume 1 < 4 [103];
-                                                  (v:int) =
+                                                  v =
                                                   (if 0 <= 1 then 
                                                   if 1 = 0
-                                                   then (u:int)
-                                                   else (v:int)
-                                                   else if 1 = 0 then 
-                                                  (u:int)
+                                                   then u
+                                                   else v
+                                                   else if 1 = 0 then u
                                                    else if 1 = 0 /\
-                                                           0 = 1 then 
-                                                  (v:int)
+                                                           0 = 1 then v
                                                    else if 1 = 0 /\
-                                                           0 = 2 then 
-                                                  (w:int)
+                                                           0 = 2 then w
                                                    else if 1 = 0 /\
-                                                           0 = 3 then 
-                                                  (a:int)
-                                                   else if 0 = 1 then 
-                                                  (x:int)
-                                                   else if 0 = 2 then 
-                                                  (y:int)
-                                                   else if 0 = 3 then 
-                                                  (b:int)
+                                                           0 = 3 then a
+                                                   else if 0 = 1 then x
+                                                   else if 0 = 2 then y
+                                                   else if 0 = 3 then b
                                                    else if 1 = 2 /\
-                                                           0 = 2 then 
-                                                  (z:int)
+                                                           0 = 2 then z
                                                    else if 1 = 2 /\
-                                                           0 = 3 then 
-                                                  (c:int)
+                                                           0 = 3 then c
                                                    else if 1 = 3 /\
-                                                           0 = 3 then 
-                                                  (t:int)
-                                                   else (int_of_num:num->int)0) [104]
+                                                           0 = 3 then t
+                                                   else (int_of_num 0)) [104]
                                                     by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC NUM_REDUCE_CONV),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91,99,103;
                                                 qed
                                                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [iqmat4; iqmat3; iqsym]),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91,99,103,104;
                                                 2 < 4
-                                                ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                                    (n:num)
-                                                    (A:num->num->int)
-                                                    (V:num->num->int)
-                                                    0
-                                                    2 =
-                                                    (iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                                                    (u:int)
-                                                    (v:int)
-                                                    (w:int)
-                                                    (a:int)
-                                                    (x:int)
-                                                    (y:int)
-                                                    (b:int)
-                                                    (z:int)
-                                                    (c:int)
-                                                    (t:int)
+                                                ==> iqgram n A V 0 2 =
+                                                    iqmat4 u v w a x y
+                                                    b
+                                                    z
+                                                    c
+                                                    t
                                                     0
                                                     2 [105]
                                                 proof
                                                   assume 2 < 4 [106];
-                                                  (w:int) =
+                                                  w =
                                                   (if 0 <= 2 then 
                                                   if 2 = 0
-                                                   then (u:int)
+                                                   then u
                                                    else if 2 = 1
-                                                       then (v:int)
-                                                       else (w:int)
-                                                   else if 2 = 0 then 
-                                                  (u:int)
+                                                       then v
+                                                       else w
+                                                   else if 2 = 0 then u
                                                    else if 2 = 0 /\
-                                                           0 = 1 then 
-                                                  (v:int)
+                                                           0 = 1 then v
                                                    else if 2 = 0 /\
-                                                           0 = 2 then 
-                                                  (w:int)
+                                                           0 = 2 then w
                                                    else if 2 = 0 /\
-                                                           0 = 3 then 
-                                                  (a:int)
+                                                           0 = 3 then a
                                                    else if 2 = 1 /\
-                                                           0 = 1 then 
-                                                  (x:int)
+                                                           0 = 1 then x
                                                    else if 2 = 1 /\
-                                                           0 = 2 then 
-                                                  (y:int)
+                                                           0 = 2 then y
                                                    else if 2 = 1 /\
-                                                           0 = 3 then 
-                                                  (b:int)
-                                                   else if 0 = 2 then 
-                                                  (z:int)
-                                                   else if 0 = 3 then 
-                                                  (c:int)
+                                                           0 = 3 then b
+                                                   else if 0 = 2 then z
+                                                   else if 0 = 3 then c
                                                    else if 2 = 3 /\
-                                                           0 = 3 then 
-                                                  (t:int)
-                                                   else (int_of_num:num->int)0) [107]
+                                                           0 = 3 then t
+                                                   else (int_of_num 0)) [107]
                                                     by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC NUM_REDUCE_CONV),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91,99,106;
                                                 qed
                                                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [iqmat4; iqmat3; iqsym]),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91,99,106,107;
                                                 3 < 4
-                                                ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                                    (n:num)
-                                                    (A:num->num->int)
-                                                    (V:num->num->int)
-                                                    0
-                                                    3 =
-                                                    (iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                                                    (u:int)
-                                                    (v:int)
-                                                    (w:int)
-                                                    (a:int)
-                                                    (x:int)
-                                                    (y:int)
-                                                    (b:int)
-                                                    (z:int)
-                                                    (c:int)
-                                                    (t:int)
+                                                ==> iqgram n A V 0 3 =
+                                                    iqmat4 u v w a x y
+                                                    b
+                                                    z
+                                                    c
+                                                    t
                                                     0
                                                     3 [108]
                                                 proof
                                                   assume 3 < 4 [109];
-                                                  (a:int) =
+                                                  a =
                                                   (if 0 <= 3 then 
                                                   if 3 = 0
-                                                   then (u:int)
+                                                   then u
                                                    else if 3 = 1
-                                                       then (v:int)
+                                                       then v
                                                        else if 
                                                            3 = 2
-                                                            then 
-                                                           (w:int)
-                                                            else 
-                                                           (a:int)
-                                                   else if 3 = 0 then 
-                                                  (u:int)
+                                                            then w
+                                                            else a
+                                                   else if 3 = 0 then u
                                                    else if 3 = 0 /\
-                                                           0 = 1 then 
-                                                  (v:int)
+                                                           0 = 1 then v
                                                    else if 3 = 0 /\
-                                                           0 = 2 then 
-                                                  (w:int)
+                                                           0 = 2 then w
                                                    else if 3 = 0 /\
-                                                           0 = 3 then 
-                                                  (a:int)
+                                                           0 = 3 then a
                                                    else if 3 = 1 /\
-                                                           0 = 1 then 
-                                                  (x:int)
+                                                           0 = 1 then x
                                                    else if 3 = 1 /\
-                                                           0 = 2 then 
-                                                  (y:int)
+                                                           0 = 2 then y
                                                    else if 3 = 1 /\
-                                                           0 = 3 then 
-                                                  (b:int)
+                                                           0 = 3 then b
                                                    else if 3 = 2 /\
-                                                           0 = 2 then 
-                                                  (z:int)
+                                                           0 = 2 then z
                                                    else if 3 = 2 /\
-                                                           0 = 3 then 
-                                                  (c:int)
-                                                   else if 0 = 3 then 
-                                                  (t:int)
-                                                   else (int_of_num:num->int)0) [110]
+                                                           0 = 3 then c
+                                                   else if 0 = 3 then t
+                                                   else (int_of_num 0)) [110]
                                                     by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC NUM_REDUCE_CONV),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91,99,109;
                                                 qed
                                                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [iqmat4; iqmat3; iqsym]),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91,99,109,110;
-                                                (j:num) = 0 \/
-                                                (j:num) = 1 \/
-                                                (j:num) = 2 \/
-                                                (j:num) = 3
-                                                ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                                    (n:num)
-                                                    (A:num->num->int)
-                                                    (V:num->num->int)
+                                                j = 0 \/
+                                                j = 1 \/
+                                                j = 2 \/
+                                                j = 3
+                                                ==> iqgram n A V 0 j =
+                                                    iqmat4 u v w a x y
+                                                    b
+                                                    z
+                                                    c
+                                                    t
                                                     0
-                                                    (j:num) =
-                                                    (iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                                                    (u:int)
-                                                    (v:int)
-                                                    (w:int)
-                                                    (a:int)
-                                                    (x:int)
-                                                    (y:int)
-                                                    (b:int)
-                                                    (z:int)
-                                                    (c:int)
-                                                    (t:int)
-                                                    0
-                                                    (j:num) [111]
+                                                    j [111]
                                                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 4 (DISCH_THEN (REPEAT_TCL DISJ_CASES_THEN SUBST_ALL_TAC)),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91,99,98,101,102,105,108;
                                               qed
                                                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (thenl_
   (SUBGOAL_THEN (parse_term "j = 0 \\/ j = 1 \\/ j = 2 \\/ j = 3") MP_TAC)
   [then_ (UNDISCH_TAC (parse_term "j < 4")) ARITH_TAC; ALL_TAC]),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91,99,98,111;
-                                              (j:num) < 4
+                                              j < 4
                                               ==> 1 < 4
-                                              ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                                  (n:num)
-                                                  (A:num->num->int)
-                                                  (V:num->num->int)
+                                              ==> iqgram n A V 1 j =
+                                                  iqmat4 u v w a x y b
+                                                  z
+                                                  c
+                                                  t
                                                   1
-                                                  (j:num) =
-                                                  (iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                                                  (u:int)
-                                                  (v:int)
-                                                  (w:int)
-                                                  (a:int)
-                                                  (x:int)
-                                                  (y:int)
-                                                  (b:int)
-                                                  (z:int)
-                                                  (c:int)
-                                                  (t:int)
-                                                  1
-                                                  (j:num) [112]
+                                                  j [112]
                                               proof
-                                                assume (j:num) < 4 [113];
+                                                assume j < 4 [113];
                                                 assume 1 < 4 [114];
                                                 0 < 4
-                                                ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                                    (n:num)
-                                                    (A:num->num->int)
-                                                    (V:num->num->int)
-                                                    1
-                                                    0 =
-                                                    (iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                                                    (u:int)
-                                                    (v:int)
-                                                    (w:int)
-                                                    (a:int)
-                                                    (x:int)
-                                                    (y:int)
-                                                    (b:int)
-                                                    (z:int)
-                                                    (c:int)
-                                                    (t:int)
+                                                ==> iqgram n A V 1 0 =
+                                                    iqmat4 u v w a x y
+                                                    b
+                                                    z
+                                                    c
+                                                    t
                                                     1
                                                     0 [115]
                                                 proof
                                                   assume 0 < 4 [116];
-                                                  (v:int) =
+                                                  v =
                                                   (if 1 <= 0
-                                                   then if 1 = 0 then 
-                                                       (u:int)
+                                                   then if 1 = 0 then u
                                                         else if 
                                                        1 = 0 /\
-                                                       0 = 1 then 
-                                                       (v:int)
+                                                       0 = 1 then v
                                                         else if 
                                                        1 = 0 /\
-                                                       0 = 2 then 
-                                                       (w:int)
+                                                       0 = 2 then w
                                                         else if 
                                                        1 = 0 /\
-                                                       0 = 3 then 
-                                                       (a:int)
+                                                       0 = 3 then a
                                                         else if 
-                                                       0 = 1 then 
-                                                       (x:int)
+                                                       0 = 1 then x
                                                         else if 
-                                                       0 = 2 then 
-                                                       (y:int)
+                                                       0 = 2 then y
                                                         else if 
-                                                       0 = 3 then 
-                                                       (b:int)
+                                                       0 = 3 then b
                                                         else if 
                                                        1 = 2 /\
-                                                       0 = 2 then 
-                                                       (z:int)
+                                                       0 = 2 then z
                                                         else if 
                                                        1 = 2 /\
-                                                       0 = 3 then 
-                                                       (c:int)
+                                                       0 = 3 then c
                                                         else if 
                                                        1 = 3 /\
-                                                       0 = 3 then 
-                                                       (t:int)
-                                                        else (int_of_num:num->int)0
+                                                       0 = 3 then t
+                                                        else (int_of_num 0)
                                                    else if 1 = 0
-                                                        then (u:int)
-                                                        else (v:int)) [117]
+                                                        then u
+                                                        else v) [117]
                                                     by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC NUM_REDUCE_CONV),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91,114,116;
                                                 qed
                                                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [iqmat4; iqmat3; iqsym]),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91,114,116,117;
-                                                (x:int) =
+                                                x =
                                                 (if 1 <= 1 then 
                                                 if 1 = 0
-                                                 then (u:int)
+                                                 then u
                                                  else if 1 = 0
-                                                     then (v:int)
+                                                     then v
                                                      else if 1 = 0 /\
                                                              1 = 2
-                                                          then 
-                                                         (w:int)
+                                                          then w
                                                           else 
                                                          if 1 = 0 /\
                                                             1 = 3
-                                                         then (a:int)
-                                                         else (x:int)
-                                                 else if 1 = 0 then 
-                                                (u:int)
-                                                 else if 1 = 0 then 
-                                                (v:int)
-                                                 else if 1 = 0 /\ 1 = 2 then 
-                                                (w:int)
-                                                 else if 1 = 0 /\ 1 = 3 then 
-                                                (a:int)
-                                                 else (x:int)) [118]
+                                                         then a
+                                                         else x
+                                                 else if 1 = 0 then u
+                                                 else if 1 = 0 then v
+                                                 else if 1 = 0 /\ 1 = 2 then w
+                                                 else if 1 = 0 /\ 1 = 3 then a
+                                                 else x) [118]
                                                   by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC NUM_REDUCE_CONV),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91,114,114;
-                                                (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                                (n:num)
-                                                (A:num->num->int)
-                                                (V:num->num->int)
-                                                1
-                                                1 =
-                                                (iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                                                (u:int)
-                                                (v:int)
-                                                (w:int)
-                                                (a:int)
-                                                (x:int)
-                                                (y:int)
-                                                (b:int)
-                                                (z:int)
-                                                (c:int)
-                                                (t:int)
+                                                iqgram n A V 1 1 =
+                                                iqmat4 u v w a x y b z
+                                                c
+                                                t
                                                 1
                                                 1 [119]
                                                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [iqmat4; iqmat3; iqsym]),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91,114,114,118;
                                                 2 < 4
-                                                ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                                    (n:num)
-                                                    (A:num->num->int)
-                                                    (V:num->num->int)
-                                                    1
-                                                    2 =
-                                                    (iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                                                    (u:int)
-                                                    (v:int)
-                                                    (w:int)
-                                                    (a:int)
-                                                    (x:int)
-                                                    (y:int)
-                                                    (b:int)
-                                                    (z:int)
-                                                    (c:int)
-                                                    (t:int)
+                                                ==> iqgram n A V 1 2 =
+                                                    iqmat4 u v w a x y
+                                                    b
+                                                    z
+                                                    c
+                                                    t
                                                     1
                                                     2 [120]
                                                 proof
                                                   assume 2 < 4 [121];
-                                                  (y:int) =
+                                                  y =
                                                   (if 1 <= 2 then 
-                                                  if 1 = 0 /\ 2 = 0 then 
-                                                  (u:int)
+                                                  if 1 = 0 /\ 2 = 0 then u
                                                    else if 1 = 0 /\
-                                                          2 = 1 then 
-                                                  (v:int)
-                                                   else if 1 = 0 then 
-                                                  (w:int)
+                                                          2 = 1 then v
+                                                   else if 1 = 0 then w
                                                    else if 1 = 0 /\
-                                                          2 = 3 then 
-                                                  (a:int)
-                                                   else if 2 = 1 then 
-                                                  (x:int)
-                                                   else (y:int)
+                                                          2 = 3 then a
+                                                   else if 2 = 1 then x
+                                                   else y
                                                    else if 2 = 0 /\
-                                                           1 = 0 then 
-                                                  (u:int)
-                                                   else if 2 = 0 then 
-                                                  (v:int)
+                                                           1 = 0 then u
+                                                   else if 2 = 0 then v
                                                    else if 2 = 0 /\
-                                                           1 = 2 then 
-                                                  (w:int)
+                                                           1 = 2 then w
                                                    else if 2 = 0 /\
-                                                           1 = 3 then 
-                                                  (a:int)
-                                                   else if 2 = 1 then 
-                                                  (x:int)
+                                                           1 = 3 then a
+                                                   else if 2 = 1 then x
                                                    else if 2 = 1 /\
-                                                           1 = 2 then 
-                                                  (y:int)
+                                                           1 = 2 then y
                                                    else if 2 = 1 /\
-                                                           1 = 3 then 
-                                                  (b:int)
-                                                   else if 1 = 2 then 
-                                                  (z:int)
-                                                   else if 1 = 3 then 
-                                                  (c:int)
+                                                           1 = 3 then b
+                                                   else if 1 = 2 then z
+                                                   else if 1 = 3 then c
                                                    else if 2 = 3 /\
-                                                           1 = 3 then 
-                                                  (t:int)
-                                                   else (int_of_num:num->int)0) [122]
+                                                           1 = 3 then t
+                                                   else (int_of_num 0)) [122]
                                                     by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC NUM_REDUCE_CONV),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91,114,121;
                                                 qed
                                                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [iqmat4; iqmat3; iqsym]),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91,114,121,122;
                                                 3 < 4
-                                                ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                                    (n:num)
-                                                    (A:num->num->int)
-                                                    (V:num->num->int)
-                                                    1
-                                                    3 =
-                                                    (iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                                                    (u:int)
-                                                    (v:int)
-                                                    (w:int)
-                                                    (a:int)
-                                                    (x:int)
-                                                    (y:int)
-                                                    (b:int)
-                                                    (z:int)
-                                                    (c:int)
-                                                    (t:int)
+                                                ==> iqgram n A V 1 3 =
+                                                    iqmat4 u v w a x y
+                                                    b
+                                                    z
+                                                    c
+                                                    t
                                                     1
                                                     3 [123]
                                                 proof
                                                   assume 3 < 4 [124];
-                                                  (b:int) =
+                                                  b =
                                                   (if 1 <= 3 then 
-                                                  if 1 = 0 /\ 3 = 0 then 
-                                                  (u:int)
+                                                  if 1 = 0 /\ 3 = 0 then u
                                                    else if 1 = 0 /\
-                                                          3 = 1 then 
-                                                  (v:int)
+                                                          3 = 1 then v
                                                    else if 1 = 0 /\
-                                                          3 = 2 then 
-                                                  (w:int)
-                                                   else if 1 = 0 then 
-                                                  (a:int)
-                                                   else if 3 = 1 then 
-                                                  (x:int)
-                                                   else if 3 = 2 then 
-                                                  (y:int)
-                                                   else (b:int)
+                                                          3 = 2 then w
+                                                   else if 1 = 0 then a
+                                                   else if 3 = 1 then x
+                                                   else if 3 = 2 then y
+                                                   else b
                                                    else if 3 = 0 /\
-                                                           1 = 0 then 
-                                                  (u:int)
-                                                   else if 3 = 0 then 
-                                                  (v:int)
+                                                           1 = 0 then u
+                                                   else if 3 = 0 then v
                                                    else if 3 = 0 /\
-                                                           1 = 2 then 
-                                                  (w:int)
+                                                           1 = 2 then w
                                                    else if 3 = 0 /\
-                                                           1 = 3 then 
-                                                  (a:int)
-                                                   else if 3 = 1 then 
-                                                  (x:int)
+                                                           1 = 3 then a
+                                                   else if 3 = 1 then x
                                                    else if 3 = 1 /\
-                                                           1 = 2 then 
-                                                  (y:int)
+                                                           1 = 2 then y
                                                    else if 3 = 1 /\
-                                                           1 = 3 then 
-                                                  (b:int)
+                                                           1 = 3 then b
                                                    else if 3 = 2 /\
-                                                           1 = 2 then 
-                                                  (z:int)
+                                                           1 = 2 then z
                                                    else if 3 = 2 /\
-                                                           1 = 3 then 
-                                                  (c:int)
-                                                   else if 1 = 3 then 
-                                                  (t:int)
-                                                   else (int_of_num:num->int)0) [125]
+                                                           1 = 3 then c
+                                                   else if 1 = 3 then t
+                                                   else (int_of_num 0)) [125]
                                                     by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC NUM_REDUCE_CONV),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91,114,124;
                                                 qed
                                                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [iqmat4; iqmat3; iqsym]),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91,114,124,125;
-                                                (j:num) = 0 \/
-                                                (j:num) = 1 \/
-                                                (j:num) = 2 \/
-                                                (j:num) = 3
-                                                ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                                    (n:num)
-                                                    (A:num->num->int)
-                                                    (V:num->num->int)
+                                                j = 0 \/
+                                                j = 1 \/
+                                                j = 2 \/
+                                                j = 3
+                                                ==> iqgram n A V 1 j =
+                                                    iqmat4 u v w a x y
+                                                    b
+                                                    z
+                                                    c
+                                                    t
                                                     1
-                                                    (j:num) =
-                                                    (iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                                                    (u:int)
-                                                    (v:int)
-                                                    (w:int)
-                                                    (a:int)
-                                                    (x:int)
-                                                    (y:int)
-                                                    (b:int)
-                                                    (z:int)
-                                                    (c:int)
-                                                    (t:int)
-                                                    1
-                                                    (j:num) [126]
+                                                    j [126]
                                                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 4 (DISCH_THEN (REPEAT_TCL DISJ_CASES_THEN SUBST_ALL_TAC)),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91,114,113,115,119,120,123;
                                               qed
                                                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (thenl_
   (SUBGOAL_THEN (parse_term "j = 0 \\/ j = 1 \\/ j = 2 \\/ j = 3") MP_TAC)
   [then_ (UNDISCH_TAC (parse_term "j < 4")) ARITH_TAC; ALL_TAC]),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91,114,113,126;
-                                              (j:num) < 4
+                                              j < 4
                                               ==> 2 < 4
-                                              ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                                  (n:num)
-                                                  (A:num->num->int)
-                                                  (V:num->num->int)
+                                              ==> iqgram n A V 2 j =
+                                                  iqmat4 u v w a x y b
+                                                  z
+                                                  c
+                                                  t
                                                   2
-                                                  (j:num) =
-                                                  (iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                                                  (u:int)
-                                                  (v:int)
-                                                  (w:int)
-                                                  (a:int)
-                                                  (x:int)
-                                                  (y:int)
-                                                  (b:int)
-                                                  (z:int)
-                                                  (c:int)
-                                                  (t:int)
-                                                  2
-                                                  (j:num) [127]
+                                                  j [127]
                                               proof
-                                                assume (j:num) < 4 [128];
+                                                assume j < 4 [128];
                                                 assume 2 < 4 [129];
                                                 0 < 4
-                                                ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                                    (n:num)
-                                                    (A:num->num->int)
-                                                    (V:num->num->int)
-                                                    2
-                                                    0 =
-                                                    (iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                                                    (u:int)
-                                                    (v:int)
-                                                    (w:int)
-                                                    (a:int)
-                                                    (x:int)
-                                                    (y:int)
-                                                    (b:int)
-                                                    (z:int)
-                                                    (c:int)
-                                                    (t:int)
+                                                ==> iqgram n A V 2 0 =
+                                                    iqmat4 u v w a x y
+                                                    b
+                                                    z
+                                                    c
+                                                    t
                                                     2
                                                     0 [130]
                                                 proof
                                                   assume 0 < 4 [131];
-                                                  (w:int) =
+                                                  w =
                                                   (if 2 <= 0
-                                                   then if 2 = 0 then 
-                                                       (u:int)
+                                                   then if 2 = 0 then u
                                                         else if 
                                                        2 = 0 /\
-                                                       0 = 1 then 
-                                                       (v:int)
+                                                       0 = 1 then v
                                                         else if 
                                                        2 = 0 /\
-                                                       0 = 2 then 
-                                                       (w:int)
+                                                       0 = 2 then w
                                                         else if 
                                                        2 = 0 /\
-                                                       0 = 3 then 
-                                                       (a:int)
+                                                       0 = 3 then a
                                                         else if 
                                                        2 = 1 /\
-                                                       0 = 1 then 
-                                                       (x:int)
+                                                       0 = 1 then x
                                                         else if 
                                                        2 = 1 /\
-                                                       0 = 2 then 
-                                                       (y:int)
+                                                       0 = 2 then y
                                                         else if 
                                                        2 = 1 /\
-                                                       0 = 3 then 
-                                                       (b:int)
+                                                       0 = 3 then b
                                                         else if 
-                                                       0 = 2 then 
-                                                       (z:int)
+                                                       0 = 2 then z
                                                         else if 
-                                                       0 = 3 then 
-                                                       (c:int)
+                                                       0 = 3 then c
                                                         else if 
                                                        2 = 3 /\
-                                                       0 = 3 then 
-                                                       (t:int)
-                                                        else (int_of_num:num->int)0
+                                                       0 = 3 then t
+                                                        else (int_of_num 0)
                                                    else if 2 = 0
-                                                        then (u:int)
+                                                        then u
                                                         else if 
                                                             2 = 1
-                                                             then 
-                                                            (v:int)
-                                                             else 
-                                                            (w:int)) [132]
+                                                             then v
+                                                             else w) [132]
                                                     by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC NUM_REDUCE_CONV),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91,129,131;
                                                 qed
                                                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [iqmat4; iqmat3; iqsym]),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91,129,131,132;
                                                 1 < 4
-                                                ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                                    (n:num)
-                                                    (A:num->num->int)
-                                                    (V:num->num->int)
-                                                    2
-                                                    1 =
-                                                    (iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                                                    (u:int)
-                                                    (v:int)
-                                                    (w:int)
-                                                    (a:int)
-                                                    (x:int)
-                                                    (y:int)
-                                                    (b:int)
-                                                    (z:int)
-                                                    (c:int)
-                                                    (t:int)
+                                                ==> iqgram n A V 2 1 =
+                                                    iqmat4 u v w a x y
+                                                    b
+                                                    z
+                                                    c
+                                                    t
                                                     2
                                                     1 [133]
                                                 proof
                                                   assume 1 < 4 [134];
-                                                  (y:int) =
+                                                  y =
                                                   (if 2 <= 1 then 
-                                                  if 2 = 0 /\ 1 = 0 then 
-                                                  (u:int)
-                                                   else if 2 = 0 then 
-                                                  (v:int)
+                                                  if 2 = 0 /\ 1 = 0 then u
+                                                   else if 2 = 0 then v
                                                    else if 2 = 0 /\
-                                                          1 = 2 then 
-                                                  (w:int)
+                                                          1 = 2 then w
                                                    else if 2 = 0 /\
-                                                          1 = 3 then 
-                                                  (a:int)
-                                                   else if 2 = 1 then 
-                                                  (x:int)
+                                                          1 = 3 then a
+                                                   else if 2 = 1 then x
                                                    else if 2 = 1 /\
-                                                          1 = 2 then 
-                                                  (y:int)
+                                                          1 = 2 then y
                                                    else if 2 = 1 /\
-                                                          1 = 3 then 
-                                                  (b:int)
-                                                   else if 1 = 2 then 
-                                                  (z:int)
-                                                   else if 1 = 3 then 
-                                                  (c:int)
+                                                          1 = 3 then b
+                                                   else if 1 = 2 then z
+                                                   else if 1 = 3 then c
                                                    else if 2 = 3 /\
-                                                          1 = 3 then 
-                                                  (t:int)
-                                                   else (int_of_num:num->int)0
+                                                          1 = 3 then t
+                                                   else (int_of_num 0)
                                                    else if 1 = 0 /\
-                                                           2 = 0 then 
-                                                  (u:int)
+                                                           2 = 0 then u
                                                    else if 1 = 0 /\
-                                                           2 = 1 then 
-                                                  (v:int)
-                                                   else if 1 = 0 then 
-                                                  (w:int)
+                                                           2 = 1 then v
+                                                   else if 1 = 0 then w
                                                    else if 1 = 0 /\
-                                                           2 = 3 then 
-                                                  (a:int)
-                                                   else if 2 = 1 then 
-                                                  (x:int)
-                                                   else (y:int)) [135]
+                                                           2 = 3 then a
+                                                   else if 2 = 1 then x
+                                                   else y) [135]
                                                     by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC NUM_REDUCE_CONV),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91,129,134;
                                                 qed
                                                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [iqmat4; iqmat3; iqsym]),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91,129,134,135;
-                                                (z:int) =
+                                                z =
                                                 (if 2 <= 2 then 
-                                                if 2 = 0 then (u:int)
-                                                 else if 2 = 0 /\ 2 = 1 then 
-                                                (v:int)
-                                                 else if 2 = 0 then 
-                                                (w:int)
-                                                 else if 2 = 0 /\ 2 = 3 then 
-                                                (a:int)
-                                                 else if 2 = 1 then 
-                                                (x:int)
-                                                 else if 2 = 1 then 
-                                                (y:int)
-                                                 else if 2 = 1 /\ 2 = 3 then 
-                                                (b:int)
-                                                 else (z:int)
-                                                 else if 2 = 0 then 
-                                                (u:int)
-                                                 else if 2 = 0 /\ 2 = 1 then 
-                                                (v:int)
-                                                 else if 2 = 0 then 
-                                                (w:int)
-                                                 else if 2 = 0 /\ 2 = 3 then 
-                                                (a:int)
-                                                 else if 2 = 1 then 
-                                                (x:int)
-                                                 else if 2 = 1 then 
-                                                (y:int)
-                                                 else if 2 = 1 /\ 2 = 3 then 
-                                                (b:int)
-                                                 else (z:int)) [136]
+                                                if 2 = 0 then u
+                                                 else if 2 = 0 /\ 2 = 1 then v
+                                                 else if 2 = 0 then w
+                                                 else if 2 = 0 /\ 2 = 3 then a
+                                                 else if 2 = 1 then x
+                                                 else if 2 = 1 then y
+                                                 else if 2 = 1 /\ 2 = 3 then b
+                                                 else z
+                                                 else if 2 = 0 then u
+                                                 else if 2 = 0 /\ 2 = 1 then v
+                                                 else if 2 = 0 then w
+                                                 else if 2 = 0 /\ 2 = 3 then a
+                                                 else if 2 = 1 then x
+                                                 else if 2 = 1 then y
+                                                 else if 2 = 1 /\ 2 = 3 then b
+                                                 else z) [136]
                                                   by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC NUM_REDUCE_CONV),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91,129,129;
-                                                (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                                (n:num)
-                                                (A:num->num->int)
-                                                (V:num->num->int)
-                                                2
-                                                2 =
-                                                (iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                                                (u:int)
-                                                (v:int)
-                                                (w:int)
-                                                (a:int)
-                                                (x:int)
-                                                (y:int)
-                                                (b:int)
-                                                (z:int)
-                                                (c:int)
-                                                (t:int)
+                                                iqgram n A V 2 2 =
+                                                iqmat4 u v w a x y b z
+                                                c
+                                                t
                                                 2
                                                 2 [137]
                                                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [iqmat4; iqmat3; iqsym]),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91,129,129,136;
                                                 3 < 4
-                                                ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                                    (n:num)
-                                                    (A:num->num->int)
-                                                    (V:num->num->int)
-                                                    2
-                                                    3 =
-                                                    (iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                                                    (u:int)
-                                                    (v:int)
-                                                    (w:int)
-                                                    (a:int)
-                                                    (x:int)
-                                                    (y:int)
-                                                    (b:int)
-                                                    (z:int)
-                                                    (c:int)
-                                                    (t:int)
+                                                ==> iqgram n A V 2 3 =
+                                                    iqmat4 u v w a x y
+                                                    b
+                                                    z
+                                                    c
+                                                    t
                                                     2
                                                     3 [138]
                                                 proof
                                                   assume 3 < 4 [139];
-                                                  (c:int) =
+                                                  c =
                                                   (if 2 <= 3 then 
-                                                  if 2 = 0 /\ 3 = 0 then 
-                                                  (u:int)
+                                                  if 2 = 0 /\ 3 = 0 then u
                                                    else if 2 = 0 /\
-                                                          3 = 1 then 
-                                                  (v:int)
+                                                          3 = 1 then v
                                                    else if 2 = 0 /\
-                                                          3 = 2 then 
-                                                  (w:int)
-                                                   else if 2 = 0 then 
-                                                  (a:int)
+                                                          3 = 2 then w
+                                                   else if 2 = 0 then a
                                                    else if 2 = 1 /\
-                                                          3 = 1 then 
-                                                  (x:int)
+                                                          3 = 1 then x
                                                    else if 2 = 1 /\
-                                                          3 = 2 then 
-                                                  (y:int)
-                                                   else if 2 = 1 then 
-                                                  (b:int)
-                                                   else if 3 = 2 then 
-                                                  (z:int)
-                                                   else (c:int)
+                                                          3 = 2 then y
+                                                   else if 2 = 1 then b
+                                                   else if 3 = 2 then z
+                                                   else c
                                                    else if 3 = 0 /\
-                                                           2 = 0 then 
-                                                  (u:int)
+                                                           2 = 0 then u
                                                    else if 3 = 0 /\
-                                                           2 = 1 then 
-                                                  (v:int)
-                                                   else if 3 = 0 then 
-                                                  (w:int)
+                                                           2 = 1 then v
+                                                   else if 3 = 0 then w
                                                    else if 3 = 0 /\
-                                                           2 = 3 then 
-                                                  (a:int)
+                                                           2 = 3 then a
                                                    else if 3 = 1 /\
-                                                           2 = 1 then 
-                                                  (x:int)
-                                                   else if 3 = 1 then 
-                                                  (y:int)
+                                                           2 = 1 then x
+                                                   else if 3 = 1 then y
                                                    else if 3 = 1 /\
-                                                           2 = 3 then 
-                                                  (b:int)
-                                                   else if 3 = 2 then 
-                                                  (z:int)
+                                                           2 = 3 then b
+                                                   else if 3 = 2 then z
                                                    else if 3 = 2 /\
-                                                           2 = 3 then 
-                                                  (c:int)
-                                                   else if 2 = 3 then 
-                                                  (t:int)
-                                                   else (int_of_num:num->int)0) [140]
+                                                           2 = 3 then c
+                                                   else if 2 = 3 then t
+                                                   else (int_of_num 0)) [140]
                                                     by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC NUM_REDUCE_CONV),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91,129,139;
                                                 qed
                                                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [iqmat4; iqmat3; iqsym]),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91,129,139,140;
-                                                (j:num) = 0 \/
-                                                (j:num) = 1 \/
-                                                (j:num) = 2 \/
-                                                (j:num) = 3
-                                                ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                                    (n:num)
-                                                    (A:num->num->int)
-                                                    (V:num->num->int)
+                                                j = 0 \/
+                                                j = 1 \/
+                                                j = 2 \/
+                                                j = 3
+                                                ==> iqgram n A V 2 j =
+                                                    iqmat4 u v w a x y
+                                                    b
+                                                    z
+                                                    c
+                                                    t
                                                     2
-                                                    (j:num) =
-                                                    (iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                                                    (u:int)
-                                                    (v:int)
-                                                    (w:int)
-                                                    (a:int)
-                                                    (x:int)
-                                                    (y:int)
-                                                    (b:int)
-                                                    (z:int)
-                                                    (c:int)
-                                                    (t:int)
-                                                    2
-                                                    (j:num) [141]
+                                                    j [141]
                                                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 4 (DISCH_THEN (REPEAT_TCL DISJ_CASES_THEN SUBST_ALL_TAC)),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91,129,128,130,133,137,138;
                                               qed
                                                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (thenl_
   (SUBGOAL_THEN (parse_term "j = 0 \\/ j = 1 \\/ j = 2 \\/ j = 3") MP_TAC)
   [then_ (UNDISCH_TAC (parse_term "j < 4")) ARITH_TAC; ALL_TAC]),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91,129,128,141;
-                                              (j:num) < 4
+                                              j < 4
                                               ==> 3 < 4
-                                              ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                                  (n:num)
-                                                  (A:num->num->int)
-                                                  (V:num->num->int)
+                                              ==> iqgram n A V 3 j =
+                                                  iqmat4 u v w a x y b
+                                                  z
+                                                  c
+                                                  t
                                                   3
-                                                  (j:num) =
-                                                  (iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                                                  (u:int)
-                                                  (v:int)
-                                                  (w:int)
-                                                  (a:int)
-                                                  (x:int)
-                                                  (y:int)
-                                                  (b:int)
-                                                  (z:int)
-                                                  (c:int)
-                                                  (t:int)
-                                                  3
-                                                  (j:num) [142]
+                                                  j [142]
                                               proof
-                                                assume (j:num) < 4 [143];
+                                                assume j < 4 [143];
                                                 assume 3 < 4 [144];
                                                 0 < 4
-                                                ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                                    (n:num)
-                                                    (A:num->num->int)
-                                                    (V:num->num->int)
-                                                    3
-                                                    0 =
-                                                    (iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                                                    (u:int)
-                                                    (v:int)
-                                                    (w:int)
-                                                    (a:int)
-                                                    (x:int)
-                                                    (y:int)
-                                                    (b:int)
-                                                    (z:int)
-                                                    (c:int)
-                                                    (t:int)
+                                                ==> iqgram n A V 3 0 =
+                                                    iqmat4 u v w a x y
+                                                    b
+                                                    z
+                                                    c
+                                                    t
                                                     3
                                                     0 [145]
                                                 proof
                                                   assume 0 < 4 [146];
-                                                  (a:int) =
+                                                  a =
                                                   (if 3 <= 0
-                                                   then if 3 = 0 then 
-                                                       (u:int)
+                                                   then if 3 = 0 then u
                                                         else if 
                                                        3 = 0 /\
-                                                       0 = 1 then 
-                                                       (v:int)
+                                                       0 = 1 then v
                                                         else if 
                                                        3 = 0 /\
-                                                       0 = 2 then 
-                                                       (w:int)
+                                                       0 = 2 then w
                                                         else if 
                                                        3 = 0 /\
-                                                       0 = 3 then 
-                                                       (a:int)
+                                                       0 = 3 then a
                                                         else if 
                                                        3 = 1 /\
-                                                       0 = 1 then 
-                                                       (x:int)
+                                                       0 = 1 then x
                                                         else if 
                                                        3 = 1 /\
-                                                       0 = 2 then 
-                                                       (y:int)
+                                                       0 = 2 then y
                                                         else if 
                                                        3 = 1 /\
-                                                       0 = 3 then 
-                                                       (b:int)
+                                                       0 = 3 then b
                                                         else if 
                                                        3 = 2 /\
-                                                       0 = 2 then 
-                                                       (z:int)
+                                                       0 = 2 then z
                                                         else if 
                                                        3 = 2 /\
-                                                       0 = 3 then 
-                                                       (c:int)
+                                                       0 = 3 then c
                                                         else if 
-                                                       0 = 3 then 
-                                                       (t:int)
-                                                        else (int_of_num:num->int)0
+                                                       0 = 3 then t
+                                                        else (int_of_num 0)
                                                    else if 3 = 0
-                                                        then (u:int)
+                                                        then u
                                                         else if 
                                                             3 = 1
-                                                             then 
-                                                            (v:int)
+                                                             then v
                                                              else 
                                                             if 
                                                            3 = 2
-                                                            then 
-                                                           (w:int)
-                                                            else 
-                                                           (a:int)) [147]
+                                                            then w
+                                                            else a) [147]
                                                     by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC NUM_REDUCE_CONV),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91,144,146;
                                                 qed
                                                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [iqmat4; iqmat3; iqsym]),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91,144,146,147;
                                                 1 < 4
-                                                ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                                    (n:num)
-                                                    (A:num->num->int)
-                                                    (V:num->num->int)
-                                                    3
-                                                    1 =
-                                                    (iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                                                    (u:int)
-                                                    (v:int)
-                                                    (w:int)
-                                                    (a:int)
-                                                    (x:int)
-                                                    (y:int)
-                                                    (b:int)
-                                                    (z:int)
-                                                    (c:int)
-                                                    (t:int)
+                                                ==> iqgram n A V 3 1 =
+                                                    iqmat4 u v w a x y
+                                                    b
+                                                    z
+                                                    c
+                                                    t
                                                     3
                                                     1 [148]
                                                 proof
                                                   assume 1 < 4 [149];
-                                                  (b:int) =
+                                                  b =
                                                   (if 3 <= 1 then 
-                                                  if 3 = 0 /\ 1 = 0 then 
-                                                  (u:int)
-                                                   else if 3 = 0 then 
-                                                  (v:int)
+                                                  if 3 = 0 /\ 1 = 0 then u
+                                                   else if 3 = 0 then v
                                                    else if 3 = 0 /\
-                                                          1 = 2 then 
-                                                  (w:int)
+                                                          1 = 2 then w
                                                    else if 3 = 0 /\
-                                                          1 = 3 then 
-                                                  (a:int)
-                                                   else if 3 = 1 then 
-                                                  (x:int)
+                                                          1 = 3 then a
+                                                   else if 3 = 1 then x
                                                    else if 3 = 1 /\
-                                                          1 = 2 then 
-                                                  (y:int)
+                                                          1 = 2 then y
                                                    else if 3 = 1 /\
-                                                          1 = 3 then 
-                                                  (b:int)
+                                                          1 = 3 then b
                                                    else if 3 = 2 /\
-                                                          1 = 2 then 
-                                                  (z:int)
+                                                          1 = 2 then z
                                                    else if 3 = 2 /\
-                                                          1 = 3 then 
-                                                  (c:int)
-                                                   else if 1 = 3 then 
-                                                  (t:int)
-                                                   else (int_of_num:num->int)0
+                                                          1 = 3 then c
+                                                   else if 1 = 3 then t
+                                                   else (int_of_num 0)
                                                    else if 1 = 0 /\
-                                                           3 = 0 then 
-                                                  (u:int)
+                                                           3 = 0 then u
                                                    else if 1 = 0 /\
-                                                           3 = 1 then 
-                                                  (v:int)
+                                                           3 = 1 then v
                                                    else if 1 = 0 /\
-                                                           3 = 2 then 
-                                                  (w:int)
-                                                   else if 1 = 0 then 
-                                                  (a:int)
-                                                   else if 3 = 1 then 
-                                                  (x:int)
-                                                   else if 3 = 2 then 
-                                                  (y:int)
-                                                   else (b:int)) [150]
+                                                           3 = 2 then w
+                                                   else if 1 = 0 then a
+                                                   else if 3 = 1 then x
+                                                   else if 3 = 2 then y
+                                                   else b) [150]
                                                     by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC NUM_REDUCE_CONV),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91,144,149;
                                                 qed
                                                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [iqmat4; iqmat3; iqsym]),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91,144,149,150;
                                                 2 < 4
-                                                ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                                    (n:num)
-                                                    (A:num->num->int)
-                                                    (V:num->num->int)
-                                                    3
-                                                    2 =
-                                                    (iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                                                    (u:int)
-                                                    (v:int)
-                                                    (w:int)
-                                                    (a:int)
-                                                    (x:int)
-                                                    (y:int)
-                                                    (b:int)
-                                                    (z:int)
-                                                    (c:int)
-                                                    (t:int)
+                                                ==> iqgram n A V 3 2 =
+                                                    iqmat4 u v w a x y
+                                                    b
+                                                    z
+                                                    c
+                                                    t
                                                     3
                                                     2 [151]
                                                 proof
                                                   assume 2 < 4 [152];
-                                                  (c:int) =
+                                                  c =
                                                   (if 3 <= 2 then 
-                                                  if 3 = 0 /\ 2 = 0 then 
-                                                  (u:int)
+                                                  if 3 = 0 /\ 2 = 0 then u
                                                    else if 3 = 0 /\
-                                                          2 = 1 then 
-                                                  (v:int)
-                                                   else if 3 = 0 then 
-                                                  (w:int)
+                                                          2 = 1 then v
+                                                   else if 3 = 0 then w
                                                    else if 3 = 0 /\
-                                                          2 = 3 then 
-                                                  (a:int)
+                                                          2 = 3 then a
                                                    else if 3 = 1 /\
-                                                          2 = 1 then 
-                                                  (x:int)
-                                                   else if 3 = 1 then 
-                                                  (y:int)
+                                                          2 = 1 then x
+                                                   else if 3 = 1 then y
                                                    else if 3 = 1 /\
-                                                          2 = 3 then 
-                                                  (b:int)
-                                                   else if 3 = 2 then 
-                                                  (z:int)
+                                                          2 = 3 then b
+                                                   else if 3 = 2 then z
                                                    else if 3 = 2 /\
-                                                          2 = 3 then 
-                                                  (c:int)
-                                                   else if 2 = 3 then 
-                                                  (t:int)
-                                                   else (int_of_num:num->int)0
+                                                          2 = 3 then c
+                                                   else if 2 = 3 then t
+                                                   else (int_of_num 0)
                                                    else if 2 = 0 /\
-                                                           3 = 0 then 
-                                                  (u:int)
+                                                           3 = 0 then u
                                                    else if 2 = 0 /\
-                                                           3 = 1 then 
-                                                  (v:int)
+                                                           3 = 1 then v
                                                    else if 2 = 0 /\
-                                                           3 = 2 then 
-                                                  (w:int)
-                                                   else if 2 = 0 then 
-                                                  (a:int)
+                                                           3 = 2 then w
+                                                   else if 2 = 0 then a
                                                    else if 2 = 1 /\
-                                                           3 = 1 then 
-                                                  (x:int)
+                                                           3 = 1 then x
                                                    else if 2 = 1 /\
-                                                           3 = 2 then 
-                                                  (y:int)
-                                                   else if 2 = 1 then 
-                                                  (b:int)
-                                                   else if 3 = 2 then 
-                                                  (z:int)
-                                                   else (c:int)) [153]
+                                                           3 = 2 then y
+                                                   else if 2 = 1 then b
+                                                   else if 3 = 2 then z
+                                                   else c) [153]
                                                     by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC NUM_REDUCE_CONV),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91,144,152;
                                                 qed
                                                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [iqmat4; iqmat3; iqsym]),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91,144,152,153;
-                                                (t:int) =
+                                                t =
                                                 (if 3 <= 3 then 
-                                                if 3 = 0 then (u:int)
-                                                 else if 3 = 0 /\ 3 = 1 then 
-                                                (v:int)
-                                                 else if 3 = 0 /\ 3 = 2 then 
-                                                (w:int)
-                                                 else if 3 = 0 then 
-                                                (a:int)
-                                                 else if 3 = 1 then 
-                                                (x:int)
-                                                 else if 3 = 1 /\ 3 = 2 then 
-                                                (y:int)
-                                                 else if 3 = 1 then 
-                                                (b:int)
-                                                 else if 3 = 2 then 
-                                                (z:int)
-                                                 else if 3 = 2 then 
-                                                (c:int)
-                                                 else (t:int)
-                                                 else if 3 = 0 then 
-                                                (u:int)
-                                                 else if 3 = 0 /\ 3 = 1 then 
-                                                (v:int)
-                                                 else if 3 = 0 /\ 3 = 2 then 
-                                                (w:int)
-                                                 else if 3 = 0 then 
-                                                (a:int)
-                                                 else if 3 = 1 then 
-                                                (x:int)
-                                                 else if 3 = 1 /\ 3 = 2 then 
-                                                (y:int)
-                                                 else if 3 = 1 then 
-                                                (b:int)
-                                                 else if 3 = 2 then 
-                                                (z:int)
-                                                 else if 3 = 2 then 
-                                                (c:int)
-                                                 else (t:int)) [154]
+                                                if 3 = 0 then u
+                                                 else if 3 = 0 /\ 3 = 1 then v
+                                                 else if 3 = 0 /\ 3 = 2 then w
+                                                 else if 3 = 0 then a
+                                                 else if 3 = 1 then x
+                                                 else if 3 = 1 /\ 3 = 2 then y
+                                                 else if 3 = 1 then b
+                                                 else if 3 = 2 then z
+                                                 else if 3 = 2 then c
+                                                 else t
+                                                 else if 3 = 0 then u
+                                                 else if 3 = 0 /\ 3 = 1 then v
+                                                 else if 3 = 0 /\ 3 = 2 then w
+                                                 else if 3 = 0 then a
+                                                 else if 3 = 1 then x
+                                                 else if 3 = 1 /\ 3 = 2 then y
+                                                 else if 3 = 1 then b
+                                                 else if 3 = 2 then z
+                                                 else if 3 = 2 then c
+                                                 else t) [154]
                                                   by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (CONV_TAC NUM_REDUCE_CONV),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91,144,144;
-                                                (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                                (n:num)
-                                                (A:num->num->int)
-                                                (V:num->num->int)
-                                                3
-                                                3 =
-                                                (iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                                                (u:int)
-                                                (v:int)
-                                                (w:int)
-                                                (a:int)
-                                                (x:int)
-                                                (y:int)
-                                                (b:int)
-                                                (z:int)
-                                                (c:int)
-                                                (t:int)
+                                                iqgram n A V 3 3 =
+                                                iqmat4 u v w a x y b z
+                                                c
+                                                t
                                                 3
                                                 3 [155]
                                                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [iqmat4; iqmat3; iqsym]),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91,144,144,154;
-                                                (j:num) = 0 \/
-                                                (j:num) = 1 \/
-                                                (j:num) = 2 \/
-                                                (j:num) = 3
-                                                ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                                    (n:num)
-                                                    (A:num->num->int)
-                                                    (V:num->num->int)
+                                                j = 0 \/
+                                                j = 1 \/
+                                                j = 2 \/
+                                                j = 3
+                                                ==> iqgram n A V 3 j =
+                                                    iqmat4 u v w a x y
+                                                    b
+                                                    z
+                                                    c
+                                                    t
                                                     3
-                                                    (j:num) =
-                                                    (iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                                                    (u:int)
-                                                    (v:int)
-                                                    (w:int)
-                                                    (a:int)
-                                                    (x:int)
-                                                    (y:int)
-                                                    (b:int)
-                                                    (z:int)
-                                                    (c:int)
-                                                    (t:int)
-                                                    3
-                                                    (j:num) [156]
+                                                    j [156]
                                                   by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 4 (DISCH_THEN (REPEAT_TCL DISJ_CASES_THEN SUBST_ALL_TAC)),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91,144,143,145,148,151,155;
                                               qed
                                                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (thenl_
   (SUBGOAL_THEN (parse_term "j = 0 \\/ j = 1 \\/ j = 2 \\/ j = 3") MP_TAC)
   [then_ (UNDISCH_TAC (parse_term "j < 4")) ARITH_TAC; ALL_TAC]),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91,144,143,156;
-                                              (i:num) = 0 \/
-                                              (i:num) = 1 \/
-                                              (i:num) = 2 \/
-                                              (i:num) = 3
-                                              ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                                  (n:num)
-                                                  (A:num->num->int)
-                                                  (V:num->num->int)
-                                                  (i:num)
-                                                  (j:num) =
-                                                  (iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                                                  (u:int)
-                                                  (v:int)
-                                                  (w:int)
-                                                  (a:int)
-                                                  (x:int)
-                                                  (y:int)
-                                                  (b:int)
-                                                  (z:int)
-                                                  (c:int)
-                                                  (t:int)
-                                                  (i:num)
-                                                  (j:num) [157]
+                                              i = 0 \/
+                                              i = 1 \/
+                                              i = 2 \/
+                                              i = 3
+                                              ==> iqgram n A V i j =
+                                                  iqmat4 u v w a x y b
+                                                  z
+                                                  c
+                                                  t
+                                                  i
+                                                  j [157]
                                                 by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 4 (DISCH_THEN (REPEAT_TCL DISJ_CASES_THEN SUBST_ALL_TAC)),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91,96,95,97,112,127,142;
                                             qed
                                               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (thenl_
   (SUBGOAL_THEN (parse_term "i = 0 \\/ i = 1 \\/ i = 2 \\/ i = 3") MP_TAC)
   [then_ (UNDISCH_TAC (parse_term "i < 4")) ARITH_TAC; ALL_TAC]),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91,96,95,157;
-                                            !(i:num) (j:num).
-                                                (i:num) < 4 /\
-                                                (j:num) < 4
-                                                ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                                    (n:num)
-                                                    (A:num->num->int)
-                                                    (V:num->num->int)
-                                                    (i:num)
-                                                    (j:num) =
-                                                    (iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                                                    (u:int)
-                                                    (v:int)
-                                                    (w:int)
-                                                    (a:int)
-                                                    (x:int)
-                                                    (y:int)
-                                                    (b:int)
-                                                    (z:int)
-                                                    (c:int)
-                                                    (t:int)
-                                                    (i:num)
-                                                    (j:num) [158]
+                                            !i j.
+                                                i < 4 /\ j < 4
+                                                ==> iqgram n A V i j =
+                                                    iqmat4 u v w a x y
+                                                    b
+                                                    z
+                                                    c
+                                                    t
+                                                    i
+                                                    j [158]
                                               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPEAT STRIP_TAC),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91,94;
-                                            (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                                            (n:num)
-                                            4
-                                            ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                             (n:num)
-                                             (A:num->num->int)
-                                            (V:num->num->int))
-                                            (A:num->num->int) /\
-                                            (!(i:num) (j:num).
-                                                 (i:num) < 4 /\
-                                                 (j:num) < 4
-                                                 ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                                                     (n:num)
-                                                     (A:num->num->int)
-                                                     (V:num->num->int)
-                                                     (i:num)
-                                                     (j:num) =
-                                                     (iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                                                     (u:int)
-                                                     (v:int)
-                                                     (w:int)
-                                                     (a:int)
-                                                     (x:int)
-                                                     (y:int)
-                                                     (b:int)
-                                                     (z:int)
-                                                     (c:int)
-                                                     (t:int)
-                                                     (i:num)
-                                                     (j:num)) [159]
+                                            iq_embeds n 4
+                                            (iqgram n A V)
+                                            A /\
+                                            (!i j.
+                                                 i < 4 /\ j < 4
+                                                 ==> iqgram n A V i j =
+                                                     iqmat4 u v w a x y
+                                                     b
+                                                     z
+                                                     c
+                                                     t
+                                                     i
+                                                     j) [159]
                                               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91,93,158;
-                                            (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                                            (n:num)
-                                            4
-                                            ((iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                                             (u:int)
-                                             (v:int)
-                                             (w:int)
-                                             (a:int)
-                                             (x:int)
-                                             (y:int)
-                                             (b:int)
-                                             (z:int)
-                                             (c:int)
-                                            (t:int))
-                                            (A:num->num->int) [160]
+                                            iq_embeds n 4
+                                            (iqmat4 u v w a x y b z c
+                                            t)
+                                            A [160]
                                               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
   (ISPECL
      [parse_term "n:num";
@@ -24673,64 +20831,23 @@ proof
      parse_term "iqgram n A V";
      parse_term "iqmat4 u v w a x y b z c t";
      parse_term "A:num->num->int"] IQ_EMBEDS_EQ)),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91,159;
-                                            (int_le:int->int->bool)
-                                            ((int_pow:int->num->int)
-                                             (a:int)
-                                            2)
-                                            ((int_mul:int->int->int)
-                                             (u:int)
-                                            (t:int)) /\
-                                            (int_le:int->int->bool)
-                                            ((int_pow:int->num->int)
-                                             (b:int)
-                                            2)
-                                            ((int_mul:int->int->int)
-                                             (x:int)
-                                            (t:int)) /\
-                                            (int_le:int->int->bool)
-                                            ((int_pow:int->num->int)
-                                             (c:int)
-                                            2)
-                                            ((int_mul:int->int->int)
-                                             (z:int)
-                                            (t:int)) [161]
+                                            int_le (int_pow a 2)
+                                            (int_mul u t) /\
+                                            int_le (int_pow b 2)
+                                            (int_mul x t) /\
+                                            int_le (int_pow c 2)
+                                            (int_mul z t) [161]
                                               by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91;
-                                            (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                                            (n:num)
-                                            4
-                                            ((iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                                             (u:int)
-                                             (v:int)
-                                             (w:int)
-                                             (a:int)
-                                             (x:int)
-                                             (y:int)
-                                             (b:int)
-                                             (z:int)
-                                             (c:int)
-                                            (t:int))
-                                            (A:num->num->int) /\
-                                            (int_le:int->int->bool)
-                                            ((int_pow:int->num->int)
-                                             (a:int)
-                                            2)
-                                            ((int_mul:int->int->int)
-                                             (u:int)
-                                            (t:int)) /\
-                                            (int_le:int->int->bool)
-                                            ((int_pow:int->num->int)
-                                             (b:int)
-                                            2)
-                                            ((int_mul:int->int->int)
-                                             (x:int)
-                                            (t:int)) /\
-                                            (int_le:int->int->bool)
-                                            ((int_pow:int->num->int)
-                                             (c:int)
-                                            2)
-                                            ((int_mul:int->int->int)
-                                             (z:int)
-                                            (t:int)) [162]
+                                            iq_embeds n 4
+                                            (iqmat4 u v w a x y b z c
+                                            t)
+                                            A /\
+                                            int_le (int_pow a 2)
+                                            (int_mul u t) /\
+                                            int_le (int_pow b 2)
+                                            (int_mul x t) /\
+                                            int_le (int_pow c 2)
+                                            (int_mul z t) [162]
                                               by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),5,4,10,9,8,7,12,14,16,20,24,28,33,38,43,48,53,58,63,68,73,79,85,91,160,161;
                                           qed
                                             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY EXISTS_TAC
@@ -24771,184 +20888,41 @@ proof
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ABBREV_TAC (parse_term "b = iqgram n A V 1 3")),5,4,10,9,8,7,12,13;
       qed
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ABBREV_TAC (parse_term "a = iqgram n A V 0 3")),5,4,10,9,8,7,11;
-      (?(V:num->num->int).
-           (!(i:num) (j:num).
-                (i:num) < 3 /\ (j:num) < 3
-                ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                    (n:num)
-                    (A:num->num->int)
-                    (V:num->num->int)
-                    (i:num)
-                    (j:num) =
-                    (iqmat3:int->int->int->int->int->int->num->num->int)
-                    (u:int)
-                    (v:int)
-                    (w:int)
-                    (x:int)
-                    (y:int)
-                    (z:int)
-                    (i:num)
-                    (j:num)) /\
-           (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-           (n:num)
-           (A:num->num->int)
-           (V:num->num->int)
-           3
-           3 =
-           (t:int) /\
-           (!(i:num).
-                (i:num) < 3
-                ==> (int_le:int->int->bool)
-                    ((int_pow:int->num->int)
-                     ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                      (n:num)
-                      (A:num->num->int)
-                      (V:num->num->int)
-                      (i:num)
-                     3)
-                    2)
-                    ((int_mul:int->int->int)
-                     ((iqmat3:int->int->int->int->int->int->num->num->int)
-                      (u:int)
-                      (v:int)
-                      (w:int)
-                      (x:int)
-                      (y:int)
-                      (z:int)
-                      (i:num)
-                     (i:num))
-                    (t:int))) /\
-           (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-           (n:num)
-           (3 + 1)
-           ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-            (n:num)
-            (A:num->num->int)
-           (V:num->num->int))
-           (A:num->num->int))
-      ==> (?(a:int) (b:int) (c:int).
-               (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-               (n:num)
-               4
-               ((iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                (u:int)
-                (v:int)
-                (w:int)
-                (a:int)
-                (x:int)
-                (y:int)
-                (b:int)
-                (z:int)
-                (c:int)
-               (t:int))
-               (A:num->num->int) /\
-               (int_le:int->int->bool)
-               ((int_pow:int->num->int) (a:int) 2)
-               ((int_mul:int->int->int) (u:int) (t:int)) /\
-               (int_le:int->int->bool)
-               ((int_pow:int->num->int) (b:int) 2)
-               ((int_mul:int->int->int) (x:int) (t:int)) /\
-               (int_le:int->int->bool)
-               ((int_pow:int->num->int) (c:int) 2)
-               ((int_mul:int->int->int) (z:int) (t:int))) [163]
+      (?V.
+           (!i j.
+                i < 3 /\ j < 3
+                ==> iqgram n A V i j = iqmat3 u v w x y z i j) /\
+           iqgram n A V 3 3 = t /\
+           (!i.
+                i < 3
+                ==> int_le (int_pow (iqgram n A V i 3) 2)
+                    (int_mul (iqmat3 u v w x y z i i) t)) /\
+           iq_embeds n (3 + 1) (iqgram n A V) A)
+      ==> (?a b c.
+               iq_embeds n 4 (iqmat4 u v w a x y b z c t) A /\
+               int_le (int_pow a 2) (int_mul u t) /\
+               int_le (int_pow b 2) (int_mul x t) /\
+               int_le (int_pow c 2) (int_mul z t)) [163]
         by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "V:num->num->int") STRIP_ASSUME_TAC)),5,4,6;
-      ((iq_symmetric:num->(num->num->int)->bool) (n:num)
-       (A:num->num->int) /\
-       (iq_positive:num->(num->num->int)->bool) (n:num)
-       (A:num->num->int) /\
-       (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-       (n:num)
-       3
-       ((iqmat3:int->int->int->int->int->int->num->num->int) (u:int)
-        (v:int)
-        (w:int)
-        (x:int)
-        (y:int)
-       (z:int))
-       (A:num->num->int) /\
-       (iq_represents:num->(num->num->int)->int->bool) (n:num)
-       (A:num->num->int)
-       (t:int)
-       ==> (?(V:num->num->int).
-                (!(i:num) (j:num).
-                     (i:num) < 3 /\ (j:num) < 3
-                     ==> (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                         (n:num)
-                         (A:num->num->int)
-                         (V:num->num->int)
-                         (i:num)
-                         (j:num) =
-                         (iqmat3:int->int->int->int->int->int->num->num->int)
-                         (u:int)
-                         (v:int)
-                         (w:int)
-                         (x:int)
-                         (y:int)
-                         (z:int)
-                         (i:num)
-                         (j:num)) /\
-                (iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                (n:num)
-                (A:num->num->int)
-                (V:num->num->int)
-                3
-                3 =
-                (t:int) /\
-                (!(i:num).
-                     (i:num) < 3
-                     ==> (int_le:int->int->bool)
-                         ((int_pow:int->num->int)
-                          ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                           (n:num)
-                           (A:num->num->int)
-                           (V:num->num->int)
-                           (i:num)
-                          3)
-                         2)
-                         ((int_mul:int->int->int)
-                          ((iqmat3:int->int->int->int->int->int->num->num->int)
-                           (u:int)
-                           (v:int)
-                           (w:int)
-                           (x:int)
-                           (y:int)
-                           (z:int)
-                           (i:num)
-                          (i:num))
-                         (t:int))) /\
-                (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-                (n:num)
-                (3 + 1)
-                ((iqgram:num->(num->num->int)->(num->num->int)->num->num->int)
-                 (n:num)
-                 (A:num->num->int)
-                (V:num->num->int))
-                (A:num->num->int)))
-      ==> (?(a:int) (b:int) (c:int).
-               (iq_embeds:num->num->(num->num->int)->(num->num->int)->bool)
-               (n:num)
-               4
-               ((iqmat4:int->int->int->int->int->int->int->int->int->int->num->num->int)
-                (u:int)
-                (v:int)
-                (w:int)
-                (a:int)
-                (x:int)
-                (y:int)
-                (b:int)
-                (z:int)
-                (c:int)
-               (t:int))
-               (A:num->num->int) /\
-               (int_le:int->int->bool)
-               ((int_pow:int->num->int) (a:int) 2)
-               ((int_mul:int->int->int) (u:int) (t:int)) /\
-               (int_le:int->int->bool)
-               ((int_pow:int->num->int) (b:int) 2)
-               ((int_mul:int->int->int) (x:int) (t:int)) /\
-               (int_le:int->int->bool)
-               ((int_pow:int->num->int) (c:int) 2)
-               ((int_mul:int->int->int) (z:int) (t:int))) [164]
+      (iq_symmetric n A /\
+       iq_positive n A /\
+       iq_embeds n 3 (iqmat3 u v w x y z) A /\
+       iq_represents n A t
+       ==> (?V.
+                (!i j.
+                     i < 3 /\ j < 3
+                     ==> iqgram n A V i j = iqmat3 u v w x y z i j) /\
+                iqgram n A V 3 3 = t /\
+                (!i.
+                     i < 3
+                     ==> int_le (int_pow (iqgram n A V i 3) 2)
+                         (int_mul (iqmat3 u v w x y z i i) t)) /\
+                iq_embeds n (3 + 1) (iqgram n A V) A))
+      ==> (?a b c.
+               iq_embeds n 4 (iqmat4 u v w a x y b z c t) A /\
+               int_le (int_pow a 2) (int_mul u t) /\
+               int_le (int_pow b 2) (int_mul x t) /\
+               int_le (int_pow c 2) (int_mul z t)) [164]
         by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC []),5,4,163;
     qed by MIZ3_HOL_BRANCHES [""; ""] 1 (MP_TAC
   (SPECL
@@ -67181,7 +63155,7 @@ proof
 qed by MP_TAC (SPEC `G11:int` BINARY_DISC3), given_fact, given_fact2, given_fact3, given_fact4, fold, fold2, fold3, fact, fact2, fact3, fold4, sufficient;
 |miz}));;
 
-let TERNARY_DISC3_TYPE5 = prove
+let TERNARY_DISC3_TYPE5 = Miz3_inline.prove
  (`!a11 a12 a13 a22 a23 a33 n:int.
      &0 < a11 /\
      &0 < a11 * a22 - a12 pow 2 /\
@@ -67194,173 +63168,403 @@ let TERNARY_DISC3_TYPE5 = prove
         &2 * a12 * x1 * x2 + &2 * a13 * x1 * x3 +
         &2 * a23 * x2 * x3 = n)
      ==> ?u v w:int. u pow 2 + v pow 2 + &3 * w pow 2 = n`,
-  REPEAT GEN_TAC THEN STRIP_TAC THEN
-  SUBGOAL_THEN
-   `!x y z. ~(x = &0 /\ y = &0 /\ z = &0)
+  ("@binding:Autoformalization/fifteen_theorem.ml:5959:4:TERNARY_DISC3_TYPE5:0", {miz|!a11 a12 a13 a22 a23 a33 n. (&0 < a11 /\
+&0 < a11 * a22 - a12 pow 2 /\
+a11 * (a22 * a33 - a23 pow 2) - a12 * (a12 * a33 - a23 * a13) +
+a13 * (a12 * a23 - a22 * a13) =
+&3 /\
+ternary_type5 a11 a12 a13 a22 a23 a33 /\
+(exists x1 x2 x3.
+     a11 * x1 pow 2 +
+     a22 * x2 pow 2 +
+     a33 * x3 pow 2 +
+     &2 * a12 * x1 * x2 +
+     &2 * a13 * x1 * x3 +
+     &2 * a23 * x2 * x3 =
+     n)
+==> (exists u v w. u pow 2 + v pow 2 + &3 * w pow 2 = n)) by thenl_
+  (then_
+     (then_
+        (then_
+           (then_
+              (thenl_
+                 (then_
+                    (thenl_
+                       (then_
+                          (thenl_
+                             (then_
+                                (thenl_
+                                   (then_
+                                      (thenl_
+                                         (then_
+                                            (thenl_
+                                               (then_
+                                                  (thenl_
+                                                     (then_
+                                                        (thenl_
+                                                           (then_
+                                                              (then_
+                                                                 (then_
+                                                                    (
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (REPEAT
+                                                                    GEN_TAC)
+                                                                    STRIP_TAC)
+                                                                    (SUBGOAL_THEN
+                                                                    `!x y z. ~(x = &0 /\ y = &0 /\ z = &0)
             ==> &0 < a11 * x pow 2 + a22 * y pow 2 + a33 * z pow 2 +
                      &2 * a12 * x * y + &2 * a13 * x * z +
                      &2 * a23 * y * z`
-  ASSUME_TAC THENL
-   [MATCH_MP_TAC TERNARY_POSDEF THEN ASM_REWRITE_TAC[] THEN
-    UNDISCH_TAC
-     `a11 * (a22 * a33 - a23 pow 2) -
+                                                                    ASSUME_TAC))
+                                                                    [
+                                                                    then_
+                                                                    (then_
+                                                                    (then_
+                                                                    (MATCH_MP_TAC
+                                                                    TERNARY_POSDEF)
+                                                                    (ASM_REWRITE_TAC
+                                                                    []))
+                                                                    (UNDISCH_TAC
+                                                                    `a11 * (a22 * a33 - a23 pow 2) -
       a12 * (a12 * a33 - a23 * a13) +
-      a13 * (a12 * a23 - a22 * a13) = &3` THEN
-    INT_ARITH_TAC;
-    ALL_TAC] THEN
-  MP_TAC(SPECL
-   [`a11:int`; `a12:int`; `a13:int`; `a22:int`; `a23:int`; `a33:int`]
-   TERNARY_MIN) THEN
-  ASM_REWRITE_TAC[] THEN
-  DISCH_THEN(X_CHOOSE_THEN `v1:int` (X_CHOOSE_THEN `v2:int`
-    (X_CHOOSE_THEN `v3:int` STRIP_ASSUME_TAC))) THEN
-  SUBGOAL_THEN `?p q s. v1 * p + v2 * q + v3 * s = &1`
-  STRIP_ASSUME_TAC THENL
-   [MATCH_MP_TAC MIN_PRIMITIVE THEN
-    MAP_EVERY EXISTS_TAC
-     [`a11:int`; `a12:int`; `a13:int`; `a22:int`; `a23:int`; `a33:int`] THEN
-    ASM_REWRITE_TAC[];
-    ALL_TAC] THEN
-  MP_TAC(SPECL [`v1:int`; `v2:int`; `v3:int`] SL3_EXTEND) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
-  DISCH_THEN(X_CHOOSE_THEN `c12:int` (X_CHOOSE_THEN `c13:int`
-    (X_CHOOSE_THEN `c22:int` (X_CHOOSE_THEN `c23:int`
-     (X_CHOOSE_THEN `c32:int`
-      (X_CHOOSE_THEN `c33:int` ASSUME_TAC)))))) THEN
-  ABBREV_TAC
-   `b11 = a11 * v1 pow 2 + &2 * a12 * v1 * v2 +
+      a13 * (a12 * a23 - a22 * a13) = &3`))
+                                                                    INT_ARITH_TAC;
+                                                                    ALL_TAC])
+                                                                    (MP_TAC
+                                                                    (SPECL
+                                                                    [
+                                                                    `a11:int`;
+                                                                    `a12:int`;
+                                                                    `a13:int`;
+                                                                    `a22:int`;
+                                                                    `a23:int`;
+                                                                    `a33:int`]
+                                                                    TERNARY_MIN)))
+                                                                    (ASM_REWRITE_TAC
+                                                                    []))
+                                                                    (DISCH_THEN
+                                                                    (X_CHOOSE_THEN
+                                                                    `v1:int`
+                                                                    (X_CHOOSE_THEN
+                                                                    `v2:int`
+                                                                    (X_CHOOSE_THEN
+                                                                    `v3:int`
+                                                                    STRIP_ASSUME_TAC)))))
+                                                                    (SUBGOAL_THEN
+                                                                    `?p q s. v1 * p + v2 * q + v3 * s = &1`
+                                                                    STRIP_ASSUME_TAC))
+                                                                    [
+                                                                    then_
+                                                                    (then_
+                                                                    (MATCH_MP_TAC
+                                                                    MIN_PRIMITIVE)
+                                                                    (MAP_EVERY
+                                                                    EXISTS_TAC
+                                                                    [
+                                                                    `a11:int`;
+                                                                    `a12:int`;
+                                                                    `a13:int`;
+                                                                    `a22:int`;
+                                                                    `a23:int`;
+                                                                    `a33:int`]))
+                                                                    (ASM_REWRITE_TAC
+                                                                    []);
+                                                                    ALL_TAC])
+                                                                    (MP_TAC
+                                                                    (SPECL
+                                                                    [
+                                                                    `v1:int`;
+                                                                    `v2:int`;
+                                                                    `v3:int`]
+                                                                    SL3_EXTEND)))
+                                                                    ANTS_TAC)
+                                                                    [
+                                                                    ASM_MESON_TAC
+                                                                    [];
+                                                                    ALL_TAC])
+                                                                    (DISCH_THEN
+                                                                    (X_CHOOSE_THEN
+                                                                    `c12:int`
+                                                                    (X_CHOOSE_THEN
+                                                                    `c13:int`
+                                                                    (X_CHOOSE_THEN
+                                                                    `c22:int`
+                                                                    (X_CHOOSE_THEN
+                                                                    `c23:int`
+                                                                    (X_CHOOSE_THEN
+                                                                    `c32:int`
+                                                                    (X_CHOOSE_THEN
+                                                                    `c33:int`
+                                                                    ASSUME_TAC))))))))
+                                                                    (ABBREV_TAC
+                                                                    `b11 = a11 * v1 pow 2 + &2 * a12 * v1 * v2 +
           &2 * a13 * v1 * v3 + a22 * v2 pow 2 +
-          &2 * a23 * v2 * v3 + a33 * v3 pow 2` THEN
-  ABBREV_TAC
-   `b22 = a11 * c12 pow 2 + &2 * a12 * c12 * c22 +
+          &2 * a23 * v2 * v3 + a33 * v3 pow 2`))
+                                                                    (ABBREV_TAC
+                                                                    `b22 = a11 * c12 pow 2 + &2 * a12 * c12 * c22 +
           &2 * a13 * c12 * c32 + a22 * c22 pow 2 +
-          &2 * a23 * c22 * c32 + a33 * c32 pow 2` THEN
-  ABBREV_TAC
-   `b33 = a11 * c13 pow 2 + &2 * a12 * c13 * c23 +
+          &2 * a23 * c22 * c32 + a33 * c32 pow 2`))
+                                                                    (ABBREV_TAC
+                                                                    `b33 = a11 * c13 pow 2 + &2 * a12 * c13 * c23 +
           &2 * a13 * c13 * c33 + a22 * c23 pow 2 +
-          &2 * a23 * c23 * c33 + a33 * c33 pow 2` THEN
-  ABBREV_TAC
-   `b12 = a11 * v1 * c12 + a12 * (v1 * c22 + v2 * c12) +
+          &2 * a23 * c23 * c33 + a33 * c33 pow 2`))
+                                                                    (ABBREV_TAC
+                                                                    `b12 = a11 * v1 * c12 + a12 * (v1 * c22 + v2 * c12) +
           a13 * (v1 * c32 + v3 * c12) + a22 * v2 * c22 +
-          a23 * (v2 * c32 + v3 * c22) + a33 * v3 * c32` THEN
-  ABBREV_TAC
-   `b13 = a11 * v1 * c13 + a12 * (v1 * c23 + v2 * c13) +
+          a23 * (v2 * c32 + v3 * c22) + a33 * v3 * c32`))
+                                                                    (
+                                                                    ABBREV_TAC
+                                                                    `b13 = a11 * v1 * c13 + a12 * (v1 * c23 + v2 * c13) +
           a13 * (v1 * c33 + v3 * c13) + a22 * v2 * c23 +
-          a23 * (v2 * c33 + v3 * c23) + a33 * v3 * c33` THEN
-  ABBREV_TAC
-   `b23 = a11 * c12 * c13 + a12 * (c12 * c23 + c22 * c13) +
+          a23 * (v2 * c33 + v3 * c23) + a33 * v3 * c33`))
+                                                                 (ABBREV_TAC
+                                                                    `b23 = a11 * c12 * c13 + a12 * (c12 * c23 + c22 * c13) +
           a13 * (c12 * c33 + c32 * c13) + a22 * c22 * c23 +
-          a23 * (c22 * c33 + c32 * c23) + a33 * c32 * c33` THEN
-  SUBGOAL_THEN
-   `!x y z. ~(x = &0 /\ y = &0 /\ z = &0)
+          a23 * (c22 * c33 + c32 * c23) + a33 * c32 * c33`))
+                                                              (SUBGOAL_THEN
+                                                                 `!x y z. ~(x = &0 /\ y = &0 /\ z = &0)
             ==> b11 <= b11 * x pow 2 + b22 * y pow 2 + b33 * z pow 2 +
                        &2 * b12 * x * y + &2 * b13 * x * z +
                        &2 * b23 * y * z`
-  ASSUME_TAC THENL
-   [MATCH_MP_TAC CONJ_MIN THEN
-    MAP_EVERY EXISTS_TAC
-     [`a11:int`; `a12:int`; `a13:int`; `a22:int`; `a23:int`; `a33:int`;
-      `v1:int`; `v2:int`; `v3:int`; `c12:int`; `c13:int`; `c22:int`;
-      `c23:int`; `c32:int`; `c33:int`] THEN
-    ASM_REWRITE_TAC[];
-    ALL_TAC] THEN
-  SUBGOAL_THEN `&0 < b11` ASSUME_TAC THENL
-   [FIRST_X_ASSUM
-     (fun th ->
-       MP_TAC(SPECL [`v1:int`; `v2:int`; `v3:int`] th) THEN
-       ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
-       DISCH_THEN
-        (fun t ->
-          if rand(rator(concl t)) = `&0` then MP_TAC t else NO_TAC)) THEN
-    MP_TAC
-     (ASSUME
-       `a11 * v1 pow 2 + &2 * a12 * v1 * v2 +
+                                                                 ASSUME_TAC))
+                                                           [then_
+                                                              (then_
+                                                                 (MATCH_MP_TAC
+                                                                    CONJ_MIN)
+                                                                 (MAP_EVERY
+                                                                    EXISTS_TAC
+                                                                    [
+                                                                    `a11:int`;
+                                                                    `a12:int`;
+                                                                    `a13:int`;
+                                                                    `a22:int`;
+                                                                    `a23:int`;
+                                                                    `a33:int`;
+                                                                    `v1:int`;
+                                                                    `v2:int`;
+                                                                    `v3:int`;
+                                                                    `c12:int`;
+                                                                    `c13:int`;
+                                                                    `c22:int`;
+                                                                    `c23:int`;
+                                                                    `c32:int`;
+                                                                    `c33:int`]))
+                                                              (ASM_REWRITE_TAC
+                                                                 []);
+                                                           ALL_TAC])
+                                                        (SUBGOAL_THEN
+                                                           `&0 < b11`
+                                                           ASSUME_TAC))
+                                                     [then_
+                                                        (then_
+                                                           (FIRST_X_ASSUM
+                                                              (fun th ->
+                                                                 then_
+                                                                   (thenl_
+                                                                    (then_
+                                                                    (MP_TAC
+                                                                    (SPECL
+                                                                    [
+                                                                    `v1:int`;
+                                                                    `v2:int`;
+                                                                    `v3:int`]
+                                                                    th))
+                                                                    ANTS_TAC)
+                                                                    [
+                                                                    ASM_REWRITE_TAC
+                                                                    [];
+                                                                    ALL_TAC])
+                                                                   (DISCH_THEN
+                                                                    (fun t ->
+                                                                    if
+                                                                    (rand
+                                                                    (rator
+                                                                    (concl t)))
+                                                                    =
+                                                                    `&0`
+                                                                    then
+                                                                    MP_TAC t
+                                                                    else
+                                                                    NO_TAC))))
+                                                           (MP_TAC
+                                                              (ASSUME
+                                                                 `a11 * v1 pow 2 + &2 * a12 * v1 * v2 +
         &2 * a13 * v1 * v3 + a22 * v2 pow 2 +
-        &2 * a23 * v2 * v3 + a33 * v3 pow 2 = b11`) THEN
-    INT_ARITH_TAC;
-    ALL_TAC] THEN
-  SUBGOAL_THEN
-   `b11 * (b22 * b33 - b23 pow 2) -
+        &2 * a23 * v2 * v3 + a33 * v3 pow 2 = b11`)))
+                                                        INT_ARITH_TAC;
+                                                     ALL_TAC])
+                                                  (SUBGOAL_THEN
+                                                     `b11 * (b22 * b33 - b23 pow 2) -
     b12 * (b12 * b33 - b13 * b23) +
     b13 * (b12 * b23 - b13 * b22) = &3`
-  ASSUME_TAC THENL
-   [MAP_EVERY EXPAND_TAC ["b11"; "b12"; "b13"; "b22"; "b23"; "b33"] THEN
-    MP_TAC
-     (ASSUME
-       `v1 * (c22 * c33 - c23 * c32) -
+                                                     ASSUME_TAC))
+                                               [then_
+                                                  (then_
+                                                     (then_
+                                                        (MAP_EVERY EXPAND_TAC
+                                                           ["b11";
+                                                           "b12";
+                                                           "b13";
+                                                           "b22";
+                                                           "b23";
+                                                           "b33"])
+                                                        (MP_TAC
+                                                           (ASSUME
+                                                              `v1 * (c22 * c33 - c23 * c32) -
         c12 * (v2 * c33 - c23 * v3) +
-        c13 * (v2 * c32 - c22 * v3) = &1`) THEN
-    MP_TAC
-     (ASSUME
-       `a11 * (a22 * a33 - a23 pow 2) -
+        c13 * (v2 * c32 - c22 * v3) = &1`)))
+                                                     (MP_TAC
+                                                        (ASSUME
+                                                           `a11 * (a22 * a33 - a23 pow 2) -
         a12 * (a12 * a33 - a23 * a13) +
-        a13 * (a12 * a23 - a22 * a13) = &3`) THEN
-    CONV_TAC INT_RING;
-    ALL_TAC] THEN
-  SUBGOAL_THEN `ternary_type5 b11 b12 b13 b22 b23 b33`
-  ASSUME_TAC THENL
-   [MATCH_MP_TAC(SPECL
-     [`a11:int`; `a12:int`; `a13:int`; `a22:int`; `a23:int`; `a33:int`;
-      `v1:int`; `v2:int`; `v3:int`; `c12:int`; `c13:int`; `c22:int`;
-      `c23:int`; `c32:int`; `c33:int`; `b11:int`; `b12:int`; `b13:int`;
-      `b22:int`; `b23:int`; `b33:int`] CONJ_TYPE5) THEN
-    ASM_REWRITE_TAC[];
-    ALL_TAC] THEN
-  SUBGOAL_THEN
-   `!x y z. ~(x = &0 /\ y = &0 /\ z = &0)
+        a13 * (a12 * a23 - a22 * a13) = &3`)))
+                                                  (CONV_TAC INT_RING);
+                                               ALL_TAC])
+                                            (SUBGOAL_THEN
+                                               `ternary_type5 b11 b12 b13 b22 b23 b33`
+                                               ASSUME_TAC))
+                                         [then_
+                                            (MATCH_MP_TAC
+                                               (SPECL
+                                                  [`a11:int`;
+                                                  `a12:int`;
+                                                  `a13:int`;
+                                                  `a22:int`;
+                                                  `a23:int`;
+                                                  `a33:int`;
+                                                  `v1:int`;
+                                                  `v2:int`;
+                                                  `v3:int`;
+                                                  `c12:int`;
+                                                  `c13:int`;
+                                                  `c22:int`;
+                                                  `c23:int`;
+                                                  `c32:int`;
+                                                  `c33:int`;
+                                                  `b11:int`;
+                                                  `b12:int`;
+                                                  `b13:int`;
+                                                  `b22:int`;
+                                                  `b23:int`;
+                                                  `b33:int`]
+                                                  CONJ_TYPE5))
+                                            (ASM_REWRITE_TAC []);
+                                         ALL_TAC])
+                                      (SUBGOAL_THEN
+                                         `!x y z. ~(x = &0 /\ y = &0 /\ z = &0)
             ==> &0 < b11 * x pow 2 + b22 * y pow 2 + b33 * z pow 2 +
                      &2 * b12 * x * y + &2 * b13 * x * z +
                      &2 * b23 * y * z`
-  ASSUME_TAC THENL
-   [REPEAT STRIP_TAC THEN
-    MATCH_MP_TAC INT_LTE_TRANS THEN EXISTS_TAC `b11:int` THEN
-    ASM_REWRITE_TAC[] THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
-    ALL_TAC] THEN
-  SUBGOAL_THEN `&0 < b11 * b22 - b12 pow 2` ASSUME_TAC THENL
-   [MATCH_MP_TAC POSDEF_MINOR2 THEN
-    MAP_EVERY EXISTS_TAC [`b13:int`; `b23:int`; `b33:int`] THEN
-    ASM_REWRITE_TAC[];
-    ALL_TAC] THEN
-  SUBGOAL_THEN `b11 = &1` ASSUME_TAC THENL
-   [MATCH_MP_TAC HERMITE_DISC3_A1 THEN
-    MAP_EVERY EXISTS_TAC
-     [`b12:int`; `b13:int`; `b22:int`; `b23:int`; `b33:int`] THEN
-    ASM_REWRITE_TAC[];
-    ALL_TAC] THEN
-  SUBGOAL_THEN
-   `?y1 y2 y3.
+                                         ASSUME_TAC))
+                                   [then_
+                                      (then_
+                                         (then_
+                                            (then_
+                                               (then_ (REPEAT STRIP_TAC)
+                                                  (MATCH_MP_TAC INT_LTE_TRANS))
+                                               (EXISTS_TAC
+                                                  `b11:int`))
+                                            (ASM_REWRITE_TAC []))
+                                         (FIRST_X_ASSUM MATCH_MP_TAC))
+                                      (ASM_REWRITE_TAC []);
+                                   ALL_TAC])
+                                (SUBGOAL_THEN
+                                   `&0 < b11 * b22 - b12 pow 2`
+                                   ASSUME_TAC))
+                             [then_
+                                (then_ (MATCH_MP_TAC POSDEF_MINOR2)
+                                   (MAP_EVERY EXISTS_TAC
+                                      [`b13:int`;
+                                      `b23:int`;
+                                      `b33:int`]))
+                                (ASM_REWRITE_TAC []);
+                             ALL_TAC])
+                          (SUBGOAL_THEN `b11 = &1` ASSUME_TAC))
+                       [then_
+                          (then_ (MATCH_MP_TAC HERMITE_DISC3_A1)
+                             (MAP_EVERY EXISTS_TAC
+                                [`b12:int`;
+                                `b13:int`;
+                                `b22:int`;
+                                `b23:int`;
+                                `b33:int`])) (ASM_REWRITE_TAC []);
+                       ALL_TAC])
+                    (SUBGOAL_THEN
+                       `?y1 y2 y3.
       b11 * y1 pow 2 + b22 * y2 pow 2 + b33 * y3 pow 2 +
       &2 * b12 * y1 * y2 + &2 * b13 * y1 * y3 +
       &2 * b23 * y2 * y3 = n`
-  STRIP_ASSUME_TAC THENL
-   [MATCH_MP_TAC CONJ_REPS THEN
-    MAP_EVERY EXISTS_TAC
-     [`a11:int`; `a12:int`; `a13:int`; `a22:int`; `a23:int`; `a33:int`;
-      `v1:int`; `v2:int`; `v3:int`; `c12:int`; `c13:int`; `c22:int`;
-      `c23:int`; `c32:int`; `c33:int`] THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[];
-    ALL_TAC] THEN
-  MATCH_MP_TAC TERNARY_DISC3_TYPE5_A11_1 THEN
-  MAP_EVERY EXISTS_TAC
-   [`b12:int`; `b13:int`; `b22:int`; `b23:int`; `b33:int`] THEN
-  SUBST1_TAC(ASSUME `b11 = &1`) THEN
-  REPEAT CONJ_TAC THENL
-   [UNDISCH_TAC `&0 < b11 * b22 - b12 pow 2` THEN
-    SUBST1_TAC(ASSUME `b11 = &1`) THEN REWRITE_TAC[INT_MUL_LID];
-    UNDISCH_TAC
-     `b11 * (b22 * b33 - b23 pow 2) -
+                       STRIP_ASSUME_TAC))
+                 [then_
+                    (then_
+                       (then_ (MATCH_MP_TAC CONJ_REPS)
+                          (MAP_EVERY EXISTS_TAC
+                             [`a11:int`;
+                             `a12:int`;
+                             `a13:int`;
+                             `a22:int`;
+                             `a23:int`;
+                             `a33:int`;
+                             `v1:int`;
+                             `v2:int`;
+                             `v3:int`;
+                             `c12:int`;
+                             `c13:int`;
+                             `c22:int`;
+                             `c23:int`;
+                             `c32:int`;
+                             `c33:int`])) (ASM_REWRITE_TAC []))
+                    (ASM_MESON_TAC []);
+                 ALL_TAC]) (MATCH_MP_TAC TERNARY_DISC3_TYPE5_A11_1))
+           (MAP_EVERY EXISTS_TAC
+              [`b12:int`;
+              `b13:int`;
+              `b22:int`;
+              `b23:int`;
+              `b33:int`]))
+        (SUBST1_TAC (ASSUME `b11 = &1`))) (REPEAT CONJ_TAC))
+  [then_
+     (then_ (UNDISCH_TAC `&0 < b11 * b22 - b12 pow 2`)
+        (SUBST1_TAC (ASSUME `b11 = &1`)))
+     (REWRITE_TAC [INT_MUL_LID]);
+  then_
+    (then_
+       (then_
+          (UNDISCH_TAC
+             `b11 * (b22 * b33 - b23 pow 2) -
       b12 * (b12 * b33 - b13 * b23) +
-      b13 * (b12 * b23 - b13 * b22) = &3` THEN
-    SUBST1_TAC(ASSUME `b11 = &1`) THEN REWRITE_TAC[INT_MUL_LID] THEN
-    CONV_TAC INT_RING;
-    UNDISCH_TAC `ternary_type5 b11 b12 b13 b22 b23 b33` THEN
-    SUBST1_TAC(ASSUME `b11 = &1`) THEN REWRITE_TAC[];
-    MAP_EVERY EXISTS_TAC [`y1:int`; `y2:int`; `y3:int`] THEN
-    UNDISCH_TAC
-     `b11 * y1 pow 2 + b22 * y2 pow 2 + b33 * y3 pow 2 +
+      b13 * (b12 * b23 - b13 * b22) = &3`)
+          (SUBST1_TAC (ASSUME `b11 = &1`)))
+       (REWRITE_TAC [INT_MUL_LID])) (CONV_TAC INT_RING);
+  then_
+    (then_ (UNDISCH_TAC `ternary_type5 b11 b12 b13 b22 b23 b33`)
+       (SUBST1_TAC (ASSUME `b11 = &1`))) (REWRITE_TAC []);
+  then_
+    (then_
+       (then_
+          (MAP_EVERY EXISTS_TAC
+             [`y1:int`; `y2:int`; `y3:int`])
+          (UNDISCH_TAC
+             `b11 * y1 pow 2 + b22 * y2 pow 2 + b33 * y3 pow 2 +
       &2 * b12 * y1 * y2 + &2 * b13 * y1 * y3 +
-      &2 * b23 * y2 * y3 = n` THEN
-    SUBST1_TAC(ASSUME `b11 = &1`) THEN REWRITE_TAC[]]);;
+      &2 * b23 * y2 * y3 = n`))
+       (SUBST1_TAC (ASSUME `b11 = &1`))) (REWRITE_TAC [])];
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* A concrete oddity-5 determinant-three model.                              *)
@@ -69561,22 +65765,28 @@ proof
 qed by MATCH_MP_TAC, sufficient, fact;
 |miz}));;
 
-let REP_113_DESCEND9 = prove
+let REP_113_DESCEND9 = Miz3_inline.prove
  (`!n:num.
      9 divides n /\
      (?x y z:int. x pow 2 + y pow 2 + &3*z pow 2 = &(n DIV 9))
      ==> ?x y z:int. x pow 2 + y pow 2 + &3*z pow 2 = &n`,
-  REPEAT STRIP_TAC THEN
-  MP_TAC(MATCH_MP
-   (SPEC `&(n DIV 9):int` REP_113_MUL9)
-   (ASSUME
-    `?x y z:int. x pow 2 + y pow 2 + &3*z pow 2 = &(n DIV 9)`)) THEN
-  SUBGOAL_THEN
-   `&9 * &(n DIV 9) = &n:int`
-  (fun th -> ASM_REWRITE_TAC[th]) THEN
-  FIRST_X_ASSUM(X_CHOOSE_THEN `c:num` SUBST1_TAC o
-    REWRITE_RULE[divides]) THEN
-  SIMP_TAC[DIV_MULT; ARITH; INT_OF_NUM_MUL]);;
+  ("@binding:Autoformalization/fifteen_theorem.ml:7053:4:REP_113_DESCEND9:0", {miz|!n. (9 divides n /\
+(exists x y z. x pow 2 + y pow 2 + &3 * z pow 2 = &(n DIV 9))
+==> (exists x y z. x pow 2 + y pow 2 + &3 * z pow 2 = &n)) by then_
+  (then_
+     (then_
+        (then_ (REPEAT STRIP_TAC)
+           (MP_TAC
+              (MATCH_MP (SPEC `&(n DIV 9):int` REP_113_MUL9)
+                 (ASSUME
+                    `?x y z:int. x pow 2 + y pow 2 + &3*z pow 2 = &(n DIV 9)`))))
+        (SUBGOAL_THEN `&9 * &(n DIV 9) = &n:int`
+           (fun th -> ASM_REWRITE_TAC [th])))
+     (FIRST_X_ASSUM
+        ((o) (X_CHOOSE_THEN `c:num` SUBST1_TAC)
+           (REWRITE_RULE [divides]))))
+  (SIMP_TAC [DIV_MULT; ARITH; INT_OF_NUM_MUL]);
+|miz}));;
 
 let REGULAR_113_NOT_FORM = Miz3_inline.prove
  (`!n:num.
@@ -95408,41 +91618,111 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_TAC),2;
 |miz}));;
 
-let INT_YC123_NOT_10_4 = prove
+let INT_YC123_NOT_10_4 = Miz3_inline.prove
  (`!x y z w:int.
      ~(x pow 2 + &2 * y pow 2 + &3 * z pow 2 +
        &2 * y * w + &4 * w pow 2 = &10)`,
-  REPEAT GEN_TAC THEN DISCH_TAC THEN
-  SUBGOAL_THEN
-   `&2 * x pow 2 + &6 * z pow 2 + (&2 * y + w) pow 2 +
+  ("@binding:Autoformalization/fifteen_theorem.ml:9163:4:INT_YC123_NOT_10_4:0", {miz|forall x y z w.
+    ~(x pow 2 + &2 * y pow 2 + &3 * z pow 2 + &2 * y * w + &4 * w pow 2 =
+      &10) by then_
+  (then_
+     (then_
+        (then_
+           (then_
+              (then_
+                 (then_
+                    (then_
+                       (then_
+                          (then_
+                             (then_
+                                (thenl_
+                                   (then_
+                                      (thenl_
+                                         (then_
+                                            (thenl_
+                                               (then_
+                                                  (thenl_
+                                                     (then_
+                                                        (then_
+                                                           (then_
+                                                              (then_
+                                                                 (then_
+                                                                    (
+                                                                    then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (REPEAT
+                                                                    GEN_TAC)
+                                                                    DISCH_TAC)
+                                                                    (SUBGOAL_THEN
+                                                                    `&2 * x pow 2 + &6 * z pow 2 + (&2 * y + w) pow 2 +
     &7 * w pow 2 = &20`
-  (LABEL_TAC "sum") THENL
-   [FIRST_X_ASSUM(MP_TAC) THEN CONV_TAC INT_RING;
-    ALL_TAC] THEN
-  MP_TAC(SPEC `x:int` INT_LE_POW_2) THEN
-  MP_TAC(SPEC `z:int` INT_LE_POW_2) THEN
-  MP_TAC(SPEC `&2 * y + w:int` INT_LE_POW_2) THEN
-  MP_TAC(SPEC `w:int` INT_LE_POW_2) THEN
-  REPEAT STRIP_TAC THEN
-  SUBGOAL_THEN `x pow 2 <= &10` ASSUME_TAC THENL
-   [ASM_INT_ARITH_TAC; ALL_TAC] THEN
-  SUBGOAL_THEN `z pow 2 <= &3` ASSUME_TAC THENL
-   [ASM_INT_ARITH_TAC; ALL_TAC] THEN
-  SUBGOAL_THEN `(&2 * y + w) pow 2 <= &20` ASSUME_TAC THENL
-   [ASM_INT_ARITH_TAC; ALL_TAC] THEN
-  SUBGOAL_THEN `w pow 2 <= &2` ASSUME_TAC THENL
-   [ASM_INT_ARITH_TAC; ALL_TAC] THEN
-  MP_TAC(MATCH_MP INT_SQ_LE_10_CASES (ASSUME `x pow 2 <= &10`)) THEN
-  DISCH_THEN(REPEAT_TCL DISJ_CASES_THEN SUBST_ALL_TAC) THEN
-  MP_TAC(MATCH_MP INT_SQ_LE_3_CASES (ASSUME `z pow 2 <= &3`)) THEN
-  DISCH_THEN(REPEAT_TCL DISJ_CASES_THEN SUBST_ALL_TAC) THEN
-  MP_TAC(MATCH_MP INT_SQ_LE_20_CASES
-    (ASSUME `(&2 * y + w) pow 2 <= &20`)) THEN
-  DISCH_THEN(REPEAT_TCL DISJ_CASES_THEN ASSUME_TAC) THEN
-  MP_TAC(MATCH_MP INT_SQ_LE_2_CASES (ASSUME `w pow 2 <= &2`)) THEN
-  DISCH_THEN(REPEAT_TCL DISJ_CASES_THEN SUBST_ALL_TAC) THEN
-  REMOVE_THEN "sum" MP_TAC THEN
-  ASM_REWRITE_TAC[] THEN CONV_TAC INT_REDUCE_CONV);;
+                                                                    (LABEL_TAC
+                                                                    "sum")))
+                                                                    [
+                                                                    then_
+                                                                    (FIRST_X_ASSUM
+                                                                    MP_TAC)
+                                                                    (CONV_TAC
+                                                                    INT_RING);
+                                                                    ALL_TAC])
+                                                                    (MP_TAC
+                                                                    (SPEC
+                                                                    `x:int`
+                                                                    INT_LE_POW_2)))
+                                                                    (
+                                                                    MP_TAC
+                                                                    (SPEC
+                                                                    `z:int`
+                                                                    INT_LE_POW_2)))
+                                                                 (MP_TAC
+                                                                    (
+                                                                    SPEC
+                                                                    `&2 * y + w:int`
+                                                                    INT_LE_POW_2)))
+                                                              (MP_TAC
+                                                                 (SPEC
+                                                                    `w:int`
+                                                                    INT_LE_POW_2)))
+                                                           (REPEAT STRIP_TAC))
+                                                        (SUBGOAL_THEN
+                                                           `x pow 2 <= &10`
+                                                           ASSUME_TAC))
+                                                     [ASM_INT_ARITH_TAC;
+                                                     ALL_TAC])
+                                                  (SUBGOAL_THEN
+                                                     `z pow 2 <= &3`
+                                                     ASSUME_TAC))
+                                               [ASM_INT_ARITH_TAC; ALL_TAC])
+                                            (SUBGOAL_THEN
+                                               `(&2 * y + w) pow 2 <= &20`
+                                               ASSUME_TAC))
+                                         [ASM_INT_ARITH_TAC; ALL_TAC])
+                                      (SUBGOAL_THEN
+                                         `w pow 2 <= &2`
+                                         ASSUME_TAC))
+                                   [ASM_INT_ARITH_TAC; ALL_TAC])
+                                (MP_TAC
+                                   (MATCH_MP INT_SQ_LE_10_CASES
+                                      (ASSUME `x pow 2 <= &10`))))
+                             (DISCH_THEN
+                                (REPEAT_TCL DISJ_CASES_THEN SUBST_ALL_TAC)))
+                          (MP_TAC
+                             (MATCH_MP INT_SQ_LE_3_CASES
+                                (ASSUME `z pow 2 <= &3`))))
+                       (DISCH_THEN (REPEAT_TCL DISJ_CASES_THEN SUBST_ALL_TAC)))
+                    (MP_TAC
+                       (MATCH_MP INT_SQ_LE_20_CASES
+                          (ASSUME `(&2 * y + w) pow 2 <= &20`))))
+                 (DISCH_THEN (REPEAT_TCL DISJ_CASES_THEN ASSUME_TAC)))
+              (MP_TAC
+                 (MATCH_MP INT_SQ_LE_2_CASES
+                    (ASSUME `w pow 2 <= &2`))))
+           (DISCH_THEN (REPEAT_TCL DISJ_CASES_THEN SUBST_ALL_TAC)))
+        (REMOVE_THEN "sum" MP_TAC)) (ASM_REWRITE_TAC []))
+  (CONV_TAC INT_REDUCE_CONV);
+|miz}));;
 
 let INT_YC123_NOT_10_8 = Miz3_inline.prove
  (`!x y z w:int.
@@ -179823,44 +176103,119 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 |miz}));;
 
-let INT_DC123_NOT_10_7 = prove
+let INT_DC123_NOT_10_7 = Miz3_inline.prove
  (`!x y z w:int.
      ~(x pow 2 + &2 * y pow 2 + &3 * z pow 2 +
        &2 * y * w + &2 * z * w + &7 * w pow 2 = &10)`,
-  REPEAT GEN_TAC THEN DISCH_TAC THEN
-  SUBGOAL_THEN
-   `&6 * x pow 2 + &3 * (&2 * y + w) pow 2 +
+  ("@binding:Autoformalization/fifteen_theorem.ml:9237:4:INT_DC123_NOT_10_7:0", {miz|!x y z w. (~(x pow 2 +
+  &2 * y pow 2 +
+  &3 * z pow 2 +
+  &2 * y * w +
+  &2 * z * w +
+  &7 * w pow 2 =
+  &10)) by then_
+  (then_
+     (then_
+        (then_
+           (then_
+              (then_
+                 (then_
+                    (then_
+                       (then_
+                          (then_
+                             (then_
+                                (thenl_
+                                   (then_
+                                      (thenl_
+                                         (then_
+                                            (thenl_
+                                               (then_
+                                                  (thenl_
+                                                     (then_
+                                                        (then_
+                                                           (then_
+                                                              (then_
+                                                                 (then_
+                                                                    (
+                                                                    then_
+                                                                    (thenl_
+                                                                    (then_
+                                                                    (then_
+                                                                    (REPEAT
+                                                                    GEN_TAC)
+                                                                    DISCH_TAC)
+                                                                    (SUBGOAL_THEN
+                                                                    `&6 * x pow 2 + &3 * (&2 * y + w) pow 2 +
     &2 * (&3 * z + w) pow 2 + &37 * w pow 2 = &60`
-  (LABEL_TAC "sum") THENL
-   [FIRST_X_ASSUM(MP_TAC) THEN CONV_TAC INT_RING;
-    ALL_TAC] THEN
-  MP_TAC(SPEC `x:int` INT_LE_POW_2) THEN
-  MP_TAC(SPEC `&2 * y + w:int` INT_LE_POW_2) THEN
-  MP_TAC(SPEC `&3 * z + w:int` INT_LE_POW_2) THEN
-  MP_TAC(SPEC `w:int` INT_LE_POW_2) THEN
-  REPEAT STRIP_TAC THEN
-  SUBGOAL_THEN `x pow 2 <= &10` ASSUME_TAC THENL
-   [ASM_INT_ARITH_TAC; ALL_TAC] THEN
-  SUBGOAL_THEN `(&2 * y + w) pow 2 <= &20` ASSUME_TAC THENL
-   [ASM_INT_ARITH_TAC; ALL_TAC] THEN
-  SUBGOAL_THEN `(&3 * z + w) pow 2 <= &30` ASSUME_TAC THENL
-   [ASM_INT_ARITH_TAC; ALL_TAC] THEN
-  SUBGOAL_THEN `w pow 2 <= &1` ASSUME_TAC THENL
-   [ASM_INT_ARITH_TAC; ALL_TAC] THEN
-  MP_TAC(MATCH_MP INT_SQ_LE_10_CASES (ASSUME `x pow 2 <= &10`)) THEN
-  DISCH_THEN(REPEAT_TCL DISJ_CASES_THEN SUBST_ALL_TAC) THEN
-  MP_TAC(MATCH_MP INT_SQ_LE_20_CASES
-    (ASSUME `(&2 * y + w) pow 2 <= &20`)) THEN
-  DISCH_THEN(REPEAT_TCL DISJ_CASES_THEN ASSUME_TAC) THEN
-  MP_TAC(MATCH_MP INT_SQ_LE_30_CASES
-    (ASSUME `(&3 * z + w) pow 2 <= &30`)) THEN
-  DISCH_THEN(REPEAT_TCL DISJ_CASES_THEN ASSUME_TAC) THEN
-  MP_TAC(MATCH_MP INT_SQ_LE_2_CASES
-    (MATCH_MP (INT_ARITH `w pow 2 <= &1 ==> w pow 2 <= &2`)
-      (ASSUME `w pow 2 <= &1`))) THEN
-  DISCH_THEN(REPEAT_TCL DISJ_CASES_THEN SUBST_ALL_TAC) THEN
-  REMOVE_THEN "sum" MP_TAC THEN
-  ASM_REWRITE_TAC[] THEN CONV_TAC INT_REDUCE_CONV);;
+                                                                    (LABEL_TAC
+                                                                    "sum")))
+                                                                    [
+                                                                    then_
+                                                                    (FIRST_X_ASSUM
+                                                                    MP_TAC)
+                                                                    (CONV_TAC
+                                                                    INT_RING);
+                                                                    ALL_TAC])
+                                                                    (MP_TAC
+                                                                    (SPEC
+                                                                    `x:int`
+                                                                    INT_LE_POW_2)))
+                                                                    (
+                                                                    MP_TAC
+                                                                    (SPEC
+                                                                    `&2 * y + w:int`
+                                                                    INT_LE_POW_2)))
+                                                                 (MP_TAC
+                                                                    (
+                                                                    SPEC
+                                                                    `&3 * z + w:int`
+                                                                    INT_LE_POW_2)))
+                                                              (MP_TAC
+                                                                 (SPEC
+                                                                    `w:int`
+                                                                    INT_LE_POW_2)))
+                                                           (REPEAT STRIP_TAC))
+                                                        (SUBGOAL_THEN
+                                                           `x pow 2 <= &10`
+                                                           ASSUME_TAC))
+                                                     [ASM_INT_ARITH_TAC;
+                                                     ALL_TAC])
+                                                  (SUBGOAL_THEN
+                                                     `(&2 * y + w) pow 2 <= &20`
+                                                     ASSUME_TAC))
+                                               [ASM_INT_ARITH_TAC; ALL_TAC])
+                                            (SUBGOAL_THEN
+                                               `(&3 * z + w) pow 2 <= &30`
+                                               ASSUME_TAC))
+                                         [ASM_INT_ARITH_TAC; ALL_TAC])
+                                      (SUBGOAL_THEN
+                                         `w pow 2 <= &1`
+                                         ASSUME_TAC))
+                                   [ASM_INT_ARITH_TAC; ALL_TAC])
+                                (MP_TAC
+                                   (MATCH_MP INT_SQ_LE_10_CASES
+                                      (ASSUME `x pow 2 <= &10`))))
+                             (DISCH_THEN
+                                (REPEAT_TCL DISJ_CASES_THEN SUBST_ALL_TAC)))
+                          (MP_TAC
+                             (MATCH_MP INT_SQ_LE_20_CASES
+                                (ASSUME
+                                   `(&2 * y + w) pow 2 <= &20`))))
+                       (DISCH_THEN (REPEAT_TCL DISJ_CASES_THEN ASSUME_TAC)))
+                    (MP_TAC
+                       (MATCH_MP INT_SQ_LE_30_CASES
+                          (ASSUME `(&3 * z + w) pow 2 <= &30`))))
+                 (DISCH_THEN (REPEAT_TCL DISJ_CASES_THEN ASSUME_TAC)))
+              (MP_TAC
+                 (MATCH_MP INT_SQ_LE_2_CASES
+                    (MATCH_MP
+                       (INT_ARITH
+                          `w pow 2 <= &1 ==> w pow 2 <= &2`)
+                       (ASSUME `w pow 2 <= &1`)))))
+           (DISCH_THEN (REPEAT_TCL DISJ_CASES_THEN SUBST_ALL_TAC)))
+        (REMOVE_THEN "sum" MP_TAC)) (ASM_REWRITE_TAC []))
+  (CONV_TAC INT_REDUCE_CONV);
+|miz}));;
 
 let IQ_YC123_NOT_REPRESENTS_10_4 = Miz3_inline.prove
  (`~iq_represents 4
@@ -352084,13 +348439,19 @@ qed by MATCH_MP_TAC
      `42:num`] CROSS124_GENERIC_CHILD_UNIVERSAL_OF_MAYBE_BASE), sufficient;
 |miz}));;
 
-let CROSS124_10_2_BASE = prove
+let CROSS124_10_2_BASE = Miz3_inline.prove
  (`!n:num.
      0 < n /\ n <= 5670 /\
      ~(4 divides n) /\ ~(49 divides n) /\
      cross124_maybe_check n
      ==> cross124_child_rep (&1) (&0) (&2) n`,
-  CROSS124_QUOTIENT_BASE_TAC 1 0 2 5670);;
+  ("@binding:Autoformalization/fifteen_theorem.ml:27087:4:CROSS124_10_2_BASE:0", {miz|!n. (0 < n /\
+n <= 5670 /\
+~(4 divides n) /\
+~(49 divides n) /\
+cross124_maybe_check n
+==> cross124_child_rep (&1) (&0) (&2) n) by CROSS124_QUOTIENT_BASE_TAC 1 0 2 5670;
+|miz}));;
 
 let CROSS124_10_2_UNIVERSAL = Miz3_inline.prove
  (`!n:num. 0 < n ==> cross124_child_rep (&1) (&0) (&2) n`,
@@ -352125,13 +348486,19 @@ qed by MATCH_MP_TAC
      `70:num`] CROSS124_GENERIC_CHILD_UNIVERSAL_OF_MAYBE_BASE), sufficient;
 |miz}));;
 
-let CROSS124_1_NEG1_3_BASE = prove
+let CROSS124_1_NEG1_3_BASE = Miz3_inline.prove
  (`!n:num.
      0 < n /\ n <= 7371 /\
      ~(4 divides n) /\ ~(49 divides n) /\
      cross124_maybe_check n
      ==> cross124_child_rep (&1) (-- &1) (&3) n`,
-  CROSS124_QUOTIENT_BASE_TAC 1 (-1) 3 7371);;
+  ("@binding:Autoformalization/fifteen_theorem.ml:27105:4:CROSS124_1_NEG1_3_BASE:0", {miz|!n. (0 < n /\
+n <= 7371 /\
+~(4 divides n) /\
+~(49 divides n) /\
+cross124_maybe_check n
+==> cross124_child_rep (&1) (-- &1) (&3) n) by CROSS124_QUOTIENT_BASE_TAC 1 (-1) 3 7371;
+|miz}));;
 
 let CROSS124_1_NEG1_3_UNIVERSAL = Miz3_inline.prove
  (`!n:num. 0 < n ==> cross124_child_rep (&1) (-- &1) (&3) n`,
@@ -352166,13 +348533,19 @@ qed by MATCH_MP_TAC
      `91:num`] CROSS124_GENERIC_CHILD_UNIVERSAL_OF_MAYBE_BASE), sufficient;
 |miz}));;
 
-let CROSS124_10_3_BASE = prove
+let CROSS124_10_3_BASE = Miz3_inline.prove
  (`!n:num.
      0 < n /\ n <= 9639 /\
      ~(4 divides n) /\ ~(49 divides n) /\
      cross124_maybe_check n
      ==> cross124_child_rep (&1) (&0) (&3) n`,
-  CROSS124_QUOTIENT_BASE_TAC 1 0 3 9639);;
+  ("@binding:Autoformalization/fifteen_theorem.ml:27123:4:CROSS124_10_3_BASE:0", {miz|!n. (0 < n /\
+n <= 9639 /\
+~(4 divides n) /\
+~(49 divides n) /\
+cross124_maybe_check n
+==> cross124_child_rep (&1) (&0) (&3) n) by CROSS124_QUOTIENT_BASE_TAC 1 0 3 9639;
+|miz}));;
 
 let CROSS124_10_3_UNIVERSAL = Miz3_inline.prove
  (`!n:num. 0 < n ==> cross124_child_rep (&1) (&0) (&3) n`,
@@ -352258,13 +348631,19 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),2;
 |miz}));;
 
-let CROSS124_0_NEG1_3_BASE = prove
+let CROSS124_0_NEG1_3_BASE = Miz3_inline.prove
  (`!n:num.
      0 < n /\ n <= 10773 /\
      ~(4 divides n) /\ ~(49 divides n) /\
      cross124_maybe_check n
      ==> cross124_child_rep (&0) (-- &1) (&3) n`,
-  CROSS124_QUOTIENT_BASE_TAC 0 (-1) 3 10773);;
+  ("@binding:Autoformalization/fifteen_theorem.ml:27159:4:CROSS124_0_NEG1_3_BASE:0", {miz|!n. (0 < n /\
+n <= 10773 /\
+~(4 divides n) /\
+~(49 divides n) /\
+cross124_maybe_check n
+==> cross124_child_rep (&0) (-- &1) (&3) n) by CROSS124_QUOTIENT_BASE_TAC 0 (-1) 3 10773;
+|miz}));;
 
 let CROSS124_0_NEG1_3_UNIVERSAL = Miz3_inline.prove
  (`!n:num. 0 < n ==> cross124_child_rep (&0) (-- &1) (&3) n`,
@@ -352341,13 +348720,19 @@ let CROSS124_1_NEG1_4_FINITE_SHIFT = Miz3_inline.prove
              ~(num_shift_rem r49 (140 * s EXP 2) 49 = 42)) [1] by CROSS124_BOUNDED_FINITE_SHIFT_SELECTOR_TAC;
 |miz}));;
 
-let CROSS124_1_NEG1_4_BASE = prove
+let CROSS124_1_NEG1_4_BASE = Miz3_inline.prove
  (`!n:num.
      0 < n /\ n <= 11340 /\
      ~(4 divides n) /\ ~(49 divides n) /\
      cross124_maybe_check n
      ==> cross124_child_rep (&1) (-- &1) (&4) n`,
-  CROSS124_QUOTIENT_BASE_TAC 1 (-1) 4 11340);;
+  ("@binding:Autoformalization/fifteen_theorem.ml:27190:4:CROSS124_1_NEG1_4_BASE:0", {miz|!n. (0 < n /\
+n <= 11340 /\
+~(4 divides n) /\
+~(49 divides n) /\
+cross124_maybe_check n
+==> cross124_child_rep (&1) (-- &1) (&4) n) by CROSS124_QUOTIENT_BASE_TAC 1 (-1) 4 11340;
+|miz}));;
 
 let CROSS124_1_NEG1_4_UNIVERSAL = Miz3_inline.prove
  (`!n:num. 0 < n ==> cross124_child_rep (&1) (-- &1) (&4) n`,
@@ -352424,13 +348809,19 @@ let CROSS124_0_NEG1_4_FINITE_SHIFT = Miz3_inline.prove
              ~(num_shift_rem r49 (182 * s EXP 2) 49 = 42)) [1] by CROSS124_BOUNDED_FINITE_SHIFT_SELECTOR_TAC;
 |miz}));;
 
-let CROSS124_0_NEG1_4_BASE = prove
+let CROSS124_0_NEG1_4_BASE = Miz3_inline.prove
  (`!n:num.
      0 < n /\ n <= 6552 /\
      ~(4 divides n) /\ ~(49 divides n) /\
      cross124_maybe_check n
      ==> cross124_child_rep (&0) (-- &1) (&4) n`,
-  CROSS124_QUOTIENT_BASE_TAC 0 (-1) 4 6552);;
+  ("@binding:Autoformalization/fifteen_theorem.ml:27221:4:CROSS124_0_NEG1_4_BASE:0", {miz|!n. (0 < n /\
+n <= 6552 /\
+~(4 divides n) /\
+~(49 divides n) /\
+cross124_maybe_check n
+==> cross124_child_rep (&0) (-- &1) (&4) n) by CROSS124_QUOTIENT_BASE_TAC 0 (-1) 4 6552;
+|miz}));;
 
 let CROSS124_0_NEG1_4_UNIVERSAL = Miz3_inline.prove
  (`!n:num. 0 < n ==> cross124_child_rep (&0) (-- &1) (&4) n`,
@@ -352507,13 +348898,19 @@ let CROSS124_10_5_FINITE_SHIFT = Miz3_inline.prove
              ~(num_shift_rem r49 (217 * s EXP 2) 49 = 42)) [1] by CROSS124_BOUNDED_FINITE_SHIFT_SELECTOR_TAC;
 |miz}));;
 
-let CROSS124_10_5_BASE = prove
+let CROSS124_10_5_BASE = Miz3_inline.prove
  (`!n:num.
      0 < n /\ n <= 17577 /\
      ~(4 divides n) /\ ~(49 divides n) /\
      cross124_maybe_check n
      ==> cross124_child_rep (&1) (&0) (&5) n`,
-  CROSS124_QUOTIENT_BASE_TAC 1 0 5 17577);;
+  ("@binding:Autoformalization/fifteen_theorem.ml:27252:4:CROSS124_10_5_BASE:0", {miz|!n. (0 < n /\
+n <= 17577 /\
+~(4 divides n) /\
+~(49 divides n) /\
+cross124_maybe_check n
+==> cross124_child_rep (&1) (&0) (&5) n) by CROSS124_QUOTIENT_BASE_TAC 1 0 5 17577;
+|miz}));;
 
 let CROSS124_10_5_UNIVERSAL = Miz3_inline.prove
  (`!n:num. 0 < n ==> cross124_child_rep (&1) (&0) (&5) n`,
@@ -352590,13 +348987,19 @@ let CROSS124_1_NEG1_6_FINITE_SHIFT = Miz3_inline.prove
              ~(num_shift_rem r49 (238 * s EXP 2) 49 = 42)) [1] by CROSS124_BOUNDED_FINITE_SHIFT_SELECTOR_TAC;
 |miz}));;
 
-let CROSS124_1_NEG1_6_BASE = prove
+let CROSS124_1_NEG1_6_BASE = Miz3_inline.prove
  (`!n:num.
      0 < n /\ n <= 8568 /\
      ~(4 divides n) /\ ~(49 divides n) /\
      cross124_maybe_check n
      ==> cross124_child_rep (&1) (-- &1) (&6) n`,
-  CROSS124_QUOTIENT_BASE_TAC 1 (-1) 6 8568);;
+  ("@binding:Autoformalization/fifteen_theorem.ml:27283:4:CROSS124_1_NEG1_6_BASE:0", {miz|!n. (0 < n /\
+n <= 8568 /\
+~(4 divides n) /\
+~(49 divides n) /\
+cross124_maybe_check n
+==> cross124_child_rep (&1) (-- &1) (&6) n) by CROSS124_QUOTIENT_BASE_TAC 1 (-1) 6 8568;
+|miz}));;
 
 let CROSS124_1_NEG1_6_UNIVERSAL = Miz3_inline.prove
  (`!n:num. 0 < n ==> cross124_child_rep (&1) (-- &1) (&6) n`,
@@ -352673,13 +349076,19 @@ let CROSS124_10_6_FINITE_SHIFT = Miz3_inline.prove
              ~(num_shift_rem r49 (266 * s EXP 2) 49 = 42)) [1] by CROSS124_BOUNDED_FINITE_SHIFT_SELECTOR_TAC;
 |miz}));;
 
-let CROSS124_10_6_BASE = prove
+let CROSS124_10_6_BASE = Miz3_inline.prove
  (`!n:num.
      0 < n /\ n <= 9576 /\
      ~(4 divides n) /\ ~(49 divides n) /\
      cross124_maybe_check n
      ==> cross124_child_rep (&1) (&0) (&6) n`,
-  CROSS124_QUOTIENT_BASE_TAC 1 0 6 9576);;
+  ("@binding:Autoformalization/fifteen_theorem.ml:27314:4:CROSS124_10_6_BASE:0", {miz|!n. (0 < n /\
+n <= 9576 /\
+~(4 divides n) /\
+~(49 divides n) /\
+cross124_maybe_check n
+==> cross124_child_rep (&1) (&0) (&6) n) by CROSS124_QUOTIENT_BASE_TAC 1 0 6 9576;
+|miz}));;
 
 let CROSS124_10_6_UNIVERSAL = Miz3_inline.prove
  (`!n:num. 0 < n ==> cross124_child_rep (&1) (&0) (&6) n`,
@@ -352756,13 +349165,19 @@ let CROSS124_0_NEG1_6_FINITE_SHIFT = Miz3_inline.prove
              ~(num_shift_rem r49 (280 * s EXP 2) 49 = 42)) [1] by CROSS124_BOUNDED_FINITE_SHIFT_SELECTOR_TAC;
 |miz}));;
 
-let CROSS124_0_NEG1_6_BASE = prove
+let CROSS124_0_NEG1_6_BASE = Miz3_inline.prove
  (`!n:num.
      0 < n /\ n <= 22680 /\
      ~(4 divides n) /\ ~(49 divides n) /\
      cross124_maybe_check n
      ==> cross124_child_rep (&0) (-- &1) (&6) n`,
-  CROSS124_QUOTIENT_BASE_TAC 0 (-1) 6 22680);;
+  ("@binding:Autoformalization/fifteen_theorem.ml:27345:4:CROSS124_0_NEG1_6_BASE:0", {miz|!n. (0 < n /\
+n <= 22680 /\
+~(4 divides n) /\
+~(49 divides n) /\
+cross124_maybe_check n
+==> cross124_child_rep (&0) (-- &1) (&6) n) by CROSS124_QUOTIENT_BASE_TAC 0 (-1) 6 22680;
+|miz}));;
 
 let CROSS124_0_NEG1_6_UNIVERSAL = Miz3_inline.prove
  (`!n:num. 0 < n ==> cross124_child_rep (&0) (-- &1) (&6) n`,
@@ -352839,13 +349254,19 @@ let CROSS124_1_NEG1_7_FINITE_SHIFT = Miz3_inline.prove
              ~(num_shift_rem r49 (287 * s EXP 2) 49 = 42)) [1] by CROSS124_BOUNDED_FINITE_SHIFT_SELECTOR_TAC;
 |miz}));;
 
-let CROSS124_1_NEG1_7_BASE = prove
+let CROSS124_1_NEG1_7_BASE = Miz3_inline.prove
  (`!n:num.
      0 < n /\ n <= 23247 /\
      ~(4 divides n) /\ ~(49 divides n) /\
      cross124_maybe_check n
      ==> cross124_child_rep (&1) (-- &1) (&7) n`,
-  CROSS124_QUOTIENT_BASE_TAC 1 (-1) 7 23247);;
+  ("@binding:Autoformalization/fifteen_theorem.ml:27376:4:CROSS124_1_NEG1_7_BASE:0", {miz|!n. (0 < n /\
+n <= 23247 /\
+~(4 divides n) /\
+~(49 divides n) /\
+cross124_maybe_check n
+==> cross124_child_rep (&1) (-- &1) (&7) n) by CROSS124_QUOTIENT_BASE_TAC 1 (-1) 7 23247;
+|miz}));;
 
 let CROSS124_1_NEG1_7_UNIVERSAL = Miz3_inline.prove
  (`!n:num. 0 < n ==> cross124_child_rep (&1) (-- &1) (&7) n`,
@@ -352922,13 +349343,19 @@ let CROSS124_0_NEG1_7_FINITE_SHIFT = Miz3_inline.prove
              ~(num_shift_rem r49 (329 * s EXP 2) 49 = 42)) [1] by CROSS124_BOUNDED_FINITE_SHIFT_SELECTOR_TAC;
 |miz}));;
 
-let CROSS124_0_NEG1_7_BASE = prove
+let CROSS124_0_NEG1_7_BASE = Miz3_inline.prove
  (`!n:num.
      0 < n /\ n <= 26649 /\
      ~(4 divides n) /\ ~(49 divides n) /\
      cross124_maybe_check n
      ==> cross124_child_rep (&0) (-- &1) (&7) n`,
-  CROSS124_QUOTIENT_BASE_TAC 0 (-1) 7 26649);;
+  ("@binding:Autoformalization/fifteen_theorem.ml:27407:4:CROSS124_0_NEG1_7_BASE:0", {miz|!n. (0 < n /\
+n <= 26649 /\
+~(4 divides n) /\
+~(49 divides n) /\
+cross124_maybe_check n
+==> cross124_child_rep (&0) (-- &1) (&7) n) by CROSS124_QUOTIENT_BASE_TAC 0 (-1) 7 26649;
+|miz}));;
 
 let CROSS124_0_NEG1_7_UNIVERSAL = Miz3_inline.prove
  (`!n:num. 0 < n ==> cross124_child_rep (&0) (-- &1) (&7) n`,

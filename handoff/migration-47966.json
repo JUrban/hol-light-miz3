@@ -1,0 +1,48 @@
+{
+  "tag": "miz3-migration-47966",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_files": 677,
+  "source_positions": 47966,
+  "files_with_proofs": 463,
+  "complete_file_receipts": 459,
+  "positions_with_original_inventory": 47722,
+  "positions_with_archived_original_inventory": 47966,
+  "original_call_digests": 41537,
+  "positions_with_source_window_checks": 200,
+  "proof_provenance": {
+    "proofs": 47966,
+    "exporter_recorded": 10441,
+    "archived_automatic": 31617,
+    "hand_edited": 13,
+    "upstream_miz3": 210,
+    "changed_after_export": 0,
+    "unknown": 5685,
+    "repaired_source_context": 410
+  },
+  "importer_runtime_commit": "09e30544a022fda2b20121d6690fabc60be2894c",
+  "ocaml": "4.14.1",
+  "camlp5": "8.02.01",
+  "zarith": "1.14",
+  "native_import_regression": "passed",
+  "updated_sources": {
+    "Autoformalization/fifteen_theorem.ml": 979
+  },
+  "assets": {
+    "hol-light-miz3-source-release.zip": {
+      "bytes": 76253727,
+      "sha256": "4c1861b2b0d26226d0d71a6c71871e2ad50279c850b39fcefe62d7400225ce26"
+    },
+    "hol-light-miz3-checked-corpus.zip": {
+      "bytes": 269797602,
+      "sha256": "259155b0f7a53323d6a1a4217d7d368aa6ba9c18251b8f382351248df1fd9b6e"
+    },
+    "hol-light-miz3-original-file-coverage-47966.csv": {
+      "bytes": 79444,
+      "sha256": "5bf309724928bb5103f0b5ad63c5b94a134ffcc8b05b71187475f079ed522cb9"
+    },
+    "hol-light-miz3-file-evidence-47966.jsonl.gz": {
+      "bytes": 3213222,
+      "sha256": "c586bb1da23e3cd6dbd1de1128524fdad750c0d6bc8fef08afcffcadc843591d"
+    }
+  }
+}

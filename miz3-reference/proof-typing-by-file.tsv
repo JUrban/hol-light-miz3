@@ -19,8 +19,8 @@ Examples/pell.ml	69	44349	119
 100/transcendence.ml	958	44147	184
 Multivariate/determinants.ml	321	42552	165
 Library/primitive.ml	57	40733	114
-Autoformalization/fifteen_theorem.ml	963	36869	65
 Geometric_Algebra/geometricalgebra.ml	227	34456	126
+Autoformalization/fifteen_theorem.ml	979	31553	57
 100/polyhedron.ml	53	31024	139
 Multivariate/cauchy.ml	480	26317	151
 Rqe/asym.ml	128	23925	78

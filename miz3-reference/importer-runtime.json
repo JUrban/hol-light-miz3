@@ -1,16 +1,16 @@
 {
   "files": {
-    "HOL_IMPORT.md": "638f7ad953ea94d95ebb3955ffc6a059972eca279fa0d99b1937a2c7ab8c11ab",
+    "HOL_IMPORT.md": "a57ab1e3536ffbf03c71da5bf2ca7a5ba7dd120d9f5e7530fcf4554e7a4aecd6",
     "build_miz3_sources.py": "ba16f6bddba197fc16d5427386f9a6ce9e434455169964c58ec210dd0ec46823",
     "cdd_cert_integer.py": "1c1a83f9b34159bf9f52ae4e08f68926579c21ad5df1805753b23cdfabe650c1",
     "hol_miz3_worker.py": "71b91bec6e97fc5d962e030b638c761f6b054c16d4ffb76ffeb60222b4826183",
-    "miz3.ml": "fdb6ac2b8cd7d512319bce7df3213744877b8f0e9c5cc3fab963f7556b013216",
+    "miz3.ml": "b4a9041625c0ebb7ff35560b8932eb991a2eab28f2316c619229255279459764",
     "miz3_binding_log.ml": "50fb5b6d4ab7b2a98a89ed8258a2cc53c5d0c44697c1d0506dd638c820897abc",
     "miz3_corpus_profile.ml": "4b9b2eea89d5ad2e6525142e68b8791967d75357edd91ff7d3d4f13c5d22c34f",
     "miz3_dmtcp.py": "e582730e0b02f3c560b9c289774101996d9bbe6267a687fa18b9360c93830282",
     "miz3_hol_batch.ml": "6875d4101fc704fce718ef68d614b45e4db52671e939a7f805506a7ce60d8cda",
     "miz3_hol_driver.ml": "0b02d144ae901717f98cd5dbc3930c139cc6836d9b18b846f499d74b5de3b8fc",
-    "miz3_hol_history.ml": "7eb4da359d5cda12fc61ed5f349219894a818009d72d91496bbf41f01cb344c4",
+    "miz3_hol_history.ml": "d2227cabe939f8eafbf42e5422e6594c3a12bec1f8517c37f1d5c489b0b4427f",
     "miz3_hol_jobs.ml": "52c7658f16f076fc1015a7b0a0fbd40b08b7a6dd64b9706fb963aaeef21a9c10",
     "miz3_hol_recheck.ml": "7935e777525a7289f40e3c955057211e62e77815b6fc6c992347132649ea2814",
     "miz3_inline.ml": "2787d93f0c92e4accfbfcd9db6a274f51150542cc6e3e2ff9663fc578f395957",
@@ -36,17 +36,17 @@
     "run_hol_miz3.py": "b8ef7e16bb103ccbcb1e9bb073f0328002e4aba772a914c77ff3f7270208b6ee",
     "run_hol_miz3_batches.py": "c53ed30f951cadbac76fd627dc2489affc76b5d1b184af544a556dac1baf9ba1",
     "run_hol_miz3_corpus.py": "df3ffd1613ebd4802d56d5217696b7c8dee5b7579ccc70713c36249bd48070ae",
-    "test_hol_import.ml": "b0d7c0f9d0d02cc94a1902cce24935cb67e7b0c1a4cbfe53a53499ee58d9af73",
+    "test_hol_import.ml": "ac92fcca22c4ed8a02bcab3da0e42982f4d5bb112324c5bd1b1b5aa8e9098d38",
     "test_partial_producer.py": "dae30138b693c436b20ed581ca107bfa2b793c60c75f9eb066a2bdc9889e0417",
     "test_partial_reader.py": "474508620fb902b2f9da1bfcc9ec49b218c8ee71a065a66cb3475e676ede0cad",
     "test_proof_provenance.py": "ff5959bb6dcbe06f9b178e4b6108a6e8bec1e8a44905e8a2cf6b525a8ff1ecdb",
-    "test_source_sequents.py": "48f7c970f3271a7d4a240b812971fea81f4a5f24d2435273932c402858bc7b21",
+    "test_source_sequents.py": "6464a870eea770063212cc31a60dc8ff0a99cc653bdec01e34d491c83f59332b",
     "test_source_settings.ml": "0acbcdee14d8404402d54608bfa8320ea96c43a2d8ad8c0408af006311390d98",
     "verify_miz3_corpus.py": "ae6cc0fcad9f26e7ced062ac0d44ecd0b6c717bf91615e3463b830a9cb487f1e",
     "verify_miz3_sources.py": "2565bf09f25daa44e08dac0203add2e5e4aef4e0f989c48a3d73ccd7ccafc375"
   },
-  "importer_commit": "7d4467573a34dc49ff633812deed91327bbb697d",
+  "importer_commit": "09e30544a022fda2b20121d6690fabc60be2894c",
   "native_import_regression": "passed",
   "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
-  "transcript_sha256": "413afb99de68b5317ec7913c1525e50cc1e15e629bac5a2ad87aac87a69ec5c3"
+  "transcript_sha256": "79cc8c04452f802c52b5586d9393ba871718fa86d7cf7496297e57bfe06f1eea"
 }

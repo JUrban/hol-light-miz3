@@ -75,7 +75,7 @@ Arithmetic/pa.ml	1	0	0	0	11449	11449
 Arithmetic/sigmacomplete.ml	52	26	12	505	1012	347957
 Arithmetic/tarski.ml	24	18	6	117	2361	190489
 Autoformalization/carleson.ml	1800	148	140	3606	3093	438985
-Autoformalization/fifteen_theorem.ml	963	121	118	5923	1955	4612274
+Autoformalization/fifteen_theorem.ml	979	121	118	5923	1879	4612274
 Autoformalization/fourier_transform.ml	341	15	15	349	2223	217609
 Autoformalization/sarkovskii.ml	157	108	107	4292	5056	1226900
 Autoformalization/three_squares.ml	89	18	16	476	1350	72490
