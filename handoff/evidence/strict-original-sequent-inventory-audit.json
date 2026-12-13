@@ -1,0 +1,31 @@
+{
+  "complete_file_receipts": 459,
+  "file_evidence": {
+    "exact_binding_calls": 74,
+    "generator_calls": 129,
+    "observer_failure_calls": 0,
+    "original_files": 677,
+    "original_load_failure_calls": 7,
+    "retained_calls": 210
+  },
+  "files_with_proofs": 463,
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47927",
+  "importer_runtime_commit": "09e30544a022fda2b20121d6690fabc60be2894c",
+  "original_call_digests": 41537,
+  "original_files": 677,
+  "positions_with_archived_original_inventory": 47927,
+  "positions_with_original_inventory": 47683,
+  "positions_with_source_window_checks": 200,
+  "proof_provenance": {
+    "archived_automatic": 31469,
+    "changed_after_export": 0,
+    "exporter_recorded": 10248,
+    "hand_edited": 13,
+    "proofs": 47927,
+    "repaired_source_context": 408,
+    "unknown": 5987,
+    "upstream_miz3": 210
+  },
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "source_positions": 47927
+}

@@ -131,7 +131,7 @@ def audit_prior_originals(corpus, mappings, sequents, pairs):
                     f'Different prior original sequent at {selector}')
 
 
-def audit(stock, source, corpus):
+def audit(stock, source, corpus, *, require_original_inventories=False):
     pin = source.read(REFERENCE + 'revision.txt').decode().strip()
     require(json.loads(corpus.read('summary.json'))['commit'] == pin, 'Corpus and source revisions differ')
     for archive in (source, corpus):
@@ -196,6 +196,7 @@ def audit(stock, source, corpus):
     receipts = 0
     window_positions = 0
     original_inventories = 0
+    absent_from_proof_inventory = {}
     original_call_digests = 0
     args = ['git', '-C', str(stock), 'archive', '--format=tar', pin]
     with ZipFile(BytesIO(source.read(REFERENCE + 'original-sequents.zip'))) as sequents, subprocess.Popen(args, stdout=subprocess.PIPE) as git:
@@ -278,12 +279,29 @@ def audit(stock, source, corpus):
                     require(sequent == corpus.read(member.removesuffix('.miz') + '.sequent'), selector)
                     require(sha256(sequent).hexdigest() == proof['sequent_sha256'], selector)
                     inventory = prefix + 'inventory.tsv'
+                    digest = md5(sequent).hexdigest()
                     if inventory in corpus.NameToInfo and selector in pairs(corpus, inventory):
-                        require(md5(sequent).hexdigest() == pairs(corpus, inventory)[selector], selector)
+                        require(digest == pairs(corpus, inventory)[selector], selector)
                         original_inventories += 1
+                    else:
+                        absent_from_proof_inventory[selector] = digest
         git.stdout.close()
         require(git.wait() == 0, 'Unable to read the pinned Git tree')
         audit_prior_originals(corpus, mappings, sequents, pairs)
+    # A later re-export can reuse a sequent independently recorded in an
+    # earlier original-source run. Match the selector and serialized digest.
+    unmatched = absent_from_proof_inventory.copy()
+    for member in corpus.namelist():
+        if not unmatched:
+            break
+        if member.startswith('runs/') and member.endswith('/inventory.tsv'):
+            for line in corpus.read(member).decode().splitlines():
+                selector, _, digest = line.partition('\t')
+                if unmatched.get(selector) == digest:
+                    del unmatched[selector]
+    if require_original_inventories:
+        require(not unmatched, 'Missing archived original inventory for '
+                f'{len(unmatched)} proof positions ({", ".join(sorted(unmatched)[:5])})')
     require(seen == files.keys() and set(placements) <= seen, 'Original tracked sources and published ledger differ')
     if typing_available:
         require(source.read(typing_member) == typing_report(typing_candidates).encode(),
@@ -299,6 +317,7 @@ def audit(stock, source, corpus):
         require(current_files == seen, 'Typing history and current edition list different source files')
     result = dict(source_commit=pin, original_files=len(seen), source_positions=len(rows), files_with_proofs=len(placements),
                   complete_file_receipts=receipts, positions_with_original_inventory=original_inventories,
+                  positions_with_archived_original_inventory=len(rows)-len(unmatched),
                   original_call_digests=original_call_digests, positions_with_source_window_checks=window_positions)
     provenance_members = {REFERENCE + name for name in (PROVENANCE_PROOFS, PROVENANCE_FILES, PROVENANCE_HISTORY)}
     if provenance_members & source.NameToInfo.keys():
@@ -334,11 +353,13 @@ if __name__ == '__main__':
     parser.add_argument('--corpus', required=True, type=Path)
     parser.add_argument('--ledger', type=Path, help='verify the companion gzip file evidence ledger')
     parser.add_argument('--state', type=Path, help='also validate ledger runtime references against the restored checkpoint')
+    parser.add_argument('--require-original-inventories', action='store_true',
+                        help='require an exact archived original inventory entry for every selected proof')
     args = parser.parse_args()
     if args.state is not None and args.ledger is None:
         parser.error('--state requires --ledger')
     with ZipFile(args.source) as source, ZipFile(args.corpus) as corpus:
-        result = audit(args.stock, source, corpus)
+        result = audit(args.stock, source, corpus, require_original_inventories=args.require_original_inventories)
         if args.ledger is not None:
             result['file_evidence'] = audit_file_evidence(args.stock, source, corpus, args.ledger, args.state)
         print(json.dumps(result, indent=2))
