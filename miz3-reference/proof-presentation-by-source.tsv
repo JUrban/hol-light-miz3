@@ -298,7 +298,7 @@ Model/semantics.ml	30	11	10	631	3510	1192502
 Model/syntax.ml	33	10	7	166	983	46661
 Multivariate/canal.ml	336	16	15	651	283	85739
 Multivariate/cauchy.ml	480	81	81	12438	3221	1045529
-Multivariate/clifford.ml	64	2	2	34	523	30997
+Multivariate/clifford.ml	96	2	2	34	229	30997
 Multivariate/complexes.ml	310	6	5	81	110	63059
 Multivariate/convex.ml	925	76	71	3672	1259	540507
 Multivariate/cross.ml	40	0	0	0	123	95259

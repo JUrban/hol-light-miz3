@@ -1555,14 +1555,54 @@ proof
 qed by REWRITE_TAC [bilinear; linear; Product_DEF], sufficient;
 |miz}));;
 
-let PRODUCT_LADD = (MATCH_MP BILINEAR_LADD o SPEC_ALL) BILINEAR_PRODUCT;;
-let PRODUCT_RADD = (MATCH_MP BILINEAR_RADD o SPEC_ALL) BILINEAR_PRODUCT;;
-let PRODUCT_LMUL = (MATCH_MP BILINEAR_LMUL o SPEC_ALL) BILINEAR_PRODUCT;;
-let PRODUCT_RMUL = (MATCH_MP BILINEAR_RMUL o SPEC_ALL) BILINEAR_PRODUCT;;
-let PRODUCT_LNEG = (MATCH_MP BILINEAR_LNEG o SPEC_ALL) BILINEAR_PRODUCT;;
-let PRODUCT_RNEG = (MATCH_MP BILINEAR_RNEG o SPEC_ALL) BILINEAR_PRODUCT;;
-let PRODUCT_LZERO = (MATCH_MP BILINEAR_LZERO o SPEC_ALL) BILINEAR_PRODUCT;;
-let PRODUCT_RZERO = (MATCH_MP BILINEAR_RZERO o SPEC_ALL) BILINEAR_PRODUCT;;
+let PRODUCT_LADD = (Miz3_inline.theorem "@binding:Multivariate/clifford.ml:392:4:PRODUCT_LADD:0" {miz|parameter mult be (num->bool)->(num->bool)->real;
+parameter op be (num->bool)->(num->bool)->num->bool;
+(!(x :real^(?286692)multivector).
+ !y z.
+     Product mult op (vector_add x y) z =
+     vector_add (Product mult op x z) (Product mult op y z)) [1] by exec_tactic "MIZ3_HOL_RULE ((MATCH_MP BILINEAR_LADD) (SPEC_ALL BILINEAR_PRODUCT))";
+|miz});;
+let PRODUCT_RADD = (Miz3_inline.theorem "@binding:Multivariate/clifford.ml:393:4:PRODUCT_RADD:0" {miz|parameter mult be (num->bool)->(num->bool)->real;
+parameter op be (num->bool)->(num->bool)->num->bool;
+(!(x :real^(?286692)multivector).
+ !y z.
+     Product mult op x (vector_add y z) =
+     vector_add (Product mult op x y) (Product mult op x z)) [1] by exec_tactic "MIZ3_HOL_RULE ((MATCH_MP BILINEAR_RADD) (SPEC_ALL BILINEAR_PRODUCT))";
+|miz});;
+let PRODUCT_LMUL = (Miz3_inline.theorem "@binding:Multivariate/clifford.ml:394:4:PRODUCT_LMUL:0" {miz|parameter mult be (num->bool)->(num->bool)->real;
+parameter op be (num->bool)->(num->bool)->num->bool;
+!c (x :real^(?286692)multivector) y.
+    Product mult op (c % (x :real^(?286692)multivector)) y =
+    c % Product mult op (x :real^(?286692)multivector) y [1] by exec_tactic "MIZ3_HOL_RULE ((MATCH_MP BILINEAR_LMUL) (SPEC_ALL BILINEAR_PRODUCT))";
+|miz});;
+let PRODUCT_RMUL = (Miz3_inline.theorem "@binding:Multivariate/clifford.ml:395:4:PRODUCT_RMUL:0" {miz|parameter mult be (num->bool)->(num->bool)->real;
+parameter op be (num->bool)->(num->bool)->num->bool;
+!c (x :real^(?286692)multivector) y.
+    Product mult op (x :real^(?286692)multivector) (c % y) =
+    c % Product mult op (x :real^(?286692)multivector) y [1] by exec_tactic "MIZ3_HOL_RULE ((MATCH_MP BILINEAR_RMUL) (SPEC_ALL BILINEAR_PRODUCT))";
+|miz});;
+let PRODUCT_LNEG = (Miz3_inline.theorem "@binding:Multivariate/clifford.ml:396:4:PRODUCT_LNEG:0" {miz|parameter mult be (num->bool)->(num->bool)->real;
+parameter op be (num->bool)->(num->bool)->num->bool;
+(!(x :real^(?286692)multivector).
+ !y.
+     Product mult op (vector_neg x) y =
+     vector_neg (Product mult op x y)) [1] by exec_tactic "MIZ3_HOL_RULE ((MATCH_MP BILINEAR_LNEG) (SPEC_ALL BILINEAR_PRODUCT))";
+|miz});;
+let PRODUCT_RNEG = (Miz3_inline.theorem "@binding:Multivariate/clifford.ml:397:4:PRODUCT_RNEG:0" {miz|parameter mult be (num->bool)->(num->bool)->real;
+parameter op be (num->bool)->(num->bool)->num->bool;
+(!(x :real^(?286692)multivector).
+ !y.
+     Product mult op x (vector_neg y) =
+     vector_neg (Product mult op x y)) [1] by exec_tactic "MIZ3_HOL_RULE ((MATCH_MP BILINEAR_RNEG) (SPEC_ALL BILINEAR_PRODUCT))";
+|miz});;
+let PRODUCT_LZERO = (Miz3_inline.theorem "@binding:Multivariate/clifford.ml:398:4:PRODUCT_LZERO:0" {miz|parameter mult be (num->bool)->(num->bool)->real;
+parameter op be (num->bool)->(num->bool)->num->bool;
+(!(x :real^(?286692)multivector). Product mult op (vec 0) x = vec 0) [1] by exec_tactic "MIZ3_HOL_RULE ((MATCH_MP BILINEAR_LZERO) (SPEC_ALL BILINEAR_PRODUCT))";
+|miz});;
+let PRODUCT_RZERO = (Miz3_inline.theorem "@binding:Multivariate/clifford.ml:399:4:PRODUCT_RZERO:0" {miz|parameter mult be (num->bool)->(num->bool)->real;
+parameter op be (num->bool)->(num->bool)->num->bool;
+(!(x :real^(?286692)multivector). Product mult op x (vec 0) = vec 0) [1] by exec_tactic "MIZ3_HOL_RULE ((MATCH_MP BILINEAR_RZERO) (SPEC_ALL BILINEAR_PRODUCT))";
+|miz});;
 
 (* ------------------------------------------------------------------------- *)
 (* Under suitable conditions, it's also associative.                         *)
@@ -2142,14 +2182,34 @@ let BILINEAR_GEOM = Miz3_inline.prove
 (*) by (REWRITE_TAC [REWRITE_RULE [GSYM FUN_EQ_THM; ETA_AX] geom_mul] THEN MATCH_ACCEPT_TAC BILINEAR_PRODUCT);
 |miz}));;
 
-let GEOM_LADD = (MATCH_MP BILINEAR_LADD o SPEC_ALL) BILINEAR_GEOM;;
-let GEOM_RADD = (MATCH_MP BILINEAR_RADD o SPEC_ALL) BILINEAR_GEOM;;
-let GEOM_LMUL = (MATCH_MP BILINEAR_LMUL o SPEC_ALL) BILINEAR_GEOM;;
-let GEOM_RMUL = (MATCH_MP BILINEAR_RMUL o SPEC_ALL) BILINEAR_GEOM;;
-let GEOM_LNEG = (MATCH_MP BILINEAR_LNEG o SPEC_ALL) BILINEAR_GEOM;;
-let GEOM_RNEG = (MATCH_MP BILINEAR_RNEG o SPEC_ALL) BILINEAR_GEOM;;
-let GEOM_LZERO = (MATCH_MP BILINEAR_LZERO o SPEC_ALL) BILINEAR_GEOM;;
-let GEOM_RZERO = (MATCH_MP BILINEAR_RZERO o SPEC_ALL) BILINEAR_GEOM;;
+let GEOM_LADD = (Miz3_inline.theorem "@binding:Multivariate/clifford.ml:459:4:GEOM_LADD:0" {miz|(!(x :real^(?287006)multivector).
+ !y z.
+     geom_mul (vector_add x y) z =
+     vector_add (geom_mul x z) (geom_mul y z)) [1] by exec_tactic "MIZ3_HOL_RULE ((MATCH_MP BILINEAR_LADD) (SPEC_ALL BILINEAR_GEOM))";
+|miz});;
+let GEOM_RADD = (Miz3_inline.theorem "@binding:Multivariate/clifford.ml:460:4:GEOM_RADD:0" {miz|(!(x :real^(?287006)multivector).
+ !y z.
+     geom_mul x (vector_add y z) =
+     vector_add (geom_mul x y) (geom_mul x z)) [1] by exec_tactic "MIZ3_HOL_RULE ((MATCH_MP BILINEAR_RADD) (SPEC_ALL BILINEAR_GEOM))";
+|miz});;
+let GEOM_LMUL = (Miz3_inline.theorem "@binding:Multivariate/clifford.ml:461:4:GEOM_LMUL:0" {miz|!c (x :real^(?287006)multivector) y.
+    geom_mul (c % (x :real^(?287006)multivector)) y =
+    c % geom_mul (x :real^(?287006)multivector) y [1] by exec_tactic "MIZ3_HOL_RULE ((MATCH_MP BILINEAR_LMUL) (SPEC_ALL BILINEAR_GEOM))";
+|miz});;
+let GEOM_RMUL = (Miz3_inline.theorem "@binding:Multivariate/clifford.ml:462:4:GEOM_RMUL:0" {miz|!c (x :real^(?287006)multivector) y.
+    geom_mul (x :real^(?287006)multivector) (c % y) =
+    c % geom_mul (x :real^(?287006)multivector) y [1] by exec_tactic "MIZ3_HOL_RULE ((MATCH_MP BILINEAR_RMUL) (SPEC_ALL BILINEAR_GEOM))";
+|miz});;
+let GEOM_LNEG = (Miz3_inline.theorem "@binding:Multivariate/clifford.ml:463:4:GEOM_LNEG:0" {miz|(!(x :real^(?287006)multivector).
+ !y. geom_mul (vector_neg x) y = vector_neg (geom_mul x y)) [1] by exec_tactic "MIZ3_HOL_RULE ((MATCH_MP BILINEAR_LNEG) (SPEC_ALL BILINEAR_GEOM))";
+|miz});;
+let GEOM_RNEG = (Miz3_inline.theorem "@binding:Multivariate/clifford.ml:464:4:GEOM_RNEG:0" {miz|(!(x :real^(?287006)multivector).
+ !y. geom_mul x (vector_neg y) = vector_neg (geom_mul x y)) [1] by exec_tactic "MIZ3_HOL_RULE ((MATCH_MP BILINEAR_RNEG) (SPEC_ALL BILINEAR_GEOM))";
+|miz});;
+let GEOM_LZERO = (Miz3_inline.theorem "@binding:Multivariate/clifford.ml:465:4:GEOM_LZERO:0" {miz|(!(x :real^(?287006)multivector). geom_mul (vec 0) x = vec 0) [1] by exec_tactic "MIZ3_HOL_RULE ((MATCH_MP BILINEAR_LZERO) (SPEC_ALL BILINEAR_GEOM))";
+|miz});;
+let GEOM_RZERO = (Miz3_inline.theorem "@binding:Multivariate/clifford.ml:466:4:GEOM_RZERO:0" {miz|(!(x :real^(?287006)multivector). geom_mul x (vec 0) = vec 0) [1] by exec_tactic "MIZ3_HOL_RULE ((MATCH_MP BILINEAR_RZERO) (SPEC_ALL BILINEAR_GEOM))";
+|miz});;
 
 let GEOM_ASSOC = Miz3_inline.prove
  (`!x y z:real^(N)multivector. x * (y * z) = (x * y) * z`,
@@ -3397,14 +3457,30 @@ let BILINEAR_OUTER = Miz3_inline.prove
 (outer) by (REWRITE_TAC [REWRITE_RULE [GSYM FUN_EQ_THM; ETA_AX] outer] THEN MATCH_ACCEPT_TAC BILINEAR_PRODUCT);
 |miz}));;
 
-let OUTER_LADD = (MATCH_MP BILINEAR_LADD o SPEC_ALL) BILINEAR_OUTER;;
-let OUTER_RADD = (MATCH_MP BILINEAR_RADD o SPEC_ALL) BILINEAR_OUTER;;
-let OUTER_LMUL = (MATCH_MP BILINEAR_LMUL o SPEC_ALL) BILINEAR_OUTER;;
-let OUTER_RMUL = (MATCH_MP BILINEAR_RMUL o SPEC_ALL) BILINEAR_OUTER;;
-let OUTER_LNEG = (MATCH_MP BILINEAR_LNEG o SPEC_ALL) BILINEAR_OUTER;;
-let OUTER_RNEG = (MATCH_MP BILINEAR_RNEG o SPEC_ALL) BILINEAR_OUTER;;
-let OUTER_LZERO = (MATCH_MP BILINEAR_LZERO o SPEC_ALL) BILINEAR_OUTER;;
-let OUTER_RZERO = (MATCH_MP BILINEAR_RZERO o SPEC_ALL) BILINEAR_OUTER;;
+let OUTER_LADD = (Miz3_inline.theorem "@binding:Multivariate/clifford.ml:527:4:OUTER_LADD:0" {miz|(!(x :real^(?287313)multivector).
+ !y z. vector_add x y outer z = vector_add (x outer z) (y outer z)) [1] by exec_tactic "MIZ3_HOL_RULE ((MATCH_MP BILINEAR_LADD) (SPEC_ALL BILINEAR_OUTER))";
+|miz});;
+let OUTER_RADD = (Miz3_inline.theorem "@binding:Multivariate/clifford.ml:528:4:OUTER_RADD:0" {miz|(!(x :real^(?287313)multivector).
+ !y z. x outer vector_add y z = vector_add (x outer y) (x outer z)) [1] by exec_tactic "MIZ3_HOL_RULE ((MATCH_MP BILINEAR_RADD) (SPEC_ALL BILINEAR_OUTER))";
+|miz});;
+let OUTER_LMUL = (Miz3_inline.theorem "@binding:Multivariate/clifford.ml:529:4:OUTER_LMUL:0" {miz|!c (x :real^(?287313)multivector) y.
+    c % (x :real^(?287313)multivector) outer y =
+    c % ((x :real^(?287313)multivector) outer y) [1] by exec_tactic "MIZ3_HOL_RULE ((MATCH_MP BILINEAR_LMUL) (SPEC_ALL BILINEAR_OUTER))";
+|miz});;
+let OUTER_RMUL = (Miz3_inline.theorem "@binding:Multivariate/clifford.ml:530:4:OUTER_RMUL:0" {miz|!c (x :real^(?287313)multivector) y.
+    (x :real^(?287313)multivector) outer c % y =
+    c % ((x :real^(?287313)multivector) outer y) [1] by exec_tactic "MIZ3_HOL_RULE ((MATCH_MP BILINEAR_RMUL) (SPEC_ALL BILINEAR_OUTER))";
+|miz});;
+let OUTER_LNEG = (Miz3_inline.theorem "@binding:Multivariate/clifford.ml:531:4:OUTER_LNEG:0" {miz|(!(x :real^(?287313)multivector).
+ !y. vector_neg x outer y = vector_neg (x outer y)) [1] by exec_tactic "MIZ3_HOL_RULE ((MATCH_MP BILINEAR_LNEG) (SPEC_ALL BILINEAR_OUTER))";
+|miz});;
+let OUTER_RNEG = (Miz3_inline.theorem "@binding:Multivariate/clifford.ml:532:4:OUTER_RNEG:0" {miz|(!(x :real^(?287313)multivector).
+ !y. x outer vector_neg y = vector_neg (x outer y)) [1] by exec_tactic "MIZ3_HOL_RULE ((MATCH_MP BILINEAR_RNEG) (SPEC_ALL BILINEAR_OUTER))";
+|miz});;
+let OUTER_LZERO = (Miz3_inline.theorem "@binding:Multivariate/clifford.ml:533:4:OUTER_LZERO:0" {miz|(!(x :real^(?287313)multivector). vec 0 outer x = vec 0) [1] by exec_tactic "MIZ3_HOL_RULE ((MATCH_MP BILINEAR_LZERO) (SPEC_ALL BILINEAR_OUTER))";
+|miz});;
+let OUTER_RZERO = (Miz3_inline.theorem "@binding:Multivariate/clifford.ml:534:4:OUTER_RZERO:0" {miz|(!(x :real^(?287313)multivector). x outer vec 0 = vec 0) [1] by exec_tactic "MIZ3_HOL_RULE ((MATCH_MP BILINEAR_RZERO) (SPEC_ALL BILINEAR_OUTER))";
+|miz});;
 
 let OUTER_ASSOC = Miz3_inline.prove
  (`!x y z:real^(N)multivector. x outer (y outer z) = (x outer y) outer z`,
@@ -4063,14 +4139,30 @@ let BILINEAR_INNER = Miz3_inline.prove
 (inner) by (REWRITE_TAC [REWRITE_RULE [GSYM FUN_EQ_THM; ETA_AX] inner] THEN MATCH_ACCEPT_TAC BILINEAR_PRODUCT);
 |miz}));;
 
-let INNER_LADD = (MATCH_MP BILINEAR_LADD o SPEC_ALL) BILINEAR_INNER;;
-let INNER_RADD = (MATCH_MP BILINEAR_RADD o SPEC_ALL) BILINEAR_INNER;;
-let INNER_LMUL = (MATCH_MP BILINEAR_LMUL o SPEC_ALL) BILINEAR_INNER;;
-let INNER_RMUL = (MATCH_MP BILINEAR_RMUL o SPEC_ALL) BILINEAR_INNER;;
-let INNER_LNEG = (MATCH_MP BILINEAR_LNEG o SPEC_ALL) BILINEAR_INNER;;
-let INNER_RNEG = (MATCH_MP BILINEAR_RNEG o SPEC_ALL) BILINEAR_INNER;;
-let INNER_LZERO = (MATCH_MP BILINEAR_LZERO o SPEC_ALL) BILINEAR_INNER;;
-let INNER_RZERO = (MATCH_MP BILINEAR_RZERO o SPEC_ALL) BILINEAR_INNER;;
+let INNER_LADD = (Miz3_inline.theorem "@binding:Multivariate/clifford.ml:576:4:INNER_LADD:0" {miz|(!(x :real^(?287543)multivector).
+ !y z. vector_add x y inner z = vector_add (x inner z) (y inner z)) [1] by exec_tactic "MIZ3_HOL_RULE ((MATCH_MP BILINEAR_LADD) (SPEC_ALL BILINEAR_INNER))";
+|miz});;
+let INNER_RADD = (Miz3_inline.theorem "@binding:Multivariate/clifford.ml:577:4:INNER_RADD:0" {miz|(!(x :real^(?287543)multivector).
+ !y z. x inner vector_add y z = vector_add (x inner y) (x inner z)) [1] by exec_tactic "MIZ3_HOL_RULE ((MATCH_MP BILINEAR_RADD) (SPEC_ALL BILINEAR_INNER))";
+|miz});;
+let INNER_LMUL = (Miz3_inline.theorem "@binding:Multivariate/clifford.ml:578:4:INNER_LMUL:0" {miz|!c (x :real^(?287543)multivector) y.
+    c % (x :real^(?287543)multivector) inner y =
+    c % ((x :real^(?287543)multivector) inner y) [1] by exec_tactic "MIZ3_HOL_RULE ((MATCH_MP BILINEAR_LMUL) (SPEC_ALL BILINEAR_INNER))";
+|miz});;
+let INNER_RMUL = (Miz3_inline.theorem "@binding:Multivariate/clifford.ml:579:4:INNER_RMUL:0" {miz|!c (x :real^(?287543)multivector) y.
+    (x :real^(?287543)multivector) inner c % y =
+    c % ((x :real^(?287543)multivector) inner y) [1] by exec_tactic "MIZ3_HOL_RULE ((MATCH_MP BILINEAR_RMUL) (SPEC_ALL BILINEAR_INNER))";
+|miz});;
+let INNER_LNEG = (Miz3_inline.theorem "@binding:Multivariate/clifford.ml:580:4:INNER_LNEG:0" {miz|(!(x :real^(?287543)multivector).
+ !y. vector_neg x inner y = vector_neg (x inner y)) [1] by exec_tactic "MIZ3_HOL_RULE ((MATCH_MP BILINEAR_LNEG) (SPEC_ALL BILINEAR_INNER))";
+|miz});;
+let INNER_RNEG = (Miz3_inline.theorem "@binding:Multivariate/clifford.ml:581:4:INNER_RNEG:0" {miz|(!(x :real^(?287543)multivector).
+ !y. x inner vector_neg y = vector_neg (x inner y)) [1] by exec_tactic "MIZ3_HOL_RULE ((MATCH_MP BILINEAR_RNEG) (SPEC_ALL BILINEAR_INNER))";
+|miz});;
+let INNER_LZERO = (Miz3_inline.theorem "@binding:Multivariate/clifford.ml:582:4:INNER_LZERO:0" {miz|(!(x :real^(?287543)multivector). vec 0 inner x = vec 0) [1] by exec_tactic "MIZ3_HOL_RULE ((MATCH_MP BILINEAR_LZERO) (SPEC_ALL BILINEAR_INNER))";
+|miz});;
+let INNER_RZERO = (Miz3_inline.theorem "@binding:Multivariate/clifford.ml:583:4:INNER_RZERO:0" {miz|(!(x :real^(?287543)multivector). x inner vec 0 = vec 0) [1] by exec_tactic "MIZ3_HOL_RULE ((MATCH_MP BILINEAR_RZERO) (SPEC_ALL BILINEAR_INNER))";
+|miz});;
 
 (* ------------------------------------------------------------------------- *)
 (* Actions of products on basis and singleton basis.                         *)

@@ -334,14 +334,14 @@ selector	producer	independent_checker	run	detail
 @binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:814:4:Taylor_interval.derivative_sum_numseg:0	source_failed		runs/taylor-original-driver/4b1475033ed031e5fa85/	Failure("derivative (\\x. f x + g x) x does not match any subterm in the goal")
 @binding:Functionspaces/L2.ml:42:4:FRECHET_REAL_DERIVATIVE_UNIQUE_WITHIN_CLOSED_INTERVAL:0	check_failed		runs/functionspaces-resumed-edition-inputs/4621c9b553b9f1481d71/	header=true errors=7,0,0
 @binding:Functionspaces/L2.ml:90:4:RINPROD_ALMOST_ZERO:0	check_failed		runs/functionspaces-resumed-edition-inputs/4621c9b553b9f1481d71/	header=true errors=0,1,0
-@binding:Functionspaces/cfunspace.ml:1552:4:NEG_SELF_ADJ:0	source_failed		runs/functionspaces-resumed-edition-inputs/4621c9b553b9f1481d71/	Failure("unsupported HOL theorem expression: full_inner_space_prove")
 @binding:Functionspaces/cfunspace.ml:1552:4:NEG_SELF_ADJ:0	source_failed		runs/functionspaces-recovered-wrapper-original-driver/35e3ca39eacb59868c12/	Failure("CHANGED_TAC")
-@binding:Functionspaces/cfunspace.ml:1601:4:DEVIATION_HERM:0	source_failed		runs/functionspaces-resumed-edition-inputs/4621c9b553b9f1481d71/	Failure("unsupported HOL theorem expression: inner_space_prove")
+@binding:Functionspaces/cfunspace.ml:1552:4:NEG_SELF_ADJ:0	source_failed		runs/functionspaces-resumed-edition-inputs/4621c9b553b9f1481d71/	Failure("unsupported HOL theorem expression: full_inner_space_prove")
 @binding:Functionspaces/cfunspace.ml:1601:4:DEVIATION_HERM:0	source_failed		runs/functionspaces-recovered-wrapper-original-driver/35e3ca39eacb59868c12/	Failure("CHANGED_TAC")
-@binding:Functionspaces/cfunspace.ml:1608:4:VARIANCE_REAL:0	source_failed		runs/functionspaces-resumed-edition-inputs/4621c9b553b9f1481d71/	Failure("unsupported HOL theorem expression: inner_space_prove")
+@binding:Functionspaces/cfunspace.ml:1601:4:DEVIATION_HERM:0	source_failed		runs/functionspaces-resumed-edition-inputs/4621c9b553b9f1481d71/	Failure("unsupported HOL theorem expression: inner_space_prove")
 @binding:Functionspaces/cfunspace.ml:1608:4:VARIANCE_REAL:0	source_failed		runs/functionspaces-recovered-wrapper-original-driver/35e3ca39eacb59868c12/	Failure("bad goal")
-@binding:Functionspaces/cfunspace.ml:565:4:INPROD_EQUV_SYM:0	source_failed		runs/functionspaces-resumed-edition-inputs/4621c9b553b9f1481d71/	Failure("unsupported HOL theorem expression: inner_space_prove")
+@binding:Functionspaces/cfunspace.ml:1608:4:VARIANCE_REAL:0	source_failed		runs/functionspaces-resumed-edition-inputs/4621c9b553b9f1481d71/	Failure("unsupported HOL theorem expression: inner_space_prove")
 @binding:Functionspaces/cfunspace.ml:565:4:INPROD_EQUV_SYM:0	check_failed		runs/functionspaces-recovered-wrapper-original-driver/35e3ca39eacb59868c12/	header=true errors=2,0,0
+@binding:Functionspaces/cfunspace.ml:565:4:INPROD_EQUV_SYM:0	source_failed		runs/functionspaces-resumed-edition-inputs/4621c9b553b9f1481d71/	Failure("unsupported HOL theorem expression: inner_space_prove")
 @binding:Geometric_Algebra/geometricalgebra.ml:1219:4:OUTER_GEOM_MVBASIS_LASSOC:0	check_failed		runs/geometric-algebra-driver/3bc1b698e28c417bd0d0/	header=true errors=41,17,0
 @binding:Geometric_Algebra/geometricalgebra.ml:1219:4:OUTER_GEOM_MVBASIS_LASSOC:0	check_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	header=true errors=0,18,0
 @binding:Geometric_Algebra/geometricalgebra.ml:1270:4:OUTER_GEOM_MVBASIS_RASSOC:0	check_failed		runs/geometric-algebra-driver/3bc1b698e28c417bd0d0/	header=true errors=41,17,0
@@ -999,38 +999,6 @@ selector	producer	independent_checker	run	detail
 @binding:Jordan/misc_defs_and_lemmas.ml:805:4:COUNTABLE_UNIONS:0	check_failed		runs/repair-wave-184-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,15,0
 @binding:Multivariate/cauchy.ml:23238:45:JORDAN_SCHOENFLIES_CIRCLE:0	timeout		runs/cauchy-progressive/1f3ba872774b38772d97/	240s
 @binding:Multivariate/cauchy.ml:23238:4:CARATHEODORY_CONFORMAL_EXTENSION_THEOREM:0	timeout		runs/cauchy-progressive/1f3ba872774b38772d97/	240s
-@binding:Multivariate/clifford.ml:392:4:PRODUCT_LADD:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
-@binding:Multivariate/clifford.ml:393:4:PRODUCT_RADD:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
-@binding:Multivariate/clifford.ml:394:4:PRODUCT_LMUL:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
-@binding:Multivariate/clifford.ml:395:4:PRODUCT_RMUL:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
-@binding:Multivariate/clifford.ml:396:4:PRODUCT_LNEG:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
-@binding:Multivariate/clifford.ml:397:4:PRODUCT_RNEG:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
-@binding:Multivariate/clifford.ml:398:4:PRODUCT_LZERO:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
-@binding:Multivariate/clifford.ml:399:4:PRODUCT_RZERO:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
-@binding:Multivariate/clifford.ml:459:4:GEOM_LADD:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
-@binding:Multivariate/clifford.ml:460:4:GEOM_RADD:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
-@binding:Multivariate/clifford.ml:461:4:GEOM_LMUL:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
-@binding:Multivariate/clifford.ml:462:4:GEOM_RMUL:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
-@binding:Multivariate/clifford.ml:463:4:GEOM_LNEG:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
-@binding:Multivariate/clifford.ml:464:4:GEOM_RNEG:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
-@binding:Multivariate/clifford.ml:465:4:GEOM_LZERO:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
-@binding:Multivariate/clifford.ml:466:4:GEOM_RZERO:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
-@binding:Multivariate/clifford.ml:527:4:OUTER_LADD:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
-@binding:Multivariate/clifford.ml:528:4:OUTER_RADD:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
-@binding:Multivariate/clifford.ml:529:4:OUTER_LMUL:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
-@binding:Multivariate/clifford.ml:530:4:OUTER_RMUL:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
-@binding:Multivariate/clifford.ml:531:4:OUTER_LNEG:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
-@binding:Multivariate/clifford.ml:532:4:OUTER_RNEG:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
-@binding:Multivariate/clifford.ml:533:4:OUTER_LZERO:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
-@binding:Multivariate/clifford.ml:534:4:OUTER_RZERO:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
-@binding:Multivariate/clifford.ml:576:4:INNER_LADD:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
-@binding:Multivariate/clifford.ml:577:4:INNER_RADD:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
-@binding:Multivariate/clifford.ml:578:4:INNER_LMUL:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
-@binding:Multivariate/clifford.ml:579:4:INNER_RMUL:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
-@binding:Multivariate/clifford.ml:580:4:INNER_LNEG:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
-@binding:Multivariate/clifford.ml:581:4:INNER_RNEG:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
-@binding:Multivariate/clifford.ml:582:4:INNER_LZERO:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
-@binding:Multivariate/clifford.ml:583:4:INNER_RZERO:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
 @binding:Multivariate/convex.ml:15592:4:INVERSE_LIPSCHITZ_CONVEX_SPHERICAL_PROJECTION_EXPLICIT:0	timeout		runs/convex-progressive/43f97f4a915bb637c0e7/	180s
 @binding:Multivariate/convex.ml:6113:4:ROTATION_TO_GENERAL_POSITION_EXISTS_GEN:0	timeout		runs/convex-progressive/6c8808818c7448d18905/	180s
 @binding:Multivariate/convex.ml:9008:4:KIRSZBRAUN:0	timeout		runs/convex-progressive/90162d922d6235d18a4b/	180s

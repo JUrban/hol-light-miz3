@@ -1,0 +1,14 @@
+{
+  "files": {
+    "Multivariate/clifford.ml": "2030f805f4acbdb5c45af307c039981fd39c6d4ab4b56b83f79e604f390d8d9d"
+  },
+  "loads": [
+    "Multivariate/clifford.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Multivariate/vectors.ml",
+    "Library/binary.ml"
+  ],
+  "original_source_sha256": "f9d78aa4c09bc957265d6829c0236e76cf2134f7435a9d92163af3d220e7ef37"
+}
