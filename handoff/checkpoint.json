@@ -4,8 +4,8 @@
   "base_commit": "60ea90417c2f1c8600e1d5c5ea5eb976a7a6fb10",
   "checked_positions": 19254,
   "files_with_positions": 334,
-  "raw_archives": 1582,
-  "member_count": 12639,
+  "raw_archives": 1585,
+  "member_count": 12642,
   "queues": [
     "continue-readable-sweep.py",
     "repair-wave-275-elliptic-curve-driver/run-articles.py",
@@ -1211,6 +1211,11 @@
       "file": "native-234.zip",
       "bytes": 134297,
       "sha256": "d7776840f9845873e4bf67d65f8bbe614eee37970c7b6332ed91ac7ba233f339"
+    },
+    {
+      "file": "native-235.zip",
+      "bytes": 3231772,
+      "sha256": "9ccb30748413c2eb0ef36d9c1cbab026959cc94a75c9450008d78f0bb4260405"
     }
   ],
   "migration_checkpoint": {
@@ -4686,6 +4691,23 @@
         "Formal_ineqs/make-ineqs": {
           "archives": 1,
           "independently_checked_positions": 2
+        }
+      }
+    },
+    {
+      "part": "native-235.zip",
+      "native_runs": {
+        "source/Examples/borsuk.ml": {
+          "archives": 1,
+          "independently_checked_positions": 1
+        },
+        "source/Examples/division_algebras.ml": {
+          "archives": 1,
+          "independently_checked_positions": 1
+        },
+        "source/Multivariate/realanalysis.ml": {
+          "archives": 1,
+          "independently_checked_positions": 3
         }
       }
     }

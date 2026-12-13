@@ -1,0 +1,101 @@
+{
+  "archives": [
+    "realanalysis-euler-direct-original-tactic-with-checked-locals/archives/bbeae8f75868cac4c0a4c4651c72a2f0.zip",
+    "examples-borsuk-direct-original-tactic/archives/2385f1032684fdc8c4bbd85d3c3c4a01.zip",
+    "examples-division_algebras-direct-original-tactic/archives/a286e917dd975aa52d32cc92fbf9128c.zip"
+  ],
+  "checkpoint": "native-235.zip",
+  "files": [
+    {
+      "file": "Multivariate/realanalysis.ml",
+      "original_replay": {
+        "files": {
+          "Multivariate/realanalysis.ml": "bb6468ec8bf384dd0c17166a5d8c5e67a26b6fc29d7a60276fbc1774e72eb044"
+        },
+        "loads": [
+          "Multivariate/realanalysis.ml"
+        ],
+        "original_source_sha256": "5aaf80ec83038d29072ed399f02af50cc5def0de3c41b18b3cff1b1da2ae47ac",
+        "shared_needs_in_order": [
+          "Library/binomial.ml",
+          "Multivariate/polytope.ml",
+          "Multivariate/measure.ml",
+          "Multivariate/transcendentals.ml"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "selected": {
+        "@binding:Multivariate/realanalysis.ml:15387:4:REAL_EULER_MACLAURIN:0": {
+          "original_call_range": [
+            710969,
+            722414
+          ],
+          "original_call_sha256": "df9b52d297e572c92cba1adf9e007e834e23cf80dcb378603189974a3567f303",
+          "proof_sha256": "2bf88de4f0710efde0034153d66bbe2d68f1ed58644c7716a26a072335173e62",
+          "sequent_sha256": "9af27d791fb4cefc51431d500b64b78db1470323ce1545f53f8cfb49a41913c9"
+        }
+      },
+      "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+      "whole_original_sequents": 1354
+    },
+    {
+      "file": "Examples/borsuk.ml",
+      "original_replay": {
+        "files": {
+          "Examples/borsuk.ml": "5c2eb146f4d0f8cbc4b0385288c93615949aa5404838ce9da249a24aecb41319"
+        },
+        "loads": [
+          "Examples/borsuk.ml"
+        ],
+        "original_source_sha256": "17d2dff2bd9cedf1a0be0c82a9dbc97c057e0fca10c1969e44afe22fbaa3e3fb",
+        "shared_needs_in_order": [
+          "Multivariate/moretop.ml"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "selected": {
+        "@binding:Examples/borsuk.ml:12:4:THEOREM_1:0": {
+          "original_call_range": [
+            613,
+            8467
+          ],
+          "original_call_sha256": "b23f83fb51e9accb4bb1d5e58d6bbc96fb75a2bdedb8f9c0793a5b03d0250a8e",
+          "proof_sha256": "6c5a72d12cb79d1253b4230971179b3c8efe80ca2ad622806daccca9c99116ba",
+          "sequent_sha256": "6694c45e8c7dcbc47cc5f604c63e31f1087ba2c5f9fbcf6883412b79c1d8feb9"
+        }
+      },
+      "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+      "whole_original_sequents": 2
+    },
+    {
+      "file": "Examples/division_algebras.ml",
+      "original_replay": {
+        "files": {
+          "Examples/division_algebras.ml": "59bd436d2e0ee5103eb7f89eccd0664e254f0c08527980e3cfd19a33ec0bdc68"
+        },
+        "loads": [
+          "Examples/division_algebras.ml"
+        ],
+        "original_source_sha256": "b288f6c36fa7f9e0f0b3d63fbb6622ef8d8e3c4c5a43e94d8d04f259fa693793",
+        "shared_needs_in_order": [
+          "Multivariate/moretop.ml"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "selected": {
+        "@binding:Examples/division_algebras.ml:327:4:ALTERNATIVE_DIVISION_ALGEBRA_IS_QUADRATIC:0": {
+          "original_call_range": [
+            17236,
+            24808
+          ],
+          "original_call_sha256": "63c3e2709add355bfb5ba39f9bca5ef10218e15e09017ebf3dcdca1df5a1b205",
+          "proof_sha256": "19d0a9e992b2b4961b188ea54540e7f53eea31ef7c5ea83119f777ac2775a947",
+          "sequent_sha256": "edefea76c9094fdbe037b25297be4fa03dd3f3fee2848effd0c5f8a50b3da227"
+        }
+      },
+      "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+      "whole_original_sequents": 7
+    }
+  ],
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47937"
+}
