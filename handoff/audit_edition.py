@@ -71,13 +71,15 @@ def comparable_file_evidence(row, state):
     return result
 
 
-def audit_file_evidence(stock, source, corpus, ledger, state=None):
+def audit_file_evidence(stock, source, corpus, ledger, state=None, *, require_contexts=False):
     with gzip.open(ledger, 'rt') as stream:
         supplied = by_key([json.loads(line) for line in stream], 'file')
     expected = by_key(list(evidence_rows(source, corpus, state=state, stock=stock, prior_evidence=ledger)), 'file')
     require(supplied.keys() == expected.keys(), 'File evidence and release enumerate different original sources')
     counts = dict(original_files=len(expected), retained_calls=0, generator_calls=0, exact_binding_calls=0,
                   original_load_failure_calls=0, observer_failure_calls=0)
+    without_proofs = 0
+    partial_files = []
     for file, row in expected.items():
         actual = comparable_file_evidence(supplied[file], state)
         reconstructed = comparable_file_evidence(row, state)
@@ -85,6 +87,21 @@ def audit_file_evidence(stock, source, corpus, ledger, state=None):
             changed = sorted(key for key in actual.keys() | reconstructed.keys()
                              if actual.get(key) != reconstructed.get(key))
             raise ValueError(f'File evidence differs for {file} in {", ".join(changed)}')
+        if require_contexts:
+            if not int(row['coverage']['independently_checked_positions']):
+                without_proofs += 1
+                roles = ('bootstrap_source_role', 'parser_source_role', 'dependency_loader', 'proof_generators')
+                attempts = ('original_source_failures', 'original_computed_examples', 'original_interactive_source_checks',
+                            'original_native_source_checks', 'original_source_load_limits', 'source_window_receipts',
+                            'outstanding_attempts', 'source_exceptions')
+                inventory = row['inventory']
+                recorded = ('successful_load_inventory', 'observed_declarations', 'observed_unresolved_bindings')
+                require(any(row.get(key) for key in (*roles, *attempts)) or any(inventory.get(key) for key in recorded),
+                        f'Missing original source role, inventory, or replay evidence for {file}')
+            elif not row['complete_file_receipts']:
+                require(row['source_window_receipts'] or row.get('original_interactive_source_checks'),
+                        f'Missing original source check for rewritten file {file}')
+                partial_files.append(file)
         generators = {tuple(record['original_range']) for record in row['proof_generators']
                       if 'corpus_transcript' in record or 'ordinary_transcript' in record}
         for call in reconstructed['retained_literal_calls']:
@@ -100,6 +117,8 @@ def audit_file_evidence(stock, source, corpus, ledger, state=None):
                 counts['original_load_failure_calls'] += 1
             else:
                 raise ValueError(f'Missing exact retained call evidence at {file}:{position[0]}')
+    if require_contexts:
+        counts.update(files_without_saved_proofs=without_proofs, partial_rewritten_files=sorted(partial_files))
     return counts
 
 
@@ -354,12 +373,13 @@ if __name__ == '__main__':
     parser.add_argument('--ledger', type=Path, help='verify the companion gzip file evidence ledger')
     parser.add_argument('--state', type=Path, help='also validate ledger runtime references against the restored checkpoint')
     parser.add_argument('--require-original-inventories', action='store_true',
-                        help='require an exact archived original inventory entry for every selected proof')
+                        help='require exact archived original proof inventories and original context evidence for ledger files')
     args = parser.parse_args()
     if args.state is not None and args.ledger is None:
         parser.error('--state requires --ledger')
     with ZipFile(args.source) as source, ZipFile(args.corpus) as corpus:
         result = audit(args.stock, source, corpus, require_original_inventories=args.require_original_inventories)
         if args.ledger is not None:
-            result['file_evidence'] = audit_file_evidence(args.stock, source, corpus, args.ledger, args.state)
+            result['file_evidence'] = audit_file_evidence(args.stock, source, corpus, args.ledger, args.state,
+                                                         require_contexts=args.require_original_inventories)
         print(json.dumps(result, indent=2))
