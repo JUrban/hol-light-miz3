@@ -1,0 +1,54 @@
+{
+  "checkpoint_part": "native-217.zip",
+  "complete_original_sequents": 227,
+  "file": "Geometric_Algebra/geometricalgebra.ml",
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47889",
+  "importer_commit": "cdf4dd8367e1afa668f575ad9bfac7d99ed07ffa",
+  "native_archives": [
+    "geometric-algebra-balanced-nested-proof-dependencies/archives/308eea841fcea22325eac7ae92633b80.zip",
+    "geometric-algebra-balanced-nested-proof-dependencies/archives/4064b2be712287f00fde740ba1b5e082.zip",
+    "geometric-algebra-balanced-nested-proof-dependencies/archives/8f812c6db20f7d4327f1c06c90c26f77.zip"
+  ],
+  "selected": {
+    "@binding:Geometric_Algebra/geometricalgebra.ml:1219:4:OUTER_GEOM_MVBASIS_LASSOC:0": {
+      "dependency": "@binding:Geometric_Algebra/geometricalgebra.ml:1230:13:__miz3_local_64564:0",
+      "original_sequent_sha256": "164e7dbd27d87cb4d1316f379575b618052031db10f29f83e956aa9b1f943316",
+      "original_tactic_range": [
+        64164,
+        66555
+      ],
+      "proof_sha256": "a6a3e5920369ea2ba1277ca771ff7085d48311670500e0d56659ca0fe241e4d0",
+      "source_range": [
+        64008,
+        66556
+      ]
+    },
+    "@binding:Geometric_Algebra/geometricalgebra.ml:1270:4:OUTER_GEOM_MVBASIS_RASSOC:0": {
+      "dependency": "@binding:Geometric_Algebra/geometricalgebra.ml:1281:13:__miz3_local_67148:0",
+      "original_sequent_sha256": "f3196d428f11852e627b73de01ca501c9f3a5912836289874a362440f970b209",
+      "original_tactic_range": [
+        66748,
+        69139
+      ],
+      "proof_sha256": "746cce0996a9cb929a2f8acddfb4587d213f621937e45945015f36af3f1df797",
+      "source_range": [
+        66592,
+        69140
+      ]
+    },
+    "@binding:Geometric_Algebra/geometricalgebra.ml:52:4:G_P_Q_R_WITH_G_N:0": {
+      "dependency": "@binding:Geometric_Algebra/geometricalgebra.ml:64:14:__miz3_local_3289:0",
+      "original_sequent_sha256": "21bb57443b21e9a28925981e832367f2927a3494a839da2fc845d856f64fa7f3",
+      "original_tactic_range": [
+        3277,
+        6377
+      ],
+      "proof_sha256": "80620d466a5b165c41f8dc283923fe6edb5d8311bc5419d0d2c992737c659996",
+      "source_range": [
+        2590,
+        6378
+      ]
+    }
+  },
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}
