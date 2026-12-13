@@ -1,0 +1,55 @@
+{
+  "checkpoint_part": "native-219.zip",
+  "complete_original_sequents": 30,
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47898",
+  "native_archive": "formal-float-arithmetic-original-driver/archives/12e549c130e7c5b4cbdf.zip",
+  "original_replay": {
+    "files": {
+      "Formal_ineqs/arith/more_float.hl": "9aeedf5c815001090504f5fd812d22a19f040679ed4594cb724ce4109ee21b51"
+    },
+    "loads": [
+      "Formal_ineqs/make.ml"
+    ],
+    "original_driver": "Formal_ineqs/make.ml",
+    "original_driver_sha256": "33436ce0ed242c0e0ec1995db0f5b327edcf16b8df0f1dea3704789fa3390efc",
+    "original_source_sha256": "ffb5d90cd5bdf30a797337410b89072a4818c7100154aeef35fb0947e4eb1521",
+    "shared_needs_in_order": [
+      "Multivariate/realanalysis.ml"
+    ],
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+  },
+  "selected": {
+    "@binding:Formal_ineqs/arith/more_float.hl:100:4:More_float.float2_eq:0": {
+      "original_sequent_sha256": "326bb2234a0e122f7927bf797b67d1a96cd07ec9f8eb34f124fba161d061c5af",
+      "proof_sha256": "34fd17392ba257be35e9ed919763d2ff8c90ef20cf4e007013af2251cf89cc6f"
+    },
+    "@binding:Formal_ineqs/arith/more_float.hl:101:4:More_float.float3_eq:0": {
+      "original_sequent_sha256": "e44aa031608e9dab290d8b7d0325a672febfa7fe158df9b5ea95d296d13acf1a",
+      "proof_sha256": "ed9e6bb4932c1a7ace737ed02a84ff1b754ee44e83c027c4fdd293c2c3d3ea66"
+    },
+    "@binding:Formal_ineqs/arith/more_float.hl:102:4:More_float.float4_eq:0": {
+      "original_sequent_sha256": "4444800cb07a87af1be2b4c407ba28a62c744af4a0bc7fe31b05638b11725941",
+      "proof_sha256": "14d30c3309b179426a150646acf77d2de0b925e25862abae7804b970cec02b00"
+    },
+    "@binding:Formal_ineqs/arith/more_float.hl:122:4:More_float.one_interval:0": {
+      "original_sequent_sha256": "8a17c22cacc156a40bba261f8e55bd50b4c4f54c2704dab0277fa03c74331b18",
+      "proof_sha256": "afbe5bcaae5f2d798a5e55212b47a6417da4798024819d7a9fb1228230320f97"
+    },
+    "@binding:Formal_ineqs/arith/more_float.hl:123:4:More_float.two_interval:0": {
+      "original_sequent_sha256": "3cc4414c1bf890dcdd8c78f736792e266920716942b13b2fa94a52513e451b18",
+      "proof_sha256": "7eafcafc1d37bccb8f2d3db51831ab4ab5f789677038329ed45a67d8ab4b51ba"
+    },
+    "@binding:Formal_ineqs/arith/more_float.hl:513:4:More_float.MUL_INEQ_HI:0": {
+      "original_sequent_sha256": "993f3d062cb4cbf6912c1e69a4e54cd1984b01eef470f8c5dea8fbe31252d7b0",
+      "proof_sha256": "70bdb462e539cf3a69f65bbbf6df721ee068e8e121a664dcb0f8317b30ef3623"
+    },
+    "@binding:Formal_ineqs/arith/more_float.hl:98:4:More_float.float0_eq:0": {
+      "original_sequent_sha256": "0d9c612da8ee4eadb27c1804f6d33cda2b20069b522d257f71b931ccb921f02c",
+      "proof_sha256": "84e2ce933c70f9478970eca2acf0f29fbc14d3f1793c637e00fa14ae8947358d"
+    },
+    "@binding:Formal_ineqs/arith/more_float.hl:99:4:More_float.float1_eq:0": {
+      "original_sequent_sha256": "cfc73b44524955279fa6c0e59694bfec1d314892d1d8b288026b7523a2847df4",
+      "proof_sha256": "b25617c2a25499b81d870884e2c5b56afbbbe522ae1796faeed59e9ff63aaf7d"
+    }
+  }
+}
