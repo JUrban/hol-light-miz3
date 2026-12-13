@@ -1,0 +1,13 @@
+{
+  "files": {
+    "IEEE/float_thms.hl": "532e5171cf6d2b9004e4c1c11dd2f566ddd7f43c3c86bf6787883f12c1c9813d"
+  },
+  "loads": [
+    "IEEE/float_thms.hl"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_loading_driver": "IEEE/make.ml",
+  "original_driver_prefix_sha256": "00eb6d848c5c8c611747aab5454feb2229b08742e6829f9eb57854fb8234e9eb",
+  "original_driver_prefix_bytes": 346,
+  "original_source_sha256": "7cf79db3d549c22a7ef3fcf74cddc669fbc941826e4fb021c7b3911e71111323"
+}

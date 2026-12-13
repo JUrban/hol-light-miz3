@@ -221,7 +221,7 @@ IEEE/common.hl	23	14	10	287	2556	44849
 IEEE/fixed.hl	1	0	0	0	117	117
 IEEE/fixed_thms.hl	84	45	43	1004	1770	87558
 IEEE/float.hl	1	0	0	0	109	109
-IEEE/float_thms.hl	78	44	44	3001	6451	231800
+IEEE/float_thms.hl	78	44	44	2906	3036	187547
 IEEE/ieee.hl	1	0	0	0	135	135
 IEEE/ieee_thms.hl	32	1	1	7	405	15404
 IsabelleLight/make.ml	6	6	5	9	339	430
@@ -304,15 +304,15 @@ Multivariate/convex.ml	928	76	71	3672	1259	540507
 Multivariate/cross.ml	40	0	0	0	123	95259
 Multivariate/cvectors.ml	273	7	5	96	158	170850
 Multivariate/degree.ml	381	31	31	3648	953	1116901
-Multivariate/derivatives.ml	201	19	18	1066	848	553670
+Multivariate/derivatives.ml	202	19	18	1066	848	553670
 Multivariate/determinants.ml	321	22	21	612	639	181106
 Multivariate/flyspeck.ml	293	27	26	1338	913	336039
 Multivariate/gamma.ml	100	15	15	1779	1698	380654
 Multivariate/geom.ml	104	13	13	252	432	220357
 Multivariate/homology.ml	329	28	28	3614	1685	1188665
-Multivariate/integration.ml	892	142	127	9307	1680	1467470
+Multivariate/integration.ml	893	142	127	9307	1681	1467470
 Multivariate/lpspaces.ml	59	11	11	501	1626	212690
-Multivariate/measure.ml	768	118	117	12657	2484	867353
+Multivariate/measure.ml	769	118	117	12657	2488	867353
 Multivariate/metric.ml	2464	232	223	12513	1031	2117213
 Multivariate/misc.ml	180	18	16	819	431	214024
 Multivariate/moretop.ml	145	34	34	2745	3917	1153854

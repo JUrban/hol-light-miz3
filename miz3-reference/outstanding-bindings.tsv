@@ -871,7 +871,6 @@ selector	producer	independent_checker	run	detail
 @binding:Multivariate/degree.ml:6752:4:ANR_STRONG_DEFORMATION_RETRACTION:0	timeout		runs/degree-progressive/783c0d9e712f0cdcb2da/	240s
 @binding:Multivariate/degree.ml:9297:4:LPC_INTERMEDIATE_CLOSURE_ANR_COMPLEMENT_COMPONENT:0	timeout		runs/degree-progressive/a9d85cc33422a44edd15/	240s
 @binding:Multivariate/degree.ml:9480:4:LPC_INTERMEDIATE_CLOSURE_ANR_COMPLEMENT:0	timeout		runs/degree-progressive/a9d85cc33422a44edd15/	240s
-@binding:Multivariate/derivatives.ml:2798:4:INVERSE_FUNCTION_THEOREM:0	timeout		runs/derivatives-original-degree-context/927d88285f3f84bf08e0/	240s
 @binding:Multivariate/gamma.ml:2800:36:LGAMMA_STIRLING:0	worker_failed		runs/cauchy-descendants-original-context/a3be8cebce936fd29d00/	worker received OCaml signal -10
 @binding:Multivariate/gamma.ml:2800:4:LGAMMA_STIRLING_INTEGRALS_EXIST:0	worker_failed		runs/cauchy-descendants-original-context/a3be8cebce936fd29d00/	worker received OCaml signal -10
 @binding:Multivariate/integration.ml:11205:38:INTEGRAL_PASTECART_SYM_UNIV:0	source_failed		runs/integration-progressive/55376aa5ace9f6a647e8/	Failure("Miz3 import changed the historical sequent @binding:Multivariate/integration.ml:11205:38:INTEGRAL_PASTECART_SYM_UNIV:0")
@@ -881,8 +880,6 @@ selector	producer	independent_checker	run	detail
 @binding:Multivariate/integration.ml:14354:4:SUM_CONTENT_AREA_OVER_THIN_DIVISION:0	timeout		runs/integration-progressive/5dca69dc68cf2fd7b716/	180s
 @binding:Multivariate/integration.ml:14354:4:SUM_CONTENT_AREA_OVER_THIN_DIVISION:0	timeout		runs/multivariate-integration-original-prerequisites-fresh-ordinary-timeouts/cee999522fb7fa456d34/	420s
 @binding:Multivariate/integration.ml:14388:15:__miz3_local_696231:0	timeout		runs/multivariate-integration-original-prerequisites-original-exact-retained-call-offsets/991c8ab7dfd500a12104/	360s
-@binding:Multivariate/integration.ml:15891:4:SECOND_MEAN_VALUE_THEOREM_FULL:0	timeout		runs/integration-progressive/5dca69dc68cf2fd7b716/	180s
-@binding:Multivariate/integration.ml:15891:4:SECOND_MEAN_VALUE_THEOREM_FULL:0	timeout		runs/multivariate-integration-original-prerequisites-fresh-ordinary-timeouts/cee999522fb7fa456d34/	420s
 @binding:Multivariate/integration.ml:19964:4:VECTOR_VARIATION_CONTINUOUS_LEFT:0	timeout		runs/integration-progressive/8cf7f582b3a1a2ac8070/	180s
 @binding:Multivariate/integration.ml:19964:4:VECTOR_VARIATION_CONTINUOUS_LEFT:0	timeout		runs/multivariate-integration-original-prerequisites-fresh-ordinary-timeouts/cee999522fb7fa456d34/	420s
 @binding:Multivariate/integration.ml:20248:4:VECTOR_VARIATION_CONTINUOUS_RIGHT:0	timeout		runs/integration-progressive/8cf7f582b3a1a2ac8070/	180s
@@ -891,8 +888,6 @@ selector	producer	independent_checker	run	detail
 @binding:Multivariate/measure.ml:14505:4:LEBESGUE_MEASURABLE_POINTS_OF_DIFFERENTIABILITY_WITHIN:0	timeout		runs/measure-twelve-timeout-retry/cf62a68d758c7b23fccc/	600s
 @binding:Multivariate/measure.ml:23426:4:LEBESGUE_DIFFERENTIATION_THEOREM_COMPACT:0	timeout		runs/measure-progressive/df0567cfbe0f7fc8fde1/	360s
 @binding:Multivariate/measure.ml:23426:4:LEBESGUE_DIFFERENTIATION_THEOREM_COMPACT:0	timeout		runs/measure-twelve-timeout-retry/fb7dc4b37086a92a46ce/	600s
-@binding:Multivariate/measure.ml:4607:4:HAS_MEASURE_SHEAR_INTERVAL:0	timeout		runs/measure-progressive/c9030eabb94e2d276010/	360s
-@binding:Multivariate/measure.ml:4607:4:HAS_MEASURE_SHEAR_INTERVAL:0	timeout		runs/measure-twelve-timeout-retry/81b95ebb049650636f89/	600s
 @binding:Multivariate/paths.ml:18495:27:HOMOTOPIC_LOOPS_LINEAR:0	source_failed		runs/paths-progressive/76a0d7b29ede99300767/	Failure("Miz3 import changed the historical sequent @binding:Multivariate/paths.ml:18495:27:HOMOTOPIC_LOOPS_LINEAR:0")
 @binding:Multivariate/paths.ml:18495:4:HOMOTOPIC_PATHS_LINEAR:0	source_failed		runs/paths-progressive/76a0d7b29ede99300767/	Failure("Miz3 import changed the historical sequent @binding:Multivariate/paths.ml:18495:4:HOMOTOPIC_PATHS_LINEAR:0")
 @binding:Multivariate/paths.ml:22081:26:DIMENSION_DIMENSION_LE:0	timeout		runs/multivariate-paths-original-prerequisites-current-exporter-timeouts/ec80b036a9a1efb4a52d/	420s

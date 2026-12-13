@@ -60839,147 +60839,15 @@ proof
     [MEASURE_NEGLIGIBLE_UNION; MEASURABLE_TRANSLATION_EQ; MEASURE_TRANSLATION], hyp;
 qed by FIRST_X_ASSUM ((o) SUBST_ALL_TAC SYM), hyp, sufficient;
 |miz})) in
-  REWRITE_TAC[INTERVAL_NE_EMPTY] THEN REPEAT STRIP_TAC THEN
-  SUBGOAL_THEN
-   `linear((\x. lambda i. if i = m then x$m + x$n else x$i):real^N->real^N)`
-  ASSUME_TAC THENL
-   [ASM_SIMP_TAC[linear; LAMBDA_BETA; VECTOR_ADD_COMPONENT;
-                 VECTOR_MUL_COMPONENT; CART_EQ] THEN REAL_ARITH_TAC;
-    ALL_TAC] THEN
-  MP_TAC(ISPECL
-   [`IMAGE (\x. lambda i. if i = m then x$m + x$n else x$i)
-            (interval[a:real^N,b]):real^N->bool`;
-    `interval[a,(lambda i. if i = m then (b:real^N)$m + b$n else b$i)] INTER
-       {x:real^N | (basis m - basis n) dot x <= a$m}`;
-    `interval[a,(lambda i. if i = m then b$m + b$n else b$i)] INTER
-       {x:real^N | (basis m - basis n) dot x >= (b:real^N)$m}`;
-    `interval[a:real^N,
-              (lambda i. if i = m then (b:real^N)$m + b$n else b$i)]`]
-     lemma) THEN
-  ANTS_TAC THENL
-   [ASM_SIMP_TAC[CONVEX_LINEAR_IMAGE; CONVEX_INTERVAL;
-                 CONVEX_HALFSPACE_LE; CONVEX_HALFSPACE_GE;
-                 CONVEX_INTER; MEASURABLE_CONVEX; BOUNDED_INTER;
-                 BOUNDED_LINEAR_IMAGE; BOUNDED_INTERVAL] THEN
-    REWRITE_TAC[INTER] THEN
-    REWRITE_TAC[EXTENSION; IN_UNION; IN_INTER; IN_IMAGE] THEN
-    ASM_SIMP_TAC[LAMBDA_ADD_GALOIS; UNWIND_THM1] THEN
-    ASM_SIMP_TAC[IN_INTERVAL; IN_ELIM_THM; LAMBDA_BETA;
-                 DOT_BASIS; DOT_LSUB] THEN
-    ONCE_REWRITE_TAC[MESON[]
-       `(!i:num. P i) <=> P m /\ (!i. ~(i = m) ==> P i)`] THEN
-    ASM_SIMP_TAC[] THEN
-    REWRITE_TAC[TAUT `(p /\ x) /\ (q /\ x) /\ r <=> x /\ p /\ q /\ r`;
-                TAUT `(p /\ x) /\ q /\ (r /\ x) <=> x /\ p /\ q /\ r`;
-                TAUT `((p /\ x) /\ q) /\ (r /\ x) /\ s <=>
-                            x /\ p /\ q /\ r /\ s`;
-            TAUT `(a /\ x \/ (b /\ x) /\ c \/ (d /\ x) /\ e <=> f /\ x) <=>
-                  x ==> (a \/ b /\ c \/ d /\ e <=> f)`] THEN
-    ONCE_REWRITE_TAC[SET_RULE
-     `{x | P x /\ Q x} = {x | P x} INTER {x | Q x}`] THEN
-    REWRITE_TAC[CONJ_ASSOC] THEN CONJ_TAC THENL
-     [ALL_TAC;
-      GEN_TAC THEN DISCH_THEN(MP_TAC o SPEC `n:num`) THEN
-      ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC] THEN
-    REWRITE_TAC[GSYM CONJ_ASSOC] THEN REPEAT CONJ_TAC THEN
-    MATCH_MP_TAC NEGLIGIBLE_INTER THEN DISJ2_TAC THEN
-    MATCH_MP_TAC NEGLIGIBLE_SUBSET THENL
-     [EXISTS_TAC `{x:real^N | (basis m - basis n) dot x = (a:real^N)$m}`;
-      EXISTS_TAC `{x:real^N | (basis m - basis n) dot x = (b:real^N)$m}`;
-      EXISTS_TAC `{x:real^N | (basis m - basis n) dot x = (b:real^N)$m}`]
-    THEN (CONJ_TAC THENL
-      [MATCH_MP_TAC NEGLIGIBLE_HYPERPLANE THEN
-       REWRITE_TAC[VECTOR_SUB_EQ] THEN
-       ASM_MESON_TAC[BASIS_INJ];
-       ASM_SIMP_TAC[DOT_LSUB; DOT_BASIS; SUBSET; IN_ELIM_THM;
-                    NOT_IN_EMPTY] THEN
-       FIRST_X_ASSUM(MP_TAC o SPEC `m:num`) THEN ASM_REWRITE_TAC[] THEN
-       ASM_REAL_ARITH_TAC]);
-    ALL_TAC] THEN
-  ASM_SIMP_TAC[HAS_MEASURE_MEASURABLE_MEASURE;
-               MEASURABLE_LINEAR_IMAGE_INTERVAL;
-               MEASURABLE_INTERVAL] THEN
-  MP_TAC(ISPECL
-   [`interval[a,(lambda i. if i = m then (b:real^N)$m + b$n else b$i)] INTER
-       {x:real^N | (basis m - basis n) dot x <= a$m}`;
-    `interval[a,(lambda i. if i = m then b$m + b$n else b$i)] INTER
-       {x:real^N | (basis m - basis n) dot x >= (b:real^N)$m}`;
-    `interval[a:real^N,
-              (lambda i. if i = m then (a:real^N)$m + b$n
-                         else (b:real^N)$i)]`;
-    `(lambda i. if i = m then (a:real^N)$m - (b:real^N)$m
-                else &0):real^N`]
-     lemma') THEN
-  ANTS_TAC THENL
-   [ASM_SIMP_TAC[CONVEX_LINEAR_IMAGE; CONVEX_INTERVAL;
-                 CONVEX_HALFSPACE_LE; CONVEX_HALFSPACE_GE;
-                 CONVEX_INTER; MEASURABLE_CONVEX; BOUNDED_INTER;
-                 BOUNDED_LINEAR_IMAGE; BOUNDED_INTERVAL] THEN
-    REWRITE_TAC[INTER] THEN
-    REWRITE_TAC[EXTENSION; IN_UNION; IN_INTER; IN_IMAGE] THEN
-    ONCE_REWRITE_TAC[VECTOR_ARITH `x:real^N = (lambda i. p i) + y <=>
-                                   x - (lambda i. p i) = y`] THEN
-    ASM_SIMP_TAC[IN_INTERVAL; IN_ELIM_THM; LAMBDA_BETA;
-                 DOT_BASIS; DOT_LSUB; UNWIND_THM1;
-                 VECTOR_SUB_COMPONENT] THEN
-    ONCE_REWRITE_TAC[MESON[]
-       `(!i:num. P i) <=> P m /\ (!i. ~(i = m) ==> P i)`] THEN
-    ASM_SIMP_TAC[REAL_SUB_RZERO] THEN CONJ_TAC THENL
-     [X_GEN_TAC `x:real^N` THEN
-      FIRST_ASSUM(MP_TAC o SPEC `n:num`) THEN
-      FIRST_X_ASSUM(MP_TAC o SPEC `m:num`) THEN
-      ASM_REWRITE_TAC[] THEN
-      ASM_CASES_TAC
-       `!i. ~(i = m)
-            ==> 1 <= i /\ i <= dimindex (:N)
-                ==> (a:real^N)$i <= (x:real^N)$i /\
-                    x$i <= (b:real^N)$i` THEN
-      ASM_REWRITE_TAC[] THEN
-      FIRST_X_ASSUM(MP_TAC o SPEC `n:num`) THEN
-      ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC;
-      ONCE_REWRITE_TAC[TAUT `((a /\ b) /\ c) /\ (d /\ e) /\ f <=>
-                             (b /\ e) /\ a /\ c /\ d /\ f`] THEN
-      ONCE_REWRITE_TAC[SET_RULE
-       `{x | P x /\ Q x} = {x | P x} INTER {x | Q x}`] THEN
-      MATCH_MP_TAC NEGLIGIBLE_INTER THEN DISJ2_TAC THEN
-      MATCH_MP_TAC NEGLIGIBLE_SUBSET THEN
-      EXISTS_TAC `{x:real^N | (basis m - basis n) dot x = (a:real^N)$m}`
-      THEN CONJ_TAC THENL
-       [MATCH_MP_TAC NEGLIGIBLE_HYPERPLANE THEN
-        REWRITE_TAC[VECTOR_SUB_EQ] THEN
-        ASM_MESON_TAC[BASIS_INJ];
-        ASM_SIMP_TAC[DOT_LSUB; DOT_BASIS; SUBSET; IN_ELIM_THM;
-                     NOT_IN_EMPTY] THEN
-        FIRST_ASSUM(MP_TAC o SPEC `n:num`) THEN
-        FIRST_X_ASSUM(MP_TAC o SPEC `m:num`) THEN
-        ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC]];
-    ALL_TAC] THEN
-  DISCH_THEN SUBST1_TAC THEN MATCH_MP_TAC(REAL_ARITH
-   `a:real = b + c ==> a = x + b ==> x = c`) THEN
-  ASM_SIMP_TAC[MEASURE_INTERVAL; CONTENT_CLOSED_INTERVAL_CASES;
-               LAMBDA_BETA] THEN
-  REPEAT(COND_CASES_TAC THENL
-   [ALL_TAC;
-    FIRST_X_ASSUM(MP_TAC o check (is_neg o concl)) THEN
-    MATCH_MP_TAC(TAUT `p ==> ~p ==> q`) THEN
-    X_GEN_TAC `i:num` THEN STRIP_TAC THEN
-    COND_CASES_TAC THEN ASM_SIMP_TAC[] THEN
-    FIRST_ASSUM(MP_TAC o SPEC `n:num`) THEN
-    FIRST_X_ASSUM(MP_TAC o SPEC `m:num`) THEN
-    ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC]) THEN
-  SUBGOAL_THEN `1..dimindex(:N) = m INSERT ((1..dimindex(:N)) DELETE m)`
-  SUBST1_TAC THENL
-   [REWRITE_TAC[EXTENSION; IN_INSERT; IN_DELETE; IN_NUMSEG] THEN
-    ASM_ARITH_TAC;
-    ALL_TAC] THEN
-  SIMP_TAC[PRODUCT_CLAUSES; FINITE_DELETE; FINITE_NUMSEG] THEN
-  ASM_SIMP_TAC[IN_DELETE] THEN
-  MATCH_MP_TAC(REAL_RING
-   `s1:real = s3 /\ s2 = s3
-    ==> ((bm + bn) - am) * s1 =
-        ((am + bn) - am) * s2 + (bm - am) * s3`) THEN
-  CONJ_TAC THEN MATCH_MP_TAC PRODUCT_EQ THEN
-  SIMP_TAC[IN_DELETE] THEN REAL_ARITH_TAC);;
+  (Miz3_inline.tactic ("@binding:Multivariate/measure.ml:4607:4:HAS_MEASURE_SHEAR_INTERVAL:0", {miz|!a b:real^N m n.
+        1 <= m /\ m <= dimindex(:N) /\
+        1 <= n /\ n <= dimindex(:N) /\
+        ~(m = n) /\ ~(interval[a,b] = {}) /\
+        &0 <= a$n
+        ==> (IMAGE (\x. (lambda i. if i = m then x$m + x$n else x$i))
+                   (interval[a,b]):real^N->bool)
+            has_measure measure (interval [a,b]) by exec_tactic "let lemma = (Miz3_import_facts.get \"@binding:Multivariate/measure.ml:4616:14:__miz3_local_222488:0\")\n  and lemma' = (Miz3_import_facts.get \"@binding:Multivariate/measure.ml:4630:15:__miz3_local_223146:0\") in\n  REWRITE_TAC[INTERVAL_NE_EMPTY] THEN REPEAT STRIP_TAC THEN\n  SUBGOAL_THEN\n   `linear((\\x. lambda i. if i = m then x$m + x$n else x$i):real^N->real^N)`\n  ASSUME_TAC THENL\n   [ASM_SIMP_TAC[linear; LAMBDA_BETA; VECTOR_ADD_COMPONENT;\n                 VECTOR_MUL_COMPONENT; CART_EQ] THEN REAL_ARITH_TAC;\n    ALL_TAC] THEN\n  MP_TAC(ISPECL\n   [`IMAGE (\\x. lambda i. if i = m then x$m + x$n else x$i)\n            (interval[a:real^N,b]):real^N->bool`;\n    `interval[a,(lambda i. if i = m then (b:real^N)$m + b$n else b$i)] INTER\n       {x:real^N | (basis m - basis n) dot x <= a$m}`;\n    `interval[a,(lambda i. if i = m then b$m + b$n else b$i)] INTER\n       {x:real^N | (basis m - basis n) dot x >= (b:real^N)$m}`;\n    `interval[a:real^N,\n              (lambda i. if i = m then (b:real^N)$m + b$n else b$i)]`]\n     lemma) THEN\n  ANTS_TAC THENL\n   [ASM_SIMP_TAC[CONVEX_LINEAR_IMAGE; CONVEX_INTERVAL;\n                 CONVEX_HALFSPACE_LE; CONVEX_HALFSPACE_GE;\n                 CONVEX_INTER; MEASURABLE_CONVEX; BOUNDED_INTER;\n                 BOUNDED_LINEAR_IMAGE; BOUNDED_INTERVAL] THEN\n    REWRITE_TAC[INTER] THEN\n    REWRITE_TAC[EXTENSION; IN_UNION; IN_INTER; IN_IMAGE] THEN\n    ASM_SIMP_TAC[LAMBDA_ADD_GALOIS; UNWIND_THM1] THEN\n    ASM_SIMP_TAC[IN_INTERVAL; IN_ELIM_THM; LAMBDA_BETA;\n                 DOT_BASIS; DOT_LSUB] THEN\n    ONCE_REWRITE_TAC[MESON[]\n       `(!i:num. P i) <=> P m /\\ (!i. ~(i = m) ==> P i)`] THEN\n    ASM_SIMP_TAC[] THEN\n    REWRITE_TAC[TAUT `(p /\\ x) /\\ (q /\\ x) /\\ r <=> x /\\ p /\\ q /\\ r`;\n                TAUT `(p /\\ x) /\\ q /\\ (r /\\ x) <=> x /\\ p /\\ q /\\ r`;\n                TAUT `((p /\\ x) /\\ q) /\\ (r /\\ x) /\\ s <=>\n                            x /\\ p /\\ q /\\ r /\\ s`;\n            TAUT `(a /\\ x \\/ (b /\\ x) /\\ c \\/ (d /\\ x) /\\ e <=> f /\\ x) <=>\n                  x ==> (a \\/ b /\\ c \\/ d /\\ e <=> f)`] THEN\n    ONCE_REWRITE_TAC[SET_RULE\n     `{x | P x /\\ Q x} = {x | P x} INTER {x | Q x}`] THEN\n    REWRITE_TAC[CONJ_ASSOC] THEN CONJ_TAC THENL\n     [ALL_TAC;\n      GEN_TAC THEN DISCH_THEN(MP_TAC o SPEC `n:num`) THEN\n      ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC] THEN\n    REWRITE_TAC[GSYM CONJ_ASSOC] THEN REPEAT CONJ_TAC THEN\n    MATCH_MP_TAC NEGLIGIBLE_INTER THEN DISJ2_TAC THEN\n    MATCH_MP_TAC NEGLIGIBLE_SUBSET THENL\n     [EXISTS_TAC `{x:real^N | (basis m - basis n) dot x = (a:real^N)$m}`;\n      EXISTS_TAC `{x:real^N | (basis m - basis n) dot x = (b:real^N)$m}`;\n      EXISTS_TAC `{x:real^N | (basis m - basis n) dot x = (b:real^N)$m}`]\n    THEN (CONJ_TAC THENL\n      [MATCH_MP_TAC NEGLIGIBLE_HYPERPLANE THEN\n       REWRITE_TAC[VECTOR_SUB_EQ] THEN\n       ASM_MESON_TAC[BASIS_INJ];\n       ASM_SIMP_TAC[DOT_LSUB; DOT_BASIS; SUBSET; IN_ELIM_THM;\n                    NOT_IN_EMPTY] THEN\n       FIRST_X_ASSUM(MP_TAC o SPEC `m:num`) THEN ASM_REWRITE_TAC[] THEN\n       ASM_REAL_ARITH_TAC]);\n    ALL_TAC] THEN\n  ASM_SIMP_TAC[HAS_MEASURE_MEASURABLE_MEASURE;\n               MEASURABLE_LINEAR_IMAGE_INTERVAL;\n               MEASURABLE_INTERVAL] THEN\n  MP_TAC(ISPECL\n   [`interval[a,(lambda i. if i = m then (b:real^N)$m + b$n else b$i)] INTER\n       {x:real^N | (basis m - basis n) dot x <= a$m}`;\n    `interval[a,(lambda i. if i = m then b$m + b$n else b$i)] INTER\n       {x:real^N | (basis m - basis n) dot x >= (b:real^N)$m}`;\n    `interval[a:real^N,\n              (lambda i. if i = m then (a:real^N)$m + b$n\n                         else (b:real^N)$i)]`;\n    `(lambda i. if i = m then (a:real^N)$m - (b:real^N)$m\n                else &0):real^N`]\n     lemma') THEN\n  ANTS_TAC THENL\n   [ASM_SIMP_TAC[CONVEX_LINEAR_IMAGE; CONVEX_INTERVAL;\n                 CONVEX_HALFSPACE_LE; CONVEX_HALFSPACE_GE;\n                 CONVEX_INTER; MEASURABLE_CONVEX; BOUNDED_INTER;\n                 BOUNDED_LINEAR_IMAGE; BOUNDED_INTERVAL] THEN\n    REWRITE_TAC[INTER] THEN\n    REWRITE_TAC[EXTENSION; IN_UNION; IN_INTER; IN_IMAGE] THEN\n    ONCE_REWRITE_TAC[VECTOR_ARITH `x:real^N = (lambda i. p i) + y <=>\n                                   x - (lambda i. p i) = y`] THEN\n    ASM_SIMP_TAC[IN_INTERVAL; IN_ELIM_THM; LAMBDA_BETA;\n                 DOT_BASIS; DOT_LSUB; UNWIND_THM1;\n                 VECTOR_SUB_COMPONENT] THEN\n    ONCE_REWRITE_TAC[MESON[]\n       `(!i:num. P i) <=> P m /\\ (!i. ~(i = m) ==> P i)`] THEN\n    ASM_SIMP_TAC[REAL_SUB_RZERO] THEN CONJ_TAC THENL\n     [X_GEN_TAC `x:real^N` THEN\n      FIRST_ASSUM(MP_TAC o SPEC `n:num`) THEN\n      FIRST_X_ASSUM(MP_TAC o SPEC `m:num`) THEN\n      ASM_REWRITE_TAC[] THEN\n      ASM_CASES_TAC\n       `!i. ~(i = m)\n            ==> 1 <= i /\\ i <= dimindex (:N)\n                ==> (a:real^N)$i <= (x:real^N)$i /\\\n                    x$i <= (b:real^N)$i` THEN\n      ASM_REWRITE_TAC[] THEN\n      FIRST_X_ASSUM(MP_TAC o SPEC `n:num`) THEN\n      ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC;\n      ONCE_REWRITE_TAC[TAUT `((a /\\ b) /\\ c) /\\ (d /\\ e) /\\ f <=>\n                             (b /\\ e) /\\ a /\\ c /\\ d /\\ f`] THEN\n      ONCE_REWRITE_TAC[SET_RULE\n       `{x | P x /\\ Q x} = {x | P x} INTER {x | Q x}`] THEN\n      MATCH_MP_TAC NEGLIGIBLE_INTER THEN DISJ2_TAC THEN\n      MATCH_MP_TAC NEGLIGIBLE_SUBSET THEN\n      EXISTS_TAC `{x:real^N | (basis m - basis n) dot x = (a:real^N)$m}`\n      THEN CONJ_TAC THENL\n       [MATCH_MP_TAC NEGLIGIBLE_HYPERPLANE THEN\n        REWRITE_TAC[VECTOR_SUB_EQ] THEN\n        ASM_MESON_TAC[BASIS_INJ];\n        ASM_SIMP_TAC[DOT_LSUB; DOT_BASIS; SUBSET; IN_ELIM_THM;\n                     NOT_IN_EMPTY] THEN\n        FIRST_ASSUM(MP_TAC o SPEC `n:num`) THEN\n        FIRST_X_ASSUM(MP_TAC o SPEC `m:num`) THEN\n        ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC]];\n    ALL_TAC] THEN\n  DISCH_THEN SUBST1_TAC THEN MATCH_MP_TAC(REAL_ARITH\n   `a:real = b + c ==> a = x + b ==> x = c`) THEN\n  ASM_SIMP_TAC[MEASURE_INTERVAL; CONTENT_CLOSED_INTERVAL_CASES;\n               LAMBDA_BETA] THEN\n  REPEAT(COND_CASES_TAC THENL\n   [ALL_TAC;\n    FIRST_X_ASSUM(MP_TAC o check (is_neg o concl)) THEN\n    MATCH_MP_TAC(TAUT `p ==> ~p ==> q`) THEN\n    X_GEN_TAC `i:num` THEN STRIP_TAC THEN\n    COND_CASES_TAC THEN ASM_SIMP_TAC[] THEN\n    FIRST_ASSUM(MP_TAC o SPEC `n:num`) THEN\n    FIRST_X_ASSUM(MP_TAC o SPEC `m:num`) THEN\n    ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC]) THEN\n  SUBGOAL_THEN `1..dimindex(:N) = m INSERT ((1..dimindex(:N)) DELETE m)`\n  SUBST1_TAC THENL\n   [REWRITE_TAC[EXTENSION; IN_INSERT; IN_DELETE; IN_NUMSEG] THEN\n    ASM_ARITH_TAC;\n    ALL_TAC] THEN\n  SIMP_TAC[PRODUCT_CLAUSES; FINITE_DELETE; FINITE_NUMSEG] THEN\n  ASM_SIMP_TAC[IN_DELETE] THEN\n  MATCH_MP_TAC(REAL_RING\n   `s1:real = s3 /\\ s2 = s3\n    ==> ((bm + bn) - am) * s1 =\n        ((am + bn) - am) * s2 + (bm - am) * s3`) THEN\n  CONJ_TAC THEN MATCH_MP_TAC PRODUCT_EQ THEN\n  SIMP_TAC[IN_DELETE] THEN REAL_ARITH_TAC";
+|miz})));;
 
 let HAS_MEASURE_LINEAR_IMAGE = Miz3_inline.prove
  (`!f:real^N->real^N s.

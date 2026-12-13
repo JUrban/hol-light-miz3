@@ -589,7 +589,6 @@ Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:230:4:ATOM_LE_T
 100/circle.ml	@binding:100/circle.ml:103:4:VOLUME_CBALL:0	32	145	10
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:573:4:MULTIVECT_BASIS:0	32	141	5
 Autoformalization/fourier_transform.ml	@binding:Autoformalization/fourier_transform.ml:5507:4:TRUNC_LNORM_LIM:0	32	119	140
-IEEE/float_thms.hl	@binding:IEEE/float_thms.hl:317:4:FLOAT_GREATEST_M_EXISTS:0	32	110	606
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:35491:4:CARD_EQ_BAIRE_FUNCTIONS:0	32	110	41
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:35448:4:CARD_EQ_BOREL_MEASURABLE_FUNCTIONS:0	32	109	160
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:12489:4:FUBINI_SIMPLE_ALT:0	32	83	2
@@ -694,7 +693,6 @@ Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:4460:4:INTEGER_WINDING_NU
 Permutation/qsort.ml	@binding:Permutation/qsort.ml:59:30:__miz3_local_2853:0	26	79	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:233:4:HAS_SIZE_GEOMALG:0	26	78	4
 Examples/schnirelmann.ml	@binding:Examples/schnirelmann.ml:69:4:SCHNIRELMANN_BOUNDS:0	26	74	4
-IEEE/float_thms.hl	@binding:IEEE/float_thms.hl:230:4:FLOAT_GREATEST_E_EXISTS:0	26	73	175
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:869:4:SUM_IMAGE_POS:0	26	70	5
 Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:752:4:UNLESS_cor11:0	26	70	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:6471:4:COMPACT_CONVEX_COMBINATIONS:0	26	67	150
@@ -1455,12 +1453,10 @@ Library/binomial.ml	@binding:Library/binomial.ml:217:4:REAL_OF_NUM_BINOM:0	4	62	
 100/fourier.ml	@binding:100/fourier.ml:3095:4:FOURIER_SUM_LIMIT_DIRICHLET_KERNEL_PART:0	4	58	42
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:152:4:le_iff_lt:0	4	38	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:31532:4:BAIRE_COMPONENTWISE:0	4	30	75
-IEEE/float_thms.hl	@binding:IEEE/float_thms.hl:100:4:FLFORMAT_PREC_EXP_EQ_IPOW:0	4	21	7
 Arithmetic/sigmacomplete.ml	@binding:Arithmetic/sigmacomplete.ml:198:4:add_0_right:0	4	19	1
 Complex/cpoly.ml	@binding:Complex/cpoly.ml:95:4:POLY_ADD:0	4	17	67
 Multivariate/transcendentals.ml	@binding:Multivariate/transcendentals.ml:2066:4:CCOS_CONVERGES:0	4	16	8
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:360:4:Multivariate_taylor.has_derivative_lambda:0	4	15	1
-IEEE/float_thms.hl	@binding:IEEE/float_thms.hl:87:4:FLFORMAT_PREC_MINUS_1:0	4	13	2
 IEEE/ieee_thms.hl	@binding:IEEE/ieee_thms.hl:118:4:IEEE_FORMAT_PREC_MINUS_1:0	4	13	2
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:9393:4:ANALYTIC_IFF_POWER_SERIES:0	4	13	1
 100/pnt.ml	@binding:100/pnt.ml:292:4:ZETA_CONVERGES:0	4	12	1

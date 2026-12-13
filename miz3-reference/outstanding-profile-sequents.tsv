@@ -1607,7 +1607,6 @@ source/Multivariate/degree.ml	@binding:Multivariate/degree.ml:4569:4:ANR_OPEN_UN
 source/Multivariate/degree.ml	@binding:Multivariate/degree.ml:6752:4:ANR_STRONG_DEFORMATION_RETRACTION:0	07c896ced4655be989a85ff0522f24ed
 source/Multivariate/degree.ml	@binding:Multivariate/degree.ml:9297:4:LPC_INTERMEDIATE_CLOSURE_ANR_COMPLEMENT_COMPONENT:0	8657cf1d11eaa613ebed1a843239113e
 source/Multivariate/degree.ml	@binding:Multivariate/degree.ml:9480:4:LPC_INTERMEDIATE_CLOSURE_ANR_COMPLEMENT:0	08c7bf3369691a35082816d3354ce69a
-source/Multivariate/derivatives.ml	@binding:Multivariate/derivatives.ml:2798:4:INVERSE_FUNCTION_THEOREM:0	eb2f4234b119a9be32d34c01238364cc
 source/Multivariate/integration.ml	@binding:Multivariate/integration.ml:10683:4:ABSOLUTELY_INTEGRABLE_CONST:0	d8dc1c064df1a9b9769a92feb0e049d4
 source/Multivariate/integration.ml	@binding:Multivariate/integration.ml:11198:4:ABSOLUTELY_INTEGRABLE_PASTECART_SYM:0	fde0aea736c2c5d781c2601c4c89e7e2
 source/Multivariate/integration.ml	@binding:Multivariate/integration.ml:11205:38:INTEGRAL_PASTECART_SYM_UNIV:0	12d4356a44d8c9312eb85f53cb4d9560
@@ -1636,7 +1635,6 @@ source/Multivariate/integration.ml	@binding:Multivariate/integration.ml:1508:4:T
 source/Multivariate/integration.ml	@binding:Multivariate/integration.ml:1518:4:TAGGED_DIVISION_OF_TRIVIAL:0	d5bb729481a22c49529273cd0f4e8df5
 source/Multivariate/integration.ml	@binding:Multivariate/integration.ml:1524:4:TAGGED_DIVISION_OF_SELF:0	3ff13f57aa1ab358080552be211295e2
 source/Multivariate/integration.ml	@binding:Multivariate/integration.ml:1584:4:TAGGED_PARTIAL_DIVISION_OF_UNION_SELF:0	c8dc73aa8c97f07c05deb75d4b8f48d0
-source/Multivariate/integration.ml	@binding:Multivariate/integration.ml:15891:4:SECOND_MEAN_VALUE_THEOREM_FULL:0	46ef58c7f95a8a6fac2b2fcdb9250fd4
 source/Multivariate/integration.ml	@binding:Multivariate/integration.ml:1596:4:TAGGED_DIVISION_OF_UNION_SELF:0	86a28298e728cf316f3c98a179846528
 source/Multivariate/integration.ml	@binding:Multivariate/integration.ml:1606:4:TAGGED_DIVISION_UNION_IMAGE_SND:0	8d2bcb3f40c5a1f3b550f07e7f1c6625
 source/Multivariate/integration.ml	@binding:Multivariate/integration.ml:1610:4:TAGGED_DIVISION_OF_ALT:0	c48691b045caebed5eaefaa5fed20b2a
@@ -1756,7 +1754,6 @@ source/Multivariate/integration.ml	@binding:Multivariate/integration.ml:9751:4:A
 source/Multivariate/integration.ml	@binding:Multivariate/integration.ml:9763:4:ABSOLUTELY_INTEGRABLE_COMBINE:0	391b6333243268e15cd3047b21fc3365
 source/Multivariate/measure.ml	@binding:Multivariate/measure.ml:14505:4:LEBESGUE_MEASURABLE_POINTS_OF_DIFFERENTIABILITY_WITHIN:0	55db417c7507d3647e090606d656e604
 source/Multivariate/measure.ml	@binding:Multivariate/measure.ml:23426:4:LEBESGUE_DIFFERENTIATION_THEOREM_COMPACT:0	4f44eb7f7a4be1e273daaa1963699ba1
-source/Multivariate/measure.ml	@binding:Multivariate/measure.ml:4607:4:HAS_MEASURE_SHEAR_INTERVAL:0	cc611341218417edd9a7610943bd1f0d
 source/Formal_ineqs/trig/sin_eval.hl	@binding:Formal_ineqs/trig/atn_eval.hl:111:4:Atn_eval.float16_eq:0	41927d45e2569b19288a3dbb555adcfb
 source/Formal_ineqs/trig/sin_eval.hl	@binding:Formal_ineqs/trig/atn_eval.hl:113:4:Atn_eval.atn_high0:0	769f4539d6f7f0f23543edd1820e8092
 source/Formal_ineqs/trig/sin_eval.hl	@binding:Formal_ineqs/trig/atn_eval.hl:117:4:Atn_eval.atn_low0:0	fb91ce318686023f70e6abc9dbb2bf29

@@ -194132,70 +194132,16 @@ proof
   qed by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),3;
 qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 |miz})) in
-  REPEAT GEN_TAC THEN STRIP_TAC THEN
-  SUBGOAL_THEN `(g:real^1->real) a <= g b` MP_TAC THENL
-   [FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[ENDS_IN_INTERVAL] THEN
-    ASM_MESON_TAC[INTERVAL_EQ_EMPTY_1; REAL_LET_TOTAL];
-    ALL_TAC] THEN
-  REWRITE_TAC[REAL_LE_LT] THEN STRIP_TAC THENL
-   [ALL_TAC;
-    SUBGOAL_THEN
-     `!x. x IN interval[a,b] ==> g(x) % (f:real^1->real^1)(x) = g(a) % f x`
-    ASSUME_TAC THENL
-     [X_GEN_TAC `x:real^1` THEN
-      REWRITE_TAC[IN_INTERVAL_1] THEN STRIP_TAC THEN
-      AP_THM_TAC THEN AP_TERM_TAC THEN
-      RULE_ASSUM_TAC(REWRITE_RULE
-       [IN_INTERVAL_1; INTERVAL_EQ_EMPTY_1; REAL_NOT_LT]) THEN
-      ASM_MESON_TAC[REAL_LE_ANTISYM; REAL_LE_TRANS; REAL_LE_TOTAL];
-      ALL_TAC] THEN
-    EXISTS_TAC `a:real^1` THEN ASM_REWRITE_TAC[ENDS_IN_INTERVAL] THEN
-    MATCH_MP_TAC HAS_INTEGRAL_EQ THEN
-    EXISTS_TAC `\x. g(a:real^1) % (f:real^1->real^1) x` THEN
-    ASM_SIMP_TAC[INTEGRAL_NULL; CONTENT_EQ_0_1; REAL_LE_REFL] THEN
-    ASM_SIMP_TAC[INTEGRAL_CMUL; VECTOR_MUL_RZERO; VECTOR_ADD_LID] THEN
-    MATCH_MP_TAC HAS_INTEGRAL_CMUL THEN
-    ASM_REWRITE_TAC[GSYM HAS_INTEGRAL_INTEGRAL]] THEN
-  MP_TAC(ISPECL
-   [`f:real^1->real^1`;
-    `\x. if drop x < drop a then &0
-         else if drop b < drop x then &1
-         else (g(x) - g(a)) / (g(b) - g(a))`;
-    `a:real^1`; `b:real^1`]
-   lemma4) THEN ASM_REWRITE_TAC[] THEN
-  ANTS_TAC THENL
-   [CONJ_TAC THEN
-    REPEAT GEN_TAC THEN
-    REPEAT(COND_CASES_TAC THEN ASM_REWRITE_TAC[REAL_POS; REAL_LE_REFL]) THEN
-    TRY ASM_REAL_ARITH_TAC THEN
-    ASM_SIMP_TAC[IN_INTERVAL_1; REAL_LE_DIV2_EQ; REAL_SUB_LT] THEN
-    ASM_SIMP_TAC[REAL_LE_LDIV_EQ; REAL_LE_RDIV_EQ; REAL_SUB_LT] THEN
-    ASM_REWRITE_TAC[REAL_MUL_LZERO; REAL_MUL_LID; REAL_SUB_LE;
-                    REAL_ARITH `x - a <= y - a <=> x <= y`] THEN
-    REPEAT STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
-    REWRITE_TAC[IN_INTERVAL_1] THEN ASM_REAL_ARITH_TAC;
-    ALL_TAC] THEN
-  REWRITE_TAC[RIGHT_AND_EXISTS_THM] THEN
-  MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `c:real^1` THEN
-  ONCE_REWRITE_TAC[TAUT `a /\ b /\ c ==> d <=> b ==> a /\ c ==> d`] THEN
-  DISCH_TAC THEN ASM_REWRITE_TAC[GSYM HAS_INTEGRAL_INTEGRABLE_INTEGRAL] THEN
-  DISCH_THEN(MP_TAC o SPEC `(g:real^1->real) b - g a` o
-        MATCH_MP HAS_INTEGRAL_CMUL) THEN
-  FIRST_ASSUM(MP_TAC o MATCH_MP INTEGRABLE_INTEGRAL) THEN
-  DISCH_THEN(MP_TAC o SPEC `(g:real^1->real)(a)` o
-      MATCH_MP HAS_INTEGRAL_CMUL) THEN REWRITE_TAC[IMP_IMP] THEN
-  DISCH_THEN(MP_TAC o MATCH_MP HAS_INTEGRAL_ADD) THEN
-  MP_TAC(ISPECL [`f:real^1->real^1`; `a:real^1`; `b:real^1`; `c:real^1`]
-        INTEGRAL_COMBINE) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[IN_INTERVAL_1]; ALL_TAC] THEN
-  DISCH_THEN(SUBST1_TAC o SYM) THEN
-  REWRITE_TAC[VECTOR_ARITH
-   `ga % (i1 + i2) + (gb - ga) % i2:real^N = ga % i1 + gb % i2`] THEN
-  MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ] HAS_INTEGRAL_EQ) THEN
-  X_GEN_TAC `x:real^1` THEN REWRITE_TAC[IN_INTERVAL_1] THEN STRIP_TAC THEN
-  ASM_SIMP_TAC[GSYM REAL_NOT_LE; VECTOR_MUL_ASSOC] THEN
-  ASM_SIMP_TAC[REAL_DIV_LMUL; REAL_LT_IMP_NZ; REAL_SUB_LT] THEN
-  VECTOR_ARITH_TAC);;
+  (Miz3_inline.tactic ("@binding:Multivariate/integration.ml:15891:4:SECOND_MEAN_VALUE_THEOREM_FULL:0", {miz|!f:real^1->real^1 g a b.
+        ~(interval[a,b] = {}) /\
+        f integrable_on interval [a,b] /\
+        (!x y. x IN interval[a,b] /\ y IN interval[a,b] /\ drop x <= drop y
+               ==> g x <= g y)
+        ==> ?c. c IN interval [a,b] /\
+                ((\x. g x % f x) has_integral
+                 (g(a) % integral (interval[a,c]) f +
+                  g(b) % integral (interval[c,b]) f)) (interval[a,b]) by exec_tactic "let lemma1 = (Miz3_import_facts.get \"@binding:Multivariate/integration.ml:15901:15:__miz3_local_773082:0\") in\n  let lemma2 = (Miz3_import_facts.get \"@binding:Multivariate/integration.ml:15934:15:__miz3_local_774880:0\") in\n  let lemma3 = (Miz3_import_facts.get \"@binding:Multivariate/integration.ml:15981:15:__miz3_local_777373:0\") in\n  let lemma4 = (Miz3_import_facts.get \"@binding:Multivariate/integration.ml:16003:15:__miz3_local_778494:0\") in\n  REPEAT GEN_TAC THEN STRIP_TAC THEN\n  SUBGOAL_THEN `(g:real^1->real) a <= g b` MP_TAC THENL\n   [FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[ENDS_IN_INTERVAL] THEN\n    ASM_MESON_TAC[INTERVAL_EQ_EMPTY_1; REAL_LET_TOTAL];\n    ALL_TAC] THEN\n  REWRITE_TAC[REAL_LE_LT] THEN STRIP_TAC THENL\n   [ALL_TAC;\n    SUBGOAL_THEN\n     `!x. x IN interval[a,b] ==> g(x) % (f:real^1->real^1)(x) = g(a) % f x`\n    ASSUME_TAC THENL\n     [X_GEN_TAC `x:real^1` THEN\n      REWRITE_TAC[IN_INTERVAL_1] THEN STRIP_TAC THEN\n      AP_THM_TAC THEN AP_TERM_TAC THEN\n      RULE_ASSUM_TAC(REWRITE_RULE\n       [IN_INTERVAL_1; INTERVAL_EQ_EMPTY_1; REAL_NOT_LT]) THEN\n      ASM_MESON_TAC[REAL_LE_ANTISYM; REAL_LE_TRANS; REAL_LE_TOTAL];\n      ALL_TAC] THEN\n    EXISTS_TAC `a:real^1` THEN ASM_REWRITE_TAC[ENDS_IN_INTERVAL] THEN\n    MATCH_MP_TAC HAS_INTEGRAL_EQ THEN\n    EXISTS_TAC `\\x. g(a:real^1) % (f:real^1->real^1) x` THEN\n    ASM_SIMP_TAC[INTEGRAL_NULL; CONTENT_EQ_0_1; REAL_LE_REFL] THEN\n    ASM_SIMP_TAC[INTEGRAL_CMUL; VECTOR_MUL_RZERO; VECTOR_ADD_LID] THEN\n    MATCH_MP_TAC HAS_INTEGRAL_CMUL THEN\n    ASM_REWRITE_TAC[GSYM HAS_INTEGRAL_INTEGRAL]] THEN\n  MP_TAC(ISPECL\n   [`f:real^1->real^1`;\n    `\\x. if drop x < drop a then &0\n         else if drop b < drop x then &1\n         else (g(x) - g(a)) / (g(b) - g(a))`;\n    `a:real^1`; `b:real^1`]\n   lemma4) THEN ASM_REWRITE_TAC[] THEN\n  ANTS_TAC THENL\n   [CONJ_TAC THEN\n    REPEAT GEN_TAC THEN\n    REPEAT(COND_CASES_TAC THEN ASM_REWRITE_TAC[REAL_POS; REAL_LE_REFL]) THEN\n    TRY ASM_REAL_ARITH_TAC THEN\n    ASM_SIMP_TAC[IN_INTERVAL_1; REAL_LE_DIV2_EQ; REAL_SUB_LT] THEN\n    ASM_SIMP_TAC[REAL_LE_LDIV_EQ; REAL_LE_RDIV_EQ; REAL_SUB_LT] THEN\n    ASM_REWRITE_TAC[REAL_MUL_LZERO; REAL_MUL_LID; REAL_SUB_LE;\n                    REAL_ARITH `x - a <= y - a <=> x <= y`] THEN\n    REPEAT STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN\n    REWRITE_TAC[IN_INTERVAL_1] THEN ASM_REAL_ARITH_TAC;\n    ALL_TAC] THEN\n  REWRITE_TAC[RIGHT_AND_EXISTS_THM] THEN\n  MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `c:real^1` THEN\n  ONCE_REWRITE_TAC[TAUT `a /\\ b /\\ c ==> d <=> b ==> a /\\ c ==> d`] THEN\n  DISCH_TAC THEN ASM_REWRITE_TAC[GSYM HAS_INTEGRAL_INTEGRABLE_INTEGRAL] THEN\n  DISCH_THEN(MP_TAC o SPEC `(g:real^1->real) b - g a` o\n        MATCH_MP HAS_INTEGRAL_CMUL) THEN\n  FIRST_ASSUM(MP_TAC o MATCH_MP INTEGRABLE_INTEGRAL) THEN\n  DISCH_THEN(MP_TAC o SPEC `(g:real^1->real)(a)` o\n      MATCH_MP HAS_INTEGRAL_CMUL) THEN REWRITE_TAC[IMP_IMP] THEN\n  DISCH_THEN(MP_TAC o MATCH_MP HAS_INTEGRAL_ADD) THEN\n  MP_TAC(ISPECL [`f:real^1->real^1`; `a:real^1`; `b:real^1`; `c:real^1`]\n        INTEGRAL_COMBINE) THEN\n  ANTS_TAC THENL [ASM_MESON_TAC[IN_INTERVAL_1]; ALL_TAC] THEN\n  DISCH_THEN(SUBST1_TAC o SYM) THEN\n  REWRITE_TAC[VECTOR_ARITH\n   `ga % (i1 + i2) + (gb - ga) % i2:real^N = ga % i1 + gb % i2`] THEN\n  MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ] HAS_INTEGRAL_EQ) THEN\n  X_GEN_TAC `x:real^1` THEN REWRITE_TAC[IN_INTERVAL_1] THEN STRIP_TAC THEN\n  ASM_SIMP_TAC[GSYM REAL_NOT_LE; VECTOR_MUL_ASSOC] THEN\n  ASM_SIMP_TAC[REAL_DIV_LMUL; REAL_LT_IMP_NZ; REAL_SUB_LT] THEN\n  VECTOR_ARITH_TAC";
+|miz})));;
 
 let SECOND_MEAN_VALUE_THEOREM = Miz3_inline.prove
  (`!f:real^1->real^1 g a b.

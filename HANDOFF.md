@@ -188,7 +188,9 @@ Checkpoint part `native-070.zip` preserves 165 independently checked elliptic-cu
 
 Checkpoint part `native-065.zip` preserves 68 independently checked proofs from the first `Tutorial/all.ml` session, one previously checked core prerequisite, and 92 additional measure proofs. It also retains the original load transcript for the later Tutorial notation conflict. The checkpoint manifest records the archive size and SHA-256.
 
-The latest source edition embeds 47,943 independently checked proofs across 463 original files and has 459 complete-file receipts. It adds 1 proofs. The original loading contexts returned the rewritten files after checking 9 embedded sequents in `EC/xzprojective.ml`. [Download the 47,943-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47943).
+The latest source edition embeds 47,946 independently checked proofs across 463 original files and has 459 complete-file receipts. It adds 3 proofs. The original loading contexts returned the rewritten files after checking 202 embedded sequents in `Multivariate/derivatives.ml`, 769 embedded sequents in `Multivariate/measure.ml`, 78 embedded sequents in `IEEE/float_thms.hl`, 893 embedded sequents in `Multivariate/integration.ml`. [Download the 47,946-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47946).
+
+The prior source edition embeds 47,943 independently checked proofs across 463 original files and has 459 complete-file receipts. It adds 1 proofs. The original loading contexts returned the rewritten files after checking 9 embedded sequents in `EC/xzprojective.ml`. [Download the 47,943-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47943).
 
 The prior source edition embeds 47,942 independently checked proofs across 463 original files and has 459 complete-file receipts. It adds 2 proofs. The original loading contexts returned the rewritten files after checking 145 embedded sequents in `Multivariate/moretop.ml`, 72 embedded sequents in `100/platonic.ml`. [Download the 47,942-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47942).
 
