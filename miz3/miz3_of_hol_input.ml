@@ -1338,6 +1338,15 @@ module Miz3_hol_input = struct
            assumptions. Check these against the complete original sequent. *)
         if hyp stock=[] then proved_sketch ~expected:(concl stock) ~scope ~printed g t
         else rule "UNDISCH" rhs
+    | ("inner_space_prove"|"full_inner_space_prove" as wrapper),
+      [{pexp_desc=Pexp_tuple [statement;tactic];_}]
+        when Filename.check_suffix file "Functionspaces/cfunspace.ml" ->
+        (* The original wrapper inserts the inner-space premise before prove. *)
+        let parser=if wrapper="inner_space_prove" then "inner_space_parse" else "full_inner_space_parse" in
+        let goal=call (ident "gimp_imp") [call (ident parser) [statement]] in
+        proved_sketch ~expected:(concl stock) ~scope ~printed goal tactic
+    | "CONJS",[_] when Filename.check_suffix file "Functionspaces/cfunspace.ml" ->
+        rule "conjunction fold" rhs
     | "prove_thm",[{pexp_desc=Pexp_tuple [{pexp_desc=Pexp_constant(Pconst_string _);_};g;t];_}]
     | ("prove",[ {pexp_desc=Pexp_tuple [g;t];_} ])
     | ("time",[{pexp_desc=Pexp_ident {Location.txt=Longident.Lident "prove";_};_};
