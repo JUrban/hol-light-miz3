@@ -27804,6 +27804,7 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:3276:4:LIMIT_EUCLIDEA
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:32802:4:FSIGMA_BAIRE_PREIMAGE_OPEN:0	1	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:32814:4:GDELTA_BAIRE_PREIMAGE_CLOSED_GEN:0	1	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:32831:4:GDELTA_BAIRE_PREIMAGE_CLOSED:0	1	1
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:32844:4:BAIRE_EQ_FSIGMA_PREIMAGE_OPEN_GEN:0	1	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:3284:4:TENDSTO_ALT:0	1	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:3291:4:TENDSTO_ALT_WITHIN:0	1	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:33166:4:BAIRE_EQ_FSIGMA_PREIMAGE_OPEN:0	1	1
@@ -43751,6 +43752,7 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:32263:4:COUNTABLE_INT
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:32283:4:FSIGMA_REDUCTION_GEN_ALT:0	0	0
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:32295:4:FSIGMA_REDUCTION_GEN_2:0	0	0
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:32318:25:GDELTA_SEPARATION_GEN:0	0	0
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:32318:4:FSIGMA_REDUCTION_GEN:0	0	0
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:32319:15:__miz3_local_1511703:0	0	0
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:32322:15:__miz3_local_1511862:0	0	0
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:32626:4:COUNTABLE_UNION_OF_BAIRE_INDICATOR:0	0	0

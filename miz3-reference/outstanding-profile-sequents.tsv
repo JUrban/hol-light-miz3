@@ -561,8 +561,6 @@ EC/make	@binding:EC/xzprojective.ml:65:4:MONTGOMERY_XZDIFFADD:0	6c812a9446031e9a
 100/feuerbach	@binding:Multivariate/determinants.ml:4833:4:COLLINEAR_LINEAR_IMAGE:0	58e752898474595758262f0ab286f227
 100/feuerbach	@binding:Multivariate/determinants.ml:4839:4:COLLINEAR_LINEAR_IMAGE_EQ:0	35f04b3b651640cd17a860fcb70b0d00
 100/feuerbach	@binding:Multivariate/determinants.ml:92:4:PRODUCT_PERMUTE:0	1da84cccd1067a54f2eb658c450ac9ad
-100/feuerbach	@binding:Multivariate/topology.ml:32318:4:FSIGMA_REDUCTION_GEN:0	6963d1565602ba26710b1acc2c7ab5cd
-100/feuerbach	@binding:Multivariate/topology.ml:32844:4:BAIRE_EQ_FSIGMA_PREIMAGE_OPEN_GEN:0	4d877acfff4e4097af50cf6175b5bbd9
 100/feuerbach	@binding:Multivariate/vectors.ml:10002:4:BETWEEN_MIDPOINT:0	fc052df274bbdc033e78803758b295d5
 100/feuerbach	@binding:Multivariate/vectors.ml:10006:4:MIDPOINT_LINEAR_IMAGE:0	32b773e69a20e13a3a64a560ef9a2e94
 100/feuerbach	@binding:Multivariate/vectors.ml:10010:4:COLLINEAR_MIDPOINT:0	ec9894fc533e482edfc3a557e1da3b64
@@ -1876,8 +1874,6 @@ source/Multivariate/metric.ml	@binding:Multivariate/metric.ml:12456:4:__miz3_loc
 source/Multivariate/metric.ml	@binding:Multivariate/metric.ml:50:11:__miz3_local_2211:0	8fc03d9b4bb5f80f63b84a46d50c5209
 source/EC/montgomery.ml	@binding:EC/montgomery.ml:257:4:MONTGOMERY_ADD_ASSOC:0	91d1aeed5579670c440f2834451a2207
 source/EC/edwards448.ml	@binding:EC/edwards448.ml:140:4:GROUP_ELEMENT_ORDER_EDWARDS448_E448:0	d03821eed78ceb390fcc6e386eff0fc7
-source/Multivariate/topology.ml	@binding:Multivariate/topology.ml:32318:4:FSIGMA_REDUCTION_GEN:0	6963d1565602ba26710b1acc2c7ab5cd
-source/Multivariate/topology.ml	@binding:Multivariate/topology.ml:32844:4:BAIRE_EQ_FSIGMA_PREIMAGE_OPEN_GEN:0	4d877acfff4e4097af50cf6175b5bbd9
 source/Multivariate/convex.ml	@binding:Multivariate/convex.ml:15592:4:INVERSE_LIPSCHITZ_CONVEX_SPHERICAL_PROJECTION_EXPLICIT:0	ef9c81e4ef04f0e3e048558f49937117
 source/Multivariate/convex.ml	@binding:Multivariate/convex.ml:6113:4:ROTATION_TO_GENERAL_POSITION_EXISTS_GEN:0	fa6c296b5f71fad5a007e1843f471e33
 source/Multivariate/convex.ml	@binding:Multivariate/convex.ml:9008:4:KIRSZBRAUN:0	426236bb8e3f20c8a62cb24a3d490116

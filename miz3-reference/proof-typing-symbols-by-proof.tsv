@@ -113994,6 +113994,7 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:3276:4:LIMIT_EUCLIDEA
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:32802:4:FSIGMA_BAIRE_PREIMAGE_OPEN:0	f	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:32814:4:GDELTA_BAIRE_PREIMAGE_CLOSED_GEN:0	f	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:32831:4:GDELTA_BAIRE_PREIMAGE_CLOSED:0	f	1
+Multivariate/topology.ml	@binding:Multivariate/topology.ml:32844:4:BAIRE_EQ_FSIGMA_PREIMAGE_OPEN_GEN:0	f	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:3284:4:TENDSTO_ALT:0	f	1
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:32851:15:__miz3_local_1538800:0	f	105
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:32851:15:__miz3_local_1538800:0	vec	6

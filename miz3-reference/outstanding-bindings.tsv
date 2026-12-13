@@ -1198,10 +1198,5 @@ selector	producer	independent_checker	run	detail
 @binding:Multivariate/paths.ml:22909:4:DIMENSION_LE_CLOSED_IN_UNIONS:0	timeout		runs/multivariate-paths-original-prerequisites-current-exporter-timeouts/ec80b036a9a1efb4a52d/	420s
 @binding:Multivariate/paths.ml:22909:4:DIMENSION_LE_CLOSED_IN_UNIONS:0	timeout		runs/paths-progressive/2941ed40133f0e544f60/	180s
 @binding:Multivariate/realanalysis.ml:15387:4:REAL_EULER_MACLAURIN:0	timeout		runs/realanalysis-progressive/33a34ad5126f490dffdd/	360s
-@binding:Multivariate/topology.ml:32318:4:FSIGMA_REDUCTION_GEN:0	timeout		runs/multivariate-topology-original-prerequisites-original-final-two-exact-call-positions/5e378dda6395b0559dd0/	600s
-@binding:Multivariate/topology.ml:32318:4:FSIGMA_REDUCTION_GEN:0	timeout		runs/topology-batches/165cc33d456ea0e04ca7/	150s
-@binding:Multivariate/topology.ml:32318:4:FSIGMA_REDUCTION_GEN:0	timeout		runs/topology-timeout-retries/aca88f17fdeecde13c9c/	750s
-@binding:Multivariate/topology.ml:32844:4:BAIRE_EQ_FSIGMA_PREIMAGE_OPEN_GEN:0	timeout		runs/topology-batches/165cc33d456ea0e04ca7/	150s
-@binding:Multivariate/topology.ml:32844:4:BAIRE_EQ_FSIGMA_PREIMAGE_OPEN_GEN:0	timeout		runs/topology-timeout-retries/aca88f17fdeecde13c9c/	750s
 @binding:Tutorial/HOLs_number_systems.ml:8:0:__miz3_expression_8_0:0	timeout		runs/repair-wave-311-tutorial-number-systems/e3a2e6926c81dc1d9cf5/	300s
 @binding:Tutorial/HOLs_number_systems.ml:8:0:__miz3_expression_8_0:0	timeout		runs/repair-wave-334-anonymous-source-prefix/numerical-recurrence/	900s
