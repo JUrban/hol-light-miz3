@@ -1,0 +1,27 @@
+{
+  "files": {
+    "Jordan/float.ml": "40200dcc550ad312221f9b8f0751817397e064266fbc2852c5aa5173dbf08d73"
+  },
+  "loads": [
+    "Jordan/float.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_driver": "Jordan/make.ml",
+  "original_driver_prefix_sha256": "ac0891aa47a3d532565aa9d83080129985a196316907a33aba80a75180f5af7f",
+  "original_source_sha256": "4ce3c83b8da74a2640500b5656b780e084cd1703cc8d17d9d7fc4916c987cc54",
+  "shared_needs_in_order": [
+    "Library/analysis.ml",
+    "Library/transc.ml",
+    "Examples/polylog.ml",
+    "Jordan/tactics_refine.ml",
+    "Jordan/lib_ext.ml",
+    "Jordan/tactics_fix.ml",
+    "Jordan/parse_ext_override_interface.ml",
+    "Jordan/tactics_ext.ml",
+    "Jordan/num_ext_gcd.ml",
+    "Jordan/num_ext_nabs.ml",
+    "Jordan/real_ext_geom_series.ml",
+    "Rqe/num_calc_simp.ml",
+    "Jordan/real_ext.ml"
+  ]
+}

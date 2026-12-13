@@ -1,0 +1,47 @@
+{
+  "tag": "miz3-migration-47668-jordan-float-original-automatic-origins-from-core",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_files": 677,
+  "source_positions": 47668,
+  "files_with_proofs": 463,
+  "complete_file_receipts": 459,
+  "positions_with_original_inventory": 47424,
+  "original_call_digests": 41537,
+  "positions_with_source_window_checks": 199,
+  "proof_provenance": {
+    "proofs": 47668,
+    "exporter_recorded": 9744,
+    "archived_automatic": 31484,
+    "hand_edited": 13,
+    "upstream_miz3": 210,
+    "changed_after_export": 0,
+    "unknown": 6217,
+    "repaired_source_context": 408
+  },
+  "importer_runtime_commit": "3a71803aec212cc4ae21ff2a8edf82d6b2af1d00",
+  "ocaml": "4.14.1",
+  "camlp5": "8.02.01",
+  "zarith": "1.14",
+  "native_import_regression": "passed",
+  "updated_sources": {
+    "Jordan/float.ml": 97
+  },
+  "assets": {
+    "hol-light-miz3-source-release.zip": {
+      "bytes": 75914379,
+      "sha256": "b6b2d788f46b128b1f6dbf42e044133c3f0ea6d374488930b6787da3a6797eb1"
+    },
+    "hol-light-miz3-checked-corpus.zip": {
+      "bytes": 261184828,
+      "sha256": "7d1df3bed20e7c3334453bf294e9cd0ac070ef43a10e3920e7e5e8235c3d6fe7"
+    },
+    "hol-light-miz3-original-file-coverage-47668.csv": {
+      "bytes": 79434,
+      "sha256": "5ecc0a9dec7d9e1dac3e61bcd0eba1f808e49c7d35edff710e07b559e8fe533d"
+    },
+    "hol-light-miz3-file-evidence-47668.jsonl.gz": {
+      "bytes": 3315678,
+      "sha256": "adf962fc2deaee993ba75062dbd7cd15d5b097790666243fe3c0d139e85effb5"
+    }
+  }
+}

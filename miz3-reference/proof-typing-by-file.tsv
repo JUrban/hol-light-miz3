@@ -121,7 +121,6 @@ Complex/grobner_examples.ml	29	3981	76
 Library/words.ml	858	3978	87
 100/quartic.ml	13	3948	19
 Probability/measure.ml	79	3940	67
-Jordan/float.ml	97	3923	45
 Quaternions/qisom.hl	37	3823	51
 Examples/gcdrecurrence.ml	15	3776	31
 real.ml	329	3627	34
@@ -396,6 +395,7 @@ Rqe/rqe_tactics_ext.ml	1	6	2
 Library/integer.ml	218	5	4
 EC/excluderoots.ml	9	4	3
 Formal_ineqs/arith/arith_num.hl	63	4	3
+Jordan/float.ml	97	3	2
 100/arithmetic.ml	2	2	1
 100/chords.ml	4	2	1
 100/ptolemy.ml	3	2	1

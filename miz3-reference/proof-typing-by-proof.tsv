@@ -643,7 +643,6 @@ Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:6933:4:DYHO
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:2365:4:Multivariate_taylor.diff2c_uni_compose:0	1487	31
 Library/iter.ml	@binding:Library/iter.ml:97:4:ORDER_EXISTENCE_CARD:0	1484	34
 Examples/pell.ml	@binding:Examples/pell.ml:562:4:ADDITION_FORMULA_POS:0	1483	12
-Jordan/float.ml	@binding:Jordan/float.ml:714:4:INTERVAL_MUL:0	1480	12
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:16292:4:SECOND_MEAN_VALUE_THEOREM_GEN_FULL:0	1479	18
 Arithmetic/arithprov.ml	@binding:Arithmetic/arithprov.ml:228:4:ISAFFORM:0	1477	38
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:16644:4:HOMOTOPIC_WITH_PCROSS:0	1477	26
@@ -1995,7 +1994,6 @@ Complex/fundamental.ml	@binding:Complex/fundamental.ml:150:4:POLY_OFFSET_LEMMA:0
 Examples/schnirelmann.ml	@binding:Examples/schnirelmann.ml:50:24:SCHNIRELMANN_LBOUND:0	417	25
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:7167:4:target_set_even:0	417	17
 define.ml	@binding:define.ml:198:4:ADMISSIBLE_MAP:0	417	20
-Jordan/float.ml	@binding:Jordan/float.ml:300:4:TWOPOW_ADD_INT:0	416	18
 Model/semantics.ml	@binding:Model/semantics.ml:319:4:BETA_correct:0	416	24
 Multivariate/paracompact.ml	@binding:Multivariate/paracompact.ml:3837:4:SHRINK_SEQUENCE_COVERS:0	416	12
 define.ml	@binding:define.ml:233:4:ADMISSIBLE_IMP_SUPERADMISSIBLE:0	416	20
@@ -2368,7 +2366,6 @@ Library/grouptheory.ml	@binding:Library/grouptheory.ml:6186:4:CARD_EQ_RIGHT_COSE
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:4978:4:INTEGRAL_DOMAIN_CHAR:0	316	15
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:16693:4:HOMOTOPIC_WITH_COMPOSE:0	316	17
 Formal_ineqs/trig/matan.hl	@binding:Formal_ineqs/trig/matan.hl:498:4:Matan.matan_d2_bound_ge1_low:0	315	23
-Jordan/float.ml	@binding:Jordan/float.ml:284:4:TWOPOW_SUB_NUM:0	315	13
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:29080:4:LOCALLY_CONSTANT:0	315	13
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:31418:4:BAIRE_CONTINUOUS_COMPOSE_UNIV:0	315	13
 Permutation/morelist.ml	@binding:Permutation/morelist.ml:196:4:LIST_UNIQ_COUNT:0	315	13
@@ -3084,7 +3081,6 @@ Model/modelset.ml	@binding:Model/modelset.ml:347:4:MK_V_SET:0	192	13
 100/quartic.ml	@binding:100/quartic.ml:120:4:QUARTIC_1:0	191	17
 Examples/inverse_bug_puzzle_tac.ml	@binding:Examples/inverse_bug_puzzle_tac.ml:290:4:FourStepMoveABBAreach:0	191	11
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:1788:4:Taylor_interval.lin_approx_compose_inv:0	191	13
-Jordan/float.ml	@binding:Jordan/float.ml:229:4:INT_REP3:0	191	5
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:1755:4:VSUM_CONTENT_NULL:0	191	21
 Unity/mk_unless.ml	@binding:Unity/mk_unless.ml:253:4:UNLESS_STMT_thm5:0	191	10
 100/euler.ml	@binding:100/euler.ml:220:4:ODD_OF_DISTINCT_OF_ODD:0	190	14
@@ -3347,7 +3343,6 @@ Rqe/asym.ml	@binding:Rqe/asym.ml:2257:4:PNEG_NONCONSTANT:0	163	11
 Tutorial/Defining_new_types.ml	@binding:Tutorial/Defining_new_types.ml:50:4:DIRECTION_AXIOM_4_WEAK:0	163	6
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:818:4:SCHWARTZ_CSUPP_SUMMABLE_NEG:0	162	27
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:2297:4:SEQITERATE_OUTERGA_EQ_0:0	162	33
-Jordan/float.ml	@binding:Jordan/float.ml:414:4:FLOAT_ADD_NN:0	162	11
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:8572:4:par_cell_v_squ:0	162	11
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:149:4:ABS_SQUARE:0	162	9
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:167:4:ABS_SQUARE_LE:0	162	8
@@ -3390,7 +3385,6 @@ Model/modelset.ml	@binding:Model/modelset.ml:364:4:EMPTY_EXISTS:0	159	14
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:18459:37:VECTOR_VARIATION_REFLECT:0	159	6
 Rqe/asym.ml	@binding:Rqe/asym.ml:2000:4:NEG_LAST:0	159	14
 int.ml	@binding:int.ml:1092:12:__miz3_local_48402:0	159	9
-Jordan/float.ml	@binding:Jordan/float.ml:428:4:FLOAT_ADD_NNv2:0	158	10
 Library/multiplicative.ml	@binding:Library/multiplicative.ml:37:4:MULTIPLICATIVE_IGNOREZERO:0	158	6
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:20018:4:SEQUENTIALLY_CLOSED_IN_MCOMPLETE_IMP_MCOMPLETE:0	158	14
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:12506:4:FUBINI_SIMPLE_COMPACT_STRONG:0	158	10
@@ -3564,7 +3558,6 @@ Arithmetic/fol.ml	@binding:Arithmetic/fol.ml:377:4:TERMSUBST_TERMSUBST:0	139	10
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:542:4:Taylor_interval.derivative_compose_cos:0	139	9
 Formal_ineqs/trig/matan.hl	@binding:Formal_ineqs/trig/matan.hl:35:4:Matan.log_matan_series:0	139	20
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:2003:4:COMMUTATOR_ANTI_UNBOUNDED_HERM:0	139	13
-Jordan/float.ml	@binding:Jordan/float.ml:404:4:FLOAT_ADD_PPv2:0	139	9
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:18669:4:LIMIT_SEQUENTIALLY_OFFSET:0	139	12
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:28433:4:CLOSED_IN_ALEXANDROFF_COMPACTIFICATION_IMAGE_INL:0	139	20
 Multivariate/realanalysis.ml	@binding:Multivariate/realanalysis.ml:12489:4:FUBINI_SIMPLE_ALT:0	139	21
@@ -3583,14 +3576,12 @@ Examples/reduct.ml	@binding:Examples/reduct.ml:336:4:BOUND_SN:0	137	12
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:530:4:Taylor_interval.derivative_compose_log:0	137	11
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1200:4:GEOM_OUTER_MVBASIS_EQ:0	137	31
 IEEE/fixed_thms.hl	@binding:IEEE/fixed_thms.hl:366:4:FIXED_FF_REP:0	137	15
-Jordan/float.ml	@binding:Jordan/float.ml:746:4:INTERVAL_CENTER:0	137	9
 Library/bitsize.ml	@binding:Library/bitsize.ml:117:4:BITSIZE_MULT:0	137	3
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:17245:4:HOMOTOPIC_WITH_LINEAR_POSITIVE_DEFINITE_MAPS:0	137	19
 arith.ml	@binding:arith.ml:1207:4:MOD_EQ:0	137	5
 100/reciprocity.ml	@binding:100/reciprocity.ml:31:4:CONG_EXP_MINUS1:0	136	6
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:473:4:INDEPENDENT_STDMVBASIS_SING:0	136	24
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:559:4:LINEAR_MULTIVECT:0	136	22
-Jordan/float.ml	@binding:Jordan/float.ml:390:4:FLOAT_ADD_PP:0	136	9
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:892:4:euclidean_add_closure:0	136	7
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:909:4:euclidean_sub_closure:0	136	7
 Library/calc_real.ml	@binding:Library/calc_real.ml:1004:4:STEP_EXP_0:0	136	13
@@ -3665,7 +3656,6 @@ Model/modelset.ml	@binding:Model/modelset.ml:741:4:ABSTRACT_IN_FUNSPACE:0	131	10
 100/quartic.ml	@binding:100/quartic.ml:104:4:QUARTIC_1:0	130	16
 Arithmetic/fol.ml	@binding:Arithmetic/fol.ml:540:4:HOLDS_QSUBST:0	130	16
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:468:4:Taylor_interval.derivative_compose_abs_neg:0	130	10
-Jordan/float.ml	@binding:Jordan/float.ml:207:4:TWOPOW_NEG:0	130	11
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:3611:4:rectagon_endpoint:0	130	13
 Library/primitive.ml	@binding:Library/primitive.ml:605:4:PRIMITIVE_ROOT_DOUBLE_LEMMA:0	130	7
 Rqe/rol.ml	@binding:Rqe/rol.ml:125:4:ROL_CONS_CONS_LT:0	130	7
@@ -3897,7 +3887,6 @@ RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometr
 100/quartic.ml	@binding:100/quartic.ml:89:4:QUARTIC_4':0	108	15
 Examples/gcdrecurrence.ml	@binding:Examples/gcdrecurrence.ml:208:4:PELLY_INCREASES:0	108	4
 Formal_ineqs/lib/ssrfun.hl	@binding:Formal_ineqs/lib/ssrfun.hl:193:4:Ssrfun.inj_can_eq:0	108	8
-Jordan/float.ml	@binding:Jordan/float.ml:689:4:INTERVAL_SUB:0	108	10
 Library/calc_real.ml	@binding:Library/calc_real.ml:1017:4:STEP_EXP_3:0	108	13
 Library/prime.ml	@binding:Library/prime.ml:1087:4:EUCLID_BOUND:0	108	6
 Library/prime.ml	@binding:Library/prime.ml:2093:4:ITERATE_GCD_DIVIDES_EQ:0	108	22
@@ -4021,7 +4010,6 @@ Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:2847:4:Multivariate_taylor.diff2c_domain_sub:0	101	9
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:2854:4:Multivariate_taylor.diff2c_domain_mul:0	101	9
 IEEE/common.hl	@binding:IEEE/common.hl:267:4:IPOW_LT_1:0	101	12
-Jordan/float.ml	@binding:Jordan/float.ml:197:4:TWOPOW_POS:0	101	8
 Jordan/num_ext_nabs.ml	@binding:Jordan/num_ext_nabs.ml:37:4:INT_REP2:0	101	7
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:16675:4:UNBOUNDED_CONVEX_CLOSED_CONTAINS_RAY:0	101	28
 Unity/mk_ensures.ml	@binding:Unity/mk_ensures.ml:671:4:ENSURES_cor5:0	101	10
@@ -4354,7 +4342,6 @@ Examples/doomsday.ml	@binding:Examples/doomsday.ml:536:4:CUMULATIVE_DAYS_400_MOD
 Examples/gcdrecurrence.ml	@binding:Examples/gcdrecurrence.ml:151:4:FIB_INCREASES_LE:0	80	7
 Examples/prog.ml	@binding:Examples/prog.ml:244:4:WP_ITE:0	80	10
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:428:4:Taylor_interval.REAL_DIFFERENTIABLE_AT_INV:0	80	7
-Jordan/float.ml	@binding:Jordan/float.ml:754:4:INTERVAL_WIDTH:0	80	8
 Library/card.ml	@binding:Library/card.ml:732:4:UNION_LE_ADD_C:0	80	8
 Library/prime.ml	@binding:Library/prime.ml:2116:4:DIVIDES_ITERATE_GCD_GEN:0	80	25
 Library/word_automata.ml	@binding:Library/word_automata.ml:157:4:BIT_WORD_SHLADD:0	80	6
@@ -4412,7 +4399,6 @@ Examples/pell.ml	@binding:Examples/pell.ml:139:4:Y_CLAUSES:0	76	3
 Formal_ineqs/trig/cos_eval.hl	@binding:Formal_ineqs/trig/cos_eval.hl:274:4:Cos_eval.cos_case5:0	76	31
 Formal_ineqs/trig/cos_eval.hl	@binding:Formal_ineqs/trig/cos_eval.hl:316:4:Cos_eval.cos_case7:0	76	29
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:200:4:DIMINDEX_HAS_SIZE_TRIPLE_FINITE_SUM:0	76	5
-Jordan/float.ml	@binding:Jordan/float.ml:222:4:TWOPOW_INV:0	76	6
 Library/prime.ml	@binding:Library/prime.ml:2045:4:LCM_EQ_MULT:0	76	4
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:13116:4:RING_UNIT_NILPOTENT_CLAUSES_1:0	76	1
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:18639:4:POLY_RING_AS_SUBRING:0	76	23
@@ -4532,7 +4518,6 @@ arith.ml	@binding:arith.ml:355:4:LT_ANTISYM:0	70	3
 arith.ml	@binding:arith.ml:359:4:LET_ANTISYM:0	70	3
 100/reciprocity.ml	@binding:100/reciprocity.ml:413:4:EULER_CRITERION:0	69	6
 Examples/multiwf.ml	@binding:Examples/multiwf.ml:208:4:WFP_PART_INDUCT:0	69	5
-Jordan/float.ml	@binding:Jordan/float.ml:515:4:INT_ADD_NEGv2:0	69	6
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:20097:4:finite_compact:0	69	1
 Library/pratt.ml	@binding:Library/pratt.ml:179:4:PHI_LIMIT:0	69	13
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:14462:4:NOETHERIAN_RING:0	69	15
@@ -4645,7 +4630,6 @@ Examples/multiwf.ml	@binding:Examples/multiwf.ml:314:4:LEMMA_2_3:0	64	10
 GL/completeness.ml	@binding:GL/completeness.ml:164:4:CONSISTENT_SUBLIST:0	64	7
 GL/modal.ml	@binding:GL/modal.ml:317:4:BISIMILAR_HOLDS_IN:0	64	14
 GL/modal.ml	@binding:GL/modal.ml:74:4:HOLDS_FORALL_LEMMA:0	64	9
-Jordan/float.ml	@binding:Jordan/float.ml:708:4:REAL_LE_ABS_MUL:0	64	8
 Library/card.ml	@binding:Library/card.ml:2618:4:CARD_EXP_ADD:0	64	5
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:6032:4:SUBRING_OF_EPIMORPHIC_PREIMAGE:0	64	3
 Logic/givensem.ml	@binding:Logic/givensem.ml:798:4:level_MONO_SUBSET:0	64	11
@@ -4837,7 +4821,6 @@ Arithmetic/fol.ml	@binding:Arithmetic/fol.ml:398:4:TERMSUBST_ASSIGN:0	56	13
 Examples/dlo.ml	@binding:Examples/dlo.ml:276:4:PROFORMA_BOTH:0	56	10
 Examples/prover9.ml	@binding:Examples/prover9.ml:570:4:MOORE_PENROSE_PSEUDOINVERSE_UNIQUE:0	56	7
 Examples/pseudoprime.ml	@binding:Examples/pseudoprime.ml:351:4:WEAK_EULER_IMP_FERMAT_PSEUDOPRIME:0	56	13
-Jordan/float.ml	@binding:Jordan/float.ml:1292:4:ABS_NUM:0	56	5
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:30910:4:top_closed_unions:0	56	4
 Library/analysis.ml	@binding:Library/analysis.ml:1837:4:PSUM_SUM:0	56	15
 Library/bitmatch.ml	@binding:Library/bitmatch.ml:73:20:NILPAT_pat_set:0	56	16
@@ -5141,7 +5124,6 @@ Examples/gcdrecurrence.ml	@binding:Examples/gcdrecurrence.ml:138:4:GCD_FIB:0	46	
 Examples/holby.ml	@binding:Examples/holby.ml:868:0:__miz3_expression_868_0:0	46	9
 Examples/safetyliveness.ml	@binding:Examples/safetyliveness.ml:22:4:SAFETY:0	46	7
 GL/misc.ml	@binding:GL/misc.ml:106:4:EXISTS_NOREPETITION:0	46	7
-Jordan/float.ml	@binding:Jordan/float.ml:838:4:INTERVAL_DIV:0	46	16
 Jordan/metric_spaces.ml	@binding:Jordan/metric_spaces.ml:489:4:subset_preimage:0	46	11
 Library/bitsize.ml	@binding:Library/bitsize.ml:83:4:BITSIZE_REV_EQ_ALT:0	46	3
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:16567:4:VERY_SHORT_EXACT_SEQUENCE:0	46	6
@@ -6031,7 +6013,6 @@ Examples/dlo.ml	@binding:Examples/dlo.ml:311:17:__miz3_local_11111:0	26	4
 Examples/reduct.ml	@binding:Examples/reduct.ml:264:4:RTC_TC_LEMMA:0	26	6
 GL/completeness.ml	@binding:GL/completeness.ml:77:4:CONJLIST_IMP_SUBLIST:0	26	7
 GL/modal.ml	@binding:GL/modal.ml:165:4:FINITE_SUBSET_SUBFORMULAS_LEMMA:0	26	6
-Jordan/float.ml	@binding:Jordan/float.ml:1327:4:INTERVAL_TO_LESS:0	26	11
 Jordan/misc_defs_and_lemmas.ml	@binding:Jordan/misc_defs_and_lemmas.ml:57:4:max_num_sequence:0	26	13
 Library/bitsize.ml	@binding:Library/bitsize.ml:38:4:BITSIZE_UNIQUE:0	26	4
 Library/card.ml	@binding:Library/card.ml:576:4:CARD_EQ_ORDINAL_EXISTS:0	26	2
@@ -7488,7 +7469,6 @@ Examples/prog.ml	@binding:Examples/prog.ml:458:4:VC_SEQ_ASSERT_MIDDLE:0	15	7
 Formal_ineqs/lib/ssrfun.hl	@binding:Formal_ineqs/lib/ssrfun.hl:218:4:Ssrfun.bij_inj:0	15	6
 Formal_ineqs/trig/cos_eval.hl	@binding:Formal_ineqs/trig/cos_eval.hl:118:4:Cos_eval.cos_case_neg1:0	15	9
 GL/misc.ml	@binding:GL/misc.ml:171:4:FINITE_LENGTH_EQ:0	15	7
-Jordan/float.ml	@binding:Jordan/float.ml:468:4:INT_POW_MUL:0	15	5
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:21183:4:graph_vertex_2:0	15	1
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:21291:4:closed_ball_inter:0	15	2
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:22971:4:continuous_range:0	15	3
@@ -8184,7 +8164,6 @@ Formal_ineqs/taylor/m_taylor.hl	@binding:Formal_ineqs/taylor/m_taylor.hl:178:4:M
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:3378:4:Multivariate_taylor.partial2_const:0	12	7
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:1043:4:COP_POW_SMUL:0	12	2
 IsabelleLight/meta_rules.ml	@binding:IsabelleLight/meta_rules.ml:254:4:exI:0	12	3
-Jordan/float.ml	@binding:Jordan/float.ml:337:4:INT_POW_POW:0	12	4
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:11452:4:invo_homeo:0	12	1
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:18255:4:graph_isomorphic_graph:0	12	2
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:21012:4:set_dist_nn:0	12	2
@@ -11354,7 +11333,6 @@ Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:2552:4:CFUN_LIM
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:572:4:INPROD_EQUV_RREPLACE:0	5	2
 GL/completeness.ml	@binding:GL/completeness.ml:152:4:CONSISTENT_SING:0	5	3
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:505:4:LINEAR_EQ_MVBASIS:0	5	4
-Jordan/float.ml	@binding:Jordan/float.ml:1263:4:INT_NN:0	5	3
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:14200:4:inter_union:0	5	1
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:16342:4:comp_comp:0	5	2
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:19243:4:compact_point:0	5	1
@@ -19202,6 +19180,8 @@ IEEE/ieee_thms.hl	@binding:IEEE/ieee_thms.hl:61:4:IEEE_FORMAT_RADIX_LT_0:0	1	1
 IEEE/ieee_thms.hl	@binding:IEEE/ieee_thms.hl:66:4:IEEE_FORMAT_RADIX_NE_0:0	1	1
 IEEE/ieee_thms.hl	@binding:IEEE/ieee_thms.hl:72:4:IEEE_FORMAT_RADIX_EVEN:0	1	1
 IEEE/ieee_thms.hl	@binding:IEEE/ieee_thms.hl:95:4:IEEE_FORMAT_PREC_LT_1:0	1	1
+Jordan/float.ml	@binding:Jordan/float.ml:284:4:TWOPOW_SUB_NUM:0	1	1
+Jordan/float.ml	@binding:Jordan/float.ml:390:4:FLOAT_ADD_PP:0	1	1
 Jordan/float.ml	@binding:Jordan/float.ml:951:4:REAL_SV_SSQRT_0:0	1	1
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:104:4:PAIR_LEMMAv2:0	1	1
 Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:112:4:PAIR_SPLIT:0	1	1
@@ -37951,25 +37931,34 @@ Jordan/float.ml	@binding:Jordan/float.ml:1232:4:FLOAT_ZERO:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:1239:4:INT_ZERO:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:1242:4:INT_ZERO_NEG:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:1246:4:FLOAT_NN:0	0	0
+Jordan/float.ml	@binding:Jordan/float.ml:1263:4:INT_NN:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:1265:4:INT_NN_NEG:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:1269:4:FLOAT_POS:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:1272:4:INT_POS':0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:1275:4:INT_POS_NEG:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:1278:4:RAT_LEMMA1_SUB:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:1287:4:INTERVAL_0:0	0	0
+Jordan/float.ml	@binding:Jordan/float.ml:1292:4:ABS_NUM:0	0	0
+Jordan/float.ml	@binding:Jordan/float.ml:1327:4:INTERVAL_TO_LESS:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:1345:4:ABS_TO_INTERVAL:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:1456:4:lemma1:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:1460:4:lemma2:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:1464:4:lemma3:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:1513:4:INTERVAL_MINMAX:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:1631:4:INTERVAL_OF_TWOPOW:0	0	0
+Jordan/float.ml	@binding:Jordan/float.ml:197:4:TWOPOW_POS:0	0	0
+Jordan/float.ml	@binding:Jordan/float.ml:207:4:TWOPOW_NEG:0	0	0
+Jordan/float.ml	@binding:Jordan/float.ml:222:4:TWOPOW_INV:0	0	0
+Jordan/float.ml	@binding:Jordan/float.ml:229:4:INT_REP3:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:248:4:REAL_EQ_INV:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:256:4:TWOPOW_ADD_1:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:274:4:REAL_INV2:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:281:4:TWOPOW_0:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:296:4:TWOPOW_ADD_NUM:0	0	0
+Jordan/float.ml	@binding:Jordan/float.ml:300:4:TWOPOW_ADD_INT:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:322:4:TWOPOW_ABS:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:328:4:REAL_POW_POW:0	0	0
+Jordan/float.ml	@binding:Jordan/float.ml:337:4:INT_POW_POW:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:339:4:TWOPOW_POW:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:350:4:FLOAT_NEG:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:356:4:FLOAT_MUL:0	0	0
@@ -37977,6 +37966,9 @@ Jordan/float.ml	@binding:Jordan/float.ml:361:4:FLOAT_ADD:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:369:4:FLOAT_ADD_EQ:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:376:4:FLOAT_ADD_NP:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:380:4:FLOAT_ADD_PN:0	0	0
+Jordan/float.ml	@binding:Jordan/float.ml:404:4:FLOAT_ADD_PPv2:0	0	0
+Jordan/float.ml	@binding:Jordan/float.ml:414:4:FLOAT_ADD_NN:0	0	0
+Jordan/float.ml	@binding:Jordan/float.ml:428:4:FLOAT_ADD_NNv2:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:439:4:FLOAT_SUB:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:444:4:FLOAT_ABS:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:449:4:FLOAT_POW:0	0	0
@@ -37984,18 +37976,25 @@ Jordan/float.ml	@binding:Jordan/float.ml:453:4:INT_SUB:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:457:4:INT_ABS_NUM:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:461:4:INT_ABS_NEG_NUM:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:465:4:INT_ADD_NEG_NUM:0	0	0
+Jordan/float.ml	@binding:Jordan/float.ml:468:4:INT_POW_MUL:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:470:4:INT_POW_NEG1:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:476:4:INT_POW_EVEN_NEG1:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:487:4:INT_POW_ODD_NEG1:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:502:4:INT_ADD_NEG:0	0	0
+Jordan/float.ml	@binding:Jordan/float.ml:515:4:INT_ADD_NEGv2:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:578:4:REAL_ADD_LE_SUBST_RHS:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:587:4:REAL_ADD_LE_SUBST_LHS:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:661:4:INTERVAL_ADD:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:680:4:INTERVAL_NEG:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:684:4:INTERVAL_NEG2:0	0	0
+Jordan/float.ml	@binding:Jordan/float.ml:689:4:INTERVAL_SUB:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:701:4:REAL_PROP_LE_LABS:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:705:4:REAL_PROP_LE_RABS:0	0	0
+Jordan/float.ml	@binding:Jordan/float.ml:708:4:REAL_LE_ABS_MUL:0	0	0
+Jordan/float.ml	@binding:Jordan/float.ml:714:4:INTERVAL_MUL:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:742:4:INTERVAL_NUM:0	0	0
+Jordan/float.ml	@binding:Jordan/float.ml:746:4:INTERVAL_CENTER:0	0	0
+Jordan/float.ml	@binding:Jordan/float.ml:754:4:INTERVAL_WIDTH:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:761:4:INTERVAL_MAX:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:765:4:INTERVAL_MIN:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:769:4:INTERVAL_ABS_MIN:0	0	0
@@ -38006,6 +38005,7 @@ Jordan/float.ml	@binding:Jordan/float.ml:811:4:INTERVAL_EPS_POS:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:819:4:INTERVAL_EPS_0:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:827:4:REAL_EQ_RCANCEL_IMP':0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:831:4:REAL_MK_POS_ABS_':0	0	0
+Jordan/float.ml	@binding:Jordan/float.ml:838:4:INTERVAL_DIV:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:896:4:INTERVAL_ABSV:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:914:4:REAL_SSQRT_NEG:0	0	0
 Jordan/float.ml	@binding:Jordan/float.ml:926:4:REAL_SSQRT_NN:0	0	0
