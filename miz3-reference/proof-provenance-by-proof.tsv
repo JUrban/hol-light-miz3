@@ -46582,7 +46582,7 @@ miz3/Samples/talk.ml	@binding:miz3/Samples/talk.ml:71:4:num_INDUCTION':0	96c1aac
 miz3/Samples/talk.ml	@binding:miz3/Samples/talk.ml:73:0:__miz3_expression_73_0:0	76ddcbb7a84cd63be377696d216415fe3d4e118a50eff081cd68b6de00250da6	upstream_miz3	0	runs/repair-wave-37-native-samples/eb1cc79be0c9a42ca062/proofs/checked.tsv
 miz3/Samples/talk.ml	@binding:miz3/Samples/talk.ml:8:0:__miz3_expression_8_0:0	45af92bf0b6341f205b0fc1ff4cc66fd1291d69220df5dd7802c9549e2cc2691	upstream_miz3	0	runs/repair-wave-37-native-samples/eb1cc79be0c9a42ca062/proofs/checked.tsv
 miz3/Samples/tobias.ml	@binding:miz3/Samples/tobias.ml:8:4:TOBIAS:0	937975d201ef3a3f5b71831b5fb3e253b5ca28f69df6cf6a742b5fc43eb4b4cd	upstream_miz3	0	runs/repair-wave-40-tobias/930cd561a8656ffa6e84/proofs/checked.tsv
-miz3/Samples/wishes.ml	@binding:miz3/Samples/wishes.ml:1:4:EXAMPLE:0	ecf578ca2226de662f8c87789bb9256d4328d96555b44c966230a2db530db6a9	unknown	0	
+miz3/Samples/wishes.ml	@binding:miz3/Samples/wishes.ml:1:4:EXAMPLE:0	c2b4a424b298dfec65c1373e836cb0633e18e21d72f9c96dfbaf6feb8bc9959e	exporter_recorded	0	runs/wishes-original-prefix-and-proof-hole/c0b994dad9e27f43fb55/proofs/42e7f341c575164e8e90d7f0833b8453.exported.tsv
 normalizer.ml	@binding:normalizer.ml:10:22:__miz3_local_478:0	aa423d784ffd534ea08fdfe710e8f45143eb2b5654634f4b887ec9dd220c5637	unknown	0	
 normalizer.ml	@binding:normalizer.ml:542:12:__miz3_local_24135:0	01306d2c72f9da206401d36eb4566151b7fa5cef00f247f44f1ca0054bb91a8a	unknown	0	
 nums.ml	@binding:nums.ml:116:4:num_Axiom:0	d5e7aab0c3b1d2d407dc8fc230895a00bc80858736c48a0a2623aea0f5eaf70e	archived_automatic	0	runs/repair-wave-110-bootstrap-presentations/cc67101d47c9fee82f6b/profile.json

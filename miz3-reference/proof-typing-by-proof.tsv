@@ -5110,7 +5110,6 @@ Tutorial/Tactics_and_tacticals.ml	@binding:Tutorial/Tactics_and_tacticals.ml:43:
 Unity/mk_comp_unity.ml	@binding:Unity/mk_comp_unity.ml:361:4:COMP_UNITY_cor7:0	44	11
 calc_rat.ml	@binding:calc_rat.ml:85:12:__miz3_local_4161:0	44	6
 miz3/Samples/talk.ml	@binding:miz3/Samples/talk.ml:1:4:ARITHMETIC_PROGRESSION_SIMPLE:0	44	4
-miz3/Samples/wishes.ml	@binding:miz3/Samples/wishes.ml:1:4:EXAMPLE:0	44	4
 100/pick.ml	@binding:100/pick.ml:1240:4:PROPERTIES_POLYGONAL_PATH_SNOC:0	43	3
 Arithmetic/definability.ml	@binding:Arithmetic/definability.ml:39:4:NPAIR_LT:0	43	4
 Complex/cpoly.ml	@binding:Complex/cpoly.ml:65:4:POLY_ADD_CLAUSES:0	43	11
@@ -47351,6 +47350,7 @@ miz3/Samples/talk.ml	@binding:miz3/Samples/talk.ml:65:4:NSUM_CLAUSES_NUMSEG':0	0
 miz3/Samples/talk.ml	@binding:miz3/Samples/talk.ml:73:0:__miz3_expression_73_0:0	0	0
 miz3/Samples/talk.ml	@binding:miz3/Samples/talk.ml:8:0:__miz3_expression_8_0:0	0	0
 miz3/Samples/tobias.ml	@binding:miz3/Samples/tobias.ml:8:4:TOBIAS:0	0	0
+miz3/Samples/wishes.ml	@binding:miz3/Samples/wishes.ml:1:4:EXAMPLE:0	0	0
 nums.ml	@binding:nums.ml:177:4:num_CASES:0	0	0
 nums.ml	@binding:nums.ml:75:4:NOT_SUC:0	0	0
 nums.ml	@binding:nums.ml:80:4:SUC_INJ:0	0	0

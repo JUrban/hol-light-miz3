@@ -352,7 +352,6 @@ ind_defs.ml	1	51	5
 Formal_ineqs/list/more_list.hl	14	50	4
 Mizarlight/duality.ml	4	48	9
 Formal_ineqs/trig/log_eval.hl	6	44	21
-miz3/Samples/wishes.ml	1	44	4
 EC/ccsm2.ml	14	42	17
 EC/nistp192.ml	15	42	17
 EC/nistp224.ml	15	42	17
@@ -644,6 +643,7 @@ miz3/Samples/robbins.ml	2	0	0
 miz3/Samples/sample.ml	1	0	0
 miz3/Samples/samples.ml	3	0	0
 miz3/Samples/tobias.ml	1	0	0
+miz3/Samples/wishes.ml	1	0	0
 miz3/make.ml	0	0	0
 miz3/miz3.ml	0	0	0
 miz3/miz3_of_hol.ml	0	0	0

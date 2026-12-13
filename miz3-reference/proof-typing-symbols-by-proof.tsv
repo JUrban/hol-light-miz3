@@ -138096,10 +138096,6 @@ miz3/Samples/talk.ml	@binding:miz3/Samples/talk.ml:1:4:ARITHMETIC_PROGRESSION_SI
 miz3/Samples/talk.ml	@binding:miz3/Samples/talk.ml:1:4:ARITHMETIC_PROGRESSION_SIMPLE:0	nsum	5
 miz3/Samples/talk.ml	@binding:miz3/Samples/talk.ml:71:4:num_INDUCTION':0	P	5
 miz3/Samples/talk.ml	@binding:miz3/Samples/talk.ml:71:4:num_INDUCTION':0	n	5
-miz3/Samples/wishes.ml	@binding:miz3/Samples/wishes.ml:1:4:EXAMPLE:0	n	22
-miz3/Samples/wishes.ml	@binding:miz3/Samples/wishes.ml:1:4:EXAMPLE:0	i	10
-miz3/Samples/wishes.ml	@binding:miz3/Samples/wishes.ml:1:4:EXAMPLE:0	SUC	7
-miz3/Samples/wishes.ml	@binding:miz3/Samples/wishes.ml:1:4:EXAMPLE:0	nsum	5
 normalizer.ml	@binding:normalizer.ml:10:22:__miz3_local_478:0	mul	394
 normalizer.ml	@binding:normalizer.ml:10:22:__miz3_local_478:0	x	325
 normalizer.ml	@binding:normalizer.ml:10:22:__miz3_local_478:0	add	231

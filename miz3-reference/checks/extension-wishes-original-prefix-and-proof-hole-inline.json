@@ -1,0 +1,18 @@
+{
+  "files": {
+    "miz3/Samples/wishes.ml": "b382e76ad32423055513ee9e38f49a2871c7cbcbb2ad551b452789c53d38505d"
+  },
+  "loads": [
+    "miz3/Samples/wishes.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "source_window": {
+    "file": "miz3/Samples/wishes.ml",
+    "original_range": [
+      0,
+      142
+    ],
+    "original_window_sha256": "452171067b5089645b7ce0662f88a3704b9584153a9951ee1c15a4908dda6b04",
+    "rewritten_window_sha256": "b382e76ad32423055513ee9e38f49a2871c7cbcbb2ad551b452789c53d38505d"
+  }
+}
