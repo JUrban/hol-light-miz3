@@ -1,0 +1,34 @@
+{
+  "archives": [
+    "multivariate-paracompact-direct-original-tactic/archives/c069c07208322298ee8782d8c5947ce2.zip"
+  ],
+  "checkpoint": "native-231.zip",
+  "file": "Multivariate/paracompact.ml",
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47930",
+  "original_replay": {
+    "files": {
+      "Multivariate/paracompact.ml": "9ae5f6053d09881fbc14ef32d75ffe8a68ade59a05d2f8fb512133b674b5d495"
+    },
+    "loads": [
+      "Multivariate/paracompact.ml"
+    ],
+    "original_source_sha256": "2b62638e0ad7894cb929fc4598857058a1a4f78db2b0f0aa775f87ae5cc79f35",
+    "shared_needs_in_order": [
+      "Multivariate/metric.ml"
+    ],
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+  },
+  "selected": {
+    "@binding:Multivariate/paracompact.ml:4684:4:MICHAEL_PARACOMPACT:0": {
+      "original_call_range": [
+        211363,
+        259112
+      ],
+      "original_call_sha256": "546d39f7dddf0a19dfa7ff9cc06270a6dc0c23792088a40fcc40aa4c7ee6981d",
+      "proof_sha256": "3c45c0c52a5b61a924a768e3262791d48596032b421dd02192c0bc40a31f0c0c",
+      "sequent_sha256": "4ab91fdb456bf93098f2096e957f31bd20203747ed025e95ca84f4a2b1a50b6e"
+    }
+  },
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "whole_original_sequents": 36
+}
