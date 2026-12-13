@@ -1,0 +1,31 @@
+{
+  "archive": "100-pascal-original-prerequisites-retained-tactics-current-runtime/archives/88b3c4f9dbcfc9dc70ec.zip",
+  "checkpoint": "native-216.zip",
+  "original_replay": {
+    "files": {
+      "100/pascal.ml": "563b6e36cf69706049d20f8157f3977c4bae5b1dd88421f25eeba51a1962a8b8"
+    },
+    "loads": [
+      "100/pascal.ml"
+    ],
+    "original_source_sha256": "516aca235c3ff1f51fa9c5d86d3b2e4fbd62c6763a584fc2cf1fd95ba16c4786",
+    "shared_needs_in_order": [
+      "Multivariate/cross.ml"
+    ],
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+  },
+  "release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47884",
+  "selected": {
+    "@binding:100/pascal.ml:494:4:COLLINEAR_PROJECTIVIZE:0": {
+      "original_expression_sha256": "7ca8dd57ecb5ddb8ef398b54478e18356c9d88017e730801fb9812468a87acad",
+      "original_range": [
+        20604,
+        21595
+      ],
+      "original_sequent_sha256": "33442db530ebb23049de98bd06ac25d7e9c808e890f442985e33aa5284707d36",
+      "proof_sha256": "bd77786f4a5889f51065c4d3867638451130b7956683f1c5c7195222cc1613dd"
+    }
+  },
+  "source": "100/pascal.ml",
+  "whole_original_sequents": 45
+}
