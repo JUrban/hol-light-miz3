@@ -1,0 +1,70 @@
+{
+  "archive": "100-ramsey-original-prerequisites-fresh-automatic-origins/archives/a0e7343840cd05db0ff2.zip",
+  "automatically_reexported": 73,
+  "changed_proof_bodies": [
+    "@binding:100/ramsey.ml:1021:4:COLOURING_LEMMA:0",
+    "@binding:100/ramsey.ml:1071:4:RAMSEY_LEMMA1:0",
+    "@binding:100/ramsey.ml:1107:4:RAMSEY_LEMMA2:0",
+    "@binding:100/ramsey.ml:1185:4:RAMSEY_LEMMA3:0",
+    "@binding:100/ramsey.ml:817:4:LESS_ADD_1:0",
+    "@binding:100/ramsey.ml:984:4:IMAGE_WOP_LEMMA:0"
+  ],
+  "checkpoint_part": "native-220.zip",
+  "file": "100/ramsey.ml",
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47898-100-ramsey-original-prerequisites-fresh-automatic-origins",
+  "original_replay": {
+    "files": {
+      "100/ramsey.ml": "22bc59f92abc083a9c0899fa74f99c07357f4347ca895e5955d723e9abc460f6"
+    },
+    "loads": [
+      "100/ramsey.ml"
+    ],
+    "original_source_sha256": "c27a2197fd0faa1a8197523ec8b7e8182a122959c3ce3b76f0f0f70326ced94f",
+    "shared_needs_in_order": [],
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+  },
+  "published_automatic_proofs": [
+    "@binding:100/ramsey.ml:1021:4:COLOURING_LEMMA:0",
+    "@binding:100/ramsey.ml:1071:4:RAMSEY_LEMMA1:0",
+    "@binding:100/ramsey.ml:1107:4:RAMSEY_LEMMA2:0",
+    "@binding:100/ramsey.ml:116:4:AND1_THM:0",
+    "@binding:100/ramsey.ml:1185:4:RAMSEY_LEMMA3:0",
+    "@binding:100/ramsey.ml:118:4:AND2_THM:0",
+    "@binding:100/ramsey.ml:120:4:AND_IMP_INTRO:0",
+    "@binding:100/ramsey.ml:122:4:AND_INTRO_THM:0",
+    "@binding:100/ramsey.ml:124:4:BOOL_EQ_DISTINCT:0",
+    "@binding:100/ramsey.ml:126:4:EQ_EXPAND:0",
+    "@binding:100/ramsey.ml:128:4:EQ_IMP_THM:0",
+    "@binding:100/ramsey.ml:130:4:FALSITY:0",
+    "@binding:100/ramsey.ml:132:4:F_IMP:0",
+    "@binding:100/ramsey.ml:134:4:IMP_DISJ_THM:0",
+    "@binding:100/ramsey.ml:136:4:IMP_F:0",
+    "@binding:100/ramsey.ml:138:4:IMP_F_EQ_F:0",
+    "@binding:100/ramsey.ml:140:4:LEFT_AND_OVER_OR:0",
+    "@binding:100/ramsey.ml:143:4:LEFT_OR_OVER_AND:0",
+    "@binding:100/ramsey.ml:146:4:NOT_AND:0",
+    "@binding:100/ramsey.ml:148:4:NOT_F:0",
+    "@binding:100/ramsey.ml:150:4:OR_ELIM_THM:0",
+    "@binding:100/ramsey.ml:153:4:OR_IMP_THM:0",
+    "@binding:100/ramsey.ml:155:4:OR_INTRO_THM1:0",
+    "@binding:100/ramsey.ml:157:4:OR_INTRO_THM2:0",
+    "@binding:100/ramsey.ml:159:4:RIGHT_AND_OVER_OR:0",
+    "@binding:100/ramsey.ml:162:4:RIGHT_OR_OVER_AND:0",
+    "@binding:100/ramsey.ml:817:4:LESS_ADD_1:0",
+    "@binding:100/ramsey.ml:865:4:SUB_SUB:0",
+    "@binding:100/ramsey.ml:868:4:LESS_CASES_IMP:0",
+    "@binding:100/ramsey.ml:871:4:SUB_LESS_EQ:0",
+    "@binding:100/ramsey.ml:874:4:SUB_EQ_EQ_0:0",
+    "@binding:100/ramsey.ml:877:4:SUB_LEFT_LESS_EQ:0",
+    "@binding:100/ramsey.ml:880:4:SUB_LEFT_GREATER_EQ:0",
+    "@binding:100/ramsey.ml:885:4:LESS_0_CASES:0",
+    "@binding:100/ramsey.ml:887:4:LESS_OR:0",
+    "@binding:100/ramsey.ml:889:4:SUB:0",
+    "@binding:100/ramsey.ml:984:4:IMAGE_WOP_LEMMA:0"
+  ],
+  "typed_annotations": {
+    "after": 421,
+    "before": 5954
+  },
+  "whole_original_sequents": 96
+}
