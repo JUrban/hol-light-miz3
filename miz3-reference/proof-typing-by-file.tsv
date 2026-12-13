@@ -20,7 +20,7 @@ Examples/pell.ml	69	44349	119
 100/transcendence.ml	958	44147	184
 Multivariate/determinants.ml	321	42552	165
 Library/primitive.ml	57	40733	114
-Autoformalization/fifteen_theorem.ml	961	36869	65
+Autoformalization/fifteen_theorem.ml	963	36869	65
 Geometric_Algebra/geometricalgebra.ml	224	34443	125
 100/bertrand.ml	87	32697	68
 100/polyhedron.ml	53	31024	139

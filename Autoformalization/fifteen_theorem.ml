@@ -53835,7 +53835,7 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_TAC),2;
 |miz}));;
 
-let IQ_112_PARAMETERS = prove
+let IQ_112_PARAMETERS = Miz3_inline.prove
  (`!a b c:int.
      a pow 2 <= &14 /\ b pow 2 <= &14 /\ c pow 2 <= &28
      ==> ?q r k.
@@ -53846,27 +53846,49 @@ let IQ_112_PARAMETERS = prove
            (r = &1 /\
             (k <= &0 \/
              (&1 <= k /\ k <= &14 /\ ~(k rem &4 = &3)))))`,
-  REPEAT GEN_TAC THEN STRIP_TAC THEN
-  MAP_EVERY EXISTS_TAC
-   [`c div &2:int`; `c rem &2:int`;
-    `&14 - a pow 2 - b pow 2 -
-     &2 * (c div &2) pow 2 - &2 * (c div &2) * (c rem &2):int`] THEN
-  CONJ_TAC THENL
-   [MP_TAC(SPEC `c:int` INT_DIV2_DECOMP) THEN MESON_TAC[];
-    ALL_TAC] THEN
-  CONJ_TAC THENL
-   [REFL_TAC;
-    ALL_TAC] THEN
-  MP_TAC(MATCH_MP INT_SQ_LE_14_CASES
-    (ASSUME `a pow 2 <= &14`)) THEN
-  DISCH_THEN(REPEAT_TCL DISJ_CASES_THEN SUBST_ALL_TAC) THEN
-  MP_TAC(MATCH_MP INT_SQ_LE_14_CASES
-    (ASSUME `b pow 2 <= &14`)) THEN
-  DISCH_THEN(REPEAT_TCL DISJ_CASES_THEN SUBST_ALL_TAC) THEN
-  MP_TAC(MATCH_MP INT_SQ_LE_28_CASES
-    (ASSUME `c pow 2 <= &28`)) THEN
-  DISCH_THEN(REPEAT_TCL DISJ_CASES_THEN SUBST_ALL_TAC) THEN
-  CONV_TAC INT_REDUCE_CONV);;
+  ("@binding:Autoformalization/fifteen_theorem.ml:3519:4:IQ_112_PARAMETERS:0", {miz|!a b c. (a pow 2 <= &14 /\ b pow 2 <= &14 /\ c pow 2 <= &28
+==> (exists q r k.
+         c = &2 * q + r /\
+         k = &14 - a pow 2 - b pow 2 - &2 * q pow 2 - &2 * q * r /\
+         (r = &0 /\ (k < &0 \/ &1 <= k /\ k <= &14) \/
+          r = &1 /\
+          (k <= &0 \/ &1 <= k /\ k <= &14 /\ ~(k rem &4 = &3))))) by then_
+  (then_
+     (then_
+        (then_
+           (then_
+              (then_
+                 (then_
+                    (thenl_
+                       (then_
+                          (thenl_
+                             (then_
+                                (then_ (then_ (REPEAT GEN_TAC) STRIP_TAC)
+                                   (MAP_EVERY EXISTS_TAC
+                                      [`c div &2:int`;
+                                      `c rem &2:int`;
+                                      `&14 - a pow 2 - b pow 2 -
+     &2 * (c div &2) pow 2 - &2 * (c div &2) * (c rem &2):int`]))
+                                CONJ_TAC)
+                             [then_
+                                (MP_TAC
+                                   (SPEC `c:int` INT_DIV2_DECOMP))
+                                (MESON_TAC []);
+                             ALL_TAC]) CONJ_TAC) [REFL_TAC; ALL_TAC])
+                    (MP_TAC
+                       (MATCH_MP INT_SQ_LE_14_CASES
+                          (ASSUME `a pow 2 <= &14`))))
+                 (DISCH_THEN (REPEAT_TCL DISJ_CASES_THEN SUBST_ALL_TAC)))
+              (MP_TAC
+                 (MATCH_MP INT_SQ_LE_14_CASES
+                    (ASSUME `b pow 2 <= &14`))))
+           (DISCH_THEN (REPEAT_TCL DISJ_CASES_THEN SUBST_ALL_TAC)))
+        (MP_TAC
+           (MATCH_MP INT_SQ_LE_28_CASES
+              (ASSUME `c pow 2 <= &28`))))
+     (DISCH_THEN (REPEAT_TCL DISJ_CASES_THEN SUBST_ALL_TAC)))
+  (CONV_TAC INT_REDUCE_CONV);
+|miz}));;
 
 let IQ_EMBEDS_QUATERNARY_112 = Miz3_inline.prove
  (`!n A.
@@ -58959,7 +58981,7 @@ qed by MATCH_MP_TAC
      `A:num->num->int`] IQ_EMBEDS_EQ), sufficient;
 |miz}));;
 
-let IQ_122_PARAMETERS = prove
+let IQ_122_PARAMETERS = Miz3_inline.prove
  (`!a b c:int.
      a pow 2 <= &7 /\ b pow 2 <= &14 /\ c pow 2 <= &14
      ==> ?qb rb qc rc k.
@@ -58976,32 +58998,72 @@ let IQ_122_PARAMETERS = prove
             (k <= &0 \/ (&1 <= k /\ k <= &7))) \/
            (rb = &1 /\ rc = &1 /\
             (k <= &0 \/ k = &2 \/ k = &3 \/ k = &6 \/ k = &7)))`,
-  REPEAT GEN_TAC THEN STRIP_TAC THEN
-  MAP_EVERY EXISTS_TAC
-   [`b div &2:int`; `b rem &2:int`;
-    `c div &2:int`; `c rem &2:int`;
-    `&7 - a pow 2 -
+  ("@binding:Autoformalization/fifteen_theorem.ml:4075:4:IQ_122_PARAMETERS:0", {miz|!a b c. (a pow 2 <= &7 /\ b pow 2 <= &14 /\ c pow 2 <= &14
+==> (exists qb rb qc rc k.
+         b = &2 * qb + rb /\
+         c = &2 * qc + rc /\
+         k =
+         &7 -
+         a pow 2 -
+         &2 * qb pow 2 -
+         &2 * qb * rb -
+         &2 * qc pow 2 -
+         &2 * qc * rc /\
+         (rb = &0 /\
+          rc = &0 /\
+          (k < &0 \/ k = &0 \/ &1 <= k /\ k <= &7) \/
+          rb = &0 /\ rc = &1 /\ (k <= &0 \/ &1 <= k /\ k <= &7) \/
+          rb = &1 /\ rc = &0 /\ (k <= &0 \/ &1 <= k /\ k <= &7) \/
+          rb = &1 /\
+          rc = &1 /\
+          (k <= &0 \/ k = &2 \/ k = &3 \/ k = &6 \/ k = &7)))) by then_
+  (then_
+     (then_
+        (then_
+           (then_
+              (then_
+                 (then_
+                    (thenl_
+                       (then_
+                          (thenl_
+                             (then_
+                                (thenl_
+                                   (then_
+                                      (then_
+                                         (then_ (REPEAT GEN_TAC) STRIP_TAC)
+                                         (MAP_EVERY EXISTS_TAC
+                                            [`b div &2:int`;
+                                            `b rem &2:int`;
+                                            `c div &2:int`;
+                                            `c rem &2:int`;
+                                            `&7 - a pow 2 -
      &2 * (b div &2) pow 2 - &2 * (b div &2) * (b rem &2) -
-     &2 * (c div &2) pow 2 - &2 * (c div &2) * (c rem &2):int`] THEN
-  CONJ_TAC THENL
-   [MP_TAC(SPEC `b:int` INT_DIV2_DECOMP) THEN MESON_TAC[];
-    ALL_TAC] THEN
-  CONJ_TAC THENL
-   [MP_TAC(SPEC `c:int` INT_DIV2_DECOMP) THEN MESON_TAC[];
-    ALL_TAC] THEN
-  CONJ_TAC THENL
-   [REFL_TAC;
-    ALL_TAC] THEN
-  MP_TAC(MATCH_MP INT_SQ_LE_7_CASES
-    (ASSUME `a pow 2 <= &7`)) THEN
-  DISCH_THEN(REPEAT_TCL DISJ_CASES_THEN SUBST_ALL_TAC) THEN
-  MP_TAC(MATCH_MP INT_SQ_LE_14_CASES
-    (ASSUME `b pow 2 <= &14`)) THEN
-  DISCH_THEN(REPEAT_TCL DISJ_CASES_THEN SUBST_ALL_TAC) THEN
-  MP_TAC(MATCH_MP INT_SQ_LE_14_CASES
-    (ASSUME `c pow 2 <= &14`)) THEN
-  DISCH_THEN(REPEAT_TCL DISJ_CASES_THEN SUBST_ALL_TAC) THEN
-  CONV_TAC INT_REDUCE_CONV);;
+     &2 * (c div &2) pow 2 - &2 * (c div &2) * (c rem &2):int`]))
+                                      CONJ_TAC)
+                                   [then_
+                                      (MP_TAC
+                                         (SPEC `b:int`
+                                            INT_DIV2_DECOMP)) (MESON_TAC []);
+                                   ALL_TAC]) CONJ_TAC)
+                             [then_
+                                (MP_TAC
+                                   (SPEC `c:int` INT_DIV2_DECOMP))
+                                (MESON_TAC []);
+                             ALL_TAC]) CONJ_TAC) [REFL_TAC; ALL_TAC])
+                    (MP_TAC
+                       (MATCH_MP INT_SQ_LE_7_CASES
+                          (ASSUME `a pow 2 <= &7`))))
+                 (DISCH_THEN (REPEAT_TCL DISJ_CASES_THEN SUBST_ALL_TAC)))
+              (MP_TAC
+                 (MATCH_MP INT_SQ_LE_14_CASES
+                    (ASSUME `b pow 2 <= &14`))))
+           (DISCH_THEN (REPEAT_TCL DISJ_CASES_THEN SUBST_ALL_TAC)))
+        (MP_TAC
+           (MATCH_MP INT_SQ_LE_14_CASES
+              (ASSUME `c pow 2 <= &14`))))
+     (DISCH_THEN (REPEAT_TCL DISJ_CASES_THEN SUBST_ALL_TAC)))
+  (CONV_TAC INT_REDUCE_CONV);
+|miz}));;
 
 let IQ_EMBEDS_QUATERNARY_122 = Miz3_inline.prove
  (`!n A.

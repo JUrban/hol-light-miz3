@@ -2,8 +2,8 @@ selector	producer	independent_checker	run	detail
 @binding:100/descartes.ml:143:4:ARTHAN_LEMMA:0	timeout		runs/repair-wave-213-shared-realanalysis/138a28988b712f1738fc/	400s
 @binding:100/fourier.ml:899:4:WEIERSTRASS_TRIG_POLYNOMIAL:0	timeout		runs/fourier-series-original-context/b924ba577112a5ef0a46/	240s
 @binding:100/independence.ml:392:4:COLLINEAR_KLEINIFY_MOEBIUS:0	worker_failed		runs/cauchy-descendants-original-context/a6218768371f04c7beca/	worker received OCaml signal -10
-@binding:100/pascal.ml:317:4:HOMOGENEOUS_CONIC_BRACKET:0	timeout		runs/cross-archives/c076288c82f78b8db20e/	240s
 @binding:100/pascal.ml:317:4:HOMOGENEOUS_CONIC_BRACKET:0	timeout		runs/100-pascal-original-prerequisites-retained-tactics-current-runtime/88b3c4f9dbcfc9dc70ec/	1200s
+@binding:100/pascal.ml:317:4:HOMOGENEOUS_CONIC_BRACKET:0	timeout		runs/cross-archives/c076288c82f78b8db20e/	240s
 @binding:100/platonic.ml:2175:4:ICOSAHEDRON_CONGRUENT_FACETS:0	timeout		runs/platonic-original-eager-local-proofs/cd9e807a8d1316593ce5/	420s
 @binding:100/platonic.ml:2175:4:ICOSAHEDRON_CONGRUENT_FACETS:0	timeout		runs/polyhedral-original-context/e7bcc933454599032d48/	240s
 @binding:100/platonic.ml:716:4:DODECAHEDRON_FACETS:0	worker_failed		runs/platonic-original-eager-local-proofs/cd9e807a8d1316593ce5/	worker received OCaml signal -10
@@ -33,10 +33,6 @@ selector	producer	independent_checker	run	detail
 @binding:Autoformalization/fifteen_theorem.ml:27376:4:CROSS124_1_NEG1_7_BASE:0	timeout		runs/fifteen-theorem-full/222e1c4eddc8c7888bfa/	360s
 @binding:Autoformalization/fifteen_theorem.ml:27407:4:CROSS124_0_NEG1_7_BASE:0	timeout		runs/fifteen-theorem-full/222e1c4eddc8c7888bfa/	360s
 @binding:Autoformalization/fifteen_theorem.ml:27853:4:CROSS124_10_7_ODD_BASE:0	timeout		runs/fifteen-theorem-full/222e1c4eddc8c7888bfa/	360s
-@binding:Autoformalization/fifteen_theorem.ml:3519:4:IQ_112_PARAMETERS:0	timeout		runs/fifteen-theorem-first-prefix/62f2ac2b3ea2842810c9/	360s
-@binding:Autoformalization/fifteen_theorem.ml:3519:4:IQ_112_PARAMETERS:0	timeout		runs/fifteen-theorem-full/368c41ccc6bdb08db77e/	360s
-@binding:Autoformalization/fifteen_theorem.ml:4075:4:IQ_122_PARAMETERS:0	timeout		runs/fifteen-theorem-first-prefix/3551890f465f68a96abb/	360s
-@binding:Autoformalization/fifteen_theorem.ml:4075:4:IQ_122_PARAMETERS:0	timeout		runs/fifteen-theorem-full/6a324374bf08a4da096a/	360s
 @binding:Autoformalization/fifteen_theorem.ml:5959:4:TERNARY_DISC3_TYPE5:0	timeout		runs/fifteen-theorem-full/a27041c2ada11c7989f5/	360s
 @binding:Autoformalization/fifteen_theorem.ml:7053:4:REP_113_DESCEND9:0	check_failed		runs/fifteen-theorem-full/a27041c2ada11c7989f5/	Failure("ABS")
 @binding:Autoformalization/fifteen_theorem.ml:9163:4:INT_YC123_NOT_10_4:0	timeout		runs/fifteen-theorem-full/1255b468a831736d9d3c/	360s
