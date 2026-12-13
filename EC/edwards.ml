@@ -1667,1993 +1667,1030 @@ y2 IN ring_carrier f /\
 ring_mul f x1 y2 = ring_mul f x2 y1
 ==> ring_div f x1 y1 = ring_div f x2 y2 by FIELD_TAC;
 |miz})) in
-  (Miz3_inline.tactic ("@binding:EC/edwards.ml:236:4:EDWARDS_ADD_ASSOC:0", {miz|!(f:(A)ring) (a:A) (d:A) (p:A#A) (q:A#A) (r:A#A).
-    (field:(A)ring->bool) (f:(A)ring) /\
-    (a:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-    (d:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-    (edwards_nonsingular:(A)ring#A#A->bool) ((f:(A)ring),(a:A),(d:A)) /\
-    (edwards_curve:(A)ring#A#A->A#A->bool) ((f:(A)ring),(a:A),(d:A))
-    (p:A#A) /\
-    (edwards_curve:(A)ring#A#A->A#A->bool) ((f:(A)ring),(a:A),(d:A))
-    (q:A#A) /\
-    (edwards_curve:(A)ring#A#A->A#A->bool) ((f:(A)ring),(a:A),(d:A))
-    (r:A#A)
-    ==> (edwards_add:(A)ring#A#A->A#A->A#A->A#A)
-        ((f:(A)ring),(a:A),(d:A))
-        (p:A#A)
-        ((edwards_add:(A)ring#A#A->A#A->A#A->A#A)
-         ((f:(A)ring),(a:A),(d:A))
-         (q:A#A)
-        (r:A#A)) =
-        (edwards_add:(A)ring#A#A->A#A->A#A->A#A)
-        ((f:(A)ring),(a:A),(d:A))
-        ((edwards_add:(A)ring#A#A->A#A->A#A->A#A)
-         ((f:(A)ring),(a:A),(d:A))
-         (p:A#A)
-        (q:A#A))
-        (r:A#A) [1]
+  (Miz3_inline.tactic ("@binding:EC/edwards.ml:236:4:EDWARDS_ADD_ASSOC:0", {miz|(!(f :(A)ring).
+ forall a d p q r.
+     field f /\
+     a IN ring_carrier f /\
+     d IN ring_carrier f /\
+     edwards_nonsingular (f,a,d) /\
+     edwards_curve (f,a,d) p /\
+     edwards_curve (f,a,d) q /\
+     edwards_curve (f,a,d) r
+     ==> edwards_add (f,a,d) p (edwards_add (f,a,d) q r) =
+         edwards_add (f,a,d) (edwards_add (f,a,d) p q) r) [1]
 proof
-  !(a:A) (d:A) (x1:A) (y1:A) (x2:A) (y2:A) (x3:A) (y3:A) (f:(A)ring).
-      (field:(A)ring->bool) (f:(A)ring) /\
-      (a:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-      (d:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-      (edwards_nonsingular:(A)ring#A#A->bool) ((f:(A)ring),(a:A),(d:A)) /\
-      ((x1:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-       (y1:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-       (ring_add:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-       ((ring_pow:(A)ring->A->num->A) (f:(A)ring) (x1:A) 2))
-       ((ring_pow:(A)ring->A->num->A) (f:(A)ring) (y1:A) 2) =
-       (ring_add:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_pow:(A)ring->A->num->A) (f:(A)ring) (x1:A) 2)
-       ((ring_pow:(A)ring->A->num->A) (f:(A)ring) (y1:A) 2)))) /\
-      ((x2:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-       (y2:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-       (ring_add:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-       ((ring_pow:(A)ring->A->num->A) (f:(A)ring) (x2:A) 2))
-       ((ring_pow:(A)ring->A->num->A) (f:(A)ring) (y2:A) 2) =
-       (ring_add:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_pow:(A)ring->A->num->A) (f:(A)ring) (x2:A) 2)
-       ((ring_pow:(A)ring->A->num->A) (f:(A)ring) (y2:A) 2)))) /\
-      (x3:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-      (y3:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-      (ring_add:(A)ring->A->A->A) (f:(A)ring)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-      ((ring_pow:(A)ring->A->num->A) (f:(A)ring) (x3:A) 2))
-      ((ring_pow:(A)ring->A->num->A) (f:(A)ring) (y3:A) 2) =
-      (ring_add:(A)ring->A->A->A) (f:(A)ring)
-      ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_pow:(A)ring->A->num->A) (f:(A)ring) (x3:A) 2)
-      ((ring_pow:(A)ring->A->num->A) (f:(A)ring) (y3:A) 2)))
-      ==> (ring_div:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-           ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-          ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))))
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-           ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-          ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))))))) =
-          (ring_div:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-            ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_1:(A)ring->A) (f:(A)ring))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-           (y3:A))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-           ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-          (x3:A)))
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-           ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-           ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))) /\
-          (ring_div:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-           ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-          ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))))
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-           ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-          ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))))))) =
-          (ring_div:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_1:(A)ring->A) (f:(A)ring))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-           (y3:A))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-           ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-          (x3:A))))
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-           ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-           ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))) [2]
+  forall a d x1 y1 x2 y2 x3 y3 (f :(A)ring).
+    field (f :(A)ring) /\
+    a IN ring_carrier (f :(A)ring) /\
+    d IN ring_carrier (f :(A)ring) /\
+    edwards_nonsingular ((f :(A)ring),a,d) /\
+    (x1 IN ring_carrier (f :(A)ring) /\
+     y1 IN ring_carrier (f :(A)ring) /\
+     ring_add (f :(A)ring)
+     (ring_mul (f :(A)ring) a (ring_pow (f :(A)ring) x1 2))
+     (ring_pow (f :(A)ring) y1 2) =
+     ring_add (f :(A)ring) (ring_1 (f :(A)ring))
+     (ring_mul (f :(A)ring) d
+     (ring_mul (f :(A)ring) (ring_pow (f :(A)ring) x1 2)
+     (ring_pow (f :(A)ring) y1 2)))) /\
+    (x2 IN ring_carrier (f :(A)ring) /\
+     y2 IN ring_carrier (f :(A)ring) /\
+     ring_add (f :(A)ring)
+     (ring_mul (f :(A)ring) a (ring_pow (f :(A)ring) x2 2))
+     (ring_pow (f :(A)ring) y2 2) =
+     ring_add (f :(A)ring) (ring_1 (f :(A)ring))
+     (ring_mul (f :(A)ring) d
+     (ring_mul (f :(A)ring) (ring_pow (f :(A)ring) x2 2)
+     (ring_pow (f :(A)ring) y2 2)))) /\
+    x3 IN ring_carrier (f :(A)ring) /\
+    y3 IN ring_carrier (f :(A)ring) /\
+    ring_add (f :(A)ring)
+    (ring_mul (f :(A)ring) a (ring_pow (f :(A)ring) x3 2))
+    (ring_pow (f :(A)ring) y3 2) =
+    ring_add (f :(A)ring) (ring_1 (f :(A)ring))
+    (ring_mul (f :(A)ring) d
+    (ring_mul (f :(A)ring) (ring_pow (f :(A)ring) x3 2)
+    (ring_pow (f :(A)ring) y3 2)))
+    ==> ring_div (f :(A)ring)
+        (ring_add (f :(A)ring)
+         (ring_mul (f :(A)ring) x1
+         (ring_div (f :(A)ring)
+          (ring_sub (f :(A)ring) (ring_mul (f :(A)ring) y2 y3)
+          (ring_mul (f :(A)ring) a (ring_mul (f :(A)ring) x2 x3)))
+         (ring_sub (f :(A)ring) (ring_1 (f :(A)ring))
+         (ring_mul (f :(A)ring) d
+         (ring_mul (f :(A)ring) x2
+         (ring_mul (f :(A)ring) y2 (ring_mul (f :(A)ring) x3 y3)))))))
+        (ring_mul (f :(A)ring) y1
+        (ring_div (f :(A)ring)
+         (ring_add (f :(A)ring) (ring_mul (f :(A)ring) x2 y3)
+         (ring_mul (f :(A)ring) y2 x3))
+        (ring_add (f :(A)ring) (ring_1 (f :(A)ring))
+        (ring_mul (f :(A)ring) d
+        (ring_mul (f :(A)ring) x2
+        (ring_mul (f :(A)ring) y2 (ring_mul (f :(A)ring) x3 y3))))))))
+        (ring_add (f :(A)ring) (ring_1 (f :(A)ring))
+        (ring_mul (f :(A)ring) d
+        (ring_mul (f :(A)ring) x1
+        (ring_mul (f :(A)ring) y1
+        (ring_mul (f :(A)ring)
+         (ring_div (f :(A)ring)
+          (ring_add (f :(A)ring) (ring_mul (f :(A)ring) x2 y3)
+          (ring_mul (f :(A)ring) y2 x3))
+         (ring_add (f :(A)ring) (ring_1 (f :(A)ring))
+         (ring_mul (f :(A)ring) d
+         (ring_mul (f :(A)ring) x2
+         (ring_mul (f :(A)ring) y2 (ring_mul (f :(A)ring) x3 y3))))))
+        (ring_div (f :(A)ring)
+         (ring_sub (f :(A)ring) (ring_mul (f :(A)ring) y2 y3)
+         (ring_mul (f :(A)ring) a (ring_mul (f :(A)ring) x2 x3)))
+        (ring_sub (f :(A)ring) (ring_1 (f :(A)ring))
+        (ring_mul (f :(A)ring) d
+        (ring_mul (f :(A)ring) x2
+        (ring_mul (f :(A)ring) y2 (ring_mul (f :(A)ring) x3 y3))))))))))) =
+        ring_div (f :(A)ring)
+        (ring_add (f :(A)ring)
+         (ring_mul (f :(A)ring)
+          (ring_div (f :(A)ring)
+           (ring_add (f :(A)ring) (ring_mul (f :(A)ring) x1 y2)
+           (ring_mul (f :(A)ring) y1 x2))
+          (ring_add (f :(A)ring) (ring_1 (f :(A)ring))
+          (ring_mul (f :(A)ring) d
+          (ring_mul (f :(A)ring) x1
+          (ring_mul (f :(A)ring) y1 (ring_mul (f :(A)ring) x2 y2))))))
+         y3)
+        (ring_mul (f :(A)ring)
+         (ring_div (f :(A)ring)
+          (ring_sub (f :(A)ring) (ring_mul (f :(A)ring) y1 y2)
+          (ring_mul (f :(A)ring) a (ring_mul (f :(A)ring) x1 x2)))
+         (ring_sub (f :(A)ring) (ring_1 (f :(A)ring))
+         (ring_mul (f :(A)ring) d
+         (ring_mul (f :(A)ring) x1
+         (ring_mul (f :(A)ring) y1 (ring_mul (f :(A)ring) x2 y2))))))
+        x3))
+        (ring_add (f :(A)ring) (ring_1 (f :(A)ring))
+        (ring_mul (f :(A)ring) d
+        (ring_mul (f :(A)ring)
+         (ring_div (f :(A)ring)
+          (ring_add (f :(A)ring) (ring_mul (f :(A)ring) x1 y2)
+          (ring_mul (f :(A)ring) y1 x2))
+         (ring_add (f :(A)ring) (ring_1 (f :(A)ring))
+         (ring_mul (f :(A)ring) d
+         (ring_mul (f :(A)ring) x1
+         (ring_mul (f :(A)ring) y1 (ring_mul (f :(A)ring) x2 y2))))))
+        (ring_mul (f :(A)ring)
+         (ring_div (f :(A)ring)
+          (ring_sub (f :(A)ring) (ring_mul (f :(A)ring) y1 y2)
+          (ring_mul (f :(A)ring) a (ring_mul (f :(A)ring) x1 x2)))
+         (ring_sub (f :(A)ring) (ring_1 (f :(A)ring))
+         (ring_mul (f :(A)ring) d
+         (ring_mul (f :(A)ring) x1
+         (ring_mul (f :(A)ring) y1 (ring_mul (f :(A)ring) x2 y2))))))
+        (ring_mul (f :(A)ring) x3 y3))))) /\
+        ring_div (f :(A)ring)
+        (ring_sub (f :(A)ring)
+         (ring_mul (f :(A)ring) y1
+         (ring_div (f :(A)ring)
+          (ring_sub (f :(A)ring) (ring_mul (f :(A)ring) y2 y3)
+          (ring_mul (f :(A)ring) a (ring_mul (f :(A)ring) x2 x3)))
+         (ring_sub (f :(A)ring) (ring_1 (f :(A)ring))
+         (ring_mul (f :(A)ring) d
+         (ring_mul (f :(A)ring) x2
+         (ring_mul (f :(A)ring) y2 (ring_mul (f :(A)ring) x3 y3)))))))
+        (ring_mul (f :(A)ring) a
+        (ring_mul (f :(A)ring) x1
+        (ring_div (f :(A)ring)
+         (ring_add (f :(A)ring) (ring_mul (f :(A)ring) x2 y3)
+         (ring_mul (f :(A)ring) y2 x3))
+        (ring_add (f :(A)ring) (ring_1 (f :(A)ring))
+        (ring_mul (f :(A)ring) d
+        (ring_mul (f :(A)ring) x2
+        (ring_mul (f :(A)ring) y2 (ring_mul (f :(A)ring) x3 y3)))))))))
+        (ring_sub (f :(A)ring) (ring_1 (f :(A)ring))
+        (ring_mul (f :(A)ring) d
+        (ring_mul (f :(A)ring) x1
+        (ring_mul (f :(A)ring) y1
+        (ring_mul (f :(A)ring)
+         (ring_div (f :(A)ring)
+          (ring_add (f :(A)ring) (ring_mul (f :(A)ring) x2 y3)
+          (ring_mul (f :(A)ring) y2 x3))
+         (ring_add (f :(A)ring) (ring_1 (f :(A)ring))
+         (ring_mul (f :(A)ring) d
+         (ring_mul (f :(A)ring) x2
+         (ring_mul (f :(A)ring) y2 (ring_mul (f :(A)ring) x3 y3))))))
+        (ring_div (f :(A)ring)
+         (ring_sub (f :(A)ring) (ring_mul (f :(A)ring) y2 y3)
+         (ring_mul (f :(A)ring) a (ring_mul (f :(A)ring) x2 x3)))
+        (ring_sub (f :(A)ring) (ring_1 (f :(A)ring))
+        (ring_mul (f :(A)ring) d
+        (ring_mul (f :(A)ring) x2
+        (ring_mul (f :(A)ring) y2 (ring_mul (f :(A)ring) x3 y3))))))))))) =
+        ring_div (f :(A)ring)
+        (ring_sub (f :(A)ring)
+         (ring_mul (f :(A)ring)
+          (ring_div (f :(A)ring)
+           (ring_sub (f :(A)ring) (ring_mul (f :(A)ring) y1 y2)
+           (ring_mul (f :(A)ring) a (ring_mul (f :(A)ring) x1 x2)))
+          (ring_sub (f :(A)ring) (ring_1 (f :(A)ring))
+          (ring_mul (f :(A)ring) d
+          (ring_mul (f :(A)ring) x1
+          (ring_mul (f :(A)ring) y1 (ring_mul (f :(A)ring) x2 y2))))))
+         y3)
+        (ring_mul (f :(A)ring) a
+        (ring_mul (f :(A)ring)
+         (ring_div (f :(A)ring)
+          (ring_add (f :(A)ring) (ring_mul (f :(A)ring) x1 y2)
+          (ring_mul (f :(A)ring) y1 x2))
+         (ring_add (f :(A)ring) (ring_1 (f :(A)ring))
+         (ring_mul (f :(A)ring) d
+         (ring_mul (f :(A)ring) x1
+         (ring_mul (f :(A)ring) y1 (ring_mul (f :(A)ring) x2 y2))))))
+        x3)))
+        (ring_sub (f :(A)ring) (ring_1 (f :(A)ring))
+        (ring_mul (f :(A)ring) d
+        (ring_mul (f :(A)ring)
+         (ring_div (f :(A)ring)
+          (ring_add (f :(A)ring) (ring_mul (f :(A)ring) x1 y2)
+          (ring_mul (f :(A)ring) y1 x2))
+         (ring_add (f :(A)ring) (ring_1 (f :(A)ring))
+         (ring_mul (f :(A)ring) d
+         (ring_mul (f :(A)ring) x1
+         (ring_mul (f :(A)ring) y1 (ring_mul (f :(A)ring) x2 y2))))))
+        (ring_mul (f :(A)ring)
+         (ring_div (f :(A)ring)
+          (ring_sub (f :(A)ring) (ring_mul (f :(A)ring) y1 y2)
+          (ring_mul (f :(A)ring) a (ring_mul (f :(A)ring) x1 x2)))
+         (ring_sub (f :(A)ring) (ring_1 (f :(A)ring))
+         (ring_mul (f :(A)ring) d
+         (ring_mul (f :(A)ring) x1
+         (ring_mul (f :(A)ring) y1 (ring_mul (f :(A)ring) x2 y2))))))
+        (ring_mul (f :(A)ring) x3 y3))))) [2]
   proof
     let a d x1 y1 x2 y2 x3 y3 be A;
     let f be (A)ring;
-    (ring_add:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-    ((ring_pow:(A)ring->A->num->A) (f:(A)ring) (x3:A) 2))
-    ((ring_pow:(A)ring->A->num->A) (f:(A)ring) (y3:A) 2) =
-    (ring_add:(A)ring->A->A->A) (f:(A)ring) ((ring_1:(A)ring->A) (f:(A)ring))
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_pow:(A)ring->A->num->A) (f:(A)ring) (x3:A) 2)
-    ((ring_pow:(A)ring->A->num->A) (f:(A)ring) (y3:A) 2)))
-    ==> (y3:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring)
-    ==> (x3:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring)
-    ==> (ring_add:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-    ((ring_pow:(A)ring->A->num->A) (f:(A)ring) (x2:A) 2))
-    ((ring_pow:(A)ring->A->num->A) (f:(A)ring) (y2:A) 2) =
-    (ring_add:(A)ring->A->A->A) (f:(A)ring) ((ring_1:(A)ring->A) (f:(A)ring))
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_pow:(A)ring->A->num->A) (f:(A)ring) (x2:A) 2)
-    ((ring_pow:(A)ring->A->num->A) (f:(A)ring) (y2:A) 2)))
-    ==> (y2:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring)
-    ==> (x2:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring)
-    ==> (ring_add:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-    ((ring_pow:(A)ring->A->num->A) (f:(A)ring) (x1:A) 2))
-    ((ring_pow:(A)ring->A->num->A) (f:(A)ring) (y1:A) 2) =
-    (ring_add:(A)ring->A->A->A) (f:(A)ring) ((ring_1:(A)ring->A) (f:(A)ring))
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_pow:(A)ring->A->num->A) (f:(A)ring) (x1:A) 2)
-    ((ring_pow:(A)ring->A->num->A) (f:(A)ring) (y1:A) 2)))
-    ==> (y1:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring)
-    ==> (x1:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring)
-    ==> (edwards_nonsingular:(A)ring#A#A->bool) ((f:(A)ring),(a:A),(d:A))
-    ==> (d:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring)
-    ==> (a:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring)
-    ==> (field:(A)ring->bool) (f:(A)ring)
-    ==> (ring_div:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-    ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-    ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_1:(A)ring->A) (f:(A)ring))
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-    ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-    ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_1:(A)ring->A) (f:(A)ring))
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))))
-    ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_1:(A)ring->A) (f:(A)ring))
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-    ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_1:(A)ring->A) (f:(A)ring))
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-    ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-    ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_1:(A)ring->A) (f:(A)ring))
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))))))) =
-    (ring_div:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-    ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_1:(A)ring->A) (f:(A)ring))
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-    (y3:A))
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-    ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_1:(A)ring->A) (f:(A)ring))
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-    (x3:A)))
-    ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_1:(A)ring->A) (f:(A)ring))
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-    ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_1:(A)ring->A) (f:(A)ring))
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-    ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_1:(A)ring->A) (f:(A)ring))
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))) /\
-    (ring_div:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-    ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-    ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_1:(A)ring->A) (f:(A)ring))
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-    ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-    ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_1:(A)ring->A) (f:(A)ring))
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))))
-    ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_1:(A)ring->A) (f:(A)ring))
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-    ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_1:(A)ring->A) (f:(A)ring))
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-    ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-    ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_1:(A)ring->A) (f:(A)ring))
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))))))) =
-    (ring_div:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-    ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_1:(A)ring->A) (f:(A)ring))
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-    (y3:A))
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-    ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_1:(A)ring->A) (f:(A)ring))
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-    (x3:A))))
-    ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_1:(A)ring->A) (f:(A)ring))
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-    ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_1:(A)ring->A) (f:(A)ring))
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-    ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-    ((ring_1:(A)ring->A) (f:(A)ring))
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-    ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))) [3]
+    ring_add f (ring_mul f a (ring_pow f x3 2)) (ring_pow f y3 2) =
+ring_add f (ring_1 f)
+(ring_mul f d (ring_mul f (ring_pow f x3 2) (ring_pow f y3 2)))
+==> y3 IN ring_carrier f
+==> x3 IN ring_carrier f
+==> ring_add f (ring_mul f a (ring_pow f x2 2)) (ring_pow f y2 2) =
+    ring_add f (ring_1 f)
+    (ring_mul f d (ring_mul f (ring_pow f x2 2) (ring_pow f y2 2)))
+==> y2 IN ring_carrier f
+==> x2 IN ring_carrier f
+==> ring_add f (ring_mul f a (ring_pow f x1 2)) (ring_pow f y1 2) =
+    ring_add f (ring_1 f)
+    (ring_mul f d (ring_mul f (ring_pow f x1 2) (ring_pow f y1 2)))
+==> y1 IN ring_carrier f
+==> x1 IN ring_carrier f
+==> edwards_nonsingular (f,a,d)
+==> d IN ring_carrier f
+==> a IN ring_carrier f
+==> field f
+==> ring_div f
+    (ring_add f
+     (ring_mul f x1
+     (ring_div f
+      (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+     (ring_sub f (ring_1 f)
+     (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))
+    (ring_mul f y1
+    (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+    (ring_add f (ring_1 f)
+    (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))))
+    (ring_add f (ring_1 f)
+    (ring_mul f d
+    (ring_mul f x1
+    (ring_mul f y1
+    (ring_mul f
+     (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+     (ring_add f (ring_1 f)
+     (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+    (ring_div f
+     (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+    (ring_sub f (ring_1 f)
+    (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))))))) =
+    ring_div f
+    (ring_add f
+     (ring_mul f
+      (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+      (ring_add f (ring_1 f)
+      (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+     y3)
+    (ring_mul f
+     (ring_div f
+      (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+     (ring_sub f (ring_1 f)
+     (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+    x3))
+    (ring_add f (ring_1 f)
+    (ring_mul f d
+    (ring_mul f
+     (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+     (ring_add f (ring_1 f)
+     (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+    (ring_mul f
+     (ring_div f
+      (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+     (ring_sub f (ring_1 f)
+     (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+    (ring_mul f x3 y3))))) /\
+    ring_div f
+    (ring_sub f
+     (ring_mul f y1
+     (ring_div f
+      (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+     (ring_sub f (ring_1 f)
+     (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))
+    (ring_mul f a
+    (ring_mul f x1
+    (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+    (ring_add f (ring_1 f)
+    (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))))
+    (ring_sub f (ring_1 f)
+    (ring_mul f d
+    (ring_mul f x1
+    (ring_mul f y1
+    (ring_mul f
+     (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+     (ring_add f (ring_1 f)
+     (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+    (ring_div f
+     (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+    (ring_sub f (ring_1 f)
+    (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))))))) =
+    ring_div f
+    (ring_sub f
+     (ring_mul f
+      (ring_div f
+       (ring_sub f (ring_mul f y1 y2)
+       (ring_mul f a (ring_mul f x1 x2)))
+      (ring_sub f (ring_1 f)
+      (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+     y3)
+    (ring_mul f a
+    (ring_mul f
+     (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+     (ring_add f (ring_1 f)
+     (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+    x3)))
+    (ring_sub f (ring_1 f)
+    (ring_mul f d
+    (ring_mul f
+     (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+     (ring_add f (ring_1 f)
+     (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+    (ring_mul f
+     (ring_div f
+      (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+     (ring_sub f (ring_1 f)
+     (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+    (ring_mul f x3 y3))))) [3]
     proof
-      assume (ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-             ((ring_pow:(A)ring->A->num->A) (f:(A)ring) (x3:A) 2))
-             ((ring_pow:(A)ring->A->num->A) (f:(A)ring) (y3:A) 2) =
-             (ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_pow:(A)ring->A->num->A) (f:(A)ring) (x3:A) 2)
-             ((ring_pow:(A)ring->A->num->A) (f:(A)ring) (y3:A) 2))) [4];
-      assume (y3:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) [5];
-      assume (x3:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) [6];
-      assume (ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-             ((ring_pow:(A)ring->A->num->A) (f:(A)ring) (x2:A) 2))
-             ((ring_pow:(A)ring->A->num->A) (f:(A)ring) (y2:A) 2) =
-             (ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_pow:(A)ring->A->num->A) (f:(A)ring) (x2:A) 2)
-             ((ring_pow:(A)ring->A->num->A) (f:(A)ring) (y2:A) 2))) [7];
-      assume (y2:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) [8];
-      assume (x2:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) [9];
-      assume (ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-             ((ring_pow:(A)ring->A->num->A) (f:(A)ring) (x1:A) 2))
-             ((ring_pow:(A)ring->A->num->A) (f:(A)ring) (y1:A) 2) =
-             (ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_pow:(A)ring->A->num->A) (f:(A)ring) (x1:A) 2)
-             ((ring_pow:(A)ring->A->num->A) (f:(A)ring) (y1:A) 2))) [10];
-      assume (y1:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) [11];
-      assume (x1:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) [12];
-      assume (edwards_nonsingular:(A)ring#A#A->bool)
-             ((f:(A)ring),(a:A),(d:A)) [13];
-      assume (d:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) [14];
-      assume (a:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) [15];
-      assume (field:(A)ring->bool) (f:(A)ring) [16];
-      (edwards_curve:(A)ring#A#A->A#A->bool) ((f:(A)ring),(a:A),(d:A))
-      ((x1:A),(y1:A)) [17]
+      assume ring_add f (ring_mul f a (ring_pow f x3 2)) (ring_pow f y3 2) =
+ring_add f (ring_1 f)
+(ring_mul f d (ring_mul f (ring_pow f x3 2) (ring_pow f y3 2))) [4];
+      assume y3 IN ring_carrier f [5];
+      assume x3 IN ring_carrier f [6];
+      assume ring_add f (ring_mul f a (ring_pow f x2 2)) (ring_pow f y2 2) =
+ring_add f (ring_1 f)
+(ring_mul f d (ring_mul f (ring_pow f x2 2) (ring_pow f y2 2))) [7];
+      assume y2 IN ring_carrier f [8];
+      assume x2 IN ring_carrier f [9];
+      assume ring_add f (ring_mul f a (ring_pow f x1 2)) (ring_pow f y1 2) =
+ring_add f (ring_1 f)
+(ring_mul f d (ring_mul f (ring_pow f x1 2) (ring_pow f y1 2))) [10];
+      assume y1 IN ring_carrier f [11];
+      assume x1 IN ring_carrier f [12];
+      assume edwards_nonsingular (f,a,d) [13];
+      assume d IN ring_carrier f [14];
+      assume a IN ring_carrier f [15];
+      assume field f [16];
+      edwards_curve (f,a,d) (x1,y1) [17]
         by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [edwards_curve]),16,15,14,13,12,11,10,9,8,7,6,5,4;
-      (field:(A)ring->bool) (f:(A)ring) /\
-      (a:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-      (d:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-      (edwards_nonsingular:(A)ring#A#A->bool) ((f:(A)ring),(a:A),(d:A)) /\
-      (edwards_curve:(A)ring#A#A->A#A->bool) ((f:(A)ring),(a:A),(d:A))
-      ((x2:A),(y2:A)) /\
-      (edwards_curve:(A)ring#A#A->A#A->bool) ((f:(A)ring),(a:A),(d:A))
-      ((x3:A),(y3:A)) [18]
+      field f /\
+a IN ring_carrier f /\
+d IN ring_carrier f /\
+edwards_nonsingular (f,a,d) /\
+edwards_curve (f,a,d) (x2,y2) /\
+edwards_curve (f,a,d) (x3,y3) [18]
         by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [edwards_curve]),16,15,14,13,12,11,10,9,8,7,6,5,4;
-      (edwards_curve:(A)ring#A#A->A#A->bool) ((f:(A)ring),(a:A),(d:A))
-      ((edwards_add:(A)ring#A#A->A#A->A#A->A#A)
-       ((f:(A)ring),(a:A),(d:A))
-       ((x2:A),(y2:A))
-      ((x3:A),(y3:A))) [19]
+      edwards_curve (f,a,d) (edwards_add (f,a,d) (x2,y2) (x3,y3)) [19]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (TRY (MATCH_MP_TAC EDWARDS_CURVE_ADD)),16,15,14,13,12,11,10,9,8,7,6,5,4,18;
-      (edwards_curve:(A)ring#A#A->A#A->bool) ((f:(A)ring),(a:A),(d:A))
-      ((x1:A),(y1:A)) /\
-      (edwards_curve:(A)ring#A#A->A#A->bool) ((f:(A)ring),(a:A),(d:A))
-      ((edwards_add:(A)ring#A#A->A#A->A#A->A#A)
-       ((f:(A)ring),(a:A),(d:A))
-       ((x2:A),(y2:A))
-      ((x3:A),(y3:A))) [20]
+      edwards_curve (f,a,d) (x1,y1) /\
+edwards_curve (f,a,d) (edwards_add (f,a,d) (x2,y2) (x3,y3)) [20]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (REPEAT CONJ_TAC),16,15,14,13,12,11,10,9,8,7,6,5,4,17,19;
-      (field:(A)ring->bool) (f:(A)ring) /\
-      (a:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-      (d:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-      (edwards_nonsingular:(A)ring#A#A->bool) ((f:(A)ring),(a:A),(d:A)) /\
-      (edwards_curve:(A)ring#A#A->A#A->bool) ((f:(A)ring),(a:A),(d:A))
-      ((x1:A),(y1:A)) /\
-      (edwards_curve:(A)ring#A#A->A#A->bool) ((f:(A)ring),(a:A),(d:A))
-      ((edwards_add:(A)ring#A#A->A#A->A#A->A#A)
-       ((f:(A)ring),(a:A),(d:A))
-       ((x2:A),(y2:A))
-      ((x3:A),(y3:A))) [21]
+      field f /\
+a IN ring_carrier f /\
+d IN ring_carrier f /\
+edwards_nonsingular (f,a,d) /\
+edwards_curve (f,a,d) (x1,y1) /\
+edwards_curve (f,a,d) (edwards_add (f,a,d) (x2,y2) (x3,y3)) [21]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),16,15,14,13,12,11,10,9,8,7,6,5,4,20;
-      (field:(A)ring->bool) (f:(A)ring) /\
-      (a:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-      (d:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-      (edwards_nonsingular:(A)ring#A#A->bool) ((f:(A)ring),(a:A),(d:A)) /\
-      (edwards_curve:(A)ring#A#A->A#A->bool) ((f:(A)ring),(a:A),(d:A))
-      ((x1:A),(y1:A)) /\
-      (edwards_curve:(A)ring#A#A->A#A->bool) ((f:(A)ring),(a:A),(d:A))
-      ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))),
-       (ring_div:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))) [22]
+      field f /\
+a IN ring_carrier f /\
+d IN ring_carrier f /\
+edwards_nonsingular (f,a,d) /\
+edwards_curve (f,a,d) (x1,y1) /\
+edwards_curve (f,a,d)
+(ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+ (ring_add f (ring_1 f)
+ (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))),
+ ring_div f
+ (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+ (ring_sub f (ring_1 f)
+ (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))) [22]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM edwards_add]),16,15,14,13,12,11,10,9,8,7,6,5,4,21;
-      ((field:(A)ring->bool) (f:(A)ring) /\
-       (a:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-       (d:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-       (edwards_nonsingular:(A)ring#A#A->bool)
-       ((f:(A)ring),(a:A),(d:A)) /\
-       (edwards_curve:(A)ring#A#A->A#A->bool) ((f:(A)ring),(a:A),(d:A))
-       ((x1:A),(y1:A)) /\
-       (edwards_curve:(A)ring#A#A->A#A->bool) ((f:(A)ring),(a:A),(d:A))
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))),
-        (ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-       ==> ~((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-                ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-               ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-              ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_1:(A)ring->A) (f:(A)ring))
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-             ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-             ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))))) =
-             (ring_0:(A)ring->A) (f:(A)ring)) /\
-           ~((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-                ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-               ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-              ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_1:(A)ring->A) (f:(A)ring))
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-             ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-             ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))))) =
-             (ring_0:(A)ring->A) (f:(A)ring)))
-      ==> ~((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-             ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-            ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_1:(A)ring->A) (f:(A)ring))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))))) =
-            (ring_0:(A)ring->A) (f:(A)ring)) [23]
+      (field f /\
+ a IN ring_carrier f /\
+ d IN ring_carrier f /\
+ edwards_nonsingular (f,a,d) /\
+ edwards_curve (f,a,d) (x1,y1) /\
+ edwards_curve (f,a,d)
+ (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+  (ring_add f (ring_1 f)
+  (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))),
+  ring_div f
+  (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+  (ring_sub f (ring_1 f)
+  (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+ ==> ~(ring_add f (ring_1 f)
+       (ring_mul f d
+       (ring_mul f x1
+       (ring_mul f y1
+       (ring_mul f
+        (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+        (ring_add f (ring_1 f)
+        (ring_mul f d
+        (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+       (ring_div f
+        (ring_sub f (ring_mul f y2 y3)
+        (ring_mul f a (ring_mul f x2 x3)))
+       (ring_sub f (ring_1 f)
+       (ring_mul f d
+       (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))))) =
+       ring_0 f) /\
+     ~(ring_sub f (ring_1 f)
+       (ring_mul f d
+       (ring_mul f x1
+       (ring_mul f y1
+       (ring_mul f
+        (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+        (ring_add f (ring_1 f)
+        (ring_mul f d
+        (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+       (ring_div f
+        (ring_sub f (ring_mul f y2 y3)
+        (ring_mul f a (ring_mul f x2 x3)))
+       (ring_sub f (ring_1 f)
+       (ring_mul f d
+       (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))))) =
+       ring_0 f))
+==> ~(ring_add f (ring_1 f)
+      (ring_mul f d
+      (ring_mul f x1
+      (ring_mul f y1
+      (ring_mul f
+       (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+       (ring_add f (ring_1 f)
+       (ring_mul f d
+       (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+      (ring_div f
+       (ring_sub f (ring_mul f y2 y3)
+       (ring_mul f a (ring_mul f x2 x3)))
+      (ring_sub f (ring_1 f)
+      (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))))) =
+      ring_0 f) [23]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (thenl_ ANTS_TAC [ALL_TAC; DISCH_THEN ((o) ACCEPT_TAC CONJUNCT1)]),16,15,14,13,12,11,10,9,8,7,6,5,4,22;
-      ~((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-         ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_1:(A)ring->A) (f:(A)ring))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-        ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))))) =
-        (ring_0:(A)ring->A) (f:(A)ring)) [24]
+      ~(ring_add f (ring_1 f)
+  (ring_mul f d
+  (ring_mul f x1
+  (ring_mul f y1
+  (ring_mul f
+   (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+   (ring_add f (ring_1 f)
+   (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+  (ring_div f
+   (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+  (ring_sub f (ring_1 f)
+  (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))))) =
+  ring_0 f) [24]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (W
   ((o)
      ((o) MP_TAC
         (PART_MATCH ((o) lhand rand) EDWARDS_NONSINGULAR_DENOMINATORS)) snd)),16,15,14,13,12,11,10,9,8,7,6,5,4,23;
-      (field:(A)ring->bool) (f:(A)ring) /\
-      (a:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-      (d:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-      (edwards_nonsingular:(A)ring#A#A->bool) ((f:(A)ring),(a:A),(d:A)) /\
-      (edwards_curve:(A)ring#A#A->A#A->bool) ((f:(A)ring),(a:A),(d:A))
-      ((x1:A),(y1:A)) /\
-      (edwards_curve:(A)ring#A#A->A#A->bool) ((f:(A)ring),(a:A),(d:A))
-      ((x2:A),(y2:A)) [25]
+      field f /\
+a IN ring_carrier f /\
+d IN ring_carrier f /\
+edwards_nonsingular (f,a,d) /\
+edwards_curve (f,a,d) (x1,y1) /\
+edwards_curve (f,a,d) (x2,y2) [25]
         by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [edwards_curve]),16,15,14,13,12,11,10,9,8,7,6,5,4;
-      (edwards_curve:(A)ring#A#A->A#A->bool) ((f:(A)ring),(a:A),(d:A))
-      ((edwards_add:(A)ring#A#A->A#A->A#A->A#A)
-       ((f:(A)ring),(a:A),(d:A))
-       ((x1:A),(y1:A))
-      ((x2:A),(y2:A))) [26]
+      edwards_curve (f,a,d) (edwards_add (f,a,d) (x1,y1) (x2,y2)) [26]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (TRY (MATCH_MP_TAC EDWARDS_CURVE_ADD)),16,15,14,13,12,11,10,9,8,7,6,5,4,25;
-      (edwards_curve:(A)ring#A#A->A#A->bool) ((f:(A)ring),(a:A),(d:A))
-      ((x3:A),(y3:A)) [27]
+      edwards_curve (f,a,d) (x3,y3) [27]
         by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [edwards_curve]),16,15,14,13,12,11,10,9,8,7,6,5,4;
-      (edwards_curve:(A)ring#A#A->A#A->bool) ((f:(A)ring),(a:A),(d:A))
-      ((edwards_add:(A)ring#A#A->A#A->A#A->A#A)
-       ((f:(A)ring),(a:A),(d:A))
-       ((x1:A),(y1:A))
-      ((x2:A),(y2:A))) /\
-      (edwards_curve:(A)ring#A#A->A#A->bool) ((f:(A)ring),(a:A),(d:A))
-      ((x3:A),(y3:A)) [28]
+      edwards_curve (f,a,d) (edwards_add (f,a,d) (x1,y1) (x2,y2)) /\
+edwards_curve (f,a,d) (x3,y3) [28]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (REPEAT CONJ_TAC),16,15,14,13,12,11,10,9,8,7,6,5,4,26,27;
-      (field:(A)ring->bool) (f:(A)ring) /\
-      (a:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-      (d:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-      (edwards_nonsingular:(A)ring#A#A->bool) ((f:(A)ring),(a:A),(d:A)) /\
-      (edwards_curve:(A)ring#A#A->A#A->bool) ((f:(A)ring),(a:A),(d:A))
-      ((edwards_add:(A)ring#A#A->A#A->A#A->A#A)
-       ((f:(A)ring),(a:A),(d:A))
-       ((x1:A),(y1:A))
-      ((x2:A),(y2:A))) /\
-      (edwards_curve:(A)ring#A#A->A#A->bool) ((f:(A)ring),(a:A),(d:A))
-      ((x3:A),(y3:A)) [29]
+      field f /\
+a IN ring_carrier f /\
+d IN ring_carrier f /\
+edwards_nonsingular (f,a,d) /\
+edwards_curve (f,a,d) (edwards_add (f,a,d) (x1,y1) (x2,y2)) /\
+edwards_curve (f,a,d) (x3,y3) [29]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),16,15,14,13,12,11,10,9,8,7,6,5,4,28;
-      (field:(A)ring->bool) (f:(A)ring) /\
-      (a:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-      (d:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-      (edwards_nonsingular:(A)ring#A#A->bool) ((f:(A)ring),(a:A),(d:A)) /\
-      (edwards_curve:(A)ring#A#A->A#A->bool) ((f:(A)ring),(a:A),(d:A))
-      ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))),
-       (ring_div:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A))))))) /\
-      (edwards_curve:(A)ring#A#A->A#A->bool) ((f:(A)ring),(a:A),(d:A))
-      ((x3:A),(y3:A)) [30]
+      field f /\
+a IN ring_carrier f /\
+d IN ring_carrier f /\
+edwards_nonsingular (f,a,d) /\
+edwards_curve (f,a,d)
+(ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+ (ring_add f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))),
+ ring_div f
+ (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+ (ring_sub f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2)))))) /\
+edwards_curve (f,a,d) (x3,y3) [30]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM edwards_add]),16,15,14,13,12,11,10,9,8,7,6,5,4,29;
-      ((field:(A)ring->bool) (f:(A)ring) /\
-       (a:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-       (d:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-       (edwards_nonsingular:(A)ring#A#A->bool)
-       ((f:(A)ring),(a:A),(d:A)) /\
-       (edwards_curve:(A)ring#A#A->A#A->bool) ((f:(A)ring),(a:A),(d:A))
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))),
-        (ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A))))))) /\
-       (edwards_curve:(A)ring#A#A->A#A->bool) ((f:(A)ring),(a:A),(d:A))
-       ((x3:A),(y3:A))
-       ==> ~((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-                ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-               ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-              ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_1:(A)ring->A) (f:(A)ring))
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-                ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-               ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-               ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-              ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_1:(A)ring->A) (f:(A)ring))
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))) =
-             (ring_0:(A)ring->A) (f:(A)ring)) /\
-           ~((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-                ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-               ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-              ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_1:(A)ring->A) (f:(A)ring))
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-                ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-               ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-               ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-              ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_1:(A)ring->A) (f:(A)ring))
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))) =
-             (ring_0:(A)ring->A) (f:(A)ring)))
-      ==> ~((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-             ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-             ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))) =
-            (ring_0:(A)ring->A) (f:(A)ring)) [31]
+      (field f /\
+ a IN ring_carrier f /\
+ d IN ring_carrier f /\
+ edwards_nonsingular (f,a,d) /\
+ edwards_curve (f,a,d)
+ (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+  (ring_add f (ring_1 f)
+  (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))),
+  ring_div f
+  (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+  (ring_sub f (ring_1 f)
+  (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2)))))) /\
+ edwards_curve (f,a,d) (x3,y3)
+ ==> ~(ring_add f (ring_1 f)
+       (ring_mul f d
+       (ring_mul f
+        (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+        (ring_add f (ring_1 f)
+        (ring_mul f d
+        (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+       (ring_mul f
+        (ring_div f
+         (ring_sub f (ring_mul f y1 y2)
+         (ring_mul f a (ring_mul f x1 x2)))
+        (ring_sub f (ring_1 f)
+        (ring_mul f d
+        (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+       (ring_mul f x3 y3)))) =
+       ring_0 f) /\
+     ~(ring_sub f (ring_1 f)
+       (ring_mul f d
+       (ring_mul f
+        (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+        (ring_add f (ring_1 f)
+        (ring_mul f d
+        (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+       (ring_mul f
+        (ring_div f
+         (ring_sub f (ring_mul f y1 y2)
+         (ring_mul f a (ring_mul f x1 x2)))
+        (ring_sub f (ring_1 f)
+        (ring_mul f d
+        (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+       (ring_mul f x3 y3)))) =
+       ring_0 f))
+==> ~(ring_add f (ring_1 f)
+      (ring_mul f d
+      (ring_mul f
+       (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+       (ring_add f (ring_1 f)
+       (ring_mul f d
+       (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+      (ring_mul f
+       (ring_div f
+        (ring_sub f (ring_mul f y1 y2)
+        (ring_mul f a (ring_mul f x1 x2)))
+       (ring_sub f (ring_1 f)
+       (ring_mul f d
+       (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+      (ring_mul f x3 y3)))) =
+      ring_0 f) [31]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (thenl_ ANTS_TAC [ALL_TAC; DISCH_THEN ((o) ACCEPT_TAC CONJUNCT1)]),16,15,14,13,12,11,10,9,8,7,6,5,4,30;
-      ~((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-         ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_1:(A)ring->A) (f:(A)ring))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-         ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_1:(A)ring->A) (f:(A)ring))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))) =
-        (ring_0:(A)ring->A) (f:(A)ring)) [32]
+      ~(ring_add f (ring_1 f)
+  (ring_mul f d
+  (ring_mul f
+   (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+   (ring_add f (ring_1 f)
+   (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+  (ring_mul f
+   (ring_div f
+    (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+   (ring_sub f (ring_1 f)
+   (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+  (ring_mul f x3 y3)))) =
+  ring_0 f) [32]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (W
   ((o)
      ((o) MP_TAC
         (PART_MATCH ((o) lhand rand) EDWARDS_NONSINGULAR_DENOMINATORS)) snd)),16,15,14,13,12,11,10,9,8,7,6,5,4,31;
-      ~((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-         ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_1:(A)ring->A) (f:(A)ring))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-        ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))))) =
-        (ring_0:(A)ring->A) (f:(A)ring)) /\
-      ~((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-         ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_1:(A)ring->A) (f:(A)ring))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-         ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_1:(A)ring->A) (f:(A)ring))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))) =
-        (ring_0:(A)ring->A) (f:(A)ring)) [33]
+      ~(ring_add f (ring_1 f)
+  (ring_mul f d
+  (ring_mul f x1
+  (ring_mul f y1
+  (ring_mul f
+   (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+   (ring_add f (ring_1 f)
+   (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+  (ring_div f
+   (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+  (ring_sub f (ring_1 f)
+  (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))))) =
+  ring_0 f) /\
+~(ring_add f (ring_1 f)
+  (ring_mul f d
+  (ring_mul f
+   (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+   (ring_add f (ring_1 f)
+   (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+  (ring_mul f
+   (ring_div f
+    (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+   (ring_sub f (ring_1 f)
+   (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+  (ring_mul f x3 y3)))) =
+  ring_0 f) [33]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),16,15,14,13,12,11,10,9,8,7,6,5,4,24,32;
-      ~((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-         ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_1:(A)ring->A) (f:(A)ring))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-        ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))))) =
-        (ring_0:(A)ring->A) (f:(A)ring) \/
-        (ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-         ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_1:(A)ring->A) (f:(A)ring))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-         ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_1:(A)ring->A) (f:(A)ring))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))) =
-        (ring_0:(A)ring->A) (f:(A)ring)) [34]
+      ~(ring_add f (ring_1 f)
+  (ring_mul f d
+  (ring_mul f x1
+  (ring_mul f y1
+  (ring_mul f
+   (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+   (ring_add f (ring_1 f)
+   (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+  (ring_div f
+   (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+  (ring_sub f (ring_1 f)
+  (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))))) =
+  ring_0 f \/
+  ring_add f (ring_1 f)
+  (ring_mul f d
+  (ring_mul f
+   (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+   (ring_add f (ring_1 f)
+   (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+  (ring_mul f
+   (ring_div f
+    (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+   (ring_sub f (ring_1 f)
+   (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+  (ring_mul f x3 y3)))) =
+  ring_0 f) [34]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [DE_MORGAN_THM]),16,15,14,13,12,11,10,9,8,7,6,5,4,33;
-      ~((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))) =
-        (ring_0:(A)ring->A) (f:(A)ring))
-      ==> ~((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))) =
-            (ring_0:(A)ring->A) (f:(A)ring))
-      ==> ~((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A))))) =
-            (ring_0:(A)ring->A) (f:(A)ring)) /\
-          ~((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A))))) =
-            (ring_0:(A)ring->A) (f:(A)ring))
-      ==> (ring_mul:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-           ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-          ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))))
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-           ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-           ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))) =
-          (ring_mul:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-            ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_1:(A)ring->A) (f:(A)ring))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-           (y3:A))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-           ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-          (x3:A)))
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-           ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-          ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))))))) [35]
+      ~(ring_sub f (ring_1 f)
+  (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))) =
+  ring_0 f)
+==> ~(ring_add f (ring_1 f)
+      (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))) =
+      ring_0 f)
+==> ~(ring_add f (ring_1 f)
+      (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2)))) =
+      ring_0 f) /\
+    ~(ring_sub f (ring_1 f)
+      (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2)))) =
+      ring_0 f)
+==> ring_mul f
+    (ring_add f
+     (ring_mul f x1
+     (ring_div f
+      (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+     (ring_sub f (ring_1 f)
+     (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))
+    (ring_mul f y1
+    (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+    (ring_add f (ring_1 f)
+    (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))))
+    (ring_add f (ring_1 f)
+    (ring_mul f d
+    (ring_mul f
+     (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+     (ring_add f (ring_1 f)
+     (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+    (ring_mul f
+     (ring_div f
+      (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+     (ring_sub f (ring_1 f)
+     (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+    (ring_mul f x3 y3))))) =
+    ring_mul f
+    (ring_add f
+     (ring_mul f
+      (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+      (ring_add f (ring_1 f)
+      (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+     y3)
+    (ring_mul f
+     (ring_div f
+      (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+     (ring_sub f (ring_1 f)
+     (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+    x3))
+    (ring_add f (ring_1 f)
+    (ring_mul f d
+    (ring_mul f x1
+    (ring_mul f y1
+    (ring_mul f
+     (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+     (ring_add f (ring_1 f)
+     (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+    (ring_div f
+     (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+    (ring_sub f (ring_1 f)
+    (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))))))) [35]
       proof
-        assume ~((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-                 ((ring_1:(A)ring->A) (f:(A)ring))
-                 ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-                 ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-                 ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-                 ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A)
-                 (y3:A))))) =
-                 (ring_0:(A)ring->A) (f:(A)ring)) [36];
-        assume ~((ring_add:(A)ring->A->A->A) (f:(A)ring)
-                 ((ring_1:(A)ring->A) (f:(A)ring))
-                 ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-                 ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-                 ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-                 ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A)
-                 (y3:A))))) =
-                 (ring_0:(A)ring->A) (f:(A)ring)) [37];
-        ~((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A))))) =
-          (ring_0:(A)ring->A) (f:(A)ring))
-        ==> ~((ring_add:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_1:(A)ring->A) (f:(A)ring))
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A))))) =
-              (ring_0:(A)ring->A) (f:(A)ring))
-        ==> (ring_mul:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-             ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-             ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-            ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-            ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_1:(A)ring->A) (f:(A)ring))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))))
-            ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_1:(A)ring->A) (f:(A)ring))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-             ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-             ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))) =
-            (ring_mul:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-                ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-               ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-              ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_1:(A)ring->A) (f:(A)ring))
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-             (y3:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-             ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-            (x3:A)))
-            ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_1:(A)ring->A) (f:(A)ring))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-             ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-            ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_1:(A)ring->A) (f:(A)ring))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))))))) [38]
+        assume ~(ring_sub f (ring_1 f)
+  (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))) =
+  ring_0 f) [36];
+        assume ~(ring_add f (ring_1 f)
+  (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))) =
+  ring_0 f) [37];
+        ~(ring_sub f (ring_1 f)
+  (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2)))) =
+  ring_0 f)
+==> ~(ring_add f (ring_1 f)
+      (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2)))) =
+      ring_0 f)
+==> ring_mul f
+    (ring_add f
+     (ring_mul f x1
+     (ring_div f
+      (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+     (ring_sub f (ring_1 f)
+     (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))
+    (ring_mul f y1
+    (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+    (ring_add f (ring_1 f)
+    (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))))
+    (ring_add f (ring_1 f)
+    (ring_mul f d
+    (ring_mul f
+     (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+     (ring_add f (ring_1 f)
+     (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+    (ring_mul f
+     (ring_div f
+      (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+     (ring_sub f (ring_1 f)
+     (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+    (ring_mul f x3 y3))))) =
+    ring_mul f
+    (ring_add f
+     (ring_mul f
+      (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+      (ring_add f (ring_1 f)
+      (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+     y3)
+    (ring_mul f
+     (ring_div f
+      (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+     (ring_sub f (ring_1 f)
+     (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+    x3))
+    (ring_add f (ring_1 f)
+    (ring_mul f d
+    (ring_mul f x1
+    (ring_mul f y1
+    (ring_mul f
+     (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+     (ring_add f (ring_1 f)
+     (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+    (ring_div f
+     (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+    (ring_sub f (ring_1 f)
+    (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))))))) [38]
         proof
-          assume ~((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-                   ((ring_1:(A)ring->A) (f:(A)ring))
-                   ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-                   ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-                   ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-                   ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-                   (y2:A))))) =
-                   (ring_0:(A)ring->A) (f:(A)ring)) [39];
-          assume ~((ring_add:(A)ring->A->A->A) (f:(A)ring)
-                   ((ring_1:(A)ring->A) (f:(A)ring))
-                   ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-                   ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-                   ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-                   ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-                   (y2:A))))) =
-                   (ring_0:(A)ring->A) (f:(A)ring)) [40];
-          (ring_mul:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-              ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A)))))
-             ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-             ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A))))
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_1:(A)ring->A) (f:(A)ring))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))
-           ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_1:(A)ring->A) (f:(A)ring))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))) =
-          (ring_mul:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-                ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-               ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-              (y3:A))
-             ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-             (x3:A))
-            ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_1:(A)ring->A) (f:(A)ring))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A))))))))
-           ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_1:(A)ring->A) (f:(A)ring))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-           ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))))))))
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))) [41]
+          assume ~(ring_sub f (ring_1 f)
+  (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2)))) =
+  ring_0 f) [39];
+          assume ~(ring_add f (ring_1 f)
+  (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2)))) =
+  ring_0 f) [40];
+          ring_mul f
+(ring_mul f
+ (ring_mul f
+  (ring_add f
+   (ring_mul f
+    (ring_mul f x1
+    (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3))))
+   (ring_add f (ring_1 f)
+   (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+  (ring_mul f
+   (ring_mul f y1 (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3)))
+  (ring_sub f (ring_1 f)
+  (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))
+ (ring_add f
+  (ring_mul f
+   (ring_mul f (ring_1 f)
+   (ring_add f (ring_1 f)
+   (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+  (ring_sub f (ring_1 f)
+  (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+ (ring_mul f d
+ (ring_mul f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+ (ring_mul f
+  (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+ (ring_mul f x3 y3))))))
+(ring_add f (ring_1 f)
+(ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+(ring_sub f (ring_1 f)
+(ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))) =
+ring_mul f
+(ring_mul f
+ (ring_mul f
+  (ring_add f
+   (ring_mul f
+    (ring_mul f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2)) y3)
+   (ring_sub f (ring_1 f)
+   (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+  (ring_mul f
+   (ring_mul f
+    (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+   x3)
+  (ring_add f (ring_1 f)
+  (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2)))))))
+ (ring_add f
+  (ring_mul f
+   (ring_mul f (ring_1 f)
+   (ring_add f (ring_1 f)
+   (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+  (ring_sub f (ring_1 f)
+  (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+ (ring_mul f d
+ (ring_mul f x1
+ (ring_mul f y1
+ (ring_mul f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+ (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))))))))
+(ring_sub f (ring_1 f)
+(ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+(ring_add f (ring_1 f)
+(ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))) [41]
             by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (RING_TAC),16,15,14,13,12,11,10,9,8,7,6,5,4,37,36,40,39;
         qed
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RING_PULL_DIV_TAC),16,15,14,13,12,11,10,9,8,7,6,5,4,37,36,40,39,41;
       qed
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),16,15,14,13,12,11,10,9,8,7,6,5,4,37,36,38;
-      ~((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))) =
-        (ring_0:(A)ring->A) (f:(A)ring)) /\
-      ~((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))) =
-        (ring_0:(A)ring->A) (f:(A)ring))
-      ==> ~((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A))))) =
-            (ring_0:(A)ring->A) (f:(A)ring)) /\
-          ~((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A))))) =
-            (ring_0:(A)ring->A) (f:(A)ring))
-      ==> (ring_mul:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-           ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-          ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))))
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-           ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-           ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))) =
-          (ring_mul:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-            ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_1:(A)ring->A) (f:(A)ring))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-           (y3:A))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-           ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-          (x3:A)))
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-           ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-          ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))))))) [42]
+      ~(ring_add f (ring_1 f)
+  (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))) =
+  ring_0 f) /\
+~(ring_sub f (ring_1 f)
+  (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))) =
+  ring_0 f)
+==> ~(ring_add f (ring_1 f)
+      (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2)))) =
+      ring_0 f) /\
+    ~(ring_sub f (ring_1 f)
+      (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2)))) =
+      ring_0 f)
+==> ring_mul f
+    (ring_add f
+     (ring_mul f x1
+     (ring_div f
+      (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+     (ring_sub f (ring_1 f)
+     (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))
+    (ring_mul f y1
+    (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+    (ring_add f (ring_1 f)
+    (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))))
+    (ring_add f (ring_1 f)
+    (ring_mul f d
+    (ring_mul f
+     (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+     (ring_add f (ring_1 f)
+     (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+    (ring_mul f
+     (ring_div f
+      (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+     (ring_sub f (ring_1 f)
+     (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+    (ring_mul f x3 y3))))) =
+    ring_mul f
+    (ring_add f
+     (ring_mul f
+      (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+      (ring_add f (ring_1 f)
+      (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+     y3)
+    (ring_mul f
+     (ring_div f
+      (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+     (ring_sub f (ring_1 f)
+     (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+    x3))
+    (ring_add f (ring_1 f)
+    (ring_mul f d
+    (ring_mul f x1
+    (ring_mul f y1
+    (ring_mul f
+     (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+     (ring_add f (ring_1 f)
+     (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+    (ring_div f
+     (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+    (ring_sub f (ring_1 f)
+    (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))))))) [42]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),16,15,14,13,12,11,10,9,8,7,6,5,4,35;
-      ((field:(A)ring->bool) (f:(A)ring) /\
-       (a:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-       (d:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-       (edwards_nonsingular:(A)ring#A#A->bool)
-       ((f:(A)ring),(a:A),(d:A)) /\
-       (edwards_curve:(A)ring#A#A->A#A->bool) ((f:(A)ring),(a:A),(d:A))
-       ((FST:A#A->A) ((x2:A),(y2:A)),(SND:A#A->A) ((x2:A),(y2:A))) /\
-       (edwards_curve:(A)ring#A#A->A#A->bool) ((f:(A)ring),(a:A),(d:A))
-       ((FST:A#A->A) ((x3:A),(y3:A)),(SND:A#A->A) ((x3:A),(y3:A)))
-       ==> ~((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((FST:A#A->A) ((x2:A),(y2:A)))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((SND:A#A->A) ((x2:A),(y2:A)))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((FST:A#A->A) ((x3:A),(y3:A)))
-             ((SND:A#A->A) ((x3:A),(y3:A))))))) =
-             (ring_0:(A)ring->A) (f:(A)ring)) /\
-           ~((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((FST:A#A->A) ((x2:A),(y2:A)))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((SND:A#A->A) ((x2:A),(y2:A)))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((FST:A#A->A) ((x3:A),(y3:A)))
-             ((SND:A#A->A) ((x3:A),(y3:A))))))) =
-             (ring_0:(A)ring->A) (f:(A)ring)))
-      ==> ((field:(A)ring->bool) (f:(A)ring) /\
-           (a:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-           (d:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-           (edwards_nonsingular:(A)ring#A#A->bool)
-           ((f:(A)ring),(a:A),(d:A)) /\
-           (edwards_curve:(A)ring#A#A->A#A->bool)
-           ((f:(A)ring),(a:A),(d:A))
-           ((FST:A#A->A) ((x1:A),(y1:A)),(SND:A#A->A) ((x1:A),(y1:A))) /\
-           (edwards_curve:(A)ring#A#A->A#A->bool)
-           ((f:(A)ring),(a:A),(d:A))
-           ((FST:A#A->A) ((x2:A),(y2:A)),(SND:A#A->A) ((x2:A),(y2:A)))
-           ==> ~((ring_add:(A)ring->A->A->A) (f:(A)ring)
-                 ((ring_1:(A)ring->A) (f:(A)ring))
-                 ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-                 ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-                  ((FST:A#A->A) ((x1:A),(y1:A)))
-                 ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-                  ((SND:A#A->A) ((x1:A),(y1:A)))
-                 ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-                  ((FST:A#A->A) ((x2:A),(y2:A)))
-                 ((SND:A#A->A) ((x2:A),(y2:A))))))) =
-                 (ring_0:(A)ring->A) (f:(A)ring)) /\
-               ~((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-                 ((ring_1:(A)ring->A) (f:(A)ring))
-                 ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-                 ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-                  ((FST:A#A->A) ((x1:A),(y1:A)))
-                 ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-                  ((SND:A#A->A) ((x1:A),(y1:A)))
-                 ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-                  ((FST:A#A->A) ((x2:A),(y2:A)))
-                 ((SND:A#A->A) ((x2:A),(y2:A))))))) =
-                 (ring_0:(A)ring->A) (f:(A)ring)))
-      ==> (ring_mul:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-           ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-          ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))))
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-           ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-           ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))) =
-          (ring_mul:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-            ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_1:(A)ring->A) (f:(A)ring))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-           (y3:A))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-           ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-          (x3:A)))
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-           ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-          ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))))))) [43]
+      (field f /\
+ a IN ring_carrier f /\
+ d IN ring_carrier f /\
+ edwards_nonsingular (f,a,d) /\
+ edwards_curve (f,a,d) (FST (x2,y2),SND (x2,y2)) /\
+ edwards_curve (f,a,d) (FST (x3,y3),SND (x3,y3))
+ ==> ~(ring_add f (ring_1 f)
+       (ring_mul f d
+       (ring_mul f (FST (x2,y2))
+       (ring_mul f (SND (x2,y2))
+       (ring_mul f (FST (x3,y3)) (SND (x3,y3)))))) =
+       ring_0 f) /\
+     ~(ring_sub f (ring_1 f)
+       (ring_mul f d
+       (ring_mul f (FST (x2,y2))
+       (ring_mul f (SND (x2,y2))
+       (ring_mul f (FST (x3,y3)) (SND (x3,y3)))))) =
+       ring_0 f))
+==> (field f /\
+     a IN ring_carrier f /\
+     d IN ring_carrier f /\
+     edwards_nonsingular (f,a,d) /\
+     edwards_curve (f,a,d) (FST (x1,y1),SND (x1,y1)) /\
+     edwards_curve (f,a,d) (FST (x2,y2),SND (x2,y2))
+     ==> ~(ring_add f (ring_1 f)
+           (ring_mul f d
+           (ring_mul f (FST (x1,y1))
+           (ring_mul f (SND (x1,y1))
+           (ring_mul f (FST (x2,y2)) (SND (x2,y2)))))) =
+           ring_0 f) /\
+         ~(ring_sub f (ring_1 f)
+           (ring_mul f d
+           (ring_mul f (FST (x1,y1))
+           (ring_mul f (SND (x1,y1))
+           (ring_mul f (FST (x2,y2)) (SND (x2,y2)))))) =
+           ring_0 f))
+==> ring_mul f
+    (ring_add f
+     (ring_mul f x1
+     (ring_div f
+      (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+     (ring_sub f (ring_1 f)
+     (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))
+    (ring_mul f y1
+    (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+    (ring_add f (ring_1 f)
+    (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))))
+    (ring_add f (ring_1 f)
+    (ring_mul f d
+    (ring_mul f
+     (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+     (ring_add f (ring_1 f)
+     (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+    (ring_mul f
+     (ring_div f
+      (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+     (ring_sub f (ring_1 f)
+     (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+    (ring_mul f x3 y3))))) =
+    ring_mul f
+    (ring_add f
+     (ring_mul f
+      (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+      (ring_add f (ring_1 f)
+      (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+     y3)
+    (ring_mul f
+     (ring_div f
+      (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+     (ring_sub f (ring_1 f)
+     (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+    x3))
+    (ring_add f (ring_1 f)
+    (ring_mul f d
+    (ring_mul f x1
+    (ring_mul f y1
+    (ring_mul f
+     (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+     (ring_add f (ring_1 f)
+     (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+    (ring_div f
+     (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+    (ring_sub f (ring_1 f)
+    (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))))))) [43]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [edwards_curve]),16,15,14,13,12,11,10,9,8,7,6,5,4,42;
-      ((field:(A)ring->bool) (f:(A)ring) /\
-       (a:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-       (d:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-       (edwards_nonsingular:(A)ring#A#A->bool)
-       ((f:(A)ring),(a:A),(d:A)) /\
-       (edwards_curve:(A)ring#A#A->A#A->bool) ((f:(A)ring),(a:A),(d:A))
-       ((FST:A#A->A) ((x1:A),(y1:A)),(SND:A#A->A) ((x1:A),(y1:A))) /\
-       (edwards_curve:(A)ring#A#A->A#A->bool) ((f:(A)ring),(a:A),(d:A))
-       ((FST:A#A->A) ((x2:A),(y2:A)),(SND:A#A->A) ((x2:A),(y2:A)))
-       ==> ~((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((FST:A#A->A) ((x1:A),(y1:A)))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((SND:A#A->A) ((x1:A),(y1:A)))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((FST:A#A->A) ((x2:A),(y2:A)))
-             ((SND:A#A->A) ((x2:A),(y2:A))))))) =
-             (ring_0:(A)ring->A) (f:(A)ring)) /\
-           ~((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((FST:A#A->A) ((x1:A),(y1:A)))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((SND:A#A->A) ((x1:A),(y1:A)))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((FST:A#A->A) ((x2:A),(y2:A)))
-             ((SND:A#A->A) ((x2:A),(y2:A))))))) =
-             (ring_0:(A)ring->A) (f:(A)ring)))
-      ==> (ring_mul:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-           ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-          ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))))
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-           ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-           ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))) =
-          (ring_mul:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-            ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_1:(A)ring->A) (f:(A)ring))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-           (y3:A))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-           ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-          (x3:A)))
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-           ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-          ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))))))) [44]
+      (field f /\
+ a IN ring_carrier f /\
+ d IN ring_carrier f /\
+ edwards_nonsingular (f,a,d) /\
+ edwards_curve (f,a,d) (FST (x1,y1),SND (x1,y1)) /\
+ edwards_curve (f,a,d) (FST (x2,y2),SND (x2,y2))
+ ==> ~(ring_add f (ring_1 f)
+       (ring_mul f d
+       (ring_mul f (FST (x1,y1))
+       (ring_mul f (SND (x1,y1))
+       (ring_mul f (FST (x2,y2)) (SND (x2,y2)))))) =
+       ring_0 f) /\
+     ~(ring_sub f (ring_1 f)
+       (ring_mul f d
+       (ring_mul f (FST (x1,y1))
+       (ring_mul f (SND (x1,y1))
+       (ring_mul f (FST (x2,y2)) (SND (x2,y2)))))) =
+       ring_0 f))
+==> ring_mul f
+    (ring_add f
+     (ring_mul f x1
+     (ring_div f
+      (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+     (ring_sub f (ring_1 f)
+     (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))
+    (ring_mul f y1
+    (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+    (ring_add f (ring_1 f)
+    (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))))
+    (ring_add f (ring_1 f)
+    (ring_mul f d
+    (ring_mul f
+     (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+     (ring_add f (ring_1 f)
+     (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+    (ring_mul f
+     (ring_div f
+      (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+     (ring_sub f (ring_1 f)
+     (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+    (ring_mul f x3 y3))))) =
+    ring_mul f
+    (ring_add f
+     (ring_mul f
+      (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+      (ring_add f (ring_1 f)
+      (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+     y3)
+    (ring_mul f
+     (ring_div f
+      (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+     (ring_sub f (ring_1 f)
+     (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+    x3))
+    (ring_add f (ring_1 f)
+    (ring_mul f d
+    (ring_mul f x1
+    (ring_mul f y1
+    (ring_mul f
+     (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+     (ring_add f (ring_1 f)
+     (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+    (ring_div f
+     (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+    (ring_sub f (ring_1 f)
+    (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))))))) [44]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
   (ISPECL
      [parse_term "f:A ring";
@@ -3661,112 +2698,54 @@ proof
      parse_term "d:A";
      parse_term "(x2,y2):A#A";
      parse_term "(x3,y3):A#A"] EDWARDS_NONSINGULAR_DENOMINATORS_POINTS)),16,15,14,13,12,11,10,9,8,7,6,5,4,43;
-      (ring_mul:(A)ring->A->A->A) (f:(A)ring)
-      ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-      ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-      ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))))
-      ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))) =
-      (ring_mul:(A)ring->A->A->A) (f:(A)ring)
-      ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-       (y3:A))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-      (x3:A)))
-      ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-      ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-      ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))))))) [45]
+      ring_mul f
+(ring_add f
+ (ring_mul f x1
+ (ring_div f
+  (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+ (ring_sub f (ring_1 f)
+ (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))
+(ring_mul f y1
+(ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+(ring_add f (ring_1 f)
+(ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))))
+(ring_add f (ring_1 f)
+(ring_mul f d
+(ring_mul f
+ (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+ (ring_add f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+(ring_mul f
+ (ring_div f
+  (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+ (ring_sub f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+(ring_mul f x3 y3))))) =
+ring_mul f
+(ring_add f
+ (ring_mul f
+  (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+  (ring_add f (ring_1 f)
+  (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+ y3)
+(ring_mul f
+ (ring_div f
+  (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+ (ring_sub f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+x3))
+(ring_add f (ring_1 f)
+(ring_mul f d
+(ring_mul f x1
+(ring_mul f y1
+(ring_mul f
+ (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+ (ring_add f (ring_1 f)
+ (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+(ring_div f
+ (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+(ring_sub f (ring_1 f)
+(ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))))))) [45]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
   (ISPECL
      [parse_term "f:A ring";
@@ -3774,2122 +2753,1019 @@ proof
      parse_term "d:A";
      parse_term "(x1,y1):A#A";
      parse_term "(x2,y2):A#A"] EDWARDS_NONSINGULAR_DENOMINATORS_POINTS)),16,15,14,13,12,11,10,9,8,7,6,5,4,44;
-      ~((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-         ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_1:(A)ring->A) (f:(A)ring))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-        ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))))) =
-        (ring_0:(A)ring->A) (f:(A)ring) \/
-        (ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-         ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_1:(A)ring->A) (f:(A)ring))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-         ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_1:(A)ring->A) (f:(A)ring))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))) =
-        (ring_0:(A)ring->A) (f:(A)ring)) /\
-      (ring_mul:(A)ring->A->A->A) (f:(A)ring)
-      ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-      ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-      ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))))
-      ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))) =
-      (ring_mul:(A)ring->A->A->A) (f:(A)ring)
-      ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-       (y3:A))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-      (x3:A)))
-      ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-      ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-      ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))))))) [46]
+      ~(ring_add f (ring_1 f)
+  (ring_mul f d
+  (ring_mul f x1
+  (ring_mul f y1
+  (ring_mul f
+   (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+   (ring_add f (ring_1 f)
+   (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+  (ring_div f
+   (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+  (ring_sub f (ring_1 f)
+  (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))))) =
+  ring_0 f \/
+  ring_add f (ring_1 f)
+  (ring_mul f d
+  (ring_mul f
+   (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+   (ring_add f (ring_1 f)
+   (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+  (ring_mul f
+   (ring_div f
+    (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+   (ring_sub f (ring_1 f)
+   (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+  (ring_mul f x3 y3)))) =
+  ring_0 f) /\
+ring_mul f
+(ring_add f
+ (ring_mul f x1
+ (ring_div f
+  (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+ (ring_sub f (ring_1 f)
+ (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))
+(ring_mul f y1
+(ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+(ring_add f (ring_1 f)
+(ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))))
+(ring_add f (ring_1 f)
+(ring_mul f d
+(ring_mul f
+ (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+ (ring_add f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+(ring_mul f
+ (ring_div f
+  (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+ (ring_sub f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+(ring_mul f x3 y3))))) =
+ring_mul f
+(ring_add f
+ (ring_mul f
+  (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+  (ring_add f (ring_1 f)
+  (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+ y3)
+(ring_mul f
+ (ring_div f
+  (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+ (ring_sub f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+x3))
+(ring_add f (ring_1 f)
+(ring_mul f d
+(ring_mul f x1
+(ring_mul f y1
+(ring_mul f
+ (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+ (ring_add f (ring_1 f)
+ (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+(ring_div f
+ (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+(ring_sub f (ring_1 f)
+(ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))))))) [46]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),16,15,14,13,12,11,10,9,8,7,6,5,4,34,45;
-      (ring_add:(A)ring->A->A->A) (f:(A)ring)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-      ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-      ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-      ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-      ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))) IN
-      (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-      (ring_add:(A)ring->A->A->A) (f:(A)ring)
-      ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-      ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-      ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))))) IN
-      (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-      (ring_add:(A)ring->A->A->A) (f:(A)ring)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-      (y3:A))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-      (x3:A)) IN
-      (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-      (ring_add:(A)ring->A->A->A) (f:(A)ring)
-      ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))) IN
-      (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-      ~((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-         ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_1:(A)ring->A) (f:(A)ring))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-        ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))))) =
-        (ring_0:(A)ring->A) (f:(A)ring) \/
-        (ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-         ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_1:(A)ring->A) (f:(A)ring))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-         ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_1:(A)ring->A) (f:(A)ring))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))) =
-        (ring_0:(A)ring->A) (f:(A)ring)) /\
-      (ring_mul:(A)ring->A->A->A) (f:(A)ring)
-      ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-      ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-      ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))))
-      ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))) =
-      (ring_mul:(A)ring->A->A->A) (f:(A)ring)
-      ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-       (y3:A))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-      (x3:A)))
-      ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-      ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-      ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))))))) [47]
+      ring_add f
+(ring_mul f x1
+(ring_div f
+ (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+(ring_sub f (ring_1 f)
+(ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))
+(ring_mul f y1
+(ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+(ring_add f (ring_1 f)
+(ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))) IN
+ring_carrier f /\
+ring_add f (ring_1 f)
+(ring_mul f d
+(ring_mul f x1
+(ring_mul f y1
+(ring_mul f
+ (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+ (ring_add f (ring_1 f)
+ (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+(ring_div f
+ (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+(ring_sub f (ring_1 f)
+(ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))))) IN
+ring_carrier f /\
+ring_add f
+(ring_mul f
+ (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+ (ring_add f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+y3)
+(ring_mul f
+ (ring_div f
+  (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+ (ring_sub f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+x3) IN
+ring_carrier f /\
+ring_add f (ring_1 f)
+(ring_mul f d
+(ring_mul f
+ (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+ (ring_add f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+(ring_mul f
+ (ring_div f
+  (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+ (ring_sub f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+(ring_mul f x3 y3)))) IN
+ring_carrier f /\
+~(ring_add f (ring_1 f)
+  (ring_mul f d
+  (ring_mul f x1
+  (ring_mul f y1
+  (ring_mul f
+   (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+   (ring_add f (ring_1 f)
+   (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+  (ring_div f
+   (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+  (ring_sub f (ring_1 f)
+  (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))))) =
+  ring_0 f \/
+  ring_add f (ring_1 f)
+  (ring_mul f d
+  (ring_mul f
+   (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+   (ring_add f (ring_1 f)
+   (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+  (ring_mul f
+   (ring_div f
+    (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+   (ring_sub f (ring_1 f)
+   (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+  (ring_mul f x3 y3)))) =
+  ring_0 f) /\
+ring_mul f
+(ring_add f
+ (ring_mul f x1
+ (ring_div f
+  (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+ (ring_sub f (ring_1 f)
+ (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))
+(ring_mul f y1
+(ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+(ring_add f (ring_1 f)
+(ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))))
+(ring_add f (ring_1 f)
+(ring_mul f d
+(ring_mul f
+ (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+ (ring_add f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+(ring_mul f
+ (ring_div f
+  (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+ (ring_sub f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+(ring_mul f x3 y3))))) =
+ring_mul f
+(ring_add f
+ (ring_mul f
+  (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+  (ring_add f (ring_1 f)
+  (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+ y3)
+(ring_mul f
+ (ring_div f
+  (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+ (ring_sub f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+x3))
+(ring_add f (ring_1 f)
+(ring_mul f d
+(ring_mul f x1
+(ring_mul f y1
+(ring_mul f
+ (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+ (ring_add f (ring_1 f)
+ (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+(ring_div f
+ (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+(ring_sub f (ring_1 f)
+(ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))))))) [47]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPLICATE_TAC 4 (thenl_ CONJ_TAC [RING_CARRIER_TAC; ALL_TAC])),16,15,14,13,12,11,10,9,8,7,6,5,4,46;
-      (field:(A)ring->bool) (f:(A)ring) /\
-      (ring_add:(A)ring->A->A->A) (f:(A)ring)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-      ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-      ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-      ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-      ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))) IN
-      (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-      (ring_add:(A)ring->A->A->A) (f:(A)ring)
-      ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-      ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-      ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))))) IN
-      (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-      (ring_add:(A)ring->A->A->A) (f:(A)ring)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-      (y3:A))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-      (x3:A)) IN
-      (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-      (ring_add:(A)ring->A->A->A) (f:(A)ring)
-      ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))) IN
-      (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-      ~((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-         ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_1:(A)ring->A) (f:(A)ring))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-        ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))))) =
-        (ring_0:(A)ring->A) (f:(A)ring) \/
-        (ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-         ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_1:(A)ring->A) (f:(A)ring))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-         ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_1:(A)ring->A) (f:(A)ring))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))) =
-        (ring_0:(A)ring->A) (f:(A)ring)) /\
-      (ring_mul:(A)ring->A->A->A) (f:(A)ring)
-      ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-      ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-      ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))))
-      ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))) =
-      (ring_mul:(A)ring->A->A->A) (f:(A)ring)
-      ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-       (y3:A))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-      (x3:A)))
-      ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-      ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-      ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))))))) [48]
+      field f /\
+ring_add f
+(ring_mul f x1
+(ring_div f
+ (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+(ring_sub f (ring_1 f)
+(ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))
+(ring_mul f y1
+(ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+(ring_add f (ring_1 f)
+(ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))) IN
+ring_carrier f /\
+ring_add f (ring_1 f)
+(ring_mul f d
+(ring_mul f x1
+(ring_mul f y1
+(ring_mul f
+ (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+ (ring_add f (ring_1 f)
+ (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+(ring_div f
+ (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+(ring_sub f (ring_1 f)
+(ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))))) IN
+ring_carrier f /\
+ring_add f
+(ring_mul f
+ (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+ (ring_add f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+y3)
+(ring_mul f
+ (ring_div f
+  (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+ (ring_sub f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+x3) IN
+ring_carrier f /\
+ring_add f (ring_1 f)
+(ring_mul f d
+(ring_mul f
+ (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+ (ring_add f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+(ring_mul f
+ (ring_div f
+  (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+ (ring_sub f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+(ring_mul f x3 y3)))) IN
+ring_carrier f /\
+~(ring_add f (ring_1 f)
+  (ring_mul f d
+  (ring_mul f x1
+  (ring_mul f y1
+  (ring_mul f
+   (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+   (ring_add f (ring_1 f)
+   (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+  (ring_div f
+   (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+  (ring_sub f (ring_1 f)
+  (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))))) =
+  ring_0 f \/
+  ring_add f (ring_1 f)
+  (ring_mul f d
+  (ring_mul f
+   (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+   (ring_add f (ring_1 f)
+   (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+  (ring_mul f
+   (ring_div f
+    (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+   (ring_sub f (ring_1 f)
+   (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+  (ring_mul f x3 y3)))) =
+  ring_0 f) /\
+ring_mul f
+(ring_add f
+ (ring_mul f x1
+ (ring_div f
+  (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+ (ring_sub f (ring_1 f)
+ (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))
+(ring_mul f y1
+(ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+(ring_add f (ring_1 f)
+(ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))))
+(ring_add f (ring_1 f)
+(ring_mul f d
+(ring_mul f
+ (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+ (ring_add f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+(ring_mul f
+ (ring_div f
+  (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+ (ring_sub f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+(ring_mul f x3 y3))))) =
+ring_mul f
+(ring_add f
+ (ring_mul f
+  (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+  (ring_add f (ring_1 f)
+  (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+ y3)
+(ring_mul f
+ (ring_div f
+  (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+ (ring_sub f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+x3))
+(ring_add f (ring_1 f)
+(ring_mul f d
+(ring_mul f x1
+(ring_mul f y1
+(ring_mul f
+ (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+ (ring_add f (ring_1 f)
+ (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+(ring_div f
+ (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+(ring_sub f (ring_1 f)
+(ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))))))) [48]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),16,15,14,13,12,11,10,9,8,7,6,5,4,47;
-      (ring_div:(A)ring->A->A->A) (f:(A)ring)
-      ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-      ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-      ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))))
-      ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-      ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-      ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))))))) =
-      (ring_div:(A)ring->A->A->A) (f:(A)ring)
-      ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-       (y3:A))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-      (x3:A)))
-      ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))) [49]
+      ring_div f
+(ring_add f
+ (ring_mul f x1
+ (ring_div f
+  (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+ (ring_sub f (ring_1 f)
+ (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))
+(ring_mul f y1
+(ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+(ring_add f (ring_1 f)
+(ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))))
+(ring_add f (ring_1 f)
+(ring_mul f d
+(ring_mul f x1
+(ring_mul f y1
+(ring_mul f
+ (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+ (ring_add f (ring_1 f)
+ (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+(ring_div f
+ (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+(ring_sub f (ring_1 f)
+(ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))))))) =
+ring_div f
+(ring_add f
+ (ring_mul f
+  (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+  (ring_add f (ring_1 f)
+  (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+ y3)
+(ring_mul f
+ (ring_div f
+  (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+ (ring_sub f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+x3))
+(ring_add f (ring_1 f)
+(ring_mul f d
+(ring_mul f
+ (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+ (ring_add f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+(ring_mul f
+ (ring_div f
+  (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+ (ring_sub f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+(ring_mul f x3 y3))))) [49]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let lemma =\n  prove\n    ((parse_term\n        \"field f /\\\\\\n     x1 IN ring_carrier f /\\\\ y1 IN ring_carrier f /\\\\\\n     x2 IN ring_carrier f /\\\\ y2 IN ring_carrier f /\\\\\\n     ~(y1 = ring_0 f \\\\/ y2 = ring_0 f) /\\\\\\n     ring_mul f x1 y2 = ring_mul f x2 y1\\n     ==> ring_div f x1 y1 = ring_div f x2 y2\"),\n      FIELD_TAC) in\nMATCH_MP_TAC lemma"),16,15,14,13,12,11,10,9,8,7,6,5,4,48;
-      ((field:(A)ring->bool) (f:(A)ring) /\
-       (a:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-       (d:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-       (edwards_nonsingular:(A)ring#A#A->bool)
-       ((f:(A)ring),(a:A),(d:A)) /\
-       (edwards_curve:(A)ring#A#A->A#A->bool) ((f:(A)ring),(a:A),(d:A))
-       ((x1:A),(y1:A)) /\
-       (edwards_curve:(A)ring#A#A->A#A->bool) ((f:(A)ring),(a:A),(d:A))
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))),
-        (ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-       ==> ~((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-                ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-               ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-              ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_1:(A)ring->A) (f:(A)ring))
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-             ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-             ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))))) =
-             (ring_0:(A)ring->A) (f:(A)ring)) /\
-           ~((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-                ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-               ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-              ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_1:(A)ring->A) (f:(A)ring))
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-             ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-             ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))))) =
-             (ring_0:(A)ring->A) (f:(A)ring)))
-      ==> ~((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-             ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-            ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_1:(A)ring->A) (f:(A)ring))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))))) =
-            (ring_0:(A)ring->A) (f:(A)ring)) [50]
+      (field f /\
+ a IN ring_carrier f /\
+ d IN ring_carrier f /\
+ edwards_nonsingular (f,a,d) /\
+ edwards_curve (f,a,d) (x1,y1) /\
+ edwards_curve (f,a,d)
+ (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+  (ring_add f (ring_1 f)
+  (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))),
+  ring_div f
+  (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+  (ring_sub f (ring_1 f)
+  (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+ ==> ~(ring_add f (ring_1 f)
+       (ring_mul f d
+       (ring_mul f x1
+       (ring_mul f y1
+       (ring_mul f
+        (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+        (ring_add f (ring_1 f)
+        (ring_mul f d
+        (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+       (ring_div f
+        (ring_sub f (ring_mul f y2 y3)
+        (ring_mul f a (ring_mul f x2 x3)))
+       (ring_sub f (ring_1 f)
+       (ring_mul f d
+       (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))))) =
+       ring_0 f) /\
+     ~(ring_sub f (ring_1 f)
+       (ring_mul f d
+       (ring_mul f x1
+       (ring_mul f y1
+       (ring_mul f
+        (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+        (ring_add f (ring_1 f)
+        (ring_mul f d
+        (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+       (ring_div f
+        (ring_sub f (ring_mul f y2 y3)
+        (ring_mul f a (ring_mul f x2 x3)))
+       (ring_sub f (ring_1 f)
+       (ring_mul f d
+       (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))))) =
+       ring_0 f))
+==> ~(ring_sub f (ring_1 f)
+      (ring_mul f d
+      (ring_mul f x1
+      (ring_mul f y1
+      (ring_mul f
+       (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+       (ring_add f (ring_1 f)
+       (ring_mul f d
+       (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+      (ring_div f
+       (ring_sub f (ring_mul f y2 y3)
+       (ring_mul f a (ring_mul f x2 x3)))
+      (ring_sub f (ring_1 f)
+      (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))))) =
+      ring_0 f) [50]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (thenl_ ANTS_TAC [ALL_TAC; DISCH_THEN ((o) ACCEPT_TAC CONJUNCT2)]),16,15,14,13,12,11,10,9,8,7,6,5,4,22;
-      ~((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-         ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_1:(A)ring->A) (f:(A)ring))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-        ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))))) =
-        (ring_0:(A)ring->A) (f:(A)ring)) [51]
+      ~(ring_sub f (ring_1 f)
+  (ring_mul f d
+  (ring_mul f x1
+  (ring_mul f y1
+  (ring_mul f
+   (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+   (ring_add f (ring_1 f)
+   (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+  (ring_div f
+   (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+  (ring_sub f (ring_1 f)
+  (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))))) =
+  ring_0 f) [51]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (W
   ((o)
      ((o) MP_TAC
         (PART_MATCH ((o) rand rand) EDWARDS_NONSINGULAR_DENOMINATORS)) snd)),16,15,14,13,12,11,10,9,8,7,6,5,4,50;
-      ((field:(A)ring->bool) (f:(A)ring) /\
-       (a:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-       (d:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-       (edwards_nonsingular:(A)ring#A#A->bool)
-       ((f:(A)ring),(a:A),(d:A)) /\
-       (edwards_curve:(A)ring#A#A->A#A->bool) ((f:(A)ring),(a:A),(d:A))
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))),
-        (ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A))))))) /\
-       (edwards_curve:(A)ring#A#A->A#A->bool) ((f:(A)ring),(a:A),(d:A))
-       ((x3:A),(y3:A))
-       ==> ~((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-                ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-               ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-              ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_1:(A)ring->A) (f:(A)ring))
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-                ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-               ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-               ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-              ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_1:(A)ring->A) (f:(A)ring))
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))) =
-             (ring_0:(A)ring->A) (f:(A)ring)) /\
-           ~((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-                ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-               ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-              ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_1:(A)ring->A) (f:(A)ring))
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-                ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-               ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-               ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-              ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_1:(A)ring->A) (f:(A)ring))
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))) =
-             (ring_0:(A)ring->A) (f:(A)ring)))
-      ==> ~((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-             ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-             ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))) =
-            (ring_0:(A)ring->A) (f:(A)ring)) [52]
+      (field f /\
+ a IN ring_carrier f /\
+ d IN ring_carrier f /\
+ edwards_nonsingular (f,a,d) /\
+ edwards_curve (f,a,d)
+ (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+  (ring_add f (ring_1 f)
+  (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))),
+  ring_div f
+  (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+  (ring_sub f (ring_1 f)
+  (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2)))))) /\
+ edwards_curve (f,a,d) (x3,y3)
+ ==> ~(ring_add f (ring_1 f)
+       (ring_mul f d
+       (ring_mul f
+        (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+        (ring_add f (ring_1 f)
+        (ring_mul f d
+        (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+       (ring_mul f
+        (ring_div f
+         (ring_sub f (ring_mul f y1 y2)
+         (ring_mul f a (ring_mul f x1 x2)))
+        (ring_sub f (ring_1 f)
+        (ring_mul f d
+        (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+       (ring_mul f x3 y3)))) =
+       ring_0 f) /\
+     ~(ring_sub f (ring_1 f)
+       (ring_mul f d
+       (ring_mul f
+        (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+        (ring_add f (ring_1 f)
+        (ring_mul f d
+        (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+       (ring_mul f
+        (ring_div f
+         (ring_sub f (ring_mul f y1 y2)
+         (ring_mul f a (ring_mul f x1 x2)))
+        (ring_sub f (ring_1 f)
+        (ring_mul f d
+        (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+       (ring_mul f x3 y3)))) =
+       ring_0 f))
+==> ~(ring_sub f (ring_1 f)
+      (ring_mul f d
+      (ring_mul f
+       (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+       (ring_add f (ring_1 f)
+       (ring_mul f d
+       (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+      (ring_mul f
+       (ring_div f
+        (ring_sub f (ring_mul f y1 y2)
+        (ring_mul f a (ring_mul f x1 x2)))
+       (ring_sub f (ring_1 f)
+       (ring_mul f d
+       (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+      (ring_mul f x3 y3)))) =
+      ring_0 f) [52]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (thenl_ ANTS_TAC [ALL_TAC; DISCH_THEN ((o) ACCEPT_TAC CONJUNCT2)]),16,15,14,13,12,11,10,9,8,7,6,5,4,30;
-      ~((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-         ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_1:(A)ring->A) (f:(A)ring))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-         ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_1:(A)ring->A) (f:(A)ring))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))) =
-        (ring_0:(A)ring->A) (f:(A)ring)) [53]
+      ~(ring_sub f (ring_1 f)
+  (ring_mul f d
+  (ring_mul f
+   (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+   (ring_add f (ring_1 f)
+   (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+  (ring_mul f
+   (ring_div f
+    (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+   (ring_sub f (ring_1 f)
+   (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+  (ring_mul f x3 y3)))) =
+  ring_0 f) [53]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (W
   ((o)
      ((o) MP_TAC
         (PART_MATCH ((o) rand rand) EDWARDS_NONSINGULAR_DENOMINATORS)) snd)),16,15,14,13,12,11,10,9,8,7,6,5,4,52;
-      ~((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-         ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_1:(A)ring->A) (f:(A)ring))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-        ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))))) =
-        (ring_0:(A)ring->A) (f:(A)ring)) /\
-      ~((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-         ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_1:(A)ring->A) (f:(A)ring))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-         ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_1:(A)ring->A) (f:(A)ring))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))) =
-        (ring_0:(A)ring->A) (f:(A)ring)) [54]
+      ~(ring_sub f (ring_1 f)
+  (ring_mul f d
+  (ring_mul f x1
+  (ring_mul f y1
+  (ring_mul f
+   (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+   (ring_add f (ring_1 f)
+   (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+  (ring_div f
+   (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+  (ring_sub f (ring_1 f)
+  (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))))) =
+  ring_0 f) /\
+~(ring_sub f (ring_1 f)
+  (ring_mul f d
+  (ring_mul f
+   (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+   (ring_add f (ring_1 f)
+   (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+  (ring_mul f
+   (ring_div f
+    (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+   (ring_sub f (ring_1 f)
+   (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+  (ring_mul f x3 y3)))) =
+  ring_0 f) [54]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),16,15,14,13,12,11,10,9,8,7,6,5,4,51,53;
-      ~((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-         ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_1:(A)ring->A) (f:(A)ring))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-        ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))))) =
-        (ring_0:(A)ring->A) (f:(A)ring) \/
-        (ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-         ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_1:(A)ring->A) (f:(A)ring))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-         ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_1:(A)ring->A) (f:(A)ring))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))) =
-        (ring_0:(A)ring->A) (f:(A)ring)) [55]
+      ~(ring_sub f (ring_1 f)
+  (ring_mul f d
+  (ring_mul f x1
+  (ring_mul f y1
+  (ring_mul f
+   (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+   (ring_add f (ring_1 f)
+   (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+  (ring_div f
+   (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+  (ring_sub f (ring_1 f)
+  (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))))) =
+  ring_0 f \/
+  ring_sub f (ring_1 f)
+  (ring_mul f d
+  (ring_mul f
+   (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+   (ring_add f (ring_1 f)
+   (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+  (ring_mul f
+   (ring_div f
+    (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+   (ring_sub f (ring_1 f)
+   (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+  (ring_mul f x3 y3)))) =
+  ring_0 f) [55]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [DE_MORGAN_THM]),16,15,14,13,12,11,10,9,8,7,6,5,4,54;
-      ~((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))) =
-        (ring_0:(A)ring->A) (f:(A)ring))
-      ==> ~((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))) =
-            (ring_0:(A)ring->A) (f:(A)ring))
-      ==> ~((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A))))) =
-            (ring_0:(A)ring->A) (f:(A)ring)) /\
-          ~((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A))))) =
-            (ring_0:(A)ring->A) (f:(A)ring))
-      ==> (ring_mul:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-           ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-          ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))))
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-           ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-           ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))) =
-          (ring_mul:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_1:(A)ring->A) (f:(A)ring))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-           (y3:A))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-           ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-          (x3:A))))
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-           ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-          ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))))))) [56]
+      ~(ring_sub f (ring_1 f)
+  (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))) =
+  ring_0 f)
+==> ~(ring_add f (ring_1 f)
+      (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))) =
+      ring_0 f)
+==> ~(ring_add f (ring_1 f)
+      (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2)))) =
+      ring_0 f) /\
+    ~(ring_sub f (ring_1 f)
+      (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2)))) =
+      ring_0 f)
+==> ring_mul f
+    (ring_sub f
+     (ring_mul f y1
+     (ring_div f
+      (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+     (ring_sub f (ring_1 f)
+     (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))
+    (ring_mul f a
+    (ring_mul f x1
+    (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+    (ring_add f (ring_1 f)
+    (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))))
+    (ring_sub f (ring_1 f)
+    (ring_mul f d
+    (ring_mul f
+     (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+     (ring_add f (ring_1 f)
+     (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+    (ring_mul f
+     (ring_div f
+      (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+     (ring_sub f (ring_1 f)
+     (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+    (ring_mul f x3 y3))))) =
+    ring_mul f
+    (ring_sub f
+     (ring_mul f
+      (ring_div f
+       (ring_sub f (ring_mul f y1 y2)
+       (ring_mul f a (ring_mul f x1 x2)))
+      (ring_sub f (ring_1 f)
+      (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+     y3)
+    (ring_mul f a
+    (ring_mul f
+     (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+     (ring_add f (ring_1 f)
+     (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+    x3)))
+    (ring_sub f (ring_1 f)
+    (ring_mul f d
+    (ring_mul f x1
+    (ring_mul f y1
+    (ring_mul f
+     (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+     (ring_add f (ring_1 f)
+     (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+    (ring_div f
+     (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+    (ring_sub f (ring_1 f)
+    (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))))))) [56]
       proof
-        assume ~((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-                 ((ring_1:(A)ring->A) (f:(A)ring))
-                 ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-                 ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-                 ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-                 ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A)
-                 (y3:A))))) =
-                 (ring_0:(A)ring->A) (f:(A)ring)) [57];
-        assume ~((ring_add:(A)ring->A->A->A) (f:(A)ring)
-                 ((ring_1:(A)ring->A) (f:(A)ring))
-                 ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-                 ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-                 ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-                 ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A)
-                 (y3:A))))) =
-                 (ring_0:(A)ring->A) (f:(A)ring)) [58];
-        ~((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A))))) =
-          (ring_0:(A)ring->A) (f:(A)ring))
-        ==> ~((ring_add:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_1:(A)ring->A) (f:(A)ring))
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A))))) =
-              (ring_0:(A)ring->A) (f:(A)ring))
-        ==> (ring_mul:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-             ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-             ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-            ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-            ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_1:(A)ring->A) (f:(A)ring))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))))
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_1:(A)ring->A) (f:(A)ring))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-             ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-             ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))) =
-            (ring_mul:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-                ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-               ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-               ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-              ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_1:(A)ring->A) (f:(A)ring))
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-             (y3:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-             ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-            (x3:A))))
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_1:(A)ring->A) (f:(A)ring))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-             ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-            ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_1:(A)ring->A) (f:(A)ring))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))))))) [59]
+        assume ~(ring_sub f (ring_1 f)
+  (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))) =
+  ring_0 f) [57];
+        assume ~(ring_add f (ring_1 f)
+  (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))) =
+  ring_0 f) [58];
+        ~(ring_sub f (ring_1 f)
+  (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2)))) =
+  ring_0 f)
+==> ~(ring_add f (ring_1 f)
+      (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2)))) =
+      ring_0 f)
+==> ring_mul f
+    (ring_sub f
+     (ring_mul f y1
+     (ring_div f
+      (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+     (ring_sub f (ring_1 f)
+     (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))
+    (ring_mul f a
+    (ring_mul f x1
+    (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+    (ring_add f (ring_1 f)
+    (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))))
+    (ring_sub f (ring_1 f)
+    (ring_mul f d
+    (ring_mul f
+     (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+     (ring_add f (ring_1 f)
+     (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+    (ring_mul f
+     (ring_div f
+      (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+     (ring_sub f (ring_1 f)
+     (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+    (ring_mul f x3 y3))))) =
+    ring_mul f
+    (ring_sub f
+     (ring_mul f
+      (ring_div f
+       (ring_sub f (ring_mul f y1 y2)
+       (ring_mul f a (ring_mul f x1 x2)))
+      (ring_sub f (ring_1 f)
+      (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+     y3)
+    (ring_mul f a
+    (ring_mul f
+     (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+     (ring_add f (ring_1 f)
+     (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+    x3)))
+    (ring_sub f (ring_1 f)
+    (ring_mul f d
+    (ring_mul f x1
+    (ring_mul f y1
+    (ring_mul f
+     (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+     (ring_add f (ring_1 f)
+     (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+    (ring_div f
+     (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+    (ring_sub f (ring_1 f)
+    (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))))))) [59]
         proof
-          assume ~((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-                   ((ring_1:(A)ring->A) (f:(A)ring))
-                   ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-                   ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-                   ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-                   ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-                   (y2:A))))) =
-                   (ring_0:(A)ring->A) (f:(A)ring)) [60];
-          assume ~((ring_add:(A)ring->A->A->A) (f:(A)ring)
-                   ((ring_1:(A)ring->A) (f:(A)ring))
-                   ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-                   ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-                   ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-                   ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-                   (y2:A))))) =
-                   (ring_0:(A)ring->A) (f:(A)ring)) [61];
-          (ring_mul:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-               ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-                ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-               ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-               ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A)))))
-              ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_1:(A)ring->A) (f:(A)ring))
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-              ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))))
-             ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_1:(A)ring->A) (f:(A)ring))
-              ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_1:(A)ring->A) (f:(A)ring))
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-             ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-           ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))) =
-          (ring_mul:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-                ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-                 ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-                 (y2:A))
-                ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-                ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-               (y3:A))
-              ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_1:(A)ring->A) (f:(A)ring))
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-                ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-               ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-              (x3:A)))
-             ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A))))))))
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_1:(A)ring->A) (f:(A)ring))
-              ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-               ((ring_1:(A)ring->A) (f:(A)ring))
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-             ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))))))))
-           ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))) [62]
+          assume ~(ring_sub f (ring_1 f)
+  (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2)))) =
+  ring_0 f) [60];
+          assume ~(ring_add f (ring_1 f)
+  (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2)))) =
+  ring_0 f) [61];
+          ring_mul f
+(ring_mul f
+ (ring_mul f
+  (ring_mul f
+   (ring_sub f
+    (ring_mul f
+     (ring_mul f y1
+     (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3))))
+    (ring_add f (ring_1 f)
+    (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+   (ring_mul f
+    (ring_mul f a
+    (ring_mul f x1 (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))))
+   (ring_sub f (ring_1 f)
+   (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))
+  (ring_sub f
+   (ring_mul f
+    (ring_mul f (ring_1 f)
+    (ring_add f (ring_1 f)
+    (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+   (ring_sub f (ring_1 f)
+   (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+  (ring_mul f d
+  (ring_mul f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+  (ring_mul f
+   (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+  (ring_mul f x3 y3))))))
+ (ring_add f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+(ring_add f (ring_1 f)
+(ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+(ring_sub f (ring_1 f)
+(ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))) =
+ring_mul f
+(ring_mul f
+ (ring_mul f
+  (ring_mul f
+   (ring_sub f
+    (ring_mul f
+     (ring_mul f
+      (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+     y3)
+    (ring_add f (ring_1 f)
+    (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+   (ring_mul f
+    (ring_mul f a
+    (ring_mul f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2)) x3))
+   (ring_sub f (ring_1 f)
+   (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2)))))))
+  (ring_sub f
+   (ring_mul f
+    (ring_mul f (ring_1 f)
+    (ring_add f (ring_1 f)
+    (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+   (ring_sub f (ring_1 f)
+   (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+  (ring_mul f d
+  (ring_mul f x1
+  (ring_mul f y1
+  (ring_mul f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+  (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))))))))
+ (ring_sub f (ring_1 f)
+ (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+(ring_add f (ring_1 f)
+(ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+(ring_add f (ring_1 f)
+(ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))) [62]
             by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (RING_TAC),16,15,14,13,12,11,10,9,8,7,6,5,4,58,57,61,60;
         qed
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RING_PULL_DIV_TAC),16,15,14,13,12,11,10,9,8,7,6,5,4,58,57,61,60,62;
       qed
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),16,15,14,13,12,11,10,9,8,7,6,5,4,58,57,59;
-      ~((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))) =
-        (ring_0:(A)ring->A) (f:(A)ring)) /\
-      ~((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))) =
-        (ring_0:(A)ring->A) (f:(A)ring))
-      ==> ~((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A))))) =
-            (ring_0:(A)ring->A) (f:(A)ring)) /\
-          ~((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A))))) =
-            (ring_0:(A)ring->A) (f:(A)ring))
-      ==> (ring_mul:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-           ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-          ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))))
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-           ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-           ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))) =
-          (ring_mul:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_1:(A)ring->A) (f:(A)ring))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-           (y3:A))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-           ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-          (x3:A))))
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-           ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-          ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))))))) [63]
+      ~(ring_add f (ring_1 f)
+  (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))) =
+  ring_0 f) /\
+~(ring_sub f (ring_1 f)
+  (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))) =
+  ring_0 f)
+==> ~(ring_add f (ring_1 f)
+      (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2)))) =
+      ring_0 f) /\
+    ~(ring_sub f (ring_1 f)
+      (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2)))) =
+      ring_0 f)
+==> ring_mul f
+    (ring_sub f
+     (ring_mul f y1
+     (ring_div f
+      (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+     (ring_sub f (ring_1 f)
+     (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))
+    (ring_mul f a
+    (ring_mul f x1
+    (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+    (ring_add f (ring_1 f)
+    (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))))
+    (ring_sub f (ring_1 f)
+    (ring_mul f d
+    (ring_mul f
+     (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+     (ring_add f (ring_1 f)
+     (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+    (ring_mul f
+     (ring_div f
+      (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+     (ring_sub f (ring_1 f)
+     (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+    (ring_mul f x3 y3))))) =
+    ring_mul f
+    (ring_sub f
+     (ring_mul f
+      (ring_div f
+       (ring_sub f (ring_mul f y1 y2)
+       (ring_mul f a (ring_mul f x1 x2)))
+      (ring_sub f (ring_1 f)
+      (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+     y3)
+    (ring_mul f a
+    (ring_mul f
+     (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+     (ring_add f (ring_1 f)
+     (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+    x3)))
+    (ring_sub f (ring_1 f)
+    (ring_mul f d
+    (ring_mul f x1
+    (ring_mul f y1
+    (ring_mul f
+     (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+     (ring_add f (ring_1 f)
+     (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+    (ring_div f
+     (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+    (ring_sub f (ring_1 f)
+    (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))))))) [63]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),16,15,14,13,12,11,10,9,8,7,6,5,4,56;
-      ((field:(A)ring->bool) (f:(A)ring) /\
-       (a:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-       (d:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-       (edwards_nonsingular:(A)ring#A#A->bool)
-       ((f:(A)ring),(a:A),(d:A)) /\
-       (edwards_curve:(A)ring#A#A->A#A->bool) ((f:(A)ring),(a:A),(d:A))
-       ((FST:A#A->A) ((x2:A),(y2:A)),(SND:A#A->A) ((x2:A),(y2:A))) /\
-       (edwards_curve:(A)ring#A#A->A#A->bool) ((f:(A)ring),(a:A),(d:A))
-       ((FST:A#A->A) ((x3:A),(y3:A)),(SND:A#A->A) ((x3:A),(y3:A)))
-       ==> ~((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((FST:A#A->A) ((x2:A),(y2:A)))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((SND:A#A->A) ((x2:A),(y2:A)))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((FST:A#A->A) ((x3:A),(y3:A)))
-             ((SND:A#A->A) ((x3:A),(y3:A))))))) =
-             (ring_0:(A)ring->A) (f:(A)ring)) /\
-           ~((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((FST:A#A->A) ((x2:A),(y2:A)))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((SND:A#A->A) ((x2:A),(y2:A)))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((FST:A#A->A) ((x3:A),(y3:A)))
-             ((SND:A#A->A) ((x3:A),(y3:A))))))) =
-             (ring_0:(A)ring->A) (f:(A)ring)))
-      ==> ((field:(A)ring->bool) (f:(A)ring) /\
-           (a:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-           (d:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-           (edwards_nonsingular:(A)ring#A#A->bool)
-           ((f:(A)ring),(a:A),(d:A)) /\
-           (edwards_curve:(A)ring#A#A->A#A->bool)
-           ((f:(A)ring),(a:A),(d:A))
-           ((FST:A#A->A) ((x1:A),(y1:A)),(SND:A#A->A) ((x1:A),(y1:A))) /\
-           (edwards_curve:(A)ring#A#A->A#A->bool)
-           ((f:(A)ring),(a:A),(d:A))
-           ((FST:A#A->A) ((x2:A),(y2:A)),(SND:A#A->A) ((x2:A),(y2:A)))
-           ==> ~((ring_add:(A)ring->A->A->A) (f:(A)ring)
-                 ((ring_1:(A)ring->A) (f:(A)ring))
-                 ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-                 ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-                  ((FST:A#A->A) ((x1:A),(y1:A)))
-                 ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-                  ((SND:A#A->A) ((x1:A),(y1:A)))
-                 ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-                  ((FST:A#A->A) ((x2:A),(y2:A)))
-                 ((SND:A#A->A) ((x2:A),(y2:A))))))) =
-                 (ring_0:(A)ring->A) (f:(A)ring)) /\
-               ~((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-                 ((ring_1:(A)ring->A) (f:(A)ring))
-                 ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-                 ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-                  ((FST:A#A->A) ((x1:A),(y1:A)))
-                 ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-                  ((SND:A#A->A) ((x1:A),(y1:A)))
-                 ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-                  ((FST:A#A->A) ((x2:A),(y2:A)))
-                 ((SND:A#A->A) ((x2:A),(y2:A))))))) =
-                 (ring_0:(A)ring->A) (f:(A)ring)))
-      ==> (ring_mul:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-           ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-          ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))))
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-           ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-           ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))) =
-          (ring_mul:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_1:(A)ring->A) (f:(A)ring))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-           (y3:A))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-           ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-          (x3:A))))
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-           ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-          ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))))))) [64]
+      (field f /\
+ a IN ring_carrier f /\
+ d IN ring_carrier f /\
+ edwards_nonsingular (f,a,d) /\
+ edwards_curve (f,a,d) (FST (x2,y2),SND (x2,y2)) /\
+ edwards_curve (f,a,d) (FST (x3,y3),SND (x3,y3))
+ ==> ~(ring_add f (ring_1 f)
+       (ring_mul f d
+       (ring_mul f (FST (x2,y2))
+       (ring_mul f (SND (x2,y2))
+       (ring_mul f (FST (x3,y3)) (SND (x3,y3)))))) =
+       ring_0 f) /\
+     ~(ring_sub f (ring_1 f)
+       (ring_mul f d
+       (ring_mul f (FST (x2,y2))
+       (ring_mul f (SND (x2,y2))
+       (ring_mul f (FST (x3,y3)) (SND (x3,y3)))))) =
+       ring_0 f))
+==> (field f /\
+     a IN ring_carrier f /\
+     d IN ring_carrier f /\
+     edwards_nonsingular (f,a,d) /\
+     edwards_curve (f,a,d) (FST (x1,y1),SND (x1,y1)) /\
+     edwards_curve (f,a,d) (FST (x2,y2),SND (x2,y2))
+     ==> ~(ring_add f (ring_1 f)
+           (ring_mul f d
+           (ring_mul f (FST (x1,y1))
+           (ring_mul f (SND (x1,y1))
+           (ring_mul f (FST (x2,y2)) (SND (x2,y2)))))) =
+           ring_0 f) /\
+         ~(ring_sub f (ring_1 f)
+           (ring_mul f d
+           (ring_mul f (FST (x1,y1))
+           (ring_mul f (SND (x1,y1))
+           (ring_mul f (FST (x2,y2)) (SND (x2,y2)))))) =
+           ring_0 f))
+==> ring_mul f
+    (ring_sub f
+     (ring_mul f y1
+     (ring_div f
+      (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+     (ring_sub f (ring_1 f)
+     (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))
+    (ring_mul f a
+    (ring_mul f x1
+    (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+    (ring_add f (ring_1 f)
+    (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))))
+    (ring_sub f (ring_1 f)
+    (ring_mul f d
+    (ring_mul f
+     (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+     (ring_add f (ring_1 f)
+     (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+    (ring_mul f
+     (ring_div f
+      (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+     (ring_sub f (ring_1 f)
+     (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+    (ring_mul f x3 y3))))) =
+    ring_mul f
+    (ring_sub f
+     (ring_mul f
+      (ring_div f
+       (ring_sub f (ring_mul f y1 y2)
+       (ring_mul f a (ring_mul f x1 x2)))
+      (ring_sub f (ring_1 f)
+      (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+     y3)
+    (ring_mul f a
+    (ring_mul f
+     (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+     (ring_add f (ring_1 f)
+     (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+    x3)))
+    (ring_sub f (ring_1 f)
+    (ring_mul f d
+    (ring_mul f x1
+    (ring_mul f y1
+    (ring_mul f
+     (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+     (ring_add f (ring_1 f)
+     (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+    (ring_div f
+     (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+    (ring_sub f (ring_1 f)
+    (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))))))) [64]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [edwards_curve]),16,15,14,13,12,11,10,9,8,7,6,5,4,63;
-      ((field:(A)ring->bool) (f:(A)ring) /\
-       (a:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-       (d:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-       (edwards_nonsingular:(A)ring#A#A->bool)
-       ((f:(A)ring),(a:A),(d:A)) /\
-       (edwards_curve:(A)ring#A#A->A#A->bool) ((f:(A)ring),(a:A),(d:A))
-       ((FST:A#A->A) ((x1:A),(y1:A)),(SND:A#A->A) ((x1:A),(y1:A))) /\
-       (edwards_curve:(A)ring#A#A->A#A->bool) ((f:(A)ring),(a:A),(d:A))
-       ((FST:A#A->A) ((x2:A),(y2:A)),(SND:A#A->A) ((x2:A),(y2:A)))
-       ==> ~((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((FST:A#A->A) ((x1:A),(y1:A)))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((SND:A#A->A) ((x1:A),(y1:A)))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((FST:A#A->A) ((x2:A),(y2:A)))
-             ((SND:A#A->A) ((x2:A),(y2:A))))))) =
-             (ring_0:(A)ring->A) (f:(A)ring)) /\
-           ~((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_1:(A)ring->A) (f:(A)ring))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((FST:A#A->A) ((x1:A),(y1:A)))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((SND:A#A->A) ((x1:A),(y1:A)))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-              ((FST:A#A->A) ((x2:A),(y2:A)))
-             ((SND:A#A->A) ((x2:A),(y2:A))))))) =
-             (ring_0:(A)ring->A) (f:(A)ring)))
-      ==> (ring_mul:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-           ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-          ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))))
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-           ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-           ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))) =
-          (ring_mul:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_1:(A)ring->A) (f:(A)ring))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-           (y3:A))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-           ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-          (x3:A))))
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-           ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-          ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))))))) [65]
+      (field f /\
+ a IN ring_carrier f /\
+ d IN ring_carrier f /\
+ edwards_nonsingular (f,a,d) /\
+ edwards_curve (f,a,d) (FST (x1,y1),SND (x1,y1)) /\
+ edwards_curve (f,a,d) (FST (x2,y2),SND (x2,y2))
+ ==> ~(ring_add f (ring_1 f)
+       (ring_mul f d
+       (ring_mul f (FST (x1,y1))
+       (ring_mul f (SND (x1,y1))
+       (ring_mul f (FST (x2,y2)) (SND (x2,y2)))))) =
+       ring_0 f) /\
+     ~(ring_sub f (ring_1 f)
+       (ring_mul f d
+       (ring_mul f (FST (x1,y1))
+       (ring_mul f (SND (x1,y1))
+       (ring_mul f (FST (x2,y2)) (SND (x2,y2)))))) =
+       ring_0 f))
+==> ring_mul f
+    (ring_sub f
+     (ring_mul f y1
+     (ring_div f
+      (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+     (ring_sub f (ring_1 f)
+     (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))
+    (ring_mul f a
+    (ring_mul f x1
+    (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+    (ring_add f (ring_1 f)
+    (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))))
+    (ring_sub f (ring_1 f)
+    (ring_mul f d
+    (ring_mul f
+     (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+     (ring_add f (ring_1 f)
+     (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+    (ring_mul f
+     (ring_div f
+      (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+     (ring_sub f (ring_1 f)
+     (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+    (ring_mul f x3 y3))))) =
+    ring_mul f
+    (ring_sub f
+     (ring_mul f
+      (ring_div f
+       (ring_sub f (ring_mul f y1 y2)
+       (ring_mul f a (ring_mul f x1 x2)))
+      (ring_sub f (ring_1 f)
+      (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+     y3)
+    (ring_mul f a
+    (ring_mul f
+     (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+     (ring_add f (ring_1 f)
+     (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+    x3)))
+    (ring_sub f (ring_1 f)
+    (ring_mul f d
+    (ring_mul f x1
+    (ring_mul f y1
+    (ring_mul f
+     (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+     (ring_add f (ring_1 f)
+     (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+    (ring_div f
+     (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+    (ring_sub f (ring_1 f)
+    (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))))))) [65]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
   (ISPECL
      [parse_term "f:A ring";
@@ -5897,114 +3773,56 @@ proof
      parse_term "d:A";
      parse_term "(x2,y2):A#A";
      parse_term "(x3,y3):A#A"] EDWARDS_NONSINGULAR_DENOMINATORS_POINTS)),16,15,14,13,12,11,10,9,8,7,6,5,4,64;
-      (ring_mul:(A)ring->A->A->A) (f:(A)ring)
-      ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-      ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-      ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))))
-      ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))) =
-      (ring_mul:(A)ring->A->A->A) (f:(A)ring)
-      ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-       (y3:A))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-      (x3:A))))
-      ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-      ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-      ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))))))) [66]
+      ring_mul f
+(ring_sub f
+ (ring_mul f y1
+ (ring_div f
+  (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+ (ring_sub f (ring_1 f)
+ (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))
+(ring_mul f a
+(ring_mul f x1
+(ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+(ring_add f (ring_1 f)
+(ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))))
+(ring_sub f (ring_1 f)
+(ring_mul f d
+(ring_mul f
+ (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+ (ring_add f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+(ring_mul f
+ (ring_div f
+  (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+ (ring_sub f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+(ring_mul f x3 y3))))) =
+ring_mul f
+(ring_sub f
+ (ring_mul f
+  (ring_div f
+   (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+  (ring_sub f (ring_1 f)
+  (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+ y3)
+(ring_mul f a
+(ring_mul f
+ (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+ (ring_add f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+x3)))
+(ring_sub f (ring_1 f)
+(ring_mul f d
+(ring_mul f x1
+(ring_mul f y1
+(ring_mul f
+ (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+ (ring_add f (ring_1 f)
+ (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+(ring_div f
+ (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+(ring_sub f (ring_1 f)
+(ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))))))) [66]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
   (ISPECL
      [parse_term "f:A ring";
@@ -6012,1089 +3830,548 @@ proof
      parse_term "d:A";
      parse_term "(x1,y1):A#A";
      parse_term "(x2,y2):A#A"] EDWARDS_NONSINGULAR_DENOMINATORS_POINTS)),16,15,14,13,12,11,10,9,8,7,6,5,4,65;
-      ~((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-         ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_1:(A)ring->A) (f:(A)ring))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-        ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))))) =
-        (ring_0:(A)ring->A) (f:(A)ring) \/
-        (ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-         ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_1:(A)ring->A) (f:(A)ring))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-         ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_1:(A)ring->A) (f:(A)ring))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))) =
-        (ring_0:(A)ring->A) (f:(A)ring)) /\
-      (ring_mul:(A)ring->A->A->A) (f:(A)ring)
-      ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-      ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-      ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))))
-      ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))) =
-      (ring_mul:(A)ring->A->A->A) (f:(A)ring)
-      ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-       (y3:A))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-      (x3:A))))
-      ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-      ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-      ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))))))) [67]
+      ~(ring_sub f (ring_1 f)
+  (ring_mul f d
+  (ring_mul f x1
+  (ring_mul f y1
+  (ring_mul f
+   (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+   (ring_add f (ring_1 f)
+   (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+  (ring_div f
+   (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+  (ring_sub f (ring_1 f)
+  (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))))) =
+  ring_0 f \/
+  ring_sub f (ring_1 f)
+  (ring_mul f d
+  (ring_mul f
+   (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+   (ring_add f (ring_1 f)
+   (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+  (ring_mul f
+   (ring_div f
+    (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+   (ring_sub f (ring_1 f)
+   (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+  (ring_mul f x3 y3)))) =
+  ring_0 f) /\
+ring_mul f
+(ring_sub f
+ (ring_mul f y1
+ (ring_div f
+  (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+ (ring_sub f (ring_1 f)
+ (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))
+(ring_mul f a
+(ring_mul f x1
+(ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+(ring_add f (ring_1 f)
+(ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))))
+(ring_sub f (ring_1 f)
+(ring_mul f d
+(ring_mul f
+ (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+ (ring_add f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+(ring_mul f
+ (ring_div f
+  (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+ (ring_sub f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+(ring_mul f x3 y3))))) =
+ring_mul f
+(ring_sub f
+ (ring_mul f
+  (ring_div f
+   (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+  (ring_sub f (ring_1 f)
+  (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+ y3)
+(ring_mul f a
+(ring_mul f
+ (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+ (ring_add f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+x3)))
+(ring_sub f (ring_1 f)
+(ring_mul f d
+(ring_mul f x1
+(ring_mul f y1
+(ring_mul f
+ (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+ (ring_add f (ring_1 f)
+ (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+(ring_div f
+ (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+(ring_sub f (ring_1 f)
+(ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))))))) [67]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),16,15,14,13,12,11,10,9,8,7,6,5,4,55,66;
-      (ring_sub:(A)ring->A->A->A) (f:(A)ring)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-      ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-      ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-      ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-      ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))) IN
-      (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-      (ring_sub:(A)ring->A->A->A) (f:(A)ring)
-      ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-      ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-      ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))))) IN
-      (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-      (ring_sub:(A)ring->A->A->A) (f:(A)ring)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-      (y3:A))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-      (x3:A))) IN
-      (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-      (ring_sub:(A)ring->A->A->A) (f:(A)ring)
-      ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))) IN
-      (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-      ~((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-         ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_1:(A)ring->A) (f:(A)ring))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-        ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))))) =
-        (ring_0:(A)ring->A) (f:(A)ring) \/
-        (ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-         ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_1:(A)ring->A) (f:(A)ring))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-         ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_1:(A)ring->A) (f:(A)ring))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))) =
-        (ring_0:(A)ring->A) (f:(A)ring)) /\
-      (ring_mul:(A)ring->A->A->A) (f:(A)ring)
-      ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-      ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-      ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))))
-      ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))) =
-      (ring_mul:(A)ring->A->A->A) (f:(A)ring)
-      ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-       (y3:A))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-      (x3:A))))
-      ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-      ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-      ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))))))) [68]
+      ring_sub f
+(ring_mul f y1
+(ring_div f
+ (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+(ring_sub f (ring_1 f)
+(ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))
+(ring_mul f a
+(ring_mul f x1
+(ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+(ring_add f (ring_1 f)
+(ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))) IN
+ring_carrier f /\
+ring_sub f (ring_1 f)
+(ring_mul f d
+(ring_mul f x1
+(ring_mul f y1
+(ring_mul f
+ (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+ (ring_add f (ring_1 f)
+ (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+(ring_div f
+ (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+(ring_sub f (ring_1 f)
+(ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))))) IN
+ring_carrier f /\
+ring_sub f
+(ring_mul f
+ (ring_div f
+  (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+ (ring_sub f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+y3)
+(ring_mul f a
+(ring_mul f
+ (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+ (ring_add f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+x3)) IN
+ring_carrier f /\
+ring_sub f (ring_1 f)
+(ring_mul f d
+(ring_mul f
+ (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+ (ring_add f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+(ring_mul f
+ (ring_div f
+  (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+ (ring_sub f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+(ring_mul f x3 y3)))) IN
+ring_carrier f /\
+~(ring_sub f (ring_1 f)
+  (ring_mul f d
+  (ring_mul f x1
+  (ring_mul f y1
+  (ring_mul f
+   (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+   (ring_add f (ring_1 f)
+   (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+  (ring_div f
+   (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+  (ring_sub f (ring_1 f)
+  (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))))) =
+  ring_0 f \/
+  ring_sub f (ring_1 f)
+  (ring_mul f d
+  (ring_mul f
+   (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+   (ring_add f (ring_1 f)
+   (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+  (ring_mul f
+   (ring_div f
+    (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+   (ring_sub f (ring_1 f)
+   (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+  (ring_mul f x3 y3)))) =
+  ring_0 f) /\
+ring_mul f
+(ring_sub f
+ (ring_mul f y1
+ (ring_div f
+  (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+ (ring_sub f (ring_1 f)
+ (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))
+(ring_mul f a
+(ring_mul f x1
+(ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+(ring_add f (ring_1 f)
+(ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))))
+(ring_sub f (ring_1 f)
+(ring_mul f d
+(ring_mul f
+ (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+ (ring_add f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+(ring_mul f
+ (ring_div f
+  (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+ (ring_sub f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+(ring_mul f x3 y3))))) =
+ring_mul f
+(ring_sub f
+ (ring_mul f
+  (ring_div f
+   (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+  (ring_sub f (ring_1 f)
+  (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+ y3)
+(ring_mul f a
+(ring_mul f
+ (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+ (ring_add f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+x3)))
+(ring_sub f (ring_1 f)
+(ring_mul f d
+(ring_mul f x1
+(ring_mul f y1
+(ring_mul f
+ (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+ (ring_add f (ring_1 f)
+ (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+(ring_div f
+ (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+(ring_sub f (ring_1 f)
+(ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))))))) [68]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPLICATE_TAC 4 (thenl_ CONJ_TAC [RING_CARRIER_TAC; ALL_TAC])),16,15,14,13,12,11,10,9,8,7,6,5,4,67;
-      (field:(A)ring->bool) (f:(A)ring) /\
-      (ring_sub:(A)ring->A->A->A) (f:(A)ring)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-      ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-      ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-      ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-      ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))) IN
-      (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-      (ring_sub:(A)ring->A->A->A) (f:(A)ring)
-      ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-      ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-      ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))))) IN
-      (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-      (ring_sub:(A)ring->A->A->A) (f:(A)ring)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-      (y3:A))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-      (x3:A))) IN
-      (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-      (ring_sub:(A)ring->A->A->A) (f:(A)ring)
-      ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))) IN
-      (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-      ~((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-         ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_1:(A)ring->A) (f:(A)ring))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-        ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))))) =
-        (ring_0:(A)ring->A) (f:(A)ring) \/
-        (ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-         ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_1:(A)ring->A) (f:(A)ring))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-         ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_1:(A)ring->A) (f:(A)ring))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))) =
-        (ring_0:(A)ring->A) (f:(A)ring)) /\
-      (ring_mul:(A)ring->A->A->A) (f:(A)ring)
-      ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-      ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-      ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))))
-      ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))) =
-      (ring_mul:(A)ring->A->A->A) (f:(A)ring)
-      ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-       (y3:A))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-      (x3:A))))
-      ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-      ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-      ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))))))) [69]
+      field f /\
+ring_sub f
+(ring_mul f y1
+(ring_div f
+ (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+(ring_sub f (ring_1 f)
+(ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))
+(ring_mul f a
+(ring_mul f x1
+(ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+(ring_add f (ring_1 f)
+(ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))) IN
+ring_carrier f /\
+ring_sub f (ring_1 f)
+(ring_mul f d
+(ring_mul f x1
+(ring_mul f y1
+(ring_mul f
+ (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+ (ring_add f (ring_1 f)
+ (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+(ring_div f
+ (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+(ring_sub f (ring_1 f)
+(ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))))) IN
+ring_carrier f /\
+ring_sub f
+(ring_mul f
+ (ring_div f
+  (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+ (ring_sub f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+y3)
+(ring_mul f a
+(ring_mul f
+ (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+ (ring_add f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+x3)) IN
+ring_carrier f /\
+ring_sub f (ring_1 f)
+(ring_mul f d
+(ring_mul f
+ (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+ (ring_add f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+(ring_mul f
+ (ring_div f
+  (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+ (ring_sub f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+(ring_mul f x3 y3)))) IN
+ring_carrier f /\
+~(ring_sub f (ring_1 f)
+  (ring_mul f d
+  (ring_mul f x1
+  (ring_mul f y1
+  (ring_mul f
+   (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+   (ring_add f (ring_1 f)
+   (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+  (ring_div f
+   (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+  (ring_sub f (ring_1 f)
+  (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))))) =
+  ring_0 f \/
+  ring_sub f (ring_1 f)
+  (ring_mul f d
+  (ring_mul f
+   (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+   (ring_add f (ring_1 f)
+   (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+  (ring_mul f
+   (ring_div f
+    (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+   (ring_sub f (ring_1 f)
+   (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+  (ring_mul f x3 y3)))) =
+  ring_0 f) /\
+ring_mul f
+(ring_sub f
+ (ring_mul f y1
+ (ring_div f
+  (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+ (ring_sub f (ring_1 f)
+ (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))
+(ring_mul f a
+(ring_mul f x1
+(ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+(ring_add f (ring_1 f)
+(ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))))
+(ring_sub f (ring_1 f)
+(ring_mul f d
+(ring_mul f
+ (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+ (ring_add f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+(ring_mul f
+ (ring_div f
+  (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+ (ring_sub f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+(ring_mul f x3 y3))))) =
+ring_mul f
+(ring_sub f
+ (ring_mul f
+  (ring_div f
+   (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+  (ring_sub f (ring_1 f)
+  (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+ y3)
+(ring_mul f a
+(ring_mul f
+ (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+ (ring_add f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+x3)))
+(ring_sub f (ring_1 f)
+(ring_mul f d
+(ring_mul f x1
+(ring_mul f y1
+(ring_mul f
+ (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+ (ring_add f (ring_1 f)
+ (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+(ring_div f
+ (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+(ring_sub f (ring_1 f)
+(ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))))))) [69]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),16,15,14,13,12,11,10,9,8,7,6,5,4,68;
-      (ring_div:(A)ring->A->A->A) (f:(A)ring)
-      ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-      ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-      ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A))))))))))
-      ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y3:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (x3:A)))
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))
-      ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A) (y3:A))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (x3:A))))
-      ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y2:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))))))))) =
-      (ring_div:(A)ring->A->A->A) (f:(A)ring)
-      ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_1:(A)ring->A) (f:(A)ring))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-       (y3:A))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-      (x3:A))))
-      ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (x2:A)))
-       ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-         ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A) (y2:A))
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-        ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A) (x2:A))))
-       ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (y1:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x2:A) (y2:A)))))))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (x3:A) (y3:A)))))) [70]
+      ring_div f
+(ring_sub f
+ (ring_mul f y1
+ (ring_div f
+  (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+ (ring_sub f (ring_1 f)
+ (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))
+(ring_mul f a
+(ring_mul f x1
+(ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+(ring_add f (ring_1 f)
+(ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3)))))))))
+(ring_sub f (ring_1 f)
+(ring_mul f d
+(ring_mul f x1
+(ring_mul f y1
+(ring_mul f
+ (ring_div f (ring_add f (ring_mul f x2 y3) (ring_mul f y2 x3))
+ (ring_add f (ring_1 f)
+ (ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))
+(ring_div f
+ (ring_sub f (ring_mul f y2 y3) (ring_mul f a (ring_mul f x2 x3)))
+(ring_sub f (ring_1 f)
+(ring_mul f d (ring_mul f x2 (ring_mul f y2 (ring_mul f x3 y3))))))))))) =
+ring_div f
+(ring_sub f
+ (ring_mul f
+  (ring_div f
+   (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+  (ring_sub f (ring_1 f)
+  (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+ y3)
+(ring_mul f a
+(ring_mul f
+ (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+ (ring_add f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+x3)))
+(ring_sub f (ring_1 f)
+(ring_mul f d
+(ring_mul f
+ (ring_div f (ring_add f (ring_mul f x1 y2) (ring_mul f y1 x2))
+ (ring_add f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+(ring_mul f
+ (ring_div f
+  (ring_sub f (ring_mul f y1 y2) (ring_mul f a (ring_mul f x1 x2)))
+ (ring_sub f (ring_1 f)
+ (ring_mul f d (ring_mul f x1 (ring_mul f y1 (ring_mul f x2 y2))))))
+(ring_mul f x3 y3))))) [70]
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let lemma =\n  prove\n    ((parse_term\n        \"field f /\\\\\\n     x1 IN ring_carrier f /\\\\ y1 IN ring_carrier f /\\\\\\n     x2 IN ring_carrier f /\\\\ y2 IN ring_carrier f /\\\\\\n     ~(y1 = ring_0 f \\\\/ y2 = ring_0 f) /\\\\\\n     ring_mul f x1 y2 = ring_mul f x2 y1\\n     ==> ring_div f x1 y1 = ring_div f x2 y2\"),\n      FIELD_TAC) in\nMATCH_MP_TAC lemma"),16,15,14,13,12,11,10,9,8,7,6,5,4,69;
     qed
       by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),16,15,14,13,12,11,10,9,8,7,6,5,4,49,70;
   qed by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),3;
-  !(f:(A)ring) (a:A) (d:A) (p1:A) (p2:A) (p1':A) (p2':A) (p1'':A) (p2'':A).
-      (field:(A)ring->bool) (f:(A)ring) /\
-      (a:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-      (d:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-      (edwards_nonsingular:(A)ring#A#A->bool) ((f:(A)ring),(a:A),(d:A)) /\
-      ((p1:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-       (p2:A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-       (ring_add:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-       ((ring_pow:(A)ring->A->num->A) (f:(A)ring) (p1:A) 2))
-       ((ring_pow:(A)ring->A->num->A) (f:(A)ring) (p2:A) 2) =
-       (ring_add:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_pow:(A)ring->A->num->A) (f:(A)ring) (p1:A) 2)
-       ((ring_pow:(A)ring->A->num->A) (f:(A)ring) (p2:A) 2)))) /\
-      ((p1':A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-       (p2':A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-       (ring_add:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-       ((ring_pow:(A)ring->A->num->A) (f:(A)ring) (p1':A) 2))
-       ((ring_pow:(A)ring->A->num->A) (f:(A)ring) (p2':A) 2) =
-       (ring_add:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_1:(A)ring->A) (f:(A)ring))
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-       ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-        ((ring_pow:(A)ring->A->num->A) (f:(A)ring) (p1':A) 2)
-       ((ring_pow:(A)ring->A->num->A) (f:(A)ring) (p2':A) 2)))) /\
-      (p1'':A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-      (p2'':A) IN (ring_carrier:(A)ring->A->bool) (f:(A)ring) /\
-      (ring_add:(A)ring->A->A->A) (f:(A)ring)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-      ((ring_pow:(A)ring->A->num->A) (f:(A)ring) (p1'':A) 2))
-      ((ring_pow:(A)ring->A->num->A) (f:(A)ring) (p2'':A) 2) =
-      (ring_add:(A)ring->A->A->A) (f:(A)ring)
-      ((ring_1:(A)ring->A) (f:(A)ring))
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-      ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-       ((ring_pow:(A)ring->A->num->A) (f:(A)ring) (p1'':A) 2)
-      ((ring_pow:(A)ring->A->num->A) (f:(A)ring) (p2'':A) 2)))
-      ==> (ring_div:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1:A)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p2':A) (p2'':A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1':A) (p1'':A))))
-           ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1':A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p2':A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1'':A) (p2'':A))))))))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p2:A)
-          ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1':A) (p2'':A))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p2':A) (p1'':A)))
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1':A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p2':A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1'':A) (p2'':A)))))))))
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1':A) (p2'':A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p2':A) (p1'':A)))
-           ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1':A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p2':A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1'':A) (p2'':A)))))))
-          ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p2':A) (p2'':A))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1':A) (p1'':A))))
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1':A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p2':A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1'':A) (p2'':A)))))))))))) =
-          (ring_div:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1:A) (p2':A))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p2:A) (p1':A)))
-            ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_1:(A)ring->A) (f:(A)ring))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p2:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1':A) (p2':A)))))))
-           (p2'':A))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p2:A) (p2':A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1:A) (p1':A))))
-           ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p2:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1':A) (p2':A)))))))
-          (p1'':A)))
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1:A) (p2':A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p2:A) (p1':A)))
-           ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p2:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1':A) (p2':A)))))))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p2:A) (p2':A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1:A) (p1':A))))
-           ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p2:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1':A) (p2':A)))))))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1'':A) (p2'':A)))))) /\
-          (ring_div:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p2:A)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p2':A) (p2'':A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1':A) (p1'':A))))
-           ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1':A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p2':A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1'':A) (p2'':A))))))))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1:A)
-          ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1':A) (p2'':A))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p2':A) (p1'':A)))
-          ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1':A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p2':A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1'':A) (p2'':A))))))))))
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p2:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1':A) (p2'':A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p2':A) (p1'':A)))
-           ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1':A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p2':A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1'':A) (p2'':A)))))))
-          ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p2':A) (p2'':A))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1':A) (p1'':A))))
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1':A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p2':A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1'':A) (p2'':A)))))))))))) =
-          (ring_div:(A)ring->A->A->A) (f:(A)ring)
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-              ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p2:A) (p2':A))
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1:A) (p1':A))))
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_1:(A)ring->A) (f:(A)ring))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p2:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1':A) (p2':A)))))))
-           (p2'':A))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1:A) (p2':A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p2:A) (p1':A)))
-           ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p2:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1':A) (p2':A)))))))
-          (p1'':A))))
-          ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_1:(A)ring->A) (f:(A)ring))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1:A) (p2':A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p2:A) (p1':A)))
-           ((ring_add:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p2:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1':A) (p2':A)))))))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring)
-           ((ring_div:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-             ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p2:A) (p2':A))
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (a:A)
-            ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1:A) (p1':A))))
-           ((ring_sub:(A)ring->A->A->A) (f:(A)ring)
-            ((ring_1:(A)ring->A) (f:(A)ring))
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (d:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p2:A)
-           ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1':A) (p2':A)))))))
-          ((ring_mul:(A)ring->A->A->A) (f:(A)ring) (p1'':A) (p2'':A)))))) [71] by MIZ3_HOL_BRANCHES [] 1 (MAP_EVERY X_GEN_TAC
+  (!(f :(A)ring).
+ forall a d p1 p2 p1' p2' p1'' p2''.
+     field f /\
+     a IN ring_carrier f /\
+     d IN ring_carrier f /\
+     edwards_nonsingular (f,a,d) /\
+     (p1 IN ring_carrier f /\
+      p2 IN ring_carrier f /\
+      ring_add f (ring_mul f a (ring_pow f p1 2)) (ring_pow f p2 2) =
+      ring_add f (ring_1 f)
+      (ring_mul f d (ring_mul f (ring_pow f p1 2) (ring_pow f p2 2)))) /\
+     (p1' IN ring_carrier f /\
+      p2' IN ring_carrier f /\
+      ring_add f (ring_mul f a (ring_pow f p1' 2)) (ring_pow f p2' 2) =
+      ring_add f (ring_1 f)
+      (ring_mul f d (ring_mul f (ring_pow f p1' 2) (ring_pow f p2' 2)))) /\
+     p1'' IN ring_carrier f /\
+     p2'' IN ring_carrier f /\
+     ring_add f (ring_mul f a (ring_pow f p1'' 2)) (ring_pow f p2'' 2) =
+     ring_add f (ring_1 f)
+     (ring_mul f d
+     (ring_mul f (ring_pow f p1'' 2) (ring_pow f p2'' 2)))
+     ==> ring_div f
+         (ring_add f
+          (ring_mul f p1
+          (ring_div f
+           (ring_sub f (ring_mul f p2' p2'')
+           (ring_mul f a (ring_mul f p1' p1'')))
+          (ring_sub f (ring_1 f)
+          (ring_mul f d
+          (ring_mul f p1' (ring_mul f p2' (ring_mul f p1'' p2'')))))))
+         (ring_mul f p2
+         (ring_div f
+          (ring_add f (ring_mul f p1' p2'') (ring_mul f p2' p1''))
+         (ring_add f (ring_1 f)
+         (ring_mul f d
+         (ring_mul f p1' (ring_mul f p2' (ring_mul f p1'' p2''))))))))
+         (ring_add f (ring_1 f)
+         (ring_mul f d
+         (ring_mul f p1
+         (ring_mul f p2
+         (ring_mul f
+          (ring_div f
+           (ring_add f (ring_mul f p1' p2'') (ring_mul f p2' p1''))
+          (ring_add f (ring_1 f)
+          (ring_mul f d
+          (ring_mul f p1' (ring_mul f p2' (ring_mul f p1'' p2''))))))
+         (ring_div f
+          (ring_sub f (ring_mul f p2' p2'')
+          (ring_mul f a (ring_mul f p1' p1'')))
+         (ring_sub f (ring_1 f)
+         (ring_mul f d
+         (ring_mul f p1' (ring_mul f p2' (ring_mul f p1'' p2''))))))))))) =
+         ring_div f
+         (ring_add f
+          (ring_mul f
+           (ring_div f
+            (ring_add f (ring_mul f p1 p2') (ring_mul f p2 p1'))
+           (ring_add f (ring_1 f)
+           (ring_mul f d
+           (ring_mul f p1 (ring_mul f p2 (ring_mul f p1' p2'))))))
+          p2'')
+         (ring_mul f
+          (ring_div f
+           (ring_sub f (ring_mul f p2 p2')
+           (ring_mul f a (ring_mul f p1 p1')))
+          (ring_sub f (ring_1 f)
+          (ring_mul f d
+          (ring_mul f p1 (ring_mul f p2 (ring_mul f p1' p2'))))))
+         p1''))
+         (ring_add f (ring_1 f)
+         (ring_mul f d
+         (ring_mul f
+          (ring_div f
+           (ring_add f (ring_mul f p1 p2') (ring_mul f p2 p1'))
+          (ring_add f (ring_1 f)
+          (ring_mul f d
+          (ring_mul f p1 (ring_mul f p2 (ring_mul f p1' p2'))))))
+         (ring_mul f
+          (ring_div f
+           (ring_sub f (ring_mul f p2 p2')
+           (ring_mul f a (ring_mul f p1 p1')))
+          (ring_sub f (ring_1 f)
+          (ring_mul f d
+          (ring_mul f p1 (ring_mul f p2 (ring_mul f p1' p2'))))))
+         (ring_mul f p1'' p2''))))) /\
+         ring_div f
+         (ring_sub f
+          (ring_mul f p2
+          (ring_div f
+           (ring_sub f (ring_mul f p2' p2'')
+           (ring_mul f a (ring_mul f p1' p1'')))
+          (ring_sub f (ring_1 f)
+          (ring_mul f d
+          (ring_mul f p1' (ring_mul f p2' (ring_mul f p1'' p2'')))))))
+         (ring_mul f a
+         (ring_mul f p1
+         (ring_div f
+          (ring_add f (ring_mul f p1' p2'') (ring_mul f p2' p1''))
+         (ring_add f (ring_1 f)
+         (ring_mul f d
+         (ring_mul f p1' (ring_mul f p2' (ring_mul f p1'' p2'')))))))))
+         (ring_sub f (ring_1 f)
+         (ring_mul f d
+         (ring_mul f p1
+         (ring_mul f p2
+         (ring_mul f
+          (ring_div f
+           (ring_add f (ring_mul f p1' p2'') (ring_mul f p2' p1''))
+          (ring_add f (ring_1 f)
+          (ring_mul f d
+          (ring_mul f p1' (ring_mul f p2' (ring_mul f p1'' p2''))))))
+         (ring_div f
+          (ring_sub f (ring_mul f p2' p2'')
+          (ring_mul f a (ring_mul f p1' p1'')))
+         (ring_sub f (ring_1 f)
+         (ring_mul f d
+         (ring_mul f p1' (ring_mul f p2' (ring_mul f p1'' p2''))))))))))) =
+         ring_div f
+         (ring_sub f
+          (ring_mul f
+           (ring_div f
+            (ring_sub f (ring_mul f p2 p2')
+            (ring_mul f a (ring_mul f p1 p1')))
+           (ring_sub f (ring_1 f)
+           (ring_mul f d
+           (ring_mul f p1 (ring_mul f p2 (ring_mul f p1' p2'))))))
+          p2'')
+         (ring_mul f a
+         (ring_mul f
+          (ring_div f
+           (ring_add f (ring_mul f p1 p2') (ring_mul f p2 p1'))
+          (ring_add f (ring_1 f)
+          (ring_mul f d
+          (ring_mul f p1 (ring_mul f p2 (ring_mul f p1' p2'))))))
+         p1'')))
+         (ring_sub f (ring_1 f)
+         (ring_mul f d
+         (ring_mul f
+          (ring_div f
+           (ring_add f (ring_mul f p1 p2') (ring_mul f p2 p1'))
+          (ring_add f (ring_1 f)
+          (ring_mul f d
+          (ring_mul f p1 (ring_mul f p2 (ring_mul f p1' p2'))))))
+         (ring_mul f
+          (ring_div f
+           (ring_sub f (ring_mul f p2 p2')
+           (ring_mul f a (ring_mul f p1 p1')))
+          (ring_sub f (ring_1 f)
+          (ring_mul f d
+          (ring_mul f p1 (ring_mul f p2 (ring_mul f p1' p2'))))))
+         (ring_mul f p1'' p2'')))))) [71] by MIZ3_HOL_BRANCHES [] 1 (MAP_EVERY X_GEN_TAC
   [parse_term "f:A ring";
   parse_term "a:A";
   parse_term "d:A";

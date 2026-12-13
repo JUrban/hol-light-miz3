@@ -1668,6 +1668,7 @@ RichterHilbertAxiomGeometry/from_topology.ml	@binding:RichterHilbertAxiomGeometr
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:16844:4:MONTEL:0	0	284	
 Multivariate/flyspeck.ml	@binding:Multivariate/flyspeck.ml:6371:4:VOLUME_CONIC_CAP_COMPL:0	0	265	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:10489:5:RING_LOCALIZATION:0	0	254	
+EC/edwards.ml	@binding:EC/edwards.ml:236:4:EDWARDS_ADD_ASSOC:0	0	252	
 100/feuerbach.ml	@binding:100/feuerbach.ml:111:4:FEUERBACH:0	0	240	
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:1295:4:DISJOINT_HALFSPACES_IMP_COLLINEAR:0	0	224	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:10489:47:RING_LOCALIZATION_ADD:0	0	220	
