@@ -4,8 +4,8 @@
   "base_commit": "60ea90417c2f1c8600e1d5c5ea5eb976a7a6fb10",
   "checked_positions": 19254,
   "files_with_positions": 334,
-  "raw_archives": 1522,
-  "member_count": 12566,
+  "raw_archives": 1524,
+  "member_count": 12572,
   "queues": [
     "continue-readable-sweep.py",
     "repair-wave-275-elliptic-curve-driver/run-articles.py",
@@ -1016,6 +1016,11 @@
       "file": "native-195.zip",
       "bytes": 478585,
       "sha256": "9eb2be950773aad9122ed8c47f09b8298cb488465e9bb0f2c731748d13d866b0"
+    },
+    {
+      "file": "native-196.zip",
+      "bytes": 171359,
+      "sha256": "b1b8c9fa54e16a77be0d7b4b7dc62d308f96b5c16a1bf1be219d3cf91510d09b"
     }
   ],
   "migration_checkpoint": {
@@ -4096,6 +4101,15 @@
         "source/Library/ringtheory.ml": {
           "archives": 1,
           "independently_checked_positions": 8
+        }
+      }
+    },
+    {
+      "part": "native-196.zip",
+      "native_runs": {
+        "Autoformalization/fifteen_theorem": {
+          "archives": 2,
+          "independently_checked_positions": 6
         }
       }
     }

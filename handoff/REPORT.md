@@ -130,6 +130,8 @@ The original-tactic retry supplied 5 more automatic proofs in `100/isoperimetric
 
 The original-tactic retry supplied 4 more automatic proofs in `Multivariate/cauchy.ml`. The full original article replays matched 480 sequents. [Replay evidence](evidence/retained-original-tactics-after-lexer-fix-cauchy.json)
 
+Six retained Fifteen Theorem proofs passed independent checks in two original source prefixes. The archived evidence includes each complete original sequent, the ordered dependencies, and the exact source prefix digest. [Prefix replay evidence](evidence/fifteen-original-retained-prefix-proofs.json)
+
 ## Readability and the reported examples
 
 Sixteen automatic Group and Ring proof reprints reduced explicit type annotations from 79,941 to 312. All sixteen passed independent checking. The two complete original loaders matched 3,269 rewritten sequents. [Replay evidence](evidence/algebra-ranked-archived-compaction.json)

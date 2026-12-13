@@ -1,0 +1,63 @@
+{
+  "checkpoints": [
+    "native-196.zip"
+  ],
+  "prefix_replays": {
+    "retained-early-tactics-original-prefix": {
+      "archive": "autoformalization-fifteen_theorem-original-prerequisites-retained-early-tactics-original-prefix/archives/a9b2d99f969980252ca7.zip",
+      "input_prefix": {
+        "bytes": 156773,
+        "original_sha256": "9b4ba314dfff8a4c22ae5fa805db720150a7c940b6ee207252d725ec70d2f991",
+        "prefix_sha256": "b383328aa85d01e9c6829c33d09c90ba4c2b68cc569447bd2e9ceb1dddaf3ccf"
+      },
+      "original_needs": [
+        "Library/isum.ml",
+        "Autoformalization/three_squares.ml"
+      ],
+      "proofs": {
+        "@binding:Autoformalization/fifteen_theorem.ml:3519:4:IQ_112_PARAMETERS:0": {
+          "original_sequent_sha256": "5ef1233ae6b4abe153c9e743f9d54453829b9b2f8e55ecfad6b379cb940916de",
+          "proof_sha256": "8d4470ed55ba4cd8cb12136c6ac9502bc64f0c7b835569c17b0c15d6b51f8e47"
+        },
+        "@binding:Autoformalization/fifteen_theorem.ml:4075:4:IQ_122_PARAMETERS:0": {
+          "original_sequent_sha256": "770e77ffa9efc4821b92fd483cef09ee48d693c6a281b21cd90fe23123801f27",
+          "proof_sha256": "03ed8e8fe304218bcc2d847a00e16a0eb44b834bcd4ab3f40c9aff609c78c50a"
+        }
+      },
+      "through_binding": "@binding:Autoformalization/fifteen_theorem.ml:4075:4:IQ_122_PARAMETERS:0"
+    },
+    "retained-second-prefix-after-lexer-fix": {
+      "archive": "autoformalization-fifteen_theorem-original-prerequisites-retained-second-prefix-after-lexer-fix/archives/13d49d2f582492558255.zip",
+      "input_prefix": {
+        "bytes": 351128,
+        "original_sha256": "9b4ba314dfff8a4c22ae5fa805db720150a7c940b6ee207252d725ec70d2f991",
+        "prefix_sha256": "6a46b806fc53820e0f3495c7c0bcd7535fdbfcf71a0ac5c53ddfa59b54503dd3"
+      },
+      "original_needs": [
+        "Library/isum.ml",
+        "Autoformalization/three_squares.ml"
+      ],
+      "proofs": {
+        "@binding:Autoformalization/fifteen_theorem.ml:5959:4:TERNARY_DISC3_TYPE5:0": {
+          "original_sequent_sha256": "5f93f72b10f06dd1b8f9b54976b9dccaef9627a929ced433df50c615244d262b",
+          "proof_sha256": "45bc14a6fd4e701b371b520b62c7cef3fc1a8ee77bae3fe8402f97e1d89a5e35"
+        },
+        "@binding:Autoformalization/fifteen_theorem.ml:7053:4:REP_113_DESCEND9:0": {
+          "original_sequent_sha256": "8cd35bade74bb5baebb840e0114f289071376add28f9d89ffc6f540a7c3c13d6",
+          "proof_sha256": "6434b368dc8bd3280750ef68418aa6480ade812ce3818d6fc9eb0a51f5474323"
+        },
+        "@binding:Autoformalization/fifteen_theorem.ml:9163:4:INT_YC123_NOT_10_4:0": {
+          "original_sequent_sha256": "9fa4d7d71481c299bdedbd7cfe5c4c73cb43c44fa8a7e0e84f57d52acc2e1dbb",
+          "proof_sha256": "43bed5a99dc7ca0e70512a9a36c685135d15f0202c2fcfc52ee1e12f2de6a341"
+        },
+        "@binding:Autoformalization/fifteen_theorem.ml:9237:4:INT_DC123_NOT_10_7:0": {
+          "original_sequent_sha256": "9b8732ecc7c20075354dcdb91d309b368282f2d5945044c26ce80839888f56c7",
+          "proof_sha256": "4fa3d46584fa23fc958c5e282ede0195d847e7f7d6ff05f98c8c2207400300c9"
+        }
+      },
+      "through_binding": "@binding:Autoformalization/fifteen_theorem.ml:9237:4:INT_DC123_NOT_10_7:0"
+    }
+  },
+  "source": "Autoformalization/fifteen_theorem.ml",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}
