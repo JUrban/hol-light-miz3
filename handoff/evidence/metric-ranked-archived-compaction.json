@@ -1,0 +1,94 @@
+{
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47688-metric-ranked-archived-compaction",
+  "checkpoint": "native-204.zip",
+  "original_contexts": {
+    "Multivariate/metric.ml": {
+      "original_replay": {
+        "files": {
+          "Multivariate/metric.ml": "65ec849c37c78595c2bf66766c1e9b890b437236e47918a693aa3e8c0c8f4a68"
+        },
+        "loads": [
+          "Multivariate/metric.ml"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+        "original_source_sha256": "92fb06b8dc981481ea9ccc49bb756a8b9d74fd0f7c7ce143dcf58da4f1a89669",
+        "shared_needs_in_order": [
+          "Library/products.ml",
+          "Multivariate/misc.ml",
+          "Library/iter.ml"
+        ],
+        "original_driver_prefix_sha256": "d59460d75de54ac627e12d4f520f98a4d896f815aaff0ba008d4d4fb56a42855"
+      },
+      "comparison": [
+        {
+          "selector": "@binding:Multivariate/metric.ml:34229:4:LOCALLY_FCCOVERABLE_SPACE_CHAIN:0",
+          "status": "checked",
+          "before": 12804,
+          "after": 18,
+          "old_bytes": 1146099,
+          "new_bytes": 383297,
+          "previous_sha256": "d6103c1eff365fd15b06be98ad815806f43a2ccbd89210f1d4f34cf230289c50",
+          "proof_sha256": "1b7efd258da642a60a8fe9bd29b183d078a62728c2ef8cf8e2cab69bd8605cdc",
+          "original_sequent_sha256": "dab97c6c4dd7e365843dbc9aaac61b27a3d59ca529898972915e424983f395dd"
+        },
+        {
+          "selector": "@binding:Multivariate/metric.ml:37632:5:METRIZABLE_SPACE_PRODUCT_TOPOLOGY:0",
+          "status": "checked",
+          "before": 11072,
+          "after": 83,
+          "old_bytes": 682442,
+          "new_bytes": 177648,
+          "previous_sha256": "547b458fb80b22b40218da4174bfd51f88a7e80f20517600fe8f5bbe37b4faf6",
+          "proof_sha256": "f6d7aab808312488777222f17b2e1c2dac6d3b5f265039427037741129a97a36",
+          "original_sequent_sha256": "75804478d41e5eb9a484079825598127c1d8b4eb6a375b83796c3f636c24dd36"
+        },
+        {
+          "selector": "@binding:Multivariate/metric.ml:37633:5:COMPLETELY_METRIZABLE_SPACE_PRODUCT_TOPOLOGY:0",
+          "status": "checked",
+          "before": 11072,
+          "after": 83,
+          "old_bytes": 682464,
+          "new_bytes": 177670,
+          "previous_sha256": "df73fea4fd08863f5c0e1fbabedb1f75e02f45d48512320b6f8e88f4aa7fd0af",
+          "proof_sha256": "f9fc487c543ade7fce748d5a31b7cc1eb90098c6d2d846dff92151ece29fa03b",
+          "original_sequent_sha256": "7f84d17789b7ba4171ab2fd147e5ec3a507bf9e5fe7c0fb8afcb6eb953a7578f"
+        },
+        {
+          "selector": "@binding:Multivariate/metric.ml:38387:4:CARD_GE_PERFECT_SET:0",
+          "status": "checked",
+          "before": 8271,
+          "after": 210,
+          "old_bytes": 389649,
+          "new_bytes": 128473,
+          "previous_sha256": "27b690666653619e92ef7864bf86dc33f7c073c96eae76c4550009f4a8695dda",
+          "proof_sha256": "3250bbdfbac61b2c22d39c37f15a744fda21ffecd93869716e6a93191f244ec9",
+          "original_sequent_sha256": "14299117a41a02bb889d3818b077b978b2a5c61f1e0506f3fb8a2ef533c0f62e"
+        },
+        {
+          "selector": "@binding:Multivariate/metric.ml:36121:4:CHAIN_REFINEMENT_STEP:0",
+          "status": "checked",
+          "before": 6933,
+          "after": 1,
+          "old_bytes": 256787,
+          "new_bytes": 115293,
+          "previous_sha256": "a572e7d87299332e5649ea468c83b45af4a8660bd4edc99dfd079a66fc3337f7",
+          "proof_sha256": "dcd736ef9d42794a4d316c768640a3f86d36652c8ea163cba00d76cec2cbaa58",
+          "original_sequent_sha256": "efe746d9b065d8a6b1dc8baa5b0792506d0dd7f2e79c56c6de2dda47598e75d5"
+        },
+        {
+          "selector": "@binding:Multivariate/metric.ml:36278:4:CHAIN_HIERARCHY:0",
+          "status": "checked",
+          "before": 6677,
+          "after": 4,
+          "old_bytes": 235375,
+          "new_bytes": 68457,
+          "previous_sha256": "6283697d4786efc42cc0a4eea20e3ccf537ca8f1d27ce82a34abb814b1281d0d",
+          "proof_sha256": "16b8f4443f61e5d30efc6770ca9eea541a7781f44b958aba90ca7e8d02745f36",
+          "original_sequent_sha256": "4c36440d67c1308af52f80dd1f5fb5bcba6a0192248f37922a18fc4976d9e5f6"
+        }
+      ],
+      "matched": 2464,
+      "archive": "multivariate-metric-ranked-archived-compaction/archives/independently-checked-archived-reprints.zip"
+    }
+  }
+}

@@ -4,8 +4,8 @@
   "base_commit": "60ea90417c2f1c8600e1d5c5ea5eb976a7a6fb10",
   "checked_positions": 19254,
   "files_with_positions": 334,
-  "raw_archives": 1532,
-  "member_count": 12580,
+  "raw_archives": 1533,
+  "member_count": 12581,
   "queues": [
     "continue-readable-sweep.py",
     "repair-wave-275-elliptic-curve-driver/run-articles.py",
@@ -1056,6 +1056,11 @@
       "file": "native-203.zip",
       "bytes": 390515,
       "sha256": "43350ed92b3595d6b09f41ba84d5a3b4e571d49e9c9c5f44943a80f1bf2affeb"
+    },
+    {
+      "file": "native-204.zip",
+      "bytes": 433132,
+      "sha256": "2b594943bd215552fb68e3ed1379d5b1653e00acb4424baeaa64837561c40823"
     }
   ],
   "migration_checkpoint": {
@@ -4212,6 +4217,15 @@
         "source/Multivariate/topology.ml": {
           "archives": 1,
           "independently_checked_positions": 2
+        }
+      }
+    },
+    {
+      "part": "native-204.zip",
+      "native_runs": {
+        "source/Multivariate/metric.ml": {
+          "archives": 1,
+          "independently_checked_positions": 6
         }
       }
     }
