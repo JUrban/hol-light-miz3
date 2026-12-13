@@ -1,0 +1,47 @@
+{
+  "archives": [
+    "functionspaces-l2-original-tactic-complete/archives/3cf5cd590e136c1a1a90a702b88bb099.zip",
+    "functionspaces-l2-original-tactic-complete/archives/806596d0024f2a2aee29cef1fb1aa7e2.zip"
+  ],
+  "checkpoint": "native-232.zip",
+  "file": "Functionspaces/L2.ml",
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47932",
+  "original_replay": {
+    "files": {
+      "Functionspaces/L2.ml": "133684210af52599b9c78cc581532cf478a7af92d35c6eeb24e774643e48bef1"
+    },
+    "loads": [
+      "Functionspaces/L2.ml"
+    ],
+    "original_driver": "Functionspaces/make.ml",
+    "original_driver_prefix_sha256": "95cbbdae24bb2b03f03fe01dc9cb22aecd0e29a19c1d2174337250f7ae778331",
+    "original_driver_sha256": "dce2467a17009d00c815d3aa059c19468da380298df9543052e363138c39ef13",
+    "original_source_sha256": "ee17d4db9c0451e2df3f11d5d583bd627b775760c7a0aba3caf3746d294e8b20",
+    "shared_needs_in_order": [
+      "Multivariate/realanalysis.ml"
+    ],
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+  },
+  "selected": {
+    "@binding:Functionspaces/L2.ml:42:4:FRECHET_REAL_DERIVATIVE_UNIQUE_WITHIN_CLOSED_INTERVAL:0": {
+      "original_call_range": [
+        2395,
+        3285
+      ],
+      "original_call_sha256": "fc1899cfad607b88fa812b1d522fec1aca7043b331737b5f6e980b666a9e0d89",
+      "proof_sha256": "2daf4fe3d11ce1be8531eb4834c41cd37c0afb757a22ca92b36c0ae5a056ecf8",
+      "sequent_sha256": "0e6c87cafacc45c4c8267deb9ad0974efdd759b7555f58a9302c50d064f97b5b"
+    },
+    "@binding:Functionspaces/L2.ml:90:4:RINPROD_ALMOST_ZERO:0": {
+      "original_call_range": [
+        4860,
+        7857
+      ],
+      "original_call_sha256": "f96ebd81c544c7c259f3f4cc667668a81e5bddc7594e1ec0d50e65a1e5703d19",
+      "proof_sha256": "57ad8e455a94a2b9d95666a877041788bb942a1701e3f4dff1a2e62f683cd335",
+      "sequent_sha256": "8553bb95e050c29846a8d1d3eb9db2e08abf44746b7852bc0b80817f60f1e7d9"
+    }
+  },
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "whole_original_sequents": 17
+}
