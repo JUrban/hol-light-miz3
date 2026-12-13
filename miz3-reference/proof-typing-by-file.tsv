@@ -262,8 +262,8 @@ Formal_ineqs/arith/num_exp_theory.hl	23	484	6
 100/thales.ml	4	482	16
 Library/matroids.ml	156	481	7
 Multivariate/lpspaces.ml	59	463	22
+Formal_ineqs/taylor/m_taylor_arith.hl	76	457	52
 Examples/safetyliveness.ml	3	454	17
-Formal_ineqs/taylor/m_taylor_arith.hl	74	443	52
 WZ/wz.ml	71	442	23
 Probability/martingales.ml	82	439	11
 Library/wo.ml	146	436	20

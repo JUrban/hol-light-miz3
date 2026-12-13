@@ -1159,7 +1159,6 @@ Formal_ineqs/make-ineqs	@binding:Formal_ineqs/lib/ssrfun.hl:44:4:Ssrfun.eq_trans
 Formal_ineqs/make-ineqs	@binding:Formal_ineqs/lib/ssrfun.hl:51:4:Ssrfun.f_equal:0	9933e30469a45456166d5dcbc7a4ecc7
 Formal_ineqs/make-ineqs	@binding:Formal_ineqs/lib/ssrfun.hl:58:4:Ssrfun.f_equal2:0	a0452d724b43d8c7bf4158a1cd4d848e
 Formal_ineqs/make-ineqs	@binding:Formal_ineqs/lib/ssrfun.hl:70:4:Ssrfun.eq_ext:0	1469a26e766bb3d9c5fe9af672378c0e
-Formal_ineqs/make-ineqs	@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1643:4:M_taylor_arith.float_neg1_eq:0	4569f96b7c9c6dd3126ae910ee0cb385
 Formal_ineqs/make-ineqs	@binding:Formal_ineqs/taylor/m_taylor_arith.hl:722:4:M_taylor_arith.all_n1_raw:0	c9259b8bf9d72817d32b97831ee292d5
 Formal_ineqs/make-ineqs	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:1164:4:Multivariate_taylor.mixed_second_partials:0	47bd2af7a7938e42abb2827b8b7027e8
 Formal_ineqs/make-ineqs	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:1408:4:Multivariate_taylor.m_taylor_error_eq:0	68fb3eeaa0f0a6f7aa7df5ec093c59fc
@@ -1847,8 +1846,6 @@ source/Formal_ineqs/trig/sin_eval.hl	@binding:Formal_ineqs/trig/cos_bounds_eval.
 source/Formal_ineqs/trig/sin_eval.hl	@binding:Formal_ineqs/trig/cos_bounds_eval.hl:44:4:Cos_bounds_eval.cos_low_trivial:0	622bd6cf1084db94e92102b68d4b644d
 source/Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:23238:45:JORDAN_SCHOENFLIES_CIRCLE:0	d2578e0d0a942c60df4efb08c333a7eb
 source/Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:23238:4:CARATHEODORY_CONFORMAL_EXTENSION_THEOREM:0	9a98ada0796b8eb2479734545d08f8c8
-source/Formal_ineqs/taylor/m_taylor_arith.hl	@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1643:4:M_taylor_arith.float_neg1_eq:0	4569f96b7c9c6dd3126ae910ee0cb385
-source/Formal_ineqs/taylor/m_taylor_arith.hl	@binding:Formal_ineqs/taylor/m_taylor_arith.hl:722:4:M_taylor_arith.all_n1_raw:0	19d6df3cb21c5be5a1af0476a0225ca5
 core/canon.ml	@binding:canon.ml:393:13:__miz3_local_19096:0	bdee6a2ce5047fe2f77193b28aa4bb50
 core/canon.ml	@binding:canon.ml:394:13:__miz3_local_19151:0	11b9709ccf4526056aedac23d5b0e50e
 core/canon.ml	@binding:canon.ml:435:13:__miz3_local_20954:0	160cf5146e439ed7dc7b0e8b700ed39e

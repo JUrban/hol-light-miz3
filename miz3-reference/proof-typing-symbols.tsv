@@ -1,6 +1,6 @@
 symbol	count
 x	326013
-real_of_num	144372
+real_of_num	144373
 f	126036
 s	124392
 n	122259
@@ -28,9 +28,9 @@ j	29190
 q	28546
 real_sub	24910
 x'	24267
-_0	24167
+_0	24170
 h	24066
-NUMERAL	23868
+NUMERAL	23869
 real_add	23739
 top	23272
 fmt	22080
@@ -41,7 +41,7 @@ real_div	20445
 real_pow	20330
 G	19512
 closed_interval	18934
-BIT1	18714
+BIT1	18715
 l	18518
 vector_norm	15235
 /\	15071
@@ -53,13 +53,13 @@ P	12999
 SUC	12891
 real_inv	12789
 !	12623
-=	12312
+=	12313
 w	11625
 B	11622
 topspace	10591
 lift	10444
 dimindex	10391
-real_neg	9987
+real_neg	9988
 N	9823
 X	9546
 ==>	9240
@@ -139,7 +139,7 @@ to_fformat	3137
 basis	3125
 closed_real_interval	3109
 lambda	3085
-T	3060
+T	3061
 num_mod	3051
 u'	3023
 v'	3014
@@ -478,9 +478,9 @@ euclid'd_euclid	480
 real_sums	480
 diameter	479
 expectation	478
+float_num	478
 lnorm	478
 tile_ler	478
-float_num	477
 dom	475
 ALL	471
 b2	470
@@ -1451,6 +1451,7 @@ Connected	44
 _4313535	44
 _4319136	44
 all_countings	44
+all_n	44
 err_bound	44
 fixed_preimage	44
 interpsigns	44
@@ -1466,7 +1467,6 @@ ly	43
 monomial_divides	43
 ?*	42
 B5	42
-all_n	42
 bitval	42
 carleson_Sinner	42
 euclid'proj	42
@@ -1533,6 +1533,7 @@ tholds	38
 wn	37
 word_INT_MIN	37
 !*	36
+D50	36
 GL_STDREL	36
 M2	36
 QSORT	36
@@ -1544,7 +1545,6 @@ one_minus_constx	36
 q4	36
 q5	36
 word_of_bits	36
-D50	35
 Fc	35
 absolutely_continuous_on	35
 binarysum	35
@@ -1703,6 +1703,7 @@ segment	27
 term_valuation	27
 u''''	27
 word_pmul	27
+D1	26
 FC	26
 MIN	26
 carleson_amd	26
@@ -1727,7 +1728,6 @@ sup_num	26
 tailadmissible	26
 tm	26
 C9	25
-D1	25
 DSF	25
 G''	25
 Ione4	25

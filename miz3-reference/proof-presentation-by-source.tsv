@@ -189,7 +189,7 @@ Formal_ineqs/list/list_conversions.hl	30	1	1	4	114	1723
 Formal_ineqs/list/list_float.hl	8	0	0	0	155	780
 Formal_ineqs/list/more_list.hl	14	0	0	0	394	6263
 Formal_ineqs/taylor/m_taylor.hl	32	3	3	109	1643	63239
-Formal_ineqs/taylor/m_taylor_arith.hl	74	1	1	55	458	31662
+Formal_ineqs/taylor/m_taylor_arith.hl	76	1	1	55	458	31662
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	447	135	100	2625	775	518732
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	449	125	113	2367	749	195995
 Formal_ineqs/trig/atn.hl	31	4	4	51	368	15594

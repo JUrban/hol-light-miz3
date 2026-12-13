@@ -212,10 +212,6 @@ selector	producer	independent_checker	run	detail
 @binding:Formal_ineqs/list/list_float.hl:105:4:List_float.LIST_SUM2_LE':0	source_failed		runs/repair-wave-280-private-rule-compositions/8a4d5a0a2a3da67967d1/	Unbound value MY_RULE_FLOAT
 @binding:Formal_ineqs/list/list_float.hl:105:4:List_float.LIST_SUM2_LE':0	source_failed		runs/repair-wave-284-visible-module-theorems/8a4d5a0a2a3da67967d1/	Failure("unsupported HOL theorem expression: o")
 @binding:Formal_ineqs/list/list_float.hl:105:4:List_float.LIST_SUM2_LE':0	source_failed		runs/repair-wave-288-module-proof-export/8a4d5a0a2a3da67967d1/	Failure("unsupported HOL theorem expression: o")
-@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1643:4:M_taylor_arith.float_neg1_eq:0	source_failed		runs/formal-taylor-arithmetic-original-private-module/d626138c705d06a67f18/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1643:4:M_taylor_arith.float_neg1_eq:0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
-@binding:Formal_ineqs/taylor/m_taylor_arith.hl:722:4:M_taylor_arith.all_n1_raw:0	source_failed		runs/formal-taylor-arithmetic-original-private-module/d626138c705d06a67f18/	Failure("unsupported HOL theorem expression: o")
-@binding:Formal_ineqs/taylor/m_taylor_arith.hl:722:4:M_taylor_arith.all_n1_raw:0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
 @binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:1164:4:Multivariate_taylor.mixed_second_partials:0	timeout		runs/taylor-original-driver/4b1475033ed031e5fa85/	360s
 @binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:1408:4:Multivariate_taylor.m_taylor_error_eq:0	checked	errors=1,0,0	runs/taylor-original-driver/4b1475033ed031e5fa85/	
 @binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:1655:4:Multivariate_taylor.mixed_second_partials:0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Failure("unsupported HOL theorem expression: ")

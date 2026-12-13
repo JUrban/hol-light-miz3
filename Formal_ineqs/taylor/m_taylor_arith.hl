@@ -1383,8 +1383,9 @@ let second_partial_uni_compose' =
   Multivariate_taylor.second_partial_uni_compose);
 |miz});;
 
-let all_n1_raw = (GEN_REWRITE_RULE (RAND_CONV o DEPTH_CONV) [SYM num1_eq] o REFL) 
-  `all_n 1`;;
+let all_n1_raw = (Miz3_inline.theorem "@binding:Formal_ineqs/taylor/m_taylor_arith.hl:722:4:M_taylor_arith.all_n1_raw:0" {miz|(all_n :num->(?2000511)list->(num->?2000511->bool)->bool) 1 =
+(all_n :num->(?2000511)list->(num->?2000511->bool)->bool) (D1 _0) [1] by exec_tactic "MIZ3_HOL_RULE ((GEN_REWRITE_RULE ((o) RAND_CONV DEPTH_CONV) [SYM More_float.num1_eq])\n  (REFL (parse_term \"all_n 1\")))";
+|miz});;
 
   
 (* neg *)
@@ -5706,7 +5707,13 @@ qed by MIZ3_HOL_POST_RULE 7 (UNDISCH_ALL o PURE_ONCE_REWRITE_RULE [M_taylor_arit
 
 (* matan *)
 
-let float_neg1_eq = FLOAT_TO_NUM_CONV (mk_float (-1) 0);;
+let float_neg1_eq = (Miz3_inline.theorem "@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1643:4:M_taylor_arith.float_neg1_eq:0" {miz|((((=) :real->real->bool)
+  ((((float_num :bool->num->num->real) (T :bool))
+    ((D1 :num->num) (_0 :num))) ((D50 :num->num) (_0 :num))))
+ ((real_neg :real->real)
+  ((real_of_num :num->real)
+   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))) [1] by ACCEPT_TAC (Arith_float.FLOAT_TO_NUM_CONV (Arith_float.mk_float (-1) 0));
+|miz});;
 
 let MK_M_TAYLOR_MATAN' = (Miz3_inline.open_theorem 7 ~facts:["M_taylor_arith.float_neg1_eq",float_neg1_eq; "M_taylor_arith.partial_uni_compose'",partial_uni_compose'; "M_taylor_arith.second_partial_uni_compose'",second_partial_uni_compose'] "@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1645:4:M_taylor_arith.MK_M_TAYLOR_MATAN':0" {miz|parameter f_bounds bounds be real#real;
 parameter f be real^N->real;

@@ -31117,6 +31117,16 @@ Formal_ineqs/taylor/m_taylor_arith.hl	@binding:Formal_ineqs/taylor/m_taylor_arit
 Formal_ineqs/taylor/m_taylor_arith.hl	@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1558:4:M_taylor_arith.MK_M_TAYLOR_ASN':0	real_div	1
 Formal_ineqs/taylor/m_taylor_arith.hl	@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1558:4:M_taylor_arith.MK_M_TAYLOR_ASN':0	real_lt	1
 Formal_ineqs/taylor/m_taylor_arith.hl	@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1558:4:M_taylor_arith.MK_M_TAYLOR_ASN':0	real_pow	1
+Formal_ineqs/taylor/m_taylor_arith.hl	@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1643:4:M_taylor_arith.float_neg1_eq:0	_0	3
+Formal_ineqs/taylor/m_taylor_arith.hl	@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1643:4:M_taylor_arith.float_neg1_eq:0	=	1
+Formal_ineqs/taylor/m_taylor_arith.hl	@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1643:4:M_taylor_arith.float_neg1_eq:0	BIT1	1
+Formal_ineqs/taylor/m_taylor_arith.hl	@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1643:4:M_taylor_arith.float_neg1_eq:0	D1	1
+Formal_ineqs/taylor/m_taylor_arith.hl	@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1643:4:M_taylor_arith.float_neg1_eq:0	D50	1
+Formal_ineqs/taylor/m_taylor_arith.hl	@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1643:4:M_taylor_arith.float_neg1_eq:0	NUMERAL	1
+Formal_ineqs/taylor/m_taylor_arith.hl	@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1643:4:M_taylor_arith.float_neg1_eq:0	T	1
+Formal_ineqs/taylor/m_taylor_arith.hl	@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1643:4:M_taylor_arith.float_neg1_eq:0	float_num	1
+Formal_ineqs/taylor/m_taylor_arith.hl	@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1643:4:M_taylor_arith.float_neg1_eq:0	real_neg	1
+Formal_ineqs/taylor/m_taylor_arith.hl	@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1643:4:M_taylor_arith.float_neg1_eq:0	real_of_num	1
 Formal_ineqs/taylor/m_taylor_arith.hl	@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1645:4:M_taylor_arith.MK_M_TAYLOR_MATAN':0	x	12
 Formal_ineqs/taylor/m_taylor_arith.hl	@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1645:4:M_taylor_arith.MK_M_TAYLOR_MATAN':0	f	11
 Formal_ineqs/taylor/m_taylor_arith.hl	@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1645:4:M_taylor_arith.MK_M_TAYLOR_MATAN':0	==>	9
@@ -31156,6 +31166,7 @@ Formal_ineqs/taylor/m_taylor_arith.hl	@binding:Formal_ineqs/taylor/m_taylor_arit
 Formal_ineqs/taylor/m_taylor_arith.hl	@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1645:4:M_taylor_arith.MK_M_TAYLOR_MATAN':0	real_add	1
 Formal_ineqs/taylor/m_taylor_arith.hl	@binding:Formal_ineqs/taylor/m_taylor_arith.hl:716:4:M_taylor_arith.partial_uni_compose':0	f	6
 Formal_ineqs/taylor/m_taylor_arith.hl	@binding:Formal_ineqs/taylor/m_taylor_arith.hl:719:4:M_taylor_arith.second_partial_uni_compose':0	f	9
+Formal_ineqs/taylor/m_taylor_arith.hl	@binding:Formal_ineqs/taylor/m_taylor_arith.hl:722:4:M_taylor_arith.all_n1_raw:0	all_n	2
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:1008:4:Multivariate_taylor.in_trans:0	x	21
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:1008:4:Multivariate_taylor.in_trans:0	s	12
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:1008:4:Multivariate_taylor.in_trans:0	t	12

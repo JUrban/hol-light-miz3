@@ -8101,6 +8101,7 @@ Examples/prog.ml	@binding:Examples/prog.ml:453:4:VC_SEQ_ASSERT_RIGHT:0	12	6
 Examples/ste.ml	@binding:Examples/ste.ml:37:4:quat_DISTINCT:0	12	4
 Formal_ineqs/list/more_list.hl	@binding:Formal_ineqs/list/more_list.hl:117:4:More_list.LENGTH_BUTLAST:0	12	2
 Formal_ineqs/taylor/m_taylor.hl	@binding:Formal_ineqs/taylor/m_taylor.hl:178:4:M_taylor.MK_CELL_DOMAIN:0	12	2
+Formal_ineqs/taylor/m_taylor_arith.hl	@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1643:4:M_taylor_arith.float_neg1_eq:0	12	10
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:3378:4:Multivariate_taylor.partial2_const:0	12	7
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:1043:4:COP_POW_SMUL:0	12	2
 IsabelleLight/meta_rules.ml	@binding:IsabelleLight/meta_rules.ml:254:4:exI:0	12	3
@@ -14713,6 +14714,7 @@ Formal_ineqs/lib/ssrfun.hl	@binding:Formal_ineqs/lib/ssrfun.hl:203:4:Ssrfun.inj_
 Formal_ineqs/lib/ssrfun.hl	@binding:Formal_ineqs/lib/ssrfun.hl:204:4:Ssrfun.can_comp:0	2	2
 Formal_ineqs/lib/ssrfun.hl	@binding:Formal_ineqs/lib/ssrfun.hl:205:4:Ssrfun.pcan_pcomp:0	2	2
 Formal_ineqs/lib/ssrfun.hl	@binding:Formal_ineqs/lib/ssrfun.hl:281:4:Ssrfun.bij_comp:0	2	2
+Formal_ineqs/taylor/m_taylor_arith.hl	@binding:Formal_ineqs/taylor/m_taylor_arith.hl:722:4:M_taylor_arith.all_n1_raw:0	2	1
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:157:4:Multivariate_taylor.differentiable_compose_at:0	2	2
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:167:4:Multivariate_taylor.jacobian_compose:0	2	2
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	@binding:Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl:3457:4:Multivariate_taylor.f_lift_const:0	2	1

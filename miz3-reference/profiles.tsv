@@ -595,7 +595,7 @@ source/WZ/examples.ml	loaded as dependency	WZ/examples.ml
 source/Formal_ineqs/verifier/m_verifier_build.hl	loaded as dependency	Formal_ineqs/verifier/m_verifier_build.hl	
 source/Formal_ineqs/informal/informal_search.hl	loaded as dependency	Formal_ineqs/informal/informal_search.hl	
 source/Formal_ineqs/verifier/m_verifier.hl	selected bindings checked	Formal_ineqs/verifier/m_verifier.hl	runs/formal-verifier-composition-tracked-runtime/495b36abb13062ec6026/|runs/formal-verifier-original-private-module/fe02094bdb0ee9fa0012/
-source/Formal_ineqs/taylor/m_taylor_arith.hl	selected bindings partial	Formal_ineqs/taylor/m_taylor_arith.hl	runs/formal-taylor-arithmetic-original-private-module/d626138c705d06a67f18/
+source/Formal_ineqs/taylor/m_taylor_arith.hl	selected bindings checked	Formal_ineqs/taylor/m_taylor_arith.hl	runs/formal-taylor-arithmetic-original-private-module/d626138c705d06a67f18/|runs/formal-taylor-arithmetic-qualified-and-reflexivity-rules/bff68b027cab40aec510/
 source/Formal_ineqs/taylor/m_taylor_arith2.hl	loaded as dependency	Formal_ineqs/taylor/m_taylor_arith2.hl	
 source/Probability/martingale_convergence.ml	loaded as dependency	Probability/martingale_convergence.ml	
 source/Formal_ineqs/verifier/m_verifier_main.hl	loaded as dependency	Formal_ineqs/verifier/m_verifier_main.hl	
