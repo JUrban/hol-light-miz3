@@ -2,7 +2,7 @@
   "audit_reproduced_from_pinned_original_checkout_and_downloads": true,
   "complete_file_receipts": 459,
   "file_evidence": {
-    "exact_binding_calls": 53,
+    "exact_binding_calls": 51,
     "files_without_saved_proofs": 214,
     "generator_calls": 129,
     "observer_failure_calls": 0,
@@ -14,26 +14,26 @@
       "Tutorial/all.ml",
       "miz3/Samples/wishes.ml"
     ],
-    "retained_calls": 189
+    "retained_calls": 187
   },
   "files_with_proofs": 463,
-  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47948",
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47950",
   "importer_runtime_commit": "7d4467573a34dc49ff633812deed91327bbb697d",
   "original_call_digests": 41537,
   "original_files": 677,
-  "positions_with_archived_original_inventory": 47948,
-  "positions_with_original_inventory": 47704,
+  "positions_with_archived_original_inventory": 47950,
+  "positions_with_original_inventory": 47706,
   "positions_with_source_window_checks": 200,
   "proof_provenance": {
     "archived_automatic": 31620,
     "changed_after_export": 0,
-    "exporter_recorded": 10420,
+    "exporter_recorded": 10422,
     "hand_edited": 13,
-    "proofs": 47948,
+    "proofs": 47950,
     "repaired_source_context": 410,
     "unknown": 5685,
     "upstream_miz3": 210
   },
   "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
-  "source_positions": 47948
+  "source_positions": 47950
 }

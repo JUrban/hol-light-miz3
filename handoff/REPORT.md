@@ -178,7 +178,7 @@ Ten high-annotation Topology proofs were re-exported automatically, reducing the
 
 The complete rewritten `Rqe/examples.ml` invocation reached a 14,400-second load budget. Its last returned theorem was the quintic example at original line 461. The next original example, the sextic at line 485, has the same source bytes in the rewritten file and independently reached a 180-second budget from the saved original Rqe driver. The converted theorem has an original source-window receipt. [File evidence ledger](https://github.com/JUrban/hol-light-miz3/releases/download/miz3-migration-47950/hol-light-miz3-file-evidence-47950.jsonl.gz)
 
-The Fifteen Theorem checkpoint holds the native source state after 926 exact original sequent matches. An isolated restart restored both HOL processes and checked the saved prefix receipt in 16.62 seconds while the primary source replay continued. Later checkpoints preserve 941 and 950 exact matches. Their isolated restores took 17.16 and 14.61 seconds. [Verified checkpoint](evidence/fifteen-original-verified-prefix-checkpoint.json)
+The Fifteen Theorem checkpoint holds the native source state after 926 exact original sequent matches. An isolated restart restored both HOL processes and checked the saved prefix receipt in 16.62 seconds while the primary source replay continued. Later checkpoints preserve 941, 950, and 953 exact matches. Their isolated restores took 17.16, 14.61, and 18.22 seconds, respectively. [Verified checkpoint](evidence/fifteen-original-verified-prefix-checkpoint.json)
 
 ## Readability and the reported examples
 
