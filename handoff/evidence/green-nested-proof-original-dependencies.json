@@ -1,0 +1,30 @@
+{
+  "archive": "green-nested-proof-original-dependencies/archives/3034b7786b0ef35837a6bc9a55d82ab7.zip",
+  "checkpoint_part": "native-218.zip",
+  "complete_original_sequents": 113,
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47890",
+  "original_replay": {
+    "files": {
+      "100/green.ml": "312f0b5ef403d9d288b44854029933fbf9747b43fd85e2aa45f02df35eb44fc7"
+    },
+    "loads": [
+      "100/green.ml"
+    ],
+    "original_source_sha256": "21defc70d80876d52ba62a6685343851a4281e4be504c3b71f98aac1635a6eeb",
+    "shared_needs_in_order": [
+      "Multivariate/cauchy.ml",
+      "Multivariate/lpspaces.ml"
+    ],
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+  },
+  "selected": {
+    "@binding:100/green.ml:4163:4:COMPLEX_GREEN_ALT:0": {
+      "original_sequent_sha256": "f988fd6130fe98d47bffa03085417b1ebcc205eaf8da6f1e9c67e1eb60407da3",
+      "proof_sha256": "f4fd2bff7cbab6f2352b32e494cc0a6d6047f86313f036a9402de10f3189e80b"
+    },
+    "@binding:100/green.ml:4180:27:__miz3_local_195173:0": {
+      "original_sequent_sha256": "451a521a6c20ee317ab7baf5b8dea3824a77e6afd93206c6bd7f0adeaf56beca",
+      "proof_sha256": "bbde1951a9d326b7299987d31633b70f7d6f63f1bd678f04d3a75d6d5e769e87"
+    }
+  }
+}
