@@ -1,0 +1,34 @@
+{
+  "candidate_file_sha256": "ca23c5a98cb8ac2d2c6d8aaa559e316a04f8d9e1390d4765b4fc7dd1742f591b",
+  "checked_modules_md5": {
+    "make.ml": "69cbb1165f2cd00fe0fa913c652af81f",
+    "miz3.ml": "2a1ff616088684b0151e605c437d72d6",
+    "miz3_hol_jobs.ml": "b561d698759539a35fd988ee255c3d53",
+    "miz3_hol_recheck.ml": "bbf600a8bcc9e689eb023f456e9790e5",
+    "miz3_inline.ml": "ac9b1f3626448551a8f7ea2a0de5beb2",
+    "miz3_source_inventory.ml": "005256bf0c044bcb8cc79f718fb65dac"
+  },
+  "dmtcp_image_format": "DMTCP_CHECKPOINT_IMAGE_v4.0",
+  "exact_original_matches": 926,
+  "exact_prefix_sha256": "d96b0eac4a17cea3a3522074279c9086f68c53b5e1504c374b6508e80829dffc",
+  "file": "Autoformalization/fifteen_theorem.ml",
+  "images": [
+    {
+      "bytes": 3876900864,
+      "name": "ckpt_ocamlrun_d26a4555-40000-3303a4b4a172a.dmtcp"
+    },
+    {
+      "bytes": 9316474880,
+      "name": "ckpt_ocamlrun_d26a4555-41000-38b1da263269d.dmtcp"
+    }
+  ],
+  "isolated_restore": {
+    "dispatcher_replied": true,
+    "elapsed_seconds": 16.62,
+    "exact_embedded_receipt_matched": true,
+    "native_replay_left_running": true,
+    "processes": 2
+  },
+  "last_original_position": "@binding:Autoformalization/fifteen_theorem.ml:27113:4:CROSS124_1_NEG1_3_UNIVERSAL:0",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}
