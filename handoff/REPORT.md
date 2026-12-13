@@ -154,6 +154,8 @@ The original Functionspaces driver matched all 408 rewritten sequents after plac
 
 `Multivariate/clifford.ml` recovered 32 automatic proofs from the original expressions. The original file replay matched all 96 rewritten sequents. [Replay evidence](evidence/multivariate-clifford-original-prerequisites-current-rule-compositions-saved-context.json)
 
+The original Model driver matched all 127 rewritten sequents after placing 112 independent automatic exports. The selected proofs went from 55,299 explicit type annotations to 1,791. [Replay evidence](evidence/model-exact-original-driver-automatic-origins.json)
+
 ## Readability and the reported examples
 
 Six automatic Metric proof reprints reduced explicit type annotations from 56,829 to 399. All six passed independent checking. The complete original loader matched 2,464 rewritten sequents. [Replay evidence](evidence/metric-ranked-archived-compaction.json)
