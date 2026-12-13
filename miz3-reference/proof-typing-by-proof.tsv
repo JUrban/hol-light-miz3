@@ -37767,7 +37767,9 @@ Functionspaces/L2.ml	@binding:Functionspaces/L2.ml:170:4:SQ_RULE_SUB:0	0	0
 Functionspaces/L2.ml	@binding:Functionspaces/L2.ml:172:4:ABS_POW_2:0	0	0
 Functionspaces/L2.ml	@binding:Functionspaces/L2.ml:213:4:RINPROD_SELF_POS:0	0	0
 Functionspaces/L2.ml	@binding:Functionspaces/L2.ml:29:2:__miz3_local_1591:0	0	0
+Functionspaces/L2.ml	@binding:Functionspaces/L2.ml:42:4:FRECHET_REAL_DERIVATIVE_UNIQUE_WITHIN_CLOSED_INTERVAL:0	0	0
 Functionspaces/L2.ml	@binding:Functionspaces/L2.ml:87:4:REAL_POW2_0:0	0	0
+Functionspaces/L2.ml	@binding:Functionspaces/L2.ml:90:4:RINPROD_ALMOST_ZERO:0	0	0
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:183:4:CFUN_SUB_THM:0	0	0
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:187:4:CFUN_ADD_THM:0	0	0
 Functionspaces/cfunspace.ml	@binding:Functionspaces/cfunspace.ml:2243:4:CFUN_SUM_CLAUSES_NUMSEG:0	0	0

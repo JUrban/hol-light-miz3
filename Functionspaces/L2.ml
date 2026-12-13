@@ -47,23 +47,18 @@ let r_inprod = new_definition
 (*theorems. We will conclude all properties in one theorem at the very end   *)
 (*****************************************************************************)
 
-let FRECHET_REAL_DERIVATIVE_UNIQUE_WITHIN_CLOSED_INTERVAL = prove
+let FRECHET_REAL_DERIVATIVE_UNIQUE_WITHIN_CLOSED_INTERVAL = Miz3_inline.prove
 (`!f f' f'' x a b.
      a < b /\ x IN real_interval[a,b] /\
      (f has_real_derivative f') (atreal x within (real_interval[a,b])) /\
      (f has_real_derivative f'') (atreal x within (real_interval[a,b]))
      ==> f' = f''`,
-  let tem = REWRITE_RULE[MESON[] `A/\B/\C ==> Q <=> C ==> A /\ B ==> Q `]
-  FRECHET_DERIVATIVE_UNIQUE_WITHIN_CLOSED_INTERVAL in
-  REPEAT GEN_TAC THEN REWRITE_TAC[HAS_REAL_FRECHET_DERIVATIVE_WITHIN ]
-  THEN   REWRITE_TAC[MESON[] `A/\B/\C ==> Q <=> C ==> A /\ B ==> Q `;
-  IMAGE_LIFT_REAL_INTERVAL ] THEN
-  DISCH_THEN  (ASSUME_TAC o (MATCH_MP tem)) THEN
-  POP_ASSUM(ASSUME_TAC o( SIMP_RULE[LIFT_IN_INTERVAL ;DIMINDEX_1;LIFT_DROP;
-  ARITH_RULE`x <= i /\ i <= x <=> i=(x:num)`;lift;LAMBDA_BETA])) THEN
-  DISCH_THEN (fun th1 -> POP_ASSUM (MP_TAC o (SIMP_RULE[GSYM LIFT_EQ_CMUL;
-  LIFT_EQ])o(Pa.SPEC `vec 1:`)o (SIMP_RULE[th1;FUN_EQ_THM])))
-  THEN   REWRITE_TAC[]);;
+  ("@binding:Functionspaces/L2.ml:42:4:FRECHET_REAL_DERIVATIVE_UNIQUE_WITHIN_CLOSED_INTERVAL:0", {miz|!f f' f'' x a b.
+     a < b /\ x IN real_interval[a,b] /\
+     (f has_real_derivative f') (atreal x within (real_interval[a,b])) /\
+     (f has_real_derivative f'') (atreal x within (real_interval[a,b]))
+     ==> f' = f'' by exec_tactic "let tem = REWRITE_RULE[MESON[] `A/\\B/\\C ==> Q <=> C ==> A /\\ B ==> Q `]\n  FRECHET_DERIVATIVE_UNIQUE_WITHIN_CLOSED_INTERVAL in\n  REPEAT GEN_TAC THEN REWRITE_TAC[HAS_REAL_FRECHET_DERIVATIVE_WITHIN ]\n  THEN   REWRITE_TAC[MESON[] `A/\\B/\\C ==> Q <=> C ==> A /\\ B ==> Q `;\n  IMAGE_LIFT_REAL_INTERVAL ] THEN\n  DISCH_THEN  (ASSUME_TAC o (MATCH_MP tem)) THEN\n  POP_ASSUM(ASSUME_TAC o( SIMP_RULE[LIFT_IN_INTERVAL ;DIMINDEX_1;LIFT_DROP;\n  ARITH_RULE`x <= i /\\ i <= x <=> i=(x:num)`;lift;LAMBDA_BETA])) THEN\n  DISCH_THEN (fun th1 -> POP_ASSUM (MP_TAC o (SIMP_RULE[GSYM LIFT_EQ_CMUL;\n  LIFT_EQ])o(Pa.SPEC `vec 1:`)o (SIMP_RULE[th1;FUN_EQ_THM])))\n  THEN   REWRITE_TAC[]";
+|miz}));;
 
 let  cfun_almost_zero = new_specification ["cfun_almost_zero"]
 (Miz3_inline.prove(`?f.(?k. real_negligible k /\ !x. ~(x IN k) ==> f x = Cx(&0))`,
@@ -346,61 +341,10 @@ let REAL_POW2_0 = (Miz3_inline.theorem "@binding:Functionspaces/L2.ml:87:4:REAL_
   (SPEC `&0` REAL_SOS_EQ_0);
 |miz});;
 
-let RINPROD_ALMOST_ZERO = prove(
+let RINPROD_ALMOST_ZERO = Miz3_inline.prove(
  `!f. f IN sq_integrable ==> (r_inprod f f = Cx (&0) <=> is_almost_zero1  f)`,
- REWRITE_TAC[sq_integrable;r_inprod;r_inprod;RE_CX;IM_CX;GSYM CX_DEF;
-COMPLEX_MUL_CNJ;GSYM CX_POW;REAL_INTEGRAL_0; CX_INJ] THEN
-REPEAT STRIP_TAC THEN EQ_TAC THENL[
- POP_ASSUM MP_TAC THEN REWRITE_TAC[MESON[] `P==>Q==>A <=> P/\Q ==>A`] THEN
- DISCH_THEN (fun thm -> ASSUME_TAC(REWRITE_RULE
- [GSYM HAS_REAL_INTEGRAL_INTEGRABLE_INTEGRAL] thm) THEN MP_TAC thm) THEN
-Pa.SUBGOAL_THEN `!a b. (\x. norm (f x) pow 2) real_integrable_on (real_interval[a,b]):`
-        ASSUME_TAC THENL[
-        RULE_ASSUM_TAC(REWRITE_RULE[HAS_REAL_INTEGRAL_ALT;SET_RULE `x IN (:real)`;ETA_AX])
-        THEN ASM_REWRITE_TAC[];ALL_TAC]
-THEN MP_TAC (Pa.SPEC `(\x. norm ((f:real->complex) x) pow 2):`
-HAS_REAL_DERIVATIVE_INDEFINITE_INTEGRAL) THEN ASM_REWRITE_TAC[] THEN
-MP_TAC (Pa.SPEC `(\x. norm ((f:real->complex) x) pow 2):`
-REAL_INTEGRA_ZERO_SUBINTERVALS) THEN
-ASM_SIMP_TAC[REAL_LE_POW_2;HAS_REAL_INTEGRAL_INTEGRABLE_INTEGRAL]
-THEN DISCH_TAC THEN ASM_REWRITE_TAC[] THEN
-SUBGOAL_THEN `(!a b. ?k. real_negligible k /\
-          (!x. x IN real_interval [a,b] DIFF k
-               ==> ((\x. &0) has_real_derivative norm ((f:real->complex) x) pow 2)
-                   (atreal x within real_interval [a,b]))) ==>
-                (!a b.
-      ?k. real_negligible k /\
-          (!x. x IN real_interval [a,b] DIFF k ==> norm (f x) pow 2 = &0))`
-                  ASSUME_TAC
- THENL[REPEAT STRIP_TAC THEN
- POP_ASSUM (MP_TAC o SPECL [`a:real`;`b:real`]) THEN REPEAT STRIP_TAC
- THEN Pa.ASM_CASES_TAC `a < b:` THENL[
- Pa.EXISTS_TAC `k:` THEN ASM_SIMP_TAC[] THEN
- ASSUME_TAC (Pa.SPECL [`&0:`;`atreal x within real_interval [a,b]:`] HAS_REAL_DERIVATIVE_CONST)
-  THEN REPEAT STRIP_TAC THEN
-  MATCH_MP_TAC FRECHET_REAL_DERIVATIVE_UNIQUE_WITHIN_CLOSED_INTERVAL
-  THEN MAP_EVERY Pa.EXISTS_TAC [`(\x. &0):`;`x':`;`a:`;`b:`] THEN
-  ASM_SIMP_TAC[]  THEN ASM_MESON_TAC[IN_DIFF ];
-  Pa.EXISTS_TAC `{a}:`
-  THEN ASM_SIMP_TAC[REAL_NEGLIGIBLE_FINITE ;FINITE_SING;real_interval;IN_ELIM_THM;IN_DIFF;IN_SING]
-  THEN ASM_MESON_TAC[REAL_FIELD `~(a < b) /\ (a <= x /\ x <= b) /\
-  ~(x = a) <=> F`]];ALL_TAC] THEN
-        DISCH_THEN (fun th -> POP_ASSUM (fun th1 -> ASSUME_TAC
-        (SIMP_RULE[REAL_POW2_0;COMPLEX_NORM_ZERO ](MATCH_MP th1 th))))
-  THEN ASM_SIMP_TAC[is_almost_zero];ALL_TAC] THEN
-  REWRITE_TAC[is_almost_zero] THEN REPEAT STRIP_TAC
-  THEN  MATCH_MP_TAC REAL_INTEGRAL_UNIQUE THEN
-  REWRITE_TAC[HAS_REAL_INTEGRAL_ALT;SET_RULE `x IN (:real)`] THEN
-   Pa.SUBGOAL_THEN `!a b. ((\x. norm (f x) pow 2) has_real_integral &0)
-     (real_interval [a,b]):` ASSUME_TAC
-   THENL[
-   IMP_REWRITE_TAC[HAS_REAL_INTEGRAL_NEGLIGIBLE;REAL_POW2_0;COMPLEX_NORM_ZERO ];
-   ALL_TAC] THEN REPEAT STRIP_TAC THENL
-   [ASM_MESON_TAC[HAS_REAL_INTEGRAL_INTEGRABLE];
-   EXISTS_TAC  `&1` THEN ASM_SIMP_TAC [REAL_ARITH `&0 < &1`] THEN
-   REPEAT STRIP_TAC THEN
-   IMP_REWRITE_TAC[REAL_INTEGRAL_UNIQUE] THEN EXISTS_TAC  `&0` THEN
-   ASM_SIMP_TAC [REAL_ARITH `&0 - &0 = &0`;REAL_ABS_NUM]]);;
+ ("@binding:Functionspaces/L2.ml:90:4:RINPROD_ALMOST_ZERO:0", {miz|!f. f IN sq_integrable ==> (r_inprod f f = Cx (&0) <=> is_almost_zero1  f) by exec_tactic "REWRITE_TAC[sq_integrable;r_inprod;r_inprod;RE_CX;IM_CX;GSYM CX_DEF;\nCOMPLEX_MUL_CNJ;GSYM CX_POW;REAL_INTEGRAL_0; CX_INJ] THEN\nREPEAT STRIP_TAC THEN EQ_TAC THENL[\n POP_ASSUM MP_TAC THEN REWRITE_TAC[MESON[] `P==>Q==>A <=> P/\\Q ==>A`] THEN\n DISCH_THEN (fun thm -> ASSUME_TAC(REWRITE_RULE\n [GSYM HAS_REAL_INTEGRAL_INTEGRABLE_INTEGRAL] thm) THEN MP_TAC thm) THEN\nPa.SUBGOAL_THEN `!a b. (\\x. norm (f x) pow 2) real_integrable_on (real_interval[a,b]):`\n        ASSUME_TAC THENL[\n        RULE_ASSUM_TAC(REWRITE_RULE[HAS_REAL_INTEGRAL_ALT;SET_RULE `x IN (:real)`;ETA_AX])\n        THEN ASM_REWRITE_TAC[];ALL_TAC]\nTHEN MP_TAC (Pa.SPEC `(\\x. norm ((f:real->complex) x) pow 2):`\nHAS_REAL_DERIVATIVE_INDEFINITE_INTEGRAL) THEN ASM_REWRITE_TAC[] THEN\nMP_TAC (Pa.SPEC `(\\x. norm ((f:real->complex) x) pow 2):`\nREAL_INTEGRA_ZERO_SUBINTERVALS) THEN\nASM_SIMP_TAC[REAL_LE_POW_2;HAS_REAL_INTEGRAL_INTEGRABLE_INTEGRAL]\nTHEN DISCH_TAC THEN ASM_REWRITE_TAC[] THEN\nSUBGOAL_THEN `(!a b. ?k. real_negligible k /\\\n          (!x. x IN real_interval [a,b] DIFF k\n               ==> ((\\x. &0) has_real_derivative norm ((f:real->complex) x) pow 2)\n                   (atreal x within real_interval [a,b]))) ==>\n                (!a b.\n      ?k. real_negligible k /\\\n          (!x. x IN real_interval [a,b] DIFF k ==> norm (f x) pow 2 = &0))`\n                  ASSUME_TAC\n THENL[REPEAT STRIP_TAC THEN\n POP_ASSUM (MP_TAC o SPECL [`a:real`;`b:real`]) THEN REPEAT STRIP_TAC\n THEN Pa.ASM_CASES_TAC `a < b:` THENL[\n Pa.EXISTS_TAC `k:` THEN ASM_SIMP_TAC[] THEN\n ASSUME_TAC (Pa.SPECL [`&0:`;`atreal x within real_interval [a,b]:`] HAS_REAL_DERIVATIVE_CONST)\n  THEN REPEAT STRIP_TAC THEN\n  MATCH_MP_TAC FRECHET_REAL_DERIVATIVE_UNIQUE_WITHIN_CLOSED_INTERVAL\n  THEN MAP_EVERY Pa.EXISTS_TAC [`(\\x. &0):`;`x':`;`a:`;`b:`] THEN\n  ASM_SIMP_TAC[]  THEN ASM_MESON_TAC[IN_DIFF ];\n  Pa.EXISTS_TAC `{a}:`\n  THEN ASM_SIMP_TAC[REAL_NEGLIGIBLE_FINITE ;FINITE_SING;real_interval;IN_ELIM_THM;IN_DIFF;IN_SING]\n  THEN ASM_MESON_TAC[REAL_FIELD `~(a < b) /\\ (a <= x /\\ x <= b) /\\\n  ~(x = a) <=> F`]];ALL_TAC] THEN\n        DISCH_THEN (fun th -> POP_ASSUM (fun th1 -> ASSUME_TAC\n        (SIMP_RULE[REAL_POW2_0;COMPLEX_NORM_ZERO ](MATCH_MP th1 th))))\n  THEN ASM_SIMP_TAC[is_almost_zero];ALL_TAC] THEN\n  REWRITE_TAC[is_almost_zero] THEN REPEAT STRIP_TAC\n  THEN  MATCH_MP_TAC REAL_INTEGRAL_UNIQUE THEN\n  REWRITE_TAC[HAS_REAL_INTEGRAL_ALT;SET_RULE `x IN (:real)`] THEN\n   Pa.SUBGOAL_THEN `!a b. ((\\x. norm (f x) pow 2) has_real_integral &0)\n     (real_interval [a,b]):` ASSUME_TAC\n   THENL[\n   IMP_REWRITE_TAC[HAS_REAL_INTEGRAL_NEGLIGIBLE;REAL_POW2_0;COMPLEX_NORM_ZERO ];\n   ALL_TAC] THEN REPEAT STRIP_TAC THENL\n   [ASM_MESON_TAC[HAS_REAL_INTEGRAL_INTEGRABLE];\n   EXISTS_TAC  `&1` THEN ASM_SIMP_TAC [REAL_ARITH `&0 < &1`] THEN\n   REPEAT STRIP_TAC THEN\n   IMP_REWRITE_TAC[REAL_INTEGRAL_UNIQUE] THEN EXISTS_TAC  `&0` THEN\n   ASM_SIMP_TAC [REAL_ARITH `&0 - &0 = &0`;REAL_ABS_NUM]]";
+|miz}));;
 
 let ALOMST_ZERO_ZERO = Miz3_inline.prove
  (`!f g. is_almost_zero1 f ==> r_inprod g f = Cx(&0)`,

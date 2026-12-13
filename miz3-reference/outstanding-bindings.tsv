@@ -229,8 +229,6 @@ selector	producer	independent_checker	run	detail
 @binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:3576:4:Taylor_interval.second_derivative_div_bounds:0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Failure("unsupported HOL theorem expression: ")
 @binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:3576:4:Taylor_interval.second_derivative_div_bounds:0	checked	errors=1,0,0	runs/taylor-original-driver/4b1475033ed031e5fa85/	readable-structured
 @binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:814:4:Taylor_interval.derivative_sum_numseg:0	source_failed		runs/taylor-original-driver/4b1475033ed031e5fa85/	Failure("derivative (\\x. f x + g x) x does not match any subterm in the goal")
-@binding:Functionspaces/L2.ml:42:4:FRECHET_REAL_DERIVATIVE_UNIQUE_WITHIN_CLOSED_INTERVAL:0	check_failed		runs/functionspaces-resumed-edition-inputs/4621c9b553b9f1481d71/	header=true errors=7,0,0
-@binding:Functionspaces/L2.ml:90:4:RINPROD_ALMOST_ZERO:0	check_failed		runs/functionspaces-resumed-edition-inputs/4621c9b553b9f1481d71/	header=true errors=0,1,0
 @binding:Geometric_Algebra/geometricalgebra.ml:169:4:HAS_PSEUDO_SIZE_0:0	source_failed		runs/geometric-algebra-driver/3bc1b698e28c417bd0d0/	Failure("unsupported HOL theorem expression: define_pseudo_finite_type")
 @binding:Geometric_Algebra/geometricalgebra.ml:169:4:HAS_PSEUDO_SIZE_0:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: define_pseudo_finite_type")
 @binding:Geometric_Algebra/geometricalgebra.ml:170:4:HAS_PSEUDO_SIZE_1:0	source_failed		runs/geometric-algebra-driver/3bc1b698e28c417bd0d0/	Failure("unsupported HOL theorem expression: define_pseudo_finite_type")

@@ -1,0 +1,17 @@
+@binding:Functionspaces/L2.ml:29:2:__miz3_local_1591:0	checked
+@binding:Functionspaces/L2.ml:42:4:FRECHET_REAL_DERIVATIVE_UNIQUE_WITHIN_CLOSED_INTERVAL:0	checked
+@binding:Functionspaces/L2.ml:61:0:__miz3_local_3352:0	checked
+@binding:Functionspaces/L2.ml:68:4:REAL_INTEGRA_ZERO_SUBINTERVALS:0	checked
+@binding:Functionspaces/L2.ml:87:4:REAL_POW2_0:0	checked
+@binding:Functionspaces/L2.ml:90:4:RINPROD_ALMOST_ZERO:0	checked
+@binding:Functionspaces/L2.ml:146:4:ALOMST_ZERO_ZERO:0	checked
+@binding:Functionspaces/L2.ml:164:4:RINPROD_ZERO_EQ:0	checked
+@binding:Functionspaces/L2.ml:169:4:SQ_RULE:0	checked
+@binding:Functionspaces/L2.ml:170:4:SQ_RULE_SUB:0	checked
+@binding:Functionspaces/L2.ml:172:4:ABS_POW_2:0	checked
+@binding:Functionspaces/L2.ml:174:4:SQ_INTEGRABLE_SUBSPACE:0	checked
+@binding:Functionspaces/L2.ml:213:4:RINPROD_SELF_POS:0	checked
+@binding:Functionspaces/L2.ml:222:4:RINPROD_CNJ:0	checked
+@binding:Functionspaces/L2.ml:261:4:RINPROD_RSMUL:0	checked
+@binding:Functionspaces/L2.ml:329:4:RINPROD_LADD:0	checked
+@binding:Functionspaces/L2.ml:454:4:SQ_INTEGRABLE_INNER_SPACE:0	checked
