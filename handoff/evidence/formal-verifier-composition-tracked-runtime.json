@@ -1,0 +1,48 @@
+{
+  "archive": "formal-verifier-composition-tracked-runtime/archives/495b36abb13062ec6026.zip",
+  "checkpoint": "native-207.zip",
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47704",
+  "importer_commit": "46ef08006cdf5317c93e9bf9a146a5981ef73da0",
+  "original_context": {
+    "files": {
+      "Formal_ineqs/verifier/m_verifier.hl": "6a27a7aff5f096661cc42309f7d45a18e8ea7528ed4d8707677aeaf3f216aacb"
+    },
+    "loads": [
+      "Formal_ineqs/make.ml"
+    ],
+    "original_driver": "Formal_ineqs/make.ml",
+    "original_driver_sha256": "33436ce0ed242c0e0ec1995db0f5b327edcf16b8df0f1dea3704789fa3390efc",
+    "original_source_sha256": "315e836fc1cc0fbe0cdd74b68a97c16e4cf68fdea895c31bcda46488d283c6ab",
+    "shared_needs_in_order": [
+      "Multivariate/realanalysis.ml"
+    ],
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+  },
+  "selected": {
+    "@binding:Formal_ineqs/verifier/m_verifier.hl:285:4:M_verifier.M_CELL_PASS_INTERVAL_LEMMA':0": {
+      "original_sequent_sha256": "3aa6a482eb3f9ff53b394fcdf9dd72b62857e9b4060ef37e6d95b1a91624e6e2",
+      "proof_sha256": "dc1434ee8630e1a8a60f60567193804870a6529cef7da0f8a2a532c333a1c446"
+    },
+    "@binding:Formal_ineqs/verifier/m_verifier.hl:290:4:M_verifier.M_CELL_LIST_PASS1_INTERVAL_LEMMA':0": {
+      "original_sequent_sha256": "5ba5a8dde3ebcda98e32fe4f3d9aa5b20ebbac80077a2b7a17d978a6b81bf308",
+      "proof_sha256": "76c3c50313d940d79c0c820ee98768cc76d948688c23fd8e812d140e8db747f1"
+    },
+    "@binding:Formal_ineqs/verifier/m_verifier.hl:365:4:M_verifier.M_CELL_PASS_SUBDOMAIN':0": {
+      "original_sequent_sha256": "4f1c1e1bc585f73e19e5156fb56dec17ebaf3766d59ce960953a93b35d73bd31",
+      "proof_sha256": "5c646fb17259a70ea742c5a319617b6a49df8b32c0f0cb490bb6d56fab1ec4c7"
+    },
+    "@binding:Formal_ineqs/verifier/m_verifier.hl:369:4:M_verifier.M_CELL_LIST_PASS_SUBDOMAIN':0": {
+      "original_sequent_sha256": "20b7f083da866aa77d5623cdd0d5948f8c6deaf236cc86114d833321d0d17fe3",
+      "proof_sha256": "cd3ff8ba85e906cf7c047ec91504e3e388a05c9d551befdf20285747c8c76046"
+    },
+    "@binding:Formal_ineqs/verifier/m_verifier.hl:41:4:M_verifier.BOUNDED_INTERVAL_ARITH_IMP_HI':0": {
+      "original_sequent_sha256": "b54ef05bb1b69f32a35798f5c8d0a874499b8f0a1d2d4981e389a7124d24016b",
+      "proof_sha256": "51155e3530aa77f67850dfaf2bade97481c9091e23e202c468634a6d9f4dc309"
+    },
+    "@binding:Formal_ineqs/verifier/m_verifier.hl:45:4:M_verifier.BOUNDED_INTERVAL_ARITH_IMP_LO':0": {
+      "original_sequent_sha256": "488cb85ac0558e3d681893be38f7913f9c600fc8771d61df23d920a2e95becb8",
+      "proof_sha256": "7f4792fda2336a5b613c9a1d7fe7a13f291a59c7f2e2ba17e86d30aa2ac7f608"
+    }
+  },
+  "whole_original_sequents": 39
+}
