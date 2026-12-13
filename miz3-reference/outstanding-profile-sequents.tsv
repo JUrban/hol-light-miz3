@@ -438,8 +438,6 @@ EC/make	@binding:EC/edwards25519.ml:120:4:GROUP_ELEMENT_ORDER_EDWARDS25519_E2551
 EC/make	@binding:EC/edwards448.ml:140:4:GROUP_ELEMENT_ORDER_EDWARDS448_E448:0	d03821eed78ceb390fcc6e386eff0fc7
 EC/make	@binding:EC/edwards448.ml:153:4:GROUP_ELEMENT_ORDER_EDWARDS448_F448:0	76b3a8b25412c3243792d74ad7e8f9ac
 EC/make	@binding:EC/edwards448.ml:166:4:GROUP_ELEMENT_ORDER_EDWARDS448_H448:0	b21439931528b2016e7f9e760f9e6de5
-EC/make	@binding:EC/nistp521.ml:114:4:NO_ROOTS_P521:0	6625bea3a6cc58b03f75af98ab4e158c
-EC/make	@binding:EC/nistp521.ml:122:4:GROUP_ELEMENT_ORDER_G521:0	b6153f449538366b4f17f65c713064e1
 100/feuerbach	@binding:Library/permutations.ml:1036:4:sign:0	1147b860d049f67d5a51dddf6871d6c4
 100/feuerbach	@binding:Library/permutations.ml:1039:4:SIGN_NZ:0	12fd302b5fd29b79a5376bece4c96876
 100/feuerbach	@binding:Library/permutations.ml:1043:4:SIGN_I:0	24aa5eaf0415121461df2682e9c8eb65

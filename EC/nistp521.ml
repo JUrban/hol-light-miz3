@@ -345,22 +345,20 @@ qed by REWRITE_TAC [p521_group], sufficient;
 
 add_ecgroup [p_521; b_521] P521_GROUP;;
 
-let NO_ROOTS_P521 = prove
+let NO_ROOTS_P521 = Miz3_inline.prove
  (`!x:int. ~((x pow 3 - &3 * x + &b_521 == &0) (mod &p_521))`,
-  EXCLUDE_MODULAR_CUBIC_ROOTS_TAC PRIME_P521 [p_521;b_521]);;
+  ("@binding:EC/nistp521.ml:114:4:NO_ROOTS_P521:0", {miz|!x:int. ~((x pow 3 - &3 * x + &b_521 == &0) (mod &p_521)) by exec_tactic "EXCLUDE_MODULAR_CUBIC_ROOTS_TAC PRIME_P521 [p_521;b_521]";
+|miz}));;
 
 let GENERATOR_IN_GROUP_CARRIER_521 = Miz3_inline.prove
  (`G_521 IN group_carrier p521_group`,
   ("@binding:EC/nistp521.ml:118:4:GENERATOR_IN_GROUP_CARRIER_521:0", {miz|G_521 IN group_carrier p521_group by (REWRITE_TAC [G_521] THEN CONV_TAC ECGROUP_CARRIER_CONV);
 |miz}));;
 
-let GROUP_ELEMENT_ORDER_G521 = prove
+let GROUP_ELEMENT_ORDER_G521 = Miz3_inline.prove
  (`group_element_order p521_group G_521 = n_521`,
-  SIMP_TAC[GROUP_ELEMENT_ORDER_UNIQUE_PRIME; GENERATOR_IN_GROUP_CARRIER_521;
-           PRIME_N521] THEN
-  REWRITE_TAC[G_521; el 1 (CONJUNCTS P521_GROUP); option_DISTINCT] THEN
-  REWRITE_TAC[n_521] THEN CONV_TAC(LAND_CONV ECGROUP_POW_CONV) THEN
-  REFL_TAC);;
+  ("@binding:EC/nistp521.ml:122:4:GROUP_ELEMENT_ORDER_G521:0", {miz|group_element_order p521_group G_521 = n_521 by exec_tactic "SIMP_TAC[GROUP_ELEMENT_ORDER_UNIQUE_PRIME; GENERATOR_IN_GROUP_CARRIER_521;\n           PRIME_N521] THEN\n  REWRITE_TAC[G_521; el 1 (CONJUNCTS P521_GROUP); option_DISTINCT] THEN\n  REWRITE_TAC[n_521] THEN CONV_TAC(LAND_CONV ECGROUP_POW_CONV) THEN\n  REFL_TAC";
+|miz}));;
 
 let FINITE_GROUP_CARRIER_P521 = Miz3_inline.prove
  (`FINITE(group_carrier p521_group)`,

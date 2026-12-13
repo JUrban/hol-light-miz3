@@ -86,10 +86,7 @@ EC/nistp192.ml	extension-first-concrete-ec-original-context-inline	EC/make.ml	14
 EC/nistp224.ml	extension-first-concrete-ec-original-context-inline	EC/make.ml	ec81b89ed3e77d7b74ef4798ffa860fea72c0d671b646dfb70b13ce917e7b798	file returned before driver completion
 EC/nistp256.ml	extension-nistp256-original-context-long-proof-inline	EC/make.ml	95955e72987671d4c4ded7244162661be450ed6d344b40599a936ea4ef7ea85b	completed
 EC/nistp384.ml	extension-ec-nistp384-direct-original-tactic-batch-inline	EC/nistp384.ml	c6bfb75e3855bbfcdf441da99225644de41c998fad9ea77eadf7d3437a02571d	completed
-EC/nistp521.ml	extension-ec-concrete-original-driver-steps-600-checked-10	EC/make.ml	33732859b38c7ef5d255d79675ed3cd6707559bc019a0c47efc5e9efe1ad1935	file returned before driver completion
-EC/nistp521.ml	extension-ec-concrete-original-driver-steps-600-checked-11	EC/make.ml	33732859b38c7ef5d255d79675ed3cd6707559bc019a0c47efc5e9efe1ad1935	completed
-EC/nistp521.ml	extension-ec-concrete-original-driver-steps-600-checked-3	EC/make.ml	33732859b38c7ef5d255d79675ed3cd6707559bc019a0c47efc5e9efe1ad1935	file returned before driver completion
-EC/nistp521.ml	extension-ec-concrete-original-driver-steps-600-checked-6	EC/make.ml	33732859b38c7ef5d255d79675ed3cd6707559bc019a0c47efc5e9efe1ad1935	file returned before driver completion
+EC/nistp521.ml	extension-ec-nistp521-direct-original-tactic-batch-inline	EC/nistp521.ml	02a1b860c7b6efe6611a48c693f258186b5476a46fbe32784d0b58d8c1dd91a0	completed
 EC/projective.ml	extension-ec-structural-original-prefix-inline	EC/make.ml	9d3476c2db5dd8d3ee27308aa8523be3908a9f0ebe9f885e90a9164205222842	file returned before driver completion
 EC/secp192k1.ml	extension-ec-concrete-original-driver-steps-600-checked-10	EC/make.ml	b0c7548746bf02cc80ebf9e2a97a96276c47203ab9dc9094e5fa4062cfe45f39	file returned before driver completion
 EC/secp192k1.ml	extension-ec-concrete-original-driver-steps-600-checked-11	EC/make.ml	b0c7548746bf02cc80ebf9e2a97a96276c47203ab9dc9094e5fa4062cfe45f39	completed

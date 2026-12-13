@@ -529,7 +529,7 @@ source/EC/ccsm2.ml	loaded as dependency	EC/ccsm2.ml
 source/EC/nistp256.ml	loaded as dependency	EC/nistp256.ml	
 source/EC/wei25519.ml	loaded as dependency	EC/wei25519.ml	
 source/EC/nistp384.ml	checked	EC/nistp384.ml	runs/ec-nistp384-direct-original-tactic-batch/204fec3c8aadd42f064cb37e3248e8dd/|runs/ec-nistp384-direct-original-tactic-batch/9f279869c2ba0c44fd0e349844eb3786/
-source/EC/nistp521.ml	source load observed; binding coverage pending	EC/nistp521.ml	
+source/EC/nistp521.ml	checked	EC/nistp521.ml	runs/ec-nistp521-direct-original-tactic-batch/03885e91993753599b553d0fd42aebc3/|runs/ec-nistp521-direct-original-tactic-batch/eca5595825cf839f248a0e9832f1ca82/
 source/EC/secp256k1.ml	loaded as dependency	EC/secp256k1.ml	
 source/EC/curve25519.ml	loaded as dependency	EC/curve25519.ml	
 source/EC/edwards25519.ml	source load observed; binding coverage pending	EC/edwards25519.ml	

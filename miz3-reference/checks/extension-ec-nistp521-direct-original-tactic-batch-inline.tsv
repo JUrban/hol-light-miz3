@@ -1,0 +1,15 @@
+@binding:EC/nistp521.ml:35:4:P_521:0	checked
+@binding:EC/nistp521.ml:39:4:PRIME_P521:0	checked
+@binding:EC/nistp521.ml:53:4:PRIME_N521:0	checked
+@binding:EC/nistp521.ml:77:4:SANITY_CHECK_521:0	checked
+@binding:EC/nistp521.ml:93:4:P521_GROUP:0	checked
+@binding:EC/nistp521.ml:114:4:NO_ROOTS_P521:0	checked
+@binding:EC/nistp521.ml:118:4:GENERATOR_IN_GROUP_CARRIER_521:0	checked
+@binding:EC/nistp521.ml:122:4:GROUP_ELEMENT_ORDER_G521:0	checked
+@binding:EC/nistp521.ml:130:4:FINITE_GROUP_CARRIER_P521:0	checked
+@binding:EC/nistp521.ml:136:4:SIZE_P521_GROUP:0	checked
+@binding:EC/nistp521.ml:173:4:P521_GROUP_ORDER:0	checked
+@binding:EC/nistp521.ml:177:4:P521_GROUP_ELEMENT_ORDER:0	checked
+@binding:EC/nistp521.ml:183:4:GENERATED_P521_GROUP:0	checked
+@binding:EC/nistp521.ml:191:4:CYCLIC_P521_GROUP:0	checked
+@binding:EC/nistp521.ml:195:4:ABELIAN_P521_GROUP:0	checked
