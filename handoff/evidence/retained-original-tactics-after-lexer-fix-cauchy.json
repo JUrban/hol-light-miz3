@@ -1,0 +1,56 @@
+{
+  "checkpoint": "native-194.zip",
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47662",
+  "original_contexts": {
+    "Multivariate/cauchy.ml": {
+      "archives": [
+        "multivariate-cauchy-original-prerequisites-retained-tactics-after-lexer-fix/archives/5a651e3e05a0781d0eae.zip"
+      ],
+      "matched": 480,
+      "original_replay": {
+        "files": {
+          "Multivariate/cauchy.ml": "ff47b544e85e4c7a923cf1c8a3b0796a43ecfeefbcc277c8aa1bf2cba0eea7ba"
+        },
+        "loads": [
+          "Multivariate/cauchy.ml"
+        ],
+        "original_source_sha256": "d8da9b573df3a24423f36855aa8aeb851610b93e36031881d376396a8c60e7bb",
+        "shared_needs_in_order": [
+          "Library/binomial.ml",
+          "Library/iter.ml",
+          "Multivariate/moretop.ml"
+        ],
+        "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+      },
+      "proofs": {
+        "@binding:Multivariate/cauchy.ml:12733:4:OPEN_MAPPING_THM:0": {
+          "archive": "multivariate-cauchy-original-prerequisites-retained-tactics-after-lexer-fix/archives/5a651e3e05a0781d0eae.zip",
+          "original_sequent_sha256": "b6363b57a3760d777597c2fad4fee41c6a9ab222c9d9b343706cf8895900dd26",
+          "presentation": "readable-direct",
+          "proof_sha256": "45d9a148e77083e4a3ce8ce5eb5689034de6296ced10a76d8bb12ab88aa9e1a0"
+        },
+        "@binding:Multivariate/cauchy.ml:21224:4:TORHORST_CONFORMAL_EXTENSION_THEOREM:0": {
+          "archive": "multivariate-cauchy-original-prerequisites-retained-tactics-after-lexer-fix/archives/5a651e3e05a0781d0eae.zip",
+          "original_sequent_sha256": "f66702910ccc5a4dd3ec543772e72d7ca5a059cfc037e8e03f1f75d52d56a2ab",
+          "presentation": "readable-direct",
+          "proof_sha256": "8bd9f782e14baeb70c4f7ea9fc242ace6e0f679a5c355f5ed2b96d19ebdd1c7c"
+        },
+        "@binding:Multivariate/cauchy.ml:5423:4:CAUCHY_THEOREM_HOMOTOPIC_PATHS:0": {
+          "archive": "multivariate-cauchy-original-prerequisites-retained-tactics-after-lexer-fix/archives/5a651e3e05a0781d0eae.zip",
+          "original_sequent_sha256": "cbe679e362a83d45e2e4271410113184c43b96eeb94aae3c466336aa4f736358",
+          "presentation": "readable-direct",
+          "proof_sha256": "f4297ec777839542b54e2f7be32858e9afd44809d84d5ff7c032b2d5fb719c2c"
+        },
+        "@binding:Multivariate/cauchy.ml:5617:4:CAUCHY_THEOREM_HOMOTOPIC_LOOPS:0": {
+          "archive": "multivariate-cauchy-original-prerequisites-retained-tactics-after-lexer-fix/archives/5a651e3e05a0781d0eae.zip",
+          "original_sequent_sha256": "11a7e823a4ca5d51c9a51c554b79da0ce24bd498fca803ffd8c10afa1bb80e64",
+          "presentation": "readable-direct",
+          "proof_sha256": "5c2fd577f1e39a0f8f4409913a7183142f599819f3e69c550ac25d5c3d2024ef"
+        }
+      },
+      "selected_outcomes": {
+        "checked": 4
+      }
+    }
+  }
+}
