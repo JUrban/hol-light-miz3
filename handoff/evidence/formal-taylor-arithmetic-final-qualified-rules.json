@@ -1,0 +1,48 @@
+{
+  "archive": "formal-taylor-arithmetic-qualified-and-reflexivity-rules/archives/bff68b027cab40aec510.zip",
+  "checkpoint": "native-214.zip",
+  "original_replay": {
+    "files": {
+      "Formal_ineqs/taylor/m_taylor_arith.hl": "3a257893bca4ec8414d259b4e341460ff814f8aca7e94c4841a73da161654cf9"
+    },
+    "loads": [
+      "Formal_ineqs/make.ml"
+    ],
+    "original_driver": "Formal_ineqs/make.ml",
+    "original_driver_sha256": "33436ce0ed242c0e0ec1995db0f5b327edcf16b8df0f1dea3704789fa3390efc",
+    "original_source_sha256": "ec1127d9154f2ebdfa4592a900865343c0937030550fc44222b48e60393e94e2",
+    "shared_needs_in_order": [
+      "Multivariate/realanalysis.ml"
+    ],
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+  },
+  "release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47883",
+  "selected": {
+    "@binding:Formal_ineqs/taylor/m_taylor_arith.hl:1643:4:M_taylor_arith.float_neg1_eq:0": {
+      "earlier_original_sequent_matches": {
+        "dacb5010ce3a677bf3fb1879c8ec522fe3fb3ff923eebd571bb44407a17de2ab": [
+          true,
+          true
+        ]
+      },
+      "original_sequent_sha256": "dacb5010ce3a677bf3fb1879c8ec522fe3fb3ff923eebd571bb44407a17de2ab",
+      "proof_sha256": "c6b71beb10334075a8cfcd9caacc03e6d10e93e57ce65fb3384f7acd74a5e00a"
+    },
+    "@binding:Formal_ineqs/taylor/m_taylor_arith.hl:722:4:M_taylor_arith.all_n1_raw:0": {
+      "earlier_original_sequent_matches": {
+        "375aeeaab76d96921419426380efe1fff333cd190a938d913c7ad19a1bf75b0e": [
+          false,
+          true
+        ],
+        "66e4ca92194fa034b6686bdabbe4f09495163ed741926747f30234c1bee3c5ce": [
+          true,
+          true
+        ]
+      },
+      "original_sequent_sha256": "66e4ca92194fa034b6686bdabbe4f09495163ed741926747f30234c1bee3c5ce",
+      "proof_sha256": "b408e52c8c9fd97623ec225ccf6a0604465f452722d85195c956080188bcb51f"
+    }
+  },
+  "source": "Formal_ineqs/taylor/m_taylor_arith.hl",
+  "whole_original_sequents": 76
+}
