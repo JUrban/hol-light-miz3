@@ -520,9 +520,6 @@ EC/make	@binding:EC/xzprojective.ml:65:4:MONTGOMERY_XZDIFFADD:0	6c812a9446031e9a
 100/feuerbach	@binding:Library/permutations.ml:885:4:PERMUTATION_BIJECTIVE:0	6f09020dd6ff448cce0995488d955150
 100/feuerbach	@binding:Library/permutations.ml:941:4:PERMUTATION_INVERSE_WORKS:0	a7301dbc53b4d8b6ec56de6bda47bd1c
 100/feuerbach	@binding:Library/permutations.ml:946:4:PERMUTATION_INVERSE_COMPOSE:0	9682f36aa6c07d97f8a5391c8bb1784f
-100/feuerbach	@binding:Multivariate/convex.ml:15592:4:INVERSE_LIPSCHITZ_CONVEX_SPHERICAL_PROJECTION_EXPLICIT:0	ef9c81e4ef04f0e3e048558f49937117
-100/feuerbach	@binding:Multivariate/convex.ml:6113:4:ROTATION_TO_GENERAL_POSITION_EXISTS_GEN:0	fa6c296b5f71fad5a007e1843f471e33
-100/feuerbach	@binding:Multivariate/convex.ml:9008:4:KIRSZBRAUN:0	426236bb8e3f20c8a62cb24a3d490116
 100/feuerbach	@binding:Multivariate/determinants.ml:1000:4:MATRIX_INV_COFACTOR:0	c90f0598a741bb8f3af32ebef7425064
 100/feuerbach	@binding:Multivariate/determinants.ml:101:4:REAL_MUL_SUM:0	4db0f78cea2d7ed9d71c50ef4041e32b
 100/feuerbach	@binding:Multivariate/determinants.ml:1676:4:INTEGER_PRODUCT:0	b25032fadda1f58bb3ac2b4b843699ad
@@ -1627,9 +1624,6 @@ source/Multivariate/metric.ml	@binding:Multivariate/metric.ml:12456:4:__miz3_loc
 source/Multivariate/metric.ml	@binding:Multivariate/metric.ml:50:11:__miz3_local_2211:0	8fc03d9b4bb5f80f63b84a46d50c5209
 source/EC/montgomery.ml	@binding:EC/montgomery.ml:257:4:MONTGOMERY_ADD_ASSOC:0	91d1aeed5579670c440f2834451a2207
 source/EC/edwards448.ml	@binding:EC/edwards448.ml:140:4:GROUP_ELEMENT_ORDER_EDWARDS448_E448:0	d03821eed78ceb390fcc6e386eff0fc7
-source/Multivariate/convex.ml	@binding:Multivariate/convex.ml:15592:4:INVERSE_LIPSCHITZ_CONVEX_SPHERICAL_PROJECTION_EXPLICIT:0	ef9c81e4ef04f0e3e048558f49937117
-source/Multivariate/convex.ml	@binding:Multivariate/convex.ml:6113:4:ROTATION_TO_GENERAL_POSITION_EXISTS_GEN:0	fa6c296b5f71fad5a007e1843f471e33
-source/Multivariate/convex.ml	@binding:Multivariate/convex.ml:9008:4:KIRSZBRAUN:0	426236bb8e3f20c8a62cb24a3d490116
 source/Multivariate/paths.ml	@binding:Multivariate/paths.ml:18495:27:HOMOTOPIC_LOOPS_LINEAR:0	6804d3fb7712515e1fb1d53bef0a8bd8
 source/Multivariate/paths.ml	@binding:Multivariate/paths.ml:18495:4:HOMOTOPIC_PATHS_LINEAR:0	48d65c83d6d54b5147c04fb3c854adb2
 source/Multivariate/paths.ml	@binding:Multivariate/paths.ml:22081:26:DIMENSION_DIMENSION_LE:0	7e87ecac2fddfd04599ba75c2ae5e2fe

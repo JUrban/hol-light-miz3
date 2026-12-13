@@ -1,0 +1,13 @@
+{
+  "files": {
+    "Multivariate/convex.ml": "d7374065b5b27825cf645520a413e8143e6ae8cd368f03f4d6a0955e87de8f20"
+  },
+  "loads": [
+    "Multivariate/convex.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_needs_in_order": [
+    "Multivariate/topology.ml"
+  ],
+  "original_source_sha256": "7b0c9481a8273787dc7cb9910074c11bd228d8025697b96d797f53eb066c5f6e"
+}

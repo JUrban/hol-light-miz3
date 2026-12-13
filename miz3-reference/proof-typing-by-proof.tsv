@@ -22820,6 +22820,7 @@ Multivariate/convex.ml	@binding:Multivariate/convex.ml:14958:4:DENSE_COMPLEMENT_
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:14974:4:DENSE_COMPLEMENT_CONVEX:0	1	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:14986:4:DENSE_COMPLEMENT_CONVEX_CLOSED:0	1	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:15575:4:LIPSCHITZ_CONVEX_SPHERICAL_PROJECTION:0	1	1
+Multivariate/convex.ml	@binding:Multivariate/convex.ml:15592:4:INVERSE_LIPSCHITZ_CONVEX_SPHERICAL_PROJECTION_EXPLICIT:0	1	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:15599:15:__miz3_local_753756:0	1	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:15606:15:__miz3_local_754068:0	1	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:15622:15:__miz3_local_754917:0	1	1
@@ -23033,6 +23034,7 @@ Multivariate/convex.ml	@binding:Multivariate/convex.ml:5848:4:CONVEX_HULL_EXCHAN
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:5920:4:AFF_DIM_HYPERPLANE:0	1	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:6049:4:AFF_DIM_AFFINE_INTER_HYPERPLANE:0	1	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:6094:4:COLLINEAR_HYPERPLANE_2:0	1	1
+Multivariate/convex.ml	@binding:Multivariate/convex.ml:6113:4:ROTATION_TO_GENERAL_POSITION_EXISTS_GEN:0	1	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:614:4:AFFINE_HULL_2_ALT:0	1	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:632:4:AFFINE_HULL_0_2_EXPLICIT:0	1	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:6418:4:ROTATION_TO_GENERAL_POSITION_EXISTS:0	1	1
@@ -23116,6 +23118,7 @@ Multivariate/convex.ml	@binding:Multivariate/convex.ml:864:4:CONVEX_INTER:0	1	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:8654:4:COMPACT_CONVEX_COLLINEAR_SEGMENT:0	1	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:87:4:AFFINE_TRANSLATION:0	1	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:885:4:CONVEX_HALFSPACE_GE:0	1	1
+Multivariate/convex.ml	@binding:Multivariate/convex.ml:9008:4:KIRSZBRAUN:0	1	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:901:4:CONVEX_HYPERPLANE:0	1	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:934:4:CONVEX_HALFSPACE_GT:0	1	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:962:4:CONVEX_HALFSPACE_SGN:0	1	1
