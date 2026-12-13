@@ -128,4 +128,3 @@
 @binding:Jordan/jordan_curve_theorem.ml:30099:4:p_conn_hv_finite:0	original proof retained after in-context checker error
 @binding:Jordan/jordan_curve_theorem.ml:53940:4:infinite_image:0	original proof retained after in-context checker error
 @binding:Jordan/jordan_curve_theorem.ml:5687:4:terminal_unique:0	original proof retained after in-context checker error
-@binding:100/green.ml:4163:4:COMPLEX_GREEN_ALT:0	independently checked proof outside this source update

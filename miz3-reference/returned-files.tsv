@@ -19,7 +19,7 @@ file	run	load_files	released_sha256	run_status
 100/fourier.ml	extension-fourier-original-exact-retained-call-offsets-inline	100/fourier.ml	200dd7a4d8274bcea5dbeac7eb025d085fb6f4e819be105b3a30015a381dca0e	completed
 100/friendship.ml	extension-friendship-visible-edition-inline	100/friendship.ml	80012c81d88f7a38b0df5392a72dce477c61fcdd5fccc1ac97c301398d67761a	completed
 100/fta.ml	extension-fta-inline	100/fta.ml	a34a790e483cfe7b641549de6da6cb3df21fc893e0d80a444b73771a50a7fac4	completed
-100/green.ml	extension-100-green-original-prerequisites-retained-tactics-after-lexer-fix-inline	100/green.ml	86fccd05d700c3022a7ce2948cc15cc4c5ef9a7f32df1e4dca7ed33357e4cea7	completed
+100/green.ml	extension-green-nested-proof-original-dependencies-inline-prover-wrapper	100/green.ml	312f0b5ef403d9d288b44854029933fbf9747b43fd85e2aa45f02df35eb44fc7	completed
 100/heron.ml	extension-heron-inline	100/heron.ml	b07a907254b86410ea706e469e86917fa93f50a25777bed43148bf9895071617	completed
 100/independence.ml	extension-100-independence-original-prerequisites-inline	100/independence.ml	c8f0b60ee928c5b73a3e70961bf882cc3d4efc4efd5096c2a7998a338d2155c1	completed
 100/isoperimetric.ml	extension-100-isoperimetric-original-prerequisites-retained-tactics-after-lexer-fix-inline	100/isoperimetric.ml	8aa024a6ba069f8a922d8dc2f1500fecbb176d9de388861f0f2f118ec08146ac	completed

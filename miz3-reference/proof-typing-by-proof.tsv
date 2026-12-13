@@ -31713,6 +31713,7 @@ wf.ml	@binding:wf.ml:60:4:WF_DHAIN_TRANSITIVE:0	1	1
 100/green.ml	@binding:100/green.ml:376:4:INV_CEXP_II:0	0	0
 100/green.ml	@binding:100/green.ml:385:4:POLAR_CEXP_SIMPLIFY:0	0	0
 100/green.ml	@binding:100/green.ml:415:4:CEXP_2PII:0	0	0
+100/green.ml	@binding:100/green.ml:4163:4:COMPLEX_GREEN_ALT:0	0	0
 100/green.ml	@binding:100/green.ml:4180:27:__miz3_local_195173:0	0	0
 100/green.ml	@binding:100/green.ml:420:4:CEXP_0II:0	0	0
 100/green.ml	@binding:100/green.ml:430:4:NORM_CPOW_COMPLEX:0	0	0
