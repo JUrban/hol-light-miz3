@@ -47,7 +47,7 @@ file	proofs	exporter_recorded	archived_automatic	hand_edited	upstream_miz3	chang
 100/perfect.ml	16	0	0	0	0	0	16	0
 100/pick.ml	44	8	36	0	0	0	0	0
 100/piseries.ml	85	84	0	1	0	0	0	0
-100/platonic.ml	71	13	58	0	0	0	0	0
+100/platonic.ml	72	14	58	0	0	0	0	0
 100/pnt.ml	89	20	68	0	0	0	1	0
 100/polyhedron.ml	53	0	53	0	0	0	0	0
 100/primerecip.ml	7	0	0	0	0	0	7	0
@@ -421,7 +421,7 @@ Multivariate/make_complex.ml	0	0	0	0	0	0	0	0
 Multivariate/measure.ml	768	25	743	0	0	0	0	0
 Multivariate/metric.ml	2464	397	2034	0	0	0	33	0
 Multivariate/misc.ml	180	1	175	0	0	0	4	0
-Multivariate/moretop.ml	144	4	140	0	0	0	0	0
+Multivariate/moretop.ml	145	5	140	0	0	0	0	0
 Multivariate/msum.ml	83	77	0	0	0	0	6	0
 Multivariate/multivariate_database.ml	0	0	0	0	0	0	0	0
 Multivariate/paracompact.ml	36	2	34	0	0	0	0	0

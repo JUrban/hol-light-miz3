@@ -47,7 +47,7 @@ file	proofs	with_branch_helper	with_context_helper	branch_helper_occurrences	med
 100/perfect.ml	16	14	13	199	3490	43009
 100/pick.ml	44	5	5	455	4748	510206
 100/piseries.ml	85	17	17	1123	3518	325872
-100/platonic.ml	71	6	5	640	313	210639
+100/platonic.ml	72	6	5	640	313	210639
 100/pnt.ml	89	9	8	1352	4314	1475681
 100/polyhedron.ml	53	8	8	1223	832	1420440
 100/primerecip.ml	7	0	0	0	2488	25171
@@ -315,7 +315,7 @@ Multivariate/lpspaces.ml	59	11	11	501	1626	212690
 Multivariate/measure.ml	768	118	117	12657	2484	867353
 Multivariate/metric.ml	2464	232	223	12513	1031	2117213
 Multivariate/misc.ml	180	18	16	819	431	214024
-Multivariate/moretop.ml	144	34	34	2745	3724	1153854
+Multivariate/moretop.ml	145	34	34	2745	3917	1153854
 Multivariate/msum.ml	83	1	1	4	235	6103
 Multivariate/paracompact.ml	36	19	19	2522	33577	1409216
 Multivariate/paths.ml	1064	148	144	7992	1510	857727

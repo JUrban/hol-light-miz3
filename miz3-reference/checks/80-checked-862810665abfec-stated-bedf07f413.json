@@ -1,7 +1,6 @@
 {
   "files": {
-    "IEEE/common.hl": "11ab43c93092396cc2b22f5dbd499b7409871ada9789a3d11e824591a975dd7d",
-    "IEEE/fixed_thms.hl": "cb00053d61d8eb04af9a75f518c1d4f8debacb950a9342db2a16405c9d03bf21"
+    "IEEE/common.hl": "11ab43c93092396cc2b22f5dbd499b7409871ada9789a3d11e824591a975dd7d"
   },
   "loads": [
     "IEEE/common.hl",

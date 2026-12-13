@@ -31788,6 +31788,7 @@ wf.ml	@binding:wf.ml:60:4:WF_DHAIN_TRANSITIVE:0	1	1
 100/platonic.ml	@binding:100/platonic.ml:678:4:OCTAHEDRON_FACETS:0	0	0
 100/platonic.ml	@binding:100/platonic.ml:691:4:ICOSAHEDRON_FACETS:0	0	0
 100/platonic.ml	@binding:100/platonic.ml:69:12:__miz3_local_2869:0	0	0
+100/platonic.ml	@binding:100/platonic.ml:716:4:DODECAHEDRON_FACETS:0	0	0
 100/platonic.ml	@binding:100/platonic.ml:76:12:__miz3_local_3056:0	0	0
 100/platonic.ml	@binding:100/platonic.ml:776:4:COMPUTE_FACES_1:0	0	0
 100/platonic.ml	@binding:100/platonic.ml:82:12:__miz3_local_3188:0	0	0
@@ -42824,6 +42825,7 @@ Multivariate/misc.ml	@binding:Multivariate/misc.ml:81:4:ABS_SQUARE_EQ_1:0	0	0
 Multivariate/misc.ml	@binding:Multivariate/misc.ml:821:4:SUM_GP:0	0	0
 Multivariate/misc.ml	@binding:Multivariate/misc.ml:834:4:SUM_GP_OFFSET:0	0	0
 Multivariate/misc.ml	@binding:Multivariate/misc.ml:885:4:FINITE_INTER_NUMSEG:0	0	0
+Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:2834:4:EXTEND_MAP_AFFINE_TO_SPHERE_COFINITE_GEN:0	0	0
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:4060:4:NON_EXTENSIBLE_BORSUK_MAP:0	0	0
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:4130:4:BORSUK_MAP_ESSENTIAL_BOUNDED_COMPONENT:0	0	0
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:4190:4:HOMOTOPIC_BORSUK_MAPS_IN_BOUNDED_COMPONENT:0	0	0

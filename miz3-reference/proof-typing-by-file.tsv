@@ -157,7 +157,7 @@ EC/edwards448.ml	20	2067	52
 Examples/ste.ml	11	2064	36
 100/pnt.ml	89	1945	79
 Quaternions/qanal.hl	58	1880	32
-Multivariate/moretop.ml	144	1848	45
+Multivariate/moretop.ml	145	1848	45
 Permutation/permuted.ml	24	1846	45
 100/piseries.ml	85	1778	30
 Library/symmetric_group.ml	25	1702	35
@@ -231,7 +231,7 @@ Examples/mccarthy.ml	5	640	28
 EC/projective.ml	23	630	2
 100/cantor.ml	10	609	25
 Model/semantics.ml	30	608	33
-100/platonic.ml	71	604	42
+100/platonic.ml	72	604	42
 Permutation/permutation.ml	15	604	27
 Examples/bitblast_generic.ml	43	601	33
 100/ratcountable.ml	3	599	34
