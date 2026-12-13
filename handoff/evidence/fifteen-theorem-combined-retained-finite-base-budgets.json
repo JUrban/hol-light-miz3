@@ -1,0 +1,79 @@
+{
+  "additions": [
+    "@binding:Autoformalization/fifteen_theorem.ml:27087:4:CROSS124_10_2_BASE:0",
+    "@binding:Autoformalization/fifteen_theorem.ml:27105:4:CROSS124_1_NEG1_3_BASE:0",
+    "@binding:Autoformalization/fifteen_theorem.ml:27123:4:CROSS124_10_3_BASE:0",
+    "@binding:Autoformalization/fifteen_theorem.ml:27159:4:CROSS124_0_NEG1_3_BASE:0",
+    "@binding:Autoformalization/fifteen_theorem.ml:27190:4:CROSS124_1_NEG1_4_BASE:0",
+    "@binding:Autoformalization/fifteen_theorem.ml:27221:4:CROSS124_0_NEG1_4_BASE:0",
+    "@binding:Autoformalization/fifteen_theorem.ml:27252:4:CROSS124_10_5_BASE:0",
+    "@binding:Autoformalization/fifteen_theorem.ml:27283:4:CROSS124_1_NEG1_6_BASE:0",
+    "@binding:Autoformalization/fifteen_theorem.ml:27314:4:CROSS124_10_6_BASE:0",
+    "@binding:Autoformalization/fifteen_theorem.ml:27345:4:CROSS124_0_NEG1_6_BASE:0",
+    "@binding:Autoformalization/fifteen_theorem.ml:27376:4:CROSS124_1_NEG1_7_BASE:0",
+    "@binding:Autoformalization/fifteen_theorem.ml:27407:4:CROSS124_0_NEG1_7_BASE:0",
+    "@binding:Autoformalization/fifteen_theorem.ml:5959:4:TERNARY_DISC3_TYPE5:0",
+    "@binding:Autoformalization/fifteen_theorem.ml:7053:4:REP_113_DESCEND9:0",
+    "@binding:Autoformalization/fifteen_theorem.ml:9163:4:INT_YC123_NOT_10_4:0",
+    "@binding:Autoformalization/fifteen_theorem.ml:9237:4:INT_DC123_NOT_10_7:0"
+  ],
+  "archives": {
+    "autoformalization-fifteen_theorem-original-prerequisites-original-ranked-corner-typing/archives/f09e552f6e6780128f75.zip": "native-242.zip",
+    "autoformalization-fifteen_theorem-original-prerequisites-retained-early-tactics-original-prefix/archives/a9b2d99f969980252ca7.zip": "native-196.zip",
+    "autoformalization-fifteen_theorem-original-prerequisites-retained-second-prefix-after-lexer-fix/archives/13d49d2f582492558255.zip": "native-196.zip",
+    "fifteen-cross124-finite-bases-exact-replay/archives/exact-original-cross124-finite-bases.zip": "native-211.zip"
+  },
+  "exact_finite_bases": [
+    "@binding:Autoformalization/fifteen_theorem.ml:27087:4:CROSS124_10_2_BASE:0",
+    "@binding:Autoformalization/fifteen_theorem.ml:27105:4:CROSS124_1_NEG1_3_BASE:0",
+    "@binding:Autoformalization/fifteen_theorem.ml:27123:4:CROSS124_10_3_BASE:0",
+    "@binding:Autoformalization/fifteen_theorem.ml:27159:4:CROSS124_0_NEG1_3_BASE:0",
+    "@binding:Autoformalization/fifteen_theorem.ml:27190:4:CROSS124_1_NEG1_4_BASE:0",
+    "@binding:Autoformalization/fifteen_theorem.ml:27221:4:CROSS124_0_NEG1_4_BASE:0",
+    "@binding:Autoformalization/fifteen_theorem.ml:27252:4:CROSS124_10_5_BASE:0",
+    "@binding:Autoformalization/fifteen_theorem.ml:27283:4:CROSS124_1_NEG1_6_BASE:0",
+    "@binding:Autoformalization/fifteen_theorem.ml:27314:4:CROSS124_10_6_BASE:0",
+    "@binding:Autoformalization/fifteen_theorem.ml:27345:4:CROSS124_0_NEG1_6_BASE:0",
+    "@binding:Autoformalization/fifteen_theorem.ml:27376:4:CROSS124_1_NEG1_7_BASE:0",
+    "@binding:Autoformalization/fifteen_theorem.ml:27407:4:CROSS124_0_NEG1_7_BASE:0"
+  ],
+  "github_release": "https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-47966",
+  "original_replay": {
+    "checkpoint_after_selector": "@binding:Autoformalization/fifteen_theorem.ml:27113:4:CROSS124_1_NEG1_3_UNIVERSAL:0",
+    "files": {
+      "Autoformalization/fifteen_theorem.ml": "ca23c5a98cb8ac2d2c6d8aaa559e316a04f8d9e1390d4765b4fc7dd1742f591b"
+    },
+    "finite_base_step_seconds": 1800,
+    "loads": [
+      "Autoformalization/fifteen_theorem.ml"
+    ],
+    "original_source_sha256": "9b4ba314dfff8a4c22ae5fa805db720150a7c940b6ee207252d725ec70d2f991",
+    "shared_needs_in_order": [
+      "Library/isum.ml",
+      "Autoformalization/three_squares.ml"
+    ],
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+  },
+  "original_sha256": "9b4ba314dfff8a4c22ae5fa805db720150a7c940b6ee207252d725ec70d2f991",
+  "refinements": {
+    "@binding:Autoformalization/fifteen_theorem.ml:1021:4:IQ_ESCALATE_MAT2:0": {
+      "annotations_after": 0,
+      "annotations_before": 1422,
+      "bytes_after": 36008,
+      "bytes_before": 82063
+    },
+    "@binding:Autoformalization/fifteen_theorem.ml:3103:4:IQ_ESCALATE_MAT3:0": {
+      "annotations_after": 0,
+      "annotations_before": 2781,
+      "bytes_after": 112561,
+      "bytes_before": 225376
+    },
+    "@binding:Autoformalization/fifteen_theorem.ml:945:4:IQ_EMBEDS_BINARY:0": {
+      "annotations_after": 0,
+      "annotations_before": 1113,
+      "bytes_after": 28247,
+      "bytes_before": 63577
+    }
+  },
+  "whole_original_sequents": 979
+}
