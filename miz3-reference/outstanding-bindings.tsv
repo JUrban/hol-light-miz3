@@ -113,14 +113,16 @@ selector	producer	independent_checker	run	detail
 @binding:Examples/borsuk.ml:12:4:THEOREM_1:0	timeout		runs/geometry-moretop/214ba6fc6e5fba0b1e48/	240s
 @binding:Examples/division_algebras.ml:327:4:ALTERNATIVE_DIVISION_ALGEBRA_IS_QUADRATIC:0	timeout		runs/geometry-moretop/03d04b61691c3f11785e/	240s
 @binding:Examples/sylvester_gallai.ml:11:4:SYLVESTER_GALLAI_LEMMA:0	timeout		runs/repair-wave-215-geometry-entries/ed55c94c5132f16e4dd4/	600s
-@binding:Formal_ineqs/arith/arith_num.hl:1111:4:Arith_num.MUL_B0_t:0	source_failed		runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	Unbound value b0_const Hint: Did you mean f_const, is_const, mk_const or t_const?
-@binding:Formal_ineqs/arith/arith_num.hl:1115:4:Arith_num.MUL_t_B0:0	checked	Failure("a parameter preamble belongs to one theorem")	runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	readable-direct
-@binding:Formal_ineqs/arith/arith_num.hl:251:4:Arith_num.SYM_ZERO_EQ_ZERO:0	checked	errors=1,0,0	runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	readable-direct
 @binding:Formal_ineqs/arith/arith_num.hl:316:4:Arith_num.SUC_0:0	source_failed		runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	Unbound value MUL_n_0 Hint: Did you mean MULT_0?
+@binding:Formal_ineqs/arith/arith_num.hl:316:4:Arith_num.SUC_0:0	source_failed		runs/formal-numeral-arithmetic-original-driver/efe4ef3b8048ddcf36b0/	Unbound value MUL_n_0 Hint: Did you mean MULT_0?
 @binding:Formal_ineqs/arith/arith_num.hl:335:4:Arith_num.SUC_MAX:0	source_failed		runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	Unbound value th_suc_array
+@binding:Formal_ineqs/arith/arith_num.hl:335:4:Arith_num.SUC_MAX:0	source_failed		runs/formal-numeral-arithmetic-original-driver/efe4ef3b8048ddcf36b0/	Unbound value th_suc_array
 @binding:Formal_ineqs/arith/arith_num.hl:416:4:Arith_num.PRE_B1_0:0	source_failed		runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	Unbound value MUL_n_0 Hint: Did you mean MULT_0?
+@binding:Formal_ineqs/arith/arith_num.hl:416:4:Arith_num.PRE_B1_0:0	source_failed		runs/formal-numeral-arithmetic-original-driver/efe4ef3b8048ddcf36b0/	Unbound value MUL_n_0 Hint: Did you mean MULT_0?
 @binding:Formal_ineqs/arith/arith_num.hl:426:4:Arith_num.PRE_B0_n1:0	source_failed		runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	Unbound value b0_const Hint: Did you mean f_const, is_const, mk_const or t_const?
+@binding:Formal_ineqs/arith/arith_num.hl:426:4:Arith_num.PRE_B0_n1:0	source_failed		runs/formal-numeral-arithmetic-original-driver/efe4ef3b8048ddcf36b0/	Unbound value b0_const Hint: Did you mean f_const, is_const, mk_const or t_const?
 @binding:Formal_ineqs/arith/arith_num.hl:454:4:Arith_num.b1_pre_thm:0	source_failed		runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	Unbound value th_pre_array
+@binding:Formal_ineqs/arith/arith_num.hl:454:4:Arith_num.b1_pre_thm:0	source_failed		runs/formal-numeral-arithmetic-original-driver/efe4ef3b8048ddcf36b0/	Unbound value th_pre_array
 @binding:Formal_ineqs/arith/float_pow.hl:126:4:Float_pow.float_pow0_lo:0	source_failed		runs/formal-float-arithmetic-original-driver/12e549c130e7c5b4cbdf/	Unbound value th_rule
 @binding:Formal_ineqs/arith/float_pow.hl:126:4:Float_pow.float_pow0_lo:0	source_failed		runs/repair-wave-257-private-floating-arithmetic/06e43ae6b6edefcd3671/	Unbound value th_rule
 @binding:Formal_ineqs/arith/float_pow.hl:126:4:Float_pow.float_pow0_lo:0	source_failed		runs/repair-wave-262-private-compiler-paths/06e43ae6b6edefcd3671/	Unbound value th_rule

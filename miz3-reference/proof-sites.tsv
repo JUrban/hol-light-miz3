@@ -8812,7 +8812,7 @@ Formal_ineqs/arith/arith_num.hl	31537	31579	SUC_ADD_RIGHT	checked call	@binding:
 Formal_ineqs/arith/arith_num.hl	35676	35913	SUB_NUM	checked call	@binding:Formal_ineqs/arith/arith_num.hl:1039:4:Arith_num.SUB_NUM:0	bbe5af121566742aa221e3d179a6e43dead550015b6981a55c078fd0e99e951c
 Formal_ineqs/arith/arith_num.hl	38054	38289	MUL_NUM	checked call	@binding:Formal_ineqs/arith/arith_num.hl:1095:4:Arith_num.MUL_NUM:0	e6124ae7c4affb04d520ad44ca45fa92b4685453b1e63140fa4eaaadc22691c6
 Formal_ineqs/arith/arith_num.hl	38307	38496	MUL_0_n	checked call	@binding:Formal_ineqs/arith/arith_num.hl:1099:4:Arith_num.MUL_0_n:0	8d414092a81edd746b9588b22c0a31f0da0b4f54acf65530bfb17dd17ec95548
-Formal_ineqs/arith/arith_num.hl	38857	39082	MUL_B0_t	original call retained		2420794d6cdada79bbc22401c77810feb1c9812f84b090d6ae07e09fcc0b8eed
+Formal_ineqs/arith/arith_num.hl	38857	39082	MUL_B0_t	checked call	@binding:Formal_ineqs/arith/arith_num.hl:1111:4:Arith_num.MUL_B0_t:0	2420794d6cdada79bbc22401c77810feb1c9812f84b090d6ae07e09fcc0b8eed
 Formal_ineqs/arith/arith_num.hl	39160	39202	MUL_SUC_RIGHT	checked call	@binding:Formal_ineqs/arith/arith_num.hl:1117:4:Arith_num.MUL_SUC_RIGHT:0	67281618e15add703d09d3fb3dfae5040ca64b3b05502681b776f79f3fcb8b78
 Formal_ineqs/arith/arith_num.hl	40877	41151	prod_lemma	within a checked replacement	@binding:Formal_ineqs/arith/arith_num.hl:1150:4:Arith_num.prod_lemma:0	be8f3407d99923806913fe2dad8f979a65009609acd57e5db868de379b4089ab
 Formal_ineqs/arith/arith_num.hl	50652	50887	DIV_NUM	checked call	@binding:Formal_ineqs/arith/arith_num.hl:1397:4:Arith_num.DIV_NUM:0	79a392aeb663ee05913d2d0e32e00350a7c793bf45896571a053f26b9eadeda3

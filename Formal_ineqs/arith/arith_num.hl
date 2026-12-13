@@ -271,7 +271,10 @@ m MOD 200 = r ==> m DIV 200 = q ==> m = 200 * q + r by ARITH_RULE;
 
 let ZERO_EQ_ZERO = (Miz3_inline.theorem "@binding:Formal_ineqs/arith/arith_num.hl:250:4:Arith_num.ZERO_EQ_ZERO:0" {miz|0 = _0 by REWRITE_TAC [NUMERAL];
 |miz});;
-let SYM_ZERO_EQ_ZERO = SYM ZERO_EQ_ZERO;;
+let SYM_ZERO_EQ_ZERO = (Miz3_inline.theorem ~facts:["Arith_num.ZERO_EQ_ZERO",ZERO_EQ_ZERO] "@binding:Formal_ineqs/arith/arith_num.hl:251:4:Arith_num.SYM_ZERO_EQ_ZERO:0" {miz|_0 = 0 [1] by ACCEPT_TAC (SYM
+  (Miz3_import_facts.get
+     "@binding:Formal_ineqs/arith/arith_num.hl:250:4:Arith_num.ZERO_EQ_ZERO:0"));
+|miz});;
 let SYM_NUM_THM = (Miz3_inline.theorem ~facts:["Arith_num.NUM_THM",NUM_THM] "@binding:Formal_ineqs/arith/arith_num.hl:252:4:Arith_num.SYM_NUM_THM:0" {miz|parameter n be num;
 n = NUM200 n by SYM Arith_num.NUM_THM;
 |miz});;
@@ -1287,11 +1290,17 @@ qed by (ACCEPT_TAC o (REWRITE_RULE [NUMERAL])), sufficient;
 (n:num) * (D1:num->num) (_0:num) = (n:num) [1] by exec_tactic "ACCEPT_TAC (let one_const =\n  mk_comb ((Stdlib.Array.get Arith_num.const_array 1), Misc_vars.zero_num) in\nlet cond =\n  mk_eq\n    ((mk_binop Misc_vars.mul_op_num one_const Misc_vars.n_var_num),\n      Misc_vars.n_var_num) in\nlet th =\n  (o) (REWRITE_RULE [NUMERAL]) prove\n    (cond,\n      (then_ (REWRITE_TAC [Stdlib.Array.get Arith_num.def_array 1]) ARITH_TAC)) in\nONCE_REWRITE_RULE [MULT_AC] th)";
 |miz}));;
 
-let MUL_B0_t = prove(mk_eq(mk_binop mul_op_num (mk_comb(b0_const, n_var_num)) t_var_num,
+let MUL_B0_t = Miz3_inline.prove(mk_eq(mk_binop mul_op_num (mk_comb(b0_const, n_var_num)) t_var_num,
                            mk_comb(b0_const, mk_binop mul_op_num n_var_num t_var_num)),
-                     REWRITE_TAC[def_array.(0)] THEN ARITH_TAC);;
+                     ("@binding:Formal_ineqs/arith/arith_num.hl:1111:4:Arith_num.MUL_B0_t:0", {miz|parameter n t be num;
+D0 n * t = D0 (n * t) by (REWRITE_TAC [Miz3_import_facts.basic_definition "D0"] THEN CONV_TAC NUM_RING);
+|miz}));;
 
-let MUL_t_B0 = ONCE_REWRITE_RULE[MULT_AC] MUL_B0_t;;
+let MUL_t_B0 = (Miz3_inline.theorem ~facts:["Arith_num.MUL_B0_t",MUL_B0_t] "@binding:Formal_ineqs/arith/arith_num.hl:1115:4:Arith_num.MUL_t_B0:0" {miz|parameter t n be num;
+t * D0 n = D0 (t * n) [1] by ACCEPT_TAC (ONCE_REWRITE_RULE [MULT_AC]
+  (Miz3_import_facts.get
+     "@binding:Formal_ineqs/arith/arith_num.hl:1111:4:Arith_num.MUL_B0_t:0"));
+|miz});;
 
 let MUL_SUC_RIGHT = Miz3_inline.prove(`m * SUC(n) = m * n + m`, ("@binding:Formal_ineqs/arith/arith_num.hl:1117:4:Arith_num.MUL_SUC_RIGHT:0", {miz|parameter n m be num;
 m * SUC n = m * n + m by ARITH_TAC;

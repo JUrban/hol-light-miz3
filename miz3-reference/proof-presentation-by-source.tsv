@@ -174,7 +174,7 @@ Examples/sylvester_gallai.ml	3	0	0	0	4790	49815
 Examples/vitali.ml	1	1	1	77	66877	66877
 Examples/zolotarev.ml	13	3	3	154	1082	64939
 Formal_ineqs/arith/arith_float.hl	184	9	9	334	462	46469
-Formal_ineqs/arith/arith_num.hl	63	0	0	0	116	2298
+Formal_ineqs/arith/arith_num.hl	66	0	0	0	127	2298
 Formal_ineqs/arith/float_pow.hl	20	4	4	38	903	6043
 Formal_ineqs/arith/float_theory.hl	14	0	0	0	362	2127
 Formal_ineqs/arith/interval_arith.hl	4	0	0	0	142	211

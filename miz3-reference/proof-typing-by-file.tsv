@@ -394,7 +394,7 @@ Functionspaces/utils.ml	3	6	2
 Rqe/rqe_tactics_ext.ml	1	6	2
 Library/integer.ml	218	5	4
 EC/excluderoots.ml	9	4	3
-Formal_ineqs/arith/arith_num.hl	63	4	3
+Formal_ineqs/arith/arith_num.hl	66	4	3
 Jordan/float.ml	97	3	2
 100/arithmetic.ml	2	2	1
 100/chords.ml	4	2	1
