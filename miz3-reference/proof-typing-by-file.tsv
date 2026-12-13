@@ -237,7 +237,7 @@ Examples/mccarthy.ml	5	640	28
 EC/projective.ml	23	630	2
 100/cantor.ml	10	609	25
 Model/semantics.ml	30	608	33
-100/platonic.ml	70	604	42
+100/platonic.ml	71	604	42
 Permutation/permutation.ml	15	604	27
 Examples/bitblast_generic.ml	43	601	33
 100/ratcountable.ml	3	599	34

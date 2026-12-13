@@ -11754,7 +11754,7 @@ proof
 qed by GEN_REWRITE_TAC LAND_CONV [MATRIX_LEMMA], hyp, sufficient;
 |miz}));;
 
-let MATRIX_BY_CRAMER = Miz3_inline.prove_block
+let MATRIX_BY_CRAMER = Miz3_inline.prove
  (`!A:real^3^3 x1 y1 z1 x2 y2 z2.
         let d = det(vector[x1; y1; z1]:real^3^3) in
         ~(d = &0)
@@ -11824,7 +11824,82 @@ let MATRIX_BY_CRAMER = Miz3_inline.prove_block
                 x1$1 * y2$3 * z1$2 -
                 x1$2 * y1$1 * z2$3 -
                 x2$3 * y1$2 * z1$1) / d)`,
-  ("@binding:100/platonic.ml:2002:4:MATRIX_BY_CRAMER:0", {miz|proof
+  ("@binding:100/platonic.ml:2002:4:MATRIX_BY_CRAMER:0", {miz|!(A:real^3^3) x1 y1 z1 x2 y2 z2. (let d = det (vector [x1; y1; z1]) in
+~(d = &0)
+==> (A ** x1 = x2 /\ A ** y1 = y2 /\ A ** z1 = z2 <=>
+     A$1$1 =
+     (x2$1 * y1$2 * z1$3 +
+      x1$2 * y1$3 * z2$1 +
+      x1$3 * y2$1 * z1$2 -
+      x2$1 * y1$3 * z1$2 -
+      x1$2 * y2$1 * z1$3 -
+      x1$3 * y1$2 * z2$1) /
+     d /\
+     A$1$2 =
+     (x1$1 * y2$1 * z1$3 +
+      x2$1 * y1$3 * z1$1 +
+      x1$3 * y1$1 * z2$1 -
+      x1$1 * y1$3 * z2$1 -
+      x2$1 * y1$1 * z1$3 -
+      x1$3 * y2$1 * z1$1) /
+     d /\
+     A$1$3 =
+     (x1$1 * y1$2 * z2$1 +
+      x1$2 * y2$1 * z1$1 +
+      x2$1 * y1$1 * z1$2 -
+      x1$1 * y2$1 * z1$2 -
+      x1$2 * y1$1 * z2$1 -
+      x2$1 * y1$2 * z1$1) /
+     d /\
+     A$2$1 =
+     (x2$2 * y1$2 * z1$3 +
+      x1$2 * y1$3 * z2$2 +
+      x1$3 * y2$2 * z1$2 -
+      x2$2 * y1$3 * z1$2 -
+      x1$2 * y2$2 * z1$3 -
+      x1$3 * y1$2 * z2$2) /
+     d /\
+     A$2$2 =
+     (x1$1 * y2$2 * z1$3 +
+      x2$2 * y1$3 * z1$1 +
+      x1$3 * y1$1 * z2$2 -
+      x1$1 * y1$3 * z2$2 -
+      x2$2 * y1$1 * z1$3 -
+      x1$3 * y2$2 * z1$1) /
+     d /\
+     A$2$3 =
+     (x1$1 * y1$2 * z2$2 +
+      x1$2 * y2$2 * z1$1 +
+      x2$2 * y1$1 * z1$2 -
+      x1$1 * y2$2 * z1$2 -
+      x1$2 * y1$1 * z2$2 -
+      x2$2 * y1$2 * z1$1) /
+     d /\
+     A$3$1 =
+     (x2$3 * y1$2 * z1$3 +
+      x1$2 * y1$3 * z2$3 +
+      x1$3 * y2$3 * z1$2 -
+      x2$3 * y1$3 * z1$2 -
+      x1$2 * y2$3 * z1$3 -
+      x1$3 * y1$2 * z2$3) /
+     d /\
+     A$3$2 =
+     (x1$1 * y2$3 * z1$3 +
+      x2$3 * y1$3 * z1$1 +
+      x1$3 * y1$1 * z2$3 -
+      x1$1 * y1$3 * z2$3 -
+      x2$3 * y1$1 * z1$3 -
+      x1$3 * y2$3 * z1$1) /
+     d /\
+     A$3$3 =
+     (x1$1 * y1$2 * z2$3 +
+      x1$2 * y2$3 * z1$1 +
+      x2$3 * y1$1 * z1$2 -
+      x1$1 * y2$3 * z1$2 -
+      x1$2 * y1$1 * z2$3 -
+      x2$3 * y1$2 * z1$1) /
+     d))
+proof
 qed by (
   REPEAT GEN_TAC THEN CONV_TAC let_CONV THEN DISCH_TAC THEN
   ASM_SIMP_TAC[MATRIX_BY_CRAMER_LEMMA] THEN
@@ -11984,8 +12059,14 @@ let ICOSAHEDRON_CONGRUENT_EDGES = Miz3_inline.prove
     ==> e1 congruent e2 [1] by CONGRUENT_EDGES_TAC ICOSAHEDRON_EDGES;
 |miz}));;
 
-let ICOSAHEDRON_CONGRUENT_FACETS = prove
+let ICOSAHEDRON_CONGRUENT_FACETS = Miz3_inline.prove
  (`!f1 f2. f1 face_of std_icosahedron /\ aff_dim f1 = &2 /\
            f2 face_of std_icosahedron /\ aff_dim f2 = &2
            ==> f1 congruent f2`,
-  CONGRUENT_FACES_TAC ICOSAHEDRON_FACETS);;
+  ("@binding:100/platonic.ml:2175:4:ICOSAHEDRON_CONGRUENT_FACETS:0", {miz|forall f1 f2.
+    f1 face_of std_icosahedron /\
+    aff_dim f1 = &2 /\
+    f2 face_of std_icosahedron /\
+    aff_dim f2 = &2
+    ==> f1 congruent f2 by CONGRUENT_FACES_TAC ICOSAHEDRON_FACETS;
+|miz}));;

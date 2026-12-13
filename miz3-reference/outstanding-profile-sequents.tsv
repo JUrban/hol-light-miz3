@@ -947,7 +947,6 @@ Examples/sylvester_gallai	@binding:Examples/sylvester_gallai.ml:11:4:SYLVESTER_G
 Multivariate/cvectors	@binding:Multivariate/cvectors.ml:208:4:NORM_PASTECART_GE1:0	e115fcdbff0bc4b4f750728ff175f797
 Multivariate/cvectors	@binding:Multivariate/cvectors.ml:212:4:NORM_PASTECART_GE2:0	5fc9532e925d80fb54a9200239d03899
 Multivariate/cvectors	@binding:Multivariate/cvectors.ml:222:4:LINEAR_SUMS:0	252bbd2f49cb5a929781aa27f2419ab0
-100/platonic	@binding:100/platonic.ml:2175:4:ICOSAHEDRON_CONGRUENT_FACETS:0	8bccc4a367f244985f1685d4b41a664c
 100/platonic	@binding:100/platonic.ml:716:4:DODECAHEDRON_FACETS:0	d8801e5d0d547360d1e922895d665173
 Geometric_Algebra/make	@binding:Geometric_Algebra/geometricalgebra.ml:169:4:HAS_PSEUDO_SIZE_0:0	08f481766d4b324daabef7f5acd3218c
 Geometric_Algebra/make	@binding:Geometric_Algebra/geometricalgebra.ml:170:4:HAS_PSEUDO_SIZE_1:0	f059edd6bc505157f3a9fc2d3bda8a93

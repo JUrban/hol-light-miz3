@@ -29,7 +29,7 @@ file	run	load_files	released_sha256	run_status
 100/pascal.ml	extension-100-pascal-original-prerequisites-retained-tactics-current-runtime-inline	100/pascal.ml	563b6e36cf69706049d20f8157f3977c4bae5b1dd88421f25eeba51a1962a8b8	completed
 100/pick.ml	extension-100-pick-original-prerequisites-retained-tactics-after-lexer-fix-inline	100/pick.ml	b04f68e4f56519b397928f04a46ca6b98dfcfca437d1a804eff3469b0ad76d6b	completed
 100/piseries.ml	extension-100-piseries-original-prerequisites-all-original-unclassified-origins-inline	100/piseries.ml	bcf94662f0bc7cc9a3898abfe06a7e92d4b84f609f3e8312d2f2fff930efc2d1	completed
-100/platonic.ml	extension-platonic-compact-cramer-complete-inline	100/platonic.ml	12569d064f0c8d880771986facc6a9e038045ef579d43c64d2023ff347634cec	completed
+100/platonic.ml	extension-100-platonic-original-prerequisites-retained-tactics-current-runtime-inline	100/platonic.ml	cb5d5b4cbcdf4c8d5da399f0b83d47102011ea3f17369cdc9d612f1b98114f8f	completed
 100/pnt.ml	extension-100-pnt-original-prerequisites-retained-tactics-after-lexer-fix-inline	100/pnt.ml	65ab80345ee7974c32130de8ad44e012f43a7f18e41ceb3234d988256dc756cd	completed
 100/polyhedron.ml	extension-polyhedron-inline	100/polyhedron.ml	57b704fa05f8b37652880f6ddf4145e3f1ec9d86b27651c168ae8b239aec6a55	completed
 100/primerecip.ml	80-checked-58a5963aeeb292-98278e2e09	100/bertrand.ml|100/primerecip.ml	1822bd42e2c52535d4fdbcd8c6e67e9ae93fa51cc74e4409c4b29386521b5393	completed

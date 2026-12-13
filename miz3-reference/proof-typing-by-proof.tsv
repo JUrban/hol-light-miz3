@@ -31930,6 +31930,7 @@ wf.ml	@binding:wf.ml:60:4:WF_DHAIN_TRANSITIVE:0	1	1
 100/platonic.ml	@binding:100/platonic.ml:2157:4:DODECAHEDRON_CONGRUENT_EDGES:0	0	0
 100/platonic.ml	@binding:100/platonic.ml:2163:4:DODECAHEDRON_CONGRUENT_FACETS:0	0	0
 100/platonic.ml	@binding:100/platonic.ml:2169:4:ICOSAHEDRON_CONGRUENT_EDGES:0	0	0
+100/platonic.ml	@binding:100/platonic.ml:2175:4:ICOSAHEDRON_CONGRUENT_FACETS:0	0	0
 100/platonic.ml	@binding:100/platonic.ml:290:4:COMPUTE_FACES_2:0	0	0
 100/platonic.ml	@binding:100/platonic.ml:543:4:COMPUTE_FACES_2_STEP_1:0	0	0
 100/platonic.ml	@binding:100/platonic.ml:587:4:COMPUTE_FACES_2_STEP_2:0	0	0
