@@ -270,14 +270,28 @@ module Miz3_hol_history = struct
     let names=map (fst o dest_const) (find_terms
       (fun tm -> is_const tm && type_of tm=`:num->num`) goal) |> setify in
     let definitions=List.filter_map (fun name ->
-      if List.mem name ["NUMERAL";"BIT0";"BIT1"] then None else
+      if List.mem name ["NUMERAL";"BIT0";"BIT1";"SUC";"PRE"] then None else
       try Some(name,Miz3_import_facts.basic_definition name)
       with Not_found -> None) names in
     if definitions=[] then raise Not_found;
     let uses=List.map (fun (name,_) -> Printf.sprintf "Miz3_import_facts.basic_definition %S" name) definitions in
     let label="REWRITE_TAC [" ^ String.concat "; " uses ^ "]" in
-    tactic_sketch (tree goal [Tac(quoted_tactic label,REWRITE_TAC (map snd definitions));
-                              Tac("CONV_TAC NUM_RING",CONV_TAC NUM_RING)])
+    let rules=map snd definitions in
+    try tactic_sketch (tree goal [Tac(quoted_tactic label,REWRITE_TAC rules);
+                                  Tac("CONV_TAC NUM_RING",CONV_TAC NUM_RING)])
+    with Failure _ ->
+      (* Generated goals may contain the raw zero term outside NUMERAL.
+         Normalize the private digits using the corresponding raw rules. *)
+      let raw=["NUMERAL",NUMERAL; "ARITH_SUC",ARITH_SUC; "ARITH_PRE",ARITH_PRE;
+               "ARITH_ADD",ARITH_ADD; "ARITH_ZERO",ARITH_ZERO;
+               "DENUMERAL MULT_CLAUSES",DENUMERAL MULT_CLAUSES] in
+      let render raw =
+        let code="REWRITE_TAC [" ^ String.concat "; " (uses @ map fst raw) ^ "]" in
+        tactic_sketch (tree goal [Tac(quoted_tactic code,REWRITE_TAC (rules @ map snd raw))]) in
+      let full=render raw in
+      snd (List.fold_left (fun (rules,proof) (name,_) ->
+        let shorter=List.filter (fun (label,_) -> label<>name) rules in
+        try shorter,render shorter with Failure _ -> rules,proof) (raw,full) raw)
 
   let import h ~root ~at id =
     let entry = Hashtbl.find h.entries id in

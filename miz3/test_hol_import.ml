@@ -1030,4 +1030,13 @@ qed by REWRITE_TAC [SUBSET; IN_INTERS], sufficient;|} in
         if not(contains text "definition_with_digest") then failwith "missing exact definition lookup";
         exact "definition with a competing equation" original (exec_thm text)
     | None -> failwith "lost the original definition among competing equations");
+  let digit=new_basic_definition `miz3_raw_digit = (\n:num. 10 * n + 1)` in
+  let rules=[digit; NUMERAL; DENUMERAL MULT_CLAUSES; ARITH_SUC; ARITH_PRE; ARITH_ADD; ARITH_ZERO] in
+  List.iter (fun goal ->
+    let original=prove(goal,REWRITE_TAC rules) in
+    match Miz3_hol_history.private_numeric_identity original with
+    | Miz3_hol_input.Sketch(_,step) ->
+        exact "raw numeral in a private goal" original (thm_of_string (string_of_miz3_theorem step))
+    | _ -> failwith "missing proof for a private raw numeral goal")
+    [`SUC _0 = miz3_raw_digit _0`; `PRE (miz3_raw_digit _0) = _0`];
   print_endline "Miz3 HOL import regression passed";;
