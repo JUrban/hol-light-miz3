@@ -338,18 +338,18 @@ selector	producer	independent_checker	run	detail
 @binding:Formal_ineqs/trig/exp_log.hl:25:4:Exp_log.exp_pos_poly_lower_bound:0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
 @binding:Formal_ineqs/trig/exp_log.hl:275:4:Exp_log.log_poly_lower_bound:0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
 @binding:Formal_ineqs/trig/exp_log.hl:55:4:Exp_log.neg_exp_series:0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
-@binding:Formal_ineqs/verifier/m_verifier.hl:285:4:M_verifier.M_CELL_PASS_INTERVAL_LEMMA':0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
 @binding:Formal_ineqs/verifier/m_verifier.hl:285:4:M_verifier.M_CELL_PASS_INTERVAL_LEMMA':0	check_failed		runs/formal-verifier-original-private-module/fe02094bdb0ee9fa0012/	header=true errors=0,1,0
-@binding:Formal_ineqs/verifier/m_verifier.hl:290:4:M_verifier.M_CELL_LIST_PASS1_INTERVAL_LEMMA':0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
+@binding:Formal_ineqs/verifier/m_verifier.hl:285:4:M_verifier.M_CELL_PASS_INTERVAL_LEMMA':0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
 @binding:Formal_ineqs/verifier/m_verifier.hl:290:4:M_verifier.M_CELL_LIST_PASS1_INTERVAL_LEMMA':0	check_failed		runs/formal-verifier-original-private-module/fe02094bdb0ee9fa0012/	header=true errors=0,1,0
-@binding:Formal_ineqs/verifier/m_verifier.hl:365:4:M_verifier.M_CELL_PASS_SUBDOMAIN':0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
+@binding:Formal_ineqs/verifier/m_verifier.hl:290:4:M_verifier.M_CELL_LIST_PASS1_INTERVAL_LEMMA':0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
 @binding:Formal_ineqs/verifier/m_verifier.hl:365:4:M_verifier.M_CELL_PASS_SUBDOMAIN':0	check_failed		runs/formal-verifier-original-private-module/fe02094bdb0ee9fa0012/	header=true errors=0,1,0
-@binding:Formal_ineqs/verifier/m_verifier.hl:369:4:M_verifier.M_CELL_LIST_PASS_SUBDOMAIN':0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
+@binding:Formal_ineqs/verifier/m_verifier.hl:365:4:M_verifier.M_CELL_PASS_SUBDOMAIN':0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
 @binding:Formal_ineqs/verifier/m_verifier.hl:369:4:M_verifier.M_CELL_LIST_PASS_SUBDOMAIN':0	check_failed		runs/formal-verifier-original-private-module/fe02094bdb0ee9fa0012/	header=true errors=0,1,0
-@binding:Formal_ineqs/verifier/m_verifier.hl:41:4:M_verifier.BOUNDED_INTERVAL_ARITH_IMP_HI':0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
+@binding:Formal_ineqs/verifier/m_verifier.hl:369:4:M_verifier.M_CELL_LIST_PASS_SUBDOMAIN':0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
 @binding:Formal_ineqs/verifier/m_verifier.hl:41:4:M_verifier.BOUNDED_INTERVAL_ARITH_IMP_HI':0	check_failed		runs/formal-verifier-original-private-module/fe02094bdb0ee9fa0012/	header=true errors=0,1,0
-@binding:Formal_ineqs/verifier/m_verifier.hl:45:4:M_verifier.BOUNDED_INTERVAL_ARITH_IMP_LO':0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
+@binding:Formal_ineqs/verifier/m_verifier.hl:41:4:M_verifier.BOUNDED_INTERVAL_ARITH_IMP_HI':0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
 @binding:Formal_ineqs/verifier/m_verifier.hl:45:4:M_verifier.BOUNDED_INTERVAL_ARITH_IMP_LO':0	check_failed		runs/formal-verifier-original-private-module/fe02094bdb0ee9fa0012/	header=true errors=0,1,0
+@binding:Formal_ineqs/verifier/m_verifier.hl:45:4:M_verifier.BOUNDED_INTERVAL_ARITH_IMP_LO':0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
 @binding:Functionspaces/L2.ml:42:4:FRECHET_REAL_DERIVATIVE_UNIQUE_WITHIN_CLOSED_INTERVAL:0	check_failed		runs/functionspaces-resumed-edition-inputs/4621c9b553b9f1481d71/	header=true errors=7,0,0
 @binding:Functionspaces/L2.ml:90:4:RINPROD_ALMOST_ZERO:0	check_failed		runs/functionspaces-resumed-edition-inputs/4621c9b553b9f1481d71/	header=true errors=0,1,0
 @binding:Functionspaces/cfunspace.ml:1018:4:LINCOP_SMUL_CLAUSES:0	source_failed		runs/functionspaces-resumed-edition-inputs/4621c9b553b9f1481d71/	Failure("unsupported HOL theorem expression: CONJS")

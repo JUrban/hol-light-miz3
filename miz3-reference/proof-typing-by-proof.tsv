@@ -2,10 +2,7 @@ file	selector	typed_symbols	distinct_symbols
 Autoformalization/fifteen_theorem.ml	@binding:Autoformalization/fifteen_theorem.ml:3289:4:IQ_111_CORNER_CASES:0	21553	9
 100/polyhedron.ml	@binding:100/polyhedron.ml:876:4:EULER_POLYHEDRAL_CONE:0	16236	88
 IEEE/float_thms.hl	@binding:IEEE/float_thms.hl:1725:4:FLOAT_RD_NEAREST_CLOSEST:0	13307	40
-Multivariate/metric.ml	@binding:Multivariate/metric.ml:34229:4:LOCALLY_FCCOVERABLE_SPACE_CHAIN:0	12804	67
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:23498:4:ABSOLUTELY_CONTINUOUS_ON_INTERIOR:0	11515	55
-Multivariate/metric.ml	@binding:Multivariate/metric.ml:37632:5:METRIZABLE_SPACE_PRODUCT_TOPOLOGY:0	11072	78
-Multivariate/metric.ml	@binding:Multivariate/metric.ml:37633:5:COMPLETELY_METRIZABLE_SPACE_PRODUCT_TOPOLOGY:0	11072	78
 IEEE/float_thms.hl	@binding:IEEE/float_thms.hl:2959:4:FLOAT_IS_CLOSEST_FIXED:0	10844	38
 IEEE/float_thms.hl	@binding:IEEE/float_thms.hl:1171:4:FLOAT_RD_IS_FLOAT:0	10839	39
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:11333:4:DOMINATED_CONVERGENCE:0	10783	41
@@ -21,7 +18,6 @@ Multivariate/measure.ml	@binding:Multivariate/measure.ml:27868:4:FUBINI_MEASURE:
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:17494:4:MEASURE_BOUNDED_DIFFERENTIABLE_IMAGE:0	8394	67
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:17493:4:MEASURABLE_BOUNDED_DIFFERENTIABLE_IMAGE:0	8389	67
 100/polyhedron.ml	@binding:100/polyhedron.ml:1664:4:EULER_POINCARE_LEMMA:0	8307	71
-Multivariate/metric.ml	@binding:Multivariate/metric.ml:38387:4:CARD_GE_PERFECT_SET:0	8271	63
 EC/x25519.ml	@binding:EC/x25519.ml:358:4:PUREX25519_LADDER:0	8187	57
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:24459:4:M286_STEPS:0	7887	54
 Examples/miller_rabin.ml	@binding:Examples/miller_rabin.ml:399:4:MILLER_RABIN_PSEUDOPRIME_BOUND_PHI:0	7519	56
@@ -34,7 +30,6 @@ Arithmetic/godel.ml	@binding:Arithmetic/godel.ml:37:4:SIGMAPI_PROP:0	7349	40
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:3976:4:HAS_MEASURE_LINEAR_SUFFICIENT:0	7250	65
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:17615:35:VECTOR_VARIATION_UNION_LE:0	6957	47
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:17615:4:HAS_BOUNDED_VARIATION_ON_UNION:0	6940	47
-Multivariate/metric.ml	@binding:Multivariate/metric.ml:36121:4:CHAIN_REFINEMENT_STEP:0	6933	34
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:8696:4:JUNG:0	6894	60
 100/inclusion_exclusion.ml	@binding:100/inclusion_exclusion.ml:28:4:INCLUSION_EXCLUSION_REAL_RESTRICTED_INDEXED:0	6807	54
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:10559:5:CONVEX_ON_LEFT_SECANT_MUL:0	6768	19
@@ -42,7 +37,6 @@ Multivariate/convex.ml	@binding:Multivariate/convex.ml:10560:5:CONVEX_ON_RIGHT_S
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:10561:5:CONVEX_ON_MID_SECANT_MUL:0	6768	19
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:3316:4:MEASURABLE_OUTER_INTERVALS_BOUNDED:0	6721	63
 IEEE/float_thms.hl	@binding:IEEE/float_thms.hl:2496:4:FLOAT_REVERSE_NORMALIZE_FLOAT:0	6690	28
-Multivariate/metric.ml	@binding:Multivariate/metric.ml:36278:4:CHAIN_HIERARCHY:0	6677	41
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:6900:4:ALGEBRAIC_CLOSURE_EXISTS_ID:0	6663	53
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:40926:4:GDELTA_HOMEOMORPHIC_SPACE_CLOSED_IN_PRODUCT:0	6591	60
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:3375:4:LEADSTO_thm35_lemma01:0	6591	23
@@ -2953,6 +2947,7 @@ GL/completeness.ml	@binding:GL/completeness.ml:815:4:GL_COUNTERMODEL_ALT:0	210	1
 IEEE/fixed_thms.hl	@binding:IEEE/fixed_thms.hl:118:4:FIXED_FINF_IN_FIXED:0	210	17
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:11780:4:PROPER_IDEAL_CORRESPONDENCE:0	210	11
 Model/semantics.ml	@binding:Model/semantics.ml:305:4:EQ_MP_correct:0	210	15
+Multivariate/metric.ml	@binding:Multivariate/metric.ml:38387:4:CARD_GE_PERFECT_SET:0	210	5
 Permutation/nummax.ml	@binding:Permutation/nummax.ml:38:4:MAX_ASSOC:0	210	4
 Arithmetic/fol.ml	@binding:Arithmetic/fol.ml:386:4:TERMSUBST_EQ:0	209	12
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:1821:4:Taylor_interval.lin_approx_compose_asn:0	209	17
@@ -4295,6 +4290,8 @@ Multivariate/convex.ml	@binding:Multivariate/convex.ml:4407:4:AFF_DIM_AFFINE_IND
 Multivariate/homology.ml	@binding:Multivariate/homology.ml:5232:4:HOMOLOGY_ADDITIVITY_AXIOM_GEN:0	83	12
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:23994:4:RECTIFIABLE_PATH_SUBPATH:0	83	21
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:10702:4:EVENTUALLY_SEQUENTIALLY:0	83	21
+Multivariate/metric.ml	@binding:Multivariate/metric.ml:37632:5:METRIZABLE_SPACE_PRODUCT_TOPOLOGY:0	83	7
+Multivariate/metric.ml	@binding:Multivariate/metric.ml:37633:5:COMPLETELY_METRIZABLE_SPACE_PRODUCT_TOPOLOGY:0	83	7
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:17661:4:CARD_EQ_CONNECTED:0	83	19
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:2440:4:REGULAR_CLOSED_UNIONS:0	83	15
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:30388:4:CARD_EQ_GDELTA_SETS:0	83	3
@@ -6971,6 +6968,7 @@ Multivariate/lpspaces.ml	@binding:Multivariate/lpspaces.ml:970:4:LSPACE_SUMMABLE
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:9355:4:MEASURABLE_ON_INDICATOR:0	18	3
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:93:4:INTEGRABLE_ON_INDICATOR:0	18	3
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:23554:4:NORMAL_SPACE_ALT:0	18	1
+Multivariate/metric.ml	@binding:Multivariate/metric.ml:34229:4:LOCALLY_FCCOVERABLE_SPACE_CHAIN:0	18	1
 Multivariate/misc.ml	@binding:Multivariate/misc.ml:2018:4:RECURSION_ON_DYADIC_FRACTIONS:0	18	1
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:7609:4:SPLIT_INSIDE_SIMPLE_CLOSED_CURVE:0	18	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:20244:4:HOMOTOPIC_WITH_IMP_PATH_COMPONENT:0	18	3
@@ -12628,6 +12626,7 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:33797:4:ULC_SPACE_IMP_LOC
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:3382:4:QUOTIENT_MAP_FROM_COMPOSITION:0	4	4
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:33918:4:MDIAMETER_SUBSET_MBALL:0	4	3
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:35825:4:CONNECTED_IN_CHAIN_UNIONS:0	4	2
+Multivariate/metric.ml	@binding:Multivariate/metric.ml:36278:4:CHAIN_HIERARCHY:0	4	2
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:3664:4:OPEN_IN_PROD_TOPOLOGY:0	4	2
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:3714:4:PROD_TOPOLOGY_SUBTOPOLOGY:0	4	2
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:3738:4:OPEN_IN_PROD_TOPOLOGY_ALT:0	4	2
@@ -25638,6 +25637,7 @@ Multivariate/metric.ml	@binding:Multivariate/metric.ml:35218:4:FINITE_CONNECTED_
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:355:4:DISCRETE_SPACE_UNIQUE:0	1	1
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:35648:4:SEMI_LOCALLY_CONNECTED_COMPACT_SPACE:0	1	1
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:360:4:DISCRETE_TOPOLOGY_UNIQUE_ALT:0	1	1
+Multivariate/metric.ml	@binding:Multivariate/metric.ml:36121:4:CHAIN_REFINEMENT_STEP:0	1	1
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:372:4:SUBTOPOLOGY_EQ_DISCRETE_TOPOLOGY_EMPTY:0	1	1
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:37514:4:MDIST_CAPPED:0	1	1
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:37518:4:MTOPOLOGY_CAPPED_METRIC:0	1	1

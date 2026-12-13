@@ -1675,6 +1675,7 @@ Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:23736:20:__miz3_local_120
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:10489:24:RING_LOCALIZATION_NEG:0	0	215	
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:7805:4:PERRON_FROBENIUS:0	0	212	
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:5975:4:INTEGRABLE_CCONTINUOUS_EXPLICIT:0	0	206	
+Multivariate/metric.ml	@binding:Multivariate/metric.ml:38387:4:CARD_GE_PERFECT_SET:0	0	204	
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:19259:4:HAS_BOUNDED_VARIATION_ON_INTERIOR:0	0	198	
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:22899:4:CARATHEODORY_CONFORMAL_EXTENSION_LEMMA:0	0	193	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:20658:4:SUBRING_POWSER_INTO_SUBRING:0	0	190	
@@ -1782,6 +1783,8 @@ Multivariate/topology.ml	@binding:Multivariate/topology.ml:18687:4:BASIS_COORDIN
 EC/montwe.ml	@binding:EC/montwe.ml:100:4:MONTGOMERY_OF_WEIERSTRASS:0	0	76	
 EC/jacobian.ml	@binding:EC/jacobian.ml:144:4:JACOBIAN_OF_WEIERSTRASS_CURVE_EQ:0	0	75	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:13116:4:RING_UNIT_NILPOTENT_CLAUSES_1:0	0	75	
+Multivariate/metric.ml	@binding:Multivariate/metric.ml:37632:5:METRIZABLE_SPACE_PRODUCT_TOPOLOGY:0	0	75	
+Multivariate/metric.ml	@binding:Multivariate/metric.ml:37633:5:COMPLETELY_METRIZABLE_SPACE_PRODUCT_TOPOLOGY:0	0	75	
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:1982:4:EXTEND_MAP_CELL_COMPLEX_TO_SPHERE:0	0	75	
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:1983:4:EXTEND_MAP_CELL_COMPLEX_TO_SPHERE_COFINITE:0	0	75	
 Multivariate/cauchy.ml	@binding:Multivariate/cauchy.ml:19363:5:SIMPLY_CONNECTED_EQ_FRONTIER_PROPERTIES:0	0	74	
@@ -2573,6 +2576,7 @@ Multivariate/homology.ml	@binding:Multivariate/homology.ml:4002:4:RELCYCLE_GROUP
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:1610:4:TAGGED_DIVISION_OF_ALT:0	0	17	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:15267:4:EMBEDDING_IMP_MONOTONE_MAP:0	0	17	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:21064:4:COMPACT_SPACE_EQ_MCOMPLETE_TOTALLY_BOUNDED_IN:0	0	17	
+Multivariate/metric.ml	@binding:Multivariate/metric.ml:34229:4:LOCALLY_FCCOVERABLE_SPACE_CHAIN:0	0	17	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:4387:4:OPEN_MAP_PRODUCT_PROJECTION:0	0	17	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:6451:4:COMPACT_IN_SUBSPACE:0	0	17	
 Multivariate/misc.ml	@binding:Multivariate/misc.ml:141:4:REAL_CONVEX_SUM_BOUND_LT:0	0	17	
