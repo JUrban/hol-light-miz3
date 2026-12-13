@@ -10697,6 +10697,7 @@ Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebr
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1697:0:__miz3_expression_1697_0:0	6	4
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1743:4:MV_LEFT_RIGHT_INVERSE:0	6	2
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1775:4:MVINVERTIBLE_VECTOR_EQ:0	6	3
+Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:32:4:GEOM_MBASIS_SKEWSYM:0	6	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:518:4:BILINEAR_EQ_MVBASIS:0	6	4
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:662:4:SYMDIFF_EMPTY:0	6	1
 IsabelleLight/meta_rules.ml	@binding:IsabelleLight/meta_rules.ml:240:4:conjE:0	6	3
@@ -13232,6 +13233,7 @@ GL/modal.ml	@binding:GL/modal.ml:141:4:SUBFORMULA_REFL:0	3	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1418:4:MVBASIS_SPLIT_GEOM:0	3	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1722:0:__miz3_expression_1722_0:0	3	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1725:0:__miz3_expression_1725_0:0	3	1
+Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:42:4:GEOM_MBASIS_REFL:0	3	1
 Geometric_Algebra/quaternions.ml	@binding:Geometric_Algebra/quaternions.ml:110:0:__miz3_expression_110_0:0	3	1
 Geometric_Algebra/quaternions.ml	@binding:Geometric_Algebra/quaternions.ml:111:0:__miz3_expression_111_0:0	3	1
 Geometric_Algebra/quaternions.ml	@binding:Geometric_Algebra/quaternions.ml:112:0:__miz3_expression_112_0:0	3	1
@@ -19067,6 +19069,7 @@ Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebr
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1805:4:MVINVERTIBLE_EQ_LMUL:0	1	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1809:4:MVINVERSE_GEOM:0	1	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1856:4:OUTERMORPHISM_MVBASIS_EMPTY:0	1	1
+Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:18:4:GEOM_MBASIS_LID:0	1	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1940:4:SEQITERATE_OUTERGA_LREC:0	1	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1957:4:SEQITERATE_OUTERGA_RREC:0	1	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1963:4:SEQITERATE_GEOMGA_LREC:0	1	1
@@ -19076,6 +19079,7 @@ Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebr
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:2336:0:__miz3_expression_2336_0:0	1	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:247:4:DEST_MK_GEOMALG:0	1	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:2578:4:SUPERPOSE_TRANSFORM:0	1	1
+Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:25:4:GEOM_MBASIS_RID:0	1	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:283:4:GEOMALG_EQ:0	1	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:289:4:GEOMALG_BETA:0	1	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:296:4:GEOMALG_UNIQUE:0	1	1

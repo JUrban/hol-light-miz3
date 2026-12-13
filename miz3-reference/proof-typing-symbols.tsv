@@ -1,5 +1,5 @@
 symbol	count
-x	330955
+x	330957
 real_of_num	144364
 s	126708
 f	126079
@@ -335,10 +335,10 @@ ring_polynomial	891
 inf	886
 B'	885
 !!	882
+mbasis	876
 outerga	876
 psum	876
 path	873
-mbasis	867
 mvbasis	864
 tile_k	860
 INFINITE	858

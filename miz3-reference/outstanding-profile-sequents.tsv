@@ -957,10 +957,6 @@ Geometric_Algebra/make	@binding:Geometric_Algebra/geometricalgebra.ml:170:4:HAS_
 Geometric_Algebra/make	@binding:Geometric_Algebra/geometricalgebra.ml:171:4:HAS_PSEUDO_SIZE_2:0	2f4c42ed9596ec1086aeed96874558d1
 Geometric_Algebra/make	@binding:Geometric_Algebra/geometricalgebra.ml:172:4:HAS_PSEUDO_SIZE_3:0	18b3ea67099439588f7e4313404515b7
 Geometric_Algebra/make	@binding:Geometric_Algebra/geometricalgebra.ml:173:4:HAS_PSEUDO_SIZE_4:0	59a746dbfaf490cd7004955a4631a08d
-Geometric_Algebra/make	@binding:Geometric_Algebra/geometricalgebra.ml:18:4:GEOM_MBASIS_LID:0	c1c65a6f0dcc05a8fe28bcb3720b923f
-Geometric_Algebra/make	@binding:Geometric_Algebra/geometricalgebra.ml:25:4:GEOM_MBASIS_RID:0	a4b2e1f1dd20f71e9ed36959192fe830
-Geometric_Algebra/make	@binding:Geometric_Algebra/geometricalgebra.ml:32:4:GEOM_MBASIS_SKEWSYM:0	f43346f6e95018fdc9bc0c0b33e09ac8
-Geometric_Algebra/make	@binding:Geometric_Algebra/geometricalgebra.ml:42:4:GEOM_MBASIS_REFL:0	04105842e76c79a7bd8c0a004c1a847c
 Geometric_Algebra/make	@binding:Geometric_Algebra/geometricalgebra.ml:52:4:G_P_Q_R_WITH_G_N:0	354c51722818551077e0fac3353fbe68
 100/cubedissection	@binding:100/cubedissection.ml:21:4:cube:0	c1cb6ca7a6bb45d56de556c4aa9b413d
 100/cubedissection	@binding:100/cubedissection.ml:340:4:valley:0	f2967f785095bd06c0043a2ab0ca3df4
@@ -1539,10 +1535,6 @@ source/Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometri
 source/Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:171:4:HAS_PSEUDO_SIZE_2:0	2f4c42ed9596ec1086aeed96874558d1
 source/Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:172:4:HAS_PSEUDO_SIZE_3:0	18b3ea67099439588f7e4313404515b7
 source/Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:173:4:HAS_PSEUDO_SIZE_4:0	59a746dbfaf490cd7004955a4631a08d
-source/Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:18:4:GEOM_MBASIS_LID:0	c1c65a6f0dcc05a8fe28bcb3720b923f
-source/Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:25:4:GEOM_MBASIS_RID:0	a4b2e1f1dd20f71e9ed36959192fe830
-source/Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:32:4:GEOM_MBASIS_SKEWSYM:0	f43346f6e95018fdc9bc0c0b33e09ac8
-source/Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:42:4:GEOM_MBASIS_REFL:0	04105842e76c79a7bd8c0a004c1a847c
 source/Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:52:4:G_P_Q_R_WITH_G_N:0	354c51722818551077e0fac3353fbe68
 source/Tutorial/HOLs_number_systems.ml	@binding:Tutorial/HOLs_number_systems.ml:8:0:__miz3_expression_8_0:0	bd8d2f151f8a309e08edb64226982d9e
 source/Jordan/jordan_curve_theorem.ml	@binding:Jordan/jordan_curve_theorem.ml:10040:4:squ_closure_v:0	6ef03849a8ca61311c789860395cb21c

@@ -21,7 +21,7 @@ Examples/pell.ml	69	44349	119
 Multivariate/determinants.ml	321	42552	165
 Library/primitive.ml	57	40733	114
 Autoformalization/fifteen_theorem.ml	961	36869	65
-Geometric_Algebra/geometricalgebra.ml	220	34432	125
+Geometric_Algebra/geometricalgebra.ml	224	34443	125
 100/bertrand.ml	87	32697	68
 100/polyhedron.ml	53	31024	139
 Model/semantics.ml	30	28437	136

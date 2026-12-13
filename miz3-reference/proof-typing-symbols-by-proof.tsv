@@ -39920,6 +39920,7 @@ Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebr
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1897:4:SEQITERATE_NUMSEG_SUC:0	neutral	13
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1897:4:SEQITERATE_NUMSEG_SUC:0	FINITE	9
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1897:4:SEQITERATE_NUMSEG_SUC:0	i	8
+Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:18:4:GEOM_MBASIS_LID:0	x	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:192:4:TRIPLE_FINITE_SUM_IMAGE:0	pdimindex	12
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:192:4:TRIPLE_FINITE_SUM_IMAGE:0	x'	3
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:192:4:TRIPLE_FINITE_SUM_IMAGE:0	mk_trip_fin_sum	2
@@ -40316,6 +40317,7 @@ Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebr
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:2541:4:MVINVERTIBLE_VERSOR:0	x'	2
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:2541:4:MVINVERTIBLE_VERSOR:0	is_versor	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:2578:4:SUPERPOSE_TRANSFORM:0	x	1
+Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:25:4:GEOM_MBASIS_RID:0	x	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:283:4:GEOMALG_EQ:0	x	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:289:4:GEOMALG_BETA:0	lambdas	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:296:4:GEOMALG_UNIQUE:0	m	1
@@ -40323,6 +40325,7 @@ Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebr
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:316:4:GEOMALG_MUL_COMPONENT:0	x	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:322:4:GEOMALG_VEC_COMPONENT:0	vec	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:327:4:GEOMALG_VSUM_COMPONENT:0	f	1
+Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:32:4:GEOM_MBASIS_SKEWSYM:0	mbasis	6
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:334:4:GEOMALG_VSUM:0	f	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:348:4:MVBASIS_COMPONENT:0	NUMERAL	3
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:348:4:MVBASIS_COMPONENT:0	UNIV	3
@@ -40395,6 +40398,7 @@ Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebr
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:423:4:DOT_MVBASIS_MVBASIS:0	COND	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:423:4:DOT_MVBASIS_MVBASIS:0	dot	1
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:429:4:DOT_MVBASIS_MVBASIS_UNEQUAL:0	mbasis	2
+Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:42:4:GEOM_MBASIS_REFL:0	mbasis	3
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:436:4:IN_SPAN_IMAGE_MVBASIS:0	v	53
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:436:4:IN_SPAN_IMAGE_MVBASIS:0	UNIV	48
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:436:4:IN_SPAN_IMAGE_MVBASIS:0	pdimindex	48

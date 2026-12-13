@@ -173,7 +173,7 @@ GL/completeness.ml	extension-gl-visible-edition-inline	GL/make.ml	0d11b2d824d0da
 GL/gl.ml	extension-gl-original-driver-unclassified-automation-inline	GL/gl.ml	92bae4b0c50111eeb30a972a76f4bdcce1351e832a612d5c38dfea65571f5c51	completed
 GL/k4lr.ml	extension-gl-k4lr-original-driver-unknown-proof-origins-from-core-inline	GL/k4lr.ml	bbc389f558f8315c02bd0bf02354d91e2d7210bd3a9a1b13e4af931fb908b1e6	completed
 GL/modal.ml	extension-gl-modal-original-driver-holds-lemma-inline	GL/modal.ml	62a3eae6a61f4238d50190ec3e8ee92270cf753239334301e185e1fea1c6a1ce	completed
-Geometric_Algebra/geometricalgebra.ml	extension-geometric-algebra-prefix-proof-original-full-file-inline	Geometric_Algebra/geometricalgebra.ml	299692897874efdbe215f5cf00cb6bc771f0249304cc4319cf8435363a723f27	completed
+Geometric_Algebra/geometricalgebra.ml	extension-geometric-algebra-basis-exact-original-tactics-inline	Geometric_Algebra/geometricalgebra.ml	7bb0e3f397fab99375c72935b11726e6bee4179a0051d7eb098aaf62aabf1a9c	completed
 Geometric_Algebra/quaternions.ml	extension-geometric-quaternions-current-inline	Geometric_Algebra/make.ml	6c45764399991da21a9e9a0267fcca689522a624921a27a14be306f6e7b6aaae	completed
 IEEE/fixed.hl	80-checked-124d8207219c6f-stated	IEEE/make.ml	be742b01bcd3ded27da80d375c13aff7d2ed537cfaf2bc208124e8fcd8498908	completed
 IEEE/float.hl	80-checked-124d8207219c6f-stated	IEEE/make.ml	414d00d55356d108539000a715aa3f484c9941d283fce736c5272510b13f856a	completed

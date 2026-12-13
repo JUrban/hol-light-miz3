@@ -15,35 +15,38 @@ prioritize_real();;
 (* Add some theorems to clifford.ml                                          *)
 (* ------------------------------------------------------------------------- *)
 
-let GEOM_MBASIS_LID = prove
+let GEOM_MBASIS_LID = Miz3_inline.prove
  (`!x. mbasis{} * x = x`,
-  MATCH_MP_TAC MBASIS_EXTENSION THEN SIMP_TAC[GEOM_RMUL; GEOM_RADD] THEN
-  SIMP_TAC[GEOM_MBASIS; DIFF_EMPTY; EMPTY_DIFF; UNION_EMPTY; EMPTY_SUBSET] THEN
-  REWRITE_TAC[SET_RULE `{i,j | i IN {} /\ j IN s /\ i:num > j} = {}`] THEN
-  REWRITE_TAC[CARD_CLAUSES; real_pow; REAL_MUL_LID; VECTOR_MUL_LID]);;
+  ("@binding:Geometric_Algebra/geometricalgebra.ml:18:4:GEOM_MBASIS_LID:0", {miz|!(x:real^(?289699)multivector). (mbasis {} * x = x) by exec_tactic "MATCH_MP_TAC MBASIS_EXTENSION THEN SIMP_TAC[GEOM_RMUL; GEOM_RADD] THEN\n  SIMP_TAC[GEOM_MBASIS; DIFF_EMPTY; EMPTY_DIFF; UNION_EMPTY; EMPTY_SUBSET] THEN\n  REWRITE_TAC[SET_RULE `{i,j | i IN {} /\\ j IN s /\\ i:num > j} = {}`] THEN\n  REWRITE_TAC[CARD_CLAUSES; real_pow; REAL_MUL_LID; VECTOR_MUL_LID]";
+|miz}));;
 
-let GEOM_MBASIS_RID = prove
+let GEOM_MBASIS_RID = Miz3_inline.prove
  (`!x. x * mbasis{} = x`,
-  MATCH_MP_TAC MBASIS_EXTENSION THEN SIMP_TAC[GEOM_LMUL; GEOM_LADD] THEN
-  SIMP_TAC[GEOM_MBASIS; DIFF_EMPTY; EMPTY_DIFF; UNION_EMPTY; EMPTY_SUBSET] THEN
-  REWRITE_TAC[SET_RULE `{i,j | i IN s /\ j IN {} /\ i:num > j} = {}`] THEN
-  REWRITE_TAC[CARD_CLAUSES; real_pow; REAL_MUL_LID; VECTOR_MUL_LID]);;
+  ("@binding:Geometric_Algebra/geometricalgebra.ml:25:4:GEOM_MBASIS_RID:0", {miz|!(x:real^(?289754)multivector). (x * mbasis {} = x) by exec_tactic "MATCH_MP_TAC MBASIS_EXTENSION THEN SIMP_TAC[GEOM_LMUL; GEOM_LADD] THEN\n  SIMP_TAC[GEOM_MBASIS; DIFF_EMPTY; EMPTY_DIFF; UNION_EMPTY; EMPTY_SUBSET] THEN\n  REWRITE_TAC[SET_RULE `{i,j | i IN s /\\ j IN {} /\\ i:num > j} = {}`] THEN\n  REWRITE_TAC[CARD_CLAUSES; real_pow; REAL_MUL_LID; VECTOR_MUL_LID]";
+|miz}));;
 
-let GEOM_MBASIS_SKEWSYM = prove
+let GEOM_MBASIS_SKEWSYM = Miz3_inline.prove
  (`!i j. mbasis{i} * mbasis{j} =
   if i = j then mbasis{j} * mbasis{i} else --(mbasis{j} * mbasis{i})`,
-  REPEAT GEN_TAC THEN COND_CASES_TAC THEN ASM_REWRITE_TAC[GEOM_MBASIS_SING] THEN
-  FIRST_ASSUM(DISJ_CASES_TAC o MATCH_MP (ARITH_RULE
-   `~(i:num = j) ==> i < j /\ ~(j < i) \/ j < i /\ ~(i < j)`)) THEN
-  ASM_REWRITE_TAC[CONJ_ACI] THEN COND_CASES_TAC THEN
-  ASM_REWRITE_TAC[VECTOR_NEG_NEG; VECTOR_NEG_0] THEN
-  REPEAT AP_TERM_TAC THEN SET_TAC[]);;
+  ("@binding:Geometric_Algebra/geometricalgebra.ml:32:4:GEOM_MBASIS_SKEWSYM:0", {miz|!i j. ((mbasis :(num->bool)->real^(?289854)multivector) {i} *
+(mbasis :(num->bool)->real^(?289854)multivector) {j} =
+(if i = j
+ then (mbasis :(num->bool)->real^(?289854)multivector) {j} *
+      (mbasis :(num->bool)->real^(?289854)multivector) {i}
+ else --((mbasis :(num->bool)->real^(?289854)multivector) {j} *
+         (mbasis :(num->bool)->real^(?289854)multivector) {i}))) by exec_tactic "REPEAT GEN_TAC THEN COND_CASES_TAC THEN ASM_REWRITE_TAC[GEOM_MBASIS_SING] THEN\n  FIRST_ASSUM(DISJ_CASES_TAC o MATCH_MP (ARITH_RULE\n   `~(i:num = j) ==> i < j /\\ ~(j < i) \\/ j < i /\\ ~(i < j)`)) THEN\n  ASM_REWRITE_TAC[CONJ_ACI] THEN COND_CASES_TAC THEN\n  ASM_REWRITE_TAC[VECTOR_NEG_NEG; VECTOR_NEG_0] THEN\n  REPEAT AP_TERM_TAC THEN SET_TAC[]";
+|miz}));;
 
-let GEOM_MBASIS_REFL = prove
+let GEOM_MBASIS_REFL = Miz3_inline.prove
  (`!i. mbasis{i}:real^(N)multivector * mbasis{i} =
        if i IN 1..dimindex (:N) then mbasis {}
        else vec 0`,
-  GEN_TAC THEN REWRITE_TAC[GEOM_MBASIS_SING]);;
+  ("@binding:Geometric_Algebra/geometricalgebra.ml:42:4:GEOM_MBASIS_REFL:0", {miz|!i. ((mbasis :(num->bool)->real^(N)multivector) {i} *
+(mbasis :(num->bool)->real^(N)multivector) {i} =
+(if i IN 1..dimindex (:N)
+ then (mbasis :(num->bool)->real^(N)multivector) {}
+ else vec 0)) by exec_tactic "GEN_TAC THEN REWRITE_TAC[GEOM_MBASIS_SING]";
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Add some basic theorems to the library of clifford                        *)
