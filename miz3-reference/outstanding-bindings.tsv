@@ -1197,23 +1197,12 @@ selector	producer	independent_checker	run	detail
 @binding:Multivariate/measure.ml:4781:4:HAS_MEASURE_LINEAR_IMAGE:0	timeout		runs/measure-twelve-timeout-retry/81b95ebb049650636f89/	600s
 @binding:Multivariate/moretop.ml:2834:4:EXTEND_MAP_AFFINE_TO_SPHERE_COFINITE_GEN:0	timeout		runs/moretop-from-realanalysis-image/7d9d881784ae87996895/	300s
 @binding:Multivariate/paracompact.ml:4684:4:MICHAEL_PARACOMPACT:0	timeout		runs/geometry-metric/0115bf33c563a10a653e/	240s
-@binding:Multivariate/paths.ml:10305:4:COMPONENT_INTERMEDIATE_CLOPEN:0	timeout		runs/multivariate-paths-original-prerequisites-current-exporter-timeouts/ec80b036a9a1efb4a52d/	420s
-@binding:Multivariate/paths.ml:10305:4:COMPONENT_INTERMEDIATE_CLOPEN:0	timeout		runs/paths-progressive/5e32e90ba8530e02b00a/	180s
-@binding:Multivariate/paths.ml:14262:4:HOMEOMORPHISM_GROUPING_POINTS_EXISTS:0	timeout		runs/multivariate-paths-original-prerequisites-current-exporter-timeouts/ec80b036a9a1efb4a52d/	420s
-@binding:Multivariate/paths.ml:14262:4:HOMEOMORPHISM_GROUPING_POINTS_EXISTS:0	timeout		runs/paths-progressive/5d7b811b52f5c1c41a0c/	180s
-@binding:Multivariate/paths.ml:14732:4:HOMEOMORPHISM_MOVING_DENSE_COUNTABLE_SUBSETS_EXISTS:0	timeout		runs/multivariate-paths-original-prerequisites-current-exporter-timeouts/ec80b036a9a1efb4a52d/	420s
-@binding:Multivariate/paths.ml:14732:4:HOMEOMORPHISM_MOVING_DENSE_COUNTABLE_SUBSETS_EXISTS:0	timeout		runs/paths-progressive/5d7b811b52f5c1c41a0c/	180s
-@binding:Multivariate/paths.ml:14739:14:__miz3_local_727799:0	timeout		runs/multivariate-paths-original-prerequisites-fixed-local-proofs-after-timeout-retry/ba5bf07ff3d3b60c7868/	420s
 @binding:Multivariate/paths.ml:18495:27:HOMOTOPIC_LOOPS_LINEAR:0	source_failed		runs/paths-progressive/76a0d7b29ede99300767/	Failure("Miz3 import changed the historical sequent @binding:Multivariate/paths.ml:18495:27:HOMOTOPIC_LOOPS_LINEAR:0")
 @binding:Multivariate/paths.ml:18495:4:HOMOTOPIC_PATHS_LINEAR:0	source_failed		runs/paths-progressive/76a0d7b29ede99300767/	Failure("Miz3 import changed the historical sequent @binding:Multivariate/paths.ml:18495:4:HOMOTOPIC_PATHS_LINEAR:0")
-@binding:Multivariate/paths.ml:19629:4:NULLHOMOTOPIC_FROM_SPHERE_EXTENSION:0	check_failed		runs/multivariate-paths-original-prerequisites-current-exporter-timeouts/ec80b036a9a1efb4a52d/	header=true errors=0,1,0
-@binding:Multivariate/paths.ml:19629:4:NULLHOMOTOPIC_FROM_SPHERE_EXTENSION:0	timeout		runs/paths-progressive/72cef2f6226c2558ee24/	180s
 @binding:Multivariate/paths.ml:22081:26:DIMENSION_DIMENSION_LE:0	timeout		runs/multivariate-paths-original-prerequisites-current-exporter-timeouts/ec80b036a9a1efb4a52d/	420s
 @binding:Multivariate/paths.ml:22081:26:DIMENSION_DIMENSION_LE:0	timeout		runs/paths-progressive/3f74a94b56f6cbdb560d/	180s
 @binding:Multivariate/paths.ml:22909:4:DIMENSION_LE_CLOSED_IN_UNIONS:0	timeout		runs/multivariate-paths-original-prerequisites-current-exporter-timeouts/ec80b036a9a1efb4a52d/	420s
 @binding:Multivariate/paths.ml:22909:4:DIMENSION_LE_CLOSED_IN_UNIONS:0	timeout		runs/paths-progressive/2941ed40133f0e544f60/	180s
-@binding:Multivariate/paths.ml:4576:4:HOMEOMORPHIC_MONOTONE_IMAGE_INTERVAL:0	timeout		runs/multivariate-paths-original-prerequisites-current-exporter-timeouts/ec80b036a9a1efb4a52d/	420s
-@binding:Multivariate/paths.ml:4576:4:HOMEOMORPHIC_MONOTONE_IMAGE_INTERVAL:0	timeout		runs/paths-progressive/b1abf8070697b0a38d79/	180s
 @binding:Multivariate/realanalysis.ml:15387:4:REAL_EULER_MACLAURIN:0	timeout		runs/realanalysis-progressive/33a34ad5126f490dffdd/	360s
 @binding:Multivariate/topology.ml:32318:4:FSIGMA_REDUCTION_GEN:0	timeout		runs/multivariate-topology-original-prerequisites-original-final-two-exact-call-positions/5e378dda6395b0559dd0/	600s
 @binding:Multivariate/topology.ml:32318:4:FSIGMA_REDUCTION_GEN:0	timeout		runs/topology-batches/165cc33d456ea0e04ca7/	150s

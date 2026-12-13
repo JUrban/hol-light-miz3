@@ -6361,6 +6361,7 @@ Multivariate/convex.ml	@binding:Multivariate/convex.ml:13029:4:IS_INTERVAL_CLOSU
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:6224:4:NULLHOMOTOPIC_INTO_SPHERE_EXTENSION:0	23	4
 Multivariate/degree.ml	@binding:Multivariate/degree.ml:7132:4:FRONTIER_SUBSET_RETRACTION:0	23	3
 Multivariate/measure.ml	@binding:Multivariate/measure.ml:11326:4:MEASURABLE_ON_PREIMAGE_ORTHANT_LT_DENSE:0	23	3
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:14739:14:__miz3_local_727799:0	23	10
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:3307:4:CONTINUOUS_INJECTIVE_IMAGE_OPEN_SEGMENT_1:0	23	2
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:14826:4:INTERVAL_CONTAINS_COMPACT_NEIGHBOURHOOD:0	23	4
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:18494:4:INTERIOR_NEGATIONS:0	23	3
@@ -13968,6 +13969,7 @@ Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:5447:4:RETRACT_OF_BORSU
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:5652:4:BORSUKIAN_1:0	3	2
 Multivariate/moretop.ml	@binding:Multivariate/moretop.ml:6236:4:UNICOHERENT_MONOTONE_IMAGE_COMPACT:0	3	1
 Multivariate/msum.ml	@binding:Multivariate/msum.ml:25:4:NEUTRAL_MATRIX_ADD:0	3	2
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:10305:4:COMPONENT_INTERMEDIATE_CLOPEN:0	3	2
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:10941:4:COUNTABLE_CONNECTED_COMPONENTS:0	3	2
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:10969:4:COUNTABLE_PATH_COMPONENTS:0	3	2
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:14304:15:__miz3_local_705480:0	3	1
@@ -16695,6 +16697,7 @@ Multivariate/paths.ml	@binding:Multivariate/paths.ml:13403:4:CONNECTED_DELETE_IN
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:13424:4:CONNECTED_DELETE_INTERIOR_POINT_EQ:0	2	2
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:13435:4:CONNECTED_OPEN_DELETE_EQ:0	2	2
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:13445:4:PATH_CONNECTED_DELETE_INTERIOR_POINT:0	2	2
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:14732:4:HOMEOMORPHISM_MOVING_DENSE_COUNTABLE_SUBSETS_EXISTS:0	2	2
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:16053:4:OUTSIDE_COMPACT_IN_OPEN:0	2	2
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:16597:4:HOMOTOPIC_WITH_COMPOSE_CONTINUOUS_RIGHT:0	2	2
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:16609:4:HOMOTOPIC_COMPOSE_CONTINUOUS_RIGHT:0	2	2
@@ -26167,6 +26170,7 @@ Multivariate/paths.ml	@binding:Multivariate/paths.ml:1361:4:ARC_SUBPATH_ARC:0	1	
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:13740:4:BOUNDED_COMMON_FRONTIER_DOMAINS:0	1	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:13827:4:ENDPOINTS_NOT_IN_INTERIOR_SIMPLE_PATH_IMAGE:0	1	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:138:4:PATHSTART_LINEAR_IMAGE_EQ:0	1	1
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:14262:4:HOMEOMORPHISM_GROUPING_POINTS_EXISTS:0	1	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:144:4:PATHFINISH_TRANSLATION:0	1	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:150:4:PATHFINISH_LINEAR_IMAGE:0	1	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:15275:4:INSIDE_TRANSLATION:0	1	1
@@ -26255,6 +26259,7 @@ Multivariate/paths.ml	@binding:Multivariate/paths.ml:19474:4:SIMPLY_CONNECTED_NE
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:19585:4:SIMPLY_CONNECTED_FUNDAMENTAL_GROUP:0	1	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:195:4:SIMPLE_PATH_TRANSLATION_EQ:0	1	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:19616:4:FUNDAMENTAL_GROUP_SIMPLY_CONNECTED:0	1	1
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:19629:4:NULLHOMOTOPIC_FROM_SPHERE_EXTENSION:0	1	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:19917:4:HOMOTOPY_EQUIVALENT_REFL:0	1	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:19974:4:HOMOTOPY_EQUIVALENT_INJECTIVE_LINEAR_IMAGE_SELF:0	1	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:20004:4:HOMOTOPY_EQUIVALENT_TRANSLATION_SELF:0	1	1
@@ -26461,6 +26466,7 @@ Multivariate/paths.ml	@binding:Multivariate/paths.ml:4404:4:CARD_EQ_CLOSED:0	1	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:4445:4:UNCOUNTABLE_HAS_CONDENSATION_POINT:0	1	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:452:4:PATHSTART_JOIN:0	1	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:4532:4:OPEN_SET_IRRATIONAL_COORDINATES:0	1	1
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:4576:4:HOMEOMORPHIC_MONOTONE_IMAGE_INTERVAL:0	1	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:4624:38:__miz3_local_220006:0	1	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:4662:40:__miz3_local_221874:0	1	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:581:4:PATH_JOIN_IMP:0	1	1

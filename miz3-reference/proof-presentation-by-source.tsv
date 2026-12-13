@@ -318,7 +318,7 @@ Multivariate/misc.ml	180	18	16	819	431	214024
 Multivariate/moretop.ml	144	34	34	2745	3724	1153854
 Multivariate/msum.ml	83	1	1	4	235	6103
 Multivariate/paracompact.ml	35	19	19	2522	33577	1409216
-Multivariate/paths.ml	1058	148	144	7992	1494	857727
+Multivariate/paths.ml	1064	148	144	7992	1510	857727
 Multivariate/polytope.ml	352	34	34	1994	1072	780638
 Multivariate/realanalysis.ml	1353	60	57	2114	630	634517
 Multivariate/specialtopologies.ml	45	2	2	47	798	42736

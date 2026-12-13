@@ -100478,6 +100478,8 @@ Multivariate/paths.ml	@binding:Multivariate/paths.ml:10275:4:COMPONENT_CLOPEN_HA
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:10275:4:COMPONENT_CLOPEN_HAUSDIST:0	ball	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:10275:4:COMPONENT_CLOPEN_HAUSDIST:0	s	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:1028:4:PATH_SYM:0	p	1
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:10305:4:COMPONENT_INTERMEDIATE_CLOPEN:0	r	2
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:10305:4:COMPONENT_INTERMEDIATE_CLOPEN:0	s	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:10316:14:__miz3_local_504168:0	euclidean	6
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:1033:4:SIMPLE_PATH_SYM:0	p	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:1038:4:PATH_IMAGE_SYM:0	p	1
@@ -101223,6 +101225,7 @@ Multivariate/paths.ml	@binding:Multivariate/paths.ml:1420:4:EXISTS_SUBPATH_OF_AR
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:1420:4:EXISTS_SUBPATH_OF_ARC_NOENDS:0	SUBSET	2
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:1420:4:EXISTS_SUBPATH_OF_ARC_NOENDS:0	~	2
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:14240:4:HOMEOMORPHISM_MOVING_POINTS_EXISTS:0	x	11
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:14262:4:HOMEOMORPHISM_GROUPING_POINTS_EXISTS:0	u	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:14304:15:__miz3_local_705480:0	homeomorphism	3
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:14375:15:__miz3_local_709289:0	a	7
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:14420:15:__miz3_local_711932:0	x	26
@@ -101287,6 +101290,18 @@ Multivariate/paths.ml	@binding:Multivariate/paths.ml:14604:4:HOMEOMORPHISM_GROUP
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:14604:4:HOMEOMORPHISM_GROUPING_POINTS_EXISTS_GEN:0	int_lt	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:14604:4:HOMEOMORPHISM_GROUPING_POINTS_EXISTS_GEN:0	int_neg	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:14604:4:HOMEOMORPHISM_GROUPING_POINTS_EXISTS_GEN:0	pairwise	1
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:14732:4:HOMEOMORPHISM_MOVING_DENSE_COUNTABLE_SUBSETS_EXISTS:0	s	1
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:14732:4:HOMEOMORPHISM_MOVING_DENSE_COUNTABLE_SUBSETS_EXISTS:0	t	1
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:14739:14:__miz3_local_727799:0	f	8
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:14739:14:__miz3_local_727799:0	z	3
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:14739:14:__miz3_local_727799:0	g	2
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:14739:14:__miz3_local_727799:0	h	2
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:14739:14:__miz3_local_727799:0	u	2
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:14739:14:__miz3_local_727799:0	x	2
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:14739:14:__miz3_local_727799:0	k	1
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:14739:14:__miz3_local_727799:0	s	1
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:14739:14:__miz3_local_727799:0	t	1
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:14739:14:__miz3_local_727799:0	t'	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:1502:4:EXISTS_ARC_PSUBSET_SIMPLE_PATH:0	real_of_num	212
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:1502:4:EXISTS_ARC_PSUBSET_SIMPLE_PATH:0	h	169
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:1502:4:EXISTS_ARC_PSUBSET_SIMPLE_PATH:0	path_image	115
@@ -102510,6 +102525,7 @@ Multivariate/paths.ml	@binding:Multivariate/paths.ml:19527:4:CARD_EQ_FUNDAMENTAL
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:19585:4:SIMPLY_CONNECTED_FUNDAMENTAL_GROUP:0	s	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:195:4:SIMPLE_PATH_TRANSLATION_EQ:0	a	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:19616:4:FUNDAMENTAL_GROUP_SIMPLY_CONNECTED:0	s	1
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:19629:4:NULLHOMOTOPIC_FROM_SPHERE_EXTENSION:0	f	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:19636:14:__miz3_local_972519:0	f	4
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:19636:14:__miz3_local_972519:0	g	4
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:19866:4:HOMOTOPY_EQUIVALENT_SPACE_EUCLIDEAN:0	s	11
@@ -104979,6 +104995,7 @@ Multivariate/paths.ml	@binding:Multivariate/paths.ml:4539:4:CLOSURE_COSMALL_COOR
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:4539:4:CLOSURE_COSMALL_COORDINATES:0	real_of_num	3
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:4539:4:CLOSURE_COSMALL_COORDINATES:0	closure	2
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:4539:4:CLOSURE_COSMALL_COORDINATES:0	open	2
+Multivariate/paths.ml	@binding:Multivariate/paths.ml:4576:4:HOMEOMORPHIC_MONOTONE_IMAGE_INTERVAL:0	f	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:457:4:PATHFINISH_JOIN:0	vec	3
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:457:4:PATHFINISH_JOIN:0	g1	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:4602:37:__miz3_local_218835:0	f	2
